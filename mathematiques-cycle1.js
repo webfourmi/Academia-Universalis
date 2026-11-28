@@ -169,7 +169,7 @@ function showMathFoundationLesson(content,lesson) {
   const cards=mathFoundationCards(lesson);
   const initial=S.notes[key+'-tentative'] || '';
   content.innerHTML=`<article class="card">
-    <p><strong>Prérequis</strong> · ${lesson.prerequisite}</p>
+    ${prerequisiteDetails(lesson)}
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}

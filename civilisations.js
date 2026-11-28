@@ -22,9 +22,39 @@ function lessonStatus(courseKey, lesson) {
   return `<span class="lesson-status ${updated?'lesson-updated':''}" title="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${updated?'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z':'M5 12l4 4L19 6'}"/></svg><span class="lesson-status-label">${label}</span></span>`;
 }
 
+const courseIntroductions = {
+  philosophie: ['Lecture · Qu’est-ce que la philosophie ? (OpenStax, anglais)', 'https://openstax.org/books/introduction-philosophy/pages/1-1-what-is-philosophy'],
+  litterature: ['Lecture · Approaching prose fiction (Open University, anglais)', 'https://www.open.edu/openlearn/history-the-arts/literature/approaching-prose-fiction/'],
+  physique: ['Lecture · Introduction aux unités et aux mesures (OpenStax, anglais)', 'https://openstax.org/books/university-physics-volume-1/pages/1-introduction'],
+  psychologie: ['Conférence · Introduction to Psychology (Yale, anglais, transcription disponible)', 'https://oyc.yale.edu/psychology/psyc-110/lecture-1']
+};
+
+const prerequisiteReminders = {
+  'maths-physicien': 'La pente entre deux points est Δy/Δx. Pour une position en mètres lue à deux instants en secondes, la pente s’exprime en mètres par seconde.',
+  'vitesse-acceleration': 'Soustraire les valeurs dans l’ordre final moins initial. Passer de 2 m à 8 m en 3 s donne un déplacement de +6 m et une vitesse moyenne de +2 m/s.',
+  'prevoir-mouvement': 'Un mouvement uniforme a une vitesse constante. Si l’accélération est constante, la vitesse varie de la même quantité sur des durées égales.',
+  forces: 'Choisir le sens positif de l’axe. Une force dans le sens opposé porte un signe négatif. Une flèche de force représente une interaction sur le système.',
+  energie: 'Le carré d’une vitesse se calcule avant de multiplier par la masse. À masse constante, doubler la vitesse multiplie mv²/2 par quatre.',
+  perception: 'Pour tester une explication, modifier un facteur et garder les autres aussi semblables que possible. Ici, on change le contexte en conservant le signal.',
+  memoire: 'Pour comparer deux stratégies, appliquer le même test avec le même délai. Une impression de facilité pendant l’étude ne mesure pas la rétention.',
+  'fondements-2': 'Simplifier d’abord une fraction. Par exemple, −12/4 vaut −3, un entier négatif.',
+  'fondements-4': 'x ∈ A signifie que x est un élément de A. A ⊆ B signifie que tous les éléments de A appartiennent à B.',
+  'fondements-5': 'La contraposée de « si P alors Q » est « si Q est faux alors P est faux ». Elle a la même valeur de vérité que l’implication.',
+  'fondements-6': 'Pour passer de n à n+1 dans une somme, conserver les n premiers termes et ajouter exactement le nouveau terme.'
+};
+
+function prerequisiteDetails(lesson) {
+  const prerequisite = lesson.prerequisite?.trim();
+  if (!prerequisite || /^aucun(?:e)?[.!]?$/i.test(prerequisite)) return '';
+  const reminder = prerequisiteReminders[lesson.id];
+  return `<details class="card"><summary>Rappel des prérequis (facultatif)</summary><p>${e(prerequisite)}</p>
+    ${reminder ? `<p>${e(reminder)}</p>` : ''}</details>`;
+}
+
 function showCourse(course) {
   if (course.key!=='methode' || tab!==9) rememberCampusRoute('course',{key:course.key});
   const {title, introduction, key, lessons, links = []} = course;
+  const entryResource = courseIntroductions[key];
   const complete = lessons.filter(lesson => S.history?.[lessonProgressKey(key, lesson.id)]).length;
   v.innerHTML = `
     <h2>${title}</h2>
@@ -45,6 +75,9 @@ function showCourse(course) {
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour au premier cycle d’histoire</button></p>' : ''}
+    ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
+      <p><a href="${e(entryResource[1])}" target="_blank" rel="noopener">${e(entryResource[0])}</a> · Connexion requise.</p>
+    </details>` : ''}
     ${links.map(([url, label]) => `<p><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`).join('')}`;
   v.querySelector('.lesson-list').before(offlineCourseControls(course));
   v.querySelectorAll('[data-lesson]').forEach(button => {
@@ -298,7 +331,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     <article class="card lesson" id="lesson-reading" tabindex="-1">
       <p><strong>Objectif.</strong> ${lesson.goal}</p>
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
-      <p><strong>Prérequis.</strong> ${lesson.prerequisite}</p>
+      ${prerequisiteDetails(lesson)}
       ${overview}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}

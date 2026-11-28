@@ -465,6 +465,11 @@ async function verifyPsychology(browser, viewport) {
   const context = await browser.newContext({viewport, isMobile: viewport.width < 500, hasTouch: viewport.width < 500});
   const page = await context.newPage();
   await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
+  await page.evaluate(()=>go(1));
+  assert.equal(await page.getByRole('button',{name:/Activités préparatoires/}).count(),0);
+  await page.getByRole('button',{name:'Psychologie',exact:true}).click();
+  await page.getByText('Pour commencer (facultatif)',{exact:true}).click();
+  assert.equal(await page.getByRole('link',{name:/Conférence.*Yale/}).getAttribute('target'),'_blank');
   const openLesson = index => page.evaluate(i => showLesson(firstYearCourses[4], i), index);
   for (let index=0; index<5; index++) {
     await openLesson(index);
@@ -474,6 +479,8 @@ async function verifyPsychology(browser, viewport) {
     await page.getByRole('heading',{name:'Barème sur 20'}).waitFor();
   }
   await openLesson(2);
+  await page.getByText('Rappel des prérequis (facultatif)',{exact:true}).click();
+  await page.getByText(/Pour comparer deux stratégies, appliquer le même test/).waitFor();
   await page.locator('summary').filter({hasText:/^Quiz$/}).click();
   const quiz=page.locator('#history-quiz');
   await quiz.getByRole('radio').first().check();
