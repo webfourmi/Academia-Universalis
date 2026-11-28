@@ -83,3 +83,94 @@ libraryAdditions.push(...[
   region:'Amériques',author,title,year,url,evidence,courseKey,lessonId,language:'anglais',
   level:'premier cycle',access:'lecture publique',rights:'Conditions de réutilisation indiquées par la source',consulted:'27/11/2026'
 })));
+
+const economicsGuides = {
+  arbitrages: {
+    question: 'Comment choisir quand le temps, le budget ou les ressources imposent un renoncement ?',
+    quiz: 0,
+    method: 'Une contrainte indique quelles combinaisons sont réalisables. Avec 24 € et des livres à 8 €, chaque livre retire 8 € à l’autre usage du budget. Au-delà de trois livres, la combinaison est irréalisable. Pour évaluer le livre suivant, comparez son bénéfice supplémentaire à la valeur de ce que les 8 € financeraient autrement. Les livres déjà achetés ne déterminent pas à eux seuls l’intérêt du suivant. [1]',
+    caseText: 'Exemple fictif. Une heure permet soit du tutorat à 22 € avant 6 € de frais, soit une traduction à 18 € sans frais, soit un stage non rémunéré. Le stage apporte une pratique utile dont la valeur n’est pas estimée en euros.',
+    task: 'Comparez les options sur le revenu net, puis expliquez dans quelles conditions une personne pourrait préférer le stage. Identifiez le coût d’opportunité de ce choix dans ce cas.',
+    answer: 'Le tutorat rapporte 16 € nets. La traduction rapporte 18 € et constitue la meilleure possibilité monétaire abandonnée si le stage est choisi. Le stage peut être préféré si l’expérience vaut davantage pour la personne. Cette comparaison dépend du critère annoncé.',
+    synthesis: 'Lister les options réalisables, comparer les gains nets et identifier la meilleure alternative abandonnée. Pour une décision marginale, comparer les effets d’une unité supplémentaire.',
+    terms: [['Coût d’opportunité','Valeur de la meilleure alternative réalisable abandonnée.'],['Contrainte budgétaire','Limite des combinaisons accessibles compte tenu des prix et des ressources.']]
+  },
+  equilibre: {
+    question: 'Comment un changement de demande se répercute-t-il sur le prix et la quantité d’équilibre ?',
+    quiz: 1,
+    method: 'À prix fixé, calculez séparément la quantité demandée et la quantité offerte. Si Qd > Qs, leur différence est un excès de demande. Si Qs > Qd, elle est un excès d’offre. À l’équilibre, elles coïncident. Une modification du prix seul fait changer de point sur les courbes existantes. Une hausse des coûts peut réduire l’offre à chaque prix et déplacer la courbe d’offre. [1]',
+    caseText: 'Modèle fictif. Avec Qd = 20 − 2P et Qs = 2P, l’équilibre est à P = 5 et Q = 10. Lors d’un choc de coûts, l’offre devient Qs = 2P − 4 pour les prix considérés, tandis que la demande reste fixe.',
+    task: 'Calculez le nouvel équilibre. Comparez-le à l’exemple de hausse de la demande dans l’exercice, puis indiquez une donnée qui aiderait à distinguer les deux chocs.',
+    answer: '20 − 2P = 2P − 4 donne P = 6 et Q = 8. La hausse de demande de l’exercice donne aussi P = 6 mais Q = 12. Observer prix et quantités aide à discriminer les scénarios à un seul choc. Des données sur les coûts et les ventes sont nécessaires si plusieurs facteurs varient.',
+    synthesis: 'L’équilibre égalise les quantités offerte et demandée. Le prix seul ne révèle pas quelle courbe s’est déplacée.',
+    terms: [['Équilibre','Prix et quantité auxquels l’offre et la demande coïncident dans le modèle.'],['Excès de demande','Quantité demandée qui dépasse la quantité offerte au prix considéré.']]
+  },
+  institutions: {
+    question: 'Un prix affiché plus bas rend-il forcément un bien plus accessible ?',
+    quiz: 1,
+    method: 'Un plafond n’est contraignant que s’il est inférieur au prix d’équilibre dans ce modèle. À P = 4, Qd = 12 et Qs = 8. Quatre demandes dépassent l’offre disponible. Le plafond fixe le prix des échanges autorisés. Il faut une autre règle pour décider à qui reviennent les huit unités. [2]',
+    caseText: 'Cas fictif. Huit places sont proposées à un prix plafonné, pour douze demandes. Une file d’attente donne priorité à l’arrivée. Un dossier permet de donner la priorité à des critères de besoin déclarés. Les deux dispositifs peuvent produire des coûts non monétaires.',
+    task: 'Proposez deux critères pour départager les règles. Séparez une prédiction testable et un jugement normatif, avec un exemple de donnée pour chacun.',
+    answer: 'Comparer par exemple le délai moyen et la proportion de places qui reviennent au groupe prioritaire. Prévoir que la file pénalise les personnes aux horaires contraints est testable par les horaires et les admissions. Donner la priorité à un groupe exprime un choix normatif, à expliciter avant de mesurer si la règle l’atteint.',
+    synthesis: 'Une intervention peut modifier simultanément le prix, la quantité et l’allocation. L’équité demande un critère explicite et des données sur les bénéficiaires.',
+    terms: [['Plafond de prix','Prix maximal autorisé.'],['Jugement normatif','Appréciation fondée sur un critère de ce qui devrait être.']]
+  },
+  monnaie: {
+    question: 'Comment le même montant peut-il donner accès à moins de biens ?',
+    quiz: 0,
+    method: 'Pour comparer deux dates, fixez un panier et ses quantités. Le pouvoir d’achat exprimé en paniers est le montant nominal divisé par le prix du panier. Pour mesurer une variation relative, divisez le changement par la valeur initiale. Un panier individuel illustre le mécanisme. Un indice général demande de nombreux prix et des pondérations représentatives. [1]',
+    caseText: 'Cas fictif. Un panier inchangé coûte 100 € puis 125 €. Un revenu passe de 200 € à 225 €. Les deux variations nominales ne donnent pas directement la variation du pouvoir d’achat.',
+    task: 'Calculez le nombre de paniers achetables avant et après, puis la variation du pouvoir d’achat. Expliquez pourquoi la conclusion dépend du panier.',
+    answer: 'On passe de 2 à 1,8 panier, donc −10 %. Le revenu augmente de 12,5 %, et le prix du panier de 25 %. Si le ménage consommait un autre ensemble de biens dont les prix évoluent autrement, le résultat pourrait être différent.',
+    synthesis: 'La monnaie sert à payer, compter et conserver de la valeur. Le montant nominal et la quantité achetable se comparent au moyen d’un prix ou d’un panier clairement défini.',
+    terms: [['Pouvoir d’achat','Quantité de biens et services qu’un montant permet d’acquérir.'],['Montant nominal','Montant exprimé dans l’unité monétaire courante.']]
+  },
+  crises: {
+    question: 'Une banque peut-elle manquer de liquidités maintenant tout en restant solvable ?',
+    quiz: 1,
+    method: 'La liquidité compare les ressources disponibles et les paiements exigibles au même horizon. La solvabilité compare la valeur des actifs et l’ensemble des engagements. Si plusieurs déposants anticipent que la banque ne pourra pas payer, leurs retraits peuvent aggraver le manque de liquidité. Des ventes précipitées à bas prix peuvent ensuite dégrader la valeur des actifs. [1]',
+    caseText: 'Cas fictif. Une banque a 20 en caisse et 100 de créances évaluées à échéance. Ses engagements valent 105, dont 35 exigés immédiatement. On suppose d’abord qu’aucun refinancement ne peut être obtenu à temps.',
+    task: 'Étudiez liquidité et solvabilité puis recommencez si la valeur estimée des créances tombe à 75. Expliquez ce que l’exemple aide à comprendre des paniques de 1930–1931.',
+    answer: 'Il manque 15 pour payer immédiatement. Au départ, les actifs valent 120 et dépassent les engagements de 15. Si les créances ne valent plus que 75, les actifs valent 95, soit 10 de moins que les engagements. Les retraits collectifs peuvent amplifier les difficultés immédiates. Ce scénario n’explique pas à lui seul les épisodes historiques.',
+    synthesis: 'Toujours préciser l’horizon des paiements et les hypothèses de valorisation. Une tension de trésorerie et un déficit patrimonial peuvent coexister.',
+    terms: [['Liquidité','Capacité à mobiliser les fonds nécessaires au moment du paiement.'],['Solvabilité','Capacité à couvrir l’ensemble des engagements compte tenu de la valeur des actifs.']]
+  },
+  elasticite: {
+    question: 'Pourquoi une hausse de prix peut-elle faire monter ou baisser les recettes ?',
+    quiz: 1,
+    method: 'L’élasticité par le point milieu divise la variation de chaque variable par la moyenne de ses deux valeurs, puis rapporte la variation relative de la quantité à celle du prix. Comparez les recettes P × Q avant et après. Pour attribuer la variation des ventes au prix, il faut maintenir les autres conditions ou étayer leur influence. [1]',
+    caseText: 'Cas fictif. Le prix d’une entrée augmente de 8 à 10 € et les entrées diminuent de 120 à 108, à horaires annoncés identiques.',
+    task: 'Calculez l’élasticité en valeur absolue, les recettes avant et après et une limite de l’interprétation causale.',
+    answer: 'Le prix varie de 2/9 et la quantité de −12/114. Le rapport vaut environ −0,47, soit 0,47 en valeur absolue. Les recettes passent de 960 à 1 080 €. Une météo différente pourrait modifier la fréquentation indépendamment du changement de prix.',
+    synthesis: 'L’élasticité compare des variations relatives. Les recettes combinent un prix et une quantité. Un calcul sur deux observations ne prouve pas que l’une cause l’autre.',
+    terms: [['Élasticité-prix de la demande','Rapport de la variation relative de la quantité demandée à celle du prix.'],['Recette totale','Produit du prix unitaire par le nombre d’unités vendues.']]
+  }
+};
+
+for (const lesson of economicsLessons) {
+  const guide = economicsGuides[lesson.id];
+  lesson.overview = guide.question;
+  lesson.plan = [[0,'Comprendre le mécanisme'],[2,'Appliquer et discuter le modèle'],[4,'Synthèse et glossaire']];
+  lesson.sections.push(
+    ['Méthode et application',guide.method],
+    ['Synthèse et glossaire',guide.synthesis+' '+guide.terms.map(([term,definition])=>term+' — '+definition).join(' ')]
+  );
+  lesson.diagram ||= ['Concepts du dossier',['Notion','Définition'],guide.terms];
+  lesson.research = lesson.dossier+' En prolongement, changez une hypothèse du modèle, puis expliquez l’effet attendu et les données nécessaires pour le vérifier.';
+  lesson.dossier = guide.caseText;
+  lesson.seminar = guide.task;
+  lesson.assessmentGuide = {
+    quiz: guide.quiz, exercise: [0,1,2,3], seminar: [1,2,3],
+    rubric: ['5 points · Construire le raisonnement et identifier les hypothèses.','6 points · Justifier le calcul ou les critères de comparaison.','5 points · Interpréter les résultats.','4 points · Expliquer une limite et préciser une information utile.'],
+    answer: guide.answer
+  };
+  lesson.flashcards ||= [];
+  lesson.flashcards.push(...guide.terms.map(([term,definition])=>['Définir « '+term.toLowerCase()+' ».',definition]),[guide.question,guide.synthesis]);
+  lesson.revision = (lesson.revision ?? 1) + 1;
+}
+economicsLessons.find(lesson=>lesson.id==='institutions').sources.push(
+  ['OpenStax','Principles of Economics 3e · Price Ceilings and Price Floors','2022','https://openstax.org/books/principles-economics-3e/pages/3-4-price-ceilings-and-price-floors','Analyse des plafonds de prix, anglais, consulté le 28/11/2026.']
+);
+economicsLessons.find(lesson=>lesson.id==='crises').sources[0] = [
+  'Gary Richardson · Federal Reserve History','Banking Panics of 1930–31','2013','https://www.federalreservehistory.org/essays/banking-panics-1930-31','Étude historique des retraits et des paniques, anglais, consultée le 28/11/2026.'
+];

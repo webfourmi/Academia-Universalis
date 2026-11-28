@@ -23,6 +23,7 @@ function lessonStatus(courseKey, lesson) {
 }
 
 const courseIntroductions = {
+  economie: ['Lecture d’introduction · Choisir sous contrainte (OpenStax, anglais)', 'https://openstax.org/books/principles-economics-2e/pages/2-key-concepts-and-summary'],
   philosophie: ['Lecture · Qu’est-ce que la philosophie ? (OpenStax, anglais)', 'https://openstax.org/books/introduction-philosophy/pages/1-1-what-is-philosophy'],
   litterature: ['Lecture · Approaching prose fiction (Open University, anglais)', 'https://www.open.edu/openlearn/history-the-arts/literature/approaching-prose-fiction/'],
   physique: ['Lecture · Introduction aux unités et aux mesures (OpenStax, anglais)', 'https://openstax.org/books/university-physics-volume-1/pages/1-introduction'],
