@@ -467,7 +467,7 @@ async function verifyPsychology(browser, viewport) {
   await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
   await page.evaluate(()=>go(1));
   assert.equal(await page.getByRole('button',{name:/Activités préparatoires/}).count(),0);
-  await page.getByRole('button',{name:'Psychologie',exact:true}).click();
+  await page.locator('.subject-card').getByRole('button',{name:'Psychologie',exact:true}).click();
   await page.getByText('Pour commencer (facultatif)',{exact:true}).click();
   assert.equal(await page.getByRole('link',{name:/Conférence.*Yale/}).getAttribute('target'),'_blank');
   const openLesson = index => page.evaluate(i => showLesson(firstYearCourses[4], i), index);
