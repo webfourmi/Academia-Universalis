@@ -181,6 +181,16 @@ function campusCourseActivityPanel(name) {
   return panel;
 }
 
+function historyDocumentCampusPanel(name){
+ const panel=document.createElement('section');panel.className='card';
+ const entries=campusCatalog().filter(c=>['histoire','antiquite'].includes(c.key)).flatMap(course=>course.lessons.flatMap(lesson=>historyCriticalDocumentItems(lesson).map((item,i)=>({course,lesson,item,i}))));
+ const museum=new Set(['uruk','nil','chine','villages-neolithiques']);
+ const selected=name==='Musée'?entries.filter(x=>museum.has(x.lesson.id)):entries;
+ panel.innerHTML='<details><summary>Ateliers documentaires d’histoire ('+selected.length+')</summary><p>Accès direct aux questions et aux sources des cours.</p>'+selected.map(({course,lesson,item,i})=>'<p><button type="button" class="title-action" data-doc-course="'+e(course.key)+'" data-doc-lesson="'+e(lesson.id)+'" data-doc-index="'+i+'">'+e(item[1])+'</button><br><small>'+e(lesson.title)+'</small></p>').join('')+'</details>';
+ panel.querySelectorAll('[data-doc-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.docCourse,button.dataset.docLesson,'history-document-'+button.dataset.docIndex));
+ return panel;
+}
+
 function showSpace(name) {
   if(name==='Mathématiques'){showMath();return;}
   if(name==='Carnet littéraire'){openSubjectNotebook('Littérature');return;}
@@ -218,6 +228,7 @@ function showSpace(name) {
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
   if(['Séminaires','Laboratoire','Atelier','Cabinet de recherche'].includes(name))v.append(practicePanel(name));
   if(name==='Planning')v.querySelector('article').before(planningPanel());
+  if(['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));
   addDisciplineWorkshops(name);
   const hours=v.querySelector('#campus-hours');
   if(hours) hours.onchange=()=>{S.hours=Number(hours.value);save();showSpace(name);};
