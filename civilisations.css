@@ -473,7 +473,7 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 .au-progress-summary h3 { white-space:normal; font-size:1rem; }
 .au-progress-summary strong { font-family:var(--au-serif); font-size:1.6rem; color:var(--au-green); overflow-wrap:anywhere; }
 .au-progress-summary p { font-size:.85rem; }
-.planning-days { grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr)); gap:.65rem; }
+.planning-days { grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.65rem; }
 .planning-days input,.planning-priority select,.planning-break input { min-height:48px; }
 .planning-agenda li { background:var(--au-white); border-inline-start:3px solid var(--au-gold); }
 .planning-agenda li > div { flex-wrap:wrap; }
@@ -501,3 +501,7 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 @media(prefers-reduced-motion:reduce) {
   #view *, #campus-tools *, #campus-shortcuts * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+/* Planning : garder le jour et la durée lisibles sur mobile. */
+.planning-days label { grid-template-columns:minmax(0,1fr) minmax(3.5rem,5rem) auto; overflow-wrap:normal; word-break:normal; }
+@media(max-width:600px){ .planning-days { grid-template-columns:minmax(0,1fr); } }
