@@ -309,6 +309,14 @@ function showCampusLibrary(){
   });
  }
  search.oninput=resetPage;
+ const quick=document.createElement('div');quick.className='au-library-quick';quick.setAttribute('role','group');quick.setAttribute('aria-label','Ma bibliothèque');
+ const shelf=picks.find(p=>p.key==='status').select;
+ for(const [value,label] of [['','Catalogue'],['saved','Favoris'],['reading','En cours'],['read','Lus']]){
+   const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.shelf=value;
+   button.onclick=()=>{shelf.value=value;shelf.dispatchEvent(new Event('change'));};quick.append(button);
+ }
+ const sync=()=>quick.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.shelf===shelf.value)));
+ shelf.addEventListener('change',sync);sync();search.closest('label').after(quick);
  v.querySelector('#library-export').onclick=()=>{
   const text=matches.map(r=>[r.author,r.year,r.title,r.readUrl||r.url,r.access,r.rights].filter(Boolean).join(' · ')).join('\n\n');
   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='academia-bibliographie.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
