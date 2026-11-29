@@ -91,7 +91,9 @@ assert.ok(migrationSource.includes('function migrationFlashcards(lesson)'));
 assert.ok(migrationSource.includes('bindMigrationFlashcards(v,course,lesson);'));
 
 assert.ok(migrationSource.includes('lessonCardKey(course,lesson,i)'));
-assert.ok(migrationSource.includes('nextMemoryReview(S.reviews[key],correct,localStudyDate())'));
+assert.ok(migrationSource.includes('nextMemoryReview(reviewAt(i),correct,localStudyDate())'));
+assert.ok(migrationSource.includes('auditSave({reviews})'));
+assert.ok(migrationSource.includes('reviewDue(reviewAt(n))'));
 assert.ok(fs.readFileSync('campus.js','utf8').includes('...builtinDue.map'));
 
 assert.ok(migrationSource.includes('function lessonCardDefinitions(lesson)'));
