@@ -289,12 +289,19 @@ function updateSeminarWordCount(field) {
   field.nextElementSibling.textContent = `${count} ${count > 1 ? 'mots' : 'mot'}`;
 }
 
+function seminarGradeDelta(grades){
+ if(!Number.isFinite(grades?.first)||!Number.isFinite(grades?.revised))return 'La comparaison sera disponible après les deux évaluations.';
+ const delta=grades.revised-grades.first;
+ return 'Écart après révision : '+(delta>0?'+':'')+Number(delta.toFixed(2)).toLocaleString('fr-FR')+' points sur 20.';
+}
+
 function seminarGradeForm(key, max) {
   const grades = S.seminarGrades?.[key];
   return `<form class="seminar-grades" data-seminar-grades="${e(key)}" data-max="${max}">
     <fieldset><legend>Notes du séminaire sur ${max}</legend>
       <label>Premier rendu <input type="number" name="first" min="0" max="${max}" step="any" value="${e(grades?.first)}"></label>
       <label>Après correction et révision <input type="number" name="revised" min="0" max="${max}" step="any" value="${e(grades?.revised)}"></label>
+      <p data-grade-delta aria-live="polite">${seminarGradeDelta(grades)}</p>
       <button type="submit">Enregistrer les notes</button>
       <p role="status"></p>
     </fieldset>
@@ -325,9 +332,15 @@ function bindSeminarGrades(view) {
         if (input.value !== '') scores[stage] = input.valueAsNumber;
       }
       const seminarGrades = {...S.seminarGrades};
-      if (Object.keys(scores).length) seminarGrades[key] = scores;
-      else delete seminarGrades[key];
-      status.textContent = auditSave({seminarGrades}) ? 'Notes enregistrées dans la progression.' : 'Enregistrement impossible.';
+      const previous=seminarGrades[key]||{};
+      const merged={...previous,...scores};
+      if (!Object.keys(merged).length){status.textContent='Saisissez au moins une note.';return;}
+      seminarGrades[key]=merged;
+      if(auditSave({seminarGrades})){
+        for(const stage of ['first','revised'])form.elements[stage].value=merged[stage]??'';
+        form.querySelector('[data-grade-delta]').textContent=seminarGradeDelta(merged);
+        status.textContent='Notes enregistrées. Une case vide ne supprime pas une note existante.';
+      }else status.textContent='Enregistrement impossible.';
     };
   });
 }
