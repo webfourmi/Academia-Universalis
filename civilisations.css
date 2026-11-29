@@ -441,3 +441,27 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 #lesson-reading[data-reading-theme="dark"] { --reading-line:#86b9aa; --reading-link:#a7e4d4; --reading-panel:#293936; }
 #lesson-reading[data-reading-theme="dark"] .au-lab-heading { --activity-accent:#86b9aa; }
 @media(max-width:480px) { #lesson-reading { padding:1rem; } .reading-controls { align-items:stretch; } .reading-controls label { flex:1 1 8rem; } }
+
+
+/* Humanisme contemporain — lot 7 : carnet et bibliothèque */
+.study-notebook { min-width:0; border-radius:16px; box-shadow:0 4px 16px #183b3810; }
+.study-notebook .notebook-cover { background:var(--au-green); color:var(--au-ivory); border-bottom:2px solid var(--au-gold); }
+.study-notebook .notebook-tabs { background:var(--au-green); scrollbar-width:thin; }
+#view .notebook-tabs button { min-height:48px; border-radius:8px 8px 0 0; background:#e4ebe7; color:var(--au-ink); }
+#view .notebook-tabs button[aria-pressed="true"] { background:var(--au-ivory); box-shadow:inset 0 3px var(--au-gold); }
+#view .notebook-tabs button:focus-visible { outline-offset:-4px; }
+.notebook-page { background:var(--au-ivory); border-inline-start:4px solid var(--au-gold); }
+.notebook-page .card { background:var(--au-white); }
+.notebook-page :is(textarea,.annotation-editor) { background:#fffefa; color:var(--au-ink); line-height:1.65; }
+.notebook-page .note-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.notebook-page input[type="search"],#library-search { width:100%; box-sizing:border-box; min-height:48px; }
+.au-library-quick { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:1rem; }
+.au-library-quick button { min-height:48px; flex:1 1 auto; background:var(--au-sage); color:var(--au-ink); }
+.au-library-quick button[aria-pressed="true"] { background:var(--au-green); color:var(--au-white); }
+#view .library-record { border-inline-start:3px solid var(--au-gold); padding:1rem; }
+#view .library-record h3 a { font-family:var(--au-serif); line-height:1.35; }
+.library-record p { overflow-wrap:anywhere; }
+.library-record select { max-width:100%; min-height:44px; }
+.library-record details { margin-top:.75rem; border-top:1px solid var(--campus-line); padding-top:.75rem; }
+.library-pages { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+.library-pages button { min-height:48px; }
