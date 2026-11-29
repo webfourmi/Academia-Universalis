@@ -136,7 +136,7 @@ function bindMigrationFlashcards(v,course,lesson){
  const answer=root.querySelector('#migration-card-answer'),filter=root.querySelector('#migration-due-only');
  const known=root.querySelector('#migration-card-known'),missed=root.querySelector('#migration-card-missed');
  const reviewAt=n=>S.reviews?.[lessonCardKey(course,lesson,n)];
- const due=n=>!reviewAt(n)||String(reviewAt(n).due??'')<=localStudyDate();
+ const due=n=>!reviewAt(n)||reviewDue(reviewAt(n));
  const indices=()=>cards.map((_,n)=>n).filter(n=>!filter.checked||due(n));
  function render(){
  const pool=indices();if(!pool.includes(i))i=pool[0]??-1;
@@ -171,7 +171,7 @@ function bindMigrationMap(v){
  const root=v.querySelector('#migration-map');if(!root)return;
  const filter=root.querySelector('#migration-time');
  filter.onchange=()=>{let n=0;root.querySelectorAll('[data-age]').forEach(el=>{const show=Number(el.dataset.age)>=Number(filter.value);el.style.display=show?'':'none';if(show&&el.matches('details'))n++;});root.querySelector('#migration-status').textContent=n+' sites affichés.';};
- root.querySelectorAll('[data-migration-pin]').forEach(pin=>{pin.style.cursor='pointer';pin.setAttribute('tabindex','0');pin.setAttribute('role','button');pin.setAttribute('aria-label','Ouvrir la notice du site '+(Number(pin.dataset.migrationPin)+1));pin.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();pin.click();}};pin.onclick=()=>{const d=root.querySelector('[data-migration-site="'+pin.dataset.migrationPin+'"]');d.open=true;d.querySelector('summary').focus();};});
+ root.querySelectorAll('[data-migration-pin]').forEach(pin=>{pin.style.cursor='pointer';pin.setAttribute('tabindex','0');pin.setAttribute('role','button');pin.setAttribute('aria-label','Ouvrir la notice du site '+(Number(pin.dataset.migrationPin)+1));pin.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();pin.onclick();}};pin.onclick=()=>{const d=root.querySelector('[data-migration-site="'+pin.dataset.migrationPin+'"]');d.open=true;d.querySelector('summary').focus();};});
 }
 
 function archaeologyInteractive(lesson){
