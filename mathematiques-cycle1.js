@@ -223,6 +223,16 @@ function showMathFoundationLesson(content,lesson) {
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
+  const seminarField=content.querySelector('#math-seminar');
+  const archive=document.createElement('section');
+  archive.className='card';
+  archive.innerHTML='<h3>Historique du séminaire</h3><label>Version <select data-stage><option value="first">Initiale</option><option value="revised">Révisée</option></select></label><label>Correction reçue <textarea data-feedback maxlength="12000"></textarea></label><button type="button" data-archive>Archiver cette version</button><p role="status"></p><div data-entries></div>';
+  seminarField.parentElement.append(archive);
+  const archiveKey=key+'-seminaire';
+  const entries=()=>Array.isArray(S.seminarArchive?.[archiveKey])?S.seminarArchive[archiveKey]:[];
+  const renderArchive=()=>{archive.querySelector('[data-entries]').innerHTML=entries().map(x=>'<details><summary>'+e(x.stage==='first'?'Initiale':'Révisée')+' · '+e(x.date.slice(0,10))+' · '+e(x.grade===null?'Non noté':String(x.grade)+'/6')+'</summary><p style="white-space:pre-wrap">'+e(x.text)+'</p><p style="white-space:pre-wrap">'+e(x.feedback)+'</p></details>').join('');};
+  archive.querySelector('[data-archive]').onclick=()=>{const stage=archive.querySelector('[data-stage]').value,text=seminarField.value,feedback=archive.querySelector('[data-feedback]').value,grade=S.seminarGrades?.[archiveKey]?.[stage]??null,status=archive.querySelector('[role="status"]');if(!text.trim()){status.textContent='Rédige une réponse avant de l’archiver.';return;}const prior=entries(),last=prior[prior.length-1];if(last&&last.stage===stage&&last.text===text&&last.feedback===feedback&&last.grade===grade){status.textContent='Cette version est déjà archivée.';return;}if(auditSave({seminarArchive:{...S.seminarArchive,[archiveKey]:[...prior,{date:new Date().toISOString(),stage,text,feedback,grade}]}})){renderArchive();status.textContent='Version archivée.';}else status.textContent='Enregistrement impossible.';};
+  renderArchive();
   const form=content.querySelector('[data-math-proof]');
   const reasoning=form.elements.reasoning;
   const status=form.querySelector('[role="status"]');
