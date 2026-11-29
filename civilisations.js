@@ -71,6 +71,7 @@ function showCourse(course) {
           <li>Recherche · 3 à 5 h. Comparer une deuxième source et préparer une réponse argumentée au séminaire.</li></ul>
       </details>
     </article>
+    ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key) : ''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -83,6 +84,16 @@ function showCourse(course) {
   v.querySelectorAll('[data-lesson]').forEach(button => {
     button.addEventListener('click', () => showLesson(course, Number(button.dataset.lesson)));
   });
+}
+
+function historyModularNavigation(key) {
+  const groups = [
+    ['Origines humaines', histoire, [0,1,2]],
+    ['Agriculture et archéologie', histoire, [3,4,5]],
+    ['Civilisations comparées', histoire, [6,7,8,9,10,11]],
+    ['Grèce et Rome', antiquite, [0,1,2,3]]
+  ];
+  return '<details class="card"><summary>Explorer librement les enseignements d’histoire</summary><p>Choisissez un thème sans ordre imposé. Les parcours chronologiques restent disponibles.</p>'+groups.map(([label,course,indices])=>'<h4>'+e(label)+'</h4><ul>'+indices.map(i=>'<li><button type="button" class="title-action" onclick="showLesson('+ (course.key==='histoire'?'histoire':'antiquite') +','+i+')">'+e(course.lessons[i].title)+'</button></li>').join('')+'</ul>').join('')+'<h4>Profondeurs de travail</h4><p>Découverte : introduction et repères. Fondements : cours et exercices. Approfondissement : dossiers et séminaires disponibles. Spécialisation : parcours de recherche à construire, non encore disponible.</p></details>';
 }
 
 function lessonProgressKey(courseKey, lessonId) {
