@@ -331,3 +331,38 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+
+/* Humanisme contemporain — lot 3 : composants et navigation */
+:root { --au-control-radius:8px; --au-focus:#17665b; --au-control-height:48px; }
+#campus-tools,#campus-shortcuts,#subject-nav { font-family:var(--au-sans); }
+#campus-tools,#campus-shortcuts { background:var(--au-green); border-color:var(--au-gold); }
+#campus-tools button,#campus-shortcuts button {
+  background:transparent; color:var(--au-white); border:1px solid transparent;
+  border-radius:var(--au-control-radius); min-height:var(--au-control-height);
+}
+#campus-tools button[aria-current]:not([aria-current="false"]),
+#campus-shortcuts button[aria-current]:not([aria-current="false"]) {
+  background:var(--au-sage); color:var(--au-green); border-color:var(--au-gold);
+}
+#campus-tools button:focus-visible,#campus-shortcuts button:focus-visible {
+  outline:2px solid #f7e5b7; outline-offset:1px;
+}
+#subject-nav button { min-height:var(--au-control-height); border-radius:var(--au-control-radius); }
+#view .title-action { text-decoration-color:#45685d; text-underline-offset:.2em; }
+#view .lesson-card .lesson-title { white-space:normal; overflow-wrap:anywhere; min-width:0; }
+#view .lesson-card { border-radius:var(--au-radius); }
+#view :is(button,input,select,textarea):not(.title-action) { border-radius:var(--au-control-radius); }
+#view :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid var(--au-focus); outline-offset:2px; }
+#lesson-reading[data-reading-theme="dark"] :is(button,a,input,select,textarea,summary):focus-visible { outline-color:#a7e4d4; }
+@media (hover:hover) {
+  #campus-tools button:hover,#campus-shortcuts button:hover { border-color:var(--au-gold); }
+}
+@media (max-width:400px) {
+  #campus-shortcuts button { font-size:.7rem; overflow-wrap:anywhere; }
+  #campus-tools { justify-content:flex-start; overflow-x:auto; }
+  #campus-tools button { flex-shrink:0; }
+}
+@media (forced-colors:active) {
+  #campus-tools button[aria-current],#campus-shortcuts button[aria-current] { outline:2px solid Highlight; }
+}
