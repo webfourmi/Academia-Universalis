@@ -137,7 +137,7 @@ const civilisations = [
   "id": "migrations-humaines",
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
-  "prerequisite": "Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
   "sections": [
     [
       "Une histoire de populations",
@@ -293,7 +293,7 @@ const civilisations = [
   "id": "mobilites",
   "title": "Chasseurs-cueilleurs et mobilités",
   "goal": "Distinguer mobilité résidentielle et logistique, interpréter trois indices archéologiques et défendre une hypothèse réfutable.",
-  "prerequisite": "Les premières migrations humaines ; distinguer observation et interprétation.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines ; distinguer observation et interprétation.",
   "overview": "<p><strong>Introduction.</strong> Des foyers, des outils et des dents d’animaux révèlent des activités accomplies en des lieux et à des moments différents. Comment reconstituer la durée d’un séjour et distinguer un camp occupé longtemps d’un site revisité ? La leçon combine les échelles de mobilité de Binford et une étude archéologique de la saison de chasse à Hayonim.</p><p>Pourquoi se déplacer, pourquoi revenir, pourquoi rester ? Étude essentielle : 40 min ; parcours universitaire : 2 h ; recherche : 4 h.</p>",
   "sections": [
     [
@@ -503,7 +503,7 @@ const civilisations = [
   "id": "neolithiques",
   "title": "Néolithiques et domestications",
   "goal": "Distinguer collecte, culture, domestication et agriculture ; comparer quatre régions ; interpréter une série archéobotanique quantitative.",
-  "prerequisite": "Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
   "overview": "<p><strong>Introduction.</strong> En passant du Proche-Orient au bas Yangzi, au Mexique et à la Nouvelle-Guinée, on change de plantes, de paysages et d’archives. Comment reconnaître une transformation des pratiques et une domestication lorsque les témoins diffèrent d’un site à l’autre ? La leçon établit des critères comparables et montre leurs limites.</p><p>Comment les pratiques humaines modifient-elles les populations vivantes ? Essentiel : 40 min ; universitaire : 2 h ; recherche : 4 h.</p>",
   "sections": [
     [
@@ -771,7 +771,7 @@ const civilisations = [
   "title": "Villages et premières sociétés agricoles",
   "revision": 1,
   "goal": "Comparer deux habitats, interpréter les indices de santé et discuter les modèles d'organisation sociale.",
-  "prerequisite": "Néolithiques et domestications.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.",
   "overview": "<p><strong>Introduction.</strong> Jéricho conserve des ouvrages collectifs et Çatalhöyük une longue succession de maisons et de sépultures. Que permettent ces vestiges de comprendre de l’habitat, de la santé et de l’organisation sociale ? On partira des traces de résidence, avant d’examiner les interprétations politiques et démographiques qu’elles peuvent soutenir.</p><p>Problématique : vivre ensemble transforme-t-il nécessairement la société ? 40 minutes / 2 heures / 4 heures.</p>",
   "sections": [
     [
@@ -951,7 +951,7 @@ const civilisations = [
   "id": "methodes-archeologiques",
   "title": "Méthodes archéologiques : de la trace à la preuve",
   "goal": "Construire une chronologie relative, interpréter une datation et distinguer observation, hypothèse et conclusion.",
-  "prerequisite": "Leçons 1 à 5.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçons 1 à 5.",
   "overview": "<p><strong>Introduction.</strong> Un charbon découvert dans une fosse fournit une mesure, mais la question de recherche peut concerner le moment où la fosse a été creusée. Comment relier l’âge d’un matériau à un événement archéologique ? On construira une chronologie relative, puis on examinera les datations et leurs limites.</p><p>Comment produire une preuve à partir d'un contexte incomplet ? 40 minutes / 2 heures / 4 heures.</p>",
   "sections": [
     [
@@ -1180,7 +1180,7 @@ const civilisations = [
   {
     id: 'uruk', campusSpaces: ['Musée'], title: 'Mésopotamie : Uruk et les premiers comptes',
     goal: 'Relier trois catégories de vestiges à des fonctions urbaines et évaluer ce que les tablettes révèlent de la société.',
-    prerequisite: 'Néolithiques et domestications.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.',
     overview: "<p><strong>Introduction.</strong> À la fin du IVe millénaire avant notre ère, Uruk concentre des habitants, des bâtiments et des activités spécialisées au sud de la Mésopotamie. Quelles traces permettent d’expliquer comment une telle ville fonctionne ? Nous partirons de l’approvisionnement et des ateliers, puis nous lirons une tablette comme le produit d’une institution.</p>",
     sections: [
       ["Reconnaître une ville","Uruk est un centre majeur du sud mésopotamien à la fin du IVe millénaire avant notre ère. Son étendue, ses ensembles monumentaux et les traces de production spécialisée invitent à penser ensemble population, organisation du travail et relations avec un arrière-pays. La combinaison des indices compte davantage qu’un seuil universel de superficie. [1] Un bâtiment monumental signale un investissement, tandis que des déchets regroupés près de fours peuvent renseigner sur la production. Pour parler d’un système urbain, posez une troisième question : comment les habitants et les activités sont-ils reliés aux autres établissements ? Enquêter sur les lieux de production ou de stockage aide à passer de la description d’un grand site à celle de son rôle régional. [1]"],
@@ -1205,7 +1205,7 @@ const civilisations = [
   {
     id: 'nil', title: 'Égypte ancienne : le Nil, la royauté et la Nubie',
     goal: 'Expliquer la formation de la royauté égyptienne en associant milieux, institutions et circulation, puis critiquer une image officielle.',
-    prerequisite: 'Mésopotamie : Uruk et les premiers comptes.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Mésopotamie : Uruk et les premiers comptes.',
     overview: "<p><strong>Introduction.</strong> La vallée du Nil relie des sites éloignés, de la Nubie au delta. Comment les milieux, les échanges et les institutions éclairent-ils l’émergence des royautés ? Deux objets, la palette de Narmer et le brûle-parfum de Qustul, permettent de comparer des images d’autorité produites dans des contextes différents.</p>",
     sections: [
       ["Un milieu aménagé","La vallée et le delta du Nil offrent des terres cultivables et un axe de déplacement. Les crues renouvelaient l’accès à l’eau et aux sédiments, avec des conséquences variables selon leur hauteur et les lieux. Les institutions déterminent une partie de la manière dont l’eau, le travail et les récoltes sont organisés. La vallée prédispose à certaines formes de circulation et laisse ouvertes plusieurs formes d’organisation. [1] À l’échelle d’une parcelle, l’accès à l’eau concerne le calendrier et les possibilités de culture. À l’échelle de la vallée, le fleuve facilite le déplacement de ressources et de personnes. Pour expliquer la formation d’un royaume, il faut encore montrer quelles communautés coordonnent ces flux et quelles preuves attestent la portée de leur pouvoir. [1]"],
@@ -1232,7 +1232,7 @@ const civilisations = [
   {
     id: 'indus', title: 'Indus : villes et pouvoirs sans textes déchiffrés',
     goal: 'Défendre deux modèles d’organisation urbaine compatibles avec les vestiges et préciser leurs limites.',
-    prerequisite: 'Mésopotamie et Égypte ancienne.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Mésopotamie et Égypte ancienne.',
     overview: "<p><strong>Introduction.</strong> Harappa et Mohenjo-Daro appartiennent à un réseau urbain étendu. Les briques, drains et sceaux y renseignent des pratiques communes, alors que les signes restent sans lecture consensuelle. Comment tester différents modèles de coordination à partir de ces traces ?</p>",
     sections: [
       ["Une urbanisation distribuée","La phase urbaine harappéenne, approximativement de 2600 à 1900 avant notre ère, associe des centres de tailles différentes dans une région couvrant des parties du Pakistan et de l’Inde actuels. Harappa et Mohenjo-Daro fournissent deux exemples. Les plans et infrastructures observés à un endroit demandent une comparaison avant d’être généralisés. [1, 2] La phase urbaine sert de repère chronologique pour comparer des ensembles contemporains. Elle n’implique pas que chaque ville se développe de la même façon. Un quartier fouillé documente des activités locales. Pour caractériser la ville ou un réseau plus large, comparez plusieurs ensembles datés, ainsi que la distribution des infrastructures."],
@@ -1256,7 +1256,7 @@ const civilisations = [
   {
     id: 'chine', title: 'Chine ancienne : du riz aux archives des Shang',
     goal: 'Placer les indices de culture du riz et les archives divinatoires à leurs échelles respectives, puis critiquer une source de cour.',
-    prerequisite: 'Néolithiques et domestications, Mésopotamie.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications, Mésopotamie.',
     overview: "<p><strong>Introduction.</strong> Les restes végétaux du bas Yangzi et les archives divinatoires d’Anyang se rapportent à des lieux, des périodes et des milieux sociaux différents. Comment comparer ce que ces deux dossiers permettent de savoir sur des pratiques agricoles et sur les décisions d’une cour ?</p>",
     sections: [
       ["Des mondes régionaux","Le bas Yangzi et le bassin du fleuve Jaune correspondent à des zones écologiques différentes. Les trajectoires agricoles y incluent, selon les sites et les périodes, riz et millets. Parler de plusieurs trajectoires aide à éviter de transformer les résultats obtenus sur un site en histoire uniforme de la Chine ancienne. [1, 2] Une plante attestée sur un site donne un point de départ pour l’histoire de son usage. Les comparaisons deviennent plus robustes lorsque les sites sont datés et que les méthodes de prélèvement sont connues. Pour discuter riz et millets, examinez la variation des assemblages plutôt que de tracer une frontière agricole immuable. [1, 2]"],
@@ -1282,7 +1282,7 @@ const civilisations = [
   {
     id: 'ameriques', title: 'Amériques : Caral et Teotihuacan',
     goal: 'Comparer deux formes d’urbanisation en respectant la séparation des périodes et des régions.',
-    prerequisite: 'Uruk et Indus.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Uruk et Indus.',
     overview: "<p><strong>Introduction.</strong> Entre la côte du Pérou et le bassin de Mexico, le rapprochement entre Caral et Teotihuacan doit traverser une grande distance et plusieurs millénaires. Comment comparer l’organisation de chantiers et d’habitats sans effacer les contextes qui donnent un sens à chaque indice ?</p>",
     sections: [
       ["Deux contextes éloignés","Caral se situe dans la vallée de Supe, sur la côte centrale du Pérou. Teotihuacan est implantée dans le bassin de Mexico. Plus de deux millénaires séparent les principales dates anciennes publiées pour Caral et le développement urbain de Teotihuacan. La comparaison porte sur les mécanismes de coordination et sur les traces disponibles. Elle ne demande pas de supposer un contact entre les deux sociétés. [1, 2, 3] Situez d’abord les deux cas sur deux axes. Dans l’espace, Caral appartient à la vallée côtière de Supe et Teotihuacan au bassin de Mexico. Dans le temps, les datations de Caral étudiées ici se rapportent aux IIIe et début du IIe millénaires avant notre ère, tandis que l’étude résidentielle de Clayton porte sur la Teotihuacan de l’époque classique. On compare donc des mécanismes documentés localement et à des moments distincts. [1, 3]"],
@@ -1307,7 +1307,7 @@ const civilisations = [
   {
     id: 'comparaison', title: 'Comparer les civilisations et débattre du progrès',
     goal: 'Soutenir une thèse comparative avec trois terrains, un contre-exemple et deux limites documentaires.',
-    prerequisite: 'Les sept leçons précédentes.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Les sept leçons précédentes.',
     overview: "<p><strong>Introduction.</strong> Uruk, l’Indus, Caral et Djenné-Djeno réunissent des indices de coordination, mais ceux-ci ne décrivent ni les mêmes institutions ni les mêmes conséquences sociales. Comment vérifier une affirmation sur les effets de l’urbanisation sans convertir la diversité des trajectoires en classement général ?</p>",
     sections: [
       ["Définir les propriétés comparées","« Civilisation » peut désigner un ensemble historique ou agréger des traits très différents. Pour argumenter, choisissez des propriétés observables, par exemple la densité de l’habitat, la spécialisation du travail et la manière de conserver des informations. Les trois peuvent évoluer selon des rythmes différents. L’unité de comparaison doit être précisée. Un quartier, une ville et un État n’ont pas les mêmes frontières. [1] Formulez une question comparable avant de choisir vos cas. Pour étudier l’entretien, par exemple, choisissez une installation identifiable, une durée et l’échelle à laquelle des réparations sont visibles. Pour étudier l’accès, précisez à quelles personnes et à quels biens vous faites référence. La construction d’un bâtiment et l’accès de plusieurs groupes à ses services sont deux indicateurs différents."],
