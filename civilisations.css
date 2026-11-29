@@ -306,3 +306,28 @@ main { max-width: 1080px; }
 }
 .notebook-page .card { background: #fffdf5; }
 .notebook-page textarea { background: #fffcf1; }
+
+
+/* Humanisme contemporain — fondations, lot 2 */
+:root {
+  --au-green: #183b38; --au-ivory: #f7f4ec; --au-gold: #b39860;
+  --au-ink: #233b36; --au-sage: #e4ebe7; --au-white: #ffffff;
+  --au-night: #172723; --au-night-ink: #e4ebe7;
+  --au-serif: "Source Serif 4", Georgia, serif;
+  --au-sans: Inter, system-ui, sans-serif;
+  --au-radius: 12px;
+  --campus-ink: var(--au-ink); --campus-paper: var(--au-ivory);
+}
+body { background: var(--au-ivory); color: var(--au-ink); font-family: var(--au-sans); }
+h1,h2,h3,h4 { font-family: var(--au-serif); }
+.campus-brand { background: var(--au-green); color: #f7f4ec; border-bottom: 3px solid var(--au-gold); }
+.card { border-radius: var(--au-radius); }
+#campus-tools,#campus-shortcuts { background: var(--au-ivory); }
+#lesson-reading { font-family: var(--au-serif); line-height: 1.65; }
+#lesson-reading :is(button,input,select,textarea,.reading-controls) { font-family: var(--au-sans); }
+#lesson-reading[data-reading-theme="light"] { background: var(--au-white); color: var(--au-ink); }
+#lesson-reading[data-reading-theme="sepia"] { background: var(--au-ivory); color: var(--au-ink); --reading-panel: var(--au-sage); --reading-ink: var(--au-ink); --reading-link: #17665b; --reading-line: #45685d; }
+#lesson-reading[data-reading-theme="dark"] { background: var(--au-night); color: var(--au-night-ink); --reading-ink: var(--au-night-ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
