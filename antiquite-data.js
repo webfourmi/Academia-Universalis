@@ -6,7 +6,7 @@ const antiquite = {
     {
       id: 'athenes', campusSpaces: ['Amphithéâtre'], title: 'Athènes · Délibérer dans une cité inégalitaire',
       goal: 'Distinguer les institutions démocratiques et les conditions d’accès à la citoyenneté au Ve siècle avant notre ère.',
-      prerequisite: 'Savoir distinguer une institution, une pratique et sa représentation dans une source.',
+      prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Savoir distinguer une institution, une pratique et sa représentation dans une source.',
       overview: "<p><strong>Introduction.</strong> Au Ve siècle avant notre ère, les Athéniens donnent à des citoyens le pouvoir de décider directement. Comment ce pouvoir se répartit-il entre institutions et qui peut l’exercer ? L’oraison rapportée par Thucydide permet de comparer l’idéal proclamé avec les règles de participation.</p>",
       sections: [
         ["La cité et son territoire","La polis réunit une communauté politique, un espace urbain et un territoire. Dans le cas d’Athènes, il faut penser ensemble la ville, le port du Pirée et les communautés de l’Attique. La participation politique, les ressources maritimes et les dépendances économiques se déploient à des échelles distinctes. [1] L’Attique est plus vaste que la ville d’Athènes. Situez l’Agora, lieu d’activités publiques et d’échanges, la Pnyx, où se tient l’Assemblée, et le Pirée, le port. Cette distinction aide à poser deux questions différentes : qui vit et travaille dans la cité, et qui prend part à ses décisions ? [1]"],
@@ -27,7 +27,7 @@ const antiquite = {
     {
       id: 'empire-athenien', title: 'La mer Égée · D’une alliance à un empire',
       goal: 'Expliquer par quels mécanismes une coopération militaire peut devenir une relation de domination.',
-      prerequisite: 'Athènes · Délibérer dans une cité inégalitaire.',
+      prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Athènes · Délibérer dans une cité inégalitaire.',
       overview: "<p><strong>Introduction.</strong> Une alliance peut mutualiser des ressources tout en distribuant inégalement le commandement. Comment repérer le moment où le choix de contribuer devient une obligation imposée ? La transformation de la ligue de Délos fournit un cas pour examiner contributions, contraintes et autonomie.</p>",
       sections: [
         ["Une alliance après les guerres médiques","La ligue de Délos se forme vers 478–477 avant notre ère. Les alliés contribuent à la lutte contre la puissance perse par des navires ou par des versements. Il faut distinguer le but commun de l’alliance et la capacité de chacun à modifier sa contribution ou à se retirer. [1] Commencez par distinguer objectif, contribution et commandement. Une cité peut partager le but militaire de la coalition tout en conservant ses propres équipages ou en laissant Athènes conduire les opérations. Pour discuter sa liberté de décision, recherchez qui fixe les obligations et si celles-ci peuvent être renégociées. [1]"],
@@ -48,7 +48,7 @@ const antiquite = {
     {
       id: 'republique-romaine', title: 'République romaine · Citoyenneté, compétition et conquête',
       goal: 'Décrire les pouvoirs de trois institutions et relier une conséquence de l’expansion à la compétition politique.',
-      prerequisite: 'Savoir lire une carte et se repérer aux IIIe et Ier siècles avant notre ère.',
+      prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Savoir lire une carte et se repérer aux IIIe et Ier siècles avant notre ère.',
       overview: "<p><strong>Introduction.</strong> À Rome, le pouvoir se distribue entre magistrats, Sénat et assemblées, puis s’exerce sur des territoires de plus en plus vastes. Comment l’expansion change-t-elle la compétition à l’intérieur de la République ? Le cours distingue les mécanismes du vote et du commandement avant d’examiner le cas de Pompée.</p>",
       sections: [
         ["Une pluralité d’institutions","La République s’organise autour des magistratures, du Sénat et de plusieurs assemblées. Les consuls exercent notamment le commandement militaire. Le Sénat pèse sur la continuité diplomatique et financière. Les assemblées élisent et votent selon des règles variables. L’influence des citoyens dépend des modalités du vote autant que de l’existence d’une assemblée. [1] Dans les comices centuriates, les citoyens sont répartis en centuries et le résultat se détermine par groupes de vote. La répartition et l’ordre de vote favorisent les groupes les mieux dotés ; les modalités ont évolué au cours de la République et ne doivent pas être supposées identiques à toutes les périodes. Dans les comices tributes, les citoyens votent par tribu. Comparez avec l’Assemblée athénienne du premier cours : à Rome, pour comprendre la portée du suffrage, il faut demander à la fois qui peut voter et comment les votes individuels se transforment en voix collectives. [1]"],
@@ -69,7 +69,7 @@ const antiquite = {
     {
       id: 'auguste', title: 'Auguste · Justifier un pouvoir nouveau',
       goal: 'Confronter les affirmations d’une inscription aux institutions du principat et formuler une comparaison argumentée.',
-      prerequisite: 'République romaine · Citoyenneté, compétition et conquête.',
+      prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : République romaine · Citoyenneté, compétition et conquête.',
       overview: "<p><strong>Introduction.</strong> Après les guerres civiles, Octavien présente son pouvoir comme le retour à un ordre partagé entre le Sénat et le peuple. Comment apprécier la continuité revendiquée à la lumière du commandement effectif ? Le cours prépare une comparaison entre cette présentation et l’éloge de la cité athénienne.</p>",
       sections: [
         ["Des guerres civiles au règlement de 27","Après Actium en 31 et la défaite d’Antoine et Cléopâtre, Octavien domine le monde romain. En 27 avant notre ère, il reçoit le titre d’Auguste. Les arrangements institutionnels se mettent en place dans la durée. Examinez séparément les titres, les compétences et les ressources militaires. [1] Repères : victoire d’Actium en 31, conquête de l’Égypte en 30, titre d’Auguste en 27 avant notre ère. Le règlement de 27 confie à Auguste un commandement sur des provinces où se concentre une grande part des armées. Des ajustements ultérieurs, notamment en 23, remodèlent l’exercice de ses pouvoirs. Pour étudier la transition, séparez l’honneur décerné, la durée du commandement et les forces placées sous son autorité. [1]"],
