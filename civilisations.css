@@ -366,3 +366,25 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 @media (forced-colors:active) {
   #campus-tools button[aria-current],#campus-shortcuts button[aria-current] { outline:2px solid Highlight; }
 }
+
+
+/* Humanisme contemporain — lot 4 : bureau étudiant */
+.au-desk-heading { margin-block:1rem 1.25rem; }
+.au-desk-heading h2 { margin:0; font-size:clamp(1.65rem,4vw,2.25rem); white-space:normal; }
+.au-desk-heading p { margin:.25rem 0; }
+.au-desk-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+.au-desk-main,.au-desk-side { min-width:0; display:grid; align-content:start; gap:.75rem; }
+.au-desk-grid .card { margin:0; min-width:0; }
+.au-desk .next-session { background:var(--au-green); color:var(--au-white); border-color:var(--au-green); padding:clamp(1rem,3vw,1.75rem); }
+.au-desk .next-session :is(h3,p,small,.title-action) { color:var(--au-white); white-space:normal; overflow-wrap:anywhere; }
+.au-desk .next-session .session-label { color:#e5d3ab; }
+#view .au-desk .next-session .title-action:hover { color:#e5d3ab; }
+#view .au-desk .next-session :focus-visible { outline-color:#e5d3ab; }
+.au-desk .next-session progress { accent-color:#d8c394; }
+.au-desk #desk-time { display:grid; gap:.5rem; }
+.au-desk #desk-time input { width:100%; min-width:0; box-sizing:border-box; }
+.au-desk #desk-time [role=status]:empty { display:none; }
+.au-desk-links { margin-block:1rem; }
+.au-desk-links-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.au-desk-links-grid button { min-height:48px; background:var(--au-sage); color:var(--au-green); white-space:normal; overflow-wrap:anywhere; text-align:start; }
+@media(min-width:850px) { .au-desk-grid { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); } .au-desk-links-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
