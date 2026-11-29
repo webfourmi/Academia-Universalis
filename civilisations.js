@@ -71,7 +71,7 @@ function showCourse(course) {
           <li>Recherche · 3 à 5 h. Comparer une deuxième source et préparer une réponse argumentée au séminaire.</li></ul>
       </details>
     </article>
-    ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key) : ''}
+    ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -84,6 +84,15 @@ function showCourse(course) {
   v.querySelectorAll('[data-lesson]').forEach(button => {
     button.addEventListener('click', () => showLesson(course, Number(button.dataset.lesson)));
   });
+}
+
+function historyDepthCatalog(){
+ const courses=[histoire,antiquite];
+ const available=courses.flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index})));
+ const button=(course,index,section,label)=>'<p><button type="button" class="title-action" onclick="spaceLesson(\''+course.key+'\',\''+course.lessons[index].id+'\',\''+section+'\')">'+e(label)+'</button></p>';
+ const advanced=available.filter(({course,lesson})=>course.key==='histoire'&&historySeminars[lesson.id]&&lesson.sources?.[historySeminars[lesson.id].source]);
+ const themes=['Paléoanthropologie et paléogénétique','Archéologie et méthodes de datation','Origines de l’agriculture','Urbanisation et États comparés','Institutions et pouvoirs antiques'];
+ return '<details class="card"><summary>Approfondissements disponibles</summary><p>Choisissez librement un travail universitaire, sans prérequis obligatoire.</p><h4>Séminaires approfondis ('+advanced.length+')</h4>'+advanced.map(({course,lesson,index})=>button(course,index,'lesson-history-seminar',historySeminars[lesson.id].title)).join('')+'<h4>Lecture critique des sources</h4>'+available.filter(({lesson})=>historyCriticalDocumentItems(lesson).length).map(({course,lesson,index})=>button(course,index,'history-critical-documents',lesson.title)).join('')+'</details><details class="card"><summary>Horizons de spécialisation · à construire</summary><p>Thèmes proposés pour de futurs modules, non disponibles comme cours. Leur rédaction et leur validation scientifique restent nécessaires.</p><ul>'+themes.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul></details>';
 }
 
 function historyModularNavigation(key) {
