@@ -119,17 +119,36 @@ function lessonCardKey(course,lesson,i){return lesson.id==='migrations-humaines'
 function builtinStudyCards(){return allStudyCourses().flatMap(course=>course.lessons.flatMap(lesson=>lessonCardDefinitions(lesson).map(([question,answer],i)=>({question,answer,key:lessonCardKey(course,lesson,i)}))));}
 function migrationFlashcards(lesson){
  const cards=lessonCardDefinitions(lesson);if(!cards.length)return '';
- return '<section class="card" id="migration-flashcards"><h3>Flashcards · rappel actif</h3><p>Formulez votre réponse avant de retourner la carte.</p><p id="migration-card-count" role="status"></p><h4 id="migration-card-question"></h4><details id="migration-card-answer"><summary>Retourner la carte</summary><p></p></details><p id="migration-card-level"></p><div><button type="button" id="migration-card-missed">À revoir</button> <button type="button" id="migration-card-known">Retrouvé sans aide</button></div><div><button type="button" id="migration-card-prev">Précédente</button> <button type="button" id="migration-card-next">Suivante</button></div><script type="application/json" id="migration-card-data">'+JSON.stringify(cards)+'</script></section>';
+ return '<section class="card" id="migration-flashcards"><h3>Flashcards · rappel actif</h3><p>Formulez votre réponse avant de retourner la carte.</p><label><input type="checkbox" id="migration-due-only"> Réviser uniquement les cartes dues ou nouvelles</label><p id="migration-due-count"></p><p id="migration-card-count" role="status"></p><h4 id="migration-card-question"></h4><details id="migration-card-answer"><summary>Retourner la carte</summary><p></p></details><p id="migration-card-level"></p><div><button type="button" id="migration-card-missed">À revoir</button> <button type="button" id="migration-card-known">Retrouvé sans aide</button></div><div><button type="button" id="migration-card-prev">Précédente</button> <button type="button" id="migration-card-next">Suivante</button></div><script type="application/json" id="migration-card-data">'+JSON.stringify(cards)+'</script></section>';
 }
 function bindMigrationFlashcards(v,course,lesson){
  const root=v.querySelector('#migration-flashcards');if(!root)return;
  const cards=JSON.parse(root.querySelector('#migration-card-data').textContent);let i=0;
- const answer=root.querySelector('#migration-card-answer');
- function render(){root.querySelector('#migration-card-count').textContent=(i+1)+' / '+cards.length;root.querySelector('#migration-card-question').textContent=cards[i][0];answer.querySelector('p').textContent=cards[i][1];answer.open=false;const review=S.reviews?.[lessonCardKey(course,lesson,i)];root.querySelector('#migration-card-level').textContent=review?'Niveau '+(review.step+1)+'/5 · prochain rappel '+reviewDate(review):'Non évaluée';root.querySelector('#migration-card-known').disabled=true;root.querySelector('#migration-card-missed').disabled=true;}
- answer.ontoggle=()=>{root.querySelector('#migration-card-known').disabled=!answer.open;root.querySelector('#migration-card-missed').disabled=!answer.open;};
- for(const [id,correct] of [['migration-card-known',true],['migration-card-missed',false]])root.querySelector('#'+id).onclick=()=>{if(!answer.open)return;S.reviews??={};const key=lessonCardKey(course,lesson,i);S.reviews[key]=nextMemoryReview(S.reviews[key],correct,localStudyDate());save();i=(i+1)%cards.length;render();};
- root.querySelector('#migration-card-prev').onclick=()=>{i=(i+cards.length-1)%cards.length;render();};
- root.querySelector('#migration-card-next').onclick=()=>{i=(i+1)%cards.length;render();};render();
+ const answer=root.querySelector('#migration-card-answer'),filter=root.querySelector('#migration-due-only');
+ const known=root.querySelector('#migration-card-known'),missed=root.querySelector('#migration-card-missed');
+ const reviewAt=n=>S.reviews?.[lessonCardKey(course,lesson,n)];
+ const due=n=>!reviewAt(n)||String(reviewAt(n).due??'')<=localStudyDate();
+ const indices=()=>cards.map((_,n)=>n).filter(n=>!filter.checked||due(n));
+ function render(){
+ const pool=indices();if(!pool.includes(i))i=pool[0]??-1;
+ root.querySelector('#migration-due-count').textContent=cards.filter((_,n)=>due(n)).length+' cartes dues ou nouvelles sur '+cards.length;
+ root.querySelector('#migration-card-count').textContent=pool.length?(pool.indexOf(i)+1)+' / '+pool.length:'Aucune carte à réviser dans cette sélection.';
+ root.querySelector('#migration-card-question').textContent=i<0?'':cards[i][0];
+ answer.querySelector('p').textContent=i<0?'':cards[i][1];answer.open=false;answer.hidden=i<0;
+ const review=i<0?null:reviewAt(i);root.querySelector('#migration-card-level').textContent=i<0?'':review?'Niveau '+(review.step+1)+'/5 · prochain rappel '+reviewDate(review):'Non évaluée';
+ known.disabled=missed.disabled=true;
+ }
+ answer.ontoggle=()=>{known.disabled=missed.disabled=i<0||!answer.open;};
+ for(const [button,correct] of [[known,true],[missed,false]])button.onclick=()=>{
+ if(i<0||!answer.open)return;
+ const key=lessonCardKey(course,lesson,i),reviews={...S.reviews,[key]:nextMemoryReview(reviewAt(i),correct,localStudyDate())};
+ if(!auditSave({reviews}))return;
+ const pool=indices();i=pool.find(n=>n>i)??pool[0]??-1;render();
+ };
+ function move(delta){const pool=indices();if(pool.length){i=pool[(pool.indexOf(i)+delta+pool.length)%pool.length];render();}}
+ root.querySelector('#migration-card-prev').onclick=()=>move(-1);
+ root.querySelector('#migration-card-next').onclick=()=>move(1);
+ filter.onchange=render;render();
 }
 
 function migrationMap(lesson){
