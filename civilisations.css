@@ -388,3 +388,31 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 .au-desk-links-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
 .au-desk-links-grid button { min-height:48px; background:var(--au-sage); color:var(--au-green); white-space:normal; overflow-wrap:anywhere; text-align:start; }
 @media(min-width:850px) { .au-desk-grid { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); } .au-desk-links-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+
+/* Humanisme contemporain — lot 5 : campus et enseignements */
+.au-campus-intro { color:var(--campus-muted); max-width:65ch; }
+.au-campus-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; }
+.au-campus-space { --space-accent:var(--au-green); border-inline-start:4px solid var(--space-accent); padding:1rem; min-width:0; }
+.au-campus-space[data-accent="seminar"] { --space-accent:#51415f; }
+.au-campus-space[data-accent="lab"] { --space-accent:#24565c; }
+.au-campus-space[data-accent="workshop"] { --space-accent:#875c43; }
+.au-campus-space[data-accent="museum"] { --space-accent:#79633d; }
+#view .au-campus-space h3 .title-action { color:var(--space-accent); white-space:normal; overflow-wrap:anywhere; }
+.au-campus-space p { margin:.4rem 0 0; color:var(--campus-muted); }
+.au-campus-activities details { border-top:1px solid var(--campus-line); padding:.75rem 0; }
+.au-campus-activities summary { cursor:pointer; font-weight:600; }
+.au-campus-activities li { margin-block:.35rem; }
+.au-campus-activities .title-action { white-space:normal; overflow-wrap:anywhere; }
+.subject-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:.8rem; }
+#view .subject-card { background:var(--au-white); padding:1rem; border-inline-start:3px solid var(--au-gold); min-width:0; }
+.subject-heading { flex-wrap:wrap; white-space:normal; }
+.subject-heading h3,.subject-heading span { overflow:visible; text-overflow:clip; }
+#view .subject-heading .title-action { white-space:normal; overflow-wrap:anywhere; }
+.subject-action { min-height:48px; }
+.year-choice { border-radius:var(--au-radius); min-height:48px; }
+#view .lesson-card { padding:.75rem 1rem; background:var(--au-white); }
+#view .lesson-name { white-space:normal; overflow-wrap:anywhere; overflow:visible; text-overflow:clip; min-width:0; }
+#view .lesson-title { min-height:48px; }
+.lesson-status { color:#45685d; }
+.lesson-updated { color:#65547d; }
