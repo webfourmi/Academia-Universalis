@@ -165,7 +165,7 @@ const civilisations = [
     ],
     [
       "Méthodes et limites",
-      "La stratigraphie ordonne les dépôts ; le paléomagnétisme rapproche des inversions du champ terrestre de chronologies calibrées ; la luminescence mesure le temps depuis la dernière exposition à la lumière des grains étudiés. Le radiocarbone date du carbone organique et dépend de sa provenance. La génétique peut renseigner des parentés et des mélanges, mais non restituer seule un itinéraire exact. Application à la carte du cours : notez pour chacun des quatre points le nom, la date ou la plage, la nature de la preuve et une limite. Une légende doit préciser que les contours sont schématiques. Sans donnée reliant des points, évitez les flèches de déplacement. Pour comparer deux sites, exprimez leurs dates dans la même unité et précisez quels événements elles représentent."
+      "La stratigraphie ordonne les dépôts ; le paléomagnétisme rapproche des inversions du champ terrestre de chronologies calibrées ; la luminescence stimulée optiquement (OSL) estime le temps écoulé depuis la dernière remise à zéro suffisante du signal par la lumière ; la thermoluminescence peut dater une chauffe. Le radiocarbone date du carbone organique et dépend de sa provenance. La génétique peut renseigner des parentés et des mélanges, mais non restituer seule un itinéraire exact. Application à la carte du cours : notez pour chacun des quatre points le nom, la date ou la plage, la nature de la preuve et une limite. Une légende doit préciser que les contours sont schématiques. Sans donnée reliant des points, évitez les flèches de déplacement. Pour comparer deux sites, exprimez leurs dates dans la même unité et précisez quels événements elles représentent."
     ],
     [
       "Glossaire",
@@ -220,7 +220,7 @@ const civilisations = [
     "Une occupation est une preuve locale, non une généalogie ni un itinéraire."
   ],
   "seminar": "500–700 mots : les dispersions humaines exigeaient-elles des innovations anatomiques ou techniques particulières ? Mobiliser Dmanisi et deux autres sites. Barème /20 : données 6, méthodes 5, critique 5, argumentation 4. Corrigé indicatif : Dmanisi contredit la nécessité d'un gros cerveau ; le Sahul pose la question des traversées ; White Sands montre la valeur des datations indépendantes. Éviter les conclusions causales sans preuve.",
-  "review": "J+2 : distinguer Homo et Sapiens, Ma et ka. J+7 : restituer les quatre sites et leurs preuves. J+30 : expliquer le débat de Misliya et l'effet réservoir. Flashcards : D4500 → 546 cm³ ; Sahul → Australie et Nouvelle-Guinée ; OSL → dernière exposition lumineuse ; présence → pas filiation ; White Sands → empreintes ; Misliya → âge discuté.",
+  "review": "J+2 : distinguer Homo et Sapiens, Ma et ka. J+7 : restituer les quatre sites et leurs preuves. J+30 : expliquer le débat de Misliya et l'effet réservoir. Flashcards : D4500 → 546 cm³ ; Sahul → Australie et Nouvelle-Guinée ; OSL → dernière remise à zéro suffisante du signal par la lumière ; présence → pas filiation ; White Sands → empreintes ; Misliya → âge discuté.",
   "sources": [
     [
       "Ferring et al.",
@@ -318,7 +318,7 @@ const civilisations = [
     ],
     [
       "Comparer les preuves",
-      "Un mur renseigne sur l’investissement ; une pierre distante sur la circulation ; une dent sur un événement biologique. Aucun indice isolé ne démontre à lui seul un calendrier résidentiel. Les couches remaniées et les dépôts mêlés peuvent produire une fausse impression de continuité. Exemple fictif : sur dix dents provenant d’un même dépôt, quatre sont attribuées à l’automne. La proportion est 4 ÷ 10 × 100, soit 40 % des dents étudiées. Ce résultat décrit l’échantillon. Si l’on ajoute des dents d’une autre couche, le total peut agréger deux occupations. Pour départager fréquentation longue et visites séparées, comparez les couches et recherchez des indices saisonniers indépendants."
+      "Un mur renseigne sur l’investissement ; une pierre distante sur la circulation ; une dent sur un événement biologique. Aucun indice isolé ne démontre à lui seul un calendrier résidentiel. Les couches remaniées et les dépôts mêlés peuvent produire une fausse impression de continuité. Exemple fictif : sur dix dents provenant d’un même dépôt, quatre sont attribuées à l’automne. La proportion est 4 ÷ 10 × 100, soit 40 % des dents étudiées, et non nécessairement 40 % des animaux : plusieurs dents peuvent provenir du même individu. Ce résultat décrit l’échantillon. Si l’on ajoute des dents d’une autre couche, le total peut agréger deux occupations. Pour départager fréquentation longue et visites séparées, comparez les couches et recherchez des indices saisonniers indépendants."
     ],
     [
       "Réseaux sociaux et ethnographie",
@@ -369,7 +369,7 @@ const civilisations = [
   ],
   "dossier": "Document authentique : Lieberman [2], figure 1 (carte des sites) et illustrations de la méthode dentaire dans l’article original, accessible sur Persée. Observer les documents dans leur contexte ; aucune reproduction locale sans licence vérifiée. Question : que mesure la dent directement ? Corrigé : un signal biologique servant à estimer une saison, non la durée de présence humaine. Comparer ensuite le résumé et les figures de Migliano [3], accessibles selon les droits de l’éditeur. Pour l’activité obligatoire, retenez la chaîne expliquée dans le cours : dépôt de cément → indice de saison de mort → hypothèse de chasse → scénario d’occupation à vérifier. Les mesures du laboratoire sont fictives.",
   "activity": "Laboratoire sur données fictives : une couche A contient 8 dents attribuées à l’automne ; une couche B, indépendante, contient 6 dents attribuées au printemps. Les deux couches comportent des traces de foyer. 1. Calculer la proportion automnale de l’ensemble. 2. Proposer deux scénarios. 3. Identifier une preuve complémentaire et un biais. 4. Expliquer pourquoi le regroupement des couches est risqué.",
-  "correction": "1. 8/14 = 57,1 %. 2. Résidence prolongée avec activités variables, ou visites distinctes en automne et au printemps. 3. Chercher plusieurs séries saisonnières dans un contexte stratigraphique fin ; contrôler le remaniement et la conservation différentielle. 4. Le total efface la séparation des événements. Ces nombres sont inventés pour l’exercice et ne proviennent pas de Hayonim.",
+  "correction": "1. 8/14 = 57,1 %. 2. Résidence prolongée avec activités variables, ou visites distinctes en automne et au printemps. 3. Chercher plusieurs séries saisonnières dans un contexte stratigraphique fin ; contrôler le remaniement et la conservation différentielle. 4. Le total efface la séparation des événements. Il décrit les dents échantillonnées, non la proportion des animaux chassés ni la durée des séjours. Ces nombres sont inventés pour l’exercice et ne proviennent pas de Hayonim.",
   "quiz": [
     "Quel résultat permet le mieux de discuter la saison de chasse ?",
     [
@@ -512,7 +512,7 @@ const civilisations = [
     ],
     [
       "Quatre concepts",
-      "Collecter consiste à prélever des ressources ; cultiver implique de favoriser la croissance des plantes ; domestiquer implique une transformation héréditaire de populations sous influence humaine ; une économie agricole repose principalement sur la production cultivée. Une plante cultivée peut encore présenter des caractères sauvages. [1] Exemple de raisonnement : une graine dans un foyer atteste qu’une plante est parvenue jusqu’au site. Une préparation répétée du sol peut étayer une hypothèse de culture. Une série de caractères héréditaires devenant plus fréquents apporte un autre type de preuve, utile pour discuter la domestication. La place de ces plantes dans l’alimentation exige des données supplémentaires. [1]"
+      "Collecter consiste à prélever des ressources ; cultiver implique de favoriser la croissance des plantes ; domestiquer implique une transformation héréditaire de populations sous influence humaine ; une économie agricole repose principalement sur la production de ressources végétales cultivées et/ou animales élevées. Une plante cultivée peut encore présenter des caractères sauvages. [1] Exemple de raisonnement : une graine dans un foyer atteste qu’une plante est parvenue jusqu’au site. Une préparation répétée du sol peut étayer une hypothèse de culture. Une série de caractères héréditaires devenant plus fréquents apporte un autre type de preuve, utile pour discuter la domestication. La place de ces plantes dans l’alimentation exige des données supplémentaires. [1]"
     ],
     [
       "Sélection et transmission",
@@ -524,7 +524,7 @@ const civilisations = [
     ],
     [
       "Chine : Tianluoshan",
-      "Dans le Zhejiang, Fuller et ses collègues comparent des bases d'épillets de riz. Entre environ 6 900 et 6 600 ans avant le présent, le caractère de rétention des grains devient plus fréquent : 27 % puis 39 %. La part des restes de riz parmi les restes végétaux passe de 8 % à 24 %. Ces deux indicateurs ne mesurent pas la même chose. [2] Exemple résolu sur des chiffres fictifs : un caractère passe de 20 % à 30 %. L’écart est 30 − 20 = 10 points de pourcentage. La hausse relative, rapportée à la valeur de départ, vaut 10 ÷ 20 × 100 = 50 %. À Tianluoshan, calculez séparément ces deux grandeurs pour les deux indicateurs. Le nombre de restes dépend aussi de leur conservation, du prélèvement et du traitement des plantes. Il ne mesure donc pas directement leur apport calorique. [2]"
+      "Dans le Zhejiang, Fuller et ses collègues comparent des bases d'épillets de riz. Entre environ 6 900 et 6 600 ans avant le présent, le caractère de rétention des grains devient plus fréquent : 27 % puis 39 %. La part des restes de riz parmi les restes végétaux passe de 8 % à 24 %. Ces deux indicateurs ne mesurent pas la même chose. [2] Exemple résolu sur des chiffres fictifs : un caractère passe de 20 % à 30 %. L’écart est 30 − 20 = 10 points de pourcentage. La hausse relative, rapportée à la valeur de départ, vaut 10 ÷ 20 × 100 = 50 %. À Tianluoshan, calculez séparément ces deux grandeurs pour les deux indicateurs. Le nombre de restes dépend aussi de leur conservation, du prélèvement et du traitement des plantes. Il ne mesure donc pas directement leur apport calorique. Une hausse de fréquence des caractères de domestication ne permet pas non plus de dater précisément le début de la domestication. [2]"
     ],
     [
       "Mexique : Xihuatoxtla",
