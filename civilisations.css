@@ -465,3 +465,21 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 .library-record details { margin-top:.75rem; border-top:1px solid var(--campus-line); padding-top:.75rem; }
 .library-pages { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
 .library-pages button { min-height:48px; }
+
+
+/* Humanisme contemporain — lot 8 : suivi et planning */
+.au-progress-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:.75rem; margin-block:1rem; }
+.au-progress-summary .card { margin:0; border-inline-start:4px solid var(--au-gold); min-width:0; }
+.au-progress-summary h3 { white-space:normal; font-size:1rem; }
+.au-progress-summary strong { font-family:var(--au-serif); font-size:1.6rem; color:var(--au-green); overflow-wrap:anywhere; }
+.au-progress-summary p { font-size:.85rem; }
+.planning-days { grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr)); gap:.65rem; }
+.planning-days input,.planning-priority select,.planning-break input { min-height:48px; }
+.planning-agenda li { background:var(--au-white); border-inline-start:3px solid var(--au-gold); }
+.planning-agenda li > div { flex-wrap:wrap; }
+#view progress { max-width:100%; accent-color:var(--au-green); }
+#quick-review { border-inline-start:4px solid var(--au-gold); }
+#quick-review fieldset { min-width:0; }
+#quick-review .quiz-option { padding:.65rem; overflow-wrap:anywhere; }
+#quick-review [role=status]:not(:empty) { background:var(--au-sage); padding:1rem; border-radius:8px; }
+#review-links:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; }
