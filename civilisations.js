@@ -414,6 +414,26 @@ function bindSeminarAnswers(view) {
   });
 }
 
+const historyMasteryLevels=['Non évalué','Découvert','Compris','Appliqué','Maîtrisé','Consolidé'];
+function historyMasteryPanel(lesson){
+ return '<section class="card" data-history-mastery><h3>Maîtrise de la compétence</h3><p>'+e(lesson.goal)+'</p><p>Autoévaluation facultative, distincte de la note et de la validation du cours.</p><label>Niveau <select data-mastery-level>'+historyMasteryLevels.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label><label>Preuve ou exemple de réussite <textarea data-mastery-evidence maxlength="2000" rows="3"></textarea></label><p>Pour « Consolidé », indiquez un rappel ou une application réussie après un délai.</p><button type="button" data-mastery-save>Enregistrer mon bilan</button><p role="status"></p><div data-mastery-history></div></section>';
+}
+function bindHistoryMastery(view,key){
+ const root=view.querySelector('[data-history-mastery]');if(!root)return;
+ const level=root.querySelector('[data-mastery-level]'),evidence=root.querySelector('[data-mastery-evidence]'),status=root.querySelector('[role="status"]');
+ const records=()=>Array.isArray(S.historyMastery?.[key])?S.historyMastery[key].filter(x=>x&&Number.isInteger(x.level)&&x.level>=0&&x.level<6&&typeof x.date==='string'):[];
+ function render(){
+ const entries=records(),last=entries[entries.length-1];level.value=last?.level??0;evidence.value=last?.evidence??'';
+ root.querySelector('[data-mastery-history]').innerHTML=entries.length?'<details><summary>Historique des bilans ('+entries.length+')</summary>'+entries.slice().reverse().map(x=>'<p><strong>'+e(historyMasteryLevels[x.level])+'</strong> · '+e(new Date(x.date).toLocaleDateString('fr-FR'))+'<br>'+e(x.evidence||'')+'</p>').join('')+'</details>':'';
+ }
+ root.querySelector('[data-mastery-save]').onclick=()=>{
+ const n=Number(level.value),proof=evidence.value.trim();if(!Number.isInteger(n)||n<0||n>5)return;
+ if(n>=3&&!proof){status.textContent='Indiquez un exemple concret de réussite.';return;}
+ const prior=records(),last=prior[prior.length-1];if(last?.level===n&&last?.evidence===proof){status.textContent='Bilan déjà enregistré.';return;}
+ if(auditSave({historyMastery:{...S.historyMastery,[key]:[...prior,{level:n,evidence:proof,date:new Date().toISOString()}]}})){render();status.textContent='Bilan enregistré.';}else status.textContent='Enregistrement impossible.';
+ };render();
+}
+
 function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
@@ -478,6 +498,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
+      ${key==="histoire"||key==="antiquite"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -518,6 +539,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelectorAll('[data-evo-answer]').forEach(button=>button.onclick=()=>{const field=button.closest('fieldset');const selected=field.querySelector('input:checked');field.querySelector('[role=status]').textContent=selected?((selected.value===button.dataset.evoAnswer?'Correct. ':'À revoir. ')+button.dataset.evoWhy):'Choisissez une réponse.';});
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
+  bindHistoryMastery(v,noteKey);
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
