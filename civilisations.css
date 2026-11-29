@@ -483,3 +483,21 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 #quick-review .quiz-option { padding:.65rem; overflow-wrap:anywhere; }
 #quick-review [role=status]:not(:empty) { background:var(--au-sage); padding:1rem; border-radius:8px; }
 #review-links:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; }
+
+
+/* Humanisme contemporain — lot 9 : consolidation responsive */
+#view { min-width:0; }
+#view :is(.card,.lesson,.study-notebook,.library-record) { min-width:0; overflow-wrap:break-word; }
+#view :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { max-width:100%; box-sizing:border-box; }
+#view [hidden] { display:none !important; }
+#view .lesson-table { max-width:100%; overflow-x:auto; }
+#view .annotation-editor { overflow-wrap:anywhere; }
+@media(max-width:360px) {
+  .au-desk-links-grid { grid-template-columns:minmax(0,1fr); }
+  .au-progress-summary { grid-template-columns:minmax(0,1fr); }
+  .notebook-page { padding-inline:10px; }
+  .au-library-quick button { flex-basis:40%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #view *, #campus-tools *, #campus-shortcuts * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
