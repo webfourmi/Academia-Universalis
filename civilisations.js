@@ -350,6 +350,10 @@ function seminarAnswer(id, key) {
     <label for="${id}">Ma réponse au séminaire</label>
     <textarea id="${id}" rows="7" maxlength="12000" aria-describedby="${id}-count"></textarea>
     <p id="${id}-count"></p>
+    <label>Étape du rendu <select data-archive-stage><option value="first">Premier rendu</option><option value="revised">Après révision</option></select></label>
+    <label>Correction ou commentaire reçu <textarea data-archive-feedback rows="3" maxlength="12000"></textarea></label>
+    <button type="button" data-archive-submit>Archiver cette version</button>
+    <div data-archive-list></div>
     <p role="status"></p>
   </div>${seminarGradeForm(key, 20)}`;
 }
@@ -361,6 +365,22 @@ function bindSeminarAnswers(view) {
     const status = panel.querySelector('[role="status"]');
     field.value = S.notes[key] ?? "";
     updateSeminarWordCount(field);
+    const list=panel.querySelector('[data-archive-list]');
+    const feedback=panel.querySelector('[data-archive-feedback]');
+    const stage=panel.querySelector('[data-archive-stage]');
+    const records=()=>Array.isArray(S.seminarArchive?.[key])?S.seminarArchive[key].filter(x=>x&&typeof x.text==='string'&&typeof x.date==='string'):[];
+    function renderArchive(){
+      list.innerHTML=records().map((entry,i)=>'<details><summary>Version '+(i+1)+' · '+e(entry.stage==='first'?'Premier rendu':'Révision')+' · '+e(new Date(entry.date).toLocaleString('fr-FR'))+'</summary><p>Note archivée : '+e(entry.grade??'Non renseignée')+'</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(entry.text)+'</pre><p>Correction :</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(entry.feedback||'Non renseignée')+'</pre></details>').join('');
+    }
+    renderArchive();
+    panel.querySelector('[data-archive-submit]').onclick=()=>{
+      if(!field.value.trim()){status.textContent='Rédigez un travail avant de l’archiver.';return;}
+      const entry={date:new Date().toISOString(),stage:stage.value,text:field.value,feedback:feedback.value,grade:S.seminarGrades?.[key]?.[stage.value]??null};
+      const prior=records(),last=prior[prior.length-1];
+      if(last&&['stage','text','feedback','grade'].every(k=>last[k]===entry[k])){status.textContent='Cette version est déjà archivée.';return;}
+      const seminarArchive={...S.seminarArchive,[key]:[...prior,entry]};
+      if(auditSave({seminarArchive})){renderArchive();status.textContent='Version archivée. Le brouillon reste modifiable.';}else status.textContent='Archivage impossible.';
+    };
     field.oninput = () => {
       updateSeminarWordCount(field);
       const next = {...S, notes: {...S.notes, [key]: field.value}, noteDates: updatedNoteDates(key)};
