@@ -65,8 +65,9 @@ function recordReview(course,lesson,correct){
 }
 
 function showCampus() {
-  v.innerHTML='<h2>Espaces du campus</h2><div class="grid">'+Object.entries(campusSpaces)
-    .map(([name, purpose])=>'<article class="card"><h3><button class="title-action" data-space="'+name+'">'+name+'</button></h3><p>'+purpose+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
+  const accents={'Amphithéâtre':'lecture','Séminaires':'seminar','Laboratoire':'lab','Atelier':'workshop','Musée':'museum'};
+  v.innerHTML='<h2>Le campus universitaire</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+Object.entries(campusSpaces)
+    .map(([name,purpose])=>'<article class="card au-campus-space" data-accent="'+(accents[name]||'default')+'"><h3><button type="button" class="title-action" data-space="'+e(name)+'">'+e(name)+'</button></h3><p>'+e(purpose)+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
   v.querySelectorAll('[data-space]').forEach(button=>button.onclick=()=>showSpace(button.dataset.space));
 }
 
@@ -142,7 +143,7 @@ function campusCourseActivityPanel(name) {
     course, entries:courseCampusActivities(course,name)
   })).filter(({entries})=>entries.length);
   const panel=document.createElement('section');
-  panel.className='card';
+  panel.className='card au-campus-activities';
   panel.innerHTML='<h3>Activités des cours</h3>';
   for(const mathSpace of mathActivities) {
     const button=document.createElement('button');
