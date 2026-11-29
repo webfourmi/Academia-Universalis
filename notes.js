@@ -29,6 +29,12 @@ function safeBackupTree(value, depth = 0) {
     safeBackupTree(value[key], depth + 1));
 }
 
+function validHistoryArchives(data){
+ const map=(value,check)=>value===undefined||Boolean(value&&typeof value==='object'&&!Array.isArray(value)&&Object.values(value).every(entries=>Array.isArray(entries)&&entries.every(check)));
+ const date=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
+ return map(data.seminarArchive,x=>x&&date(x.date)&&['first','revised'].includes(x.stage)&&typeof x.text==='string'&&typeof x.feedback==='string'&&(x.grade===null||(typeof x.grade==='number'&&Number.isFinite(x.grade)&&x.grade>=0&&x.grade<=20)))&&map(data.historyMastery,x=>x&&date(x.date)&&Number.isInteger(x.level)&&x.level>=0&&x.level<=5&&typeof x.evidence==='string');
+}
+
 async function restore(input) {
   const file = input.files[0];
   if (!file) return;
@@ -50,7 +56,7 @@ async function restore(input) {
   const records = (value,type) => value && typeof value === 'object' &&
     !Array.isArray(value) && Object.values(value).every(entry=>typeof entry === type);
   try {
-    if (!validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
+    if (!validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
         !records(data?.done,'boolean') || !records(data.notes,'string') ||
         (data.history !== undefined && !records(data.history,'boolean')) ||
         (data.lessonRevisions !== undefined && (!records(data.lessonRevisions,'number') ||

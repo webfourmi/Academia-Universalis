@@ -71,6 +71,7 @@ function showCourse(course) {
           <li>Recherche · 3 à 5 h. Comparer une deuxième source et préparer une réponse argumentée au séminaire.</li></ul>
       </details>
     </article>
+    ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -83,6 +84,25 @@ function showCourse(course) {
   v.querySelectorAll('[data-lesson]').forEach(button => {
     button.addEventListener('click', () => showLesson(course, Number(button.dataset.lesson)));
   });
+}
+
+function historyDepthCatalog(){
+ const courses=[histoire,antiquite];
+ const available=courses.flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index})));
+ const button=(course,index,section,label)=>'<p><button type="button" class="title-action" onclick="spaceLesson(\''+course.key+'\',\''+course.lessons[index].id+'\',\''+section+'\')">'+e(label)+'</button></p>';
+ const advanced=available.filter(({course,lesson})=>course.key==='histoire'&&historySeminars[lesson.id]&&lesson.sources?.[historySeminars[lesson.id].source]);
+ const themes=['Paléoanthropologie et paléogénétique','Archéologie et méthodes de datation','Origines de l’agriculture','Urbanisation et États comparés','Institutions et pouvoirs antiques'];
+ return '<details class="card"><summary>Approfondissements disponibles</summary><p>Choisissez librement un travail universitaire, sans prérequis obligatoire.</p><h4>Séminaires approfondis ('+advanced.length+')</h4>'+advanced.map(({course,lesson,index})=>button(course,index,'lesson-history-seminar',historySeminars[lesson.id].title)).join('')+'<h4>Lecture critique des sources</h4>'+available.filter(({lesson})=>historyCriticalDocumentItems(lesson).length).map(({course,lesson,index})=>button(course,index,'history-critical-documents',lesson.title)).join('')+'</details><details class="card"><summary>Horizons de spécialisation · à construire</summary><p>Thèmes proposés pour de futurs modules, non disponibles comme cours. Leur rédaction et leur validation scientifique restent nécessaires.</p><ul>'+themes.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul></details>';
+}
+
+function historyModularNavigation(key) {
+  const groups = [
+    ['Origines humaines', histoire, [0,1,2]],
+    ['Agriculture et archéologie', histoire, [3,4,5]],
+    ['Civilisations comparées', histoire, [6,7,8,9,10,11]],
+    ['Grèce et Rome', antiquite, [0,1,2,3]]
+  ];
+  return '<details class="card"><summary>Explorer librement les enseignements d’histoire</summary><p>Choisissez un thème sans ordre imposé. Les parcours chronologiques restent disponibles.</p>'+groups.map(([label,course,indices])=>'<h4>'+e(label)+'</h4><ul>'+indices.map(i=>'<li><button type="button" class="title-action" onclick="showLesson('+ (course.key==='histoire'?'histoire':'antiquite') +','+i+')">'+e(course.lessons[i].title)+'</button></li>').join('')+'</ul>').join('')+'<h4>Profondeurs de travail</h4><p>Découverte : introduction et repères. Fondements : cours et exercices. Approfondissement : dossiers et séminaires disponibles. Spécialisation : parcours de recherche à construire, non encore disponible.</p></details>';
 }
 
 function lessonProgressKey(courseKey, lessonId) {
@@ -108,17 +128,36 @@ function lessonCardKey(course,lesson,i){return lesson.id==='migrations-humaines'
 function builtinStudyCards(){return allStudyCourses().flatMap(course=>course.lessons.flatMap(lesson=>lessonCardDefinitions(lesson).map(([question,answer],i)=>({question,answer,key:lessonCardKey(course,lesson,i)}))));}
 function migrationFlashcards(lesson){
  const cards=lessonCardDefinitions(lesson);if(!cards.length)return '';
- return '<section class="card" id="migration-flashcards"><h3>Flashcards · rappel actif</h3><p>Formulez votre réponse avant de retourner la carte.</p><p id="migration-card-count" role="status"></p><h4 id="migration-card-question"></h4><details id="migration-card-answer"><summary>Retourner la carte</summary><p></p></details><p id="migration-card-level"></p><div><button type="button" id="migration-card-missed">À revoir</button> <button type="button" id="migration-card-known">Retrouvé sans aide</button></div><div><button type="button" id="migration-card-prev">Précédente</button> <button type="button" id="migration-card-next">Suivante</button></div><script type="application/json" id="migration-card-data">'+JSON.stringify(cards)+'</script></section>';
+ return '<section class="card" id="migration-flashcards"><h3>Flashcards · rappel actif</h3><p>Formulez votre réponse avant de retourner la carte.</p><label><input type="checkbox" id="migration-due-only"> Réviser uniquement les cartes dues ou nouvelles</label><p id="migration-due-count"></p><p id="migration-card-count" role="status"></p><h4 id="migration-card-question"></h4><details id="migration-card-answer"><summary>Retourner la carte</summary><p></p></details><p id="migration-card-level"></p><div><button type="button" id="migration-card-missed">À revoir</button> <button type="button" id="migration-card-known">Retrouvé sans aide</button></div><div><button type="button" id="migration-card-prev">Précédente</button> <button type="button" id="migration-card-next">Suivante</button></div><script type="application/json" id="migration-card-data">'+JSON.stringify(cards)+'</script></section>';
 }
 function bindMigrationFlashcards(v,course,lesson){
  const root=v.querySelector('#migration-flashcards');if(!root)return;
  const cards=JSON.parse(root.querySelector('#migration-card-data').textContent);let i=0;
- const answer=root.querySelector('#migration-card-answer');
- function render(){root.querySelector('#migration-card-count').textContent=(i+1)+' / '+cards.length;root.querySelector('#migration-card-question').textContent=cards[i][0];answer.querySelector('p').textContent=cards[i][1];answer.open=false;const review=S.reviews?.[lessonCardKey(course,lesson,i)];root.querySelector('#migration-card-level').textContent=review?'Niveau '+(review.step+1)+'/5 · prochain rappel '+reviewDate(review):'Non évaluée';root.querySelector('#migration-card-known').disabled=true;root.querySelector('#migration-card-missed').disabled=true;}
- answer.ontoggle=()=>{root.querySelector('#migration-card-known').disabled=!answer.open;root.querySelector('#migration-card-missed').disabled=!answer.open;};
- for(const [id,correct] of [['migration-card-known',true],['migration-card-missed',false]])root.querySelector('#'+id).onclick=()=>{if(!answer.open)return;S.reviews??={};const key=lessonCardKey(course,lesson,i);S.reviews[key]=nextMemoryReview(S.reviews[key],correct,localStudyDate());save();i=(i+1)%cards.length;render();};
- root.querySelector('#migration-card-prev').onclick=()=>{i=(i+cards.length-1)%cards.length;render();};
- root.querySelector('#migration-card-next').onclick=()=>{i=(i+1)%cards.length;render();};render();
+ const answer=root.querySelector('#migration-card-answer'),filter=root.querySelector('#migration-due-only');
+ const known=root.querySelector('#migration-card-known'),missed=root.querySelector('#migration-card-missed');
+ const reviewAt=n=>S.reviews?.[lessonCardKey(course,lesson,n)];
+ const due=n=>!reviewAt(n)||reviewDue(reviewAt(n));
+ const indices=()=>cards.map((_,n)=>n).filter(n=>!filter.checked||due(n));
+ function render(){
+ const pool=indices();if(!pool.includes(i))i=pool[0]??-1;
+ root.querySelector('#migration-due-count').textContent=cards.filter((_,n)=>due(n)).length+' cartes dues ou nouvelles sur '+cards.length;
+ root.querySelector('#migration-card-count').textContent=pool.length?(pool.indexOf(i)+1)+' / '+pool.length:'Aucune carte à réviser dans cette sélection.';
+ root.querySelector('#migration-card-question').textContent=i<0?'':cards[i][0];
+ answer.querySelector('p').textContent=i<0?'':cards[i][1];answer.open=false;answer.hidden=i<0;
+ const review=i<0?null:reviewAt(i);root.querySelector('#migration-card-level').textContent=i<0?'':review?'Niveau '+(review.step+1)+'/5 · prochain rappel '+reviewDate(review):'Non évaluée';
+ known.disabled=missed.disabled=true;
+ }
+ answer.ontoggle=()=>{known.disabled=missed.disabled=i<0||!answer.open;};
+ for(const [button,correct] of [[known,true],[missed,false]])button.onclick=()=>{
+ if(i<0||!answer.open)return;
+ const key=lessonCardKey(course,lesson,i),reviews={...S.reviews,[key]:nextMemoryReview(reviewAt(i),correct,localStudyDate())};
+ if(!auditSave({reviews}))return;
+ const pool=indices();i=pool.find(n=>n>i)??pool[0]??-1;render();
+ };
+ function move(delta){const pool=indices();if(pool.length){i=pool[(pool.indexOf(i)+delta+pool.length)%pool.length];render();}}
+ root.querySelector('#migration-card-prev').onclick=()=>move(-1);
+ root.querySelector('#migration-card-next').onclick=()=>move(1);
+ filter.onchange=render;render();
 }
 
 function migrationMap(lesson){
@@ -126,21 +165,74 @@ function migrationMap(lesson){
  const sites=[['Dmanisi',41.33,44.34,1800,'1,80–1,76 Ma','Outils et fossiles',1],['Misliya',32.74,34.97,194,'194–177 ka, discuté','Maxillaire',4],['Madjedbebe',-12.5,132.9,65,'65 ka, discuté','Outils et sédiments',6],['White Sands',32.8,-106.2,23,'23–21 ka','Empreintes et datations indépendantes',7]];
  const xy=(lat,lon)=>[180+lon,90-lat];
  const land=['M12 30 L32 19 65 15 85 25 100 48 82 62 65 59 58 76 48 72 35 55 18 48Z','M78 77 L104 81 119 100 111 127 96 148 85 133 78 110Z','M151 38 L174 24 207 25 225 15 270 19 313 27 345 45 325 65 299 69 282 85 263 72 250 91 233 73 216 65 199 58 184 58 171 51Z','M165 65 L195 63 213 82 204 110 190 125 178 112 169 91 155 79Z','M286 111 L307 103 330 115 335 132 312 139 291 130Z','M265 93 L285 98 300 102 295 106 273 102Z','M110 8 L145 6 140 23 125 32 112 23Z'];
- return '<section class="card" id="migration-map"><h3>Atlas interactif : quatre sites, quatre preuves</h3><p>Fond schématique des continents actuels, non paléogéographique. Positions approximatives. Aucun itinéraire démontré.</p><label for="migration-time">Horizon chronologique</label><select id="migration-time"><option value="0">Tous les sites</option><option value="1000">Au moins 1 Ma</option><option value="100">Au moins 100 ka</option><option value="50">Au moins 50 ka</option><option value="20">Au moins 20 ka</option></select><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Carte schématique des quatre sites"><rect width="360" height="180" fill="#dcebf4"/>'+land.map(d=>'<path d="'+d+'" fill="#d6d3ad" stroke="#64745b" stroke-width=".7"/>').join('')+sites.map(([name,lat,lon,age],i)=>{const [x,y]=xy(lat,lon);return '<g data-migration-pin="'+i+'" data-age="'+age+'"><circle cx="'+x+'" cy="'+y+'" r="4" fill="#8b3028" stroke="white"/><text x="'+(x+(i===1?-6:6))+'" y="'+(y+(i===1?10:-5))+'" text-anchor="'+(i===1?'end':'start')+'" font-size="7" fill="#172c3c">'+(i+1)+'</text></g>'}).join('')+'</svg><div>'+sites.map(([name,lat,lon,age,date,proof,source],i)=>'<details data-migration-site="'+i+'" data-age="'+age+'"><summary>'+(i+1)+'. '+e(name)+' · '+e(date)+'</summary><p>'+e(proof)+'. <a href="'+e(historyReferenceUrl(lesson.sources[source-1][3]))+'" target="_blank" rel="noopener">Publication ['+source+']</a></p></details>').join('')+'</div><p role="status" id="migration-status">4 sites affichés.</p></section>';
+ return '<section class="card" id="migration-map"><h3>Atlas interactif : quatre sites, quatre preuves</h3><p>Fond schématique des continents actuels, non paléogéographique. Positions approximatives. Aucun itinéraire démontré.</p><label for="migration-time">Filtrer selon la borne ancienne indicative</label><select id="migration-time"><option value="0">Tous les sites</option><option value="1000">Au moins 1 Ma</option><option value="100">Au moins 100 ka</option><option value="50">Au moins 50 ka</option><option value="20">Au moins 20 ka</option></select><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Carte schématique des quatre sites"><rect width="360" height="180" fill="#dcebf4"/>'+land.map(d=>'<path d="'+d+'" fill="#d6d3ad" stroke="#64745b" stroke-width=".7"/>').join('')+sites.map(([name,lat,lon,age],i)=>{const [x,y]=xy(lat,lon);return '<g data-migration-pin="'+i+'" data-age="'+age+'"><circle cx="'+x+'" cy="'+y+'" r="4" fill="#8b3028" stroke="white"/><text x="'+(x+(i===1?-6:6))+'" y="'+(y+(i===1?10:-5))+'" text-anchor="'+(i===1?'end':'start')+'" font-size="7" fill="#172c3c">'+(i+1)+'</text></g>'}).join('')+'</svg><div>'+sites.map(([name,lat,lon,age,date,proof,source],i)=>'<details data-migration-site="'+i+'" data-age="'+age+'"><summary>'+(i+1)+'. '+e(name)+' · '+e(date)+'</summary><p>'+e(proof)+'. <a href="'+e(historyReferenceUrl(lesson.sources[source-1][3]))+'" target="_blank" rel="noopener">Publication ['+source+']</a></p></details>').join('')+'</div><p role="status" id="migration-status">4 sites affichés.</p></section>';
 }
 function bindMigrationMap(v){
  const root=v.querySelector('#migration-map');if(!root)return;
  const filter=root.querySelector('#migration-time');
  filter.onchange=()=>{let n=0;root.querySelectorAll('[data-age]').forEach(el=>{const show=Number(el.dataset.age)>=Number(filter.value);el.style.display=show?'':'none';if(show&&el.matches('details'))n++;});root.querySelector('#migration-status').textContent=n+' sites affichés.';};
- root.querySelectorAll('[data-migration-pin]').forEach(pin=>{pin.style.cursor='pointer';pin.onclick=()=>{const d=root.querySelector('[data-migration-site="'+pin.dataset.migrationPin+'"]');d.open=true;d.querySelector('summary').focus();};});
+ root.querySelectorAll('[data-migration-pin]').forEach(pin=>{pin.style.cursor='pointer';pin.setAttribute('tabindex','0');pin.setAttribute('role','button');pin.setAttribute('aria-label','Ouvrir la notice du site '+(Number(pin.dataset.migrationPin)+1));pin.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();pin.onclick();}};pin.onclick=()=>{const d=root.querySelector('[data-migration-site="'+pin.dataset.migrationPin+'"]');d.open=true;d.querySelector('summary').focus();};});
+}
+
+function archaeologyInteractive(lesson){
+ if(lesson.id==='methodes-archeologiques')return '<section class="card"><h3>Laboratoire : lire une coupe fictive</h3><svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Sol A sous remblai B, fosse C recoupant A et B, remplissage D"><rect x="10" y="25" width="300" height="65" fill="#c6a579"/><rect x="10" y="90" width="300" height="75" fill="#8f694c"/><path d="M125 25 L145 145 Q160 165 175 145 L195 25Z" fill="#d9cdb5" stroke="#48392e" stroke-dasharray="5 3" stroke-width="2"/><g fill="#241b15" font-size="15"><text x="35" y="65">B</text><text x="35" y="130">A</text><text x="155" y="70">D</text><text x="200" y="115">C</text></g></svg><p>C désigne le creusement, D son remplissage. Choisissez les événements du plus ancien au plus récent.</p>'+[1,2,3,4].map(n=>'<label>Événement '+n+' <select data-strata><option value="">Choisir</option>'+['A','B','C','D'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button type="button" onclick="checkStrata(this.closest(\'section\'))">Vérifier</button><p role="status" data-strata-result></p><details><summary>Un charbon ancien dans D date-t-il la fosse ?</summary><p>Non : il peut être résiduel et antérieur au remplissage.</p></details></section>';
+ if(lesson.id!=='neolithiques')return '';
+ const cases=[['Proche-Orient',38,35,'Vers 11 500 cal BP : gestion de populations, non date de domestication.',5],['Tianluoshan',121,30,'6 900–6 600 ans : bases d’épillets de riz.',2],['Balsas',-100,18,'Vers 8 700 cal BP : microrestes de maïs.',3],['Kuk',144,-6,'6 950–6 440 cal BP : aménagements interprétés comme indices de culture.',6]];
+ return '<section class="card"><h3>Atlas comparatif des indices de domestication</h3><p>Repères géographiques approximatifs sur une grille latitude-longitude, sans frontières ni itinéraires. Les dates concernent des preuves différentes.</p><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Positions approximatives des quatre dossiers">'+[-60,-30,0,30,60].map(lat=>'<path d="M0 '+(90-lat)+' H360" stroke="currentColor" opacity=".2"/>').join('')+[-120,-60,0,60,120].map(lon=>'<path d="M'+(180+lon)+' 0 V180" stroke="currentColor" opacity=".2"/>').join('')+cases.map(([name,lon,lat],i)=>'<circle cx="'+(180+lon)+'" cy="'+(90-lat)+'" r="5" fill="#39766a"/><text x="'+(180+lon)+'" y="'+(80-lat)+'" font-size="10" text-anchor="middle" fill="currentColor">'+(i+1)+'</text>').join('')+'</svg>'+cases.map(([name,lon,lat,desc,ref],i)=>'<details><summary>'+(i+1)+'. '+e(name)+'</summary><p>'+e(desc)+' <a href="'+e(historyReferenceUrl(lesson.sources[ref-1][3]))+'" target="_blank" rel="noopener">Source ['+ref+']</a></p></details>').join('')+'</section>';
+}
+function checkStrata(root){
+ const order=Array.from(root.querySelectorAll('[data-strata]'),el=>el.value);
+ root.querySelector('[data-strata-result]').textContent=order.includes('')?'Complétez les quatre événements.':new Set(order).size!==4?'Utilisez chaque événement une seule fois.':order.join('')==='ABCD'?'Correct : A précède B ; C recoupe A et B ; D remplit C.':'Reprenez les relations de superposition et de recoupement.';
+}
+
+function historyCriticalDocumentItems(lesson){
+ const dossiers={
+ 'evolution-humaine':[[3,'Identifier les fossiles','Quels caractères anatomiques sont comparés ?','La morphologie permet de discuter une attribution taxonomique, mais ne mesure pas directement l’âge.'],[4,'Dater le contexte','Quel matériau est daté et comment est-il associé aux fossiles ?','La datation des silex chauffés renseigne sur leur dernière chauffe suffisante ; leur association stratigraphique est essentielle.'],[5,'Lire une preuve génétique','Que démontre le génome de cet individu ?','Une filiation individuelle entre deux populations ; pas la fréquence de ces unions.']],
+ 'migrations-humaines':[[1,'Lire une stratigraphie','Quels éléments relient les outils à la chronologie ?','Examiner les unités, leurs relations et les méthodes de datation ; une occupation ne démontre pas un itinéraire.'],[4,'Confronter une publication et sa critique','Quelle estimation est discutée dans la référence suivante ?','Comparer le matériau daté et les hypothèses de calcul avec la critique [5].'],[7,'Comparer des méthodes indépendantes','Pourquoi rechercher plusieurs matériaux datables ?','Des biais différents peuvent être évalués ; une convergence renforce une estimation sans supprimer toute incertitude.']],
+ neolithiques:[[2,'Lire des proportions','Que mesurent les deux séries de pourcentages ?','Les caractères des bases d’épillets et la composition des restes végétaux ; ni l’une ni l’autre ne mesure directement les calories.'],[3,'Identifier des microrestes','Quelle distinction faire entre présence et domestication ?','L’identification et le contexte daté soutiennent une présence ; la transformation héréditaire demande des indices appropriés.'],[6,'Interpréter un aménagement','Quelles observations pourraient départager des fonctions différentes ?','Comparer les structures, les microrestes et leurs relations stratigraphiques.']]
+ };
+ Object.assign(dossiers,{
+ mobilites:[[2,'Saison de chasse et durée de résidence','Une saison de mort des gazelles suffit-elle à établir une résidence permanente ?','Non : distinguer événement de chasse, dépôt et durée de résidence. Chercher des indices indépendants.']],
+ 'villages-neolithiques':[[1,'Lire une notice patrimoniale','Que peut-on déduire des ouvrages collectifs de Jéricho ?','Ils attestent des travaux coordonnés ; leur fonction et les institutions responsables demandent des preuves complémentaires.'],[2,'Interpréter une série bioarchéologique','Quels biais faut-il examiner avant de comparer la santé des habitants ?','Composition des échantillons, âge, conservation et durée des phases ; les sépultures ne représentent pas nécessairement toute la population.']],
+ 'methodes-archeologiques':[[1,'Comprendre une courbe de calibration','Pourquoi un âge radiocarbone ne correspond-il pas directement à un âge calendaire ?','La concentration atmosphérique du carbone 14 a varié ; la calibration peut produire plusieurs intervalles.'],[2,'Lire un résultat calibré','Comment présenter plusieurs intervalles associés à une probabilité totale ?','Conserver les intervalles et leur niveau de probabilité, sans les remplacer par une moyenne unique.']],
+ uruk:[[3,'Décrire une tablette comptable','Distinguez le support, les signes et leur interprétation par le catalogue.','La notice permet de contextualiser une interprétation administrative ; un compte ne représente pas toutes les activités urbaines.']],
+ nil:[[4,'Lire une image royale','Une scène de domination prouve-t-elle une victoire précise ?','Distinguer description iconographique, interprétation politique et identification éventuelle d’un événement.'],[5,'Comparer deux contextes royaux','Quels éléments faut-il contrôler avant de rapprocher Qustul et Narmer ?','Provenance, chronologie, fonction des objets et motifs ; une ressemblance ne suffit pas à établir un emprunt.']],
+ indus:[[2,'Tester une hypothèse environnementale','Quelles données permettraient de relier les changements fluviaux aux transformations du peuplement ?','Comparer chronologies, localisations et mécanismes ; rechercher des explications concurrentes.']],
+ chine:[[4,'Lire une archive divinatoire','Une question royale sur la récolte décrit-elle les pratiques de toute la société ?','Non : identifier le contexte de production et compléter par des traces issues des habitats et des activités agricoles.']],
+ ameriques:[[1,'Dater un ensemble monumental','Que date directement un échantillon organique ?','Le matériau analysé ; son lien avec la construction doit être argumenté.'],[3,'Comparer les pratiques funéraires','Pourquoi comparer plusieurs ensembles résidentiels ?','Pour examiner la diversité interne et éviter de généraliser une pratique locale.']],
+ comparaison:[[2,'Comparer les formes urbaines','Quel critère commun permettrait de comparer Djenné-Djeno et Uruk ?','Choisir une propriété observable à une échelle comparable, par exemple la distribution des activités, et expliciter les limites documentaires.']]
+ });
+ Object.assign(dossiers,{
+ athenes:[[2,'Lire une oraison funèbre','Dans le passage II, 37, distinguez les principes politiques revendiqués des pratiques que le texte ne permet pas de vérifier.','Le discours transmis par Thucydide présente un idéal civique ; confronter cet idéal aux règles de citoyenneté et aux exclusions. Ce texte ne constitue pas un relevé exhaustif des pratiques.'],[1,'Confronter un texte ancien et un cours universitaire','Quels éléments du cours de Yale permettent de contextualiser les institutions évoquées par Thucydide ?','Distinguer les institutions, leurs transformations et les conditions de participation ; citer la séance effectivement consultée.']],
+ 'empire-athenien':[[2,'Alliance et contrainte : Naxos','Dans I, 98, relevez les faits rapportés et distinguez-les de leur interprétation. Consultez aussi I, 99 dans la même édition.','Le récit de la soumission de Naxos permet de discuter les limites de l’autonomie des alliés ; la perspective de Thucydide doit être contextualisée.']],
+ 'republique-romaine':[[1,'Comparer les institutions républicaines','Construisez un tableau distinguant magistratures, Sénat et assemblées : compétences, recrutement, limites.','La synthèse moderne sert à contextualiser les institutions ; ne pas assimiler leurs compétences à une séparation moderne des pouvoirs.'],[2,'Expansion et crise politique','Distinguez les événements de la fin de la République des hypothèses expliquant leurs liens.','Comparer les mécanismes militaires, sociaux et institutionnels ; la succession chronologique ne suffit pas à démontrer une causalité.']],
+ auguste:[[2,'Lire une inscription de légitimation','Dans les Res Gestae, paragraphe 34, relevez la distinction revendiquée entre autorité et pouvoir. Qui parle et dans quel intérêt ?','Il s’agit de la présentation de son propre pouvoir par Auguste ; confronter ses affirmations aux compétences et ressources effectivement détenues.'],[4,'Comparer deux discours politiques','Comparez les valeurs revendiquées dans Thucydide II, 37 et les Res Gestae 34, sans assimiler leurs contextes.','Distinguer genres, auteurs, publics et institutions : éloge civique transmis par un historien et bilan politique monumental à la première personne.']]
+ });
+ return (dossiers[lesson.id]||[]).filter(([ref])=>lesson.sources?.[ref-1]);
+}
+function historyCriticalDocuments(lesson){
+ const items=historyCriticalDocumentItems(lesson);if(!items.length)return '';
+ return '<section class="card" id="history-critical-documents" tabindex="-1"><h3>Atelier de lecture critique des publications</h3><p>Consignes de lecture, non extraits des articles. Notez votre hypothèse avant de consulter le corrigé. Les publications peuvent nécessiter une connexion ou un accès institutionnel.</p>'+items.map(([ref,title,q,answer],i)=>{const source=lesson.sources[ref-1];return '<article id="history-document-'+i+'" tabindex="-1"><h4>'+e(title)+'</h4><p><a href="'+e(historyReferenceUrl(source[3]))+'" target="_blank" rel="noopener">'+e(source[0]+' · '+source[1]+' ('+source[2]+')')+'</a></p><p>'+e(q)+'</p><details><summary>Repères de correction</summary><p>'+e(answer)+'</p></details></article>';}).join('')+'</section>';
+}
+
+function evolutionKinship(){
+ return '<section class="card"><h3>Parentés génétiques : trois lignées</h3><figure><svg viewBox="0 0 340 190" width="100%" role="img" aria-label="Sapiens est une lignée sœur du groupe Néandertal et Denisova ; des échanges génétiques relient ces lignées"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M170 28 V48 H60 V128 M170 48 H235 V75 H175 V128 M235 75 H290 V128"/><path stroke="#b37a35" stroke-dasharray="5 4" d="M60 116 H175 M175 105 H290"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="170" y="18">Population ancestrale commune</text><text x="60" y="145">Sapiens</text><text x="175" y="145">Néandertal</text><text x="290" y="145">Denisova</text><text x="170" y="172">Pointillés : échanges génétiques documentés</text></g></svg><figcaption>Schéma simplifié, non daté, non exhaustif. Les branches représentent des divergences de populations, non des individus.</figcaption></figure><details><summary>Que démontre le génome étudié par Green et al. ?</summary><p>Des échanges génétiques entre Néandertaliens et ancêtres de certaines populations humaines actuelles. <a href="https://doi.org/10.1126/science.1188021" target="_blank" rel="noopener">Étude [2]</a>.</p></details><details><summary>Que démontre le fossile étudié par Slon et al. ?</summary><p>Un individu avait une mère néandertalienne et un père denisovien. <a href="https://doi.org/10.1038/s41586-018-0455-x" target="_blank" rel="noopener">Étude [5]</a>.</p></details></section>';
 }
 
 function evolutionExtras(lesson){
  if(lesson.id!=='evolution-humaine')return '';
  const species=[['Sahelanthropus',7,6],['Orrorin',6.1,5.7],['Ardipithecus kadabba',5.8,5.2],['Ardipithecus ramidus',4.4,4.4],['A. anamensis',4.2,3.8],['A. afarensis',3.85,2.95],['A. africanus',3.3,2.1],['P. boisei',2.3,1.2],['H. habilis',2.4,1.4],['H. erectus',1.89,.11],['H. heidelbergensis',.7,.2],['Néandertal',.4,.04],['H. naledi',.335,.236],['H. floresiensis',.1,.06],['H. sapiens',.3,0]];
- const timeline=max=>'<svg viewBox="0 0 340 350" width="100%" role="img" aria-label="Chronologie des fossiles, millions d’années avant le présent"><text x="145" y="12" fill="currentColor" font-size="10">'+max+' Ma</text><text x="325" y="12" fill="currentColor" font-size="10">0</text>'+species.filter(s=>s[2]<max).map((s,i)=>'<text x="2" y="'+(32+i*21)+'" font-size="10" fill="currentColor">'+e(s[0])+'</text><rect x="'+(145+185*(1-Math.min(max,s[1])/max))+'" y="'+(22+i*21)+'" width="'+Math.max(2,185*(Math.min(max,s[1])-s[2])/max)+'" height="12" rx="2" fill="#39766a" stroke="currentColor" stroke-width=".5"/>').join('')+'</svg>';
- 
- return evolutionAnatomy()+evolutionFossils()+'<h3>Chronologie graphique</h3><figure class="history-overview">'+timeline(7)+'<figcaption>Intervalles fossiles indicatifs, non filiations. Source : Smithsonian [7].</figcaption><details><summary>Zoom sur le dernier million d’années</summary>'+timeline(1)+'</details></figure>';
+ const timeline=max=>{const rows=species.filter(s=>s[2]<=max);return '<svg viewBox="0 0 340 '+(35+rows.length*21)+'" width="100%" role="img" aria-label="Chronologie indicative des fossiles"><text x="145" y="12" fill="currentColor" font-size="10">'+max+' Ma</text><text x="325" y="12" fill="currentColor" font-size="10">0</text>'+rows.map((s,i)=>'<text x="2" y="'+(32+i*21)+'" font-size="10" fill="currentColor">'+e(s[0])+'</text><rect x="'+(145+185*(1-Math.min(max,s[1])/max))+'" y="'+(22+i*21)+'" width="'+Math.max(2,185*(Math.min(max,s[1])-s[2])/max)+'" height="12" rx="2" fill="#39766a" stroke="currentColor" stroke-width=".5"><title>'+e(s[0])+' : '+s[1]+' à '+s[2]+' Ma</title></rect>').join('')+'</svg>';};
+ const compare='<section class="card"><h4>Comparer les périodes attestées</h4><p>Choisissez deux taxons. Le chevauchement des intervalles ne prouve ni rencontre ni parenté directe.</p>'+[0,1].map((n)=>'<label>Taxon '+(n+1)+' <select data-evo-range="'+n+'" onchange="compareEvolutionRanges(this.closest(\'section\'))">'+species.map((s,i)=>'<option value="'+s[1]+','+s[2]+'" '+(i===(n?14:11)?'selected':'')+'>'+e(s[0])+'</option>').join('')+'</select></label>').join('')+'<p data-evo-result role="status">Néandertal et H. sapiens : recouvrement indicatif de 300 000 à 40 000 ans avant le présent.</p></section>';
+ return evolutionKinship()+evolutionAnatomy()+evolutionFossils()+'<h3>Chronologie graphique</h3><figure class="history-overview">'+timeline(7)+'<figcaption>Intervalles fossiles indicatifs, non filiations. Source : Smithsonian [7]. Les bornes ne datent pas nécessairement l’apparition ou l’extinction des taxons.</figcaption><details><summary>Zoom sur le dernier million d’années</summary>'+timeline(1)+'</details></figure>'+compare+'<details class="card"><summary>Parentés et échanges : lire un arbre évolutif</summary><p>Les lignées divergent à partir de populations ancestrales. Les relations précises entre plusieurs taxons fossiles restent débattues. Les données génétiques attestent aussi des échanges entre certaines populations de Sapiens, Néandertaliens et Denisoviens. Une frise ne permet pas de déduire un arbre de filiation. Voir Green et al. [2] et Slon et al. [5].</p></details>';
+}
+
+function compareEvolutionRanges(section){
+ const [a,b]=Array.from(section.querySelectorAll('[data-evo-range]'),el=>el.value.split(',').map(Number));
+ const older=Math.min(a[0],b[0]), younger=Math.max(a[1],b[1]);
+ const fmt=x=>Math.round(x*1000000).toLocaleString('fr-FR');
+ section.querySelector('[data-evo-result]').textContent=older<younger?'Aucun recouvrement dans les intervalles indiqués.':older===younger?'Les intervalles se touchent vers '+fmt(older)+' ans avant le présent.':'Recouvrement indicatif : '+fmt(older)+' à '+fmt(younger)+' ans avant le présent. Ce résultat ne prouve pas une rencontre.';
+
 }
 
 // Each part names its first section by the existing zero-based section index.
@@ -228,12 +320,19 @@ function updateSeminarWordCount(field) {
   field.nextElementSibling.textContent = `${count} ${count > 1 ? 'mots' : 'mot'}`;
 }
 
+function seminarGradeDelta(grades){
+ if(!Number.isFinite(grades?.first)||!Number.isFinite(grades?.revised))return 'La comparaison sera disponible après les deux évaluations.';
+ const delta=grades.revised-grades.first;
+ return 'Écart après révision : '+(delta>0?'+':'')+Number(delta.toFixed(2)).toLocaleString('fr-FR')+' points sur 20.';
+}
+
 function seminarGradeForm(key, max) {
   const grades = S.seminarGrades?.[key];
   return `<form class="seminar-grades" data-seminar-grades="${e(key)}" data-max="${max}">
     <fieldset><legend>Notes du séminaire sur ${max}</legend>
       <label>Premier rendu <input type="number" name="first" min="0" max="${max}" step="any" value="${e(grades?.first)}"></label>
       <label>Après correction et révision <input type="number" name="revised" min="0" max="${max}" step="any" value="${e(grades?.revised)}"></label>
+      <p data-grade-delta aria-live="polite">${seminarGradeDelta(grades)}</p>
       <button type="submit">Enregistrer les notes</button>
       <p role="status"></p>
     </fieldset>
@@ -264,9 +363,15 @@ function bindSeminarGrades(view) {
         if (input.value !== '') scores[stage] = input.valueAsNumber;
       }
       const seminarGrades = {...S.seminarGrades};
-      if (Object.keys(scores).length) seminarGrades[key] = scores;
-      else delete seminarGrades[key];
-      status.textContent = auditSave({seminarGrades}) ? 'Notes enregistrées dans la progression.' : 'Enregistrement impossible.';
+      const previous=seminarGrades[key]||{};
+      const merged={...previous,...scores};
+      if (!Object.keys(merged).length){status.textContent='Saisissez au moins une note.';return;}
+      seminarGrades[key]=merged;
+      if(auditSave({seminarGrades})){
+        for(const stage of ['first','revised'])form.elements[stage].value=merged[stage]??'';
+        form.querySelector('[data-grade-delta]').textContent=seminarGradeDelta(merged);
+        status.textContent='Notes enregistrées. Une case vide ne supprime pas une note existante.';
+      }else status.textContent='Enregistrement impossible.';
     };
   });
 }
@@ -276,6 +381,10 @@ function seminarAnswer(id, key) {
     <label for="${id}">Ma réponse au séminaire</label>
     <textarea id="${id}" rows="7" maxlength="12000" aria-describedby="${id}-count"></textarea>
     <p id="${id}-count"></p>
+    <label>Étape du rendu <select data-archive-stage><option value="first">Premier rendu</option><option value="revised">Après révision</option></select></label>
+    <label>Correction ou commentaire reçu <textarea data-archive-feedback rows="3" maxlength="12000"></textarea></label>
+    <button type="button" data-archive-submit>Archiver cette version</button>
+    <div data-archive-list></div>
     <p role="status"></p>
   </div>${seminarGradeForm(key, 20)}`;
 }
@@ -287,6 +396,22 @@ function bindSeminarAnswers(view) {
     const status = panel.querySelector('[role="status"]');
     field.value = S.notes[key] ?? "";
     updateSeminarWordCount(field);
+    const list=panel.querySelector('[data-archive-list]');
+    const feedback=panel.querySelector('[data-archive-feedback]');
+    const stage=panel.querySelector('[data-archive-stage]');
+    const records=()=>Array.isArray(S.seminarArchive?.[key])?S.seminarArchive[key].filter(x=>x&&typeof x.text==='string'&&typeof x.date==='string'):[];
+    function renderArchive(){
+      list.innerHTML=records().map((entry,i)=>'<details><summary>Version '+(i+1)+' · '+e(entry.stage==='first'?'Premier rendu':'Révision')+' · '+e(new Date(entry.date).toLocaleString('fr-FR'))+'</summary><p>Note archivée : '+e(entry.grade??'Non renseignée')+'</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(entry.text)+'</pre><p>Correction :</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(entry.feedback||'Non renseignée')+'</pre></details>').join('');
+    }
+    renderArchive();
+    panel.querySelector('[data-archive-submit]').onclick=()=>{
+      if(!field.value.trim()){status.textContent='Rédigez un travail avant de l’archiver.';return;}
+      const entry={date:new Date().toISOString(),stage:stage.value,text:field.value,feedback:feedback.value,grade:S.seminarGrades?.[key]?.[stage.value]??null};
+      const prior=records(),last=prior[prior.length-1];
+      if(last&&['stage','text','feedback','grade'].every(k=>last[k]===entry[k])){status.textContent='Cette version est déjà archivée.';return;}
+      const seminarArchive={...S.seminarArchive,[key]:[...prior,entry]};
+      if(auditSave({seminarArchive})){renderArchive();status.textContent='Version archivée. Le brouillon reste modifiable.';}else status.textContent='Archivage impossible.';
+    };
     field.oninput = () => {
       updateSeminarWordCount(field);
       const next = {...S, notes: {...S.notes, [key]: field.value}, noteDates: updatedNoteDates(key)};
@@ -299,6 +424,53 @@ function bindSeminarAnswers(view) {
       }
     };
   });
+}
+
+const historyMasteryLevels=['Non évalué','Découvert','Compris','Appliqué','Maîtrisé','Consolidé'];
+function historyMasteryPanel(lesson){
+ return '<section class="card" data-history-mastery><h3>Maîtrise de la compétence</h3><p>'+e(lesson.goal)+'</p><p>Autoévaluation facultative, distincte de la note et de la validation du cours.</p><label>Niveau <select data-mastery-level>'+historyMasteryLevels.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')+'</select></label><label>Preuve ou exemple de réussite <textarea data-mastery-evidence maxlength="2000" rows="3"></textarea></label><p>Pour « Consolidé », indiquez un rappel ou une application réussie après un délai.</p><button type="button" data-mastery-save>Enregistrer mon bilan</button><p role="status"></p><div data-mastery-history></div></section>';
+}
+function bindHistoryMastery(view,key){
+ const root=view.querySelector('[data-history-mastery]');if(!root)return;
+ const level=root.querySelector('[data-mastery-level]'),evidence=root.querySelector('[data-mastery-evidence]'),status=root.querySelector('[role="status"]');
+ const records=()=>Array.isArray(S.historyMastery?.[key])?S.historyMastery[key].filter(x=>x&&Number.isInteger(x.level)&&x.level>=0&&x.level<6&&typeof x.date==='string'):[];
+ function render(){
+ const entries=records(),last=entries[entries.length-1];level.value=last?.level??0;evidence.value=last?.evidence??'';
+ root.querySelector('[data-mastery-history]').innerHTML=entries.length?'<details><summary>Historique des bilans ('+entries.length+')</summary>'+entries.slice().reverse().map(x=>'<p><strong>'+e(historyMasteryLevels[x.level])+'</strong> · '+e(new Date(x.date).toLocaleDateString('fr-FR'))+'<br>'+e(x.evidence||'')+'</p>').join('')+'</details>':'';
+ }
+ root.querySelector('[data-mastery-save]').onclick=()=>{
+ const n=Number(level.value),proof=evidence.value.trim();if(!Number.isInteger(n)||n<0||n>5)return;
+ if(n>=3&&!proof){status.textContent='Indiquez un exemple concret de réussite.';return;}
+ const prior=records(),last=prior[prior.length-1];if(last?.level===n&&last?.evidence===proof){status.textContent='Bilan déjà enregistré.';return;}
+ if(auditSave({historyMastery:{...S.historyMastery,[key]:[...prior,{level:n,evidence:proof,date:new Date().toISOString()}]}})){render();status.textContent='Bilan enregistré.';}else status.textContent='Enregistrement impossible.';
+ };render();
+}
+
+function historyBridges(lesson){
+ const links={
+ 'evolution-humaine':[['mesures','Comprendre les incertitudes de datation'],['intro-physique','Distinguer modèle et observation']],
+ 'migrations-humaines':[['referentiels','Situer une observation dans un référentiel'],['mesures','Comparer des mesures incertaines']],
+ mobilites:[['arbitrages','Explorer les choix sous contrainte']],
+ neolithiques:[['arbitrages','Comparer les coûts et bénéfices de choix de subsistance']],
+ 'villages-neolithiques':[['mesures','Interpréter les mesures et leurs limites']],
+ 'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
+ uruk:[['arbitrages','Étudier les décisions économiques']],
+ nil:[['commentaire-litteraire','Distinguer description et interprétation']],
+ indus:[['intro-physique','Tester une hypothèse explicative']],
+ chine:[['qin','Prolonger vers la Chine impériale'],['confucius','Explorer la pensée chinoise']],
+ ameriques:[['mesures','Interroger les datations']],
+ comparaison:[['doute-argumentation','Comparer des arguments']],
+ athenes:[['socrate','Découvrir le questionnement socratique']],
+ 'empire-athenien':[['arbitrages','Examiner les choix sous contrainte']],
+ 'republique-romaine':[['introduction-philosophie','Explorer les questions politiques et morales']],
+ auguste:[['commentaire-litteraire','Analyser un discours de légitimation']]
+ };
+ const entries=(links[lesson.id]||[]).flatMap(([id,why])=>allStudyCourses().flatMap(c=>c.lessons.filter(l=>l.id===id).map(l=>({c,l,why}))));
+ if(!entries.length)return '';
+ return '<section class="card" data-history-bridges><h3>Horizons à explorer</h3><p>Passerelles facultatives vers des cours disponibles. Le bouton retour du navigateur permet de retrouver cette leçon.</p>'+entries.map(({c,l,why})=>'<p><button type="button" class="title-action" data-bridge-course="'+e(c.key)+'" data-bridge-id="'+e(l.id)+'">'+e(l.title)+'</button><br><small>'+e(c.title)+' · '+e(why)+'</small></p>').join('')+'</section>';
+}
+function bindHistoryBridges(view){
+ view.querySelectorAll('[data-bridge-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.bridgeCourse,button.dataset.bridgeId));
 }
 
 function showLesson(course, index, {offset,fromNote} = {}) {
@@ -333,11 +505,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
+      ${key==='histoire'||key==='antiquite'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
+      ${archaeologyInteractive(lesson)}
+      ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
           <thead><tr>${columns.map(column => `<th scope="col">${column}</th>`).join('')}</tr></thead>
@@ -363,6 +538,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
+      ${key==="histoire"||key==="antiquite"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -403,6 +579,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelectorAll('[data-evo-answer]').forEach(button=>button.onclick=()=>{const field=button.closest('fieldset');const selected=field.querySelector('input:checked');field.querySelector('[role=status]').textContent=selected?((selected.value===button.dataset.evoAnswer?'Correct. ':'À revoir. ')+button.dataset.evoWhy):'Choisissez une réponse.';});
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
+  bindHistoryMastery(v,noteKey);
+  bindHistoryBridges(v);
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
@@ -454,6 +632,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       link.textContent = 'Relire le passage du cours';
       link.onclick = ()=>jumpToStudySection(Number.isInteger(assessmentGuide?.quiz) ? `lesson-section-${assessmentGuide.quiz}` : quizReadingTarget(lesson));
       feedback.append(' ',link);
+      const retry=document.createElement('button');
+      retry.type='button';retry.textContent='Réessayer sans le corrigé';
+      retry.onclick=()=>{const form=v.querySelector('#history-quiz');form.reset();feedback.textContent='Reformulez le raisonnement de mémoire avant de choisir.';form.querySelector('input[type="radio"]')?.focus();};
+      const practice=document.createElement('button');
+      practice.type='button';practice.textContent='Faire un rappel actif';
+      practice.onclick=()=>{const target=v.querySelector('#migration-flashcards');if(target){target.setAttribute('tabindex','-1');jumpToStudySection(target.id);}else{jumpToStudySection('lesson-exercise');}};
+      feedback.append(' ',retry,' ',practice);
+      const prompt=document.createElement('p');prompt.textContent='Avant de réessayer : expliquez pourquoi votre première réponse était insuffisante et quel indice permet de la corriger.';feedback.append(prompt);
     }
   };
   v.querySelector('#lesson-practice-quiz')?.addEventListener('submit', event => {
@@ -463,6 +649,12 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     const selected = Number(new FormData(form).get('practice-answer'));
     const result = selected === correct ? 'Réponse correcte.' : `Réponse attendue : ${choices[correct]}.`;
     form.querySelector('[role="status"]').textContent = `${result} ${explanation}`;
+    if(selected!==correct){
+      const feedback=form.querySelector('[role="status"]');
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer';
+      retry.onclick=()=>{form.reset();feedback.textContent='Expliquez votre raisonnement avant de répondre.';form.querySelector('input[type="radio"]')?.focus();};
+      feedback.append(' ',retry);
+    }
   });
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   v.querySelector('#history-done').onchange = event => {

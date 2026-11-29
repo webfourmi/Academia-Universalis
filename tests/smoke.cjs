@@ -25,6 +25,12 @@ assert.equal(vm.runInContext('safeBackupTree({notes:{a:"texte"},done:{a:true}})'
 assert.equal(vm.runInContext('safeBackupTree(JSON.parse(\'{"notes":{"__proto__":{}}}\'))',sandbox),false);
 assert.equal(vm.runInContext('safeBackupTree({constructor:{}})',sandbox),false);
 assert.equal(vm.runInContext('safeBackupTree(Array.from({length:45}).reduce(a=>({a}),{}))',sandbox),false);
+assert.equal(vm.runInContext('validHistoryArchives({})',sandbox),true);
+const archive={seminarArchive:{'histoire:evolution-humaine':[{date:'2026-11-29T12:00:00Z',stage:'first',text:'Argument initial',feedback:'Préciser les preuves',grade:12},{date:'2026-11-29T13:00:00Z',stage:'revised',text:'Argument révisé',feedback:'',grade:17}]},historyMastery:{'histoire:evolution-humaine':[{date:'2026-11-29T13:00:00Z',level:3,evidence:'Exercice réussi'}]}};
+sandbox.archive=archive;
+assert.equal(vm.runInContext('validHistoryArchives(JSON.parse(JSON.stringify(archive)))',sandbox),true);
+for(const invalid of [{seminarArchive:{a:[{...archive.seminarArchive['histoire:evolution-humaine'][0],grade:21}]}},{historyMastery:{a:[{date:'invalid',level:3,evidence:'x'}]}},{historyMastery:{a:[{date:'2026-11-29',level:6,evidence:'x'}]}},{seminarArchive:[]}]){sandbox.invalid=invalid;assert.equal(vm.runInContext('validHistoryArchives(invalid)',sandbox),false);}
+assert.ok(fs.readFileSync('notes.js','utf8').includes('!validHistoryArchives(data)'));
 console.log('Contrôles de structure des sauvegardes réussis');
 
 vm.runInContext(fs.readFileSync('campus.js','utf8'),sandbox);
@@ -91,7 +97,9 @@ assert.ok(migrationSource.includes('function migrationFlashcards(lesson)'));
 assert.ok(migrationSource.includes('bindMigrationFlashcards(v,course,lesson);'));
 
 assert.ok(migrationSource.includes('lessonCardKey(course,lesson,i)'));
-assert.ok(migrationSource.includes('nextMemoryReview(S.reviews[key],correct,localStudyDate())'));
+assert.ok(migrationSource.includes('nextMemoryReview(reviewAt(i),correct,localStudyDate())'));
+assert.ok(migrationSource.includes('auditSave({reviews})'));
+assert.ok(migrationSource.includes('reviewDue(reviewAt(n))'));
 assert.ok(fs.readFileSync('campus.js','utf8').includes('...builtinDue.map'));
 
 assert.ok(migrationSource.includes('function lessonCardDefinitions(lesson)'));
@@ -107,7 +115,7 @@ assert.equal(vm.runInContext('civilisations.find(l=>l.id==="neolithiques").sourc
 assert.ok(vm.runInContext('civilisations.find(l=>l.id==="neolithiques").flashcards.every(c=>c.length===2&&c.every(t=>typeof t==="string"&&t.length))',sandbox));
 
 // Execute the actual lesson-specific rendering, not merely a source-string check.
-const extrasStart=readingSource.indexOf('function evolutionExtras(');
+const extrasStart=readingSource.indexOf('function evolutionKinship(');
 const extrasEnd=readingSource.indexOf('function showLesson(',extrasStart);
 vm.runInContext('function e(x){return String(x)};function evolutionAnatomy(){return ""};function evolutionFossils(){return ""};'+readingSource.slice(extrasStart,extrasEnd),sandbox);
 assert.ok(vm.runInContext('evolutionExtras(civilisations[0]).includes("Chronologie graphique")',sandbox));

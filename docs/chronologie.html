@@ -26,7 +26,7 @@ svg { display: block; min-width: 730px; width: 100%; height: auto; }
 <div class="chart" role="region" aria-label="Frise défilante des repères archéologiques" tabindex="0">
 <svg viewBox="0 0 860 300" role="img" aria-labelledby="chart-title chart-description" xmlns="http://www.w3.org/2000/svg">
 <title id="chart-title">Repères archéologiques de 3500 à 0 avant notre ère</title>
-<desc id="chart-description">Uruk vers 3200 et les débuts dynastiques égyptiens vers 3100. La fourchette publiée pour Caral, vers 2630 à 1980, recoupe presque toute la phase urbaine harappéenne, vers 2600 à 1900.</desc>
+<desc id="chart-description">Uruk vers 3200 et les débuts dynastiques égyptiens vers 3100. La fourchette publiée pour Caral, vers 2630 à 1980, recoupe une grande partie de la phase urbaine harappéenne, vers 2600 à 1900.</desc>
 <rect width="860" height="300" rx="14" fill="#f0f6f2"/>
 <g class="track">
 <path d="M220 49V236 M300 49V236 M380 49V236 M460 49V236 M540 49V236 M620 49V236 M700 49V236 M780 49V236"/>
@@ -46,6 +46,27 @@ svg { display: block; min-width: 730px; width: 100%; height: auto; }
 </div>
 <figcaption>Les points représentent des repères approximatifs et les barres des fourchettes. Le début de la période dynastique égyptienne se place autour de 3100–3000 selon les chronologies. Le point vers 3100 donne un ordre de grandeur.</figcaption>
 </figure>
+<section aria-labelledby="compare-title">
+<h2 id="compare-title">Laboratoire de comparaison chronologique</h2>
+<p>Choisissez deux repères. Les dates arrondies sont celles de la frise ; un point n’est pas une période d’occupation.</p>
+<label for="repere-a">Premier repère</label> <select id="repere-a"><option value="uruk">Uruk</option><option value="egypte">Égypte</option><option value="caral" selected>Caral</option><option value="indus">Indus</option></select>
+<label for="repere-b">Second repère</label> <select id="repere-b"><option value="uruk">Uruk</option><option value="egypte">Égypte</option><option value="caral">Caral</option><option value="indus" selected>Indus</option></select>
+<p id="compare-result" role="status"></p>
+<details><summary>Question : peut-on déduire une relation commerciale du recouvrement ?</summary><p>Non. Il faut des indices indépendants de circulation des objets, des personnes ou des techniques, contextualisés et datés.</p></details>
+</section>
+<script>
+(function(){
+const data={uruk:[3200,3200,'repère urbain'],egypte:[3100,3100,'repère dynastique'],caral:[2630,1980,'fourchette de datations'],indus:[2600,1900,'phase urbaine régionale']};
+const a=document.getElementById('repere-a'),b=document.getElementById('repere-b'),out=document.getElementById('compare-result');
+function render(){
+if(a.value===b.value){out.textContent='Choisissez deux repères différents.';return;}
+const x=data[a.value],y=data[b.value],older=Math.min(x[0],y[0]),younger=Math.max(x[1],y[1]);
+const context=' Types de preuves : '+x[2]+' ; '+y[2]+'.';
+out.textContent=(older>younger?'Recouvrement indicatif : '+older+' à '+younger+' avant notre ère, soit environ '+(older-younger)+' ans.':older===younger?'Les repères se rejoignent vers '+older+' avant notre ère.':'Aucun recouvrement des repères indiqués. Cela ne démontre pas une absence de coexistence des sociétés.')+context;
+}
+a.addEventListener('change',render);b.addEventListener('change',render);render();
+})();
+</script>
 <h2>Documents pour lire la frise</h2>
 <ul>
 <li>Uruk, grand centre urbain vers 3200 · <a href="https://www.metmuseum.org/essays/uruk-the-first-city">Metropolitan Museum of Art</a>.</li>

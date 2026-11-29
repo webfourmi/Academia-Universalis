@@ -23,11 +23,11 @@ const civilisations = [
     ],
     [
       "Jebel Irhoud : datation",
-      "La thermoluminescence des silex chauffés mesure le temps depuis leur dernière chauffe : 315 000 ± 34 000 ans. La résonance de spin électronique couplée aux séries de l’uranium sur une dent donne 286 000 ± 32 000 ans. Le contexte stratigraphique relie les silex aux fossiles. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Il montre une compatibilité des intervalles, tandis que le lien entre les événements dépend de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
+      "La thermoluminescence des silex chauffés mesure le temps depuis leur dernière chauffe : 315 000 ± 34 000 ans. La résonance de spin électronique couplée aux séries de l’uranium sur une dent donne 286 000 ± 32 000 ans. Le contexte stratigraphique relie les silex aux fossiles. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Ce recouvrement descriptif ne constitue pas un test statistique d’accord : il faut connaître la définition des incertitudes, leurs éventuelles corrélations et les biais des méthodes. Le lien entre les événements dépend aussi de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
     ],
     [
       "Populations et échanges",
-      "Les génomes anciens montrent des échanges entre Sapiens et Néandertal ; un individu avait une mère néandertalienne et un père denisovien. [2, 5] Omo I possède une ancienneté minimale liée à une éruption datée de 233 000 ± 22 000 ans. [6] Une origine africaine ne désigne pas un lieu de naissance unique. Une origine à l’échelle africaine peut être étudiée comme une histoire de populations présentant des caractères et des âges différents. Pour l’étayer, on confronte plusieurs sites et on explicite les lacunes géographiques du registre fossile. De même, les échanges génétiques indiqués ici relient des populations déjà différenciées et complètent l’image d’un arbre ramifié. [2, 5, 6]"
+      "Les génomes anciens montrent des échanges entre Sapiens et Néandertal ; un individu avait une mère néandertalienne et un père denisovien. [2, 5] Omo I est stratigraphiquement antérieur à une couche de cendres attribuée à une éruption datée de 233 000 ± 22 000 ans : cette estimation contraint son âge minimal, sans dater directement le fossile. [6] Une origine africaine ne désigne pas un lieu de naissance unique. Une origine à l’échelle africaine peut être étudiée comme une histoire de populations présentant des caractères et des âges différents. Pour l’étayer, on confronte plusieurs sites et on explicite les lacunes géographiques du registre fossile. De même, les échanges génétiques indiqués ici relient des populations déjà différenciées et complètent l’image d’un arbre ramifié. [2, 5, 6]"
     ],
     [
       "Glossaire",
@@ -60,7 +60,7 @@ const civilisations = [
   ],
   "dossier": "Deux notices intégrées : Hublin et ses collègues décrivent une face relativement moderne associée à une boîte crânienne allongée [3]. Richter et ses collègues datent les silex chauffés associés aux fossiles, avec une estimation de 315 000 ± 34 000 ans [4]. Classez les observations selon qu’elles éclairent l’attribution anatomique ou la datation. Les articles originaux prolongent l’exercice.",
   "activity": "Calculez les intervalles des deux datations. Se recouvrent-ils ? Pourquoi un silex ne date-t-il pas directement un fossile ? Pourquoi ne peut-on identifier un lieu de naissance unique de Sapiens ?",
-  "correction": "Recouvrement : 281 000–318 000 ans. Le silex date une chauffe, son association dépend de la stratigraphie. Le registre fossile incomplet ne permet pas d’identifier le premier individu ni une origine géographique unique.",
+  "correction": "Recouvrement arithmétique : 281 000–318 000 ans. Il ne démontre ni une identité d’âge ni un accord statistique. Le silex date une chauffe, son association dépend de la stratigraphie. Le registre fossile incomplet ne permet pas d’identifier le premier individu ni une origine géographique unique.",
   "quiz": [
     "Quel modèle décrit le mieux l’évolution humaine ?",
     [
@@ -131,13 +131,13 @@ const civilisations = [
       "anglais"
     ]
   ],
-  "overview": "<p><strong>Introduction.</strong> Les fossiles ne livrent que des fragments de populations dispersées dans le temps et l’espace. Comment passer de ces fragments à une histoire des parentés humaines ? On examinera d’abord les indices de parenté et de coexistence, puis on dissociera, à Jebel Irhoud, l’identification des fossiles de la mesure de leur âge.</p>"
+  "overview": "<p><strong>Introduction.</strong> Les fossiles ne livrent que des fragments de populations dispersées dans le temps et l’espace. Comment passer de ces fragments à une histoire des parentés humaines ? On examinera d’abord les indices de parenté et de coexistence, puis on dissociera, à Jebel Irhoud, l’identification des fossiles de la mesure de leur âge.</p><p><strong>Passerelle facultative et approfondissement :</strong> Génétique et physique : comparer fossiles, génomes et datations.</p>"
 },
 {
   "id": "migrations-humaines",
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
-  "prerequisite": "Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
   "sections": [
     [
       "Une histoire de populations",
@@ -165,7 +165,7 @@ const civilisations = [
     ],
     [
       "Méthodes et limites",
-      "La stratigraphie ordonne les dépôts ; le paléomagnétisme rapproche des inversions du champ terrestre de chronologies calibrées ; la luminescence mesure le temps depuis la dernière exposition à la lumière des grains étudiés. Le radiocarbone date du carbone organique et dépend de sa provenance. La génétique peut renseigner des parentés et des mélanges, mais non restituer seule un itinéraire exact. Application à la carte du cours : notez pour chacun des quatre points le nom, la date ou la plage, la nature de la preuve et une limite. Une légende doit préciser que les contours sont schématiques. Sans donnée reliant des points, évitez les flèches de déplacement. Pour comparer deux sites, exprimez leurs dates dans la même unité et précisez quels événements elles représentent."
+      "La stratigraphie ordonne les dépôts ; le paléomagnétisme rapproche des inversions du champ terrestre de chronologies calibrées ; la luminescence stimulée optiquement (OSL) estime le temps écoulé depuis la dernière remise à zéro suffisante du signal par la lumière ; la thermoluminescence peut dater une chauffe. Le radiocarbone date du carbone organique et dépend de sa provenance. La génétique peut renseigner des parentés et des mélanges, mais non restituer seule un itinéraire exact. Application à la carte du cours : notez pour chacun des quatre points le nom, la date ou la plage, la nature de la preuve et une limite. Une légende doit préciser que les contours sont schématiques. Sans donnée reliant des points, évitez les flèches de déplacement. Pour comparer deux sites, exprimez leurs dates dans la même unité et précisez quels événements elles représentent."
     ],
     [
       "Glossaire",
@@ -220,7 +220,7 @@ const civilisations = [
     "Une occupation est une preuve locale, non une généalogie ni un itinéraire."
   ],
   "seminar": "500–700 mots : les dispersions humaines exigeaient-elles des innovations anatomiques ou techniques particulières ? Mobiliser Dmanisi et deux autres sites. Barème /20 : données 6, méthodes 5, critique 5, argumentation 4. Corrigé indicatif : Dmanisi contredit la nécessité d'un gros cerveau ; le Sahul pose la question des traversées ; White Sands montre la valeur des datations indépendantes. Éviter les conclusions causales sans preuve.",
-  "review": "J+2 : distinguer Homo et Sapiens, Ma et ka. J+7 : restituer les quatre sites et leurs preuves. J+30 : expliquer le débat de Misliya et l'effet réservoir. Flashcards : D4500 → 546 cm³ ; Sahul → Australie et Nouvelle-Guinée ; OSL → dernière exposition lumineuse ; présence → pas filiation ; White Sands → empreintes ; Misliya → âge discuté.",
+  "review": "J+2 : distinguer Homo et Sapiens, Ma et ka. J+7 : restituer les quatre sites et leurs preuves. J+30 : expliquer le débat de Misliya et l'effet réservoir. Flashcards : D4500 → 546 cm³ ; Sahul → Australie et Nouvelle-Guinée ; OSL → dernière remise à zéro suffisante du signal par la lumière ; présence → pas filiation ; White Sands → empreintes ; Misliya → âge discuté.",
   "sources": [
     [
       "Ferring et al.",
@@ -287,14 +287,14 @@ const civilisations = [
       "anglais"
     ]
   ],
-  "overview": "<p><strong>Introduction.</strong> Des outils en Géorgie, une mâchoire au Levant, des sédiments dans le Sahul et des empreintes au Nouveau-Mexique offrent quatre façons d’attester une présence. Comment comparer des traces aussi différentes pour discuter d’une dispersion ? Pour chaque site, relevez le matériau daté, l’événement auquel il est relié et la portée de la conclusion.</p>"
+  "overview": "<p><strong>Introduction.</strong> Des outils en Géorgie, une mâchoire au Levant, des sédiments dans le Sahul et des empreintes au Nouveau-Mexique offrent quatre façons d’attester une présence. Comment comparer des traces aussi différentes pour discuter d’une dispersion ? Pour chaque site, relevez le matériau daté, l’événement auquel il est relié et la portée de la conclusion.</p><p><strong>Passerelle facultative et approfondissement :</strong> Géographie : comparer les preuves de présence et les itinéraires hypothétiques.</p>"
 },
   {
   "id": "mobilites",
   "title": "Chasseurs-cueilleurs et mobilités",
   "goal": "Distinguer mobilité résidentielle et logistique, interpréter trois indices archéologiques et défendre une hypothèse réfutable.",
-  "prerequisite": "Les premières migrations humaines ; distinguer observation et interprétation.",
-  "overview": "<p><strong>Introduction.</strong> Des foyers, des outils et des dents d’animaux révèlent des activités accomplies en des lieux et à des moments différents. Comment reconstituer la durée d’un séjour et distinguer un camp occupé longtemps d’un site revisité ? La leçon combine les échelles de mobilité de Binford et une étude archéologique de la saison de chasse à Hayonim.</p><p>Pourquoi se déplacer, pourquoi revenir, pourquoi rester ? Étude essentielle : 40 min ; parcours universitaire : 2 h ; recherche : 4 h.</p>",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines ; distinguer observation et interprétation.",
+  "overview": "<p><strong>Introduction.</strong> Des foyers, des outils et des dents d’animaux révèlent des activités accomplies en des lieux et à des moments différents. Comment reconstituer la durée d’un séjour et distinguer un camp occupé longtemps d’un site revisité ? La leçon combine les échelles de mobilité de Binford et une étude archéologique de la saison de chasse à Hayonim.</p><p>Pourquoi se déplacer, pourquoi revenir, pourquoi rester ? Étude essentielle : 40 min ; parcours universitaire : 2 h ; recherche : 4 h.</p><p><strong>Passerelle facultative et approfondissement :</strong> Anthropologie et écologie : tester les hypothèses de mobilité saisonnière.</p>",
   "sections": [
     [
       "Habiter un territoire",
@@ -318,7 +318,7 @@ const civilisations = [
     ],
     [
       "Comparer les preuves",
-      "Un mur renseigne sur l’investissement ; une pierre distante sur la circulation ; une dent sur un événement biologique. Aucun indice isolé ne démontre à lui seul un calendrier résidentiel. Les couches remaniées et les dépôts mêlés peuvent produire une fausse impression de continuité. Exemple fictif : sur dix dents provenant d’un même dépôt, quatre sont attribuées à l’automne. La proportion est 4 ÷ 10 × 100, soit 40 % des dents étudiées. Ce résultat décrit l’échantillon. Si l’on ajoute des dents d’une autre couche, le total peut agréger deux occupations. Pour départager fréquentation longue et visites séparées, comparez les couches et recherchez des indices saisonniers indépendants."
+      "Un mur renseigne sur l’investissement ; une pierre distante sur la circulation ; une dent sur un événement biologique. Aucun indice isolé ne démontre à lui seul un calendrier résidentiel. Les couches remaniées et les dépôts mêlés peuvent produire une fausse impression de continuité. Exemple fictif : sur dix dents provenant d’un même dépôt, quatre sont attribuées à l’automne. La proportion est 4 ÷ 10 × 100, soit 40 % des dents étudiées, et non nécessairement 40 % des animaux : plusieurs dents peuvent provenir du même individu. Ce résultat décrit l’échantillon. Si l’on ajoute des dents d’une autre couche, le total peut agréger deux occupations. Pour départager fréquentation longue et visites séparées, comparez les couches et recherchez des indices saisonniers indépendants."
     ],
     [
       "Réseaux sociaux et ethnographie",
@@ -369,7 +369,7 @@ const civilisations = [
   ],
   "dossier": "Document authentique : Lieberman [2], figure 1 (carte des sites) et illustrations de la méthode dentaire dans l’article original, accessible sur Persée. Observer les documents dans leur contexte ; aucune reproduction locale sans licence vérifiée. Question : que mesure la dent directement ? Corrigé : un signal biologique servant à estimer une saison, non la durée de présence humaine. Comparer ensuite le résumé et les figures de Migliano [3], accessibles selon les droits de l’éditeur. Pour l’activité obligatoire, retenez la chaîne expliquée dans le cours : dépôt de cément → indice de saison de mort → hypothèse de chasse → scénario d’occupation à vérifier. Les mesures du laboratoire sont fictives.",
   "activity": "Laboratoire sur données fictives : une couche A contient 8 dents attribuées à l’automne ; une couche B, indépendante, contient 6 dents attribuées au printemps. Les deux couches comportent des traces de foyer. 1. Calculer la proportion automnale de l’ensemble. 2. Proposer deux scénarios. 3. Identifier une preuve complémentaire et un biais. 4. Expliquer pourquoi le regroupement des couches est risqué.",
-  "correction": "1. 8/14 = 57,1 %. 2. Résidence prolongée avec activités variables, ou visites distinctes en automne et au printemps. 3. Chercher plusieurs séries saisonnières dans un contexte stratigraphique fin ; contrôler le remaniement et la conservation différentielle. 4. Le total efface la séparation des événements. Ces nombres sont inventés pour l’exercice et ne proviennent pas de Hayonim.",
+  "correction": "1. 8/14 = 57,1 %. 2. Résidence prolongée avec activités variables, ou visites distinctes en automne et au printemps. 3. Chercher plusieurs séries saisonnières dans un contexte stratigraphique fin ; contrôler le remaniement et la conservation différentielle. 4. Le total efface la séparation des événements. Il décrit les dents échantillonnées, non la proportion des animaux chassés ni la durée des séjours. Ces nombres sont inventés pour l’exercice et ne proviennent pas de Hayonim.",
   "quiz": [
     "Quel résultat permet le mieux de discuter la saison de chasse ?",
     [
@@ -503,8 +503,8 @@ const civilisations = [
   "id": "neolithiques",
   "title": "Néolithiques et domestications",
   "goal": "Distinguer collecte, culture, domestication et agriculture ; comparer quatre régions ; interpréter une série archéobotanique quantitative.",
-  "prerequisite": "Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
-  "overview": "<p><strong>Introduction.</strong> En passant du Proche-Orient au bas Yangzi, au Mexique et à la Nouvelle-Guinée, on change de plantes, de paysages et d’archives. Comment reconnaître une transformation des pratiques et une domestication lorsque les témoins diffèrent d’un site à l’autre ? La leçon établit des critères comparables et montre leurs limites.</p><p>Comment les pratiques humaines modifient-elles les populations vivantes ? Essentiel : 40 min ; universitaire : 2 h ; recherche : 4 h.</p>",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
+  "overview": "<p><strong>Introduction.</strong> En passant du Proche-Orient au bas Yangzi, au Mexique et à la Nouvelle-Guinée, on change de plantes, de paysages et d’archives. Comment reconnaître une transformation des pratiques et une domestication lorsque les témoins diffèrent d’un site à l’autre ? La leçon établit des critères comparables et montre leurs limites.</p><p>Comment les pratiques humaines modifient-elles les populations vivantes ? Essentiel : 40 min ; universitaire : 2 h ; recherche : 4 h.</p><p><strong>Passerelle facultative et approfondissement :</strong> Biologie évolutive et statistiques : comparer les indicateurs de domestication.</p>",
   "sections": [
     [
       "Des néolithisations au pluriel",
@@ -512,7 +512,7 @@ const civilisations = [
     ],
     [
       "Quatre concepts",
-      "Collecter consiste à prélever des ressources ; cultiver implique de favoriser la croissance des plantes ; domestiquer implique une transformation héréditaire de populations sous influence humaine ; une économie agricole repose principalement sur la production cultivée. Une plante cultivée peut encore présenter des caractères sauvages. [1] Exemple de raisonnement : une graine dans un foyer atteste qu’une plante est parvenue jusqu’au site. Une préparation répétée du sol peut étayer une hypothèse de culture. Une série de caractères héréditaires devenant plus fréquents apporte un autre type de preuve, utile pour discuter la domestication. La place de ces plantes dans l’alimentation exige des données supplémentaires. [1]"
+      "Collecter consiste à prélever des ressources ; cultiver implique de favoriser la croissance des plantes ; domestiquer implique une transformation héréditaire de populations sous influence humaine ; une économie agricole repose principalement sur la production de ressources végétales cultivées et/ou animales élevées. Une plante cultivée peut encore présenter des caractères sauvages. [1] Exemple de raisonnement : une graine dans un foyer atteste qu’une plante est parvenue jusqu’au site. Une préparation répétée du sol peut étayer une hypothèse de culture. Une série de caractères héréditaires devenant plus fréquents apporte un autre type de preuve, utile pour discuter la domestication. La place de ces plantes dans l’alimentation exige des données supplémentaires. [1]"
     ],
     [
       "Sélection et transmission",
@@ -524,7 +524,7 @@ const civilisations = [
     ],
     [
       "Chine : Tianluoshan",
-      "Dans le Zhejiang, Fuller et ses collègues comparent des bases d'épillets de riz. Entre environ 6 900 et 6 600 ans avant le présent, le caractère de rétention des grains devient plus fréquent : 27 % puis 39 %. La part des restes de riz parmi les restes végétaux passe de 8 % à 24 %. Ces deux indicateurs ne mesurent pas la même chose. [2] Exemple résolu sur des chiffres fictifs : un caractère passe de 20 % à 30 %. L’écart est 30 − 20 = 10 points de pourcentage. La hausse relative, rapportée à la valeur de départ, vaut 10 ÷ 20 × 100 = 50 %. À Tianluoshan, calculez séparément ces deux grandeurs pour les deux indicateurs. Le nombre de restes dépend aussi de leur conservation, du prélèvement et du traitement des plantes. Il ne mesure donc pas directement leur apport calorique. [2]"
+      "Dans le Zhejiang, Fuller et ses collègues comparent des bases d'épillets de riz. Entre environ 6 900 et 6 600 ans avant le présent, le caractère de rétention des grains devient plus fréquent : 27 % puis 39 %. La part des restes de riz parmi les restes végétaux passe de 8 % à 24 %. Ces deux indicateurs ne mesurent pas la même chose. [2] Exemple résolu sur des chiffres fictifs : un caractère passe de 20 % à 30 %. L’écart est 30 − 20 = 10 points de pourcentage. La hausse relative, rapportée à la valeur de départ, vaut 10 ÷ 20 × 100 = 50 %. À Tianluoshan, calculez séparément ces deux grandeurs pour les deux indicateurs. Le nombre de restes dépend aussi de leur conservation, du prélèvement et du traitement des plantes. Il ne mesure donc pas directement leur apport calorique. Une hausse de fréquence des caractères de domestication ne permet pas non plus de dater précisément le début de la domestication. [2]"
     ],
     [
       "Mexique : Xihuatoxtla",
@@ -616,7 +616,7 @@ const civilisations = [
     ],
     [
       "Agriculture ?",
-      "Système économique où la culture domine."
+      "Système économique où la production végétale cultivée et/ou animale élevée domine."
     ],
     [
       "Le Néolithique débute-t-il partout simultanément ?",
@@ -771,8 +771,8 @@ const civilisations = [
   "title": "Villages et premières sociétés agricoles",
   "revision": 1,
   "goal": "Comparer deux habitats, interpréter les indices de santé et discuter les modèles d'organisation sociale.",
-  "prerequisite": "Néolithiques et domestications.",
-  "overview": "<p><strong>Introduction.</strong> Jéricho conserve des ouvrages collectifs et Çatalhöyük une longue succession de maisons et de sépultures. Que permettent ces vestiges de comprendre de l’habitat, de la santé et de l’organisation sociale ? On partira des traces de résidence, avant d’examiner les interprétations politiques et démographiques qu’elles peuvent soutenir.</p><p>Problématique : vivre ensemble transforme-t-il nécessairement la société ? 40 minutes / 2 heures / 4 heures.</p>",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.",
+  "overview": "<p><strong>Introduction.</strong> Jéricho conserve des ouvrages collectifs et Çatalhöyük une longue succession de maisons et de sépultures. Que permettent ces vestiges de comprendre de l’habitat, de la santé et de l’organisation sociale ? On partira des traces de résidence, avant d’examiner les interprétations politiques et démographiques qu’elles peuvent soutenir.</p><p>Problématique : vivre ensemble transforme-t-il nécessairement la société ? 40 minutes / 2 heures / 4 heures.</p><p><strong>Passerelle facultative et approfondissement :</strong> Bioarchéologie et démographie : examiner les limites des estimations de population.</p>",
   "sections": [
     [
       "Habiter durablement",
@@ -784,7 +784,7 @@ const civilisations = [
     ],
     [
       "Çatalhöyük",
-      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
+      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. Il faut distinguer surface totale du site, surface occupée pendant une phase et incertitude sur le nombre de personnes par habitation. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
     ],
     [
       "Maison et société",
@@ -951,8 +951,8 @@ const civilisations = [
   "id": "methodes-archeologiques",
   "title": "Méthodes archéologiques : de la trace à la preuve",
   "goal": "Construire une chronologie relative, interpréter une datation et distinguer observation, hypothèse et conclusion.",
-  "prerequisite": "Leçons 1 à 5.",
-  "overview": "<p><strong>Introduction.</strong> Un charbon découvert dans une fosse fournit une mesure, mais la question de recherche peut concerner le moment où la fosse a été creusée. Comment relier l’âge d’un matériau à un événement archéologique ? On construira une chronologie relative, puis on examinera les datations et leurs limites.</p><p>Comment produire une preuve à partir d'un contexte incomplet ? 40 minutes / 2 heures / 4 heures.</p>",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçons 1 à 5.",
+  "overview": "<p><strong>Introduction.</strong> Un charbon découvert dans une fosse fournit une mesure, mais la question de recherche peut concerner le moment où la fosse a été creusée. Comment relier l’âge d’un matériau à un événement archéologique ? On construira une chronologie relative, puis on examinera les datations et leurs limites.</p><p>Comment produire une preuve à partir d'un contexte incomplet ? 40 minutes / 2 heures / 4 heures.</p><p><strong>Passerelle facultative et approfondissement :</strong> Physique et probabilités : approfondir la calibration radiocarbone.</p>",
   "sections": [
     [
       "Enquête et contexte",
@@ -976,7 +976,7 @@ const civilisations = [
     ],
     [
       "Choisir la courbe",
-      "IntCal20 couvre les échantillons terrestres de l'hémisphère Nord jusqu'à 55 000 années calendaires BP. Les échantillons marins demandent une autre courbe et une correction du réservoir local lorsque pertinente. [1, 2] Le choix dépend de la provenance du carbone. Pour un échantillon terrestre pertinent de l’hémisphère Nord, IntCal20 est une référence dans sa plage de couverture. Pour des ressources marines, la calibration doit tenir compte du réservoir marin. De l’eau douce contenant du carbone ancien peut aussi fausser l’âge apparent, comme dans le cas de White Sands étudié dans le cours sur les migrations. [1, 2]"
+      "IntCal20 couvre les échantillons terrestres de l'hémisphère Nord jusqu'à 55 000 années calendaires BP. Pour les échantillons terrestres de l’hémisphère Sud, examiner la pertinence de SHCal20 et, en zone de transition, la provenance effective du carbone. Les échantillons marins demandent une autre courbe et une correction du réservoir local lorsque pertinente. [1, 2] Le choix dépend de la provenance du carbone. Pour un échantillon terrestre pertinent de l’hémisphère Nord, IntCal20 est une référence dans sa plage de couverture. Pour des ressources marines, la calibration doit tenir compte du réservoir marin. De l’eau douce contenant du carbone ancien peut aussi fausser l’âge apparent, comme dans le cas de White Sands étudié dans le cours sur les migrations. [1, 2]"
     ],
     [
       "Lire une date",
@@ -984,7 +984,7 @@ const civilisations = [
     ],
     [
       "Datations complémentaires",
-      "La dendrochronologie compare des séries de cernes ; la luminescence peut dater la dernière exposition à la lumière de grains minéraux dans des conditions adaptées. La méthode doit dater l'événement pertinent, non simplement un matériau associé. Pour choisir entre des méthodes, comparez l’événement que chacune éclaire. Les cernes d’un bois donnent des repères de croissance. La luminescence d’un sédiment peut renseigner la dernière exposition des grains à la lumière avant l’enfouissement. Un résultat indépendant est utile s’il teste le rapport entre le matériau et l’événement étudié."
+      "La dendrochronologie compare des séries de cernes ; la luminescence peut dater la dernière exposition à la lumière de grains minéraux dans des conditions adaptées. La méthode doit dater l'événement pertinent, non simplement un matériau associé. Pour choisir entre des méthodes, comparez l’événement que chacune éclaire. Les cernes d’un bois donnent des repères de croissance. La luminescence d’un sédiment peut renseigner la dernière remise à zéro suffisante du signal par la lumière avant l’enfouissement ; un blanchiment incomplet peut biaiser l’estimation. Un résultat indépendant est utile s’il teste le rapport entre le matériau et l’événement étudié."
     ],
     [
       "Argumentation et éthique",
@@ -1180,13 +1180,13 @@ const civilisations = [
   {
     id: 'uruk', campusSpaces: ['Musée'], title: 'Mésopotamie : Uruk et les premiers comptes',
     goal: 'Relier trois catégories de vestiges à des fonctions urbaines et évaluer ce que les tablettes révèlent de la société.',
-    prerequisite: 'Néolithiques et domestications.',
-    overview: "<p><strong>Introduction.</strong> À la fin du IVe millénaire avant notre ère, Uruk concentre des habitants, des bâtiments et des activités spécialisées au sud de la Mésopotamie. Quelles traces permettent d’expliquer comment une telle ville fonctionne ? Nous partirons de l’approvisionnement et des ateliers, puis nous lirons une tablette comme le produit d’une institution.</p>",
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.',
+    overview: "<p><strong>Introduction.</strong> À la fin du IVe millénaire avant notre ère, Uruk concentre des habitants, des bâtiments et des activités spécialisées au sud de la Mésopotamie. Quelles traces permettent d’expliquer comment une telle ville fonctionne ? Nous partirons de l’approvisionnement et des ateliers, puis nous lirons une tablette comme le produit d’une institution.</p><p><strong>Passerelle facultative et approfondissement :</strong> Économie : comparer les circuits de redistribution.</p>",
     sections: [
       ["Reconnaître une ville","Uruk est un centre majeur du sud mésopotamien à la fin du IVe millénaire avant notre ère. Son étendue, ses ensembles monumentaux et les traces de production spécialisée invitent à penser ensemble population, organisation du travail et relations avec un arrière-pays. La combinaison des indices compte davantage qu’un seuil universel de superficie. [1] Un bâtiment monumental signale un investissement, tandis que des déchets regroupés près de fours peuvent renseigner sur la production. Pour parler d’un système urbain, posez une troisième question : comment les habitants et les activités sont-ils reliés aux autres établissements ? Enquêter sur les lieux de production ou de stockage aide à passer de la description d’un grand site à celle de son rôle régional. [1]"],
       ["Approvisionner et coordonner","Des habitants qui travaillent régulièrement dans des ateliers ont besoin d’un approvisionnement en denrées et matériaux. On peut formuler des hypothèses sur leur circulation par les échanges, les institutions ou des réseaux domestiques. Des empreintes de sceaux, des contenants standardisés et des tablettes signalent des pratiques de contrôle et de mesure. Leur présence seule livre peu sur les proportions respectives de ces différents circuits. [1, 2] Suivez une denrée jusqu’à son lieu de consommation. Elle peut passer par un entrepôt administré, être échangée entre producteurs et ateliers ou être acheminée par des ménages. Ces circuits peuvent coexister. Exemple fictif : deux ateliers utilisent des jarres identiques, mais les analyses d’argile indiquent deux productions locales. Cela appuie la diffusion d’une forme commune et invite à vérifier séparément qui organisait la distribution. Des scellés identiques attachés à des livraisons datées constitueraient un autre indice."],
       ["Écrire pour compter","Une partie importante des premiers documents d’Uruk relève de l’administration. Les signes et les nombres permettent de comparer des quantités, de nommer des catégories et de garder une trace au-delà de la mémoire individuelle. Une tablette qui classe une denrée éclaire la façon dont une institution la comptait. D’autres activités, peu consignées ou effectuées sur des supports périssables, restent moins visibles. [2] Notice intégrée : la tablette du Metropolitan Museum consigne des produits d’orge, notamment le malt. La provenance d’Uruk est probable et le musée propose un lien avec la distribution de grain par une grande institution. Séparez les entrées identifiées, l’attribution de provenance et l’hypothèse sur le circuit de distribution. La possibilité de lire certaines catégories ne permet pas de mesurer la part des livraisons qui échappaient à cette comptabilité. [3]"],
-      ["Comparer à bonne échelle","Le mot « première » dépend des critères retenus et de l’état des fouilles. À l’échelle régionale, une forme céramique commune peut circuler par migration, commerce ou imitation. Pour défendre une domination politique, il faut montrer des indices supplémentaires de décisions ou d’administration partagées. [1] Pour comparer deux sites, vérifiez d’abord la contemporanéité des couches et l’étendue des surfaces fouillées. Une seule archive abondante peut refléter un lieu de dépôt favorable autant qu’une administration importante. Confrontez ensuite la concentration de ces documents à la répartition d’indicateurs indépendants comme les installations de stockage."],
+      ["Comparer à bonne échelle","Le mot « première » dépend des critères retenus et de l’état des fouilles. Urbanisation, formation de l’État et apparition de l’écriture sont des phénomènes distincts : aucun ne constitue à lui seul un critère universel de civilisation. À l’échelle régionale, une forme céramique commune peut circuler par migration, commerce ou imitation. Pour défendre une domination politique, il faut montrer des indices supplémentaires de décisions ou d’administration partagées. [1] Pour comparer deux sites, vérifiez d’abord la contemporanéité des couches et l’étendue des surfaces fouillées. Une seule archive abondante peut refléter un lieu de dépôt favorable autant qu’une administration importante. Confrontez ensuite la concentration de ces documents à la répartition d’indicateurs indépendants comme les installations de stockage."],
       ["Synthèse","La taille et les monuments d’Uruk éclairent l’ampleur de la coordination. Les ateliers, les contenants et les scellés permettent de comparer des circuits d’approvisionnement. Les tablettes documentent les opérations que leurs auteurs ont choisi d’enregistrer. Une conclusion sur l’ensemble de la ville exige de confronter ces trois types de traces."]
     ],
     diagram: ['Relier trois archives matérielles à des fonctions urbaines', ['Archive', 'Question de recherche'], [['Bâtiments monumentaux', 'Qui organise la construction et l’entretien ?'], ['Scellés et contenants', 'Qui contrôle l’accès et mesure les quantités ?'], ['Tablettes de comptes', 'Que choisit-on de consigner et pour qui ?']]],
@@ -1205,8 +1205,8 @@ const civilisations = [
   {
     id: 'nil', title: 'Égypte ancienne : le Nil, la royauté et la Nubie',
     goal: 'Expliquer la formation de la royauté égyptienne en associant milieux, institutions et circulation, puis critiquer une image officielle.',
-    prerequisite: 'Mésopotamie : Uruk et les premiers comptes.',
-    overview: "<p><strong>Introduction.</strong> La vallée du Nil relie des sites éloignés, de la Nubie au delta. Comment les milieux, les échanges et les institutions éclairent-ils l’émergence des royautés ? Deux objets, la palette de Narmer et le brûle-parfum de Qustul, permettent de comparer des images d’autorité produites dans des contextes différents.</p>",
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Mésopotamie : Uruk et les premiers comptes.',
+    overview: "<p><strong>Introduction.</strong> La vallée du Nil relie des sites éloignés, de la Nubie au delta. Comment les milieux, les échanges et les institutions éclairent-ils l’émergence des royautés ? Deux objets, la palette de Narmer et le brûle-parfum de Qustul, permettent de comparer des images d’autorité produites dans des contextes différents.</p><p><strong>Passerelle facultative et approfondissement :</strong> Histoire de l’art : comparer les représentations royales.</p>",
     sections: [
       ["Un milieu aménagé","La vallée et le delta du Nil offrent des terres cultivables et un axe de déplacement. Les crues renouvelaient l’accès à l’eau et aux sédiments, avec des conséquences variables selon leur hauteur et les lieux. Les institutions déterminent une partie de la manière dont l’eau, le travail et les récoltes sont organisés. La vallée prédispose à certaines formes de circulation et laisse ouvertes plusieurs formes d’organisation. [1] À l’échelle d’une parcelle, l’accès à l’eau concerne le calendrier et les possibilités de culture. À l’échelle de la vallée, le fleuve facilite le déplacement de ressources et de personnes. Pour expliquer la formation d’un royaume, il faut encore montrer quelles communautés coordonnent ces flux et quelles preuves attestent la portée de leur pouvoir. [1]"],
       ["Former un royaume","Autour de 3100 avant notre ère, les débuts dynastiques donnent des signes d’unification politique. Une image de victoire royale témoigne de ce qu’un commanditaire choisit de rendre visible. Pour discuter la durée ou la géographie du processus, confrontez-la aux sépultures, aux pratiques administratives et à la distribution des objets entre sites. [1, 2] Notice intégrée : sur une face de la palette cérémonielle conservée au Caire, Narmer porte la couronne blanche et lève une massue au-dessus d’un captif. Identifiez d’abord le geste, les attributs et la relation entre les figures. L’interprétation minimale porte sur la représentation d’une victoire royale. Identifier une bataille décisive et la localiser réclamerait un autre témoignage ou des indices archéologiques indépendants. [4]"],
@@ -1232,8 +1232,8 @@ const civilisations = [
   {
     id: 'indus', title: 'Indus : villes et pouvoirs sans textes déchiffrés',
     goal: 'Défendre deux modèles d’organisation urbaine compatibles avec les vestiges et préciser leurs limites.',
-    prerequisite: 'Mésopotamie et Égypte ancienne.',
-    overview: "<p><strong>Introduction.</strong> Harappa et Mohenjo-Daro appartiennent à un réseau urbain étendu. Les briques, drains et sceaux y renseignent des pratiques communes, alors que les signes restent sans lecture consensuelle. Comment tester différents modèles de coordination à partir de ces traces ?</p>",
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Mésopotamie et Égypte ancienne.',
+    overview: "<p><strong>Introduction.</strong> Harappa et Mohenjo-Daro appartiennent à un réseau urbain étendu. Les briques, drains et sceaux y renseignent des pratiques communes, alors que les signes restent sans lecture consensuelle. Comment tester différents modèles de coordination à partir de ces traces ?</p><p><strong>Passerelle facultative et approfondissement :</strong> Urbanisme : étudier les réseaux et les limites des archives.</p>",
     sections: [
       ["Une urbanisation distribuée","La phase urbaine harappéenne, approximativement de 2600 à 1900 avant notre ère, associe des centres de tailles différentes dans une région couvrant des parties du Pakistan et de l’Inde actuels. Harappa et Mohenjo-Daro fournissent deux exemples. Les plans et infrastructures observés à un endroit demandent une comparaison avant d’être généralisés. [1, 2] La phase urbaine sert de repère chronologique pour comparer des ensembles contemporains. Elle n’implique pas que chaque ville se développe de la même façon. Un quartier fouillé documente des activités locales. Pour caractériser la ville ou un réseau plus large, comparez plusieurs ensembles datés, ainsi que la distribution des infrastructures."],
       ["Construire et entretenir","Dans plusieurs ensembles urbains, des briques de dimensions récurrentes et des dispositifs de drainage rendent visibles des conventions de construction et un effort d’entretien. Une mesure commune peut se diffuser par apprentissage professionnel, normes civiques, circulation des artisans ou décision d’une autorité plus large. Il faut donc chercher où la convention varie et quel organisme a pu la faire respecter. [1] Exemple fictif : des drains suivent une pente cohérente sur plusieurs rues. Cela montre une coordination à l’échelle du tronçon. Une agence commune pourrait avoir conçu le réseau, ou des quartiers avoir raccordé progressivement leurs installations. Des joints de reprise et des dates de construction décalées appuieraient le second scénario. Des travaux synchrones et des modules identiques appuieraient le premier, en laissant ouverte la question de l’autorité qui les finance."],
@@ -1256,8 +1256,8 @@ const civilisations = [
   {
     id: 'chine', title: 'Chine ancienne : du riz aux archives des Shang',
     goal: 'Placer les indices de culture du riz et les archives divinatoires à leurs échelles respectives, puis critiquer une source de cour.',
-    prerequisite: 'Néolithiques et domestications, Mésopotamie.',
-    overview: "<p><strong>Introduction.</strong> Les restes végétaux du bas Yangzi et les archives divinatoires d’Anyang se rapportent à des lieux, des périodes et des milieux sociaux différents. Comment comparer ce que ces deux dossiers permettent de savoir sur des pratiques agricoles et sur les décisions d’une cour ?</p>",
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications, Mésopotamie.',
+    overview: "<p><strong>Introduction.</strong> Les restes végétaux du bas Yangzi et les archives divinatoires d’Anyang se rapportent à des lieux, des périodes et des milieux sociaux différents. Comment comparer ce que ces deux dossiers permettent de savoir sur des pratiques agricoles et sur les décisions d’une cour ?</p><p><strong>Passerelle facultative et approfondissement :</strong> Histoire des techniques : comparer les indices de coordination politique.</p>",
     sections: [
       ["Des mondes régionaux","Le bas Yangzi et le bassin du fleuve Jaune correspondent à des zones écologiques différentes. Les trajectoires agricoles y incluent, selon les sites et les périodes, riz et millets. Parler de plusieurs trajectoires aide à éviter de transformer les résultats obtenus sur un site en histoire uniforme de la Chine ancienne. [1, 2] Une plante attestée sur un site donne un point de départ pour l’histoire de son usage. Les comparaisons deviennent plus robustes lorsque les sites sont datés et que les méthodes de prélèvement sont connues. Pour discuter riz et millets, examinez la variation des assemblages plutôt que de tracer une frontière agricole immuable. [1, 2]"],
       ["Deux échelles chronologiques","Les phytolithes du bas Yangzi nourrissent une discussion sur des pratiques de culture au début de l’Holocène. Les archives d’Anyang appartiennent aux derniers siècles des Shang, au IIe millénaire avant notre ère. Les millénaires qui séparent les deux dossiers imposent des étapes intermédiaires si l’on veut défendre un lien causal. [1, 3] Notice intégrée : un phytolithe est un microreste minéral produit dans un tissu végétal. À Shangshan et Hehuashan, Zuo et ses collègues associent l’étude de phytolithes attribués au riz à des datations du début de l’Holocène. L’âge du dépôt, l’attribution au riz et l’interprétation en termes de domestication sont trois étapes qui demandent chacune une justification. [1]"],
@@ -1282,8 +1282,8 @@ const civilisations = [
   {
     id: 'ameriques', title: 'Amériques : Caral et Teotihuacan',
     goal: 'Comparer deux formes d’urbanisation en respectant la séparation des périodes et des régions.',
-    prerequisite: 'Uruk et Indus.',
-    overview: "<p><strong>Introduction.</strong> Entre la côte du Pérou et le bassin de Mexico, le rapprochement entre Caral et Teotihuacan doit traverser une grande distance et plusieurs millénaires. Comment comparer l’organisation de chantiers et d’habitats sans effacer les contextes qui donnent un sens à chaque indice ?</p>",
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Uruk et Indus.',
+    overview: "<p><strong>Introduction.</strong> Entre la côte du Pérou et le bassin de Mexico, le rapprochement entre Caral et Teotihuacan doit traverser une grande distance et plusieurs millénaires. Comment comparer l’organisation de chantiers et d’habitats sans effacer les contextes qui donnent un sens à chaque indice ?</p><p><strong>Passerelle facultative et approfondissement :</strong> Anthropologie : comparer les trajectoires régionales.</p>",
     sections: [
       ["Deux contextes éloignés","Caral se situe dans la vallée de Supe, sur la côte centrale du Pérou. Teotihuacan est implantée dans le bassin de Mexico. Plus de deux millénaires séparent les principales dates anciennes publiées pour Caral et le développement urbain de Teotihuacan. La comparaison porte sur les mécanismes de coordination et sur les traces disponibles. Elle ne demande pas de supposer un contact entre les deux sociétés. [1, 2, 3] Situez d’abord les deux cas sur deux axes. Dans l’espace, Caral appartient à la vallée côtière de Supe et Teotihuacan au bassin de Mexico. Dans le temps, les datations de Caral étudiées ici se rapportent aux IIIe et début du IIe millénaires avant notre ère, tandis que l’étude résidentielle de Clayton porte sur la Teotihuacan de l’époque classique. On compare donc des mécanismes documentés localement et à des moments distincts. [1, 3]"],
       ["Caral : dater le monumental","Les datations publiées par Shady Solís et ses collègues placent des occupations et constructions dans une fourchette qui couvre une grande partie du IIIe millénaire avant notre ère et atteint le début du IIe. Le contexte archéologique relie les échantillons datés à des activités précises. Une datation d’un matériau organique inclus dans une construction reste indirecte si sa fabrication ou sa réutilisation est antérieure. [1] Fiche intégrée : Shady Solís et ses collègues datent par radiocarbone du matériau végétal associé aux constructions. L’interprétation repose sur le lien entre les fibres, leur dépôt et le chantier. Si les fibres proviennent d’un matériau plus ancien réemployé, leur âge précède le dépôt. L’exemple réutilise la distinction entre matériau daté et événement historique du cours de méthodes. [1]"],
@@ -1307,8 +1307,8 @@ const civilisations = [
   {
     id: 'comparaison', title: 'Comparer les civilisations et débattre du progrès',
     goal: 'Soutenir une thèse comparative avec trois terrains, un contre-exemple et deux limites documentaires.',
-    prerequisite: 'Les sept leçons précédentes.',
-    overview: "<p><strong>Introduction.</strong> Uruk, l’Indus, Caral et Djenné-Djeno réunissent des indices de coordination, mais ceux-ci ne décrivent ni les mêmes institutions ni les mêmes conséquences sociales. Comment vérifier une affirmation sur les effets de l’urbanisation sans convertir la diversité des trajectoires en classement général ?</p>",
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Les sept leçons précédentes.',
+    overview: "<p><strong>Introduction.</strong> Uruk, l’Indus, Caral et Djenné-Djeno réunissent des indices de coordination, mais ceux-ci ne décrivent ni les mêmes institutions ni les mêmes conséquences sociales. Comment vérifier une affirmation sur les effets de l’urbanisation sans convertir la diversité des trajectoires en classement général ?</p><p><strong>Passerelle facultative et approfondissement :</strong> Philosophie des sciences : tester les critères de comparaison.</p>",
     sections: [
       ["Définir les propriétés comparées","« Civilisation » peut désigner un ensemble historique ou agréger des traits très différents. Pour argumenter, choisissez des propriétés observables, par exemple la densité de l’habitat, la spécialisation du travail et la manière de conserver des informations. Les trois peuvent évoluer selon des rythmes différents. L’unité de comparaison doit être précisée. Un quartier, une ville et un État n’ont pas les mêmes frontières. [1] Formulez une question comparable avant de choisir vos cas. Pour étudier l’entretien, par exemple, choisissez une installation identifiable, une durée et l’échelle à laquelle des réparations sont visibles. Pour étudier l’accès, précisez à quelles personnes et à quels biens vous faites référence. La construction d’un bâtiment et l’accès de plusieurs groupes à ses services sont deux indicateurs différents."],
       ["Djenné-Djeno : une autre forme urbaine","Le cas de Djenné-Djeno, dans le delta intérieur du Niger, élargit la comparaison. Roderick McIntosh souligne l’intérêt des groupes de sites voisins dans l’étude de cet urbanisme. À l’échelle du réseau, la coopération et la distribution des activités peuvent produire de la complexité. Une lecture focalisée sur la recherche d’un centre monumental risque alors de manquer une partie de l’organisation. [2] Fiche intégrée : McIntosh situe Djenné-Djeno parmi les sites du delta intérieur du Niger qui invitent à interroger les modèles urbains centrés sur un seul noyau dominant. Une concentration de vestiges observée à l’échelle d’un seul tell ne permet pas de caractériser le réseau entier. L’archéologue doit aussi cartographier les sites voisins et comparer leurs activités et leurs phases d’occupation. [2]"],
