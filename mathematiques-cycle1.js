@@ -166,6 +166,18 @@ function showMathDiagnostic(content) {
   };
 }
 
+const mathExplorationItems=[["fondements-1","Une conjecture à éprouver","La somme de deux impairs est paire. Quel argument établit la règle ?",["Tester 3 + 5","Écrire (2a+1)+(2b+1)=2(a+b+1)","Tester cent couples"],1,"La factorisation vaut pour tous les entiers a et b."],["fondements-2","Explorer les nombres","Quel est le plus petit ensemble contenant 7/2 ?",["ℕ","ℤ","ℚ"],2,"7/2 est rationnel et non entier."],["fondements-3","Explorer une application","f(a)=1, f(b)=1, f(c)=2, arrivée {1,2}. Quelle propriété ?",["Injective seulement","Surjective seulement","Bijective"],1,"Les deux valeurs sont atteintes, mais a et b ont la même image."],["fondements-4","Table de vérité","P est vraie, Q est fausse. Que vaut P ⇒ Q ?",["Vrai","Faux"],1,"C’est le seul cas où l’implication est fausse."],["fondements-5","Laboratoire de contre-exemples","Tout entier positif impair est premier. Quel cas réfute cette règle ?",["2","7","9"],2,"9 est impair, positif et composé."],["fondements-6","Construire une récurrence","Si Sₙ=n² pour la somme des n premiers impairs, quel terme ajouter ?",["2n−1","2n","2n+1"],2,"Le terme suivant est 2(n+1)−1. La somme devient (n+1)²."]];
+function mathExplorationPanel(lesson){
+ const item=mathExplorationItems.find(x=>x[0]===lesson.id);
+ if(!item)return '';
+ return '<section class="card" data-math-exploration><h3>'+e(item[1])+'</h3><p>'+e(item[2])+'</p><fieldset><legend>Choisis puis justifie mentalement</legend>'+item[3].map((x,i)=>'<p><label><input type="radio" name="math-explore" value="'+i+'"> '+e(x)+'</label></p>').join('')+'</fieldset><button type="button" data-explore-check>Vérifier</button><p role="status"></p><button type="button" data-explore-reset>Recommencer</button></section>';
+}
+function bindMathExploration(content,lesson){
+ const root=content.querySelector('[data-math-exploration]');if(!root)return;
+ const item=mathExplorationItems.find(x=>x[0]===lesson.id),status=root.querySelector('[role="status"]');
+ root.querySelector('[data-explore-check]').onclick=()=>{const choice=root.querySelector('input:checked');status.textContent=!choice?'Choisis une réponse.':Number(choice.value)===item[4]?'Correct. '+item[5]:'À revoir. '+item[5];};
+ root.querySelector('[data-explore-reset]').onclick=()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);status.textContent='';};
+}
 function showMathFoundationLesson(content,lesson) {
   const key='math-'+lesson.id;
   const model=lesson.id==='fondements-1';
@@ -179,6 +191,7 @@ function showMathFoundationLesson(content,lesson) {
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
+    ${mathExplorationPanel(lesson)}
     ${mathModelQuizMarkup(quiz)}
     <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
     <p>${model?'Objectif 2':'Objectifs 1 et 2'} · ${mathSectionLinks(model?[3]:guide.exercise)}</p>
@@ -207,6 +220,7 @@ function showMathFoundationLesson(content,lesson) {
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
   </article>`;
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
+  bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
   const form=content.querySelector('[data-math-proof]');
