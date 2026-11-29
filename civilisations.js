@@ -437,6 +437,33 @@ function bindHistoryMastery(view,key){
  };render();
 }
 
+function historyBridges(lesson){
+ const links={
+ 'evolution-humaine':[['mesures','Comprendre les incertitudes de datation'],['intro-physique','Distinguer modèle et observation']],
+ 'migrations-humaines':[['referentiels','Situer une observation dans un référentiel'],['mesures','Comparer des mesures incertaines']],
+ mobilites:[['arbitrages','Explorer les choix sous contrainte']],
+ neolithiques:[['arbitrages','Comparer les coûts et bénéfices de choix de subsistance']],
+ 'villages-neolithiques':[['mesures','Interpréter les mesures et leurs limites']],
+ 'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
+ uruk:[['arbitrages','Étudier les décisions économiques']],
+ nil:[['commentaire-litteraire','Distinguer description et interprétation']],
+ indus:[['intro-physique','Tester une hypothèse explicative']],
+ chine:[['qin','Prolonger vers la Chine impériale'],['confucius','Explorer la pensée chinoise']],
+ ameriques:[['mesures','Interroger les datations']],
+ comparaison:[['doute-argumentation','Comparer des arguments']],
+ athenes:[['socrate','Découvrir le questionnement socratique']],
+ 'empire-athenien':[['arbitrages','Examiner les choix sous contrainte']],
+ 'republique-romaine':[['introduction-philosophie','Explorer les questions politiques et morales']],
+ auguste:[['commentaire-litteraire','Analyser un discours de légitimation']]
+ };
+ const entries=(links[lesson.id]||[]).flatMap(([id,why])=>allStudyCourses().flatMap(c=>c.lessons.filter(l=>l.id===id).map(l=>({c,l,why}))));
+ if(!entries.length)return '';
+ return '<section class="card" data-history-bridges><h3>Horizons à explorer</h3><p>Passerelles facultatives vers des cours disponibles. Le bouton retour du navigateur permet de retrouver cette leçon.</p>'+entries.map(({c,l,why})=>'<p><button type="button" class="title-action" data-bridge-course="'+e(c.key)+'" data-bridge-id="'+e(l.id)+'">'+e(l.title)+'</button><br><small>'+e(c.title)+' · '+e(why)+'</small></p>').join('')+'</section>';
+}
+function bindHistoryBridges(view){
+ view.querySelectorAll('[data-bridge-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.bridgeCourse,button.dataset.bridgeId));
+}
+
 function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
@@ -469,6 +496,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
+      ${key==='histoire'||key==='antiquite'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -543,6 +571,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
   bindHistoryMastery(v,noteKey);
+  bindHistoryBridges(v);
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
