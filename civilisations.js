@@ -591,6 +591,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       link.textContent = 'Relire le passage du cours';
       link.onclick = ()=>jumpToStudySection(Number.isInteger(assessmentGuide?.quiz) ? `lesson-section-${assessmentGuide.quiz}` : quizReadingTarget(lesson));
       feedback.append(' ',link);
+      const retry=document.createElement('button');
+      retry.type='button';retry.textContent='Réessayer sans le corrigé';
+      retry.onclick=()=>{const form=v.querySelector('#history-quiz');form.reset();feedback.textContent='Reformulez le raisonnement de mémoire avant de choisir.';form.querySelector('input[type="radio"]')?.focus();};
+      const practice=document.createElement('button');
+      practice.type='button';practice.textContent='Faire un rappel actif';
+      practice.onclick=()=>{const target=v.querySelector('#migration-flashcards');if(target){target.setAttribute('tabindex','-1');jumpToStudySection(target.id);}else{jumpToStudySection('lesson-exercise');}};
+      feedback.append(' ',retry,' ',practice);
+      const prompt=document.createElement('p');prompt.textContent='Avant de réessayer : expliquez pourquoi votre première réponse était insuffisante et quel indice permet de la corriger.';feedback.append(prompt);
     }
   };
   v.querySelector('#lesson-practice-quiz')?.addEventListener('submit', event => {
@@ -600,6 +608,12 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     const selected = Number(new FormData(form).get('practice-answer'));
     const result = selected === correct ? 'Réponse correcte.' : `Réponse attendue : ${choices[correct]}.`;
     form.querySelector('[role="status"]').textContent = `${result} ${explanation}`;
+    if(selected!==correct){
+      const feedback=form.querySelector('[role="status"]');
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer';
+      retry.onclick=()=>{form.reset();feedback.textContent='Expliquez votre raisonnement avant de répondre.';form.querySelector('input[type="radio"]')?.focus();};
+      feedback.append(' ',retry);
+    }
   });
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   v.querySelector('#history-done').onchange = event => {
