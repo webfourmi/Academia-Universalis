@@ -65,8 +65,9 @@ function recordReview(course,lesson,correct){
 }
 
 function showCampus() {
-  v.innerHTML='<h2>Espaces du campus</h2><div class="grid">'+Object.entries(campusSpaces)
-    .map(([name, purpose])=>'<article class="card"><h3><button class="title-action" data-space="'+name+'">'+name+'</button></h3><p>'+purpose+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
+  const accents={'Amphithéâtre':'lecture','Séminaires':'seminar','Laboratoire':'lab','Atelier':'workshop','Musée':'museum'};
+  v.innerHTML='<h2>Le campus universitaire</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+Object.entries(campusSpaces)
+    .map(([name,purpose])=>'<article class="card au-campus-space" data-accent="'+(accents[name]||'default')+'"><h3><button type="button" class="title-action" data-space="'+e(name)+'">'+e(name)+'</button></h3><p>'+e(purpose)+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
   v.querySelectorAll('[data-space]').forEach(button=>button.onclick=()=>showSpace(button.dataset.space));
 }
 
@@ -142,7 +143,7 @@ function campusCourseActivityPanel(name) {
     course, entries:courseCampusActivities(course,name)
   })).filter(({entries})=>entries.length);
   const panel=document.createElement('section');
-  panel.className='card';
+  panel.className='card au-campus-activities';
   panel.innerHTML='<h3>Activités des cours</h3>';
   for(const mathSpace of mathActivities) {
     const button=document.createElement('button');
@@ -308,6 +309,14 @@ function showCampusLibrary(){
   });
  }
  search.oninput=resetPage;
+ const quick=document.createElement('div');quick.className='au-library-quick';quick.setAttribute('role','group');quick.setAttribute('aria-label','Ma bibliothèque');
+ const shelf=picks.find(p=>p.key==='status').select;
+ for(const [value,label] of [['','Catalogue'],['saved','Favoris'],['reading','En cours'],['read','Lus']]){
+   const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.shelf=value;
+   button.onclick=()=>{shelf.value=value;shelf.dispatchEvent(new Event('change'));};quick.append(button);
+ }
+ const sync=()=>quick.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.shelf===shelf.value)));
+ shelf.addEventListener('change',sync);sync();search.closest('label').after(quick);
  v.querySelector('#library-export').onclick=()=>{
   const text=matches.map(r=>[r.author,r.year,r.title,r.readUrl||r.url,r.access,r.rights].filter(Boolean).join(' · ')).join('\n\n');
   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='academia-bibliographie.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -338,9 +347,9 @@ function studentDesk() {
   const target=S.hours*60;
   const due=allStudyCourses().flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index,review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]}))).filter(item=>item.review&&reviewDue(item.review));
   due.sort((a,b)=>Number(a.review.correct)-Number(b.review.correct)||a.review.date.localeCompare(b.review.date));
-  v.innerHTML=`<h2>Mon bureau</h2><p class="session-label">${e(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p>
+  v.innerHTML=`<div class="au-desk"><div class="au-desk-heading"><h2>Mon bureau étudiant</h2><p class="session-label">${e(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><div class="au-desk-grid"><div class="au-desk-main">
   ${studentSessionCard()}
-  ${guidedJourneyCard()}
+  ${guidedJourneyCard()}</div><div class="au-desk-side">
   <section class="card"><h3>Révisions prioritaires · ${due.length}</h3>
   ${due.length?due.slice(0,3).map((item,i)=>`<h4><button class="title-action" data-desk-review="${i}">${e(item.lesson.title)}</button></h4><p>${e(item.course.title)}</p>`).join(''):'<p>Aucune révision à échéance.</p>'}
   ${due.length>3?'<button onclick="go(13)">Toutes les révisions</button>':''}</section>
@@ -348,7 +357,7 @@ function studentDesk() {
   <p>${minutes} / ${target} minutes étudiées</p><progress aria-label="Temps déclaré cette semaine" value="${Math.min(minutes,target)}" max="${target}"></progress>
   <form id="desk-time"><label for="desk-minutes">Temps total étudié aujourd’hui (minutes)</label><input id="desk-minutes" type="number" min="0" max="1440" step="1" required value="${log[today]||0}"><button>Enregistrer</button><p role="status"></p></form>
   <details><summary>Planning de la semaine</summary><p>Répartis librement tes ${target} minutes. Priorité aux révisions à échéance, puis à la prochaine leçon.</p><ol>${week.map(day=>`<li>${e(day)} · ${log[day]||0} min déclarées</li>`).join('')}</ol><button onclick="showSpace('Planning')">Calendrier du campus</button></details></section>
-  <article class="card"><h3><button class="title-action" onclick="go(12)">Explorer les matières</button></h3><p>Les quatre années du campus</p></article>`;
+  </div></div><section class="card au-desk-links"><h3>Mon espace personnel</h3><div class="au-desk-links-grid"><button type="button" onclick="go(12)">Mes enseignements</button><button type="button" onclick="go(6)">Mon carnet</button><button type="button" onclick="go(13)">Mon suivi et mes révisions</button><button type="button" onclick="go(5)">Bibliothèque</button><button type="button" onclick="go(11)">Campus</button><button type="button" onclick="showSpace(\'Planning\')">Mon planning</button></div></section></div>`;
   const session=v.querySelector('#desk-session');
   if(session)session.onclick=()=>showStudySession(session.dataset.sessionKey,Number(session.dataset.sessionMinutes));
   v.append(memoryPanel(),bookmarkPanel(),glossaryPanel());

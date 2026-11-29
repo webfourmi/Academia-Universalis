@@ -306,3 +306,198 @@ main { max-width: 1080px; }
 }
 .notebook-page .card { background: #fffdf5; }
 .notebook-page textarea { background: #fffcf1; }
+
+
+/* Humanisme contemporain — fondations, lot 2 */
+:root {
+  --au-green: #183b38; --au-ivory: #f7f4ec; --au-gold: #b39860;
+  --au-ink: #233b36; --au-sage: #e4ebe7; --au-white: #ffffff;
+  --au-night: #172723; --au-night-ink: #e4ebe7;
+  --au-serif: "Source Serif 4", Georgia, serif;
+  --au-sans: Inter, system-ui, sans-serif;
+  --au-radius: 12px;
+  --campus-ink: var(--au-ink); --campus-paper: var(--au-ivory);
+}
+body { background: var(--au-ivory); color: var(--au-ink); font-family: var(--au-sans); }
+h1,h2,h3,h4 { font-family: var(--au-serif); }
+.campus-brand { background: var(--au-green); color: #f7f4ec; border-bottom: 3px solid var(--au-gold); }
+.card { border-radius: var(--au-radius); }
+#campus-tools,#campus-shortcuts { background: var(--au-ivory); }
+#lesson-reading { font-family: var(--au-serif); line-height: 1.65; }
+#lesson-reading :is(button,input,select,textarea,.reading-controls) { font-family: var(--au-sans); }
+#lesson-reading[data-reading-theme="light"] { background: var(--au-white); color: var(--au-ink); }
+#lesson-reading[data-reading-theme="sepia"] { background: var(--au-ivory); color: var(--au-ink); --reading-panel: var(--au-sage); --reading-ink: var(--au-ink); --reading-link: #17665b; --reading-line: #45685d; }
+#lesson-reading[data-reading-theme="dark"] { background: var(--au-night); color: var(--au-night-ink); --reading-ink: var(--au-night-ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+
+/* Humanisme contemporain — lot 3 : composants et navigation */
+:root { --au-control-radius:8px; --au-focus:#17665b; --au-control-height:48px; }
+#campus-tools,#campus-shortcuts,#subject-nav { font-family:var(--au-sans); }
+#campus-tools,#campus-shortcuts { background:var(--au-green); border-color:var(--au-gold); }
+#campus-tools button,#campus-shortcuts button {
+  background:transparent; color:var(--au-white); border:1px solid transparent;
+  border-radius:var(--au-control-radius); min-height:var(--au-control-height);
+}
+#campus-tools button[aria-current]:not([aria-current="false"]),
+#campus-shortcuts button[aria-current]:not([aria-current="false"]) {
+  background:var(--au-sage); color:var(--au-green); border-color:var(--au-gold);
+}
+#campus-tools button:focus-visible,#campus-shortcuts button:focus-visible {
+  outline:2px solid #f7e5b7; outline-offset:1px;
+}
+#subject-nav button { min-height:var(--au-control-height); border-radius:var(--au-control-radius); }
+#view .title-action { text-decoration-color:#45685d; text-underline-offset:.2em; }
+#view .lesson-card .lesson-title { white-space:normal; overflow-wrap:anywhere; min-width:0; }
+#view .lesson-card { border-radius:var(--au-radius); }
+#view :is(button,input,select,textarea):not(.title-action) { border-radius:var(--au-control-radius); }
+#view :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid var(--au-focus); outline-offset:2px; }
+#lesson-reading[data-reading-theme="dark"] :is(button,a,input,select,textarea,summary):focus-visible { outline-color:#a7e4d4; }
+@media (hover:hover) {
+  #campus-tools button:hover,#campus-shortcuts button:hover { border-color:var(--au-gold); }
+}
+@media (max-width:400px) {
+  #campus-shortcuts button { font-size:.7rem; overflow-wrap:anywhere; }
+  #campus-tools { justify-content:flex-start; overflow-x:auto; }
+  #campus-tools button { flex-shrink:0; }
+}
+@media (forced-colors:active) {
+  #campus-tools button[aria-current],#campus-shortcuts button[aria-current] { outline:2px solid Highlight; }
+}
+
+
+/* Humanisme contemporain — lot 4 : bureau étudiant */
+.au-desk-heading { margin-block:1rem 1.25rem; }
+.au-desk-heading h2 { margin:0; font-size:clamp(1.65rem,4vw,2.25rem); white-space:normal; }
+.au-desk-heading p { margin:.25rem 0; }
+.au-desk-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+.au-desk-main,.au-desk-side { min-width:0; display:grid; align-content:start; gap:.75rem; }
+.au-desk-grid .card { margin:0; min-width:0; }
+.au-desk .next-session { background:var(--au-green); color:var(--au-white); border-color:var(--au-green); padding:clamp(1rem,3vw,1.75rem); }
+.au-desk .next-session :is(h3,p,small,.title-action) { color:var(--au-white); white-space:normal; overflow-wrap:anywhere; }
+.au-desk .next-session .session-label { color:#e5d3ab; }
+#view .au-desk .next-session .title-action:hover { color:#e5d3ab; }
+#view .au-desk .next-session :focus-visible { outline-color:#e5d3ab; }
+.au-desk .next-session progress { accent-color:#d8c394; }
+.au-desk #desk-time { display:grid; gap:.5rem; }
+.au-desk #desk-time input { width:100%; min-width:0; box-sizing:border-box; }
+.au-desk #desk-time [role=status]:empty { display:none; }
+.au-desk-links { margin-block:1rem; }
+.au-desk-links-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.au-desk-links-grid button { min-height:48px; background:var(--au-sage); color:var(--au-green); white-space:normal; overflow-wrap:anywhere; text-align:start; }
+@media(min-width:850px) { .au-desk-grid { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); } .au-desk-links-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+
+/* Humanisme contemporain — lot 5 : campus et enseignements */
+.au-campus-intro { color:var(--campus-muted); max-width:65ch; }
+.au-campus-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1rem; }
+.au-campus-space { --space-accent:var(--au-green); border-inline-start:4px solid var(--space-accent); padding:1rem; min-width:0; }
+.au-campus-space[data-accent="seminar"] { --space-accent:#51415f; }
+.au-campus-space[data-accent="lab"] { --space-accent:#24565c; }
+.au-campus-space[data-accent="workshop"] { --space-accent:#875c43; }
+.au-campus-space[data-accent="museum"] { --space-accent:#79633d; }
+#view .au-campus-space h3 .title-action { color:var(--space-accent); white-space:normal; overflow-wrap:anywhere; }
+.au-campus-space p { margin:.4rem 0 0; color:var(--campus-muted); }
+.au-campus-activities details { border-top:1px solid var(--campus-line); padding:.75rem 0; }
+.au-campus-activities summary { cursor:pointer; font-weight:600; }
+.au-campus-activities li { margin-block:.35rem; }
+.au-campus-activities .title-action { white-space:normal; overflow-wrap:anywhere; }
+.subject-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:.8rem; }
+#view .subject-card { background:var(--au-white); padding:1rem; border-inline-start:3px solid var(--au-gold); min-width:0; }
+.subject-heading { flex-wrap:wrap; white-space:normal; }
+.subject-heading h3,.subject-heading span { overflow:visible; text-overflow:clip; }
+#view .subject-heading .title-action { white-space:normal; overflow-wrap:anywhere; }
+.subject-action { min-height:48px; }
+.year-choice { border-radius:var(--au-radius); min-height:48px; }
+#view .lesson-card { padding:.75rem 1rem; background:var(--au-white); }
+#view .lesson-name { white-space:normal; overflow-wrap:anywhere; overflow:visible; text-overflow:clip; min-width:0; }
+#view .lesson-title { min-height:48px; }
+.lesson-status { color:#45685d; }
+.lesson-updated { color:#65547d; }
+
+
+/* Humanisme contemporain — lot 6 : lecture et pédagogie active */
+#view .reading-title { font-family:var(--au-serif); font-size:clamp(1.7rem,4vw,2.4rem); white-space:normal; overflow-wrap:anywhere; line-height:1.2; }
+#lesson-reading { max-width:76ch; margin-inline:auto; padding:clamp(1rem,3vw,2rem); overflow-wrap:break-word; }
+#lesson-reading > p { line-height:1.65; }
+#lesson-reading > h3 { margin-block:1.6em .6em; line-height:1.3; }
+#lesson-reading .au-reading-objective { background:var(--reading-panel,var(--au-sage)); color:var(--reading-ink,var(--au-ink)); border-inline-start:4px solid var(--reading-line,#45685d); border-radius:8px; padding:1rem; }
+#lesson-reading :is(img,svg,video) { max-width:100%; }
+#lesson-reading img { height:auto; }
+#lesson-reading :is(pre,.lesson-table) { max-width:100%; overflow-x:auto; }
+#lesson-reading figcaption { font-family:var(--au-sans); font-size:.85em; line-height:1.5; }
+.reading-tools { border-inline-start:3px solid var(--au-gold); }
+.reading-controls :is(button,select) { min-height:44px; }
+.reading-controls label { min-width:0; }
+#view .au-activity-heading { --activity-accent:#875c43; border-inline-start:4px solid var(--activity-accent); padding:.55em .75em; margin-block:1.5em .75em; white-space:normal; }
+#view .au-seminar-heading { --activity-accent:#51415f; }
+#view .au-lab-heading { --activity-accent:#24565c; }
+#view .lesson textarea { width:100%; box-sizing:border-box; min-height:8rem; line-height:1.55; }
+#view .lesson input[type="range"] { max-width:100%; accent-color:var(--au-green); }
+#view .lesson fieldset { min-width:0; }
+#view .lesson-jumps button { min-height:48px; }
+#lesson-reading[data-reading-theme="dark"] { --reading-line:#86b9aa; --reading-link:#a7e4d4; --reading-panel:#293936; }
+#lesson-reading[data-reading-theme="dark"] .au-lab-heading { --activity-accent:#86b9aa; }
+@media(max-width:480px) { #lesson-reading { padding:1rem; } .reading-controls { align-items:stretch; } .reading-controls label { flex:1 1 8rem; } }
+
+
+/* Humanisme contemporain — lot 7 : carnet et bibliothèque */
+.study-notebook { min-width:0; border-radius:16px; box-shadow:0 4px 16px #183b3810; }
+.study-notebook .notebook-cover { background:var(--au-green); color:var(--au-ivory); border-bottom:2px solid var(--au-gold); }
+.study-notebook .notebook-tabs { background:var(--au-green); scrollbar-width:thin; }
+#view .notebook-tabs button { min-height:48px; border-radius:8px 8px 0 0; background:#e4ebe7; color:var(--au-ink); }
+#view .notebook-tabs button[aria-pressed="true"] { background:var(--au-ivory); box-shadow:inset 0 3px var(--au-gold); }
+#view .notebook-tabs button:focus-visible { outline-offset:-4px; }
+.notebook-page { background:var(--au-ivory); border-inline-start:4px solid var(--au-gold); }
+.notebook-page .card { background:var(--au-white); }
+.notebook-page :is(textarea,.annotation-editor) { background:#fffefa; color:var(--au-ink); line-height:1.65; }
+.notebook-page .note-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.notebook-page input[type="search"],#library-search { width:100%; box-sizing:border-box; min-height:48px; }
+.au-library-quick { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:1rem; }
+.au-library-quick button { min-height:48px; flex:1 1 auto; background:var(--au-sage); color:var(--au-ink); }
+.au-library-quick button[aria-pressed="true"] { background:var(--au-green); color:var(--au-white); }
+#view .library-record { border-inline-start:3px solid var(--au-gold); padding:1rem; }
+#view .library-record h3 a { font-family:var(--au-serif); line-height:1.35; }
+.library-record p { overflow-wrap:anywhere; }
+.library-record select { max-width:100%; min-height:44px; }
+.library-record details { margin-top:.75rem; border-top:1px solid var(--campus-line); padding-top:.75rem; }
+.library-pages { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+.library-pages button { min-height:48px; }
+
+
+/* Humanisme contemporain — lot 8 : suivi et planning */
+.au-progress-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:.75rem; margin-block:1rem; }
+.au-progress-summary .card { margin:0; border-inline-start:4px solid var(--au-gold); min-width:0; }
+.au-progress-summary h3 { white-space:normal; font-size:1rem; }
+.au-progress-summary strong { font-family:var(--au-serif); font-size:1.6rem; color:var(--au-green); overflow-wrap:anywhere; }
+.au-progress-summary p { font-size:.85rem; }
+.planning-days { grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr)); gap:.65rem; }
+.planning-days input,.planning-priority select,.planning-break input { min-height:48px; }
+.planning-agenda li { background:var(--au-white); border-inline-start:3px solid var(--au-gold); }
+.planning-agenda li > div { flex-wrap:wrap; }
+#view progress { max-width:100%; accent-color:var(--au-green); }
+#quick-review { border-inline-start:4px solid var(--au-gold); }
+#quick-review fieldset { min-width:0; }
+#quick-review .quiz-option { padding:.65rem; overflow-wrap:anywhere; }
+#quick-review [role=status]:not(:empty) { background:var(--au-sage); padding:1rem; border-radius:8px; }
+#review-links:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; }
+
+
+/* Humanisme contemporain — lot 9 : consolidation responsive */
+#view { min-width:0; }
+#view :is(.card,.lesson,.study-notebook,.library-record) { min-width:0; overflow-wrap:break-word; }
+#view :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { max-width:100%; box-sizing:border-box; }
+#view [hidden] { display:none !important; }
+#view .lesson-table { max-width:100%; overflow-x:auto; }
+#view .annotation-editor { overflow-wrap:anywhere; }
+@media(max-width:360px) {
+  .au-desk-links-grid { grid-template-columns:minmax(0,1fr); }
+  .au-progress-summary { grid-template-columns:minmax(0,1fr); }
+  .notebook-page { padding-inline:10px; }
+  .au-library-quick button { flex-basis:40%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #view *, #campus-tools *, #campus-shortcuts * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}

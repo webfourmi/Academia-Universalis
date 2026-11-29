@@ -50,7 +50,12 @@ function showProgress() {
   const seminars = gradedSeminars(catalog);
   const format = new Intl.NumberFormat('fr-FR', {maximumSignificantDigits:15});
   const score = (grade, max) => grade === undefined ? '—' : `${format.format(grade)} / ${max}`;
+  const paired=seminars.filter(({grades,max})=>Number.isFinite(grades.first)&&Number.isFinite(grades.revised)&&max>0);
+  const gain=paired.length?paired.reduce((sum,{grades,max})=>sum+(grades.revised-grades.first)*20/max,0)/paired.length:null;
+  const total=catalog.reduce((sum,course)=>sum+course.lessons.length,0);
+  const completed=catalog.reduce((sum,course)=>sum+course.lessons.filter(lesson=>S.history?.[lessonProgressKey(course.key,lesson.id)]).length,0);
   v.innerHTML=`<h2>Progression et évaluations</h2>
+    <div class="au-progress-summary"><article class="card"><h3>Leçons du catalogue</h3><strong>${completed} / ${total}</strong></article><article class="card"><h3>Révisions à échéance</h3><strong>${due.length}</strong></article><article class="card"><h3>Évolution des séminaires</h3><strong>${gain===null?'Non évaluée':(gain>0?'+':'')+format.format(Math.round(gain*100)/100)+' / 20'}</strong><p>${paired.length} séminaire(s) avec deux notes · écart moyen normalisé sur 20</p></article></div>
     <p>Retrouve tes leçons terminées, tes scores et les révisions en attente.</p>
     <button type="button" id="jump-to-assessment">Aller aux évaluations</button>
     <section class="card"><h3>Résultats des quiz</h3><p>${studied.length ? `${correct} / ${studied.length} bonnes réponses au dernier essai de chaque quiz travaillé.` : 'Les résultats apparaîtront après ton premier quiz.'}</p></section>
