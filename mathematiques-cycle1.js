@@ -120,7 +120,12 @@ function showMathFoundationIndex(content) {
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
     return `<li><button type="button" class="title-action" data-math-open="${id}">${title}${S.done['math-'+id]?' ✓':''}</button>${reminder}</li>`;
   }).join('');
-  content.innerHTML = `<article class="card"><h3>Commencer le cycle</h3>
+  content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
+    <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>
+    <details open><summary>Domaines disponibles</summary>
+    <ul><li><button type="button" data-math-open="fondements-1">Nature des mathématiques</button></li><li><button type="button" data-math-open="fondements-2">Nombres et structures</button></li><li><button type="button" data-math-open="fondements-3">Ensembles et applications</button></li><li><button type="button" data-math-open="fondements-4">Logique</button> · <button type="button" data-math-open="fondements-5">Démonstrations</button> · <button type="button" data-math-open="fondements-6">Récurrence</button></li></ul></details>
+    <details><summary>Horizons à explorer — futurs modules</summary><p>Algèbre, analyse, géométrie, probabilités, statistiques, mathématiques discrètes, calcul numérique. Ces modules restent à rédiger et à valider.</p></details>
+    <details><summary>Quatre profondeurs, au choix</summary><dl><dt>Découverte</dt><dd>Introduction, objectifs et exemples.</dd><dt>Fondements</dt><dd>Cours, quiz et exercice rédigé.</dd><dt>Approfondissement</dt><dd>Transfert, séminaire et recherche facultative.</dd><dt>Spécialisation</dt><dd>Futurs modules autonomes, non encore disponibles.</dd></dl></details>
     <p>Apprendre à formuler un énoncé précis, à vérifier un raisonnement et à rédiger une preuve. Le diagnostic est facultatif. Toutes les leçons sont accessibles.</p>
     <button type="button" data-math-open="diagnostic">Faire le diagnostic</button>
     <p>${done} / ${mathFoundationLessons.length} leçons autoévaluées</p>
@@ -170,6 +175,7 @@ function showMathFoundationLesson(content,lesson) {
   const initial=S.notes[key+'-tentative'] || '';
   content.innerHTML=`<article class="card">
     ${prerequisiteDetails(lesson)}
+    <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
@@ -200,6 +206,7 @@ function showMathFoundationLesson(content,lesson) {
     }).join('')}
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
   </article>`;
+  content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
   const form=content.querySelector('[data-math-proof]');
