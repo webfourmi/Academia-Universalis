@@ -2319,6 +2319,224 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "arbitrages": {
+    "Professeur": [
+      [
+        "Pourquoi ne pas additionner toutes les options sacrifiées ?",
+        "Si elles sont mutuellement exclusives, le coût d’opportunité est la valeur de la meilleure alternative réalisable."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Tutorat 22 €, traduction 18 €, saisie 12 €. Le tutorat coûte 5 € de trajet. Quel choix monétaire ?",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Tutorat net 17 €, traduction 18 € : choisir la traduction. Le coût d’opportunité de ce choix est 17 €."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Tutorat 22 €, traduction 18 €, saisie 12 €. Le tutorat coûte 5 € de trajet. Quel choix monétaire ? Tutorat net 17 €, traduction 18 € : choisir la traduction. Le coût d’opportunité de ce choix est 17 €."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le meilleur choix monétaire est-il nécessairement le meilleur choix personnel ?",
+        "Non : formation, fatigue et temps de trajet peuvent modifier le critère."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "equilibre": {
+    "Professeur": [
+      [
+        "Pourquoi distinguer déplacement et mouvement sur une courbe ?",
+        "Une variation du prix seul modifie la quantité le long de la courbe ; un changement des autres déterminants peut déplacer la courbe."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Qd=28−2P et Qs=2P. Trouver l’équilibre.",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "28=4P, donc P=7 et Q=14. Exemple fictif."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Qd=28−2P et Qs=2P. Trouver l’équilibre. 28=4P, donc P=7 et Q=14. Exemple fictif."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un équilibre est-il nécessairement équitable ?",
+        "Non : l’égalité des quantités offertes et demandées ne renseigne pas à elle seule sur la répartition des bénéfices."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "institutions": {
+    "Professeur": [
+      [
+        "Pourquoi mesurer les coûts d’accès ?",
+        "Un prix officiel ne décrit pas les délais, les démarches ou les demandes non satisfaites."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans le modèle initial Qd=20−2P et Qs=2P, un plafond de 3 est appliqué. Calculer l’excès de demande.",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Qd=14, Qs=6, excès de demande=8 unités, sous les hypothèses du modèle."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Dans le modèle initial Qd=20−2P et Qs=2P, un plafond de 3 est appliqué. Calculer l’excès de demande. Qd=14, Qs=6, excès de demande=8 unités, sous les hypothèses du modèle."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une pénurie suffit-elle à condamner toute règle de prix ?",
+        "Non : l’évaluation exige des critères explicites, des données sur l’accès et une comparaison des alternatives."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "monnaie": {
+    "Professeur": [
+      [
+        "Pourquoi une hausse de prix de 25 % ne réduit-elle pas le pouvoir d’achat de 25 % ?",
+        "À montant nominal constant, le pouvoir d’achat varie comme l’inverse du prix : 1/1,25=0,8."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un panier passe de 60 à 72 €. Avec 360 €, combien de paniers avant et après ?",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "6 puis 5 paniers : baisse de 1/6, soit environ 16,7 %, pour une hausse du prix de 20 %."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Un panier passe de 60 à 72 €. Avec 360 €, combien de paniers avant et après ? 6 puis 5 paniers : baisse de 1/6, soit environ 16,7 %, pour une hausse du prix de 20 %."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le prix d’un seul produit mesure-t-il l’inflation générale ?",
+        "Non : il faut un ensemble de biens et services pondérés selon une méthode explicite."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "elasticite": {
+    "Professeur": [
+      [
+        "Pourquoi utiliser le point milieu ?",
+        "Les moyennes des deux observations donnent les mêmes bases de comparaison dans les deux sens."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Prix de 10 à 12, quantité de 100 à 80. Calculer élasticité et recettes.",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Élasticité signée = (−20/90)/(2/11)≈−1,22. Recettes : 1000 puis 960."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Prix de 10 à 12, quantité de 100 à 80. Calculer élasticité et recettes. Élasticité signée = (−20/90)/(2/11)≈−1,22. Recettes : 1000 puis 960."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Deux observations suffisent-elles à isoler l’effet causal du prix ?",
+        "Non : horaires, clientèle et autres facteurs peuvent aussi changer."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "crises": {
+    "Professeur": [
+      [
+        "Comment distinguer liquidité et solvabilité ?",
+        "La liquidité concerne les paiements à échéance ; la solvabilité dépend de la valeur des actifs et des engagements."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Banque fictive : caisse 15, prêts évalués à 85, engagements 90, retraits immédiats 25. Quel diagnostic ?",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Déficit immédiat de caisse de 10 avant financement ou vente d’actifs ; actifs estimés 100, supérieurs aux engagements de 90."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Banque fictive : caisse 15, prêts évalués à 85, engagements 90, retraits immédiats 25. Quel diagnostic ? Déficit immédiat de caisse de 10 avant financement ou vente d’actifs ; actifs estimés 100, supérieurs aux engagements de 90."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une banque solvable peut-elle manquer de liquidité ?",
+        "Oui : des actifs remboursables plus tard ne permettent pas nécessairement de payer maintenant."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
