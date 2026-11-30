@@ -349,10 +349,92 @@ function showPersonalExam(items) {
 }
 
 // Réponses éditoriales locales : aucun appel à un modèle ni transmission de données.
+const editorialTutorAnswers = {
+  "evolution-humaine": {
+    "Professeur": [
+      [
+        "Pourquoi un arbre plutôt qu’une échelle ?",
+        "Une bifurcation représente une divergence de populations, non un progrès obligatoire. Deux branches peuvent coexister ; les échanges génétiques rendent même l’arbre seul insuffisant. [2,5]"
+      ],
+      [
+        "Que signifie la mosaïque anatomique ?",
+        "À Irhoud, la face relativement moderne coexiste avec une boîte crânienne allongée. Il faut donc distinguer les trajectoires des caractères plutôt que classer le fossile sur une échelle unique. [3]"
+      ],
+      [
+        "Que date réellement chaque méthode ?",
+        "La thermoluminescence date la dernière chauffe des silex ; la méthode ESR/U appliquée à la dent repose sur un autre signal. Leur rapprochement exige le contexte stratigraphique. [4]"
+      ],
+      [
+        "Pourquoi un recouvrement ne suffit-il pas ?",
+        "Les intervalles 281–349 et 254–318 ka se recouvrent de 281 à 318 ka. Ce calcul ne teste pas statistiquement l’égalité des âges. [4]"
+      ],
+      [
+        "Que démontre le génome ancien ?",
+        "Les résultats de Green et de Slon documentent des échanges entre populations différenciées, sans impliquer que toutes les lignées se soient mélangées. [2,5]"
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une coexistence temporelle prouve-t-elle une rencontre ?",
+        "Indice : comparez les lieux autant que les dates."
+      ],
+      [
+        "Réponse à la question de coexistence",
+        "Non. Il faut une proximité géographique et idéalement une preuve indépendante de contact."
+      ],
+      [
+        "Un fossile possède-t-il nécessairement tous les caractères modernes ?",
+        "Indice : comparez la face et la boîte crânienne d’Irhoud."
+      ],
+      [
+        "Réponse à la question anatomique",
+        "Non. Les caractères peuvent évoluer à des rythmes différents. [3]"
+      ],
+      [
+        "Quel événement est daté par un silex chauffé ?",
+        "Indice : distinguez l’objet daté du fossile associé."
+      ],
+      [
+        "Réponse à la question de datation",
+        "La dernière chauffe ; le lien avec le fossile dépend du contexte. [4]"
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de synthèse argumentée",
+        "L’évolution humaine est ramifiée : des populations divergent et certaines coexistent. Irhoud illustre une évolution en mosaïque, tandis que les génomes anciens attestent certains échanges. Les fossiles et les datations éclairent des aspects distincts de cette histoire. [2–5]"
+      ],
+      [
+        "Barème du séminaire",
+        "Exactitude 6 : notions et faits ; parentés 5 : divergence et coexistence ; preuves 5 : exemples et limites ; argumentation 4 : enchaînement logique. Aucun score automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Objection : un arbre suffit-il ?",
+        "Un arbre décrit les divergences, mais représente mal les échanges génétiques. Un réseau complète utilement cette représentation. [2,5]"
+      ],
+      [
+        "Objection : le plus ancien fossile connu est-il le premier Sapiens ?",
+        "Non : le registre fossile est incomplet. Une découverte ancienne contraint une chronologie sans identifier le premier individu. [3,6]"
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement conseillé",
+        "Lire d’abord Hublin et al. [3] pour l’anatomie, puis Richter et al. [4] pour les datations. Construire un tableau observation, conclusion, limite."
+      ],
+      [
+        "Révision autonome",
+        "Sans relire, expliquer divergence, mosaïque et introgression ; calculer ensuite le recouvrement des datations et préciser ce qu’il ne démontre pas."
+      ]
+    ]
+  }
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
- const result=[];
+ const result=[...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
  if(mode==='Professeur'){
   sections.forEach(([heading,body])=>add(heading,body));
