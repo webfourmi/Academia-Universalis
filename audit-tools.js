@@ -1485,6 +1485,368 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "introduction-philosophie": {
+    "Professeur": [
+      [
+        "Un fait suffit-il à justifier une obligation ?",
+        "Le taux de fréquentation d’une bibliothèque ne suffit pas à justifier son financement : il faut une prémisse normative et examiner les autres besoins."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Deux quartiers reçoivent chacun dix places, mais l’un compte trois fois plus d’habitants. Est-ce juste ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Cela dépend du critère : égalité entre quartiers, entre personnes ou priorité aux besoins. Défendre le critère avant de conclure."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un fait suffit-il à justifier une obligation ?",
+        "Le taux de fréquentation d’une bibliothèque ne suffit pas à justifier son financement : il faut une prémisse normative et examiner les autres besoins."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "socrate": {
+    "Professeur": [
+      [
+        "Une contradiction réfute-t-elle nécessairement la première affirmation ?",
+        "Non : si plusieurs engagements sont incompatibles, il faut déterminer lequel réviser et pourquoi."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Si une personne accepte une exception à sa règle universelle, que faut-il lui demander ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "De préciser la règle révisée et de la tester sur un nouveau cas, sans lui imposer une réponse."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une contradiction réfute-t-elle nécessairement la première affirmation ?",
+        "Non : si plusieurs engagements sont incompatibles, il faut déterminer lequel réviser et pourquoi."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "confucius": {
+    "Professeur": [
+      [
+        "Pourquoi associer étude et réflexion ?",
+        "Dans les Entretiens 2.15, le rapprochement des deux activités invite à éviter aussi bien l’accumulation sans examen que la réflexion sans apprentissage."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment étudier une règle de débat sans la mémoriser mécaniquement ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Comparer deux échanges, repérer un conflit entre règles et justifier une décision à partir des exemples."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi associer étude et réflexion ?",
+        "Dans les Entretiens 2.15, le rapprochement des deux activités invite à éviter aussi bien l’accumulation sans examen que la réflexion sans apprentissage."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "conditions": {
+    "Professeur": [
+      [
+        "Que change une analyse des conditions ?",
+        "Elle déplace la question vers les dépendances d’apparition et de cessation. Une analogie moderne ne constitue pas une traduction exhaustive du texte bouddhique."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une rumeur cesse après une clarification : a-t-on identifié sa cause unique ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Non. La clarification peut modifier une condition de circulation ; d’autres facteurs restent possibles."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Que change une analyse des conditions ?",
+        "Elle déplace la question vers les dépendances d’apparition et de cessation. Une analogie moderne ne constitue pas une traduction exhaustive du texte bouddhique."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "aristote-raisonnement": {
+    "Professeur": [
+      [
+        "Une conclusion vraie rend-elle un syllogisme valide ?",
+        "Non. La validité exige que la conclusion ne puisse être fausse lorsque les prémisses sont vraies."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Tous les chats sont des mammifères ; tous les chiens sont des mammifères ; donc tous les chiens sont des chats. Où est l’erreur ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Le terme moyen mammifères ne permet pas de relier ainsi les deux classes. Les prémisses vraies n’empêchent pas la conclusion fausse."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une conclusion vraie rend-elle un syllogisme valide ?",
+        "Non. La validité exige que la conclusion ne puisse être fausse lorsque les prémisses sont vraies."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "doute-argumentation": {
+    "Professeur": [
+      [
+        "Pourquoi trois réussites ne prouvent-elles pas une garantie universelle ?",
+        "Un petit ensemble de cas favorables ne suffit pas ; préparation et soutien peuvent expliquer les résultats."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment renforcer une conclusion sur une méthode d’apprentissage ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Comparer des groupes et documenter leur préparation, les conditions d’étude et les résultats, sans promettre une réussite universelle."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi trois réussites ne prouvent-elles pas une garantie universelle ?",
+        "Un petit ensemble de cas favorables ne suffit pas ; préparation et soutien peuvent expliquer les résultats."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "aristote": {
+    "Professeur": [
+      [
+        "La vertu du juste milieu est-elle une moyenne numérique ?",
+        "Non : le jugement porte sur la situation, les risques et la fin de l’action."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un entraînement répété suffit-il à former le courage ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Il peut préparer des réactions, mais il faut aussi apprendre à distinguer le risque justifié de la témérité."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La vertu du juste milieu est-elle une moyenne numérique ?",
+        "Non : le jugement porte sur la situation, les risques et la fin de l’action."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "descartes": {
+    "Professeur": [
+      [
+        "Douter d’une perception revient-il à la déclarer fausse ?",
+        "Non : suspendre son assentiment ne revient pas à affirmer la négation."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que reste-t-il certain dans l’exemple d’une perception trompeuse ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "L’acte présent de penser, dans la démarche du cours ; cela ne garantit pas la vérité du contenu perçu."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Douter d’une perception revient-il à la déclarer fausse ?",
+        "Non : suspendre son assentiment ne revient pas à affirmer la négation."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "kant": {
+    "Professeur": [
+      [
+        "Pourquoi préciser la maxime plutôt que le geste ?",
+        "La maxime exprime la circonstance, l’action et sa fin ; deux gestes semblables peuvent répondre à des règles différentes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Puis-je promettre sans intention de tenir ma parole pour obtenir un avantage ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Dans l’analyse kantienne du cours, généraliser cette maxime compromet la confiance dont dépend la fausse promesse. Il faut distinguer cette justification d’un simple calcul d’avantages."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi préciser la maxime plutôt que le geste ?",
+        "La maxime exprime la circonstance, l’action et sa fin ; deux gestes semblables peuvent répondre à des règles différentes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "nietzsche": {
+    "Professeur": [
+      [
+        "Une origine historique suffit-elle à invalider une valeur ?",
+        "Non : expliquer sa formation et juger sa validité sont deux démarches distinctes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une règle d’endurance est née dans un contexte dangereux. Faut-il la conserver aujourd’hui ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Il faut examiner ses fonctions actuelles et défendre un critère d’évaluation ; son origine seule ne tranche pas."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une origine historique suffit-elle à invalider une valeur ?",
+        "Non : expliquer sa formation et juger sa validité sont deux démarches distinctes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
