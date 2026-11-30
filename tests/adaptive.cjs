@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const ctx=vm.createContext({});
+for(const file of ['adaptive-learning','question-bank','revision-sessions','active-notebook','adaptive-planning','learning-mastery','adaptive-interface'])vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'});
+const run=code=>vm.runInContext(code,ctx);
+assert.equal(run("AdaptiveLearning.mastery(undefined,'2026-12-01')"),'unknown');
+assert.equal(run("AdaptiveLearning.record(null,'good','2026-12-01').due"),'2026-12-02');
+assert.equal(run("AdaptiveLearning.record(AdaptiveLearning.record(null,'good','2026-12-01'),'good','2026-12-01').step"),0);
+run("var courses=[{key:'h',lessons:[{id:'l',quiz:['Q',['A','B'],0,'Exp']}]}];var bank=QuestionBank.build(courses,()=>[['Recall','Answer']]);var states={};var session=RevisionSessions.create(bank,states,{today:'2026-12-01',minutes:5});");
+assert.equal(run('bank.length'),2);
+assert.equal(run('session.queue.length'),2);
+assert.equal(run("RevisionSessions.respond(session,bank,states,{choice:1},'2026-12-01').feedback.correct"),false);
+assert.equal(run("LearningMastery.report(bank,states,courses,'2026-12-01')[0].counts.unknown"),2);
+assert.equal(run("AdaptivePlanning.build({days:[{day:'2026-12-01',minutes:0}],bank,states})[0].activities.length"),0);
+assert.equal(run("ActiveNotebook.valid(ActiveNotebook.create([],{courseKey:'h',prompt:'Q',answer:'A'},'test','2026-12-01'))"),true);
+console.log('Tests adaptatifs réussis');
