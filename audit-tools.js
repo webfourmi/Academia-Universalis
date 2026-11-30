@@ -2546,7 +2546,7 @@ function localTutorAnswers(lesson,mode){
   sections.forEach(([heading,body])=>add(heading,body));
   add('Exemple ou application commentée',text(lesson.correction));
  }else if(mode==='Socrate'||mode==='Examinateur'){
-  if(lesson.quiz){const [q,options,index,explanation]=lesson.quiz;add(q,'Indice : '+(sections[0]?.[0]||lesson.goal||'Revenir aux notions du cours')+'.');add('Réponse commentée au quiz',Array.isArray(options)?text(options[index])+' — '+text(explanation):text(explanation));}
+  if(Array.isArray(lesson.quiz)&&typeof lesson.quiz[0]==='string'){const [q,options,index,explanation]=lesson.quiz;add(q,'Indice : '+(sections[0]?.[0]||lesson.goal||'Revenir aux notions du cours')+'.');add('Réponse commentée au quiz',Array.isArray(options)?text(options[index])+' — '+text(explanation):text(explanation));}
   add('Question d’application',text(lesson.activity));
   add('Piste de correction',text(lesson.correction));
  }else if(mode==='Correcteur'){
@@ -2555,7 +2555,7 @@ function localTutorAnswers(lesson,mode){
   add('Limite du corrigé','Comparez votre travail aux critères du cours. Cette ressource ne note pas votre production personnelle.');
  }else if(mode==='Contradicteur'){
   add('Question critique du cours',text(lesson.seminar));add('Contrôler les preuves',text(lesson.dossier));
-  add('Distinguer preuve et interprétation','Identifiez une hypothèse du raisonnement, puis cherchez une observation ou un contre-exemple qui permettrait de la mettre à l’épreuve. Ce guide ne fournit pas une objection spécifique vérifiée.');
+  add('Distinguer preuve et interprétation','Identifiez une hypothèse du raisonnement, puis cherchez une observation ou un contre-exemple qui permettrait de la mettre à l’épreuve. Cette consigne générale complète les objections propres à la leçon.');
  }else{
   add('Objectif de travail',text(lesson.goal));add('Révision et approfondissement',text(lesson.review));add('Dossier documentaire',text(lesson.dossier));
   (lesson.sources||[]).forEach(([author,title,year,url,evidence])=>add(title,[author,year,evidence,url].filter(Boolean).join(' · ')));
