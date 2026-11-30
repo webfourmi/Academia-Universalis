@@ -346,9 +346,9 @@ async function verifyHistory(browser, viewport) {
   page.on('pageerror', error => errors.push(error.message));
   const url = process.env.CAMPUS_URL || 'http://localhost:8765/';
   await page.goto(url);
-  const physicsCount=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='physique').lessons.length);
-  assert.equal(physicsCount,8);
-  for(let index=0;index<physicsCount;index++){
+  const physicsIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='physique').lessons.flatMap((l,i)=>physicsLabSpecs[l.id]?[i]:[]));
+  assert.equal(physicsIndices.length,8);
+  for(const index of physicsIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='physique'),index),index);
     const lab=page.locator('#lesson-physics-lab').locator('..');
     assert.equal(await lab.locator('tbody tr').count(),7);
