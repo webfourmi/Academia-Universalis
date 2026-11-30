@@ -346,6 +346,25 @@ async function verifyHistory(browser, viewport) {
   page.on('pageerror', error => errors.push(error.message));
   const url = process.env.CAMPUS_URL || 'http://localhost:8765/';
   await page.goto(url);
+  const philosophyIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='philosophie').lessons.flatMap((l,i)=>philosophyWorkshopItems[l.id]?[i]:[]));
+  assert.equal(philosophyIndices.length,6);
+  for(const index of philosophyIndices){
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='philosophie'),index),index);
+    const workshop=page.locator('#lesson-philosophy-workshop').locator('..');
+    await workshop.locator('input[type=radio]').first().check();
+    await workshop.locator('[data-philosophy-check]').click();
+    assert.match(await workshop.locator('[role=status]').first().textContent(),/Réponse correcte|À revoir/);
+    await workshop.locator('textarea').first().fill('Une objection argumentée');
+    await workshop.locator('summary').click();
+    await workshop.locator('[data-reading=reference]').fill('Passage étudié');
+    assert.equal(await page.locator('[data-history-mastery]').count(),1);
+    assert.ok(await page.locator('[data-history-bridges] button').count()>0);
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='philosophie'),index),index);
+    assert.equal(await workshop.locator('textarea').first().inputValue(),'Une objection argumentée');
+    assert.equal(await workshop.locator('[data-reading=reference]').inputValue(),'Passage étudié');
+  }
+  await page.evaluate(()=>spaceLesson('philosophie','socrate','lesson-philosophy-workshop'));
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-philosophy-workshop');
   const physicsIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='physique').lessons.flatMap((l,i)=>physicsLabSpecs[l.id]?[i]:[]));
   assert.equal(physicsIndices.length,8);
   for(const index of physicsIndices){
