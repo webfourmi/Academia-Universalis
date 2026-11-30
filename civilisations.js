@@ -451,13 +451,13 @@ function bindHistoryMastery(view,key){
 function historyBridges(lesson){
  const links={
  'introduction-philosophie':[['socrate','Éprouver une définition par le dialogue'],['confucius','Comparer les traditions']],
- socrate:[['conditions','Examiner les conditions du savoir'],['doute-argumentation','Formuler une objection']],
+ socrate:[['conditions','Examiner les dépendances et les oppositions absolues'],['doute-argumentation','Formuler une objection']],
  confucius:[['aristote','Comparer la formation des dispositions morales'],['socrate','Comparer deux pratiques du dialogue']],
  conditions:[['doute-argumentation','Évaluer les raisons de croire']],
  'aristote-raisonnement':[['doute-argumentation','Évaluer la validité des arguments']],
  'doute-argumentation':[['descartes','Approfondir le doute méthodique']],
  aristote:[['confucius','Comparer les conceptions de la formation morale']],
- descartes:[['conditions','Interroger les conditions de la connaissance']],
+ descartes:[['conditions','Comparer deux démarches philosophiques distinctes']],
  'intro-physique':[['mesures','Quantifier les écarts entre modèle et mesure'],['maths-physicien','Construire un modèle quantitatif']],
  mesures:[['intro-physique','Revenir aux hypothèses expérimentales'],['vitesse-acceleration','Exploiter des mesures de mouvement']],
  'maths-physicien':[['referentiels','Appliquer les fonctions au mouvement'],['prevoir-mouvement','Construire une prédiction']],
@@ -1073,8 +1073,8 @@ function bindPhysicsLab(v,lesson){
 const philosophyWorkshopItems={
  'introduction-philosophie':['Tous les êtres humains sont mortels. Socrate est humain. Donc Socrate est mortel.','Quelle est la conclusion ?',['Tous les humains sont mortels','Socrate est humain','Socrate est mortel'],2,'La conclusion est la proposition soutenue par les deux prémisses.'],
  socrate:['Une personne affirme : le courage consiste toujours à affronter le danger.','Quelle objection éprouve cette définition ?',['Le courage est admirable','Affronter un danger inutile peut être téméraire','Socrate vivait à Athènes'],1,'Un contre-exemple met en cause le caractère universel de la définition.'],
- confucius:['Une personne accomplit un rite sans considération pour autrui.','Quelle question permet de discuter sa valeur morale ?',['Combien de personnes assistent au rite ?','Le rite exprime-t-il une disposition humaine appropriée ?','Le rite est-il ancien ?'],1,'La conformité extérieure ne suffit pas à établir la qualité morale de la conduite.'],
- conditions:['Une croyance vraie résulte d’une devinette heureuse.','Que faut-il examiner ?',['La justification de la croyance','La longueur de la phrase','Le nombre de personnes présentes'],0,'La vérité seule ne règle pas la question de la connaissance.'],
+ confucius:['Une étudiante mémorise une règle mais ne sait pas l’appliquer à un cas inédit.','Quelle démarche répond au problème étudié dans les Entretiens 2.15 ?',['Répéter uniquement la règle','Confronter la règle à des exemples et réfléchir à son application','Abandonner toute étude'],1,'L’exercice transpose la complémentarité de l’étude et de la réflexion, sans prétendre traduire le texte.'],
+ conditions:['Un malentendu apparaît lorsqu’un message ambigu rencontre des attentes préexistantes.','Quelle démarche examine les dépendances ?',['Étudier ce qui change si le message est clarifié','Déclarer le malentendu permanent','Nier toute condition'],0,'Cet exemple moderne illustre une dépendance ; il ne traduit pas la production conditionnée du discours SN 12.15.'],
  'aristote-raisonnement':['Tous les chats sont des mammifères. Tous les chiens sont des mammifères. Donc tous les chiens sont des chats.','Le raisonnement est-il valide ?',['Oui','Non'],1,'Les prémisses peuvent être vraies et la conclusion fausse.'],
  'doute-argumentation':['Un témoignage contredit une observation.','Quelle démarche est la plus rigoureuse ?',['Rejeter automatiquement le témoignage','Examiner les conditions et la fiabilité des deux sources','Accepter la première affirmation'],1,'Le doute méthodique demande un examen des raisons, non un rejet automatique.']
 };
@@ -1085,5 +1085,7 @@ function bindPhilosophyWorkshop(v,lesson){
  const key='philosophie:'+lesson.id+':atelier-argumentation',field=root.querySelector('textarea');field.value=S.notes[key]||'';
  field.oninput=()=>{root.querySelector('[data-philosophy-save]').textContent=auditSave({notes:{...S.notes,[key]:field.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};
  root.querySelector('[data-philosophy-check]').onclick=()=>{const choice=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=choice?(Number(choice.value)===correct?'Réponse correcte. ':'À revoir. ')+feedback:'Choisissez une réponse.';};
+ const reading=document.createElement('details');reading.innerHTML='<summary>Lecture critique du dossier</summary><p>Reprenez le dossier et les références du cours. Distinguez le texte primaire, sa traduction et le commentaire moderne.</p><label>Passage et référence <textarea data-reading="reference" rows="2"></textarea></label><label>Thèse et raisons <textarea data-reading="argument" rows="3"></textarea></label><label>Objection ou limite de la comparaison <textarea data-reading="limit" rows="3"></textarea></label><p data-reading-status role="status"></p>';
+ reading.querySelectorAll('textarea').forEach(f=>{const k=key+':'+f.dataset.reading;f.value=S.notes[k]||'';f.oninput=()=>{reading.querySelector('[data-reading-status]').textContent=auditSave({notes:{...S.notes,[k]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});root.append(reading);
  v.querySelector('#lesson-reading')?.append(root);
 }
