@@ -346,6 +346,21 @@ async function verifyHistory(browser, viewport) {
   page.on('pageerror', error => errors.push(error.message));
   const url = process.env.CAMPUS_URL || 'http://localhost:8765/';
   await page.goto(url);
+  const physicsIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='physique').lessons.flatMap((l,i)=>physicsLabSpecs[l.id]?[i]:[]));
+  assert.equal(physicsIndices.length,8);
+  for(const index of physicsIndices){
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='physique'),index),index);
+    const lab=page.locator('#lesson-physics-lab').locator('..');
+    assert.equal(await lab.locator('tbody tr').count(),7);
+    await lab.locator('input[type=number]').fill('0');
+    await lab.getByRole('button',{name:'Comparer au modèle'}).click();
+    assert.match(await lab.locator('[role=status]').textContent(),/écart prédiction/);
+    assert.equal(await page.locator('[data-history-mastery]').count(),1);
+    assert.ok(await page.locator('[data-history-bridges] button').count()>0);
+    assert.equal(await page.locator('[data-archive-submit]').count(),1);
+  }
+  await page.evaluate(()=>spaceLesson('physique','energie','lesson-physics-lab'));
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-physics-lab');
   const lessons = await page.evaluate(() => [histoire,antiquite].flatMap(course => course.lessons.map(
     (lesson,index) => ({key:course.key,index,sections:lesson.sections.length})
   )));

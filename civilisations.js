@@ -72,6 +72,7 @@ function showCourse(course) {
       </details>
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
+    ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -448,6 +449,14 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ 'intro-physique':[['mesures','Quantifier les écarts entre modèle et mesure'],['maths-physicien','Construire un modèle quantitatif']],
+ mesures:[['intro-physique','Revenir aux hypothèses expérimentales'],['vitesse-acceleration','Exploiter des mesures de mouvement']],
+ 'maths-physicien':[['referentiels','Appliquer les fonctions au mouvement'],['prevoir-mouvement','Construire une prédiction']],
+ referentiels:[['vitesse-acceleration','Décrire la vitesse dans un repère']],
+ 'vitesse-acceleration':[['prevoir-mouvement','Intégrer les conditions initiales'],['forces','Relier accélération et résultante']],
+ 'prevoir-mouvement':[['forces','Expliquer les changements de mouvement'],['energie','Comparer deux approches mécaniques']],
+ forces:[['energie','Relier travail et énergie'],['referentiels','Préciser le référentiel']],
+ energie:[['forces','Revenir aux interactions'],['intro-physique','Discuter les limites des modèles']],
  'evolution-humaine':[['mesures','Comprendre les incertitudes de datation'],['intro-physique','Distinguer modèle et observation']],
  'migrations-humaines':[['referentiels','Situer une observation dans un référentiel'],['mesures','Comparer des mesures incertaines']],
  mobilites:[['arbitrages','Explorer les choix sous contrainte']],
@@ -505,7 +514,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -538,7 +547,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"?historyMasteryPanel(lesson):""}
+      ${key==="histoire"||key==="antiquite"||key==="physique"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -1007,16 +1016,18 @@ function glossaryPanel(){
 }
 
 const physicsLabSpecs={
+ 'energie':['Hauteur initiale (m)',0,10,0.5,4,'Énergie potentielle (J)','Prévoir l’énergie potentielle d’une masse de 2 kg par rapport au sol.','Eₚ = mgh ; m = 2 kg, g = 9,81 m/s². Sans dissipation, la perte d’énergie potentielle égale le gain d’énergie cinétique.'],
  'intro-physique':['Longueur du pendule (m)',0.2,0.8,0.1,0.4,'Période (s)','À petite amplitude, prévoir l’effet d’une longueur quadruplée.','T = 2π√(L/g) ; g = 9,81 m/s².'],
  'forces':['Force appliquée vers la droite (N)',0,20,1,6,'Accélération (m/s²)','Prévoir l’accélération d’un chariot de 2 kg sans frottement.','Dans ce modèle, la force horizontale résultante vaut F et a = F/m.'],
  'mesures':['Biais ajouté (cm)',-0.5,0.5,0.1,0,'Moyenne (cm)','Prévoir si un biais modifie la demi-étendue.','Lectures fictives : 15,0 ; 15,1 ; 15,2 cm. Demi-étendue constante : 0,1 cm.'],
- 'maths-physicien':['Pente (m/s)',-3,3,0.5,1,'Position (m)','Prévoir le signe de la pente.','x = 2 + pt.'],
- 'referentiels':['Vitesse du repère (m/s)',-3,3,0.5,2,'Position relative (m)','Prévoir la position dans le repère mobile à 3 s.','xB = 8 − Ut ; objet fixe dans A.'],
+ 'maths-physicien':['Pente (m/s)',-3,3,0.5,1,'Position (m)','Prévoir le signe de la pente.','x = 2 m + pt.'],
+ 'referentiels':['Vitesse du repère (m/s)',-3,3,0.5,2,'Position relative (m)','Prévoir la position dans le repère mobile à 3 s.','xB = 8 m − Ut ; objet fixe dans A.'],
  'vitesse-acceleration':['Accélération (m/s²)',-3,3,0.5,2,'Vitesse (m/s)','Prévoir le signe de la vitesse à 3 s.','v = at ; vitesse initiale nulle.'],
- 'prevoir-mouvement':['Accélération (m/s²)',-3,3,0.5,2,'Position (m)','Prévoir la position à 3 s.','x = t + ½at² ; x₀ = 0 m, v₀ = 1 m/s.']
+ 'prevoir-mouvement':['Accélération (m/s²)',-3,3,0.5,2,'Position (m)','Prévoir la position à 3 s.','x = (1 m/s)t + ½at² ; x₀ = 0 m, v₀ = 1 m/s.']
 };
 
 function physicsModel(id,p,t){
+ if(id==='energie')return 2*9.81*p;
  if(id==='intro-physique')return 2*Math.PI*Math.sqrt(p/9.81);
  if(id==='mesures')return 15.1+p;
  if(id==='maths-physicien')return 2+p*t;
@@ -1031,7 +1042,7 @@ function bindPhysicsLab(v,lesson){
  root.querySelectorAll('p')[0].textContent=s[6];root.querySelectorAll('p')[1].textContent=s[7];
  const range=root.querySelector('input[type=range]'), guess=root.querySelector('input[type=number]'), status=root.querySelector('[role=status]'), svg=root.querySelector('svg');
  function draw(){
- const p=Number(range.value), independent=['intro-physique','mesures','forces'].includes(lesson.id);
+ const p=Number(range.value), independent=['intro-physique','mesures','forces','energie'].includes(lesson.id);
  const xs=Array.from({length:31},(_,i)=>independent?s[1]+(s[2]-s[1])*i/30:i/10);
  const ys=xs.map(x=>physicsModel(lesson.id,independent?x:p,independent?3:x));
  const lo=Math.min(0,...ys),hi=Math.max(0,...ys),span=hi-lo||1;
@@ -1042,6 +1053,9 @@ function bindPhysicsLab(v,lesson){
  root.querySelector('figcaption').textContent='Courbe calculée. Valeurs aux extrémités : '+ys[0].toFixed(3)+' et '+ys[30].toFixed(3)+'.';
  status.textContent='';
  }
+ const table=document.createElement('details');table.innerHTML='<summary>Tableau des valeurs calculées</summary><table><thead><tr><th>Variable</th><th>Résultat</th></tr></thead><tbody></tbody></table><p>Ces valeurs ne sont pas des mesures réelles.</p>';root.append(table);
+ function updateTable(){const p=Number(range.value),independent=['intro-physique','mesures','forces','energie'].includes(lesson.id);table.querySelector('th').textContent=independent?s[0]:'Temps (s)';table.querySelectorAll('th')[1].textContent=s[5];table.querySelector('tbody').innerHTML=Array.from({length:7},(_,i)=>{const x=independent?s[1]+(s[2]-s[1])*i/6:i/2;return '<tr><td>'+x.toFixed(3)+'</td><td>'+physicsModel(lesson.id,independent?x:p,independent?3:x).toFixed(3)+'</td></tr>';}).join('');}
+ range.addEventListener('input',updateTable);updateTable();
  range.oninput=draw;root.querySelector('button').onclick=()=>{if(guess.value.trim()===''||!Number.isFinite(Number(guess.value))){status.textContent='Saisissez une prédiction numérique.';return;}const actual=physicsModel(lesson.id,Number(range.value),3);status.textContent=s[5]+' : '+actual.toFixed(3)+' ; écart prédiction − modèle : '+(Number(guess.value)-actual).toFixed(3);};draw();
  v.querySelector('#lesson-reading')?.append(root);
 }
