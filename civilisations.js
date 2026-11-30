@@ -451,6 +451,12 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ arbitrages:[['equilibre','Passer du choix individuel au marché']],
+ equilibre:[['institutions','Modifier une règle'],['elasticite','Mesurer une réaction relative']],
+ institutions:[['equilibre','Revenir au modèle de référence']],
+ monnaie:[['crises','Distinguer monnaie et liquidité']],
+ elasticite:[['equilibre','Relier prix et quantité']],
+ crises:[['monnaie','Revoir les fonctions de la monnaie']],
  methodes:[['memoire','Comparer deux méthodes de révision'],['perception','Contrôler le contexte']],
  perception:[['methodes','Construire un protocole'],['emotions','Distinguer signal et interprétation']],
  memoire:[['methodes','Évaluer une comparaison expérimentale']],
@@ -537,7 +543,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -570,7 +576,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"?historyMasteryPanel(lesson):""}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -619,6 +625,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
+  if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1139,5 +1146,21 @@ function bindPsychologyWorkshop(v,lesson){
  const sim=document.createElement('section');sim.innerHTML='<h4>Simulation : comparer deux résultats fictifs</h4><label>Rappel actif <input data-psy-a type="range" min="0" max="12" value="7"></label><label>Relecture <input data-psy-b type="range" min="0" max="12" value="5"></label><output data-psy-result></output><p>Écart descriptif uniquement, sans inférence causale.</p>';
  const draw=()=>{const a=Number(sim.querySelector('[data-psy-a]').value),b=Number(sim.querySelector('[data-psy-b]').value);sim.querySelector('output').textContent=a+'/12 contre '+b+'/12 : '+((a-b)/12*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' points de pourcentage';};sim.oninput=draw;draw();root.append(sim);
  }
+ v.querySelector('#lesson-reading')?.append(root);
+}
+
+const economicsWorkshopItems={
+ arbitrages:['Frais du tutorat',0,12,6,'€',v=>'Tutorat net : '+(22-v)+' € ; meilleure option monétaire : '+(22-v>18?'tutorat':22-v<18?'traduction':'égalité tutorat et traduction')+'.'],
+ equilibre:['Constante de demande A',12,32,20,'',v=>'Qd = '+v+' − 2P ; Qs = 2P. Équilibre : P = '+v/4+' ; Q = '+v/2+'.'],
+ institutions:['Prix plafond',0,10,4,'',v=>v<5?'Excès de demande : '+(20-4*v)+' unités ; quantité offerte : '+2*v+'.':'Plafond non contraignant : P = 5, Q = 10.'],
+ monnaie:['Nouveau prix du panier',50,100,55,'€',v=>'Avec 110 € : '+(110/v).toFixed(2)+' paniers ; variation du pouvoir d’achat : '+((50/v-1)*100).toFixed(1)+' %.'],
+ elasticite:['Quantité finale',40,100,90,'',v=>'Prix initial 10, final 12 ; quantité initiale 100. Élasticité absolue : '+(Math.abs((v-100)/((v+100)/2)/(2/11))).toFixed(2)+' ; recettes finales : '+12*v+'.'],
+ crises:['Retraits immédiats',0,90,25,'',v=>'Caisse initiale 10 ; besoin de liquidité supplémentaire : '+Math.max(0,v-10)+' ; actifs initiaux 110, engagements 90.']
+};
+function bindEconomicsWorkshop(v,lesson){
+ const item=economicsWorkshopItems[lesson.id];if(!item)return;
+ const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-economics-workshop" tabindex="-1">Laboratoire économique</h3><p>Modèle simplifié, données fictives. Les résultats ne sont pas des prévisions empiriques.</p><label>'+e(item[0])+' <input data-econ-slider type="range" min="'+item[1]+'" max="'+item[2]+'" value="'+item[3]+'"></label><output data-econ-result role="status"></output><label>Hypothèses et interprétation <textarea data-econ="analysis" rows="3"></textarea></label><label>Limites du modèle et données nécessaires <textarea data-econ="limits" rows="3"></textarea></label><p data-econ-save role="status"></p>';
+ const input=root.querySelector('input'),draw=()=>{root.querySelector('output').textContent=input.value+' '+item[4]+' : '+item[5](Number(input.value));};input.oninput=draw;draw();
+ root.querySelectorAll('textarea').forEach(f=>{const key='economie:'+lesson.id+':atelier:'+f.dataset.econ;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-econ-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
  v.querySelector('#lesson-reading')?.append(root);
 }
