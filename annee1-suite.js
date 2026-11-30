@@ -42,7 +42,7 @@ physique.push(
 economicsLessons.push({
   id:'monnaie', title:'Monnaie · Payer, compter et conserver',
   goal:'Distinguer les trois fonctions de la monnaie et calculer un changement de pouvoir d’achat.',
-  prerequisite:'Savoir manipuler une proportion.',
+  prerequisite:'Rappel facultatif : savoir manipuler une proportion.',
   sections:[
     ['Trois fonctions','La monnaie sert d’intermédiaire des échanges, d’unité de compte et de réserve de valeur. Payer une prestation illustre la première. Afficher deux prix dans la même unité illustre la deuxième. Conserver un montant pour un achat futur illustre la troisième. Ces fonctions peuvent être remplies à des degrés différents. [1]'],
     ['Distinguer nominal et réel','Supposons qu’un panier coûte 50 € aujourd’hui et 55 € demain. Avec 110 €, on pouvait acheter 2,2 paniers et on en achète maintenant 2. La somme nominale n’a pas changé. Son pouvoir d’achat, mesuré dans ce panier, a diminué d’environ 9,1 %.'],
