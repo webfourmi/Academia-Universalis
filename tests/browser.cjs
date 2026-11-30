@@ -346,6 +346,25 @@ async function verifyHistory(browser, viewport) {
   page.on('pageerror', error => errors.push(error.message));
   const url = process.env.CAMPUS_URL || 'http://localhost:8765/';
   await page.goto(url);
+  const psyIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='psychologie').lessons.flatMap((l,i)=>psychologyWorkshopItems[l.id]?[i]:[]));
+  assert.equal(psyIndices.length,5);
+  for(const index of psyIndices){
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='psychologie'),index),index);
+    const workshop=page.locator('#lesson-psychology-workshop').locator('..');
+    await workshop.locator('input[type=radio]').first().check();
+    await workshop.locator('[data-psy-check]').click();
+    assert.match(await workshop.locator('[role=status]').first().textContent(),/Réponse correcte|À revoir/);
+    await workshop.locator('[data-psy=hypothesis]').fill('Hypothèse testable');
+    assert.equal(await page.locator('[data-history-mastery]').count(),1);
+    assert.ok(await page.locator('[data-history-bridges] button').count()>0);
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='psychologie'),index),index);
+    assert.equal(await workshop.locator('[data-psy=hypothesis]').inputValue(),'Hypothèse testable');
+  }
+  await page.evaluate(()=>spaceLesson('psychologie','memoire','lesson-psychology-workshop'));
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-psychology-workshop');
+  await page.locator('[data-psy-a]').fill('12');
+  await page.locator('[data-psy-b]').fill('0');
+  assert.match(await page.locator('[data-psy-result]').textContent(),/100 points/);
   const literatureIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='litterature').lessons.flatMap((l,i)=>literatureWorkshopItems[l.id]?[i]:[]));
   assert.equal(literatureIndices.length,8);
   for(const index of literatureIndices){
