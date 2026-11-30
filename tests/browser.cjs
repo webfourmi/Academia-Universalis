@@ -346,6 +346,21 @@ async function verifyHistory(browser, viewport) {
   page.on('pageerror', error => errors.push(error.message));
   const url = process.env.CAMPUS_URL || 'http://localhost:8765/';
   await page.goto(url);
+  const econIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='economie').lessons.flatMap((l,i)=>economicsWorkshopItems[l.id]?[i]:[]));
+  assert.equal(econIndices.length,6);
+  for(const index of econIndices){
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='economie'),index),index);
+    const workshop=page.locator('#lesson-economics-workshop').locator('..');
+    await workshop.locator('[data-econ=analysis]').fill('Hypothèses du modèle');
+    assert.equal(await page.locator('[data-history-mastery]').count(),1);
+    assert.ok(await page.locator('[data-history-bridges] button').count()>0);
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='economie'),index),index);
+    assert.equal(await workshop.locator('[data-econ=analysis]').inputValue(),'Hypothèses du modèle');
+  }
+  await page.evaluate(()=>spaceLesson('economie','equilibre','lesson-economics-workshop'));
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-economics-workshop');
+  await page.locator('[data-econ-slider]').fill('24');
+  assert.match(await page.locator('[data-econ-result]').textContent(),/P = 6 ; Q = 12/);
   const psyIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='psychologie').lessons.flatMap((l,i)=>psychologyWorkshopItems[l.id]?[i]:[]));
   assert.equal(psyIndices.length,5);
   for(const index of psyIndices){
