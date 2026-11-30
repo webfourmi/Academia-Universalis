@@ -123,7 +123,7 @@ function showMathFoundationIndex(content) {
   content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
     <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>
     <details open><summary>Domaines disponibles</summary>
-    <ul><li><button type="button" data-math-open="fondements-1">Nature des mathématiques</button></li><li><button type="button" data-math-open="fondements-2">Nombres et structures</button></li><li><button type="button" data-math-open="fondements-3">Ensembles et applications</button></li><li><button type="button" data-math-open="fondements-4">Logique</button> · <button type="button" data-math-open="fondements-5">Démonstrations</button> · <button type="button" data-math-open="fondements-6">Récurrence</button></li></ul></details>
+    <ul><li><button type="button" data-math-domain="fondements-1">Nature des mathématiques</button></li><li><button type="button" data-math-domain="fondements-2">Nombres et structures</button></li><li><button type="button" data-math-domain="fondements-3">Ensembles et applications</button></li><li><button type="button" data-math-domain="fondements-4">Logique</button> · <button type="button" data-math-domain="fondements-5">Démonstrations</button> · <button type="button" data-math-domain="fondements-6">Récurrence</button></li></ul></details>
     <details><summary>Horizons à explorer — futurs modules</summary><p>Algèbre, analyse, géométrie, probabilités, statistiques, mathématiques discrètes, calcul numérique. Ces modules restent à rédiger et à valider.</p></details>
     <details><summary>Quatre profondeurs, au choix</summary><dl><dt>Découverte</dt><dd>Introduction, objectifs et exemples.</dd><dt>Fondements</dt><dd>Cours, quiz et exercice rédigé.</dd><dt>Approfondissement</dt><dd>Transfert, séminaire et recherche facultative.</dd><dt>Spécialisation</dt><dd>Futurs modules autonomes, non encore disponibles.</dd></dl></details>
     <p>Apprendre à formuler un énoncé précis, à vérifier un raisonnement et à rédiger une preuve. Le diagnostic est facultatif. Toutes les leçons sont accessibles.</p>
@@ -131,7 +131,7 @@ function showMathFoundationIndex(content) {
     <p>${done} / ${mathFoundationLessons.length} leçons autoévaluées</p>
     <ol>${lessons}</ol>
     <p>Pour une séance, lis le cours, fais le quiz puis rédige l’exercice. Le parcours universitaire ajoute le transfert et le séminaire. Chaque leçon propose aussi une recherche facultative.</p></article>`;
-  content.querySelectorAll('[data-math-open]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathOpen));
+  content.querySelectorAll('[data-math-open],[data-math-domain]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathOpen||button.dataset.mathDomain));
 }
 
 function showMathDiagnostic(content) {
