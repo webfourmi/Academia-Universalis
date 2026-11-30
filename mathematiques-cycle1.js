@@ -237,6 +237,7 @@ function showMathFoundationLesson(content,lesson) {
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
   </article>`;
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
+  const mastery=document.createElement('section');mastery.innerHTML=historyMasteryPanel({goal:lesson.objective});content.querySelector('article').append(mastery);bindHistoryMastery(content,key);
   bindMathVisualLab(content);
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
