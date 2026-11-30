@@ -134,6 +134,7 @@ function courseCampusActivities(course, name) {
       add('Laboratoire virtuel · '+lesson.title,'lesson-physics-lab');
     }
     if(name==='Atelier'&&course.key==='philosophie'&&philosophyWorkshopItems[lesson.id]) add('Atelier de raisonnement · '+lesson.title,'lesson-philosophy-workshop');
+    if(name==='Atelier'&&course.key==='litterature'&&literatureWorkshopItems[lesson.id]) add('Lecture et écriture · '+lesson.title,'lesson-literature-workshop');
     return [...entries.values()];
   });
 }
