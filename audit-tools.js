@@ -1847,6 +1847,296 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "intro-litterature": {
+    "Professeur": [
+      [
+        "Une transcription conserve-t-elle toute une performance ?",
+        "Elle fixe une version verbale mais peut perdre rythme, gestes et réactions du public."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment comparer deux versions orales d’un récit ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Relever les variantes, leur contexte et leurs effets sur l’auditoire, sans présumer que l’une est fautive."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Relever les variantes, leur contexte et leurs effets sur l’auditoire, sans présumer que l’une est fautive. Oui : la situation de performance peut expliquer une variation pertinente."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une variante peut-elle être un choix de création plutôt qu’une erreur ?",
+        "Oui : la situation de performance peut expliquer une variation pertinente."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "genres-litteraires": {
+    "Professeur": [
+      [
+        "Une épopée doit-elle être classée uniquement comme récit ?",
+        "Non : narration et versification peuvent coexister. Les catégories décrivent des conventions, pas des essences."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans « La porte s’ouvrit ; Lina entra », quels indices signalent un récit ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Deux événements successifs sont organisés par une voix narrative."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Deux événements successifs sont organisés par une voix narrative. Non : examiner aussi rythme, images, usages et conventions historiques."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La présence de vers suffit-elle à définir un poème ?",
+        "Non : examiner aussi rythme, images, usages et conventions historiques."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "commentaire-litteraire": {
+    "Professeur": [
+      [
+        "Comment passer d’un procédé à une interprétation ?",
+        "Nommer le procédé, citer un indice précis, puis expliquer son effet dans le passage."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans l’exemple de la maison qui attend, que suggère la lampe éteinte ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Elle peut suggérer une absence ; la personnification et la répétition temporelle soutiennent cette lecture."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Elle peut suggérer une absence ; la personnification et la répétition temporelle soutiennent cette lecture. Non. Le texte permet une hypothèse d’absence sans établir sa cause."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La lampe éteinte prouve-t-elle un deuil ?",
+        "Non. Le texte permet une hypothèse d’absence sans établir sa cause."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "odyssee": {
+    "Professeur": [
+      [
+        "Pourquoi le faux nom agit-il sur l’intrigue ?",
+        "Les voisins interprètent Personne autrement que le public informé de la ruse. Cette asymétrie rend leur réponse inefficace."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que changerait un récit limité au savoir des voisins ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Le lecteur pourrait partager leur erreur et ne comprendre la ruse que plus tard."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Le lecteur pourrait partager leur erreur et ne comprendre la ruse que plus tard. Le récit rétrospectif lui permet de sélectionner les événements ; cela invite à examiner son autoportrait sans présumer un mensonge."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Ulysse narrateur est-il un témoin parfaitement neutre ?",
+        "Le récit rétrospectif lui permet de sélectionner les événements ; cela invite à examiner son autoportrait sans présumer un mensonge."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "fable": {
+    "Professeur": [
+      [
+        "Pourquoi les réponses de l’Agneau ne le sauvent-elles pas ?",
+        "Le Loup change les griefs après chaque réfutation et contrôle l’issue du dialogue."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Quel effet produit la morale placée avant le récit ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Elle oriente la lecture vers le mécanisme de domination plutôt que vers la seule surprise finale."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Elle oriente la lecture vers le mécanisme de domination plutôt que vers la seule surprise finale. Non : leur efficacité pratique découle du rapport de force, malgré leurs défauts."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La fable affirme-t-elle que les arguments du Loup sont logiquement meilleurs ?",
+        "Non : leur efficacité pratique découle du rapport de force, malgré leurs défauts."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "achebe": {
+    "Professeur": [
+      [
+        "Pourquoi la réduction finale est-elle perceptible ?",
+        "Le lecteur a parcouru une histoire longue et complexe avant de découvrir le projet de récit du commissaire."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment analyser un rapport fictif qui réduit un conflit à un incident ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Comparer les motifs, les voix et les événements retenus ou supprimés dans les deux versions."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Comparer les motifs, les voix et les événements retenus ou supprimés dans les deux versions. Non : il faut distinguer construction romanesque, contexte historique et enquête ethnographique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le roman constitue-t-il une description exhaustive de la société igbo ?",
+        "Non : il faut distinguer construction romanesque, contexte historique et enquête ethnographique."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "tragedie": {
+    "Professeur": [
+      [
+        "Comment le dialogue dramatise-t-il un conflit de normes ?",
+        "L’interrogatoire passe de la reconnaissance du geste à la justification de l’autorité invoquée."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que faut-il analyser après avoir identifié les positions de Créon et d’Antigone ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Les tours de parole, les questions et les réponses qui rendent leur opposition perceptible."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Les tours de parole, les questions et les réponses qui rendent leur opposition perceptible. Non : un commentaire littéraire doit expliquer comment la scène construit le conflit."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Suffit-il de décider qui a raison ?",
+        "Non : un commentaire littéraire doit expliquer comment la scène construit le conflit."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "heian": {
+    "Professeur": [
+      [
+        "Pourquoi situer la voix qui décrit un rite de cour ?",
+        "Le genre, le milieu et le destinataire orientent la sélection des détails."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment commenter un détail vestimentaire dans un texte de cour ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Identifier le passage, la voix et la fonction du détail avant de proposer une interprétation."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Identifier le passage, la voix et la fonction du détail avant de proposer une interprétation. Non, sans documents concernant d’autres milieux."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Peut-on généraliser ce détail à tout le Japon de Heian ?",
+        "Non, sans documents concernant d’autres milieux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
