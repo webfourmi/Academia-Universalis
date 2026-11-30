@@ -346,6 +346,22 @@ async function verifyHistory(browser, viewport) {
   page.on('pageerror', error => errors.push(error.message));
   const url = process.env.CAMPUS_URL || 'http://localhost:8765/';
   await page.goto(url);
+  const literatureIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='litterature').lessons.flatMap((l,i)=>literatureWorkshopItems[l.id]?[i]:[]));
+  assert.equal(literatureIndices.length,8);
+  for(const index of literatureIndices){
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='litterature'),index),index);
+    const workshop=page.locator('#lesson-literature-workshop').locator('..');
+    await workshop.locator('[data-literature=source]').fill('Référence de lecture');
+    await workshop.locator('[data-literature=analysis]').fill('Analyse argumentée');
+    await workshop.locator('[data-literature=transfer]').fill('Autre lecture');
+    assert.equal(await page.locator('[data-history-mastery]').count(),1);
+    assert.ok(await page.locator('[data-history-bridges] button').count()>0);
+    await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='litterature'),index),index);
+    assert.equal(await workshop.locator('[data-literature=analysis]').inputValue(),'Analyse argumentée');
+    assert.equal(await workshop.locator('[data-literature=transfer]').inputValue(),'Autre lecture');
+  }
+  await page.evaluate(()=>spaceLesson('litterature','odyssee','lesson-literature-workshop'));
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-literature-workshop');
   const philosophyIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='philosophie').lessons.flatMap((l,i)=>philosophyWorkshopItems[l.id]?[i]:[]));
   assert.equal(philosophyIndices.length,6);
   for(const index of philosophyIndices){
