@@ -17,6 +17,18 @@ const version = html.match(/Campus numérique · V(\d+)\.(\d+)\.(\d+)/);
 assert.ok(version, 'Version affichée absente');
 assert.ok(sw.includes('academia-v'+version.slice(1).join('')), 'Version du cache incohérente');
 console.log('Contrôles statiques réussis');
+const mathRefonte=fs.readFileSync('mathematiques-cycle1.js','utf8');
+const mathSandbox={e:x=>String(x)};
+vm.createContext(mathSandbox);
+vm.runInContext(mathRefonte,mathSandbox);
+for(let i=1;i<=6;i++){
+ assert.ok(vm.runInContext('mathVisualLab({id:"fondements-'+i+'"})',mathSandbox).includes('data-math-visual'));
+ assert.ok(vm.runInContext('mathExplorationPanel({id:"fondements-'+i+'"})',mathSandbox).includes('data-math-exploration'));
+}
+assert.ok(mathRefonte.includes('bindMathVisualLab(content)'));
+assert.ok(mathRefonte.includes('bindHistoryMastery(content,key)'));
+console.log('Six laboratoires mathématiques présents');
+
 
 const sandbox = {};
 vm.createContext(sandbox);
