@@ -603,6 +603,308 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "uruk": {
+    "Professeur": [
+      [
+        "Des bols standardisés prouvent-ils une redistribution centralisée ?",
+        "Non. Des ateliers indépendants peuvent reproduire une forme commune. Comparez les pâtes, les lieux de fabrication et les scellés."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pourquoi les tablettes ne représentent-elles pas toute la ville ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Leur distribution dépend des lieux fouillés et de leur conservation."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Des bols standardisés prouvent-ils une redistribution centralisée ?",
+        "Non. Des ateliers indépendants peuvent reproduire une forme commune. Comparez les pâtes, les lieux de fabrication et les scellés."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Pourquoi les tablettes ne représentent-elles pas toute la ville ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "nil": {
+    "Professeur": [
+      [
+        "Une image royale est-elle un compte rendu de bataille ?",
+        "Elle atteste un langage de victoire et d’autorité ; identifier une bataille précise exige des preuves indépendantes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment éviter une histoire centrée sur un seul pouvoir ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Comparer les centres égyptiens et nubiens et les circulations entre eux."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une image royale est-elle un compte rendu de bataille ?",
+        "Elle atteste un langage de victoire et d’autorité ; identifier une bataille précise exige des preuves indépendantes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Comment éviter une histoire centrée sur un seul pouvoir ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "indus": {
+    "Professeur": [
+      [
+        "Une norme de brique implique-t-elle un État centralisé ?",
+        "Une convention partagée ou une norme imposée avec tolérances peuvent produire des dimensions similaires."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment tester les deux modèles ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Comparer les lots datés, les ateliers et les variations entre quartiers."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une norme de brique implique-t-elle un État centralisé ?",
+        "Une convention partagée ou une norme imposée avec tolérances peuvent produire des dimensions similaires."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Comment tester les deux modèles ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "chine": {
+    "Professeur": [
+      [
+        "Que révèle une archive divinatoire sur une récolte ?",
+        "Elle documente une préoccupation de l’entourage royal, pas nécessairement les pratiques de toute la population."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment élargir l’enquête ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Confronter les archives de cour aux contextes domestiques et régionaux."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Que révèle une archive divinatoire sur une récolte ?",
+        "Elle documente une préoccupation de l’entourage royal, pas nécessairement les pratiques de toute la population."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Comment élargir l’enquête ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "ameriques": {
+    "Professeur": [
+      [
+        "Deux monuments semblables prouvent-ils une filiation ?",
+        "Non. Caral et Teotihuacan sont séparés dans le temps et l’espace ; leur comparaison peut porter sur la coordination des travaux."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pourquoi étudier les quartiers ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Ils permettent de confronter l’organisation quotidienne aux interprétations fondées sur les monuments."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Deux monuments semblables prouvent-ils une filiation ?",
+        "Non. Caral et Teotihuacan sont séparés dans le temps et l’espace ; leur comparaison peut porter sur la coordination des travaux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Pourquoi étudier les quartiers ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "comparaison": {
+    "Professeur": [
+      [
+        "Comment définir le progrès sans échelle unique ?",
+        "Choisir des indicateurs explicites, par exemple coordination et distribution de l’effort, puis examiner leurs effets séparément."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Quel contre-exemple à une centralisation nécessaire ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Le réseau de sites autour de Djenné-Djeno fragilise un modèle fondé sur un centre unique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment définir le progrès sans échelle unique ?",
+        "Choisir des indicateurs explicites, par exemple coordination et distribution de l’effort, puis examiner leurs effets séparément."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Quel contre-exemple à une centralisation nécessaire ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "athenes": {
+    "Professeur": [
+      [
+        "Égalité civique signifie-t-elle égalité de participation ?",
+        "Non. Distinguer accès juridique aux institutions, exclusions statutaires et possibilités concrètes de présence."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que prouve l’oraison de Périclès ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Elle éclaire un idéal politique proclamé, pas un recensement des pratiques."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Égalité civique signifie-t-elle égalité de participation ?",
+        "Non. Distinguer accès juridique aux institutions, exclusions statutaires et possibilités concrètes de présence."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Que prouve l’oraison de Périclès ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "empire-athenien": {
+    "Professeur": [
+      [
+        "Une contribution monétaire suffit-elle à prouver une domination ?",
+        "Non : elle peut être consentie. Une sortie sanctionnée constitue un indice distinct de contrainte."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une démocratie peut-elle dominer ses alliés ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "La décision collective des citoyens athéniens ne démontre pas le consentement des autres cités."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une contribution monétaire suffit-elle à prouver une domination ?",
+        "Non : elle peut être consentie. Une sortie sanctionnée constitue un indice distinct de contrainte."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Une démocratie peut-elle dominer ses alliés ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "republique-romaine": {
+    "Professeur": [
+      [
+        "Comment une conquête renforce-t-elle deux types de pouvoir ?",
+        "Elle peut accroître les ressources publiques et le prestige personnel du commandant ; les trajectoires et attributions doivent être documentées."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Popularité et contournement des règles sont-ils équivalents ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Non. Il faut établir le mécanisme institutionnel qui transforme une position personnelle en capacité de déroger aux règles."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment une conquête renforce-t-elle deux types de pouvoir ?",
+        "Elle peut accroître les ressources publiques et le prestige personnel du commandant ; les trajectoires et attributions doivent être documentées."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Popularité et contournement des règles sont-ils équivalents ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "auguste": {
+    "Professeur": [
+      [
+        "Comment comparer deux textes de légitimation ?",
+        "Comparer situation d’énonciation, institutions invoquées et limites documentaires : oraison transmise par un historien et inscription autobiographique."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une restauration proclamée prouve-t-elle une continuité réelle ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Non. Comparer les conditions concrètes d’exercice des pouvoirs avant et après la transformation."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment comparer deux textes de légitimation ?",
+        "Comparer situation d’énonciation, institutions invoquées et limites documentaires : oraison transmise par un historien et inscription autobiographique."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Une restauration proclamée prouve-t-elle une continuité réelle ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
