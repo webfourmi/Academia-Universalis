@@ -905,6 +905,224 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "fondements-1": {
+    "Professeur": [
+      [
+        "Pourquoi une preuve avec des lettres est-elle générale ?",
+        "Les entiers k et m sont arbitraires. La factorisation ne dépend donc pas du choix d’un couple particulier."
+      ]
+    ],
+    "Socrate": [
+      [
+        "La somme de trois impairs est-elle paire ?",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Écrire 2a+1, 2b+1, 2c+1. Leur somme vaut 2(a+b+c+1)+1 : elle est impaire."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "La somme de trois impairs est-elle paire ? Écrire 2a+1, 2b+1, 2c+1. Leur somme vaut 2(a+b+c+1)+1 : elle est impaire."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi une preuve avec des lettres est-elle générale ?",
+        "Les entiers k et m sont arbitraires. La factorisation ne dépend donc pas du choix d’un couple particulier."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-2": {
+    "Professeur": [
+      [
+        "Pourquoi simplifier avant de classer ?",
+        "Une écriture fractionnaire peut représenter un entier : 12/4=3 appartient à ℕ."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Les rationnels non nuls sont-ils stables par addition ?",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Non : 1 et −1 sont non nuls mais leur somme est nulle."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Les rationnels non nuls sont-ils stables par addition ? Non : 1 et −1 sont non nuls mais leur somme est nulle."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi simplifier avant de classer ?",
+        "Une écriture fractionnaire peut représenter un entier : 12/4=3 appartient à ℕ."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-3": {
+    "Professeur": [
+      [
+        "Une application surjective est-elle toujours injective ?",
+        "Non : de {1,2,3} vers {a,b}, envoyer 1 et 2 sur a, 3 sur b."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment rendre cette application injective sans changer les images existantes ?",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Restreindre le départ à {1,3} ; les images sont distinctes et couvrent encore l’arrivée."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Comment rendre cette application injective sans changer les images existantes ? Restreindre le départ à {1,3} ; les images sont distinctes et couvrent encore l’arrivée."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une application surjective est-elle toujours injective ?",
+        "Non : de {1,2,3} vers {a,b}, envoyer 1 et 2 sur a, 3 sur b."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-4": {
+    "Professeur": [
+      [
+        "Pourquoi l’ordre des quantificateurs importe-t-il ?",
+        "∀n∃m>n autorise m=n+1 ; ∃m∀n m>n échoue en choisissant n=m."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Nier : tout entier possède un multiple strictement positif.",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Il existe un entier dont aucun multiple n’est strictement positif. L’entier 0 vérifie cette négation."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Nier : tout entier possède un multiple strictement positif. Il existe un entier dont aucun multiple n’est strictement positif. L’entier 0 vérifie cette négation."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi l’ordre des quantificateurs importe-t-il ?",
+        "∀n∃m>n autorise m=n+1 ; ∃m∀n m>n échoue en choisissant n=m."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-5": {
+    "Professeur": [
+      [
+        "Comment choisir un contre-exemple valide ?",
+        "Il faut satisfaire l’hypothèse et contredire la conclusion. Pour un produit pair, 2×3 réfute la nécessité de deux facteurs pairs."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Prouver que si n² est impair, n est impair.",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Contraposée : si n=2k, alors n²=4k²=2(2k²), donc pair."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Prouver que si n² est impair, n est impair. Contraposée : si n=2k, alors n²=4k²=2(2k²), donc pair."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment choisir un contre-exemple valide ?",
+        "Il faut satisfaire l’hypothèse et contredire la conclusion. Pour un produit pair, 2×3 réfute la nécessité de deux facteurs pairs."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-6": {
+    "Professeur": [
+      [
+        "Pourquoi l’hérédité seule ne suffit-elle pas ?",
+        "La propriété n≥10 se transmet de n à n+1 mais n’est pas vraie au rang 1."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Prouver 1+3+…+(2n−1)=n² pour n≥1.",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Initialisation : 1=1². Hérédité : n²+2n+1=(n+1)². Conclusion par récurrence."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Prouver 1+3+…+(2n−1)=n² pour n≥1. Initialisation : 1=1². Hérédité : n²+2n+1=(n+1)². Conclusion par récurrence."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi l’hérédité seule ne suffit-elle pas ?",
+        "La propriété n≥10 se transmet de n à n+1 mais n’est pas vraie au rang 1."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
