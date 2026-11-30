@@ -3,7 +3,7 @@ const philosophie = [
     "id": "introduction-philosophie",
     "title": "Qu’est-ce que la philosophie ?",
     "goal": "Distinguer cinq branches de la philosophie, reconstruire un argument et formuler une objection contextualisée.",
-    "prerequisite": "Aucun.",
+    "prerequisite": "Rappel facultatif : Aucun.",
     "sections": [
       [
         "Introduction et parcours",
@@ -305,7 +305,7 @@ const philosophie = [
     "id": "socrate",
     "title": "Socrate · Examiner une conviction",
     "goal": "Situer le procès de Socrate, reconstruire le refus du silence dans l’Apologie et éprouver une définition par un questionnement suivi.",
-    "prerequisite": "Avoir distingué prémisse, conclusion et objection dans « Qu’est-ce que la philosophie ? ». Socle (30–45 min) : lire les quatre premières sections et faire l’atelier. Universitaire (1 h 30–2 h) : lire le dossier, travailler l’Euthyphron et préparer le séminaire. Recherche (3–5 h) : prolonger l’enquête proposée en fin de cours.",
+    "prerequisite": "Rappel facultatif : Avoir distingué prémisse, conclusion et objection dans « Qu’est-ce que la philosophie ? ». Socle (30–45 min) : lire les quatre premières sections et faire l’atelier. Universitaire (1 h 30–2 h) : lire le dossier, travailler l’Euthyphron et préparer le séminaire. Recherche (3–5 h) : prolonger l’enquête proposée en fin de cours.",
     "sections": [
       [
         "Une parole située",
@@ -529,7 +529,7 @@ const philosophie = [
     "id": "confucius",
     "title": "Confucius · Apprendre et réfléchir",
     "goal": "Distinguer deux manières d’échouer à apprendre et définir une pratique qui les corrige.",
-    "prerequisite": "Savoir distinguer une proposition et les raisons qui la soutiennent. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
+    "prerequisite": "Rappel facultatif : Savoir distinguer une proposition et les raisons qui la soutiennent. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
     "sections": [
       [
         "Deux gestes complémentaires",
@@ -725,7 +725,7 @@ const philosophie = [
     "id": "conditions",
     "title": "Philosophie bouddhique ancienne · Penser les conditions",
     "goal": "Distinguer une hypothèse de dépendance d’une opposition absolue et produire un exemple argumenté.",
-    "prerequisite": "Savoir formuler une objection qui vise une proposition précise. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
+    "prerequisite": "Rappel facultatif : Savoir formuler une objection qui vise une proposition précise. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
     "sections": [
       [
         "Une question sur la vue juste",
@@ -928,7 +928,7 @@ const philosophie = [
     "id": "aristote-raisonnement",
     "title": "Aristote · Raisonner et démontrer",
     "goal": "Tester un syllogisme et distinguer validité et démonstration.",
-    "prerequisite": "Leçons 1 à 4. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
+    "prerequisite": "Rappel facultatif : Leçons 1 à 4. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
     "sections": [
       [
         "Problématique",
@@ -1118,7 +1118,7 @@ const philosophie = [
     "id": "doute-argumentation",
     "title": "Douter, argumenter et construire son jugement",
     "goal": "Comparer des arguments, évaluer leur force et rédiger une objection.",
-    "prerequisite": "Leçons 1 à 5. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
+    "prerequisite": "Rappel facultatif : Leçons 1 à 5. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
     "sections": [
       [
         "Problématique",
