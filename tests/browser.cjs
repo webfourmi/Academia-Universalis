@@ -599,9 +599,39 @@ async function verifyPsychology(browser, viewport) {
   await context.close();
 }
 
+async function verifyTutor(browser,viewport){
+ const context=await browser.newContext({viewport});
+ const page=await context.newPage();
+ await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
+ const count=await page.evaluate(()=>{
+  let n=0;
+  for(const item of studyItems()){
+   const lesson=item.lesson;
+   for(const mode of Object.keys(tutorModes)){
+    const answers=localTutorAnswers(lesson,mode);
+    if(!answers.every(a=>typeof a[0]==='string'&&typeof a[1]==='string'))throw Error(lesson.id+' '+mode);
+   }
+   if(editorialTutorAnswers[lesson.id])n++;
+  }
+  return n;
+ });
+ assert.ok(count>=40);
+ await page.evaluate(()=>showLesson(firstYearCourses[4],0));
+ const panel=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
+ await panel.locator(':scope > summary').click();
+ await panel.locator('select').selectOption('Socrate');
+ assert.match(await panel.locator('[data-local-tutor]').textContent(),/troisième variable/);
+ await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await context.setOffline(true);
+ await page.reload();
+ await page.evaluate(()=>showLesson(firstYearCourses[4],0));
+ assert.ok(await page.locator('[data-local-tutor]').count());
+ await context.close();
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
-    for(const viewport of [{width:390,height:844},{width:1366,height:768}]){await verify(browser,viewport);await verifyMath(browser,viewport);await verifyHistory(browser,viewport);await verifyPhilosophy(browser,viewport);await verifyLiterature(browser,viewport);await verifyPhysics(browser,viewport);await verifyPsychology(browser,viewport);}
+    for(const viewport of [{width:390,height:844},{width:1366,height:768}]){await verify(browser,viewport);await verifyMath(browser,viewport);await verifyHistory(browser,viewport);await verifyPhilosophy(browser,viewport);await verifyLiterature(browser,viewport);await verifyPhysics(browser,viewport);await verifyPsychology(browser,viewport);await verifyTutor(browser,viewport);}
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
