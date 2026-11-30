@@ -167,6 +167,22 @@ function showMathDiagnostic(content) {
 }
 
 const mathExplorationItems=[["fondements-1","Une conjecture à éprouver","La somme de deux impairs est paire. Quel argument établit la règle ?",["Tester 3 + 5","Écrire (2a+1)+(2b+1)=2(a+b+1)","Tester cent couples"],1,"La factorisation vaut pour tous les entiers a et b."],["fondements-2","Explorer les nombres","Quel est le plus petit ensemble contenant 7/2 ?",["ℕ","ℤ","ℚ"],2,"7/2 est rationnel et non entier."],["fondements-3","Explorer une application","f(a)=1, f(b)=1, f(c)=2, arrivée {1,2}. Quelle propriété ?",["Injective seulement","Surjective seulement","Bijective"],1,"Les deux valeurs sont atteintes, mais a et b ont la même image."],["fondements-4","Table de vérité","P est vraie, Q est fausse. Que vaut P ⇒ Q ?",["Vrai","Faux"],1,"C’est le seul cas où l’implication est fausse."],["fondements-5","Laboratoire de contre-exemples","Tout entier positif impair est premier. Quel cas réfute cette règle ?",["2","7","9"],2,"9 est impair, positif et composé."],["fondements-6","Construire une récurrence","Si Sₙ=n² pour la somme des n premiers impairs, quel terme ajouter ?",["2n−1","2n","2n+1"],2,"Le terme suivant est 2(n+1)−1. La somme devient (n+1)²."]];
+function mathVisualLab(lesson){
+ if(lesson.id==='fondements-4')return '<section class="card" data-math-visual><h3>Table de vérité manipulable</h3><label><input type="checkbox" data-p> P vraie</label><label><input type="checkbox" data-q> Q vraie</label><p data-result role="status"></p></section>';
+ if(lesson.id==='fondements-6')return '<section class="card" data-math-visual><h3>Les carrés et les nombres impairs</h3><label>Rang n <input type="range" min="1" max="10" value="3" data-n></label><p data-result role="status"></p><svg viewBox="0 0 220 220" width="220" style="max-width:100%" role="img" aria-label="Carré et bord ajouté" data-square></svg><p>Le bord ajouté contient 2n+1 cases. Le dessin illustre la preuve algébrique, il ne la remplace pas.</p></section>';
+ if(lesson.id==='fondements-3')return '<section class="card" data-math-visual><h3>Diagramme d’application</h3><p>Choisis les images de a, b et c dans {1,2,3}.</p>'+['a','b','c'].map((x,i)=>'<label>'+x+' → <select data-image><option>1</option><option>2</option><option>3</option></select></label>').join('')+'<svg viewBox="0 0 240 160" width="240" style="max-width:100%" role="img" aria-label="Diagramme des images" data-diagram></svg><p data-result role="status"></p></section>';
+ return '';
+}
+function bindMathVisualLab(content){
+ const root=content.querySelector('[data-math-visual]');if(!root)return;
+ const out=root.querySelector('[data-result]');
+ const p=root.querySelector('[data-p]'),q=root.querySelector('[data-q]'),n=root.querySelector('[data-n]'),images=[...root.querySelectorAll('[data-image]')];
+ const draw=()=>{
+ if(p){out.textContent='P ⇒ Q : '+(!p.checked||q.checked?'vraie':'fausse')+' ; Q ⇒ P : '+(!q.checked||p.checked?'vraie':'fausse')+' ; ¬Q ⇒ ¬P : '+(q.checked||!p.checked?'vraie':'fausse');}
+ if(n){const k=Number(n.value),size=200/(k+1);out.textContent=k+'² + '+(2*k+1)+' = '+(k+1)+'²';root.querySelector('[data-square]').innerHTML=Array.from({length:(k+1)**2},(_,i)=>{const x=i%(k+1),y=Math.floor(i/(k+1));return '<rect x="'+(10+x*size)+'" y="'+(10+y*size)+'" width="'+(size-1)+'" height="'+(size-1)+'" fill="'+(x===k||y===k?'#d18b36':'#397c76')+'"/>';}).join('');}
+ if(images.length){const vals=images.map(x=>Number(x.value));const bij=new Set(vals).size===3;out.textContent=bij?'Injective et surjective : bijective.':'Ni injective ni surjective : collision et valeur non atteinte.';root.querySelector('[data-diagram]').innerHTML=vals.map((x,i)=>'<path d="M45 '+(30+i*50)+' L195 '+(30+(x-1)*50)+'" stroke="currentColor" fill="none"/>').join('')+['a','b','c'].map((x,i)=>'<text x="20" y="'+(35+i*50)+'" fill="currentColor">'+x+'</text><text x="205" y="'+(35+i*50)+'" fill="currentColor">'+(i+1)+'</text>').join('');}
+ };root.querySelectorAll('input,select').forEach(x=>x.oninput=draw);draw();
+}
 function mathExplorationPanel(lesson){
  const item=mathExplorationItems.find(x=>x[0]===lesson.id);
  if(!item)return '';
@@ -191,6 +207,7 @@ function showMathFoundationLesson(content,lesson) {
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
+    ${mathVisualLab(lesson)}
     ${mathExplorationPanel(lesson)}
     ${mathModelQuizMarkup(quiz)}
     <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
@@ -220,6 +237,7 @@ function showMathFoundationLesson(content,lesson) {
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
   </article>`;
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
+  bindMathVisualLab(content);
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
