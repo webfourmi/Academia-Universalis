@@ -8,7 +8,7 @@ const economicsLessons = [
   {
     id: 'arbitrages', title: 'Choisir sous contrainte',
     goal: 'Calculer un coût d’opportunité et justifier une décision à la marge.',
-    prerequisite: 'Opérations arithmétiques simples.',
+    prerequisite: 'Rappel facultatif : Opérations arithmétiques simples.',
     sections: [
       ['Identifier les options', 'Un coût d’opportunité est la valeur de la meilleure option à laquelle on renonce. Si trois activités sont possibles au même moment, on compare l’activité choisie à la meilleure alternative réalisable. Additionner les deux alternatives reviendrait à supposer qu’on pouvait les exercer ensemble.'],
       ['Raisonner à la marge', 'Une décision sur une heure de travail supplémentaire se juge à partir de son bénéfice et de son coût supplémentaires. Même si les trois premières heures de travail étaient très productives, la quatrième peut rapporter moins que ce qu’apporterait une heure de repos.'],
@@ -26,7 +26,7 @@ const economicsLessons = [
   {
     id: 'equilibre', title: 'Offre, demande et équilibre',
     goal: 'Calculer un prix d’équilibre et distinguer un mouvement sur une courbe de son déplacement.',
-    prerequisite: 'Résoudre une équation du premier degré.',
+    prerequisite: 'Rappel facultatif : Résoudre une équation du premier degré.',
     sections: [
       ['Lire les courbes', 'Une courbe de demande associe à chaque prix une quantité demandée en maintenant constants les autres facteurs du modèle. Une variation du seul prix change la quantité demandée le long de cette courbe. Un changement des préférences peut modifier la quantité demandée à chaque prix.'],
       ['Trouver le point commun', 'Avec Qd = 20 − 2P et Qs = 2P, l’équilibre vérifie 20 − 2P = 2P, donc P = 5 et Q = 10. À P = 4, la demande vaut 12 et l’offre 8. Le modèle indique un excès de demande de 4 unités.'],
@@ -44,7 +44,7 @@ const economicsLessons = [
   {
     id: 'institutions', title: 'Règles de marché et accès aux biens',
     goal: 'Séparer un résultat positif (ce qui se produit) d’un jugement normatif (ce qui devrait être).',
-    prerequisite: 'Offre, demande et équilibre.',
+    prerequisite: 'Rappel facultatif : Offre, demande et équilibre.',
     sections: [
       ['Modifier une règle', 'Considérons l’équilibre fictif P = 5, Q = 10 du cours précédent. Une règle qui fixe un prix maximum à 4 rend la contrainte active dans ce modèle. Elle crée un excès de demande de 4 unités si les courbes sont maintenues et si les échanges respectent le plafond.'],
       ['Décrire l’allocation', 'Quand les demandes dépassent l’offre, le prix officiel ne suffit plus à dire qui reçoit le bien. File d’attente, critères administratifs ou accès privilégié peuvent déterminer les bénéficiaires. Il faut mesurer à la fois le prix, la quantité réellement obtenue et les coûts d’accès.'],
