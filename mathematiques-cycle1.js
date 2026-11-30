@@ -246,6 +246,8 @@ function showMathFoundationLesson(content,lesson) {
   </article>`;
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
   const mastery=document.createElement('section');mastery.innerHTML=historyMasteryPanel({goal:lesson.objective});content.querySelector('article').append(mastery);bindHistoryMastery(content,key);
+  const source=mathFoundationSources[lesson.source];
+  content.querySelector('article').append(tutorPanel({title:'Mathématiques'}, {...lesson,goal:lesson.objective,activity:lesson.prompt,correction:lesson.solution,review:lesson.recall.join(' — '),sources:[[source[4],source[0],'',source[1],source[3]]]}));
   bindMathVisualLab(content);
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);

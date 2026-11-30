@@ -8,7 +8,8 @@ const tutorModes = {
   'Directeur de mémoire':'Aide-moi à formuler une question, une méthode et un plan de recherche.',
   Correcteur:'Demande mon texte et le barème, puis évalue chaque critère séparément.',
   Chercheur:'Propose des pistes bibliographiques et indique les références qui restent à vérifier.',
-  Contradicteur:'Cherche un contre-exemple et formule la meilleure objection possible.'
+  Contradicteur:'Cherche un contre-exemple et formule la meilleure objection possible.',
+  Mentor:'Aide-moi à choisir une méthode de travail et une piste d’approfondissement adaptée.'
 };
 
 function validAuditState(data) {
@@ -347,14 +348,2231 @@ function showPersonalExam(items) {
   draw();
 }
 
+// Réponses éditoriales locales : aucun appel à un modèle ni transmission de données.
+const editorialTutorAnswers = {
+  "evolution-humaine": {
+    "Professeur": [
+      [
+        "Pourquoi un arbre plutôt qu’une échelle ?",
+        "Une bifurcation représente une divergence de populations, non un progrès obligatoire. Deux branches peuvent coexister ; les échanges génétiques rendent même l’arbre seul insuffisant. [2,5]"
+      ],
+      [
+        "Que signifie la mosaïque anatomique ?",
+        "À Irhoud, la face relativement moderne coexiste avec une boîte crânienne allongée. Il faut donc distinguer les trajectoires des caractères plutôt que classer le fossile sur une échelle unique. [3]"
+      ],
+      [
+        "Que date réellement chaque méthode ?",
+        "La thermoluminescence date la dernière chauffe des silex ; la méthode ESR/U appliquée à la dent repose sur un autre signal. Leur rapprochement exige le contexte stratigraphique. [4]"
+      ],
+      [
+        "Pourquoi un recouvrement ne suffit-il pas ?",
+        "Les intervalles 281–349 et 254–318 ka se recouvrent de 281 à 318 ka. Ce calcul ne teste pas statistiquement l’égalité des âges. [4]"
+      ],
+      [
+        "Que démontre le génome ancien ?",
+        "Les résultats de Green et de Slon documentent des échanges entre populations différenciées, sans impliquer que toutes les lignées se soient mélangées. [2,5]"
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une coexistence temporelle prouve-t-elle une rencontre ?",
+        "Indice : comparez les lieux autant que les dates."
+      ],
+      [
+        "Réponse à la question de coexistence",
+        "Non. Il faut une proximité géographique et idéalement une preuve indépendante de contact."
+      ],
+      [
+        "Un fossile possède-t-il nécessairement tous les caractères modernes ?",
+        "Indice : comparez la face et la boîte crânienne d’Irhoud."
+      ],
+      [
+        "Réponse à la question anatomique",
+        "Non. Les caractères peuvent évoluer à des rythmes différents. [3]"
+      ],
+      [
+        "Quel événement est daté par un silex chauffé ?",
+        "Indice : distinguez l’objet daté du fossile associé."
+      ],
+      [
+        "Réponse à la question de datation",
+        "La dernière chauffe ; le lien avec le fossile dépend du contexte. [4]"
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de synthèse argumentée",
+        "L’évolution humaine est ramifiée : des populations divergent et certaines coexistent. Irhoud illustre une évolution en mosaïque, tandis que les génomes anciens attestent certains échanges. Les fossiles et les datations éclairent des aspects distincts de cette histoire. [2–5]"
+      ],
+      [
+        "Barème du séminaire",
+        "Exactitude 6 : notions et faits ; parentés 5 : divergence et coexistence ; preuves 5 : exemples et limites ; argumentation 4 : enchaînement logique. Aucun score automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Objection : un arbre suffit-il ?",
+        "Un arbre décrit les divergences, mais représente mal les échanges génétiques. Un réseau complète utilement cette représentation. [2,5]"
+      ],
+      [
+        "Objection : le plus ancien fossile connu est-il le premier Sapiens ?",
+        "Non : le registre fossile est incomplet. Une découverte ancienne contraint une chronologie sans identifier le premier individu. [3,6]"
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement conseillé",
+        "Lire d’abord Hublin et al. [3] pour l’anatomie, puis Richter et al. [4] pour les datations. Construire un tableau observation, conclusion, limite."
+      ],
+      [
+        "Révision autonome",
+        "Sans relire, expliquer divergence, mosaïque et introgression ; calculer ensuite le recouvrement des datations et préciser ce qu’il ne démontre pas."
+      ]
+    ]
+  }
+};
+Object.assign(editorialTutorAnswers, {
+  "migrations-humaines": {
+    "Professeur": [
+      [
+        "Une carte de sites est-elle une carte de routes ?",
+        "Non : les points attestent des présences locales. Relier deux points suppose des preuves supplémentaires de continuité."
+      ],
+      [
+        "Comment comparer Ma et ka ?",
+        "1,80 Ma = 1 800 ka. Convertir avant de comparer évite une erreur de facteur mille."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Le carbone ancien peut-il fausser une datation ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Oui, il peut augmenter l’âge apparent des graines aquatiques ; confronter pollen terrestre et OSL permet de tester cette explication."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le carbone ancien peut-il fausser une datation ?",
+        "Oui, il peut augmenter l’âge apparent des graines aquatiques ; confronter pollen terrestre et OSL permet de tester cette explication."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "mobilites": {
+    "Professeur": [
+      [
+        "Que signifie 57,1 % ?",
+        "Dans le jeu fictif, 8 dents sur 14 sont automnales. Ce résultat ne mesure ni la durée des séjours ni la proportion des animaux chassés."
+      ],
+      [
+        "Pourquoi séparer les couches ?",
+        "Leur regroupement efface la succession des événements et peut fabriquer une apparente occupation continue."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment départager deux scénarios ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Chercher des séries saisonnières répétées dans des contextes stratigraphiques distincts et contrôler le remaniement."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment départager deux scénarios ?",
+        "Chercher des séries saisonnières répétées dans des contextes stratigraphiques distincts et contrôler le remaniement."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "neolithiques": {
+    "Professeur": [
+      [
+        "Points ou pourcentage relatif ?",
+        "De 27 à 39 %, la différence est de 12 points ; rapportée à 27, elle vaut environ 44,4 %. Les deux expressions ne sont pas interchangeables."
+      ],
+      [
+        "Pourquoi deux indicateurs ?",
+        "La morphologie des épillets et la proportion de riz dans le dépôt répondent à deux questions différentes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Peut-on reconstruire le régime alimentaire ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Pas directement à partir du nombre de restes : conservation, échantillonnage et traitement des déchets modifient le dépôt."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Peut-on reconstruire le régime alimentaire ?",
+        "Pas directement à partir du nombre de restes : conservation, échantillonnage et traitement des déchets modifient le dépôt."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "villages-neolithiques": {
+    "Professeur": [
+      [
+        "Comment calculer la durée d’une phase avant notre ère ?",
+        "Soustraire la borne récente de la borne ancienne : 7100 − 6700 = 400 ans."
+      ],
+      [
+        "Pourquoi l’indice de juvénilité n’est-il pas un recensement ?",
+        "Les sépultures représentent une sélection dépendant de la mortalité, des rites et de la conservation."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que faut-il pour comparer deux habitats ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Expliciter les périodes, les types de traces et les biais avant de proposer une interprétation sociale."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Que faut-il pour comparer deux habitats ?",
+        "Expliciter les périodes, les types de traces et les biais avant de proposer une interprétation sociale."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "methodes-archeologiques": {
+    "Professeur": [
+      [
+        "Un charbon ancien date-t-il le remplissage ?",
+        "Pas exactement : un charbon résiduel peut être antérieur à son redépôt."
+      ],
+      [
+        "Pourquoi conserver plusieurs plages calibrées ?",
+        "Une moyenne peut tomber dans un intervalle peu plausible. Les trois plages du cours totalisent 95 %."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment distinguer observation et hypothèse ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Décrire d’abord la position des couches, puis proposer une chronologie et préciser les conditions qui pourraient la remettre en cause."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment distinguer observation et hypothèse ?",
+        "Décrire d’abord la position des couches, puis proposer une chronologie et préciser les conditions qui pourraient la remettre en cause."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "uruk": {
+    "Professeur": [
+      [
+        "Des bols standardisés prouvent-ils une redistribution centralisée ?",
+        "Non. Des ateliers indépendants peuvent reproduire une forme commune. Comparez les pâtes, les lieux de fabrication et les scellés."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pourquoi les tablettes ne représentent-elles pas toute la ville ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Leur distribution dépend des lieux fouillés et de leur conservation."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Des bols standardisés prouvent-ils une redistribution centralisée ?",
+        "Non. Des ateliers indépendants peuvent reproduire une forme commune. Comparez les pâtes, les lieux de fabrication et les scellés."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Pourquoi les tablettes ne représentent-elles pas toute la ville ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "nil": {
+    "Professeur": [
+      [
+        "Une image royale est-elle un compte rendu de bataille ?",
+        "Elle atteste un langage de victoire et d’autorité ; identifier une bataille précise exige des preuves indépendantes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment éviter une histoire centrée sur un seul pouvoir ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Comparer les centres égyptiens et nubiens et les circulations entre eux."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une image royale est-elle un compte rendu de bataille ?",
+        "Elle atteste un langage de victoire et d’autorité ; identifier une bataille précise exige des preuves indépendantes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Comment éviter une histoire centrée sur un seul pouvoir ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "indus": {
+    "Professeur": [
+      [
+        "Une norme de brique implique-t-elle un État centralisé ?",
+        "Une convention partagée ou une norme imposée avec tolérances peuvent produire des dimensions similaires."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment tester les deux modèles ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Comparer les lots datés, les ateliers et les variations entre quartiers."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une norme de brique implique-t-elle un État centralisé ?",
+        "Une convention partagée ou une norme imposée avec tolérances peuvent produire des dimensions similaires."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Comment tester les deux modèles ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "chine": {
+    "Professeur": [
+      [
+        "Que révèle une archive divinatoire sur une récolte ?",
+        "Elle documente une préoccupation de l’entourage royal, pas nécessairement les pratiques de toute la population."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment élargir l’enquête ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Confronter les archives de cour aux contextes domestiques et régionaux."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Que révèle une archive divinatoire sur une récolte ?",
+        "Elle documente une préoccupation de l’entourage royal, pas nécessairement les pratiques de toute la population."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Comment élargir l’enquête ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "ameriques": {
+    "Professeur": [
+      [
+        "Deux monuments semblables prouvent-ils une filiation ?",
+        "Non. Caral et Teotihuacan sont séparés dans le temps et l’espace ; leur comparaison peut porter sur la coordination des travaux."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pourquoi étudier les quartiers ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Ils permettent de confronter l’organisation quotidienne aux interprétations fondées sur les monuments."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Deux monuments semblables prouvent-ils une filiation ?",
+        "Non. Caral et Teotihuacan sont séparés dans le temps et l’espace ; leur comparaison peut porter sur la coordination des travaux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Pourquoi étudier les quartiers ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "comparaison": {
+    "Professeur": [
+      [
+        "Comment définir le progrès sans échelle unique ?",
+        "Choisir des indicateurs explicites, par exemple coordination et distribution de l’effort, puis examiner leurs effets séparément."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Quel contre-exemple à une centralisation nécessaire ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Le réseau de sites autour de Djenné-Djeno fragilise un modèle fondé sur un centre unique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment définir le progrès sans échelle unique ?",
+        "Choisir des indicateurs explicites, par exemple coordination et distribution de l’effort, puis examiner leurs effets séparément."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Quel contre-exemple à une centralisation nécessaire ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "athenes": {
+    "Professeur": [
+      [
+        "Égalité civique signifie-t-elle égalité de participation ?",
+        "Non. Distinguer accès juridique aux institutions, exclusions statutaires et possibilités concrètes de présence."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que prouve l’oraison de Périclès ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Elle éclaire un idéal politique proclamé, pas un recensement des pratiques."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Égalité civique signifie-t-elle égalité de participation ?",
+        "Non. Distinguer accès juridique aux institutions, exclusions statutaires et possibilités concrètes de présence."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Que prouve l’oraison de Périclès ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "empire-athenien": {
+    "Professeur": [
+      [
+        "Une contribution monétaire suffit-elle à prouver une domination ?",
+        "Non : elle peut être consentie. Une sortie sanctionnée constitue un indice distinct de contrainte."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une démocratie peut-elle dominer ses alliés ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "La décision collective des citoyens athéniens ne démontre pas le consentement des autres cités."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une contribution monétaire suffit-elle à prouver une domination ?",
+        "Non : elle peut être consentie. Une sortie sanctionnée constitue un indice distinct de contrainte."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Une démocratie peut-elle dominer ses alliés ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "republique-romaine": {
+    "Professeur": [
+      [
+        "Comment une conquête renforce-t-elle deux types de pouvoir ?",
+        "Elle peut accroître les ressources publiques et le prestige personnel du commandant ; les trajectoires et attributions doivent être documentées."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Popularité et contournement des règles sont-ils équivalents ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Non. Il faut établir le mécanisme institutionnel qui transforme une position personnelle en capacité de déroger aux règles."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment une conquête renforce-t-elle deux types de pouvoir ?",
+        "Elle peut accroître les ressources publiques et le prestige personnel du commandant ; les trajectoires et attributions doivent être documentées."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Popularité et contournement des règles sont-ils équivalents ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  },
+  "auguste": {
+    "Professeur": [
+      [
+        "Comment comparer deux textes de légitimation ?",
+        "Comparer situation d’énonciation, institutions invoquées et limites documentaires : oraison transmise par un historien et inscription autobiographique."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une restauration proclamée prouve-t-elle une continuité réelle ?",
+        "Indice : distinguez la portée de la source et celle de l’interprétation."
+      ],
+      [
+        "Réponse commentée",
+        "Non. Comparer les conditions concrètes d’exercice des pouvoirs avant et après la transformation."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment comparer deux textes de légitimation ?",
+        "Comparer situation d’énonciation, institutions invoquées et limites documentaires : oraison transmise par un historien et inscription autobiographique."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Exercice de transfert",
+        "Reprenez la question : Une restauration proclamée prouve-t-elle une continuité réelle ? Rédigez une hypothèse, un indice du cours et une limite, puis comparez votre réponse au corrigé."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "fondements-1": {
+    "Professeur": [
+      [
+        "Pourquoi une preuve avec des lettres est-elle générale ?",
+        "Les entiers k et m sont arbitraires. La factorisation ne dépend donc pas du choix d’un couple particulier."
+      ]
+    ],
+    "Socrate": [
+      [
+        "La somme de trois impairs est-elle paire ?",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Écrire 2a+1, 2b+1, 2c+1. Leur somme vaut 2(a+b+c+1)+1 : elle est impaire."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "La somme de trois impairs est-elle paire ? Écrire 2a+1, 2b+1, 2c+1. Leur somme vaut 2(a+b+c+1)+1 : elle est impaire."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi une preuve avec des lettres est-elle générale ?",
+        "Les entiers k et m sont arbitraires. La factorisation ne dépend donc pas du choix d’un couple particulier."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-2": {
+    "Professeur": [
+      [
+        "Pourquoi simplifier avant de classer ?",
+        "Une écriture fractionnaire peut représenter un entier : 12/4=3 appartient à ℕ."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Les rationnels non nuls sont-ils stables par addition ?",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Non : 1 et −1 sont non nuls mais leur somme est nulle."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Les rationnels non nuls sont-ils stables par addition ? Non : 1 et −1 sont non nuls mais leur somme est nulle."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi simplifier avant de classer ?",
+        "Une écriture fractionnaire peut représenter un entier : 12/4=3 appartient à ℕ."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-3": {
+    "Professeur": [
+      [
+        "Une application surjective est-elle toujours injective ?",
+        "Non : de {1,2,3} vers {a,b}, envoyer 1 et 2 sur a, 3 sur b."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment rendre cette application injective sans changer les images existantes ?",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Restreindre le départ à {1,3} ; les images sont distinctes et couvrent encore l’arrivée."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Comment rendre cette application injective sans changer les images existantes ? Restreindre le départ à {1,3} ; les images sont distinctes et couvrent encore l’arrivée."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une application surjective est-elle toujours injective ?",
+        "Non : de {1,2,3} vers {a,b}, envoyer 1 et 2 sur a, 3 sur b."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-4": {
+    "Professeur": [
+      [
+        "Pourquoi l’ordre des quantificateurs importe-t-il ?",
+        "∀n∃m>n autorise m=n+1 ; ∃m∀n m>n échoue en choisissant n=m."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Nier : tout entier possède un multiple strictement positif.",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Il existe un entier dont aucun multiple n’est strictement positif. L’entier 0 vérifie cette négation."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Nier : tout entier possède un multiple strictement positif. Il existe un entier dont aucun multiple n’est strictement positif. L’entier 0 vérifie cette négation."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi l’ordre des quantificateurs importe-t-il ?",
+        "∀n∃m>n autorise m=n+1 ; ∃m∀n m>n échoue en choisissant n=m."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-5": {
+    "Professeur": [
+      [
+        "Comment choisir un contre-exemple valide ?",
+        "Il faut satisfaire l’hypothèse et contredire la conclusion. Pour un produit pair, 2×3 réfute la nécessité de deux facteurs pairs."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Prouver que si n² est impair, n est impair.",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Contraposée : si n=2k, alors n²=4k²=2(2k²), donc pair."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Prouver que si n² est impair, n est impair. Contraposée : si n=2k, alors n²=4k²=2(2k²), donc pair."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment choisir un contre-exemple valide ?",
+        "Il faut satisfaire l’hypothèse et contredire la conclusion. Pour un produit pair, 2×3 réfute la nécessité de deux facteurs pairs."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  },
+  "fondements-6": {
+    "Professeur": [
+      [
+        "Pourquoi l’hérédité seule ne suffit-elle pas ?",
+        "La propriété n≥10 se transmet de n à n+1 mais n’est pas vraie au rang 1."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Prouver 1+3+…+(2n−1)=n² pour n≥1.",
+        "Indice : revenez aux définitions et vérifiez le domaine de chaque variable."
+      ],
+      [
+        "Réponse commentée",
+        "Initialisation : 1=1². Hérédité : n²+2n+1=(n+1)². Conclusion par récurrence."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple supplémentaire résolu",
+        "Prouver 1+3+…+(2n−1)=n² pour n≥1. Initialisation : 1=1². Hérédité : n²+2n+1=(n+1)². Conclusion par récurrence."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi l’hérédité seule ne suffit-elle pas ?",
+        "La propriété n≥10 se transmet de n à n+1 mais n’est pas vraie au rang 1."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Entraînement",
+        "Refaites la démonstration sans consulter le corrigé, puis modifiez une hypothèse et testez si la conclusion subsiste."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "intro-physique": {
+    "Professeur": [
+      [
+        "Pourquoi quadrupler la longueur double-t-il la période ?",
+        "Dans le modèle du pendule simple à faible amplitude, T=2π√(L/g). Le rapport vaut √4=2."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pour L=0,45 m et g=9,81 m/s², prévoir dix oscillations.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "T≈1,35 s, donc environ 13,5 s. C’est une prédiction, non une mesure."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Pour L=0,45 m et g=9,81 m/s², prévoir dix oscillations. T≈1,35 s, donc environ 13,5 s. C’est une prédiction, non une mesure."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi quadrupler la longueur double-t-il la période ?",
+        "Dans le modèle du pendule simple à faible amplitude, T=2π√(L/g). Le rapport vaut √4=2."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "mesures": {
+    "Professeur": [
+      [
+        "Une série très dispersée révèle-t-elle forcément un biais ?",
+        "Non. La dispersion décrit les variations des lectures ; un décalage constant peut affecter toutes les lectures sans changer leur dispersion."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Trois lectures : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne et demi-étendue.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "10,2 cm et 0,2 cm, soit 0,102 m et 0,002 m. La demi-étendue n’est pas à elle seule une incertitude complète."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Trois lectures : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne et demi-étendue. 10,2 cm et 0,2 cm, soit 0,102 m et 0,002 m. La demi-étendue n’est pas à elle seule une incertitude complète."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une série très dispersée révèle-t-elle forcément un biais ?",
+        "Non. La dispersion décrit les variations des lectures ; un décalage constant peut affecter toutes les lectures sans changer leur dispersion."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "maths-physicien": {
+    "Professeur": [
+      [
+        "Pourquoi deux courbes peuvent-elles avoir la même pente moyenne ?",
+        "La pente moyenne dépend des extrémités, pas de la forme intermédiaire. Une droite et une parabole peuvent partager ces extrémités."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pour x=(1 m/s²)t², calculer la vitesse moyenne entre 2 et 4 s.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "(16−4)/2=6 m/s. La vitesse instantanée à 4 s vaut 8 m/s."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Pour x=(1 m/s²)t², calculer la vitesse moyenne entre 2 et 4 s. (16−4)/2=6 m/s. La vitesse instantanée à 4 s vaut 8 m/s."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi deux courbes peuvent-elles avoir la même pente moyenne ?",
+        "La pente moyenne dépend des extrémités, pas de la forme intermédiaire. Une droite et une parabole peuvent partager ces extrémités."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "referentiels": {
+    "Professeur": [
+      [
+        "Un objet immobile peut-il avoir une vitesse non nulle ?",
+        "Oui, dans un autre référentiel en translation. La vitesse dépend du repère choisi."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Avec origines confondues à t=0, xA=12 m, U=3 m/s et t=5 s, trouver xB.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "xB=12−15=−3 m. Le signe indique le côté de l’origine B."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Avec origines confondues à t=0, xA=12 m, U=3 m/s et t=5 s, trouver xB. xB=12−15=−3 m. Le signe indique le côté de l’origine B."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un objet immobile peut-il avoir une vitesse non nulle ?",
+        "Oui, dans un autre référentiel en translation. La vitesse dépend du repère choisi."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "vitesse-acceleration": {
+    "Professeur": [
+      [
+        "Une accélération négative implique-t-elle un ralentissement ?",
+        "Seulement si la vitesse est positive dans le repère choisi. Si la vitesse est négative, une accélération négative augmente sa norme."
+      ]
+    ],
+    "Socrate": [
+      [
+        "v initiale=−2 m/s, a=−1 m/s² durant 3 s. Quelle vitesse finale ?",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "v=−5 m/s ; la norme augmente de 2 à 5 m/s."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "v initiale=−2 m/s, a=−1 m/s² durant 3 s. Quelle vitesse finale ? v=−5 m/s ; la norme augmente de 2 à 5 m/s."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une accélération négative implique-t-elle un ralentissement ?",
+        "Seulement si la vitesse est positive dans le repère choisi. Si la vitesse est négative, une accélération négative augmente sa norme."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "prevoir-mouvement": {
+    "Professeur": [
+      [
+        "Pourquoi réserver une mesure pour tester le modèle ?",
+        "Un ajustement peut bien reproduire les données utilisées sans prévoir correctement une nouvelle observation."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Le modèle x=(0,10 m/s²)t² prévoit quelle position à 5 s ? Si la mesure fictive vaut 2,42 m, quel résidu ?",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "Prévision 2,50 m ; résidu observation moins prévision = −0,08 m. Comparer aux incertitudes."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Le modèle x=(0,10 m/s²)t² prévoit quelle position à 5 s ? Si la mesure fictive vaut 2,42 m, quel résidu ? Prévision 2,50 m ; résidu observation moins prévision = −0,08 m. Comparer aux incertitudes."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi réserver une mesure pour tester le modèle ?",
+        "Un ajustement peut bien reproduire les données utilisées sans prévoir correctement une nouvelle observation."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "forces": {
+    "Professeur": [
+      [
+        "Une résultante nulle signifie-t-elle immobilité ?",
+        "Dans un référentiel inertiel, elle implique une accélération nulle, donc une vitesse constante, éventuellement non nulle."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un objet de 4 kg reçoit 9 N à droite et 5 N à gauche. Calculer a.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "Résultante +4 N, donc a=+1 m/s²."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Un objet de 4 kg reçoit 9 N à droite et 5 N à gauche. Calculer a. Résultante +4 N, donc a=+1 m/s²."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une résultante nulle signifie-t-elle immobilité ?",
+        "Dans un référentiel inertiel, elle implique une accélération nulle, donc une vitesse constante, éventuellement non nulle."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "energie": {
+    "Professeur": [
+      [
+        "Un travail négatif arrête-t-il forcément un objet ?",
+        "Il diminue l’énergie cinétique si le travail total est négatif. L’arrêt exige que cette diminution atteigne l’énergie initiale."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une masse de 2 kg à 3 m/s subit un travail total de −5 J. Trouver sa vitesse finale.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "K initiale=9 J, K finale=4 J, v=√(2K/m)=2 m/s."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Une masse de 2 kg à 3 m/s subit un travail total de −5 J. Trouver sa vitesse finale. K initiale=9 J, K finale=4 J, v=√(2K/m)=2 m/s."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un travail négatif arrête-t-il forcément un objet ?",
+        "Il diminue l’énergie cinétique si le travail total est négatif. L’arrêt exige que cette diminution atteigne l’énergie initiale."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "ondes": {
+    "Professeur": [
+      [
+        "Pourquoi doubler la fréquence ne double-t-il pas forcément la vitesse ?",
+        "Dans un milieu où la vitesse reste constante, λ=v/f : la longueur d’onde est divisée par deux."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une onde à 4 Hz se propage à 2 m/s. Calculer T et λ.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "T=0,25 s et λ=0,50 m."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Une onde à 4 Hz se propage à 2 m/s. Calculer T et λ. T=0,25 s et λ=0,50 m."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi doubler la fréquence ne double-t-il pas forcément la vitesse ?",
+        "Dans un milieu où la vitesse reste constante, λ=v/f : la longueur d’onde est divisée par deux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "relativite": {
+    "Professeur": [
+      [
+        "Pourquoi distinguer émission et réception ?",
+        "La dilatation du temps compare les intervalles entre les mêmes événements dans deux référentiels ; la réception dépend aussi de la propagation des signaux."
+      ]
+    ],
+    "Socrate": [
+      [
+        "À 0,60 c, deux émissions sont séparées de 16 s de temps propre. Quelle durée coordonnée extérieure ?",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "γ=1,25 ; Δt=20 s. Ce n’est pas nécessairement l’intervalle entre réceptions."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "À 0,60 c, deux émissions sont séparées de 16 s de temps propre. Quelle durée coordonnée extérieure ? γ=1,25 ; Δt=20 s. Ce n’est pas nécessairement l’intervalle entre réceptions."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi distinguer émission et réception ?",
+        "La dilatation du temps compare les intervalles entre les mêmes événements dans deux référentiels ; la réception dépend aussi de la propagation des signaux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "introduction-philosophie": {
+    "Professeur": [
+      [
+        "Un fait suffit-il à justifier une obligation ?",
+        "Le taux de fréquentation d’une bibliothèque ne suffit pas à justifier son financement : il faut une prémisse normative et examiner les autres besoins."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Deux quartiers reçoivent chacun dix places, mais l’un compte trois fois plus d’habitants. Est-ce juste ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Cela dépend du critère : égalité entre quartiers, entre personnes ou priorité aux besoins. Défendre le critère avant de conclure."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un fait suffit-il à justifier une obligation ?",
+        "Le taux de fréquentation d’une bibliothèque ne suffit pas à justifier son financement : il faut une prémisse normative et examiner les autres besoins."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "socrate": {
+    "Professeur": [
+      [
+        "Une contradiction réfute-t-elle nécessairement la première affirmation ?",
+        "Non : si plusieurs engagements sont incompatibles, il faut déterminer lequel réviser et pourquoi."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Si une personne accepte une exception à sa règle universelle, que faut-il lui demander ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "De préciser la règle révisée et de la tester sur un nouveau cas, sans lui imposer une réponse."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une contradiction réfute-t-elle nécessairement la première affirmation ?",
+        "Non : si plusieurs engagements sont incompatibles, il faut déterminer lequel réviser et pourquoi."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "confucius": {
+    "Professeur": [
+      [
+        "Pourquoi associer étude et réflexion ?",
+        "Dans les Entretiens 2.15, le rapprochement des deux activités invite à éviter aussi bien l’accumulation sans examen que la réflexion sans apprentissage."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment étudier une règle de débat sans la mémoriser mécaniquement ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Comparer deux échanges, repérer un conflit entre règles et justifier une décision à partir des exemples."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi associer étude et réflexion ?",
+        "Dans les Entretiens 2.15, le rapprochement des deux activités invite à éviter aussi bien l’accumulation sans examen que la réflexion sans apprentissage."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "conditions": {
+    "Professeur": [
+      [
+        "Que change une analyse des conditions ?",
+        "Elle déplace la question vers les dépendances d’apparition et de cessation. Une analogie moderne ne constitue pas une traduction exhaustive du texte bouddhique."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une rumeur cesse après une clarification : a-t-on identifié sa cause unique ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Non. La clarification peut modifier une condition de circulation ; d’autres facteurs restent possibles."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Que change une analyse des conditions ?",
+        "Elle déplace la question vers les dépendances d’apparition et de cessation. Une analogie moderne ne constitue pas une traduction exhaustive du texte bouddhique."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "aristote-raisonnement": {
+    "Professeur": [
+      [
+        "Une conclusion vraie rend-elle un syllogisme valide ?",
+        "Non. La validité exige que la conclusion ne puisse être fausse lorsque les prémisses sont vraies."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Tous les chats sont des mammifères ; tous les chiens sont des mammifères ; donc tous les chiens sont des chats. Où est l’erreur ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Le terme moyen mammifères ne permet pas de relier ainsi les deux classes. Les prémisses vraies n’empêchent pas la conclusion fausse."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une conclusion vraie rend-elle un syllogisme valide ?",
+        "Non. La validité exige que la conclusion ne puisse être fausse lorsque les prémisses sont vraies."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "doute-argumentation": {
+    "Professeur": [
+      [
+        "Pourquoi trois réussites ne prouvent-elles pas une garantie universelle ?",
+        "Un petit ensemble de cas favorables ne suffit pas ; préparation et soutien peuvent expliquer les résultats."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment renforcer une conclusion sur une méthode d’apprentissage ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Comparer des groupes et documenter leur préparation, les conditions d’étude et les résultats, sans promettre une réussite universelle."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi trois réussites ne prouvent-elles pas une garantie universelle ?",
+        "Un petit ensemble de cas favorables ne suffit pas ; préparation et soutien peuvent expliquer les résultats."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "aristote": {
+    "Professeur": [
+      [
+        "La vertu du juste milieu est-elle une moyenne numérique ?",
+        "Non : le jugement porte sur la situation, les risques et la fin de l’action."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un entraînement répété suffit-il à former le courage ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Il peut préparer des réactions, mais il faut aussi apprendre à distinguer le risque justifié de la témérité."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La vertu du juste milieu est-elle une moyenne numérique ?",
+        "Non : le jugement porte sur la situation, les risques et la fin de l’action."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "descartes": {
+    "Professeur": [
+      [
+        "Douter d’une perception revient-il à la déclarer fausse ?",
+        "Non : suspendre son assentiment ne revient pas à affirmer la négation."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que reste-t-il certain dans l’exemple d’une perception trompeuse ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "L’acte présent de penser, dans la démarche du cours ; cela ne garantit pas la vérité du contenu perçu."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Douter d’une perception revient-il à la déclarer fausse ?",
+        "Non : suspendre son assentiment ne revient pas à affirmer la négation."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "kant": {
+    "Professeur": [
+      [
+        "Pourquoi préciser la maxime plutôt que le geste ?",
+        "La maxime exprime la circonstance, l’action et sa fin ; deux gestes semblables peuvent répondre à des règles différentes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Puis-je promettre sans intention de tenir ma parole pour obtenir un avantage ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Dans l’analyse kantienne du cours, généraliser cette maxime compromet la confiance dont dépend la fausse promesse. Il faut distinguer cette justification d’un simple calcul d’avantages."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi préciser la maxime plutôt que le geste ?",
+        "La maxime exprime la circonstance, l’action et sa fin ; deux gestes semblables peuvent répondre à des règles différentes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  },
+  "nietzsche": {
+    "Professeur": [
+      [
+        "Une origine historique suffit-elle à invalider une valeur ?",
+        "Non : expliquer sa formation et juger sa validité sont deux démarches distinctes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une règle d’endurance est née dans un contexte dangereux. Faut-il la conserver aujourd’hui ?",
+        "Indice : identifiez le principe, les raisons et la portée de la conclusion."
+      ],
+      [
+        "Réponse possible",
+        "Il faut examiner ses fonctions actuelles et défendre un critère d’évaluation ; son origine seule ne tranche pas."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critères de relecture",
+        "Distinguer thèse et prémisses, justifier les inférences, examiner une objection et respecter le contexte du texte. Aucune note automatique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une origine historique suffit-elle à invalider une valeur ?",
+        "Non : expliquer sa formation et juger sa validité sont deux démarches distinctes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Revenez au texte ou à la notice citée dans la leçon. Distinguez la formulation de l’auteur, votre reconstruction et votre objection."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "intro-litterature": {
+    "Professeur": [
+      [
+        "Une transcription conserve-t-elle toute une performance ?",
+        "Elle fixe une version verbale mais peut perdre rythme, gestes et réactions du public."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment comparer deux versions orales d’un récit ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Relever les variantes, leur contexte et leurs effets sur l’auditoire, sans présumer que l’une est fautive."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Relever les variantes, leur contexte et leurs effets sur l’auditoire, sans présumer que l’une est fautive. Oui : la situation de performance peut expliquer une variation pertinente."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une variante peut-elle être un choix de création plutôt qu’une erreur ?",
+        "Oui : la situation de performance peut expliquer une variation pertinente."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "genres-litteraires": {
+    "Professeur": [
+      [
+        "Une épopée doit-elle être classée uniquement comme récit ?",
+        "Non : narration et versification peuvent coexister. Les catégories décrivent des conventions, pas des essences."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans « La porte s’ouvrit ; Lina entra », quels indices signalent un récit ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Deux événements successifs sont organisés par une voix narrative."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Deux événements successifs sont organisés par une voix narrative. Non : examiner aussi rythme, images, usages et conventions historiques."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La présence de vers suffit-elle à définir un poème ?",
+        "Non : examiner aussi rythme, images, usages et conventions historiques."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "commentaire-litteraire": {
+    "Professeur": [
+      [
+        "Comment passer d’un procédé à une interprétation ?",
+        "Nommer le procédé, citer un indice précis, puis expliquer son effet dans le passage."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans l’exemple de la maison qui attend, que suggère la lampe éteinte ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Elle peut suggérer une absence ; la personnification et la répétition temporelle soutiennent cette lecture."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Elle peut suggérer une absence ; la personnification et la répétition temporelle soutiennent cette lecture. Non. Le texte permet une hypothèse d’absence sans établir sa cause."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La lampe éteinte prouve-t-elle un deuil ?",
+        "Non. Le texte permet une hypothèse d’absence sans établir sa cause."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "odyssee": {
+    "Professeur": [
+      [
+        "Pourquoi le faux nom agit-il sur l’intrigue ?",
+        "Les voisins interprètent Personne autrement que le public informé de la ruse. Cette asymétrie rend leur réponse inefficace."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que changerait un récit limité au savoir des voisins ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Le lecteur pourrait partager leur erreur et ne comprendre la ruse que plus tard."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Le lecteur pourrait partager leur erreur et ne comprendre la ruse que plus tard. Le récit rétrospectif lui permet de sélectionner les événements ; cela invite à examiner son autoportrait sans présumer un mensonge."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Ulysse narrateur est-il un témoin parfaitement neutre ?",
+        "Le récit rétrospectif lui permet de sélectionner les événements ; cela invite à examiner son autoportrait sans présumer un mensonge."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "fable": {
+    "Professeur": [
+      [
+        "Pourquoi les réponses de l’Agneau ne le sauvent-elles pas ?",
+        "Le Loup change les griefs après chaque réfutation et contrôle l’issue du dialogue."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Quel effet produit la morale placée avant le récit ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Elle oriente la lecture vers le mécanisme de domination plutôt que vers la seule surprise finale."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Elle oriente la lecture vers le mécanisme de domination plutôt que vers la seule surprise finale. Non : leur efficacité pratique découle du rapport de force, malgré leurs défauts."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La fable affirme-t-elle que les arguments du Loup sont logiquement meilleurs ?",
+        "Non : leur efficacité pratique découle du rapport de force, malgré leurs défauts."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "achebe": {
+    "Professeur": [
+      [
+        "Pourquoi la réduction finale est-elle perceptible ?",
+        "Le lecteur a parcouru une histoire longue et complexe avant de découvrir le projet de récit du commissaire."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment analyser un rapport fictif qui réduit un conflit à un incident ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Comparer les motifs, les voix et les événements retenus ou supprimés dans les deux versions."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Comparer les motifs, les voix et les événements retenus ou supprimés dans les deux versions. Non : il faut distinguer construction romanesque, contexte historique et enquête ethnographique."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le roman constitue-t-il une description exhaustive de la société igbo ?",
+        "Non : il faut distinguer construction romanesque, contexte historique et enquête ethnographique."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "tragedie": {
+    "Professeur": [
+      [
+        "Comment le dialogue dramatise-t-il un conflit de normes ?",
+        "L’interrogatoire passe de la reconnaissance du geste à la justification de l’autorité invoquée."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que faut-il analyser après avoir identifié les positions de Créon et d’Antigone ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Les tours de parole, les questions et les réponses qui rendent leur opposition perceptible."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Les tours de parole, les questions et les réponses qui rendent leur opposition perceptible. Non : un commentaire littéraire doit expliquer comment la scène construit le conflit."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Suffit-il de décider qui a raison ?",
+        "Non : un commentaire littéraire doit expliquer comment la scène construit le conflit."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  },
+  "heian": {
+    "Professeur": [
+      [
+        "Pourquoi situer la voix qui décrit un rite de cour ?",
+        "Le genre, le milieu et le destinataire orientent la sélection des détails."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment commenter un détail vestimentaire dans un texte de cour ?",
+        "Indice : repérez la voix, la forme et les indices effectivement présents dans le passage."
+      ],
+      [
+        "Réponse possible",
+        "Identifier le passage, la voix et la fonction du détail avant de proposer une interprétation."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exemple de commentaire",
+        "Identifier le passage, la voix et la fonction du détail avant de proposer une interprétation. Non, sans documents concernant d’autres milieux."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Peut-on généraliser ce détail à tout le Japon de Heian ?",
+        "Non, sans documents concernant d’autres milieux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture autonome",
+        "Relisez le passage indiqué dans le dossier, relevez deux indices précis et rédigez une interprétation puis une lecture concurrente."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "methodes": {
+    "Professeur": [
+      [
+        "Pourquoi le tirage au sort ne garantit-il pas deux groupes identiques ?",
+        "Il équilibre les différences initiales en moyenne sur les répétitions possibles du tirage, mais un échantillon particulier peut rester déséquilibré. [1]"
+      ]
+    ],
+    "Socrate": [
+      [
+        "Des étudiants dormant davantage réussissent mieux. Quelle troisième variable envisager ?",
+        "Indice : cherchez un facteur susceptible d’influencer le sommeil et les résultats."
+      ],
+      [
+        "Réponse possible",
+        "La charge de travail peut réduire le sommeil et affecter les performances. Cette hypothèse doit être testée."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole fictif",
+        "Répartir des volontaires aléatoirement entre deux niveaux de bruit non nocifs, conserver durée et tâche identiques, mesurer les cibles repérées et rapporter l’incertitude."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une expérience sur une tâche d’attention démontre-t-elle un effet sur toutes les notes ?",
+        "Non : la généralisation dépend de la population, de la tâche et du contexte."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture critique",
+        "Dans OpenStax §2.3 [1], distinguer association, manipulation et affectation aléatoire."
+      ]
+    ]
+  },
+  "perception": {
+    "Professeur": [
+      [
+        "Pourquoi conserver le symbole central ?",
+        "Pour isoler la contribution du contexte plutôt que confondre deux modifications du stimulus."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Si 16 sur 20 choisissent la lettre en contexte alphabétique et 5 sur 20 en contexte numérique, quel écart observe-t-on ?",
+        "Indice : convertir les deux proportions en pourcentages. Données fictives."
+      ],
+      [
+        "Réponse",
+        "80 % contre 25 %, soit 55 points. Si les mêmes personnes répondent deux fois, les réponses individuelles appariées sont nécessaires à une analyse statistique adaptée."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole",
+        "Croiser contexte et consigne neutre ou suggestive, contrebalancer l’ordre et conserver le signal."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une réponse différente prouve-t-elle une perception différente ?",
+        "Non : la consigne peut modifier la décision rapportée sans modifier l’expérience perceptive."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Transfert",
+        "Imaginer un son ambigu dans deux contextes et préciser comment garder le signal acoustique identique."
+      ]
+    ]
+  },
+  "memoire": {
+    "Professeur": [
+      [
+        "Pourquoi tester après un délai ?",
+        "La facilité immédiate et la rétention différée ne mesurent pas la même chose. L’étude de Karpicke et Roediger [1] porte sur un matériel et un protocole déterminés."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans un exercice fictif, 9 mots sur 12 contre 6 sur 12 : quel écart ?",
+        "Indice : soustraire les proportions avant de multiplier par 100."
+      ],
+      [
+        "Réponse",
+        "75 % contre 50 %, soit 25 points de pourcentage. Cela ne suffit pas à estimer un effet général."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Comparaison contrôlée",
+        "Alterner l’attribution de listes comparables aux stratégies, égaliser le temps et utiliser le même test différé."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le rappel actif dispense-t-il de comprendre un texte ?",
+        "Non. Le résultat sur des paires de mots ne démontre pas à lui seul un bénéfice identique pour toutes les tâches complexes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture",
+        "Lire le résumé de Karpicke et Roediger (2008) [1] et distinguer matériel, entraînement et test final."
+      ]
+    ]
+  },
+  "emotions": {
+    "Professeur": [
+      [
+        "Pourquoi une fréquence cardiaque élevée est-elle un indice non spécifique ?",
+        "Elle peut accompagner un effort, une inquiétude ou un enthousiasme ; le contexte et le vécu rapporté complètent la mesure."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Deux volontaires ont le même pouls avant une présentation. Éprouvent-ils la même émotion ?",
+        "Indice : distinguer mesure corporelle et expérience déclarée."
+      ],
+      [
+        "Réponse possible",
+        "Non nécessairement. Une autoévaluation et les circonstances aident à examiner les interprétations concurrentes."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole fictif",
+        "Comparer deux situations consenties, relever le pouls et une autoévaluation, sans inférer un diagnostic individuel."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une autoévaluation est-elle une mesure directe de tous les processus émotionnels ?",
+        "Non : elle renseigne sur le vécu rapporté, avec des limites de formulation et de contexte."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture",
+        "Comparer les composantes et théories de l’émotion dans OpenStax §10.4 [1]."
+      ]
+    ]
+  },
+  "sociale": {
+    "Professeur": [
+      [
+        "Pourquoi distinguer influence normative et informationnelle ?",
+        "Une même réponse conforme peut refléter la recherche d’acceptation ou la confiance dans les informations du groupe."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans un exercice fictif, 60 % se conforment en public et 30 % anonymement. Que suggère cet écart ?",
+        "Indice : examiner ce que change la visibilité de la réponse."
+      ],
+      [
+        "Réponse",
+        "30 points de différence, compatibles avec une influence normative, sans démontrer qu’elle est l’unique mécanisme."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole",
+        "Comparer réponses publiques et anonymes avec difficulté, temps et avis du groupe identiques ; recueillir aussi la confiance accordée au groupe."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "L’anonymat supprime-t-il toute influence sociale ?",
+        "Non : une personne peut encore juger l’information du groupe fiable."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture",
+        "Dans la référence OpenStax/CUNY [1], relever les critères distinguant les deux formes d’influence."
+      ]
+    ]
+  }
+});
+Object.assign(editorialTutorAnswers, {
+  "arbitrages": {
+    "Professeur": [
+      [
+        "Pourquoi ne pas additionner toutes les options sacrifiées ?",
+        "Si elles sont mutuellement exclusives, le coût d’opportunité est la valeur de la meilleure alternative réalisable."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Tutorat 22 €, traduction 18 €, saisie 12 €. Le tutorat coûte 5 € de trajet. Quel choix monétaire ?",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Tutorat net 17 €, traduction 18 € : choisir la traduction. Le coût d’opportunité de ce choix est 17 €."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Tutorat 22 €, traduction 18 €, saisie 12 €. Le tutorat coûte 5 € de trajet. Quel choix monétaire ? Tutorat net 17 €, traduction 18 € : choisir la traduction. Le coût d’opportunité de ce choix est 17 €."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le meilleur choix monétaire est-il nécessairement le meilleur choix personnel ?",
+        "Non : formation, fatigue et temps de trajet peuvent modifier le critère."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "equilibre": {
+    "Professeur": [
+      [
+        "Pourquoi distinguer déplacement et mouvement sur une courbe ?",
+        "Une variation du prix seul modifie la quantité le long de la courbe ; un changement des autres déterminants peut déplacer la courbe."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Qd=28−2P et Qs=2P. Trouver l’équilibre.",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "28=4P, donc P=7 et Q=14. Exemple fictif."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Qd=28−2P et Qs=2P. Trouver l’équilibre. 28=4P, donc P=7 et Q=14. Exemple fictif."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un équilibre est-il nécessairement équitable ?",
+        "Non : l’égalité des quantités offertes et demandées ne renseigne pas à elle seule sur la répartition des bénéfices."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "institutions": {
+    "Professeur": [
+      [
+        "Pourquoi mesurer les coûts d’accès ?",
+        "Un prix officiel ne décrit pas les délais, les démarches ou les demandes non satisfaites."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans le modèle initial Qd=20−2P et Qs=2P, un plafond de 3 est appliqué. Calculer l’excès de demande.",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Qd=14, Qs=6, excès de demande=8 unités, sous les hypothèses du modèle."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Dans le modèle initial Qd=20−2P et Qs=2P, un plafond de 3 est appliqué. Calculer l’excès de demande. Qd=14, Qs=6, excès de demande=8 unités, sous les hypothèses du modèle."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une pénurie suffit-elle à condamner toute règle de prix ?",
+        "Non : l’évaluation exige des critères explicites, des données sur l’accès et une comparaison des alternatives."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "monnaie": {
+    "Professeur": [
+      [
+        "Pourquoi une hausse de prix de 25 % ne réduit-elle pas le pouvoir d’achat de 25 % ?",
+        "À montant nominal constant, le pouvoir d’achat varie comme l’inverse du prix : 1/1,25=0,8."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un panier passe de 60 à 72 €. Avec 360 €, combien de paniers avant et après ?",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "6 puis 5 paniers : baisse de 1/6, soit environ 16,7 %, pour une hausse du prix de 20 %."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Un panier passe de 60 à 72 €. Avec 360 €, combien de paniers avant et après ? 6 puis 5 paniers : baisse de 1/6, soit environ 16,7 %, pour une hausse du prix de 20 %."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le prix d’un seul produit mesure-t-il l’inflation générale ?",
+        "Non : il faut un ensemble de biens et services pondérés selon une méthode explicite."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "elasticite": {
+    "Professeur": [
+      [
+        "Pourquoi utiliser le point milieu ?",
+        "Les moyennes des deux observations donnent les mêmes bases de comparaison dans les deux sens."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Prix de 10 à 12, quantité de 100 à 80. Calculer élasticité et recettes.",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Élasticité signée = (−20/90)/(2/11)≈−1,22. Recettes : 1000 puis 960."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Prix de 10 à 12, quantité de 100 à 80. Calculer élasticité et recettes. Élasticité signée = (−20/90)/(2/11)≈−1,22. Recettes : 1000 puis 960."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Deux observations suffisent-elles à isoler l’effet causal du prix ?",
+        "Non : horaires, clientèle et autres facteurs peuvent aussi changer."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  },
+  "crises": {
+    "Professeur": [
+      [
+        "Comment distinguer liquidité et solvabilité ?",
+        "La liquidité concerne les paiements à échéance ; la solvabilité dépend de la valeur des actifs et des engagements."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Banque fictive : caisse 15, prêts évalués à 85, engagements 90, retraits immédiats 25. Quel diagnostic ?",
+        "Indice : précisez les hypothèses, les unités et la base de comparaison."
+      ],
+      [
+        "Réponse commentée",
+        "Déficit immédiat de caisse de 10 avant financement ou vente d’actifs ; actifs estimés 100, supérieurs aux engagements de 90."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Exercice résolu",
+        "Banque fictive : caisse 15, prêts évalués à 85, engagements 90, retraits immédiats 25. Quel diagnostic ? Déficit immédiat de caisse de 10 avant financement ou vente d’actifs ; actifs estimés 100, supérieurs aux engagements de 90."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une banque solvable peut-elle manquer de liquidité ?",
+        "Oui : des actifs remboursables plus tard ne permettent pas nécessairement de payer maintenant."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Approfondissement",
+        "Refaites le calcul avec une hypothèse différente, puis identifiez les données nécessaires pour appliquer ce modèle à une situation réelle. Consultez la référence de la leçon."
+      ]
+    ]
+  }
+});
+function localTutorAnswers(lesson,mode){
+ const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
+ const text=v=>typeof v==='string'?v:'';
+ const result=[...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
+ const add=(q,a)=>{if(a)result.push([q,a]);};
+ if(mode==='Professeur'){
+  sections.forEach(([heading,body])=>add(heading,body));
+  add('Exemple ou application commentée',text(lesson.correction));
+ }else if(mode==='Socrate'||mode==='Examinateur'){
+  if(Array.isArray(lesson.quiz)&&typeof lesson.quiz[0]==='string'){const [q,options,index,explanation]=lesson.quiz;add(q,'Indice : '+(sections[0]?.[0]||lesson.goal||'Revenir aux notions du cours')+'.');add('Réponse commentée au quiz',Array.isArray(options)?text(options[index])+' — '+text(explanation):text(explanation));}
+  add('Question d’application',text(lesson.activity));
+  add('Piste de correction',text(lesson.correction));
+ }else if(mode==='Correcteur'){
+  add('Consigne',text(lesson.activity));add('Corrigé type de l’exercice',text(lesson.correction));
+  add('Séminaire à préparer',text(lesson.seminar));
+  add('Limite du corrigé','Comparez votre travail aux critères du cours. Cette ressource ne note pas votre production personnelle.');
+ }else if(mode==='Contradicteur'){
+  add('Question critique du cours',text(lesson.seminar));add('Contrôler les preuves',text(lesson.dossier));
+  add('Distinguer preuve et interprétation','Identifiez une hypothèse du raisonnement, puis cherchez une observation ou un contre-exemple qui permettrait de la mettre à l’épreuve. Cette consigne générale complète les objections propres à la leçon.');
+ }else{
+  add('Objectif de travail',text(lesson.goal));add('Révision et approfondissement',text(lesson.review));add('Dossier documentaire',text(lesson.dossier));
+  (lesson.sources||[]).forEach(([author,title,year,url,evidence])=>add(title,[author,year,evidence,url].filter(Boolean).join(' · ')));
+ }
+ return result;
+}
 function tutorPanel(course,lesson) {
   const panel=document.createElement('details');
   panel.className='card';
   panel.innerHTML=`<summary>Tuteur universitaire</summary><label>Mode <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
-    <p>Copie le prompt pour l’utiliser dans ChatGPT ou Claude. Il contient le contexte du cours.</p>
+    <p>Consulte les ressources préparées du cours hors connexion, ou copie le prompt pour un dialogue personnalisé dans ChatGPT ou Claude.</p><section data-local-tutor></section>
     <label>Prompt <textarea readonly rows="7"></textarea></label><button>Copier le prompt</button><p role="status"></p>`;
   const select=panel.querySelector('select'), prompt=panel.querySelector('textarea');
   const draw=()=>{
+    const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
+    const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
+    for(const [q,a] of localTutorAnswers(lesson,select.value)){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
     prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
   };
