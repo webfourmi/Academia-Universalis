@@ -135,6 +135,7 @@ function courseCampusActivities(course, name) {
     }
     if(name==='Atelier'&&course.key==='philosophie'&&philosophyWorkshopItems[lesson.id]) add('Atelier de raisonnement · '+lesson.title,'lesson-philosophy-workshop');
     if(name==='Atelier'&&course.key==='litterature'&&literatureWorkshopItems[lesson.id]) add('Lecture et écriture · '+lesson.title,'lesson-literature-workshop');
+    if(name==='Laboratoire'&&course.key==='psychologie'&&psychologyWorkshopItems[lesson.id]) add('Laboratoire de psychologie · '+lesson.title,'lesson-psychology-workshop');
     return [...entries.values()];
   });
 }
