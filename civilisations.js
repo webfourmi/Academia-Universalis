@@ -72,6 +72,7 @@ function showCourse(course) {
       </details>
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
+    ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -448,6 +449,14 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ 'intro-physique':[['mesures','Quantifier les écarts entre modèle et mesure'],['maths-physicien','Construire un modèle quantitatif']],
+ mesures:[['intro-physique','Revenir aux hypothèses expérimentales'],['vitesse-acceleration','Exploiter des mesures de mouvement']],
+ 'maths-physicien':[['referentiels','Appliquer les fonctions au mouvement'],['prevoir-mouvement','Construire une prédiction']],
+ referentiels:[['vitesse-acceleration','Décrire la vitesse dans un repère']],
+ 'vitesse-acceleration':[['prevoir-mouvement','Intégrer les conditions initiales'],['forces','Relier accélération et résultante']],
+ 'prevoir-mouvement':[['forces','Expliquer les changements de mouvement'],['energie','Comparer deux approches mécaniques']],
+ forces:[['energie','Relier travail et énergie'],['referentiels','Préciser le référentiel']],
+ energie:[['forces','Revenir aux interactions'],['intro-physique','Discuter les limites des modèles']],
  'evolution-humaine':[['mesures','Comprendre les incertitudes de datation'],['intro-physique','Distinguer modèle et observation']],
  'migrations-humaines':[['referentiels','Situer une observation dans un référentiel'],['mesures','Comparer des mesures incertaines']],
  mobilites:[['arbitrages','Explorer les choix sous contrainte']],
@@ -505,7 +514,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
