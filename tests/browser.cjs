@@ -101,6 +101,14 @@ async function verifyMath(browser,viewport) {
   await page.getByText('1 / 6 leçons autoévaluées').waitFor();
   for (const id of ['fondements-2','fondements-3','fondements-4','fondements-5','fondements-6']) {
     await page.locator(`[data-math-open="${id}"]`).click();
+    const lab=page.locator('[data-math-visual]');
+    assert.equal(await lab.count(),1);
+    if(id==='fondements-2'){await lab.locator('[data-num]').fill('8');await lab.locator('[data-den]').fill('2');assert.match(await lab.locator('[data-result]').innerText(),/ℕ/);}
+    if(id==='fondements-3'){const selects=lab.locator('[data-image]');await selects.nth(1).selectOption('2');await selects.nth(2).selectOption('3');assert.match(await lab.locator('[data-result]').innerText(),/bijective/);}
+    if(id==='fondements-4'){await lab.locator('[data-p]').check();assert.match(await lab.locator('[data-result]').innerText(),/P ⇒ Q : fausse/);}
+    if(id==='fondements-5'){await lab.locator('[data-counter]').fill('9');assert.match(await lab.locator('[data-result]').innerText(),/contre-exemple/);}
+    if(id==='fondements-6'){await lab.locator('[data-n]').fill('4');assert.equal(await lab.locator('rect').count(),25);}
+    const explore=page.locator('[data-math-exploration]');await explore.locator('input').first().check();await explore.locator('[data-explore-check]').click();assert.notEqual(await explore.getByRole('status').innerText(),'');await explore.locator('[data-explore-reset]').click();assert.equal(await explore.locator('input:checked').count(),0);
     const plan=page.getByRole('navigation',{name:'Plan de la leçon'});
     assert.equal(await plan.getByRole('link').count(),5);
     await plan.getByRole('link').last().click();
@@ -112,6 +120,16 @@ async function verifyMath(browser,viewport) {
     await open('Corriger le quiz');
     assert.equal(await lessonQuiz.locator('[data-math-quiz-feedback]').filter({hasText:/Voir section/}).count(),3);
     await page.getByLabel('Ma réponse au séminaire').fill('Démarche et justification.');
+    if(id==='fondements-5'){
+      await page.locator('[data-archive]').click();
+      assert.equal(await page.evaluate(()=>S.seminarArchive['math-fondements-5-seminaire'].length),1);
+      await page.locator('[data-archive]').click();
+      assert.equal(await page.evaluate(()=>S.seminarArchive['math-fondements-5-seminaire'].length),1);
+      await page.locator('[data-mastery-level]').selectOption('3');
+      await page.locator('[data-mastery-evidence]').fill('Contre-exemple justifié.');
+      await page.locator('[data-mastery-save]').click();
+      assert.equal(await page.evaluate(()=>S.historyMastery['math-fondements-5'][0].level),3);
+    }
     await open('Retour au cycle I');
     await page.locator(`[data-math-open="${id}"]`).click();
     assert.equal(await page.getByLabel('Ma réponse au séminaire').inputValue(),'Démarche et justification.');

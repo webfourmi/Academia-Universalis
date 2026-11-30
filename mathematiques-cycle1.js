@@ -7,7 +7,7 @@ const mathFoundationSources = {
 
 const mathFoundationLessons = [
   {
-    id: 'fondements-1', title: 'Qu’est-ce que les mathématiques ?', source: 'logique', prerequisite: 'Savoir reconnaître un nombre entier pair.',
+    id: 'fondements-1', title: 'Qu’est-ce que les mathématiques ?', source: 'logique', prerequisite: 'Rappel facultatif : Savoir reconnaître un nombre entier pair.',
     objective: 'Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.',
     sections: [
       ['Définir et poser les règles', 'Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes.'],
@@ -22,7 +22,7 @@ const mathFoundationLessons = [
     recall: ['Quel travail transforme une conjecture en théorème ?', 'Une démonstration qui déduit l’énoncé des hypothèses et des résultats admis ou prouvés.']
   },
   {
-    id: 'fondements-2', title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Savoir comparer et simplifier des fractions.',
+    id: 'fondements-2', title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Rappel facultatif : Savoir comparer et simplifier des fractions.',
     objective: 'Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.',
     sections: [
       ['Des ensembles emboîtés', 'On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2.'],
@@ -37,7 +37,7 @@ const mathFoundationLessons = [
     recall: ['Que signifie « stable par multiplication » ?', 'Le produit de deux éléments de l’ensemble appartient encore à cet ensemble.']
   },
   {
-    id: 'fondements-3', title: 'Ensembles, relations et applications', source: 'ensembles', prerequisite: 'Reconnaître une égalité et savoir lire une paire ordonnée.',
+    id: 'fondements-3', title: 'Ensembles, relations et applications', source: 'ensembles', prerequisite: 'Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.',
     objective: 'Calculer une union et une intersection, puis déterminer si une relation est une application.',
     sections: [
       ['Appartenance et inclusion', 'La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}.'],
@@ -52,7 +52,7 @@ const mathFoundationLessons = [
     recall: ['Quelles conditions distinguent une relation et une application ?', 'Chaque élément de départ a une image, et cette image est unique.']
   },
   {
-    id: 'fondements-4', title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Savoir lire les symboles ∈ et ⊆.',
+    id: 'fondements-4', title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Rappel facultatif : Savoir lire les symboles ∈ et ⊆.',
     objective: 'Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.',
     sections: [
       ['Quantifier', '∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte.'],
@@ -67,12 +67,12 @@ const mathFoundationLessons = [
     recall: ['Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?', '∃x ∈ A, ∀y ∈ B, ¬P(x,y).']
   },
   {
-    id: 'fondements-5', title: 'Démonstrations et contre-exemples', source: 'logique', prerequisite: 'Manier l’implication et sa contraposée.',
+    id: 'fondements-5', title: 'Démonstrations et contre-exemples', source: 'logique', prerequisite: 'Rappel facultatif : Manier l’implication et sa contraposée.',
     objective: 'Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.',
     sections: [
-      ['Preuve directe', 'Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition.'],
+      ['Preuve directe', 'Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition.'],
       ['Contraposée et absurde', 'Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair.'],
-      ['Réfuter un énoncé universel', 'Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée.']
+      ['Réfuter un énoncé universel', 'Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée.']
     ],
     prompt: 'Prouve par contraposée que si le produit ab de deux entiers est impair, alors a et b sont impairs. Donne ensuite un contre-exemple à « si ab est pair, alors a et b sont pairs ». ',
     solution: 'Si a ou b est pair, le produit est pair, car un facteur s’écrit 2k et ab est donc un multiple de 2. Cela prouve la première implication par contraposée. Avec a = 2 et b = 3, ab est pair et b est impair, ce qui réfute le second énoncé.',
@@ -82,7 +82,7 @@ const mathFoundationLessons = [
     recall: ['Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?', 'Il doit appartenir au domaine, vérifier P et rendre Q fausse.']
   },
   {
-    id: 'fondements-6', title: 'Récurrence, conjectures et résolution de problèmes', source: 'logique', prerequisite: 'Comprendre les implications et calculer avec des expressions littérales.',
+    id: 'fondements-6', title: 'Récurrence, conjectures et résolution de problèmes', source: 'logique', prerequisite: 'Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.',
     objective: 'Établir une conjecture par récurrence et expliquer le rôle du premier rang.',
     sections: [
       ['Explorer un motif', 'Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1.'],
@@ -120,13 +120,18 @@ function showMathFoundationIndex(content) {
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
     return `<li><button type="button" class="title-action" data-math-open="${id}">${title}${S.done['math-'+id]?' ✓':''}</button>${reminder}</li>`;
   }).join('');
-  content.innerHTML = `<article class="card"><h3>Commencer le cycle</h3>
+  content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
+    <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>
+    <details open><summary>Domaines disponibles</summary>
+    <ul><li><button type="button" data-math-domain="fondements-1">Nature des mathématiques</button></li><li><button type="button" data-math-domain="fondements-2">Nombres et structures</button></li><li><button type="button" data-math-domain="fondements-3">Ensembles et applications</button></li><li><button type="button" data-math-domain="fondements-4">Logique</button> · <button type="button" data-math-domain="fondements-5">Démonstrations</button> · <button type="button" data-math-domain="fondements-6">Récurrence</button></li></ul></details>
+    <details><summary>Horizons à explorer — futurs modules</summary><p>Algèbre, analyse, géométrie, probabilités, statistiques, mathématiques discrètes, calcul numérique. Ces modules restent à rédiger et à valider.</p></details>
+    <details><summary>Quatre profondeurs, au choix</summary><dl><dt>Découverte</dt><dd>Introduction, objectifs et exemples.</dd><dt>Fondements</dt><dd>Cours, quiz et exercice rédigé.</dd><dt>Approfondissement</dt><dd>Transfert, séminaire et recherche facultative.</dd><dt>Spécialisation</dt><dd>Futurs modules autonomes, non encore disponibles.</dd></dl></details>
     <p>Apprendre à formuler un énoncé précis, à vérifier un raisonnement et à rédiger une preuve. Le diagnostic est facultatif. Toutes les leçons sont accessibles.</p>
     <button type="button" data-math-open="diagnostic">Faire le diagnostic</button>
     <p>${done} / ${mathFoundationLessons.length} leçons autoévaluées</p>
     <ol>${lessons}</ol>
     <p>Pour une séance, lis le cours, fais le quiz puis rédige l’exercice. Le parcours universitaire ajoute le transfert et le séminaire. Chaque leçon propose aussi une recherche facultative.</p></article>`;
-  content.querySelectorAll('[data-math-open]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathOpen));
+  content.querySelectorAll('[data-math-open],[data-math-domain]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathOpen||button.dataset.mathDomain));
 }
 
 function showMathDiagnostic(content) {
@@ -161,6 +166,42 @@ function showMathDiagnostic(content) {
   };
 }
 
+const mathExplorationItems=[["fondements-1","Une conjecture à éprouver","La somme de deux impairs est paire. Quel argument établit la règle ?",["Tester 3 + 5","Écrire (2a+1)+(2b+1)=2(a+b+1)","Tester cent couples"],1,"La factorisation vaut pour tous les entiers a et b."],["fondements-2","Explorer les nombres","Quel est le plus petit ensemble contenant 7/2 ?",["ℕ","ℤ","ℚ"],2,"7/2 est rationnel et non entier."],["fondements-3","Explorer une application","f(a)=1, f(b)=1, f(c)=2, arrivée {1,2}. Quelle propriété ?",["Injective seulement","Surjective seulement","Bijective"],1,"Les deux valeurs sont atteintes, mais a et b ont la même image."],["fondements-4","Table de vérité","P est vraie, Q est fausse. Que vaut P ⇒ Q ?",["Vrai","Faux"],1,"C’est le seul cas où l’implication est fausse."],["fondements-5","Laboratoire de contre-exemples","Tout entier positif impair est premier. Quel cas réfute cette règle ?",["2","7","9"],2,"9 est impair, positif et composé."],["fondements-6","Construire une récurrence","Si Sₙ=n² pour la somme des n premiers impairs, quel terme ajouter ?",["2n−1","2n","2n+1"],2,"Le terme suivant est 2(n+1)−1. La somme devient (n+1)²."]];
+function mathVisualLab(lesson){
+ if(lesson.id==='fondements-2')return '<section class="card" data-math-visual><h3>Explorer les rationnels</h3><label>Numérateur <input type="range" min="-12" max="12" value="7" data-num></label><label>Dénominateur <input type="range" min="1" max="12" value="2" data-den></label><p data-result role="status"></p><p>Convention : 0 appartient à ℕ. Ce laboratoire ne génère que des rationnels.</p></section>';
+ if(lesson.id==='fondements-5')return '<section class="card" data-math-visual><h3>Chercher un contre-exemple</h3><p>Énoncé : tout entier positif impair est premier.</p><label>Entier <input type="range" min="1" max="51" value="9" data-counter></label><p data-result role="status"></p><p>Un cas favorable ne suffit pas à démontrer la règle.</p></section>';
+ if(lesson.id==='fondements-1')return '<section class="card" data-math-visual><h3>Explorer la somme de deux impairs</h3><label>a <input type="range" min="-5" max="5" value="1" data-odd-a></label><label>b <input type="range" min="-5" max="5" value="2" data-odd-b></label><p data-result role="status"></p><details><summary>Passer des exemples à la preuve</summary><p>(2a+1)+(2b+1)=2(a+b+1), avec a+b+1 entier.</p></details></section>';
+ if(lesson.id==='fondements-4')return '<section class="card" data-math-visual><h3>Table de vérité manipulable</h3><label><input type="checkbox" data-p> P vraie</label><label><input type="checkbox" data-q> Q vraie</label><p data-result role="status"></p></section>';
+ if(lesson.id==='fondements-6')return '<section class="card" data-math-visual><h3>Les carrés et les nombres impairs</h3><label>Rang n <input type="range" min="1" max="10" value="3" data-n></label><p data-result role="status"></p><svg viewBox="0 0 220 220" width="220" style="max-width:100%" role="img" aria-label="Carré et bord ajouté" data-square></svg><p>Le bord ajouté contient 2n+1 cases. Le dessin illustre la preuve algébrique, il ne la remplace pas.</p></section>';
+ if(lesson.id==='fondements-3')return '<section class="card" data-math-visual><h3>Diagramme d’application</h3><p>Choisis les images de a, b et c dans {1,2,3}.</p>'+['a','b','c'].map((x,i)=>'<label>'+x+' → <select data-image><option>1</option><option>2</option><option>3</option></select></label>').join('')+'<svg viewBox="0 0 240 160" width="240" style="max-width:100%" role="img" aria-label="Diagramme des images" data-diagram></svg><p data-result role="status"></p></section>';
+ return '';
+}
+function bindMathVisualLab(content){
+ const root=content.querySelector('[data-math-visual]');if(!root)return;
+ const out=root.querySelector('[data-result]');
+ const p=root.querySelector('[data-p]'),q=root.querySelector('[data-q]'),n=root.querySelector('[data-n]'),images=[...root.querySelectorAll('[data-image]')];
+ const draw=()=>{
+ const num=root.querySelector('[data-num]'),den=root.querySelector('[data-den]'),counter=root.querySelector('[data-counter]'),oa=root.querySelector('[data-odd-a]'),ob=root.querySelector('[data-odd-b]');
+ if(num){const a=Number(num.value),b=Number(den.value);out.textContent=a+'/'+b+' : '+(a%b!==0?'ℚ, non entier':a/b>=0?'ℕ, donc aussi ℤ et ℚ':'ℤ, donc aussi ℚ');}
+ if(counter){const k=Number(counter.value),factor=Array.from({length:Math.max(0,Math.floor(Math.sqrt(k))-1)},(_,i)=>i+2).find(d=>k%d===0);out.textContent=k+' : '+(k%2===0?'hors hypothèse':k===1?'contre-exemple : 1 n’est pas premier':factor?'contre-exemple : '+factor+' × '+k/factor:'premier, cas favorable mais pas une preuve');}
+ if(oa){const a=Number(oa.value),b=Number(ob.value);out.textContent='a = '+a+', b = '+b+' : '+(2*a+1)+' + '+(2*b+1)+' = '+2*(a+b+1)+' = 2 × '+(a+b+1);}
+
+ if(p){out.textContent='P ⇒ Q : '+(!p.checked||q.checked?'vraie':'fausse')+' ; Q ⇒ P : '+(!q.checked||p.checked?'vraie':'fausse')+' ; ¬Q ⇒ ¬P : '+(q.checked||!p.checked?'vraie':'fausse');}
+ if(n){const k=Number(n.value),size=200/(k+1);out.textContent=k+'² + '+(2*k+1)+' = '+(k+1)+'²';root.querySelector('[data-square]').innerHTML=Array.from({length:(k+1)**2},(_,i)=>{const x=i%(k+1),y=Math.floor(i/(k+1));return '<rect x="'+(10+x*size)+'" y="'+(10+y*size)+'" width="'+(size-1)+'" height="'+(size-1)+'" fill="'+(x===k||y===k?'#d18b36':'#397c76')+'"/>';}).join('');}
+ if(images.length){const vals=images.map(x=>Number(x.value));const bij=new Set(vals).size===3;out.textContent=bij?'Injective et surjective : bijective.':'Ni injective ni surjective : collision et valeur non atteinte.';root.querySelector('[data-diagram]').innerHTML=vals.map((x,i)=>'<path d="M45 '+(30+i*50)+' L195 '+(30+(x-1)*50)+'" stroke="currentColor" fill="none"/>').join('')+['a','b','c'].map((x,i)=>'<text x="20" y="'+(35+i*50)+'" fill="currentColor">'+x+'</text><text x="205" y="'+(35+i*50)+'" fill="currentColor">'+(i+1)+'</text>').join('');}
+ };root.querySelectorAll('input,select').forEach(x=>x.oninput=draw);draw();
+}
+function mathExplorationPanel(lesson){
+ const item=mathExplorationItems.find(x=>x[0]===lesson.id);
+ if(!item)return '';
+ return '<section class="card" data-math-exploration><h3>'+e(item[1])+'</h3><p>'+e(item[2])+'</p><fieldset><legend>Choisis puis justifie mentalement</legend>'+item[3].map((x,i)=>'<p><label><input type="radio" name="math-explore" value="'+i+'"> '+e(x)+'</label></p>').join('')+'</fieldset><button type="button" data-explore-check>Vérifier</button><p role="status"></p><button type="button" data-explore-reset>Recommencer</button></section>';
+}
+function bindMathExploration(content,lesson){
+ const root=content.querySelector('[data-math-exploration]');if(!root)return;
+ const item=mathExplorationItems.find(x=>x[0]===lesson.id),status=root.querySelector('[role="status"]');
+ root.querySelector('[data-explore-check]').onclick=()=>{const choice=root.querySelector('input:checked');status.textContent=!choice?'Choisis une réponse.':Number(choice.value)===item[4]?'Correct. '+item[5]:'À revoir. '+item[5];};
+ root.querySelector('[data-explore-reset]').onclick=()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);status.textContent='';};
+}
 function showMathFoundationLesson(content,lesson) {
   const key='math-'+lesson.id;
   const model=lesson.id==='fondements-1';
@@ -170,9 +211,12 @@ function showMathFoundationLesson(content,lesson) {
   const initial=S.notes[key+'-tentative'] || '';
   content.innerHTML=`<article class="card">
     ${prerequisiteDetails(lesson)}
+    <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
+    ${mathVisualLab(lesson)}
+    ${mathExplorationPanel(lesson)}
     ${mathModelQuizMarkup(quiz)}
     <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
     <p>${model?'Objectif 2':'Objectifs 1 et 2'} · ${mathSectionLinks(model?[3]:guide.exercise)}</p>
@@ -200,8 +244,22 @@ function showMathFoundationLesson(content,lesson) {
     }).join('')}
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
   </article>`;
+  content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
+  const mastery=document.createElement('section');mastery.innerHTML=historyMasteryPanel({goal:lesson.objective});content.querySelector('article').append(mastery);bindHistoryMastery(content,key);
+  bindMathVisualLab(content);
+  bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
+  const seminarField=content.querySelector('#math-seminar');
+  const archive=document.createElement('section');
+  archive.className='card';
+  archive.innerHTML='<h3>Historique du séminaire</h3><label>Version <select data-stage><option value="first">Initiale</option><option value="revised">Révisée</option></select></label><label>Correction reçue <textarea data-feedback maxlength="12000"></textarea></label><button type="button" data-archive>Archiver cette version</button><p role="status"></p><div data-entries></div>';
+  seminarField.parentElement.append(archive);
+  const archiveKey=key+'-seminaire';
+  const entries=()=>Array.isArray(S.seminarArchive?.[archiveKey])?S.seminarArchive[archiveKey]:[];
+  const renderArchive=()=>{archive.querySelector('[data-entries]').innerHTML=entries().map(x=>'<details><summary>'+e(x.stage==='first'?'Initiale':'Révisée')+' · '+e(x.date.slice(0,10))+' · '+e(x.grade===null?'Non noté':String(x.grade)+'/6')+'</summary><p style="white-space:pre-wrap">'+e(x.text)+'</p><p style="white-space:pre-wrap">'+e(x.feedback)+'</p></details>').join('');};
+  archive.querySelector('[data-archive]').onclick=()=>{const stage=archive.querySelector('[data-stage]').value,text=seminarField.value,feedback=archive.querySelector('[data-feedback]').value,grade=S.seminarGrades?.[archiveKey]?.[stage]??null,status=archive.querySelector('[role="status"]');if(!text.trim()){status.textContent='Rédige une réponse avant de l’archiver.';return;}const prior=entries(),last=prior[prior.length-1];if(last&&last.stage===stage&&last.text===text&&last.feedback===feedback&&last.grade===grade){status.textContent='Cette version est déjà archivée.';return;}if(auditSave({seminarArchive:{...S.seminarArchive,[archiveKey]:[...prior,{date:new Date().toISOString(),stage,text,feedback,grade}]}})){renderArchive();status.textContent='Version archivée.';}else status.textContent='Enregistrement impossible.';};
+  renderArchive();
   const form=content.querySelector('[data-math-proof]');
   const reasoning=form.elements.reasoning;
   const status=form.querySelector('[role="status"]');
@@ -421,7 +479,7 @@ const mathFoundationGuides = {
     question: 'Quelle méthode choisir pour démontrer une implication ou réfuter une règle universelle ?',
     objectives: ['Construire une preuve directe ou une preuve par contraposée ou par l’absurde.', 'Construire un contre-exemple qui respecte les hypothèses et contredit la conclusion.'],
     exercise: [1, 2, 3],
-    method: ['Rédiger et contrôler le point de départ', 'Pour prouver que n² impair entraîne n impair, le départ direct n = 2k + 1 supposerait déjà la conclusion. Par contraposée, on prend n pair, n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Par l’absurde, on ajoute à cette hypothèse n² impair et on obtient une contradiction. Le même calcul peut servir aux deux raisonnements si le rôle des hypothèses est correctement annoncé. Rappel : tout entier est pair ou impair par division euclidienne par 2. Dans le transfert, un carré d’un entier pair vaut 4m². Il ne peut différer d’un autre multiple de 4 de seulement 2.'],
+    method: ['Rédiger et contrôler le point de départ', 'Pour prouver que n² impair entraîne n impair, le départ direct n = 2k + 1 supposerait déjà la conclusion. Par contraposée, on prend n pair, n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Par l’absurde, on ajoute à cette hypothèse n² impair et on obtient une contradiction. Le même calcul peut servir aux deux raisonnements si le rôle des hypothèses est correctement annoncé. Attention : une preuve par contraposée ne consiste pas à prouver la réciproque. Par exemple, être divisible par 4 implique être pair, mais 6 est pair sans être divisible par 4. Rappel : tout entier est pair ou impair par division euclidienne par 2. Dans le transfert, un carré d’un entier pair vaut 4m². Il ne peut différer d’un autre multiple de 4 de seulement 2.'],
     table: [['Preuve directe','Supposer P','Déduire Q.'],['Contraposée','Supposer ¬Q','Déduire ¬P.'],['Absurde','Supposer P et ¬Q','Déduire une contradiction.']],
     quiz: [
       [0,1,'Comment commencer une preuve directe de « divisible par 4 ⇒ pair » ?',['Écrire n = 4k pour un entier k','Écrire n = 2k + 1','Supposer n pair'],0,'La preuve directe traduit l’hypothèse de départ.'],
