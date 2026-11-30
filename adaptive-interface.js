@@ -8,7 +8,8 @@ function showAdaptiveRevision(){
  function setup(){
   panel.innerHTML='<label>Matière <select id="ar-course"><option value="">Toutes</option>'+courses.map(c=>'<option value="'+e(c.key)+'">'+e(c.title)+'</option>').join('')+'</select></label><p><label>Mode <select id="ar-mode"><option value="recommended">Recommandé</option><option value="weak">Difficultés</option><option value="free">Libre</option></select></label></p><label>Minutes <input id="ar-min" type="number" min="1" max="180" value="15"></label><p><button id="ar-start">Commencer</button></p>';
   panel.querySelector('#ar-start').onclick=()=>{
-   const session=RevisionSessions.create(bank,S.adaptiveStates||{},{today:localStudyDate(),minutes:Number(panel.querySelector('#ar-min').value),courseKey:panel.querySelector('#ar-course').value,mode:panel.querySelector('#ar-mode').value});
+   const minutes=Number(panel.querySelector('#ar-min').value);if(!Number.isFinite(minutes)||minutes<1||minutes>180){alert('Choisis une durée entre 1 et 180 minutes.');return;}
+   const session=RevisionSessions.create(bank,S.adaptiveStates||{},{today:localStudyDate(),minutes,courseKey:panel.querySelector('#ar-course').value,mode:panel.querySelector('#ar-mode').value});
    if(auditSave({adaptiveSession:session}))draw();
   };
  }
@@ -22,7 +23,7 @@ function showAdaptiveRevision(){
   function respond(response){
    const result=RevisionSessions.respond(session,bank,S.adaptiveStates||{},response,localStudyDate());
    if(!auditSave({adaptiveSession:result.session,adaptiveStates:result.states}))return;
-   answer.innerHTML='<p>'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p><button id="ar-next">Suivant</button>';
+   answer.innerHTML='<p role="status">'+(result.feedback.correct===null?'Réponse enregistrée':result.feedback.correct?'Réponse correcte':'Réponse incorrecte')+'</p><p>'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p><button id="ar-next">Suivant</button>';
    answer.querySelector('#ar-next').onclick=draw;
   }
   if(q.kind==='quiz'){q.choices.forEach((choice,index)=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>respond({choice:index});answer.append(b);});}
