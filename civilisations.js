@@ -73,6 +73,7 @@ function showCourse(course) {
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
+    ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -449,6 +450,14 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ 'introduction-philosophie':[['socrate','Éprouver une définition par le dialogue'],['confucius','Comparer les traditions']],
+ socrate:[['conditions','Examiner les conditions du savoir'],['doute-argumentation','Formuler une objection']],
+ confucius:[['aristote','Comparer la formation des dispositions morales'],['socrate','Comparer deux pratiques du dialogue']],
+ conditions:[['doute-argumentation','Évaluer les raisons de croire']],
+ 'aristote-raisonnement':[['doute-argumentation','Évaluer la validité des arguments']],
+ 'doute-argumentation':[['descartes','Approfondir le doute méthodique']],
+ aristote:[['confucius','Comparer les conceptions de la formation morale']],
+ descartes:[['conditions','Interroger les conditions de la connaissance']],
  'intro-physique':[['mesures','Quantifier les écarts entre modèle et mesure'],['maths-physicien','Construire un modèle quantitatif']],
  mesures:[['intro-physique','Revenir aux hypothèses expérimentales'],['vitesse-acceleration','Exploiter des mesures de mouvement']],
  'maths-physicien':[['referentiels','Appliquer les fonctions au mouvement'],['prevoir-mouvement','Construire une prédiction']],
@@ -514,7 +523,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'||key==='physique'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -547,7 +556,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"?historyMasteryPanel(lesson):""}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
