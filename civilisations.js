@@ -602,6 +602,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
+  if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1066,5 +1067,23 @@ function bindPhysicsLab(v,lesson){
  function updateTable(){const p=Number(range.value),independent=['intro-physique','mesures','forces','energie'].includes(lesson.id);table.querySelector('th').textContent=independent?s[0]:'Temps (s)';table.querySelectorAll('th')[1].textContent=s[5];table.querySelector('tbody').innerHTML=Array.from({length:7},(_,i)=>{const x=independent?s[1]+(s[2]-s[1])*i/6:i/2;return '<tr><td>'+x.toFixed(3)+'</td><td>'+physicsModel(lesson.id,independent?x:p,independent?3:x).toFixed(3)+'</td></tr>';}).join('');}
  range.addEventListener('input',updateTable);updateTable();
  range.oninput=draw;root.querySelector('button').onclick=()=>{if(guess.value.trim()===''||!Number.isFinite(Number(guess.value))){status.textContent='Saisissez une prédiction numérique.';return;}const actual=physicsModel(lesson.id,Number(range.value),3);status.textContent=s[5]+' : '+actual.toFixed(3)+' ; écart prédiction − modèle : '+(Number(guess.value)-actual).toFixed(3);};draw();
+ v.querySelector('#lesson-reading')?.append(root);
+}
+
+const philosophyWorkshopItems={
+ 'introduction-philosophie':['Tous les êtres humains sont mortels. Socrate est humain. Donc Socrate est mortel.','Quelle est la conclusion ?',['Tous les humains sont mortels','Socrate est humain','Socrate est mortel'],2,'La conclusion est la proposition soutenue par les deux prémisses.'],
+ socrate:['Une personne affirme : le courage consiste toujours à affronter le danger.','Quelle objection éprouve cette définition ?',['Le courage est admirable','Affronter un danger inutile peut être téméraire','Socrate vivait à Athènes'],1,'Un contre-exemple met en cause le caractère universel de la définition.'],
+ confucius:['Une personne accomplit un rite sans considération pour autrui.','Quelle question permet de discuter sa valeur morale ?',['Combien de personnes assistent au rite ?','Le rite exprime-t-il une disposition humaine appropriée ?','Le rite est-il ancien ?'],1,'La conformité extérieure ne suffit pas à établir la qualité morale de la conduite.'],
+ conditions:['Une croyance vraie résulte d’une devinette heureuse.','Que faut-il examiner ?',['La justification de la croyance','La longueur de la phrase','Le nombre de personnes présentes'],0,'La vérité seule ne règle pas la question de la connaissance.'],
+ 'aristote-raisonnement':['Tous les chats sont des mammifères. Tous les chiens sont des mammifères. Donc tous les chiens sont des chats.','Le raisonnement est-il valide ?',['Oui','Non'],1,'Les prémisses peuvent être vraies et la conclusion fausse.'],
+ 'doute-argumentation':['Un témoignage contredit une observation.','Quelle démarche est la plus rigoureuse ?',['Rejeter automatiquement le témoignage','Examiner les conditions et la fiabilité des deux sources','Accepter la première affirmation'],1,'Le doute méthodique demande un examen des raisons, non un rejet automatique.']
+};
+function bindPhilosophyWorkshop(v,lesson){
+ const item=philosophyWorkshopItems[lesson.id];if(!item)return;
+ const [scenario,question,options,correct,feedback]=item;
+ const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-philosophy-workshop" tabindex="-1">Atelier de raisonnement</h3><p>'+e(scenario)+'</p><fieldset><legend>'+e(question)+'</legend>'+options.map((o,i)=>'<label><input type="radio" name="philosophy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-philosophy-check>Examiner ma réponse</button><p role="status"></p><label>Formuler une objection ou une limite <textarea rows="3" maxlength="4000"></textarea></label><p data-philosophy-save role="status"></p>';
+ const key='philosophie:'+lesson.id+':atelier-argumentation',field=root.querySelector('textarea');field.value=S.notes[key]||'';
+ field.oninput=()=>{root.querySelector('[data-philosophy-save]').textContent=auditSave({notes:{...S.notes,[key]:field.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};
+ root.querySelector('[data-philosophy-check]').onclick=()=>{const choice=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=choice?(Number(choice.value)===correct?'Réponse correcte. ':'À revoir. ')+feedback:'Choisissez une réponse.';};
  v.querySelector('#lesson-reading')?.append(root);
 }
