@@ -8,7 +8,8 @@ const tutorModes = {
   'Directeur de mémoire':'Aide-moi à formuler une question, une méthode et un plan de recherche.',
   Correcteur:'Demande mon texte et le barème, puis évalue chaque critère séparément.',
   Chercheur:'Propose des pistes bibliographiques et indique les références qui restent à vérifier.',
-  Contradicteur:'Cherche un contre-exemple et formule la meilleure objection possible.'
+  Contradicteur:'Cherche un contre-exemple et formule la meilleure objection possible.',
+  Mentor:'Aide-moi à choisir une méthode de travail et une piste d’approfondissement adaptée.'
 };
 
 function validAuditState(data) {
@@ -347,14 +348,43 @@ function showPersonalExam(items) {
   draw();
 }
 
+// Réponses éditoriales locales : aucun appel à un modèle ni transmission de données.
+function localTutorAnswers(lesson,mode){
+ const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
+ const text=v=>typeof v==='string'?v:'';
+ const result=[];
+ const add=(q,a)=>{if(a)result.push([q,a]);};
+ if(mode==='Professeur'){
+  sections.forEach(([heading,body])=>add(heading,body));
+  add('Exemple ou application commentée',text(lesson.correction));
+ }else if(mode==='Socrate'||mode==='Examinateur'){
+  if(lesson.quiz){const [q,options,index,explanation]=lesson.quiz;add(q,'Indice : '+(sections[0]?.[0]||lesson.goal||'Revenir aux notions du cours')+'.');add('Réponse commentée au quiz',Array.isArray(options)?text(options[index])+' — '+text(explanation):text(explanation));}
+  add('Question d’application',text(lesson.activity));
+  add('Piste de correction',text(lesson.correction));
+ }else if(mode==='Correcteur'){
+  add('Consigne',text(lesson.activity));add('Corrigé type de l’exercice',text(lesson.correction));
+  add('Séminaire à préparer',text(lesson.seminar));
+  add('Limite du corrigé','Comparez votre travail aux critères du cours. Cette ressource ne note pas votre production personnelle.');
+ }else if(mode==='Contradicteur'){
+  add('Question critique du cours',text(lesson.seminar));add('Contrôler les preuves',text(lesson.dossier));
+  add('Distinguer preuve et interprétation','Identifiez une hypothèse du raisonnement, puis cherchez une observation ou un contre-exemple qui permettrait de la mettre à l’épreuve. Ce guide ne fournit pas une objection spécifique vérifiée.');
+ }else{
+  add('Objectif de travail',text(lesson.goal));add('Révision et approfondissement',text(lesson.review));add('Dossier documentaire',text(lesson.dossier));
+  (lesson.sources||[]).forEach(([author,title,year,url,evidence])=>add(title,[author,year,evidence,url].filter(Boolean).join(' · ')));
+ }
+ return result;
+}
 function tutorPanel(course,lesson) {
   const panel=document.createElement('details');
   panel.className='card';
   panel.innerHTML=`<summary>Tuteur universitaire</summary><label>Mode <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
-    <p>Copie le prompt pour l’utiliser dans ChatGPT ou Claude. Il contient le contexte du cours.</p>
+    <p>Consulte les ressources préparées du cours hors connexion, ou copie le prompt pour un dialogue personnalisé dans ChatGPT ou Claude.</p><section data-local-tutor></section>
     <label>Prompt <textarea readonly rows="7"></textarea></label><button>Copier le prompt</button><p role="status"></p>`;
   const select=panel.querySelector('select'), prompt=panel.querySelector('textarea');
   const draw=()=>{
+    const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
+    const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
+    for(const [q,a] of localTutorAnswers(lesson,select.value)){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
     prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
   };
