@@ -204,6 +204,17 @@ function showNotebook() {
     </div></section>${backupControls()}`;
   appendPassageNotebook();
   unifyNotebookTimeline();
+  for(const card of v.querySelectorAll('.note-entry')){
+    const key=card.dataset.noteKey;
+    const target=lessonForNote(key);
+    if(!target)continue;
+    const button=document.createElement('button');button.type='button';button.textContent='Créer une carte de révision';
+    button.onclick=()=>{
+      const question=prompt('Question de révision');if(!question?.trim())return;
+      const answer=prompt('Réponse attendue',S.notes[key]);if(!answer?.trim())return;
+      try{const cards=ActiveNotebook.create(S.activeCards||[],{courseKey:target.course.key,lessonId:target.lesson?.id,sourceNote:key,prompt:question,answer},crypto.randomUUID(),localStudyDate());if(auditSave({activeCards:cards}))button.textContent='Carte enregistrée';}catch(err){alert(err.message);}
+    };card.append(button);
+  }
   {
     const year=v.querySelector('#note-year');
     const tabs=[...v.querySelectorAll('[data-notebook-tab]')];
