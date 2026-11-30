@@ -3,7 +3,7 @@ const physique = [
     "id": "intro-physique",
     "title": "Qu’est-ce que la physique ?",
     "goal": "Formuler une hypothèse testable et distinguer modèle, observation et prédiction.",
-    "prerequisite": "Aucun.",
+    "prerequisite": "Rappel facultatif : Aucun.",
     "sections": [
       [
         "Introduction",
@@ -23,7 +23,7 @@ const physique = [
       ],
       [
         "Étude de cas",
-        "Pour un pendule simple idéal, T = 2π√(L/g). À longueur quadruplée, la période double. Cette relation suppose une petite amplitude, un fil léger et une masse assimilable à un point."
+        "Pour un pendule simple idéal, T = 2π√(L/g). À longueur quadruplée, la période double. Cette relation suppose une petite amplitude, un fil léger de longueur mesurée du pivot au centre de masse et une masse assimilable à un point."
       ],
       [
         "Limites",
@@ -155,7 +155,7 @@ const physique = [
     "id": "mesures", campusSpaces: ["Observatoire"],
     "title": "Grandeurs, unités et incertitudes",
     "goal": "Convertir les unités, calculer une moyenne et distinguer dispersion et biais.",
-    "prerequisite": "Calcul élémentaire.",
+    "prerequisite": "Rappel facultatif : Calcul élémentaire.",
     "sections": [
       [
         "Introduction",
@@ -191,7 +191,7 @@ const physique = [
       ],
       [
         "Recherche originale : gravimétrie",
-        "À Gaithersburg, Tate rapporte g = 980,1018 cm/s², écart-type 0,0005 cm/s². Un tube en silice tombe dans une enceinte sous vide ; des repères optiques permettent de mesurer les durées. Convertir en SI puis comparer à 9,81 m/s². Corrigé : 9,801018 m/s² et 0,000005 m/s² ; écart relatif à 9,81 ≈ 0,092 %. L’écart-type ne décrit pas nécessairement toute l’incertitude. g dépend du lieu. Voir tableau 4 et conclusion [4]."
+        "À Gaithersburg, Tate rapporte g = 980,1018 cm/s², incertitude finale estimée à 0,00045 cm/s² avant arrondi (section 7.11). Un tube en silice tombe dans une enceinte sous vide ; des repères optiques permettent de mesurer les durées. Convertir en SI puis comparer à 9,81 m/s². Corrigé : 9,801018 m/s² et 0,0000045 m/s² avant arrondi ; écart relatif à 9,81 ≈ 0,092 %. La dispersion des lectures, les corrections et l’incertitude finale sont des notions distinctes. g dépend du lieu. Voir tableau 4 et conclusion [4]."
       ],
       [
         "Données authentiques : tableau 4 de Tate (1968)",
@@ -347,7 +347,7 @@ const physique = [
     "id": "maths-physicien",
     "title": "Les mathématiques du physicien",
     "goal": "Utiliser proportions, puissances, vecteurs et pente.",
-    "prerequisite": "Leçon 2.",
+    "prerequisite": "Rappel facultatif : Leçon 2.",
     "sections": [
       [
         "Introduction",
@@ -507,7 +507,7 @@ const physique = [
     "id": "referentiels",
     "title": "Espace, temps et référentiels",
     "goal": "Définir un référentiel et transformer une position en translation uniforme.",
-    "prerequisite": "Leçon 3.",
+    "prerequisite": "Rappel facultatif : Leçon 3.",
     "sections": [
       [
         "Introduction",
@@ -659,7 +659,7 @@ const physique = [
     "id": "vitesse-acceleration",
     "title": "Vitesse et accélération",
     "goal": "Calculer et interpréter vitesse et accélération signées.",
-    "prerequisite": "Leçon 4.",
+    "prerequisite": "Rappel facultatif : Leçon 4.",
     "sections": [
       [
         "Introduction",
@@ -695,7 +695,7 @@ const physique = [
       ],
       [
         "Recherche originale : gravimétrie",
-        "À Gaithersburg, Tate rapporte g = 980,1018 cm/s², écart-type 0,0005 cm/s². Un tube en silice tombe dans une enceinte sous vide ; des repères optiques permettent de mesurer les durées. Convertir en SI puis comparer à 9,81 m/s². Corrigé : 9,801018 m/s² et 0,000005 m/s² ; écart relatif à 9,81 ≈ 0,092 %. L’écart-type ne décrit pas nécessairement toute l’incertitude. g dépend du lieu. Voir tableau 4 et conclusion [3]."
+        "À Gaithersburg, Tate rapporte g = 980,1018 cm/s², incertitude finale estimée à 0,00045 cm/s² avant arrondi (section 7.11). Un tube en silice tombe dans une enceinte sous vide ; des repères optiques permettent de mesurer les durées. Convertir en SI puis comparer à 9,81 m/s². Corrigé : 9,801018 m/s² et 0,0000045 m/s² avant arrondi ; écart relatif à 9,81 ≈ 0,092 %. La dispersion des lectures, les corrections et l’incertitude finale sont des notions distinctes. g dépend du lieu. Voir tableau 4 et conclusion [3]."
       ],
       [
         "Bilan éditorial",
@@ -814,11 +814,11 @@ const physique = [
         "Norme diminue tant que le signe de v ne change pas."
       ],
       [
-        "x=t², v à 3 s ?",
+        "x=(1 m/s²)t², v à 3 s ?",
         "6 m/s."
       ],
       [
-        "x=t², accélération ?",
+        "x=(1 m/s²)t², accélération ?",
         "2 m/s²."
       ],
       [
@@ -831,7 +831,7 @@ const physique = [
     "id": "prevoir-mouvement",
     "title": "Décrire et prévoir un mouvement",
     "goal": "Ajuster un modèle de mouvement et tester une prédiction.",
-    "prerequisite": "Leçon 5.",
+    "prerequisite": "Rappel facultatif : Leçon 5.",
     "sections": [
       [
         "Introduction",
@@ -867,7 +867,7 @@ const physique = [
       ],
       [
         "Recherche originale : gravimétrie",
-        "À Gaithersburg, Tate rapporte g = 980,1018 cm/s², écart-type 0,0005 cm/s². Un tube en silice tombe dans une enceinte sous vide ; des repères optiques permettent de mesurer les durées. Convertir en SI puis comparer à 9,81 m/s². Corrigé : 9,801018 m/s² et 0,000005 m/s² ; écart relatif à 9,81 ≈ 0,092 %. L’écart-type ne décrit pas nécessairement toute l’incertitude. g dépend du lieu. Voir tableau 4 et conclusion [3]."
+        "À Gaithersburg, Tate rapporte g = 980,1018 cm/s², incertitude finale estimée à 0,00045 cm/s² avant arrondi (section 7.11). Un tube en silice tombe dans une enceinte sous vide ; des repères optiques permettent de mesurer les durées. Convertir en SI puis comparer à 9,81 m/s². Corrigé : 9,801018 m/s² et 0,0000045 m/s² avant arrondi ; écart relatif à 9,81 ≈ 0,092 %. La dispersion des lectures, les corrections et l’incertitude finale sont des notions distinctes. g dépend du lieu. Voir tableau 4 et conclusion [3]."
       ],
       [
         "Bilan éditorial",
@@ -1003,7 +1003,7 @@ const physique = [
     "id": "forces",
     "title": "Forces · Prévoir une accélération",
     "goal": "Tracer un bilan de forces et en déduire une accélération signée en une dimension.",
-    "prerequisite": "Connaître les unités et savoir additionner des nombres signés.",
+    "prerequisite": "Rappel facultatif : Connaître les unités et savoir additionner des nombres signés.",
     "sections": [
       [
         "Isoler le système",
@@ -1068,7 +1068,7 @@ const physique = [
     "id": "energie",
     "title": "Énergie · Relier travail et variation de vitesse",
     "goal": "Calculer une variation d’énergie cinétique et expliquer le rôle d’un travail négatif.",
-    "prerequisite": "Leçon Forces et calcul d’un carré.",
+    "prerequisite": "Rappel facultatif : Leçon Forces et calcul d’un carré.",
     "sections": [
       [
         "Comparer deux états",
