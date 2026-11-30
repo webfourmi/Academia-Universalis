@@ -2137,6 +2137,188 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "methodes": {
+    "Professeur": [
+      [
+        "Pourquoi le tirage au sort ne garantit-il pas deux groupes identiques ?",
+        "Il équilibre les différences initiales en moyenne sur les répétitions possibles du tirage, mais un échantillon particulier peut rester déséquilibré. [1]"
+      ]
+    ],
+    "Socrate": [
+      [
+        "Des étudiants dormant davantage réussissent mieux. Quelle troisième variable envisager ?",
+        "Indice : cherchez un facteur susceptible d’influencer le sommeil et les résultats."
+      ],
+      [
+        "Réponse possible",
+        "La charge de travail peut réduire le sommeil et affecter les performances. Cette hypothèse doit être testée."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole fictif",
+        "Répartir des volontaires aléatoirement entre deux niveaux de bruit non nocifs, conserver durée et tâche identiques, mesurer les cibles repérées et rapporter l’incertitude."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une expérience sur une tâche d’attention démontre-t-elle un effet sur toutes les notes ?",
+        "Non : la généralisation dépend de la population, de la tâche et du contexte."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture critique",
+        "Dans OpenStax §2.3 [1], distinguer association, manipulation et affectation aléatoire."
+      ]
+    ]
+  },
+  "perception": {
+    "Professeur": [
+      [
+        "Pourquoi conserver le symbole central ?",
+        "Pour isoler la contribution du contexte plutôt que confondre deux modifications du stimulus."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Si 16 sur 20 choisissent la lettre en contexte alphabétique et 5 sur 20 en contexte numérique, quel écart observe-t-on ?",
+        "Indice : convertir les deux proportions en pourcentages. Données fictives."
+      ],
+      [
+        "Réponse",
+        "80 % contre 25 %, soit 55 points. Si les mêmes personnes répondent deux fois, les réponses individuelles appariées sont nécessaires à une analyse statistique adaptée."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole",
+        "Croiser contexte et consigne neutre ou suggestive, contrebalancer l’ordre et conserver le signal."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une réponse différente prouve-t-elle une perception différente ?",
+        "Non : la consigne peut modifier la décision rapportée sans modifier l’expérience perceptive."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Transfert",
+        "Imaginer un son ambigu dans deux contextes et préciser comment garder le signal acoustique identique."
+      ]
+    ]
+  },
+  "memoire": {
+    "Professeur": [
+      [
+        "Pourquoi tester après un délai ?",
+        "La facilité immédiate et la rétention différée ne mesurent pas la même chose. L’étude de Karpicke et Roediger [1] porte sur un matériel et un protocole déterminés."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans un exercice fictif, 9 mots sur 12 contre 6 sur 12 : quel écart ?",
+        "Indice : soustraire les proportions avant de multiplier par 100."
+      ],
+      [
+        "Réponse",
+        "75 % contre 50 %, soit 25 points de pourcentage. Cela ne suffit pas à estimer un effet général."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Comparaison contrôlée",
+        "Alterner l’attribution de listes comparables aux stratégies, égaliser le temps et utiliser le même test différé."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le rappel actif dispense-t-il de comprendre un texte ?",
+        "Non. Le résultat sur des paires de mots ne démontre pas à lui seul un bénéfice identique pour toutes les tâches complexes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture",
+        "Lire le résumé de Karpicke et Roediger (2008) [1] et distinguer matériel, entraînement et test final."
+      ]
+    ]
+  },
+  "emotions": {
+    "Professeur": [
+      [
+        "Pourquoi une fréquence cardiaque élevée est-elle un indice non spécifique ?",
+        "Elle peut accompagner un effort, une inquiétude ou un enthousiasme ; le contexte et le vécu rapporté complètent la mesure."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Deux volontaires ont le même pouls avant une présentation. Éprouvent-ils la même émotion ?",
+        "Indice : distinguer mesure corporelle et expérience déclarée."
+      ],
+      [
+        "Réponse possible",
+        "Non nécessairement. Une autoévaluation et les circonstances aident à examiner les interprétations concurrentes."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole fictif",
+        "Comparer deux situations consenties, relever le pouls et une autoévaluation, sans inférer un diagnostic individuel."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une autoévaluation est-elle une mesure directe de tous les processus émotionnels ?",
+        "Non : elle renseigne sur le vécu rapporté, avec des limites de formulation et de contexte."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture",
+        "Comparer les composantes et théories de l’émotion dans OpenStax §10.4 [1]."
+      ]
+    ]
+  },
+  "sociale": {
+    "Professeur": [
+      [
+        "Pourquoi distinguer influence normative et informationnelle ?",
+        "Une même réponse conforme peut refléter la recherche d’acceptation ou la confiance dans les informations du groupe."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Dans un exercice fictif, 60 % se conforment en public et 30 % anonymement. Que suggère cet écart ?",
+        "Indice : examiner ce que change la visibilité de la réponse."
+      ],
+      [
+        "Réponse",
+        "30 points de différence, compatibles avec une influence normative, sans démontrer qu’elle est l’unique mécanisme."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Protocole",
+        "Comparer réponses publiques et anonymes avec difficulté, temps et avis du groupe identiques ; recueillir aussi la confiance accordée au groupe."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "L’anonymat supprime-t-il toute influence sociale ?",
+        "Non : une personne peut encore juger l’information du groupe fiable."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Lecture",
+        "Dans la référence OpenStax/CUNY [1], relever les critères distinguant les deux formes d’influence."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
