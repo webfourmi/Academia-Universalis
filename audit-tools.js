@@ -1123,6 +1123,368 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+Object.assign(editorialTutorAnswers, {
+  "intro-physique": {
+    "Professeur": [
+      [
+        "Pourquoi quadrupler la longueur double-t-il la période ?",
+        "Dans le modèle du pendule simple à faible amplitude, T=2π√(L/g). Le rapport vaut √4=2."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pour L=0,45 m et g=9,81 m/s², prévoir dix oscillations.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "T≈1,35 s, donc environ 13,5 s. C’est une prédiction, non une mesure."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Pour L=0,45 m et g=9,81 m/s², prévoir dix oscillations. T≈1,35 s, donc environ 13,5 s. C’est une prédiction, non une mesure."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi quadrupler la longueur double-t-il la période ?",
+        "Dans le modèle du pendule simple à faible amplitude, T=2π√(L/g). Le rapport vaut √4=2."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "mesures": {
+    "Professeur": [
+      [
+        "Une série très dispersée révèle-t-elle forcément un biais ?",
+        "Non. La dispersion décrit les variations des lectures ; un décalage constant peut affecter toutes les lectures sans changer leur dispersion."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Trois lectures : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne et demi-étendue.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "10,2 cm et 0,2 cm, soit 0,102 m et 0,002 m. La demi-étendue n’est pas à elle seule une incertitude complète."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Trois lectures : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne et demi-étendue. 10,2 cm et 0,2 cm, soit 0,102 m et 0,002 m. La demi-étendue n’est pas à elle seule une incertitude complète."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une série très dispersée révèle-t-elle forcément un biais ?",
+        "Non. La dispersion décrit les variations des lectures ; un décalage constant peut affecter toutes les lectures sans changer leur dispersion."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "maths-physicien": {
+    "Professeur": [
+      [
+        "Pourquoi deux courbes peuvent-elles avoir la même pente moyenne ?",
+        "La pente moyenne dépend des extrémités, pas de la forme intermédiaire. Une droite et une parabole peuvent partager ces extrémités."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Pour x=(1 m/s²)t², calculer la vitesse moyenne entre 2 et 4 s.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "(16−4)/2=6 m/s. La vitesse instantanée à 4 s vaut 8 m/s."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Pour x=(1 m/s²)t², calculer la vitesse moyenne entre 2 et 4 s. (16−4)/2=6 m/s. La vitesse instantanée à 4 s vaut 8 m/s."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi deux courbes peuvent-elles avoir la même pente moyenne ?",
+        "La pente moyenne dépend des extrémités, pas de la forme intermédiaire. Une droite et une parabole peuvent partager ces extrémités."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "referentiels": {
+    "Professeur": [
+      [
+        "Un objet immobile peut-il avoir une vitesse non nulle ?",
+        "Oui, dans un autre référentiel en translation. La vitesse dépend du repère choisi."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Avec origines confondues à t=0, xA=12 m, U=3 m/s et t=5 s, trouver xB.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "xB=12−15=−3 m. Le signe indique le côté de l’origine B."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Avec origines confondues à t=0, xA=12 m, U=3 m/s et t=5 s, trouver xB. xB=12−15=−3 m. Le signe indique le côté de l’origine B."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un objet immobile peut-il avoir une vitesse non nulle ?",
+        "Oui, dans un autre référentiel en translation. La vitesse dépend du repère choisi."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "vitesse-acceleration": {
+    "Professeur": [
+      [
+        "Une accélération négative implique-t-elle un ralentissement ?",
+        "Seulement si la vitesse est positive dans le repère choisi. Si la vitesse est négative, une accélération négative augmente sa norme."
+      ]
+    ],
+    "Socrate": [
+      [
+        "v initiale=−2 m/s, a=−1 m/s² durant 3 s. Quelle vitesse finale ?",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "v=−5 m/s ; la norme augmente de 2 à 5 m/s."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "v initiale=−2 m/s, a=−1 m/s² durant 3 s. Quelle vitesse finale ? v=−5 m/s ; la norme augmente de 2 à 5 m/s."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une accélération négative implique-t-elle un ralentissement ?",
+        "Seulement si la vitesse est positive dans le repère choisi. Si la vitesse est négative, une accélération négative augmente sa norme."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "prevoir-mouvement": {
+    "Professeur": [
+      [
+        "Pourquoi réserver une mesure pour tester le modèle ?",
+        "Un ajustement peut bien reproduire les données utilisées sans prévoir correctement une nouvelle observation."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Le modèle x=(0,10 m/s²)t² prévoit quelle position à 5 s ? Si la mesure fictive vaut 2,42 m, quel résidu ?",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "Prévision 2,50 m ; résidu observation moins prévision = −0,08 m. Comparer aux incertitudes."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Le modèle x=(0,10 m/s²)t² prévoit quelle position à 5 s ? Si la mesure fictive vaut 2,42 m, quel résidu ? Prévision 2,50 m ; résidu observation moins prévision = −0,08 m. Comparer aux incertitudes."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi réserver une mesure pour tester le modèle ?",
+        "Un ajustement peut bien reproduire les données utilisées sans prévoir correctement une nouvelle observation."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "forces": {
+    "Professeur": [
+      [
+        "Une résultante nulle signifie-t-elle immobilité ?",
+        "Dans un référentiel inertiel, elle implique une accélération nulle, donc une vitesse constante, éventuellement non nulle."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un objet de 4 kg reçoit 9 N à droite et 5 N à gauche. Calculer a.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "Résultante +4 N, donc a=+1 m/s²."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Un objet de 4 kg reçoit 9 N à droite et 5 N à gauche. Calculer a. Résultante +4 N, donc a=+1 m/s²."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une résultante nulle signifie-t-elle immobilité ?",
+        "Dans un référentiel inertiel, elle implique une accélération nulle, donc une vitesse constante, éventuellement non nulle."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "energie": {
+    "Professeur": [
+      [
+        "Un travail négatif arrête-t-il forcément un objet ?",
+        "Il diminue l’énergie cinétique si le travail total est négatif. L’arrêt exige que cette diminution atteigne l’énergie initiale."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une masse de 2 kg à 3 m/s subit un travail total de −5 J. Trouver sa vitesse finale.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "K initiale=9 J, K finale=4 J, v=√(2K/m)=2 m/s."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Une masse de 2 kg à 3 m/s subit un travail total de −5 J. Trouver sa vitesse finale. K initiale=9 J, K finale=4 J, v=√(2K/m)=2 m/s."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un travail négatif arrête-t-il forcément un objet ?",
+        "Il diminue l’énergie cinétique si le travail total est négatif. L’arrêt exige que cette diminution atteigne l’énergie initiale."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "ondes": {
+    "Professeur": [
+      [
+        "Pourquoi doubler la fréquence ne double-t-il pas forcément la vitesse ?",
+        "Dans un milieu où la vitesse reste constante, λ=v/f : la longueur d’onde est divisée par deux."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une onde à 4 Hz se propage à 2 m/s. Calculer T et λ.",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "T=0,25 s et λ=0,50 m."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "Une onde à 4 Hz se propage à 2 m/s. Calculer T et λ. T=0,25 s et λ=0,50 m."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi doubler la fréquence ne double-t-il pas forcément la vitesse ?",
+        "Dans un milieu où la vitesse reste constante, λ=v/f : la longueur d’onde est divisée par deux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  },
+  "relativite": {
+    "Professeur": [
+      [
+        "Pourquoi distinguer émission et réception ?",
+        "La dilatation du temps compare les intervalles entre les mêmes événements dans deux référentiels ; la réception dépend aussi de la propagation des signaux."
+      ]
+    ],
+    "Socrate": [
+      [
+        "À 0,60 c, deux émissions sont séparées de 16 s de temps propre. Quelle durée coordonnée extérieure ?",
+        "Indice : identifiez les grandeurs, leurs unités et les hypothèses du modèle."
+      ],
+      [
+        "Réponse commentée",
+        "γ=1,25 ; Δt=20 s. Ce n’est pas nécessairement l’intervalle entre réceptions."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Calcul supplémentaire résolu",
+        "À 0,60 c, deux émissions sont séparées de 16 s de temps propre. Quelle durée coordonnée extérieure ? γ=1,25 ; Δt=20 s. Ce n’est pas nécessairement l’intervalle entre réceptions."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Pourquoi distinguer émission et réception ?",
+        "La dilatation du temps compare les intervalles entre les mêmes événements dans deux référentiels ; la réception dépend aussi de la propagation des signaux."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Contrôle du modèle",
+        "Refaites le calcul sans aide, vérifiez les unités et précisez une condition de validité. Distinguez données fictives, prédictions et mesures."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
