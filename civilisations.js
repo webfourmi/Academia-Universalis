@@ -73,6 +73,7 @@ function showCourse(course) {
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
+    ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -449,6 +450,14 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ 'introduction-philosophie':[['socrate','Éprouver une définition par le dialogue'],['confucius','Comparer les traditions']],
+ socrate:[['conditions','Examiner les dépendances et les oppositions absolues'],['doute-argumentation','Formuler une objection']],
+ confucius:[['aristote','Comparer la formation des dispositions morales'],['socrate','Comparer deux pratiques du dialogue']],
+ conditions:[['doute-argumentation','Évaluer les raisons de croire']],
+ 'aristote-raisonnement':[['doute-argumentation','Évaluer la validité des arguments']],
+ 'doute-argumentation':[['descartes','Approfondir le doute méthodique']],
+ aristote:[['confucius','Comparer les conceptions de la formation morale']],
+ descartes:[['conditions','Comparer deux démarches philosophiques distinctes']],
  'intro-physique':[['mesures','Quantifier les écarts entre modèle et mesure'],['maths-physicien','Construire un modèle quantitatif']],
  mesures:[['intro-physique','Revenir aux hypothèses expérimentales'],['vitesse-acceleration','Exploiter des mesures de mouvement']],
  'maths-physicien':[['referentiels','Appliquer les fonctions au mouvement'],['prevoir-mouvement','Construire une prédiction']],
@@ -514,7 +523,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'||key==='physique'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -547,7 +556,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"?historyMasteryPanel(lesson):""}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -593,6 +602,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
+  if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1057,5 +1067,25 @@ function bindPhysicsLab(v,lesson){
  function updateTable(){const p=Number(range.value),independent=['intro-physique','mesures','forces','energie'].includes(lesson.id);table.querySelector('th').textContent=independent?s[0]:'Temps (s)';table.querySelectorAll('th')[1].textContent=s[5];table.querySelector('tbody').innerHTML=Array.from({length:7},(_,i)=>{const x=independent?s[1]+(s[2]-s[1])*i/6:i/2;return '<tr><td>'+x.toFixed(3)+'</td><td>'+physicsModel(lesson.id,independent?x:p,independent?3:x).toFixed(3)+'</td></tr>';}).join('');}
  range.addEventListener('input',updateTable);updateTable();
  range.oninput=draw;root.querySelector('button').onclick=()=>{if(guess.value.trim()===''||!Number.isFinite(Number(guess.value))){status.textContent='Saisissez une prédiction numérique.';return;}const actual=physicsModel(lesson.id,Number(range.value),3);status.textContent=s[5]+' : '+actual.toFixed(3)+' ; écart prédiction − modèle : '+(Number(guess.value)-actual).toFixed(3);};draw();
+ v.querySelector('#lesson-reading')?.append(root);
+}
+
+const philosophyWorkshopItems={
+ 'introduction-philosophie':['Tous les êtres humains sont mortels. Socrate est humain. Donc Socrate est mortel.','Quelle est la conclusion ?',['Tous les humains sont mortels','Socrate est humain','Socrate est mortel'],2,'La conclusion est la proposition soutenue par les deux prémisses.'],
+ socrate:['Une personne affirme : le courage consiste toujours à affronter le danger.','Quelle objection éprouve cette définition ?',['Le courage est admirable','Affronter un danger inutile peut être téméraire','Socrate vivait à Athènes'],1,'Un contre-exemple met en cause le caractère universel de la définition.'],
+ confucius:['Une étudiante mémorise une règle mais ne sait pas l’appliquer à un cas inédit.','Quelle démarche répond au problème étudié dans les Entretiens 2.15 ?',['Répéter uniquement la règle','Confronter la règle à des exemples et réfléchir à son application','Abandonner toute étude'],1,'L’exercice transpose la complémentarité de l’étude et de la réflexion, sans prétendre traduire le texte.'],
+ conditions:['Un malentendu apparaît lorsqu’un message ambigu rencontre des attentes préexistantes.','Quelle démarche examine les dépendances ?',['Étudier ce qui change si le message est clarifié','Déclarer le malentendu permanent','Nier toute condition'],0,'Cet exemple moderne illustre une dépendance ; il ne traduit pas la production conditionnée du discours SN 12.15.'],
+ 'aristote-raisonnement':['Tous les chats sont des mammifères. Tous les chiens sont des mammifères. Donc tous les chiens sont des chats.','Le raisonnement est-il valide ?',['Oui','Non'],1,'Les prémisses peuvent être vraies et la conclusion fausse.'],
+ 'doute-argumentation':['Un témoignage contredit une observation.','Quelle démarche est la plus rigoureuse ?',['Rejeter automatiquement le témoignage','Examiner les conditions et la fiabilité des deux sources','Accepter la première affirmation'],1,'Le doute méthodique demande un examen des raisons, non un rejet automatique.']
+};
+function bindPhilosophyWorkshop(v,lesson){
+ const item=philosophyWorkshopItems[lesson.id];if(!item)return;
+ const [scenario,question,options,correct,feedback]=item;
+ const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-philosophy-workshop" tabindex="-1">Atelier de raisonnement</h3><p>'+e(scenario)+'</p><fieldset><legend>'+e(question)+'</legend>'+options.map((o,i)=>'<label><input type="radio" name="philosophy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-philosophy-check>Examiner ma réponse</button><p role="status"></p><label>Formuler une objection ou une limite <textarea rows="3" maxlength="4000"></textarea></label><p data-philosophy-save role="status"></p>';
+ const key='philosophie:'+lesson.id+':atelier-argumentation',field=root.querySelector('textarea');field.value=S.notes[key]||'';
+ field.oninput=()=>{root.querySelector('[data-philosophy-save]').textContent=auditSave({notes:{...S.notes,[key]:field.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};
+ root.querySelector('[data-philosophy-check]').onclick=()=>{const choice=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=choice?(Number(choice.value)===correct?'Réponse correcte. ':'À revoir. ')+feedback:'Choisissez une réponse.';};
+ const reading=document.createElement('details');reading.innerHTML='<summary>Lecture critique du dossier</summary><p>Reprenez le dossier et les références du cours. Distinguez le texte primaire, sa traduction et le commentaire moderne.</p><label>Passage et référence <textarea data-reading="reference" rows="2"></textarea></label><label>Thèse et raisons <textarea data-reading="argument" rows="3"></textarea></label><label>Objection ou limite de la comparaison <textarea data-reading="limit" rows="3"></textarea></label><p data-reading-status role="status"></p>';
+ reading.querySelectorAll('textarea').forEach(f=>{const k=key+':'+f.dataset.reading;f.value=S.notes[k]||'';f.oninput=()=>{reading.querySelector('[data-reading-status]').textContent=auditSave({notes:{...S.notes,[k]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});root.append(reading);
  v.querySelector('#lesson-reading')?.append(root);
 }

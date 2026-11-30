@@ -133,6 +133,7 @@ function courseCampusActivities(course, name) {
     if(name==='Laboratoire'&&course.key==='physique'&&physicsLabSpecs[lesson.id]) {
       add('Laboratoire virtuel · '+lesson.title,'lesson-physics-lab');
     }
+    if(name==='Atelier'&&course.key==='philosophie'&&philosophyWorkshopItems[lesson.id]) add('Atelier de raisonnement · '+lesson.title,'lesson-philosophy-workshop');
     return [...entries.values()];
   });
 }
