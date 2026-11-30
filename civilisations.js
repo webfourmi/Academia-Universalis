@@ -74,6 +74,7 @@ function showCourse(course) {
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
+    ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
@@ -450,6 +451,14 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ 'intro-litterature':[['genres-litteraires','Comparer les conventions'],['odyssee','Étudier la transmission narrative']],
+ 'genres-litteraires':[['fable','Analyser une forme brève'],['tragedie','Étudier le dialogue dramatique']],
+ 'commentaire-litteraire':[['achebe','Argumenter sur le point de vue'],['heian','Contextualiser une lecture']],
+ odyssee:[['achebe','Comparer les cadres narratifs']],
+ fable:[['tragedie','Comparer les conflits de parole']],
+ achebe:[['odyssee','Comparer les choix du narrateur']],
+ tragedie:[['fable','Comparer les rapports de pouvoir']],
+ heian:[['commentaire-litteraire','Relier contexte et indices textuels']],
  'introduction-philosophie':[['socrate','Éprouver une définition par le dialogue'],['confucius','Comparer les traditions']],
  socrate:[['conditions','Examiner les dépendances et les oppositions absolues'],['doute-argumentation','Formuler une objection']],
  confucius:[['aristote','Comparer la formation des dispositions morales'],['socrate','Comparer deux pratiques du dialogue']],
@@ -523,7 +532,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -556,7 +565,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"?historyMasteryPanel(lesson):""}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -603,6 +612,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
   if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
+  if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1087,5 +1097,22 @@ function bindPhilosophyWorkshop(v,lesson){
  root.querySelector('[data-philosophy-check]').onclick=()=>{const choice=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=choice?(Number(choice.value)===correct?'Réponse correcte. ':'À revoir. ')+feedback:'Choisissez une réponse.';};
  const reading=document.createElement('details');reading.innerHTML='<summary>Lecture critique du dossier</summary><p>Reprenez le dossier et les références du cours. Distinguez le texte primaire, sa traduction et le commentaire moderne.</p><label>Passage et référence <textarea data-reading="reference" rows="2"></textarea></label><label>Thèse et raisons <textarea data-reading="argument" rows="3"></textarea></label><label>Objection ou limite de la comparaison <textarea data-reading="limit" rows="3"></textarea></label><p data-reading-status role="status"></p>';
  reading.querySelectorAll('textarea').forEach(f=>{const k=key+':'+f.dataset.reading;f.value=S.notes[k]||'';f.oninput=()=>{reading.querySelector('[data-reading-status]').textContent=auditSave({notes:{...S.notes,[k]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});root.append(reading);
+ v.querySelector('#lesson-reading')?.append(root);
+}
+
+const literatureWorkshopItems={
+ 'intro-litterature':['Un récit oral varie selon son public.','Identifier une conséquence de la performance.','Comparer deux versions possibles sans considérer toute variante comme une erreur.'],
+ 'genres-litteraires':['Une épopée raconte des événements en vers.','Expliquer pourquoi deux catégories peuvent se recouvrir.','Inventer un exemple hybride et justifier son classement.'],
+ 'commentaire-litteraire':['Exemple original : La maison attendait. Chaque soir, la lampe restait éteinte.','Relever deux indices et proposer une interprétation.','Proposer une autre lecture compatible avec les indices.'],
+ odyssee:['Au chant IX, Ulysse raconte son aventure aux Phéaciens.','Distinguer ce que savent Ulysse, Polyphème et ses voisins.','Réécrire une scène du point de vue d’un voisin ; préciser ce que le lecteur perd.'],
+ fable:['Le Loup change de grief après les réponses de l’Agneau.','Repérer dans la fable deux déplacements de l’accusation.','Expliquer comment la forme du dialogue contribue au rapport de force.'],
+ achebe:['Le commissaire envisage de réduire le récit d’Okonkwo à un bref épisode.','Comparer les deux cadres narratifs à partir du dossier.','Raconter un événement fictif selon deux perspectives et expliquer les omissions.'],
+ tragedie:['Créon interroge Antigone sur son acte et ses raisons.','Distinguer reconnaissance du fait et conflit de normes.','Comparer les positions sans réduire la scène à un verdict.'],
+ heian:['Choisissez un passage du dossier sur la littérature de Heian.','Identifier la voix, le genre et deux détails significatifs.','Formuler une limite à la généralisation historique.']
+};
+function bindLiteratureWorkshop(v,lesson){
+ const item=literatureWorkshopItems[lesson.id];if(!item)return;
+ const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-literature-workshop" tabindex="-1">Atelier de lecture et d’écriture</h3><p>'+e(item[0])+'</p><p>'+e(item[1])+'</p><label>Passage et référence <textarea data-literature="source" rows="2"></textarea></label><label>Indices et interprétation <textarea data-literature="analysis" rows="4"></textarea></label><p>'+e(item[2])+'</p><label>Contre-lecture ou réécriture <textarea data-literature="transfer" rows="4"></textarea></label><details><summary>Critères de relecture</summary><p>Référence précise, indices observables, lien explicite avec l’interprétation, distinction entre fait et hypothèse, prise en compte d’une autre lecture. Ces critères ne constituent pas une note automatique.</p></details><p role="status"></p>';
+ root.querySelectorAll('textarea').forEach(f=>{const key='litterature:'+lesson.id+':atelier:'+f.dataset.literature;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[role=status]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
  v.querySelector('#lesson-reading')?.append(root);
 }
