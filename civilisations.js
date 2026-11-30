@@ -451,6 +451,11 @@ function bindHistoryMastery(view,key){
 
 function historyBridges(lesson){
  const links={
+ methodes:[['memoire','Comparer deux méthodes de révision'],['perception','Contrôler le contexte']],
+ perception:[['methodes','Construire un protocole'],['emotions','Distinguer signal et interprétation']],
+ memoire:[['methodes','Évaluer une comparaison expérimentale']],
+ emotions:[['perception','Examiner le rôle du contexte']],
+ sociale:[['methodes','Tester des explications concurrentes']],
  'intro-litterature':[['genres-litteraires','Comparer les conventions'],['odyssee','Étudier la transmission narrative']],
  'genres-litteraires':[['fable','Analyser une forme brève'],['tragedie','Étudier le dialogue dramatique']],
  'commentaire-litteraire':[['achebe','Argumenter sur le point de vue'],['heian','Contextualiser une lecture']],
@@ -532,7 +537,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
-      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'?historyBridges(lesson):''}
+      ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'?historyBridges(lesson):''}
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -565,7 +570,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"?historyMasteryPanel(lesson):""}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
@@ -613,6 +618,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='physique')bindPhysicsLab(v,lesson);
   if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);
+  if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1114,5 +1120,24 @@ function bindLiteratureWorkshop(v,lesson){
  const item=literatureWorkshopItems[lesson.id];if(!item)return;
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-literature-workshop" tabindex="-1">Atelier de lecture et d’écriture</h3><p>'+e(item[0])+'</p><p>'+e(item[1])+'</p><label>Passage et référence <textarea data-literature="source" rows="2"></textarea></label><label>Indices et interprétation <textarea data-literature="analysis" rows="4"></textarea></label><p>'+e(item[2])+'</p><label>Contre-lecture ou réécriture <textarea data-literature="transfer" rows="4"></textarea></label><details><summary>Critères de relecture</summary><p>Référence précise, indices observables, lien explicite avec l’interprétation, distinction entre fait et hypothèse, prise en compte d’une autre lecture. Ces critères ne constituent pas une note automatique.</p></details><p role="status"></p>';
  root.querySelectorAll('textarea').forEach(f=>{const key='litterature:'+lesson.id+':atelier:'+f.dataset.literature;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[role=status]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
+ v.querySelector('#lesson-reading')?.append(root);
+}
+
+const psychologyWorkshopItems={
+ methodes:['Données fictives : les étudiants fréquentant la bibliothèque obtiennent de meilleures notes.','Quel facteur pourrait expliquer les deux variables ?',['La motivation initiale','La couleur du tableau','La causalité est déjà prouvée'],0,'La motivation peut contribuer aux deux variables ; une association ne prouve pas un effet causal.'],
+ perception:['Le même symbole ambigu apparaît entre des lettres ou des nombres.','Que faut-il maintenir constant ?',['Le contexte','Le symbole central','La réponse'],1,'Modifier seulement le contexte permet une comparaison plus informative.'],
+ memoire:['Données fictives : rappel actif 7/12 ; relecture 5/12.','Quel est l’écart en points de pourcentage ?',['2','16,7 environ','40'],1,'(7−5)/12 × 100 ≈ 16,7 points. Un essai individuel ne suffit pas à généraliser.'],
+ emotions:['Une accélération cardiaque est observée avant une prise de parole.','Quelle conclusion est justifiée ?',['La personne a nécessairement peur','Plusieurs interprétations sont possibles','La personne est nécessairement enthousiaste'],1,'Le signal seul ne permet pas de déterminer une émotion.'],
+ sociale:['Données fictives : 60 % suivent un groupe en public, 30 % anonymement.','Quelle interprétation est prudente ?',['La pression normative est une hypothèse compatible','Le mécanisme est définitivement prouvé','Tous les participants mentent'],0,'Le contraste est compatible avec une pression normative, mais d’autres mécanismes restent possibles.']
+};
+function bindPsychologyWorkshop(v,lesson){
+ const item=psychologyWorkshopItems[lesson.id];if(!item)return;
+ const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-psychology-workshop" tabindex="-1">Laboratoire de psychologie</h3><p>'+e(item[0])+'</p><fieldset><legend>'+e(item[1])+'</legend>'+item[2].map((o,i)=>'<label><input type="radio" name="psy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-psy-check>Examiner le résultat</button><p role="status"></p><label>Hypothèse <textarea data-psy="hypothesis" rows="2"></textarea></label><label>Protocole et mesure <textarea data-psy="protocol" rows="3"></textarea></label><label>Limites et explications concurrentes <textarea data-psy="limits" rows="3"></textarea></label><p data-psy-save role="status"></p><p>Activité pédagogique, sans valeur diagnostique.</p>';
+ root.querySelector('[data-psy-check]').onclick=()=>{const c=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=c?(Number(c.value)===item[3]?'Réponse correcte. ':'À revoir. ')+item[4]:'Choisissez une réponse.';};
+ root.querySelectorAll('textarea').forEach(f=>{const key='psychologie:'+lesson.id+':atelier:'+f.dataset.psy;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-psy-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
+ if(lesson.id==='memoire'){
+ const sim=document.createElement('section');sim.innerHTML='<h4>Simulation : comparer deux résultats fictifs</h4><label>Rappel actif <input data-psy-a type="range" min="0" max="12" value="7"></label><label>Relecture <input data-psy-b type="range" min="0" max="12" value="5"></label><output data-psy-result></output><p>Écart descriptif uniquement, sans inférence causale.</p>';
+ const draw=()=>{const a=Number(sim.querySelector('[data-psy-a]').value),b=Number(sim.querySelector('[data-psy-b]').value);sim.querySelector('output').textContent=a+'/12 contre '+b+'/12 : '+((a-b)/12*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' points de pourcentage';};sim.oninput=draw;draw();root.append(sim);
+ }
  v.querySelector('#lesson-reading')?.append(root);
 }
