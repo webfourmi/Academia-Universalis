@@ -1153,7 +1153,7 @@ const psychologie = [
   {
     id: 'perception', title: 'Perception · Interpréter un signal en contexte',
     goal: 'Distinguer les indices sensoriels et l’effet du contexte, puis décrire un test qui sépare leurs contributions.',
-    prerequisite: 'Leçon Méthodes.',
+    prerequisite: 'Rappel facultatif : leçon Méthodes.',
     sections: [
       ['Deux niveaux d’analyse', 'La sensation commence par la détection d’un stimulus par les récepteurs. La perception concerne l’organisation et l’interprétation de ces informations. Reconnaître une forme floue mobilise à la fois ses traits et les catégories déjà connues. [1]'],
       ['Garder le signal constant', 'Imaginez une même forme ambiguë placée entre A et C, puis entre 12 et 14. Le voisinage favorise une lecture comme lettre ou comme nombre. La forme centrale reste fixe. Un changement de lecture renseigne sur l’effet du contexte dans ces conditions.'],
@@ -1171,7 +1171,7 @@ const psychologie = [
   {
     id: 'memoire', title: 'Mémoire · Apprendre en se testant',
     goal: 'Comparer rappel actif et relecture à l’aide d’un indicateur de rétention différée.',
-    prerequisite: 'Leçon Méthodes.',
+    prerequisite: 'Rappel facultatif : leçon Méthodes.',
     sections: [
       ['Distinguer les tâches', 'Reconnaître une réponse dans une liste donne des indices. La restituer sans le document demande une autre opération. Pour comparer deux méthodes de révision, gardez la même tâche finale et le même délai pour les deux conditions. [1]'],
       ['Lire un résultat expérimental', 'Karpicke et Roediger ont étudié l’apprentissage de mots et observé un avantage du rappel répété à un test différé dans les conditions de leur expérience. Leur résultat motive une pratique de révision, avec prudence sur sa généralisation à des tâches complexes comme une démonstration ou une interprétation littéraire. [1]'],
