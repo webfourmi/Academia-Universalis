@@ -431,6 +431,178 @@ const editorialTutorAnswers = {
     ]
   }
 };
+Object.assign(editorialTutorAnswers, {
+  "migrations-humaines": {
+    "Professeur": [
+      [
+        "Une carte de sites est-elle une carte de routes ?",
+        "Non : les points attestent des présences locales. Relier deux points suppose des preuves supplémentaires de continuité."
+      ],
+      [
+        "Comment comparer Ma et ka ?",
+        "1,80 Ma = 1 800 ka. Convertir avant de comparer évite une erreur de facteur mille."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Le carbone ancien peut-il fausser une datation ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Oui, il peut augmenter l’âge apparent des graines aquatiques ; confronter pollen terrestre et OSL permet de tester cette explication."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Le carbone ancien peut-il fausser une datation ?",
+        "Oui, il peut augmenter l’âge apparent des graines aquatiques ; confronter pollen terrestre et OSL permet de tester cette explication."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "mobilites": {
+    "Professeur": [
+      [
+        "Que signifie 57,1 % ?",
+        "Dans le jeu fictif, 8 dents sur 14 sont automnales. Ce résultat ne mesure ni la durée des séjours ni la proportion des animaux chassés."
+      ],
+      [
+        "Pourquoi séparer les couches ?",
+        "Leur regroupement efface la succession des événements et peut fabriquer une apparente occupation continue."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment départager deux scénarios ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Chercher des séries saisonnières répétées dans des contextes stratigraphiques distincts et contrôler le remaniement."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment départager deux scénarios ?",
+        "Chercher des séries saisonnières répétées dans des contextes stratigraphiques distincts et contrôler le remaniement."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "neolithiques": {
+    "Professeur": [
+      [
+        "Points ou pourcentage relatif ?",
+        "De 27 à 39 %, la différence est de 12 points ; rapportée à 27, elle vaut environ 44,4 %. Les deux expressions ne sont pas interchangeables."
+      ],
+      [
+        "Pourquoi deux indicateurs ?",
+        "La morphologie des épillets et la proportion de riz dans le dépôt répondent à deux questions différentes."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Peut-on reconstruire le régime alimentaire ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Pas directement à partir du nombre de restes : conservation, échantillonnage et traitement des déchets modifient le dépôt."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Peut-on reconstruire le régime alimentaire ?",
+        "Pas directement à partir du nombre de restes : conservation, échantillonnage et traitement des déchets modifient le dépôt."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "villages-neolithiques": {
+    "Professeur": [
+      [
+        "Comment calculer la durée d’une phase avant notre ère ?",
+        "Soustraire la borne récente de la borne ancienne : 7100 − 6700 = 400 ans."
+      ],
+      [
+        "Pourquoi l’indice de juvénilité n’est-il pas un recensement ?",
+        "Les sépultures représentent une sélection dépendant de la mortalité, des rites et de la conservation."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Que faut-il pour comparer deux habitats ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Expliciter les périodes, les types de traces et les biais avant de proposer une interprétation sociale."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Que faut-il pour comparer deux habitats ?",
+        "Expliciter les périodes, les types de traces et les biais avant de proposer une interprétation sociale."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  },
+  "methodes-archeologiques": {
+    "Professeur": [
+      [
+        "Un charbon ancien date-t-il le remplissage ?",
+        "Pas exactement : un charbon résiduel peut être antérieur à son redépôt."
+      ],
+      [
+        "Pourquoi conserver plusieurs plages calibrées ?",
+        "Une moyenne peut tomber dans un intervalle peu plausible. Les trois plages du cours totalisent 95 %."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Comment distinguer observation et hypothèse ?",
+        "Indice : distinguez les observations des conclusions autorisées."
+      ],
+      [
+        "Réponse commentée",
+        "Décrire d’abord la position des couches, puis proposer une chronologie et préciser les conditions qui pourraient la remettre en cause."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Comment distinguer observation et hypothèse ?",
+        "Décrire d’abord la position des couches, puis proposer une chronologie et préciser les conditions qui pourraient la remettre en cause."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Travail autonome",
+        "Reconstituez sans le cours les données de l’exercice, puis rédigez une conclusion et une limite. Vérifiez ensuite avec le corrigé et les références de la leçon."
+      ]
+    ]
+  }
+});
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
