@@ -1587,3 +1587,161 @@ for (const lesson of litterature) {
   lesson.flashcards.push(...guide.terms.map(([term,definition])=>['Que signifie « '+term.toLowerCase()+' » ?',definition]));
   lesson.revision = (lesson.revision ?? 1) + 1;
 }
+
+// Révision adaptative du cycle I : conserver les cartes et identifiants existants.
+const literatureCycleOneRevision = [
+  [
+    "intro-litterature",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Un conte transcrit perd ses pauses et les réponses du public. Que peut-on encore étudier ?",
+        "answer": "Les mots et leur organisation restent étudiables ; les pauses et interactions ne peuvent être reconstruites avec certitude. Identifier le contexte de collecte et distinguer texte et performance.",
+        "notionIds": [
+          "Oralité et transcription"
+        ],
+        "difficulty": "application",
+        "remediation": "Du récit au texte"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Pourquoi la fiction ne suffit-elle pas à définir la littérature ?",
+        "answer": "Un témoignage non fictif peut être littéraire ; inversement un exemple fictif dans un manuel ne constitue pas nécessairement une œuvre littéraire. Les usages, la forme et la réception comptent.",
+        "notionIds": [
+          "Oralité et transcription"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Du récit au texte"
+      }
+    ]
+  ],
+  [
+    "genres-litteraires",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Un récit chanté en vers raconte une bataille. Pourquoi plusieurs classements sont-ils possibles ?",
+        "answer": "Il est narratif par son organisation événementielle, poétique par sa forme versifiée et oral par son mode de transmission. Ces axes ne s’excluent pas.",
+        "notionIds": [
+          "Hybridité"
+        ],
+        "difficulty": "application",
+        "remediation": "Classer selon plusieurs axes"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Deux traditions utilisent des récits animaliers. Cela démontre-t-il une filiation ?",
+        "answer": "Non. Une ressemblance formelle motive une comparaison, mais une filiation exige des indices historiques de transmission.",
+        "notionIds": [
+          "Hybridité"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Classer selon plusieurs axes"
+      }
+    ]
+  ],
+  [
+    "odyssee",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Ulysse raconte aux Phéaciens un épisode passé. Distinguez deux moments et deux positions du personnage.",
+        "answer": "Le moment vécu précède le moment raconté. Ulysse acteur ignore encore certaines conséquences ; Ulysse narrateur connaît la suite. Cette différence ne démontre pas à elle seule un mensonge.",
+        "notionIds": [
+          "Niveaux narratifs"
+        ],
+        "difficulty": "application",
+        "remediation": "Atelier : chronologie et ordre du récit"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Que perd une réécriture limitée au voisin du Cyclope ?",
+        "answer": "Elle ne donne pas directement accès au stratagème intérieur à la grotte. Si le public ignore aussi le faux nom, l’écart de savoir qui produit l’ironie disparaît.",
+        "notionIds": [
+          "Niveaux narratifs"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Atelier : chronologie et ordre du récit"
+      }
+    ]
+  ],
+  [
+    "fable",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Que changerait le déplacement de la morale à la fin de la fable ?",
+        "answer": "La morale initiale oriente l’attente ; placée à la fin, elle pourrait fonctionner comme généralisation rétrospective. Comparer les effets sans prétendre connaître avec certitude la réaction de tous les lecteurs.",
+        "notionIds": [
+          "Forme et argumentation"
+        ],
+        "difficulty": "application",
+        "remediation": "Comparer sans confondre"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Pourquoi une réfutation exacte ne sauve-t-elle pas l’Agneau ?",
+        "answer": "Le Loup contrôle les accusations et l’issue. Il déplace les griefs plutôt que d’accepter la réfutation ; le pouvoir de décider est distinct de la validité argumentative.",
+        "notionIds": [
+          "Forme et argumentation"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Comparer sans confondre"
+      }
+    ]
+  ],
+  [
+    "japon-heian",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Inversez deux éléments d’une liste puis deux perceptions dans un récit. Quels effets comparer ?",
+        "answer": "Dans la liste, le rapprochement thématique peut subsister mais l’accent changer. Dans le récit, la succession des perceptions peut modifier l’attente. Ce contraste n’est pas une règle universelle.",
+        "notionIds": [
+          "Fragment et récit"
+        ],
+        "difficulty": "application",
+        "remediation": "Laboratoire : fragment et continuité"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Une illustration du Genji réalisée plusieurs siècles après le texte documente-t-elle directement Heian ?",
+        "answer": "Elle documente d’abord la réception et les conventions de son époque. Pour en tirer une information sur Heian, il faut la confronter à des sources contemporaines.",
+        "notionIds": [
+          "Fragment et récit"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Laboratoire : fragment et continuité"
+      }
+    ]
+  ],
+  [
+    "commentaire-litteraire",
+    [
+      {
+        "kind": "recall",
+        "prompt": "La maison attendait. Chaque soir, la lampe restait éteinte. Construisez une interprétation limitée.",
+        "answer": "La personnification et la répétition temporelle suggèrent une attente prolongée. La lampe éteinte peut évoquer une absence ; sa cause n’est pas établie.",
+        "notionIds": [
+          "Preuve et interprétation"
+        ],
+        "difficulty": "application",
+        "remediation": "Atelier guidé : construire un paragraphe"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Pourquoi nommer une personnification ne suffit-il pas à commenter ?",
+        "answer": "Il faut expliquer comment l’attribution d’une attitude humaine à la maison contribue à l’impression d’attente, puis relier cet effet à la thèse et signaler ses limites.",
+        "notionIds": [
+          "Preuve et interprétation"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Atelier guidé : construire un paragraphe"
+      }
+    ]
+  ]
+];
+for(const [id,questions] of literatureCycleOneRevision){
+ const lesson=litterature.find(l=>l.id===id);
+ if(lesson)lesson.revisionQuestions=[...(lesson.revisionQuestions||[]),...questions];
+}
