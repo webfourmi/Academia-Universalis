@@ -2887,10 +2887,132 @@ const literatureTutorAnswers = {
     ]
   }
 };
+const physicsCycleOneTutor={
+  "intro-physique": {
+    "Examinateur": [
+      [
+        "Pour L=0,64 m, calculer T.",
+        "T≈1,60 s pour g=9,81 m/s²."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Projet guidé",
+        "Comparer périodes mesurées à plusieurs longueurs et tracer T² en fonction de L."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Enquête documentaire et méthode",
+        "Rechercher les hypothèses du pendule simple et documenter les écarts à grande amplitude."
+      ]
+    ]
+  },
+  "mesures": {
+    "Examinateur": [
+      [
+        "Pour n=9 et s=0,3 cm, calculer uA.",
+        "0,1 cm ; les autres contributions restent à examiner."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Projet guidé",
+        "Construire un tableau des contributions à l’incertitude et justifier leur estimation."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Enquête documentaire et méthode",
+        "Consulter le guide JCGM 100 et distinguer évaluations de type A et B."
+      ]
+    ]
+  },
+  "maths-physicien": {
+    "Examinateur": [
+      [
+        "Pour x=3t² en SI, calculer v à 2 s.",
+        "v=6t=12 m/s."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Projet guidé",
+        "Comparer pente moyenne et tangente sur un graphique annoté."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Enquête documentaire et méthode",
+        "Vérifier la dimension du coefficient 3 et expliciter les unités."
+      ]
+    ]
+  },
+  "referentiels": {
+    "Examinateur": [
+      [
+        "Un repère avance à 4 m/s ; un mobile à 1 m/s dans le même sens. Calculer v′.",
+        "−3 m/s, axes parallèles."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Projet guidé",
+        "Décrire le même mouvement dans deux repères et comparer les graphiques."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Enquête documentaire et méthode",
+        "Examiner les hypothèses de la transformation galiléenne et ses limites."
+      ]
+    ]
+  },
+  "vitesse-acceleration": {
+    "Examinateur": [
+      [
+        "v=−3+2t : quand le mobile change-t-il de sens ?",
+        "À 1,5 s ; a=2 m/s²."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Projet guidé",
+        "Tracer x, v et a avec axes et unités cohérents."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Enquête documentaire et méthode",
+        "Comparer déplacement signé et intégrale de la rapidité."
+      ]
+    ]
+  },
+  "prevoir-mouvement": {
+    "Examinateur": [
+      [
+        "Observation 9,7 m, prédiction 10 m, tolérance 0,2 m : conclure.",
+        "Résidu −0,3 m ; hors tolérance, examiner les hypothèses."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Projet guidé",
+        "Séparer ajustement et validation, annoncer un seuil et documenter les résidus."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Enquête documentaire et méthode",
+        "Comparer deux modèles sur des données indépendantes et discuter leur domaine de validité."
+      ]
+    ]
+  }
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
- const result=[...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
+ const result=[...(physicsCycleOneTutor[lesson.id]?.[mode]||[]),...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
  if(mode==='Professeur'){
   sections.forEach(([heading,body])=>add(heading,body));
