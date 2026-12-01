@@ -208,3 +208,16 @@ const examContext=vm.createContext({});
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),examContext);
 for(const [raw,expected] of [['0',0],['20',20],['12,5',12.5],['12.5',12.5],['21',undefined],['-1',undefined],['',undefined],['abc',undefined]]) assert.equal(vm.runInContext('examGrade',examContext)(raw),expected);
 assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="histoire-cycle1-examen"&&p.rubric.length===4)',examContext));
+
+// Philosophie I : données, rendu des six laboratoires et examen.
+assert.ok(vm.runInContext('philosophie.every(l=>l.activity&&l.correction&&l.seminar&&l.sources.length)',sandbox));
+const philoContext=vm.createContext({e:x=>String(x??'')});
+const philoSource=fs.readFileSync('civilisations.js','utf8');
+vm.runInContext(philoSource.slice(philoSource.indexOf('function philosophyExperiment('),philoSource.indexOf('function cycleOneVisual(')),philoContext);
+for(const id of ['introduction-philosophie','socrate','confucius','conditions','aristote-raisonnement','doute-argumentation']){
+ const html=vm.runInContext('philosophyExperiment',philoContext)({id});
+ assert.ok(html.includes('data-philosophy-note="hypothese"')&&html.includes('data-philosophy-note="revision"'));
+ assert.ok(vm.runInContext('philosophyLab',philoContext)({id}).includes('Laboratoire du raisonnement'));
+}
+assert.equal(vm.runInContext('philosophyExperiment',philoContext)({id:'unknown'}),'');
+assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="philosophie-cycle1-examen"&&p.rubric.length===4)',examContext));

@@ -511,6 +511,43 @@ function bindHistoryBridges(view){
  view.querySelectorAll('[data-bridge-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.bridgeCourse,button.dataset.bridgeId));
 }
 
+function philosophyExperiment(lesson){
+ const scenarios=lesson.id==='conditions'?[
+ ['Alimentation inactive, interrupteur ouvert','Lampe éteinte : aucune condition nécessaire satisfaite.'],
+ ['Alimentation active, interrupteur ouvert','Lampe éteinte : alimentation seule insuffisante.'],
+ ['Alimentation inactive, interrupteur fermé','Lampe éteinte : interrupteur seul insuffisant.'],
+ ['Alimentation active, interrupteur fermé','Lampe allumée : les deux conditions réunies sont suffisantes dans ce modèle.']
+ ]:lesson.id==='aristote-raisonnement'?[
+ ['A = {1}, B = {2}, C = {1, 2}','A et B sont inclus dans C mais A ne l’est pas dans B : contre-modèle.'],
+ ['A = {1}, B = {1, 2}, C = {1, 2, 3}','A est inclus dans B et B dans C ; A est inclus dans C.'],
+ ['A = {1}, B = {1}, C = {1, 2}','Les deux prémisses et la conclusion peuvent être vraies sans que la forme générale soit valide.']
+ ]:({"introduction-philosophie":[["80 % des étudiants fréquentent la bibliothèque.","Énoncé descriptif : il faut vérifier le chiffre."],["La bibliothèque doit servir tous les étudiants.","Énoncé normatif : il faut justifier le principe."],["80 % la fréquentent, donc les autres services doivent disparaître.","Inférence incomplète : une prémisse normative manque."]],"socrate":[["Toute règle juste doit être suivie sans exception.","Engagement initial : préciser ce que signifie juste."],["Une règle juste peut être enfreinte dans une urgence.","Tension avec le premier engagement si les termes gardent le même sens."],["Une règle juste doit être suivie sauf conflit avec un devoir prioritaire.","Révision possible : il reste à justifier la priorité."]],"confucius":[["Temps de parole identique pour tous.","Règle initiale : préciser son objectif."],["Une personne utilise un dispositif de communication lent.","Cas inédit : une durée identique peut limiter sa participation."],["Accorder un temps adapté et vérifier la participation de tous.","Adaptation argumentée à tester sur d’autres cas."]],"doute-argumentation":[["Trois réussites après un changement de méthode.","Observation compatible avec plusieurs hypothèses."],["Les étudiants étaient déjà mieux préparés.","Explication concurrente : mesurer la préparation initiale."],["Comparer des groupes de préparation et de temps de travail similaires.","Contrôle partiel : des biais résiduels restent possibles."]]})[lesson.id];
+ if(!scenarios)return '';
+ const id='philosophy-experiment-'+lesson.id;
+ return '<section class="card"><h3>Expérimentation</h3><p>'+ (lesson.id==='conditions'?'Modèle idéalisé : la lampe fonctionne exactement si alimentation et interrupteur sont actifs.':lesson.id==='aristote-raisonnement'?'Testez la forme : A et B inclus dans C impliquent-ils A inclus dans B ?':({"introduction-philosophie":"Distinguez description, norme et inférence.","socrate":"Examinez les engagements successifs et leur compatibilité.","confucius":"Éprouvez une règle de discussion dans un cas inédit.","doute-argumentation":"Comparez observation, hypothèse concurrente et contrôle."})[lesson.id])+'</p><label for="'+id+'">Choisissez une configuration et prédisez le résultat.</label><select id="'+id+'" data-philosophy-experiment><option value="">Choisir…</option>'+scenarios.map(([label],i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+'</select><label for="'+id+'-prediction">Mon hypothèse et sa justification</label><textarea id="'+id+'-prediction" rows="4" data-philosophy-note="hypothese"></textarea><button type="button" data-philosophy-reveal>Afficher le retour explicatif</button><p role="status" aria-live="polite" data-philosophy-result></p><label for="'+id+'-revision">Mon raisonnement après correction</label><textarea id="'+id+'-revision" rows="4" data-philosophy-note="revision"></textarea><script type="application/json" data-philosophy-data>'+JSON.stringify(scenarios).replace(/</g,'\\u003c')+'</script></section>';
+}
+function bindPhilosophyExperiments(root){
+ root.querySelectorAll('[data-philosophy-reveal]').forEach(button=>{
+ const section=button.closest('section'), select=section.querySelector('[data-philosophy-experiment]'), result=section.querySelector('[data-philosophy-result]'), data=JSON.parse(section.querySelector('[data-philosophy-data]').textContent);
+ const lessonId=select.id.slice('philosophy-experiment-'.length);
+ section.querySelectorAll('[data-philosophy-note]').forEach(input=>{
+ const key='philosophie:'+lessonId+':laboratoire-'+input.dataset.philosophyNote;
+ input.value=S.notes[key]||'';
+ installSavedAnswer(input,key);
+ });
+ select.addEventListener('change',()=>{result.textContent='';});
+ button.addEventListener('click',()=>{result.textContent=select.value===''?'Choisissez une configuration.':data[Number(select.value)][1];});
+ });
+}
+function philosophyLab(lesson){
+ const items={"introduction-philosophie":["Une bibliothèque est fréquentée par 80 % des étudiants. Doit-elle supprimer les services destinés aux autres ?","Oui, la statistique suffit.","Non, il faut aussi justifier le principe normatif.","Une fréquence ne détermine pas à elle seule ce qui est juste."],"socrate":["Une personne affirme que toute règle juste doit être suivie, puis accepte une exception à une règle qu’elle juge juste. Que faire ?","Examiner la compatibilité des deux engagements.","Conclure que toute règle est injuste.","La tension invite à préciser les engagements, non à rejeter toutes les règles."],"confucius":["Une étudiante connaît une règle mais ne sait pas l’appliquer à un cas inédit.","Réciter encore la règle.","Comparer les cas et justifier une adaptation.","L’étude nourrit la réflexion et la réflexion éprouve l’application."],"conditions":["Dans un modèle où une lampe fonctionne exactement si alimentation et interrupteur sont actifs, l’alimentation seule est-elle suffisante ?","Non, les deux conditions sont requises.","Oui, elle garantit le fonctionnement.","Chaque condition est nécessaire ; leur conjonction est suffisante dans ce modèle moderne."],"aristote-raisonnement":["Tous les chats sont des animaux ; tous les mammifères sont des animaux ; donc tous les chats sont des mammifères. La forme est-elle valide ?","Oui, la conclusion est vraie.","Non, une catégorie commune ne garantit pas l’inclusion.","Une conclusion vraie ne garantit pas la validité. Deux sous-ensembles peuvent être disjoints."],"doute-argumentation":["Trois étudiants réussissent après un changement de méthode. Que peut-on conclure ?","La méthode mérite d’être étudiée parmi d’autres explications.","La méthode garantit toute réussite.","La succession temporelle et trois cas ne démontrent pas un effet causal universel."]};
+ const answers={"introduction-philosophie":1,"socrate":0,"confucius":1,"conditions":0,"aristote-raisonnement":1,"doute-argumentation":0};
+ const item=items[lesson.id];
+ if(!item)return '';
+ const right=answers[lesson.id];
+ return '<section class="card" aria-label="Laboratoire du raisonnement"><h3>Laboratoire du raisonnement</h3><p>'+e(item[0])+'</p>'+[1,2].map((n,i)=>'<details><summary>'+e(item[n])+'</summary><p><strong>'+(i===right?'Réponse correcte.':'Réponse à revoir.')+'</strong> '+e(item[3])+'</p></details>').join('')+'<p>Justifiez votre choix avant d’ouvrir le retour.</p></section>';
+}
+
 function cycleOneVisual(lesson){
  const wrap=(title,svg,caption)=>'<figure class="card"><h3>'+title+'</h3><svg viewBox="0 0 340 155" width="100%" role="img" aria-label="'+e(caption)+'">'+svg+'</svg><figcaption>'+caption+'</figcaption></figure>';
  if(lesson.id==='neolithiques'){
@@ -564,6 +601,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
       ${cycleOneVisual(lesson)}
+      ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
       ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
@@ -618,6 +656,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}
       ${index < lessons.length - 1 ? '<button id="history-next">Leçon suivante</button>' : ''}
     </nav>`;
+  bindPhilosophyExperiments(v);
   v.querySelectorAll('[data-jump]').forEach(button=>{
     button.onclick=()=>jumpToStudySection(button.dataset.jump);
   });

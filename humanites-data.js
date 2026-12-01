@@ -3,7 +3,7 @@ const philosophie = [
     "id": "introduction-philosophie",
     revisionQuestions: [{"kind":"recall","prompt":"Une bibliothèque est fréquentée par 80 % des habitants. Cette donnée suffit-elle à justifier une hausse de son budget ?","answer":"1. La fréquentation est une donnée descriptive.\n2. La hausse du budget est une conclusion normative.\n3. Il faut expliciter un principe, par exemple favoriser l’accès au savoir, et examiner les autres besoins et les coûts.\n4. Une fréquentation élevée peut soutenir une décision sous ces conditions, mais ne la démontre pas à elle seule.","notionIds":["Faits et normes","Justification normative"],"difficulty":"analysis","remediation":"Passer du fait à la norme"},{"kind":"recall","prompt":"L’absence de textes écrits suffit-elle à exclure une tradition de la philosophie ? Construisez une objection.","answer":"1. Identifier la prémisse implicite : toute philosophie devrait être écrite.\n2. Examiner un contre-exemple : les entretiens de Henry Odera Oruka documentent des réflexions critiques exprimées oralement.\n3. Conclure que l’absence d’écriture ne suffit pas à exclure une réflexion philosophique.\n4. Nuancer : la transcription, la traduction et les critères de sélection du chercheur doivent être examinés. Une tradition orale n’est pas automatiquement philosophique pour autant.","notionIds":["Traditions philosophiques","Argumentation critique"],"difficulty":"analysis","remediation":"Relire L’oralité est-elle un obstacle ? et Des traditions plurielles ; référence [3] du cours."}],
     "title": "Qu’est-ce que la philosophie ?",
-    "goal": "Distinguer cinq branches de la philosophie, reconstruire un argument et formuler une objection contextualisée.",
+    "goal": "Distinguer six branches de la philosophie, reconstruire un argument et formuler une objection contextualisée.",
     "prerequisite": "Rappel facultatif : Aucun.",
     "sections": [
       [
@@ -45,6 +45,14 @@ const philosophie = [
       [
         "Lire et comparer",
         "Lire d'abord la question à laquelle répond le texte, repérer la thèse, reconstruire les raisons, puis identifier une difficulté. Dans les deux dossiers [3,4], distinguer parole attribuée, contexte de transmission et interprétation. Une analogie entre entretiens et dialogue ne rend pas les traditions identiques."
+      ],
+      [
+        "De la question à la problématique",
+        "Une question demande une réponse ; une problématique explicite la difficulté qui rend plusieurs réponses défendables. Exemple fictif : faut-il donner à tous le même accès à une salle publique ? L’égalité de traitement favorise une règle commune ; l’égalité d’accès peut demander des aménagements différents. La difficulté consiste à justifier une différence de traitement sans arbitraire. On ne résout pas ce problème en répétant simplement le mot égalité."
+      ],
+      [
+        "Objection, réponse et révision",
+        "Une objection vise une prémisse, une inférence ou la portée d’une conclusion. Si une règle de priorité au besoin exclut durablement les autres habitants, on peut contester sa portée plutôt que nier la valeur du besoin. Une réponse possible limite la priorité dans le temps et prévoit un réexamen. Cette réponse reste à discuter : elle ne prouve pas que tout partage temporaire soit juste."
       ],
       [
         "Glossaire",
@@ -106,7 +114,7 @@ const philosophie = [
     ],
     "dossier": "Lire le passage 38a de Platon [4] et la section 1 de la notice sur Oruka [3]. Relever une question, une réponse et une limite de la transmission pour chaque document. Lecture complémentaire : OpenStax 1.1 [1]. Documents authentiques accessibles par liens ; traduction française intégrale non fournie.",
     "activity": "Atelier : une commune possède une seule salle libre. A affirme qu'elle doit être réservée aux habitants les plus nombreux. B soutient qu'elle doit accueillir ceux qui n'ont aucun autre lieu. 1. Formuler les deux principes. 2. Reconstruire l'argument B en deux prémisses. 3. Proposer un contre-exemple à A. 4. Indiquer une donnée empirique nécessaire. 5. Réviser son propre jugement.",
-    "correction": "A privilégie le nombre, B la priorité au besoin. P1 : à bénéfice comparable, une ressource publique rare devrait prioriser les personnes sans alternative. P2 : le groupe B n'a pas d'alternative, contrairement au groupe A. Conclusion : sous ces conditions, B est prioritaire. Contre-exemple à A : une majorité dispose déjà de plusieurs salles tandis qu'une minorité n'en a aucune. Vérifier les alternatives, les effectifs et les usages. La conclusion reste conditionnelle ; on peut proposer un partage du temps.",
+    "correction": "A privilégie le nombre, B la priorité au besoin. P1 : à bénéfice comparable, une ressource publique rare devrait prioriser les personnes sans alternative. P2 : le groupe B n'a pas d'alternative, contrairement au groupe A. Conclusion : sous ces conditions, B est prioritaire. Contre-exemple à A : une majorité dispose déjà de plusieurs salles tandis qu'une minorité n'en a aucune. Vérifier les alternatives, les effectifs et les usages. La conclusion reste conditionnelle ; on peut proposer un partage du temps. Méthode de correction : distinguer d’abord les faits à vérifier des principes normatifs ; écrire ensuite les prémisses et la conclusion ; tester la règle majoritaire par un contre-exemple ; enfin comparer la priorité temporaire et le partage du temps selon leurs effets et leur justification. Une autre conclusion est recevable si elle explicite ses principes et répond aux objections.",
     "quiz": [
       "Un argument valide garantit-il une conclusion vraie ?",
       [
@@ -304,6 +312,7 @@ const philosophie = [
   },
   {
     "id": "socrate",
+    revisionQuestions: [{"kind":"recall","prompt":"Trois engagements sont incompatibles. Peut-on en déduire que le premier est faux ?","answer":"Non. Au moins un engagement doit être révisé. Pour rejeter le premier, il faut justifier les autres indépendamment ou établir un contre-exemple accepté. La réfutation d’un ensemble ne démontre pas à elle seule une thèse de remplacement.","notionIds":["Élenchos","Contradiction"],"difficulty":"analysis","remediation":"Portée et limites de la réfutation"},{"kind":"recall","prompt":"Dans l’Euthyphron, pourquoi distinguer les deux directions de l’explication ?","answer":"Une propriété commune et ce qui explique cette propriété ne sont pas nécessairement identiques. Il faut distinguer l’hypothèse selon laquelle la piété explique l’amour des dieux de celle selon laquelle leur amour rend l’acte pieux. La comparaison teste une définition, sans établir à elle seule une définition de remplacement.","notionIds":["Définition","Priorité explicative"],"difficulty":"analysis","remediation":"Contexte et méthode"}],
     "title": "Socrate · Examiner une conviction",
     "goal": "Situer le procès de Socrate, reconstruire le refus du silence dans l’Apologie et éprouver une définition par un questionnement suivi.",
     "prerequisite": "Rappel facultatif : Avoir distingué prémisse, conclusion et objection dans « Qu’est-ce que la philosophie ? ». Socle (30–45 min) : lire les quatre premières sections et faire l’atelier. Universitaire (1 h 30–2 h) : lire le dossier, travailler l’Euthyphron et préparer le séminaire. Recherche (3–5 h) : prolonger l’enquête proposée en fin de cours.",
@@ -331,6 +340,10 @@ const philosophie = [
       [
         "Dialogue fictif",
         "Scène fictive. Lina : « Une décision est juste dès qu’elle est votée par la majorité. » Malik : « Même si elle interdit à un seul groupe d’utiliser la bibliothèque pour un motif arbitraire ? » Lina : « Ce cas serait injuste. » Malik : « Quelle proposition veux-tu réviser ? » Lina : « Je garde le vote, mais j’ajoute que les mêmes droits doivent être garantis à tous. » Malik : « Et une priorité temporaire pour les personnes qui n’ont aucun autre accès ? » Lina : « Il faut que je distingue mêmes droits et règles d’accès identiques. » Le premier cas révèle une incompatibilité, la révision la résout et le second ouvre une difficulté nouvelle. Reformulez la position de Lina à chaque étape."
+      ],
+      [
+        "Atelier de réfutation : que faut-il réviser ?",
+        "Cas fictif : A affirme que toute règle adoptée collectivement est juste. A accepte aussi qu’une règle excluant arbitrairement une personne est injuste et reconnaît qu’une telle règle peut être adoptée collectivement. Ces trois engagements sont incompatibles. On peut réviser la généralisation initiale, contester le jugement sur l’exclusion ou discuter les faits du cas. La contradiction seule ne désigne pas la proposition à abandonner : il faut comparer les raisons de conserver chacune."
       ],
       [
         "Glossaire",
@@ -376,7 +389,7 @@ const philosophie = [
     ],
     "dossier": "Apologie 37e–38a [1] : relevez les deux motifs du refus du silence. Reformulez-les séparément, puis expliquez pourquoi seul le second apparaît dans la reconstruction du cours. Euthyphron 9e–11b [3] : dessinez deux flèches représentant les explications rivales. Repère pour vous corriger : dans l’une, la piété explique que les dieux aiment l’acte. Dans l’autre, leur amour explique que l’acte soit pieux.",
     "activity": "Reprenez le dialogue fictif sur la bibliothèque. Écrivez la proposition initiale de Lina, le jugement qu’elle porte sur le premier cas et la contradiction qui en résulte. Proposez une formulation révisée et mettez-la à l’épreuve du cas de priorité temporaire. Enfin, relisez P2 de l’Apologie et formulez une objection qui vise cette seule prémisse.",
-    "correction": "Pour la bibliothèque, Lina dit d’abord que tout vote majoritaire suffit à rendre une décision juste et admet ensuite qu’une exclusion arbitraire reste injuste même si elle est votée. Elle peut réviser sa thèse en exigeant une justification publique des différences de traitement. La priorité temporaire peut rester compatible avec cette exigence si elle répond à un obstacle réel et cesse lorsque cet obstacle disparaît. Dans l’Apologie, l’écriture pourrait prolonger une forme d’examen et vise donc P2. Pour répondre, précisez quel examen dépend de l’échange oral et pourquoi.",
+    "correction": "Pour la bibliothèque, Lina dit d’abord que tout vote majoritaire suffit à rendre une décision juste et admet ensuite qu’une exclusion arbitraire reste injuste même si elle est votée. Elle peut réviser sa thèse en exigeant une justification publique des différences de traitement. La priorité temporaire peut rester compatible avec cette exigence si elle répond à un obstacle réel et cesse lorsque cet obstacle disparaît. Dans l’Apologie, l’écriture pourrait prolonger une forme d’examen et vise donc P2. Pour répondre, précisez quel examen dépend de l’échange oral et pourquoi. Étape 1 : noter la règle universelle de Lina. Étape 2 : montrer que le cas accepté satisfait la condition du vote mais contredit la conclusion de justice. Étape 3 : proposer une condition supplémentaire, par exemple la justification non arbitraire. Étape 4 : tester cette condition sur la priorité temporaire. Étape 5 : reconnaître que la nouvelle règle n’est pas démontrée par ces seuls exemples. Une réponse différente est recevable si elle résout explicitement la contradiction.",
     "quiz": [
       "Quelle objection vise le lien entre examen et parole publique ?",
       [
@@ -528,6 +541,7 @@ const philosophie = [
   },
   {
     "id": "confucius",
+    revisionQuestions: [{"kind":"recall","prompt":"Une étudiante récite une règle mais ne sait pas l’appliquer à un cas inédit. Quel exercice proposer et pourquoi ?","answer":"Identifier le but de la règle, comparer un cas habituel et un cas inédit, puis justifier une adaptation. La réflexion éprouve les conditions d’application de ce qui a été appris.","notionIds":["Étude et réflexion","Transfert"],"difficulty":"analysis","remediation":"Mettre la règle à l’épreuve"},{"kind":"recall","prompt":"Pourquoi comparer les traductions des Entretiens 2.15 sans les traiter comme des textes identiques ?","answer":"Les choix lexicaux peuvent modifier la portée des conséquences attribuées à l’étude ou à la réflexion isolées. Comparer les termes, le parallélisme et les interprétations, puis distinguer ce que le passage dit de ce que le lecteur en infère.","notionIds":["Étude et réflexion","Interprétation"],"difficulty":"analysis","remediation":"Lecture ligne à ligne"}],
     "title": "Confucius · Apprendre et réfléchir",
     "goal": "Distinguer deux manières d’échouer à apprendre et définir une pratique qui les corrige.",
     "prerequisite": "Rappel facultatif : Savoir distinguer une proposition et les raisons qui la soutiennent. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -577,6 +591,10 @@ const philosophie = [
         "Dans l’Apologie, l’examen soutient un choix de conduite dans une situation de procès. Dans les Entretiens, étude et réflexion façonnent progressivement le jugement. On peut comparer leurs manières de corriger une conviction en distinguant le cadre judiciaire, l’apprentissage et le rôle des traditions reçues. Pour le parcours recherche, rédigez une page qui défend une ressemblance limitée et une différence décisive. [1, 2, 3]"
       ],
       [
+        "Apprendre, appliquer, réviser",
+        "Exercice de transfert fictif : un étudiant sait définir un argument valide mais accepte une conclusion parce qu’elle lui paraît vraie. Il doit construire un exemple où la conclusion est vraie malgré une inférence invalide, puis expliquer pourquoi sa règle initiale ne suffit pas. Un autre étudiant invente une définition sans consulter les exemples du cours : il doit la confronter à deux cas documentés. Cette boucle étude, application, réflexion et révision est une transposition pédagogique contemporaine du problème étudié, non une méthode attribuée historiquement à Confucius."
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -604,7 +622,7 @@ const philosophie = [
     ],
     "dossier": "Entretiens 2.15 [3] : comparez les formulations et associez chaque conséquence à l’activité laissée de côté. Vérifiez votre lecture avec la section sur la formation personnelle de la notice [1].",
     "activity": "Une étudiante mémorise les règles du débat. Un autre invente ses propres règles sans examiner de débat réel. Proposez une tâche qui aiderait chacun.",
-    "correction": "À la première, proposer d’analyser un débat où deux règles semblent entrer en conflit et de justifier sa priorité. Au second, demander d’annoter un échange et de distinguer précisément les exemples que ses règles expliquent de ceux qui les contredisent.",
+    "correction": "À la première, proposer d’analyser un débat où deux règles semblent entrer en conflit et de justifier sa priorité. Au second, demander d’annoter un échange et de distinguer précisément les exemples que ses règles expliquent de ceux qui les contredisent. Étape 1 : identifier le déséquilibre de chaque étudiant. Étape 2 : choisir un cas inédit pour la première et un échange documenté pour le second. Étape 3 : expliciter le but de la règle et ses conditions d’application. Étape 4 : proposer une adaptation et la tester sur un contre-exemple. Étape 5 : expliquer ce qui a changé dans le jugement. La réussite ne se mesure pas à la seule récitation ni à la nouveauté de l’opinion, mais à la justification de la révision.",
     "quiz": [
       "Quelle tâche associe apprentissage et réflexion ?",
       [
@@ -724,6 +742,7 @@ const philosophie = [
   },
   {
     "id": "conditions",
+    revisionQuestions: [{"kind":"recall","prompt":"Dans un modèle où une lampe fonctionne exactement si alimentation et interrupteur sont actifs, quelles conditions sont nécessaires ou suffisantes ?","answer":"Chacune est nécessaire, aucune n’est suffisante seule. Leur conjonction est suffisante dans le modèle. Une panne réelle oblige à revoir les hypothèses.","notionIds":["Condition nécessaire","Condition suffisante"],"difficulty":"analysis","remediation":"Laboratoire : nécessité et suffisance"},{"kind":"recall","prompt":"Pourquoi une analogie avec une rumeur ne constitue-t-elle pas une explication complète de SN 12.15 ?","answer":"Elle illustre seulement une dépendance et une variation de conditions. Le discours transmis porte aussi sur la vue juste et la cessation de la souffrance, dans une tradition de pratique. Il faut distinguer l’analogie moderne du texte et de son interprétation.","notionIds":["Production conditionnée","Interprétation"],"difficulty":"analysis","remediation":"Pourquoi étudier les conditions de la souffrance ?"}],
     "title": "Philosophie bouddhique ancienne · Penser les conditions",
     "goal": "Distinguer une hypothèse de dépendance d’une opposition absolue et produire un exemple argumenté.",
     "prerequisite": "Rappel facultatif : Savoir formuler une objection qui vise une proposition précise. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -773,6 +792,14 @@ const philosophie = [
         "Socrate motive une conduite, les Entretiens mettent en relation deux pratiques d’apprentissage, et SN 12.15 relie la vue juste à la compréhension des conditions. Comparez la fonction du raisonnement dans chaque passage en citant un détail précis. Pour le parcours recherche, discutez ce que perd l’analogie de la rumeur lorsqu’on l’emploie pour éclairer un texte orienté vers la cessation de la souffrance. [1, 2, 3, 4]"
       ],
       [
+        "Laboratoire : nécessité et suffisance",
+        "Modèle fictif : une lampe fonctionne exactement lorsque son alimentation et son interrupteur sont actifs. Chaque condition est nécessaire, aucune n’est suffisante seule, et leur conjonction est suffisante dans ce modèle idéalisé. Dans la réalité, une ampoule défectueuse constitue une condition supplémentaire. Une condition contributive favorise un résultat sans devoir être indispensable ni le garantir. Ces distinctions modernes servent à éprouver nos exemples, non à formaliser le discours canonique."
+      ],
+      [
+        "Pourquoi étudier les conditions de la souffrance ?",
+        "La présentation philosophique de Mark Siderits relie l’origine de la souffrance, sa cessation et les pratiques destinées à cette cessation. Elle souligne aussi les difficultés de transmission des enseignements anciens. La lecture proposée ici distingue le texte transmis, son interprétation philosophique et nos modèles pédagogiques contemporains. [4]"
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -800,7 +827,7 @@ const philosophie = [
     ],
     "dossier": "Lisez les premières sections de SN 12.15 [1]. Délimitez le passage sur les deux positions générales, puis celui qui les suit. Demandez-vous pourquoi cette succession importe.",
     "activity": "En 150 mots, explicitez une dépendance dans un cas de votre choix. Proposez un contrefactuel, puis précisez ce que cet exemple permet de comprendre du déplacement opéré par le texte.",
-    "correction": "Une rumeur est facilitée par un récit ambigu et répétée lorsque personne ne peut vérifier son origine. Si l’on publie un document qui identifie la source, certaines répétitions peuvent cesser. L’exemple déplace une opposition du type « la rumeur est partout ou nulle part » vers les conditions d’apparition et de cessation. Sa portée reste celle d’une analogie.",
+    "correction": "Une rumeur est facilitée par un récit ambigu et répétée lorsque personne ne peut vérifier son origine. Si l’on publie un document qui identifie la source, certaines répétitions peuvent cesser. L’exemple déplace une opposition du type « la rumeur est partout ou nulle part » vers les conditions d’apparition et de cessation. Sa portée reste celle d’une analogie. Étape 1 : définir le phénomène observé, par exemple la répétition du récit. Étape 2 : formuler une condition contributive sans la déclarer nécessaire. Étape 3 : proposer une variation, ici rendre la source vérifiable. Étape 4 : comparer la prédiction à une possibilité concurrente : la rumeur peut persister malgré la clarification. Étape 5 : expliquer que cet exercice illustre une démarche conditionnelle mais ne traduit ni ne démontre la doctrine bouddhique.",
     "quiz": [
       "Quel énoncé précise une dépendance ?",
       [
@@ -927,6 +954,7 @@ const philosophie = [
   },
   {
     "id": "aristote-raisonnement",
+    revisionQuestions: [{"kind":"recall","prompt":"Construisez un contre-modèle à l’inférence A inclus dans C, B inclus dans C, donc A inclus dans B.","answer":"A={1}, B={2}, C={1,2}. Les deux prémisses sont vraies mais 1 appartient à A et pas à B : la conclusion est fausse. La forme est invalide.","notionIds":["Validité","Contre-modèle"],"difficulty":"analysis","remediation":"Laboratoire des contre-modèles"},{"kind":"recall","prompt":"Pourquoi une déduction valide aux prémisses vraies ne suffit-elle pas à constituer une démonstration au sens des Seconds Analytiques I.2 ?","answer":"La validité et la vérité ne suffisent pas : Aristote exige notamment des prémisses premières, immédiates et explicatives, antérieures à la conclusion. La démonstration vise un savoir du pourquoi, pas seulement du fait.","notionIds":["Démonstration","Validité"],"difficulty":"analysis","remediation":"Trois niveaux de justification"}],
     "title": "Aristote · Raisonner et démontrer",
     "goal": "Tester un syllogisme et distinguer validité et démonstration.",
     "prerequisite": "Rappel facultatif : Leçons 1 à 4. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -972,6 +1000,14 @@ const philosophie = [
         "À partir d’un exemple scientifique de votre choix, comparez un indice qui permet de repérer un phénomène et le mécanisme qui l’explique. Donnez deux raisons de préférer une explication, puis indiquez une hypothèse concurrente à tester. La comparaison transpose une question d’Aristote dans une enquête actuelle dont les méthodes et les critères peuvent différer."
       ],
       [
+        "Laboratoire des contre-modèles",
+        "Dans un modèle ensembliste moderne, A = {1}, B = {2}, C = {1, 2}. Chaque élément de A et de B appartient à C, mais 1 n’appartient pas à B : A n’est donc pas inclus dans B. Ce contre-modèle invalide l’inférence. En revanche, si A est inclus dans B et B dans C, tout élément de A appartient à C. Cette représentation moderne ne reproduit pas exactement la logique historique d’Aristote. [1]"
+      ],
+      [
+        "Trois niveaux de justification",
+        "Une déduction valide garantit la conclusion si ses prémisses sont vraies. Un argument déductif solide ajoute la vérité effective des prémisses. Dans les Seconds Analytiques I.2, la démonstration exige en outre des principes premiers et immédiats, antérieurs et mieux connus au sens précisé par Aristote, qui rendent compte de la conclusion. Cette conception du savoir scientifique ne se confond pas avec les méthodes expérimentales contemporaines. Dans son vocabulaire, une déduction (sullogismos) est nécessairement valide ; l’expression moderne syllogisme invalide désigne une tentative de déduction qui échoue. [1, 3]"
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -994,8 +1030,8 @@ const philosophie = [
       ]
     ],
     "dossier": "Lisez Seconds Analytiques I.2 [3], puis la section sur la démonstration dans la notice [1]. Repérez une différence entre une déduction valide et une démonstration scientifique. Vérifiez pourquoi la vérité des prémisses ne garantit pas à elle seule leur rôle explicatif.",
-    "activity": "Construire un syllogisme valide sur les arbres puis un syllogisme invalide ayant deux prémisses vraies. Identifier le terme moyen.",
-    "correction": "Tous les chênes sont des arbres ; tous les arbres sont des plantes ; donc tous les chênes sont des plantes. Terme moyen : arbres. Tous les chênes sont des arbres et tous les pins sont des arbres ne permet pas de conclure que tous les pins sont des chênes.",
+    "activity": "Construire un syllogisme valide sur les arbres puis une tentative de syllogisme invalide ayant deux prémisses vraies. Identifier le terme moyen. Construire un contre-modèle ensembliste de la seconde forme.",
+    "correction": "Tous les chênes sont des arbres ; tous les arbres sont des plantes ; donc tous les chênes sont des plantes. Terme moyen : arbres. Les deux prémisses « tous les chênes sont des arbres » et « tous les pins sont des arbres » ne permettent pas de conclure que tous les pins sont des chênes. Étape 1 : isoler le terme moyen, arbres. Étape 2 : traduire les prémisses en inclusions. Étape 3 : constater que deux sous-ensembles d’un même ensemble peuvent être disjoints. Étape 4 : construire A = {1}, B = {2}, C = {1, 2}, qui satisfait les prémisses mais pas la conclusion. Étape 5 : distinguer ce test formel de la vérification des faits et de l’explication scientifique.",
     "quiz": [
       "Deux catégories incluses dans une troisième sont-elles identiques ?",
       [
@@ -1117,6 +1153,7 @@ const philosophie = [
   },
   {
     "id": "doute-argumentation",
+    revisionQuestions: [{"kind":"recall","prompt":"Trois étudiants réussissent après un changement de méthode. Distinguez observation, hypothèse et recommandation.","answer":"Observation : trois réussites après le changement. Hypothèse : la méthode a contribué aux réussites, parmi d’autres explications possibles. Recommandation : envisager un essai et mesurer ses effets sans promettre une réussite universelle. La succession temporelle ne suffit pas à établir la causalité.","notionIds":["Induction","Abduction","Causalité"],"difficulty":"analysis","remediation":"Laboratoire : trois inférences, un même problème"},{"kind":"recall","prompt":"Une objection convaincante impose-t-elle toujours d’abandonner entièrement une thèse ?","answer":"Non. Identifier ce que vise l’objection, puis choisir entre renforcer les raisons, restreindre la portée, suspendre le jugement ou abandonner la thèse. Justifier ce choix selon la force de l’objection.","notionIds":["Objection","Révision du jugement"],"difficulty":"analysis","remediation":"Réviser sans caricaturer"}],
     "title": "Douter, argumenter et construire son jugement",
     "goal": "Comparer des arguments, évaluer leur force et rédiger une objection.",
     "prerequisite": "Rappel facultatif : Leçons 1 à 5. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -1162,6 +1199,14 @@ const philosophie = [
         "Rédigez la thèse en une phrase. Numérotez deux prémisses et indiquez pour chacune si elle est empirique ou normative. Choisissez deux textes du cycle et donnez le passage précis qui aide à examiner l’inférence. Écrivez l’objection en des termes qu’un contradicteur pourrait accepter, puis indiquez exactement ce qu’elle vous conduit à maintenir, affaiblir ou réviser."
       ],
       [
+        "Laboratoire : trois inférences, un même problème",
+        "Cas fictif : trois étudiants ont réussi après avoir changé de méthode. Déduction : si une règle garantit la réussite et si un étudiant satisfait ses conditions, alors il réussit ; il reste à établir la règle. Induction : les réussites observées peuvent soutenir une généralisation prudente, mais trois cas ne suffisent pas à établir une garantie. Abduction : la méthode est une explication possible, à comparer avec la préparation initiale, le temps de travail et le soutien reçu. Ces démarches n’offrent pas le même degré de garantie."
+      ],
+      [
+        "Réviser sans caricaturer",
+        "Reformulez une objection dans des termes que son auteur pourrait accepter. Identifiez ensuite si elle conteste un fait, un principe, une inférence ou la portée de la conclusion. Une réponse peut maintenir la thèse avec de meilleures raisons, restreindre sa portée, suspendre le jugement ou abandonner la thèse. Le choix dépend de la force de l’objection, non du désir de gagner le débat."
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -1197,7 +1242,7 @@ const philosophie = [
     ],
     "dossier": "Lire [2] et [3]. Classer deux exemples de raisonnement et expliquer pourquoi l'erreur ne dépend pas seulement de la vérité de la conclusion.",
     "activity": "Une personne affirme que trois élèves ayant utilisé une méthode ont réussi, donc cette méthode garantit la réussite de tous. Identifier l'inférence, une erreur et deux explications concurrentes. Proposer une conclusion prudente.",
-    "correction": "Généralisation inductive hâtive. Les élèves pouvaient être déjà préparés ou bénéficier d'un soutien supplémentaire. Conclusion : ces trois réussites sont compatibles avec une efficacité de la méthode mais ne la démontrent pas. Comparer des groupes et documenter les conditions.",
+    "correction": "Généralisation inductive hâtive. Les élèves pouvaient être déjà préparés ou bénéficier d'un soutien supplémentaire. Conclusion : ces trois réussites sont compatibles avec une efficacité de la méthode mais ne la démontrent pas. Comparer des groupes et documenter les conditions. Étape 1 : séparer les trois réussites observées de la garantie universelle affirmée. Étape 2 : identifier une généralisation inductive insuffisamment étayée. Étape 3 : proposer des explications concurrentes, par exemple la préparation et le soutien. Étape 4 : rechercher des groupes comparables, documenter les échecs et les conditions initiales ; une comparaison observationnelle peut conserver des biais. Étape 5 : reformuler la conclusion : la méthode mérite éventuellement un essai, mais son efficacité et sa généralisation restent à établir.",
     "quiz": [
       "Une objection solide doit-elle attaquer la personne ?",
       [
