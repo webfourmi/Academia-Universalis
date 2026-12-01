@@ -1381,3 +1381,55 @@ const physicsCycleOnePracticals=[
   ]
 ];
 for(const [id,task,solution] of physicsCycleOnePracticals){const l=physique.find(x=>x.id===id);if(l){l.activity+='\n\nTravail pratique complémentaire : '+task;l.correction+='\n\nCorrigé du travail pratique : '+solution;}}
+
+const physicsCycleOneTransfer=[
+  [
+    "intro-physique",
+    "Modèle et test",
+    "Un pendule de 0,36 m est remplacé par un pendule de 0,81 m. Quel rapport des périodes prévoir ?",
+    "T₂/T₁=√(0,81/0,36)=1,5. La période augmente de 50 %, à g constant et petite amplitude.",
+    "Une mesure contredit cette prédiction. Faut-il rejeter immédiatement le modèle ?",
+    "Non. Vérifier longueur effective, amplitude, chronométrage et incertitudes ; répéter puis examiner les limites du modèle."
+  ],
+  [
+    "mesures",
+    "Incertitude de la moyenne",
+    "Quatre mesures indépendantes ont un écart-type de 0,4 cm. Calculer uA.",
+    "uA=s/√n=0,4/2=0,2 cm. Cela ne couvre pas toutes les contributions.",
+    "Un instrument ajoute systématiquement 0,5 cm. Répéter cent fois élimine-t-il ce biais ?",
+    "Non. La répétition réduit la contribution aléatoire à la moyenne, pas un décalage commun. Examiner l’étalonnage."
+  ],
+  [
+    "maths-physicien",
+    "Dimensions et vecteurs",
+    "Un vecteur vitesse a pour composantes −6 et 8 m/s. Calculer sa norme.",
+    "√(36+64)=10 m/s. La norme est positive, même si une composante est négative.",
+    "Pourquoi x=v+t est-il dimensionnellement incorrect ?",
+    "Une vitesse et une durée ne peuvent être additionnées pour donner une longueur. Le produit vt a la dimension d’une longueur."
+  ],
+  [
+    "referentiels",
+    "Transformation galiléenne",
+    "Dans A, v=−2 m/s ; B avance à +4 m/s. Calculer v′.",
+    "v′=v−U=−6 m/s. Les axes sont parallèles et les vitesses classiques.",
+    "Pourquoi l’accélération est-elle identique dans deux référentiels en translation uniforme ?",
+    "En dérivant v′=v−U, on obtient a′=a car U est constante. Cela ne vaut pas pour un repère accéléré."
+  ],
+  [
+    "vitesse-acceleration",
+    "Dériver et interpréter",
+    "v(t)=4−2t en SI. Quand la rapidité est-elle minimale ?",
+    "À t=2 s, v=0 et |v|=0. L’accélération reste −2 m/s².",
+    "Une vitesse négative et une accélération négative signifient-elles un ralentissement ?",
+    "Non. Leur même signe implique une augmentation de |v| tant que v reste négative."
+  ],
+  [
+    "prevoir-mouvement",
+    "Validation hors ajustement",
+    "Une prédiction vaut 12,4 m et une mesure 12,0 m. Calculer le résidu.",
+    "Résidu observation moins prédiction =−0,4 m. Sa valeur absolue est 0,4 m.",
+    "Pourquoi réserver des données indépendantes pour tester un modèle ?",
+    "Un modèle peut reproduire ses données d’ajustement sans bien prédire de nouvelles observations. Un test indépendant évalue cette capacité, dans le domaine étudié."
+  ]
+];
+for(const [id,notion,p1,a1,p2,a2] of physicsCycleOneTransfer){const l=physique.find(x=>x.id===id);if(l){l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:p1,answer:a1,notionIds:[notion],difficulty:'application',remediation:'Relire '+notion},{kind:'recall',prompt:p2,answer:a2,notionIds:[notion],difficulty:'analysis',remediation:'Relire '+notion}];}}
