@@ -1134,7 +1134,8 @@ const physique = [
 
 const psychologie = [
   {
-    id: 'methodes', campusSpaces: ["Cabinet de recherche"], title: 'Méthodes · D’une association à un test causal',
+    id: 'methodes',
+    revisionQuestions: [{"kind":"recall","prompt":"Une association entre bruit et baisse de l’attention prouve-t-elle un effet causal ? Proposez un test.","answer":"1. Non : la fatigue peut être associée à la fois au bruit et à la performance.\n2. Répartir aléatoirement les volontaires entre bruit et silence.\n3. Maintenir durée, consignes et difficulté identiques ; compter les cibles correctement repérées.\n4. Comparer les résultats et leur incertitude. Une différence soutient un effet dans ces conditions, sans garantir sa généralisation à toute forme d’attention.","notionIds":["Corrélation et causalité"],"difficulty":"analysis","remediation":"Relire Lire une association et Construire le test ; OpenStax Psychology 2e, §2.3."}], campusSpaces: ["Cabinet de recherche"], title: 'Méthodes · D’une association à un test causal',
     goal: 'Proposer une explication concurrente à une corrélation et concevoir une expérience simple.',
     prerequisite: 'Aucun.',
     sections: [
