@@ -216,3 +216,53 @@ for (const [id, task, correction] of economicsCycleOneSeminars) {
   const rubric = correction.slice(10, correction.indexOf(').') + 1).split(', ');
   lesson.assessmentGuide = {...lesson.assessmentGuide, rubric, answer: correction};
 }
+
+const mandarinCycleOneCases = [
+  [
+    "tons",
+    "Lire un ton lexical",
+    "Associer mā, má, mǎ et mà aux tons 1 à 4. Dans nǐ hǎo, distinguer la notation usuelle et la réalisation du premier ton dans la séquence.",
+    "1. mā = 1, má = 2, mǎ = 3, mà = 4. 2. La graphie usuelle nǐ hǎo conserve les tons lexicaux 3 + 3. 3. Devant un troisième ton, le premier se réalise typiquement avec une montée proche d’un deuxième ton. 4. Le pinyin donne une convention de transcription. Pour juger la réalisation, comparer des enregistrements de différents locuteurs.",
+    "Sandhi tonal : changement de la réalisation tonale selon l’environnement."
+  ],
+  [
+    "saluer",
+    "Se présenter en trois répliques",
+    "Produire un dialogue comportant une salutation, une présentation avec 我叫 et une question sur le nom. Ajouter le pinyin et la traduction.",
+    "Exemple : A 你好！我叫李明。你叫什么名字？ Nǐ hǎo! Wǒ jiào Lǐ Míng. Nǐ jiào shénme míngzi? Bonjour, je m’appelle Li Ming. Comment t’appelles-tu ? B 我叫王丽。 Wǒ jiào Wáng Lì. Je m’appelle Wang Li. Vérifier les accents, les syllabes neutres de shénme et míngzi et l’ordre de la question.",
+    "Pinyin : transcription du mandarin standard avec un alphabet latin et des marques de ton."
+  ],
+  [
+    "caracteres",
+    "Comparer la forme et la lecture",
+    "Comparer 妈 mā, 马 mǎ et 吗 ma. Dire quelle forme se répète, puis préciser ce qui doit être contrôlé dans le lexique.",
+    "1. 马 apparaît seul et comme composant dans 妈 et 吗. 2. Il peut orienter vers une famille sonore. Vérifier le sens, la lecture et le ton pour chaque entrée. 3. 妈 mā désigne la mère, 马 mǎ le cheval, et 吗 ma intervient comme particule interrogative dans un énoncé comme 你好吗？. La présence d’un composant ne garantit ni un ton ni un sens.",
+    "Composant : élément graphique d’un caractère. Son rôle peut être lié au sens, à la prononciation ou à l’histoire graphique."
+  ],
+  [
+    "qin",
+    "Interpréter une inscription",
+    "Une notice fictive signale un objet portant une inscription administrative datée des Qin. Formuler une observation, une hypothèse et une vérification.",
+    "1. L’inscription est signalée dans la notice. Noter transcription, datation et provenance si elles sont données. 2. Une fonction administrative est une hypothèse. Comparer des objets de contexte identifié, avec des inscriptions similaires. 3. Une seule inscription ne suffit pas à estimer l’uniformité de l’administration dans tout l’empire.",
+    "Provenance : origine documentée d’un objet. Le lieu de découverte et le lieu de production peuvent différer."
+  ],
+  [
+    "han",
+    "Distinguer dépôt et usage quotidien",
+    "Un objet est trouvé dans une tombe d’élite Han. Quelles informations sont nécessaires pour décider s’il était utilisé de la même façon hors de la tombe ?",
+    "1. Distinguer sa présence attestée dans le dépôt et l’usage proposé. 2. Examiner matériau, traces d’usure et objets comparables dans des habitations et d’autres tombes. 3. Préciser le statut social et la date des comparaisons. 4. Une absence dans les habitations peut dépendre de la conservation ou des fouilles.",
+    "Contexte archéologique : position d’un objet et relations documentées avec les dépôts et objets voisins."
+  ]
+];
+for (const [id,title,task,correction,glossary] of mandarinCycleOneCases) {
+  const lesson = mandarinLessons.find(item => item.id === id);
+  lesson.sections.push([title, task], ['Notion à retenir',glossary]);
+  lesson.activity += '\n\nTravail pratique : '+task;
+  lesson.correction += '\n\nCorrigé détaillé : '+correction;
+  lesson.seminar = task+' Justifiez vos choix et précisez ce que votre réponse permet de vérifier.';
+  lesson.seminarCorrection = correction;
+  lesson.revisionQuestions = [...(lesson.revisionQuestions || []), {
+    kind:'recall',prompt:task,answer:correction,notionIds:[title],difficulty:'application',
+    remediation:'Reprendre les formes ou les observations une à une et vérifier leurs limites dans le dossier du cours.'
+  }];
+}
