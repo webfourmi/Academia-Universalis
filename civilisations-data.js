@@ -27,7 +27,7 @@ const civilisations = [
     {
       "kind": "recall",
       "prompt": "Calculez le recouvrement des intervalles 315 000 ± 34 000 et 286 000 ± 32 000 ans. Que permet-il de conclure ?",
-      "answer": "281 000–318 000 ans. Ce recouvrement descriptif ne prouve ni une identité d’âge ni un accord statistique.",
+      "answer": "1. Thermoluminescence : 315 000 − 34 000 = 281 000 ; 315 000 + 34 000 = 349 000 ans. Intervalle : 281 000–349 000 ans.\n2. Dent (ESR/U) : 286 000 − 32 000 = 254 000 ; 286 000 + 32 000 = 318 000 ans. Intervalle : 254 000–318 000 ans.\n3. Recouvrement : prendre la plus grande borne inférieure (281 000) et la plus petite borne supérieure (318 000). La première est inférieure à la seconde : les intervalles se recouvrent sur 281 000–318 000 ans, soit 37 000 ans de largeur (318 000 − 281 000).\n4. Interprétation : ce recouvrement descriptif ne prouve ni une identité d’âge ni un accord statistique. La thermoluminescence date la dernière chauffe des silex ; l’autre estimation repose sur une dent. Le contexte stratigraphique relie les matériaux. Source : Richter et al. (2017), DOI 10.1038/nature22335.",
       "notionIds": [
         "Interprétation des datations"
       ],
