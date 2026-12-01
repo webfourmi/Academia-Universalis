@@ -1163,6 +1163,13 @@ function bindPhysicsLab(v,lesson){
  function updateTable(){const p=Number(range.value),independent=['intro-physique','mesures','forces','energie'].includes(lesson.id);table.querySelector('th').textContent=independent?s[0]:'Temps (s)';table.querySelectorAll('th')[1].textContent=s[5];table.querySelector('tbody').innerHTML=Array.from({length:7},(_,i)=>{const x=independent?s[1]+(s[2]-s[1])*i/6:i/2;return '<tr><td>'+x.toFixed(3)+'</td><td>'+physicsModel(lesson.id,independent?x:p,independent?3:x).toFixed(3)+'</td></tr>';}).join('');}
  range.addEventListener('input',updateTable);updateTable();
  range.oninput=draw;root.querySelector('button').onclick=()=>{if(guess.value.trim()===''||!Number.isFinite(Number(guess.value))){status.textContent='Saisissez une prédiction numérique.';return;}const actual=physicsModel(lesson.id,Number(range.value),3);status.textContent=s[5]+' : '+actual.toFixed(3)+' ; écart prédiction − modèle : '+(Number(guess.value)-actual).toFixed(3);};draw();
+ const cycleIds=['intro-physique','mesures','maths-physicien','referentiels','vitesse-acceleration','prevoir-mouvement'];
+ if(cycleIds.includes(lesson.id)){
+ const journal=document.createElement('details');
+ journal.innerHTML='<summary>Carnet expérimental</summary><p>Noter le paramètre, son unité et la prédiction avant de comparer. Après comparaison, expliquer l’écart et les limites du modèle.</p><label>Hypothèse et prédiction<textarea rows="4" data-physics-note="hypothese"></textarea></label><label>Résultats et interprétation<textarea rows="5" data-physics-note="interpretation"></textarea></label>';
+ root.append(journal);
+ journal.querySelectorAll('textarea').forEach(input=>{const key='physique:'+lesson.id+':laboratoire-'+input.dataset.physicsNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
+ }
  v.querySelector('#lesson-reading')?.append(root);
 }
 

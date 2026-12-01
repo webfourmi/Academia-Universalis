@@ -1300,3 +1300,136 @@ const physicsGuides = {
     synthesis: 'La puissance moyenne rapporte un travail à une durée. Préciser le transfert étudié et distinguer moyenne, maximum et puissance absorbée.'
   }
 };
+
+const physicsCycleOneEnrichment=[
+  [
+    "intro-physique",
+    "Modèle et test",
+    "Pour un pendule idéal de petite amplitude, T=2π√(L/g). Si L quadruple, T double. Tester cette prédiction avec plusieurs longueurs, sans confondre valeurs calculées et mesurées.",
+    "Hypothèse : proposition testable ; modèle : représentation simplifiée ; résidu : observation moins prédiction.",
+    "Décrire le protocole, contrôler l’amplitude et comparer les écarts aux incertitudes."
+  ],
+  [
+    "mesures",
+    "Incertitude de la moyenne",
+    "Pour des mesures indépendantes répétées, s=√(Σ(xᵢ−x̄)²/(n−1)) et uA=s/√n. Pour 10,0 ; 10,2 ; 10,4 cm, x̄=10,2 cm, s=0,2 cm et uA≈0,115 cm. Ce seul calcul ne couvre pas l’étalonnage ni les autres contributions.",
+    "Mesurande : grandeur à mesurer ; résolution : plus petite variation perceptible ; incertitude-type : incertitude exprimée sous forme d’écart-type.",
+    "Distinguer dispersion et biais ; préciser le modèle de mesure et les contributions avant de combiner les incertitudes."
+  ],
+  [
+    "maths-physicien",
+    "Dimensions et vecteurs",
+    "Pour x=x₀+v₀t+at²/2, chacun des trois termes est une longueur. Si vₓ=3 et vᵧ=4 m/s, la norme vaut 5 m/s ; les composantes dépendent des axes.",
+    "Dimension : nature physique d’une grandeur ; composante : projection sur un axe ; norme : longueur du vecteur.",
+    "Vérifier unités, signes et axes, puis rappeler qu’une équation homogène peut rester fausse."
+  ],
+  [
+    "referentiels",
+    "Transformation galiléenne",
+    "Pour des axes parallèles et un référentiel mobile à vitesse constante U, x′=x−Ut, v′=v−U et a′=a. Si v=5 m/s et U=3 m/s, v′=2 m/s.",
+    "Référentiel : cadre de description ; origine : point de référence ; transformation galiléenne : changement de coordonnées classique à vitesse relative constante.",
+    "Préciser les axes et hypothèses ; ne pas étendre ces relations aux vitesses relativistes."
+  ],
+  [
+    "vitesse-acceleration",
+    "Dériver et interpréter",
+    "Pour x(t)=2+3t−t² en mètres, v=3−2t et a=−2 m/s². À t=1,5 s, v=0 ; l’accélération reste négative. Avant cet instant le mobile ralentit, après il accélère en sens opposé.",
+    "Vitesse instantanée : dérivée de la position ; accélération : dérivée de la vitesse ; rapidité : norme de la vitesse.",
+    "Comparer signes de v et a ; distinguer arrêt instantané et accélération nulle."
+  ],
+  [
+    "prevoir-mouvement",
+    "Validation hors ajustement",
+    "Données fictives : à t=0,1,2 s, x=0,2,8 m. Le modèle x=2t² prévoit 18 m à 3 s. Une observation indépendante de 17,7 m donne un résidu −0,3 m. Une tolérance fixée à 0,5 m est satisfaite, sans prouver que le modèle est unique.",
+    "Ajustement : estimation de paramètres ; prédiction : valeur calculée hors données utilisées ; résidu : observation moins prédiction.",
+    "Séparer données d’ajustement et de validation, comparer au seuil annoncé et discuter extrapolation."
+  ]
+];
+for(const [id,title,body,glossary,seminarCorrection] of physicsCycleOneEnrichment){const l=physique.find(x=>x.id===id);if(l){l.sections.push([title,body],['Glossaire complémentaire',glossary]);l.seminarCorrection=seminarCorrection;l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:'Expliquer et appliquer : '+title,answer:body+' '+seminarCorrection,notionIds:[title],difficulty:'application',remediation:'Relire '+title}];}}
+physique.find(l=>l.id==='mesures').sources.push(['JCGM','Guide pour l’expression de l’incertitude de mesure','2008','https://doi.org/10.59161/JCGM100-2008F','Référence métrologique française répertoriée par BIPM ; concepts de mesure, lien externe uniquement.'],['BIPM','Système international d’unités','s. d.','https://www.bipm.org/en/measurement-units','Page institutionnelle consultée le 1 décembre 2026 ; définitions SI.']);
+
+const physicsCycleOnePracticals=[
+  [
+    "intro-physique",
+    "Calculer les périodes pour L=0,25 et 1,00 m, avec g=9,81 m/s². Comparer leur rapport. Proposer un protocole de mesure de dix oscillations à faible amplitude.",
+    "T₁=2π√(0,25/9,81)≈1,003 s ; T₂≈2,006 s. Le rapport vaut 2. Chronométrer dix périodes, répéter et diviser par dix ; maintenir une faible amplitude et mesurer la longueur du pivot au centre de masse. Les résultats calculés ne sont pas des observations."
+  ],
+  [
+    "mesures",
+    "Données fictives : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne, écart-type expérimental et incertitude-type de la moyenne. Ajouter ensuite 0,3 cm à chaque lecture.",
+    "Moyenne 10,2 cm ; somme des carrés des écarts 0,08 cm² ; s=√(0,08/2)=0,2 cm ; uA=0,2/√3≈0,115 cm. Après ajout, moyenne 10,5 cm ; s et uA inchangés. Un biais commun ne se révèle pas par la dispersion seule."
+  ],
+  [
+    "maths-physicien",
+    "Données fictives : x=2, 5, 8 m aux instants 0, 1, 2 s. Déterminer pente, ordonnée à l’origine et position à 4 s. Vérifier les dimensions.",
+    "Pente (8−2)/(2−0)=3 m/s ; origine 2 m ; x=2 m+(3 m/s)t ; à 4 s, x=14 m. Chaque terme est en mètres. L’extrapolation suppose que le mouvement uniforme se poursuit."
+  ],
+  [
+    "referentiels",
+    "Un objet se déplace à 5 m/s dans A. B se déplace à 3 m/s dans le même sens, origines confondues à t=0. L’objet part de x=2 m. Calculer les positions à 4 s.",
+    "Dans A : x=2+5×4=22 m. Origine B dans A : 3×4=12 m. Dans B : x′=22−12=10 m, v′=2 m/s. Vérification x′=2+2×4. Hypothèses : axes parallèles, vitesses classiques et constantes."
+  ],
+  [
+    "vitesse-acceleration",
+    "Un mobile suit x=2+3t−t² (SI). Calculer v et a, déterminer l’instant du changement de sens et le déplacement entre 0 et 3 s.",
+    "v=3−2t ; a=−2 m/s². v=0 à 1,5 s et change de signe. x(0)=2 m, x(3)=2 m, déplacement nul. Distance parcourue : 2×(4,25−2)=4,5 m. Ne pas confondre déplacement et distance."
+  ],
+  [
+    "prevoir-mouvement",
+    "Données fictives : x=0,2,8 m à t=0,1,2 s. Comparer x=4t et x=2t². Tester la prédiction à 3 s avec une observation indépendante de 17,7 m et une tolérance de 0,5 m.",
+    "Le modèle uniforme donne 4 m à 1 s, écart −2 m ; le modèle quadratique reproduit les trois points. À 3 s il prévoit 18 m, résidu −0,3 m, valeur absolue 0,3 m inférieure à la tolérance. Ce test ne prouve ni unicité ni validité universelle."
+  ]
+];
+for(const [id,task,solution] of physicsCycleOnePracticals){const l=physique.find(x=>x.id===id);if(l){l.activity+='\n\nTravail pratique complémentaire : '+task;l.correction+='\n\nCorrigé du travail pratique : '+solution;}}
+
+const physicsCycleOneTransfer=[
+  [
+    "intro-physique",
+    "Modèle et test",
+    "Un pendule de 0,36 m est remplacé par un pendule de 0,81 m. Quel rapport des périodes prévoir ?",
+    "T₂/T₁=√(0,81/0,36)=1,5. La période augmente de 50 %, à g constant et petite amplitude.",
+    "Une mesure contredit cette prédiction. Faut-il rejeter immédiatement le modèle ?",
+    "Non. Vérifier longueur effective, amplitude, chronométrage et incertitudes ; répéter puis examiner les limites du modèle."
+  ],
+  [
+    "mesures",
+    "Incertitude de la moyenne",
+    "Quatre mesures indépendantes ont un écart-type de 0,4 cm. Calculer uA.",
+    "uA=s/√n=0,4/2=0,2 cm. Cela ne couvre pas toutes les contributions.",
+    "Un instrument ajoute systématiquement 0,5 cm. Répéter cent fois élimine-t-il ce biais ?",
+    "Non. La répétition réduit la contribution aléatoire à la moyenne, pas un décalage commun. Examiner l’étalonnage."
+  ],
+  [
+    "maths-physicien",
+    "Dimensions et vecteurs",
+    "Un vecteur vitesse a pour composantes −6 et 8 m/s. Calculer sa norme.",
+    "√(36+64)=10 m/s. La norme est positive, même si une composante est négative.",
+    "Pourquoi x=v+t est-il dimensionnellement incorrect ?",
+    "Une vitesse et une durée ne peuvent être additionnées pour donner une longueur. Le produit vt a la dimension d’une longueur."
+  ],
+  [
+    "referentiels",
+    "Transformation galiléenne",
+    "Dans A, v=−2 m/s ; B avance à +4 m/s. Calculer v′.",
+    "v′=v−U=−6 m/s. Les axes sont parallèles et les vitesses classiques.",
+    "Pourquoi l’accélération est-elle identique dans deux référentiels en translation uniforme ?",
+    "En dérivant v′=v−U, on obtient a′=a car U est constante. Cela ne vaut pas pour un repère accéléré."
+  ],
+  [
+    "vitesse-acceleration",
+    "Dériver et interpréter",
+    "v(t)=4−2t en SI. Quand la rapidité est-elle minimale ?",
+    "À t=2 s, v=0 et |v|=0. L’accélération reste −2 m/s².",
+    "Une vitesse négative et une accélération négative signifient-elles un ralentissement ?",
+    "Non. Leur même signe implique une augmentation de |v| tant que v reste négative."
+  ],
+  [
+    "prevoir-mouvement",
+    "Validation hors ajustement",
+    "Une prédiction vaut 12,4 m et une mesure 12,0 m. Calculer le résidu.",
+    "Résidu observation moins prédiction =−0,4 m. Sa valeur absolue est 0,4 m.",
+    "Pourquoi réserver des données indépendantes pour tester un modèle ?",
+    "Un modèle peut reproduire ses données d’ajustement sans bien prédire de nouvelles observations. Un test indépendant évalue cette capacité, dans le domaine étudié."
+  ]
+];
+for(const [id,notion,p1,a1,p2,a2] of physicsCycleOneTransfer){const l=physique.find(x=>x.id===id);if(l){l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:p1,answer:a1,notionIds:[notion],difficulty:'application',remediation:'Relire '+notion},{kind:'recall',prompt:p2,answer:a2,notionIds:[notion],difficulty:'analysis',remediation:'Relire '+notion}];}}

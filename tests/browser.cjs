@@ -423,7 +423,17 @@ async function verifyHistory(browser, viewport) {
     assert.equal(await lab.locator('tbody tr').count(),7);
     await lab.locator('input[type=number]').fill('0');
     await lab.getByRole('button',{name:'Comparer au modèle'}).click();
-    assert.match(await lab.locator('[role=status]').textContent(),/écart prédiction/);
+    assert.match(await lab.locator(':scope > [role=status]').textContent(),/écart prédiction/);
+    if(await lab.locator('[data-physics-note="hypothese"]').count()){
+      await lab.getByText('Carnet expérimental',{exact:true}).click();
+      await lab.locator('[data-physics-note="hypothese"]').fill('Prédiction expérimentale de test');
+      await lab.locator('[data-physics-note="hypothese"]').locator('..').getByRole('button',{name:'Enregistrer',exact:true}).click();
+      await lab.locator('[data-physics-note="interpretation"]').fill('Interprétation expérimentale de test');
+      await lab.locator('[data-physics-note="interpretation"]').locator('..').getByRole('button',{name:'Enregistrer',exact:true}).click();
+      await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='physique'),index),index);
+      assert.equal(await lab.locator('[data-physics-note="hypothese"]').inputValue(),'Prédiction expérimentale de test');
+      assert.equal(await lab.locator('[data-physics-note="interpretation"]').inputValue(),'Interprétation expérimentale de test');
+    }
     assert.equal(await page.locator('[data-history-mastery]').count(),1);
     assert.ok(await page.locator('[data-history-bridges] button').count()>0);
     assert.equal(await page.locator('[data-archive-submit]').count(),1);
