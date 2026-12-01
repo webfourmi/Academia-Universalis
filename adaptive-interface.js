@@ -9,7 +9,7 @@ function showAdaptiveRevision(){
  v.querySelector('#ar-back').onclick=()=>go(0);
  const panel=v.querySelector('#ar-panel');
  function setup(){
-  panel.innerHTML='<label>Matière <select id="ar-course"><option value="">Toutes</option>'+courses.map(c=>'<option value="'+e(c.key)+'">'+e(c.title)+'</option>').join('')+'</select></label><p><label>Mode <select id="ar-mode"><option value="recommended">Recommandé</option><option value="weak">Difficultés</option><option value="free">Libre</option></select></label></p><label>Minutes <input id="ar-min" type="number" min="1" max="180" value="15"></label><p><button id="ar-start">Commencer</button></p>';
+  panel.innerHTML='<label>Matière <select id="ar-course"><option value="">Toutes</option>'+courses.map(c=>'<option value="'+e(c.key)+'">'+e(c.title)+'</option>').join('')+'</select></label><p><label>Mode <select id="ar-mode"><option value="recommended">Recommandé</option><option value="weak">Difficultés</option><option value="free">Libre</option><option value="mixed">Interdisciplinaire</option></select></label></p><label>Minutes <input id="ar-min" type="number" min="1" max="180" value="15"></label><p><button id="ar-start">Commencer</button></p>';
   const report=LearningMastery.report(bank,S.adaptiveStates||{},courses,localStudyDate());
   const overview=document.createElement('details');overview.innerHTML='<summary>Ma maîtrise des connaissances</summary>'+report.map(x=>'<p>'+e(courses.find(c=>c.key===x.courseKey)?.title)+' : '+(x.total?Math.round(x.durable*100)+' % durablement mémorisé ('+x.total+' questions)':'Non évalué')+'</p>').join('');panel.append(overview);
   const detail=document.createElement('details');detail.innerHTML='<summary>Maîtrise par leçon</summary>'+report.map(c=>'<h4>'+e(courses.find(x=>x.key===c.courseKey)?.title)+'</h4>'+c.lessons.map(l=>'<p>'+e(courses.find(x=>x.key===c.courseKey)?.lessons.find(x=>x.id===l.lessonId)?.title||l.lessonId)+' : '+(l.total?Math.round(l.coverage*100)+' % évalué · '+Math.round(l.durable*100)+' % durable':'Aucune question')+'</p>').join('')).join('');overview.append(detail);
@@ -26,7 +26,7 @@ function showAdaptiveRevision(){
   personal.querySelector('#ar-add').onclick=()=>{try{const courseKey=panel.querySelector('#ar-course').value;if(!courseKey)throw Error('Choisis une matière.');const cards=ActiveNotebook.create(S.activeCards||[],{courseKey,prompt:personal.querySelector('#ar-prompt').value,answer:personal.querySelector('#ar-response').value},crypto.randomUUID(),localStudyDate());if(auditSave({activeCards:cards}))showAdaptiveRevision();}catch(err){alert(err.message);}};
   panel.querySelector('#ar-start').onclick=()=>{
    const minutes=Number(panel.querySelector('#ar-min').value);if(!Number.isFinite(minutes)||minutes<1||minutes>180){alert('Choisis une durée entre 1 et 180 minutes.');return;}
-   const session=RevisionSessions.create(bank,S.adaptiveStates||{},{today:localStudyDate(),minutes,courseKey:panel.querySelector('#ar-course').value,mode:panel.querySelector('#ar-mode').value});
+   const session=RevisionSessions.create(bank,S.adaptiveStates||{},{today:localStudyDate(),minutes,courseKey:panel.querySelector('#ar-mode').value==='mixed'?'':panel.querySelector('#ar-course').value,mode:panel.querySelector('#ar-mode').value});
    if(auditSave({adaptiveSession:session}))draw();
   };
  }
