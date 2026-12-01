@@ -130,6 +130,7 @@ function courseCampusActivities(course, name) {
       const seminar=course.key==='histoire'&&historySeminars[lesson.id];
       if(seminar&&lesson.sources?.[seminar.source]) add(seminar.title,'lesson-history-seminar');
     }
+    if(name==='Laboratoire'&&course.key==='logique'&&lesson.id==='validite') add('Tester un contre-modèle','lesson-logic-lab');
     if(name==='Laboratoire'&&course.key==='physique'&&physicsLabSpecs[lesson.id]) {
       add('Laboratoire virtuel · '+lesson.title,'lesson-physics-lab');
     }
