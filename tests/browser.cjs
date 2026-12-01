@@ -614,7 +614,7 @@ async function verifyPsychology(browser, viewport) {
   await page.reload();
   await openLesson('memoire');
   assert.equal(await page.locator('#history-done').isChecked(),true);
-  assert.match(await page.locator('#lesson-dossier').textContent(),/nature du matériel/);
+  assert.match(await page.locator('#lesson-dossier').textContent(),/swahili/);
   await context.close();
 }
 
