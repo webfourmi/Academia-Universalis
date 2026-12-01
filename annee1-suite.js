@@ -13,14 +13,15 @@ physique.push(
     diagram:['Deux mesures complémentaires',['Observation','Grandeur'],[['À un point fixe','Période T, en secondes.'],['Sur une image instantanée','Longueur d’onde λ, en mètres.'],['Sur un trajet de crête','Vitesse v, en mètres par seconde.']]],
     dossier:'Dans [1], comparez fréquence, période et vitesse. Dessinez une courbe selon le temps puis une courbe selon la position et indiquez ce que vous lisez en abscisse.',
     activity:'Une crête avance de 1,8 m en 0,6 s. Au point fixe, deux crêtes arrivent à 0,20 s d’intervalle. Calculez v, f et λ.',
-    correction:'v = 1,8/0,6 = 3,0 m/s. f = 1/0,20 = 5 Hz. λ = v/f = 0,60 m.',
+    correction:'1) Diviser la distance par la durée : v = 1,8/0,6 = 3,0 m/s. 2) Inverser la période : f = 1/0,20 = 5 Hz. 3) Isoler λ dans v = λf : λ = 3,0/5 = 0,60 m. 4) Vérifier λ/T = 0,60/0,20 = 3,0 m/s.',
     quiz:['Quelle donnée se lit sur une photographie instantanée du motif ?',['La période entre deux passages.','La distance entre deux crêtes voisines.','La durée de déplacement de la crête.'],1,'Une image instantanée montre des positions au même instant et permet de mesurer une séparation spatiale.'],
     seminar:'Comparez le mouvement d’une crête et celui d’un flotteur entraîné localement par une petite vague.',
     review:'À J+2, refaites les calculs. À J+7, calculez la longueur d’onde si la fréquence double à vitesse fixe.',
     sources:[['OpenStax','University Physics Volume 1 · Waves, Chapter 16 Summary','2016','https://openstax.org/books/university-physics-volume-1/pages/16-summary','Définitions et relation entre période, longueur d’onde et vitesse.']]
   },
   {
-    id:'relativite', title:'Relativité · Comparer les durées mesurées',
+    id:'relativite',
+    revisionQuestions: [{"kind":"recall","prompt":"Deux événements au même endroit dans le véhicule sont séparés de 6 s dans son référentiel. À 0,8c, quelle durée mesure le référentiel extérieur inertiel ?","answer":"1. Le temps propre vaut 6 s.\n2. γ=1/√(1−0,8²)=1/√0,36=1/0,6.\n3. Δt=γΔτ=6/0,6=10 s.\n4. La durée extérieure est supérieure au temps propre. Les deux événements doivent être les mêmes.","notionIds":["Temps propre et dilatation"],"difficulty":"application","remediation":"Définir les événements"}], title:'Relativité · Comparer les durées mesurées',
     goal:'Identifier un temps propre et calculer une dilatation du temps dans un cas simple.',
     prerequisite:'Savoir utiliser une racine carrée. Comprendre la notion de référentiel.',
     sections:[
