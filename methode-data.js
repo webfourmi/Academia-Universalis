@@ -61,3 +61,47 @@ const studyMethods = {
     }
   ]
 };
+
+const methodologyCycleOneCases = [
+  [
+    "verification",
+    "Tracer une affirmation",
+    "Une infographie fictive affirme que « le rappel actif double la réussite ». Concevez une vérification qui identifie la source primaire et compare ce qu’elle mesure au message diffusé.",
+    "1. Distinguer réussite immédiate, rappel différé et note finale. 2. Identifier qui publie l’infographie et suivre son lien jusqu’à l’article. 3. Chercher une analyse indépendante. 4. Relever groupe, tâche, délai et comparaison. 5. Si le facteur deux concerne un score précis sur une liste de mots, ne pas l’étendre à toute réussite scolaire.",
+    "Lecture latérale : consulter des sources extérieures pour évaluer la provenance et le contexte d’une publication.",
+    "Critères sur 20 : question vérifiable (4), provenance et indépendance (6), comparaison de la mesure et de la population (6), reformulation proportionnée (4)."
+  ],
+  [
+    "lecture",
+    "Lire les preuves avant la conclusion",
+    "Une étude fictive rapporte 60 % de réussite dans un groupe volontaire contre 50 % dans un autre. Construire une fiche qui sépare résultats, explications concurrentes et vérifications à faire.",
+    "1. Écart de 10 points de pourcentage. 2. Demander les effectifs et les critères de réussite pour juger la mesure. 3. Le volontariat peut rendre les groupes différents avant l’étude. 4. Vérifier la répartition des groupes, les données manquantes et l’incertitude. 5. Employer une conclusion descriptive tant que la causalité n’est pas identifiée.",
+    "Validité interne : portée des conclusions pour les conditions et les comparaisons étudiées, compte tenu des biais possibles.",
+    "Critères sur 20 : calcul et définition de la mesure (5), deux explications concurrentes (6), vérifications documentées (5), conclusion descriptive (4)."
+  ],
+  [
+    "synthese-documentee",
+    "Synthétiser deux résultats comparables",
+    "Deux études fictives comparent des méthodes de révision. La première mesure la reconnaissance après un jour, la seconde le rappel libre après six semaines. Rédiger une synthèse justifiant les rapprochements possibles.",
+    "1. Présenter test, délai et population pour chaque étude. 2. Regrouper les travaux par question, puis distinguer ce que chaque indicateur mesure. 3. Les résultats peuvent varier avec le délai et la tâche. 4. Rédiger une conclusion conditionnelle et citer la référence au point où elle soutient le raisonnement. 5. Signaler les données qui permettraient une comparaison plus directe.",
+    "Comparabilité : degré auquel deux jeux de données répondent à une même question selon des mesures et des conditions compatibles.",
+    "Critères sur 20 : rappel exact des contextes (6), comparaison des mesures (6), citations reliées aux énoncés (4), synthèse prudente (4)."
+  ]
+];
+const lateralReadingStudy = ['Wineburg et McGrew','Lateral Reading and the Nature of Expertise','2019','https://doi.org/10.1177/016146811912101102','Étude comparative de stratégies de vérification en ligne. Page éditeur et résumé.'];
+for (const [id,title,task,correction,glossary,criteria] of methodologyCycleOneCases) {
+  const lesson = studyMethods.lessons.find(item => item.id === id);
+  lesson.sections.push([title, task], ['Notion à retenir',glossary]);
+  lesson.activity += '\n\nTravail pratique : '+task;
+  lesson.correction += '\n\nCorrigé détaillé : '+correction;
+  lesson.seminar = task+' Justifiez vos critères et formulez une limite.';
+  lesson.seminarCorrection = criteria+' '+correction;
+  lesson.revisionQuestions = [...(lesson.revisionQuestions || []), {
+    kind:'recall',prompt:task,answer:correction,notionIds:[title],difficulty:'application',
+    remediation:'Revenir à la source primaire et distinguer le résultat mesuré de son interprétation.'
+  }];
+  if (id !== 'lecture') lesson.sources.push(lateralReadingStudy);
+}
+studyMethods.lessons.find(item => item.id === 'lecture').sources.push(
+ ['Cochrane','Handbook, chapitre 15 · Interpreting results and drawing conclusions','s. d.','https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15','Interprétation de la portée, de l’incertitude et du risque de biais.']
+);

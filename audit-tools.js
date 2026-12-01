@@ -3173,11 +3173,40 @@ const mandarinCycleOneTutor = {
     "Associer à chaque repère chronologique une preuve matérielle et une question ouverte."
   ]
 };
+const methodologyCycleOneTutor = {
+  "verification": [
+    "Quel document a produit le chiffre et lesquels ne font que le relayer ?",
+    "Retracer une affirmation jusqu’au résultat primaire puis vérifier deux détails de son contexte.",
+    "Comparer la circulation d’une affirmation dans un corpus en cartographiant les reprises.",
+    "Deux sites qui reprennent le même communiqué ne fournissent pas deux confirmations indépendantes.",
+    "Noter en trois colonnes le message, la source primaire et la vérification restante."
+  ],
+  "lecture": [
+    "Quelle mesure a été réalisée et à quel délai ? Qui a produit les données ?",
+    "Calculer une différence et séparer observation, mécanisme proposé et explication concurrente.",
+    "Comparer les modes d’attribution et d’échantillonnage de deux publications proches.",
+    "L’incertitude statistique et le biais de sélection répondent à deux questions différentes.",
+    "Écrire une fiche avec méthode, résultat, incertitude et limite avant de lire la discussion."
+  ],
+  "synthese-documentee": [
+    "Les deux publications répondent-elles à la même question avec des critères comparables ?",
+    "Rédiger trois phrases où chaque affirmation peut être reliée à sa source.",
+    "Construire une grille de comparaison des populations, mesures, délais et contextes.",
+    "Une divergence de résultat peut tenir à la mesure ou au délai plutôt qu’à une contradiction.",
+    "Relire la synthèse en soulignant les verbes causaux et en vérifiant les preuves requises."
+  ]
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
  const result=[...(physicsCycleOneTutor[lesson.id]?.[mode]||[]),...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
+ const methodologyGuide = Object.hasOwn(methodologyCycleOneTutor, lesson.id) ? methodologyCycleOneTutor[lesson.id] : null;
+ if (methodologyGuide) {
+  const roleIndex = psychologyTutorRoles.indexOf(mode);
+  if (roleIndex >= 0) add('Guide de méthodologie', methodologyGuide[roleIndex]);
+  if (mode === 'Correcteur') add('Corrigé du séminaire', text(lesson.seminarCorrection));
+ }
  const mandarinGuide = Object.hasOwn(mandarinCycleOneTutor, lesson.id) ? mandarinCycleOneTutor[lesson.id] : null;
  if (mandarinGuide) {
   const roleIndex = psychologyTutorRoles.indexOf(mode);
