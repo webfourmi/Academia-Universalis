@@ -1153,6 +1153,7 @@ const philosophie = [
   },
   {
     "id": "doute-argumentation",
+    revisionQuestions: [{"kind":"recall","prompt":"Trois étudiants réussissent après un changement de méthode. Distinguez observation, hypothèse et recommandation.","answer":"Observation : trois réussites après le changement. Hypothèse : la méthode a contribué aux réussites, parmi d’autres explications possibles. Recommandation : envisager un essai et mesurer ses effets sans promettre une réussite universelle. La succession temporelle ne suffit pas à établir la causalité.","notionIds":["Induction","Abduction","Causalité"],"difficulty":"analysis","remediation":"Laboratoire : trois inférences, un même problème"},{"kind":"recall","prompt":"Une objection convaincante impose-t-elle toujours d’abandonner entièrement une thèse ?","answer":"Non. Identifier ce que vise l’objection, puis choisir entre renforcer les raisons, restreindre la portée, suspendre le jugement ou abandonner la thèse. Justifier ce choix selon la force de l’objection.","notionIds":["Objection","Révision du jugement"],"difficulty":"analysis","remediation":"Réviser sans caricaturer"}],
     "title": "Douter, argumenter et construire son jugement",
     "goal": "Comparer des arguments, évaluer leur force et rédiger une objection.",
     "prerequisite": "Rappel facultatif : Leçons 1 à 5. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -1198,6 +1199,14 @@ const philosophie = [
         "Rédigez la thèse en une phrase. Numérotez deux prémisses et indiquez pour chacune si elle est empirique ou normative. Choisissez deux textes du cycle et donnez le passage précis qui aide à examiner l’inférence. Écrivez l’objection en des termes qu’un contradicteur pourrait accepter, puis indiquez exactement ce qu’elle vous conduit à maintenir, affaiblir ou réviser."
       ],
       [
+        "Laboratoire : trois inférences, un même problème",
+        "Cas fictif : trois étudiants ont réussi après avoir changé de méthode. Déduction : si une règle garantit la réussite et si un étudiant satisfait ses conditions, alors il réussit ; il reste à établir la règle. Induction : les réussites observées peuvent soutenir une généralisation prudente, mais trois cas ne suffisent pas à établir une garantie. Abduction : la méthode est une explication possible, à comparer avec la préparation initiale, le temps de travail et le soutien reçu. Ces démarches n’offrent pas le même degré de garantie."
+      ],
+      [
+        "Réviser sans caricaturer",
+        "Reformulez une objection dans des termes que son auteur pourrait accepter. Identifiez ensuite si elle conteste un fait, un principe, une inférence ou la portée de la conclusion. Une réponse peut maintenir la thèse avec de meilleures raisons, restreindre sa portée, suspendre le jugement ou abandonner la thèse. Le choix dépend de la force de l’objection, non du désir de gagner le débat."
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -1233,7 +1242,7 @@ const philosophie = [
     ],
     "dossier": "Lire [2] et [3]. Classer deux exemples de raisonnement et expliquer pourquoi l'erreur ne dépend pas seulement de la vérité de la conclusion.",
     "activity": "Une personne affirme que trois élèves ayant utilisé une méthode ont réussi, donc cette méthode garantit la réussite de tous. Identifier l'inférence, une erreur et deux explications concurrentes. Proposer une conclusion prudente.",
-    "correction": "Généralisation inductive hâtive. Les élèves pouvaient être déjà préparés ou bénéficier d'un soutien supplémentaire. Conclusion : ces trois réussites sont compatibles avec une efficacité de la méthode mais ne la démontrent pas. Comparer des groupes et documenter les conditions.",
+    "correction": "Généralisation inductive hâtive. Les élèves pouvaient être déjà préparés ou bénéficier d'un soutien supplémentaire. Conclusion : ces trois réussites sont compatibles avec une efficacité de la méthode mais ne la démontrent pas. Comparer des groupes et documenter les conditions. Étape 1 : séparer les trois réussites observées de la garantie universelle affirmée. Étape 2 : identifier une généralisation inductive insuffisamment étayée. Étape 3 : proposer des explications concurrentes, par exemple la préparation et le soutien. Étape 4 : rechercher des groupes comparables, documenter les échecs et les conditions initiales ; une comparaison observationnelle peut conserver des biais. Étape 5 : reformuler la conclusion : la méthode mérite éventuellement un essai, mais son efficacité et sa généralisation restent à établir.",
     "quiz": [
       "Une objection solide doit-elle attaquer la personne ?",
       [
