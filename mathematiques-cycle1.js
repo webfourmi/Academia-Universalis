@@ -23,7 +23,8 @@ const mathFoundationLessons = [
     recall: ['Quel travail transforme une conjecture en théorème ?', 'Une démonstration qui déduit l’énoncé des hypothèses et des résultats admis ou prouvés.']
   },
   {
-    id: 'fondements-2', title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Rappel facultatif : Savoir comparer et simplifier des fractions.',
+    id: 'fondements-2',
+    revisionQuestions: [{"kind":"recall","prompt":"Prouvez que la somme de deux rationnels est rationnelle.","answer":"1. Écrire x=a/b et y=c/d avec a,b,c,d entiers et b,d non nuls.\n2. Mettre au même dénominateur : x+y=(ad+bc)/(bd).\n3. ad+bc et bd sont entiers et bd est non nul.\n4. Par définition, x+y est rationnel.","notionIds":["Stabilité de ℚ"],"difficulty":"application","remediation":"Stabilité d’une opération"}], title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Rappel facultatif : Savoir comparer et simplifier des fractions.',
     objective: 'Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.',
     sections: [
       ['Des ensembles emboîtés', 'On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2.'],
@@ -38,7 +39,8 @@ const mathFoundationLessons = [
     recall: ['Que signifie « stable par multiplication » ?', 'Le produit de deux éléments de l’ensemble appartient encore à cet ensemble.']
   },
   {
-    id: 'fondements-3', title: 'Ensembles, relations et applications', source: 'ensembles', prerequisite: 'Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.',
+    id: 'fondements-3',
+    revisionQuestions: [{"kind":"recall","prompt":"L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?","answer":"1. Chaque élément de départ possède exactement une image : c’est une application.\n2. Les éléments 1 et 2 ont la même image 2 : elle n’est pas injective.\n3. L’élément 3 de l’arrivée n’a aucun antécédent : elle n’est pas surjective.\n4. Elle n’est donc pas bijective. Remplacer 2↦2 par 2↦3 rend les trois images distinctes et couvre l’arrivée.","notionIds":["Injectivité et surjectivité"],"difficulty":"application","remediation":"Comparer les images"}], title: 'Ensembles, relations et applications', source: 'ensembles', prerequisite: 'Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.',
     objective: 'Calculer une union et une intersection, puis déterminer si une relation est une application.',
     sections: [
       ['Appartenance et inclusion', 'La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}.'],
@@ -53,7 +55,8 @@ const mathFoundationLessons = [
     recall: ['Quelles conditions distinguent une relation et une application ?', 'Chaque élément de départ a une image, et cette image est unique.']
   },
   {
-    id: 'fondements-4', title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Rappel facultatif : Savoir lire les symboles ∈ et ⊆.',
+    id: 'fondements-4',
+    revisionQuestions: [{"kind":"recall","prompt":"Niez : pour tout entier n, il existe un entier m tel que m>n.","answer":"1. Conserver les domaines et l’ordre des variables.\n2. Remplacer le premier quantificateur universel par un existentiel.\n3. Remplacer le second existentiel par un universel.\n4. Nier m>n : m≤n.\nConclusion : il existe un entier n tel que pour tout entier m, m≤n. Cette négation est fausse : m=n+1 la contredit pour chaque n.","notionIds":["Négation des quantificateurs"],"difficulty":"application","remediation":"Nier sans changer le domaine"}], title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Rappel facultatif : Savoir lire les symboles ∈ et ⊆.',
     objective: 'Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.',
     sections: [
       ['Quantifier', '∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte.'],
@@ -68,7 +71,8 @@ const mathFoundationLessons = [
     recall: ['Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?', '∃x ∈ A, ∀y ∈ B, ¬P(x,y).']
   },
   {
-    id: 'fondements-5', title: 'Démonstrations et contre-exemples', source: 'logique', prerequisite: 'Rappel facultatif : Manier l’implication et sa contraposée.',
+    id: 'fondements-5',
+    revisionQuestions: [{"kind":"recall","prompt":"Prouvez par contraposée que si ab est impair, a et b sont impairs.","answer":"1. Nier la conclusion : a ou b est pair.\n2. Si a=2k, alors ab=2(kb), pair puisque kb est entier.\n3. Si b=2k, alors ab=2(ak), également pair.\n4. La contraposée est établie : si un facteur est pair, le produit est pair. L’implication initiale est donc vraie.","notionIds":["Contraposée"],"difficulty":"application","remediation":"Contraposée et absurde"}], title: 'Démonstrations et contre-exemples', source: 'logique', prerequisite: 'Rappel facultatif : Manier l’implication et sa contraposée.',
     objective: 'Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.',
     sections: [
       ['Preuve directe', 'Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition.'],
@@ -83,7 +87,8 @@ const mathFoundationLessons = [
     recall: ['Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?', 'Il doit appartenir au domaine, vérifier P et rendre Q fausse.']
   },
   {
-    id: 'fondements-6', title: 'Récurrence, conjectures et résolution de problèmes', source: 'logique', prerequisite: 'Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.',
+    id: 'fondements-6',
+    revisionQuestions: [{"kind":"recall","prompt":"Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1.","answer":"1. Initialisation : pour n=1, U₁=1=1².\n2. Hypothèse : pour un entier n≥1 arbitraire, Uₙ=n².\n3. Ajouter le prochain impair, 2n+1 : Uₙ₊₁=n²+2n+1=(n+1)².\n4. L’hérédité est démontrée. Par récurrence, la formule vaut pour tout entier n≥1.","notionIds":["Récurrence"],"difficulty":"application","remediation":"Reprendre l’initialisation et l’hérédité du cours"}], title: 'Récurrence, conjectures et résolution de problèmes', source: 'logique', prerequisite: 'Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.',
     objective: 'Établir une conjecture par récurrence et expliquer le rôle du premier rang.',
     sections: [
       ['Explorer un motif', 'Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1.'],
