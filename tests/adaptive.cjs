@@ -24,3 +24,7 @@ assert.equal(run("RevisionSessions.respond(mixed,eb,{}, {rating:'again'},'2026-1
 assert.equal(run("RevisionSessions.respond(mixed,eb,{}, {rating:'again'},'2026-12-01').feedback.needsReview"),true);
 assert.equal(run("LearningMastery.notions(eb,{},'2026-12-01')[0].notionId"),'preuve');
 console.log('Contrôles V0.45 : métadonnées, remédiation, alternance des matières');
+
+vm.runInContext(fs.readFileSync('notes.js','utf8'),ctx,{filename:'notes.js'});
+assert.equal(run('validAdaptiveBackup({adaptiveSession:mixed})'),true);
+assert.equal(run("validAdaptiveBackup({adaptiveSession:{...mixed,mode:'invalid'}})"),false);
