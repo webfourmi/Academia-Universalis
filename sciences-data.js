@@ -1696,7 +1696,7 @@ const psychologyCycleOneSeminars = [
   [
     "methodes",
     "Affectation aléatoire : répartition des volontaires par tirage au sort entre conditions. Facteur de confusion : facteur qui varie avec la condition et peut influer sur le résultat.",
-    "Prévoir un effet sur le rappel différé après deux méthodes d’étude. Recruter des volontaires, garantir le droit de retrait, travailler sur des supports sans incidence scolaire et répartir au hasard. Égaliser contenu, durée et délai. Comparer les résultats à un test commun, avec leur incertitude. Si les personnes avaient choisi leur groupe, leurs connaissances ou leur motivation pourraient aussi expliquer l’écart."
+    "Prévoir un effet du lieu d’étude sur le rappel différé. Recruter des volontaires, garantir le droit de retrait, travailler sur des supports sans incidence scolaire et répartir au hasard. Égaliser contenu, durée et délai. Comparer les résultats à un test commun, avec leur incertitude. Si les personnes avaient choisi leur groupe, leurs connaissances ou leur motivation pourraient aussi expliquer l’écart."
   ],
   [
     "perception",
@@ -1716,7 +1716,7 @@ const psychologyCycleOneSeminars = [
   [
     "memoire",
     "Rétention différée : performance mesurée après un intervalle défini. Indice de récupération : information disponible au test qui facilite l’accès à une réponse mémorisée.",
-    "Sur 20, hypothèse (4) : prévoir un avantage du rappel actif au test différé. Protocole (6) : répartir les listes et méthodes, équilibrer l’ordre et égaliser temps, feedback et délai. Mesure (4) : définir la proportion de mots rappelés au test final commun et expliquer comment comparer les résultats. Limites (4) : examiner difficulté des listes, acquis initiaux et généralisation à d’autres tâches. Clarté (2) : relier la conclusion à la prédiction et expliciter l’incertitude."
+    "Sur 20, notions et question (5) : distinguer rappel actif et relecture, puis prédire le résultat au test différé. Comparaison et mesures (6) : répartir les listes entre les méthodes, équilibrer l’ordre et égaliser le temps, le feedback et le délai. Prédiction ou interprétation (5) : comparer les proportions rappelées au test final commun et relier le résultat à la prédiction. Limites (4) : examiner la difficulté des listes, les acquis initiaux et la généralisation à d’autres tâches."
   ],
   [
     "apprentissage",
