@@ -74,7 +74,7 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;preview.textContent=S.notes[key]||'';button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:histoire|philosophie|litterature|physique|psychologie)-cycle1-examen-note-(initiale|revisee)$/.test(key);
+ const isExamGrade=/^synthese:(?:histoire|philosophie|litterature|physique|psychologie|economie)-cycle1-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
