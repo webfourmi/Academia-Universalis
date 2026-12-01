@@ -158,6 +158,7 @@ const psychologyGuides = {
 
 for (const lesson of psychologie) {
   const guide = psychologyGuides[lesson.id];
+  if (!guide) continue;
   const sourceTask = lesson.dossier;
   lesson.diagram ||= ['Repères pour analyser le cas', ['Notion','Définition'], guide.terms];
   lesson.overview = guide.question;
