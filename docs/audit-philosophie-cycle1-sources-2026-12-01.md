@@ -17,3 +17,9 @@ Contrôle du 1 décembre 2026. Vérification partielle, pas de validation scient
 
 - SN 12.15 : traduction Thanissaro Bhikkhu consultée sur https://www.dhammatalks.org/suttas/SN/SN12_15.html ; version Sujato reproduite sur https://www.ruyimeditation.org/discourses/samyutta-nikaya/sn-12.15.html . La question de la vue juste, les deux extrêmes et l’apparition/cessation de la souffrance sont confirmés. L’accès direct à SuttaCentral reste non confirmé.
 - OpenStax 5.5 https://openstax.org/books/introduction-philosophy/pages/5-5-informal-fallacies : généralisation hâtive, échantillon biaisé, attribution causale erronée, faux dilemme et attaque personnelle contrôlés. Le chapitre 5.4 est résumé dans https://openstax.org/books/introduction-philosophy/pages/5-summary ; distinction déduction, induction et abduction confirmée.
+
+## Vérifications complémentaires effectivement consultées
+
+- Entretiens 2.15 : https://confucius.page/analects/2.15/ et https://confucius.page/analects-2-15/ ; texte chinois et traductions Legge, Eno, Slingerland. Parallélisme confirmé ; nuances de 罔 et 殆 à préserver. Sites de consultation, non éditions critiques autonomes.
+- Oruka : https://plato.stanford.edu/entries/african-sage/ (sections 2 et 3) et https://iep.utm.edu/african-sage/ ; projet d'entretiens à Nairobi, critique du biais eurocentrique et débats méthodologiques confirmés. Œuvre originale non consultée.
+- Apologie 37e–38a : https://adfonteslibrary.org/work-plato-apology ; extrait grec consulté, référence à l'examen de soi et d'autrui confirmée. Édition Perseus et Euthyphron restent à contrôler.
