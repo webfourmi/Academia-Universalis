@@ -126,7 +126,7 @@ const civilisations = [
     1,
     "Plusieurs lignées ont coexisté et parfois échangé des gènes."
   ],
-  "seminar": "400 à 600 mots : Pourquoi l’évolution humaine ressemble-t-elle davantage à un arbre avec plusieurs branches qu’à une échelle dont les étapes se succèdent jusqu’à Homo sapiens ? Appuyez votre réponse sur un exemple du cours. Barème sur 20 : exactitude 6, parentés 5, preuves 5, argumentation 4. Corrigé indicatif : divergence depuis un ancêtre commun, coexistence des lignées, évolution en mosaïque, fossiles et génétique avec leurs limites.",
+  "seminar": "400 à 600 mots : Pourquoi l’évolution humaine ressemble-t-elle davantage à un arbre avec plusieurs branches qu’à une échelle dont les étapes se succèdent jusqu’à Homo sapiens ? Appuyez votre réponse sur un exemple du cours. Barème sur 20 : exactitude 6, parentés 5, preuves 5, argumentation 4. Corrigé indicatif : divergence depuis un ancêtre commun, coexistence des lignées, évolution en mosaïque, fossiles et génétique avec leurs limites. Corpus : Jebel Irhoud et génomes anciens du cours. Attendus : distinguer divergence et coexistence ; expliquer pourquoi la face et la boîte crânienne d’Irhoud illustrent une évolution en mosaïque ; distinguer preuve anatomique et preuve génétique. Une coexistence chronologique ne démontre pas à elle seule un métissage. Conclusion : le modèle ramifié admet des échanges entre certaines lignées.",
   "review": "J+2 : définir divergence et mosaïque. J+7 : expliquer les deux datations et leurs limites. J+30 : reconstruire une chronologie et expliquer les échanges génétiques.",
   "sources": [
     [
@@ -275,7 +275,7 @@ const civilisations = [
     1,
     "Une occupation est une preuve locale, non une généalogie ni un itinéraire."
   ],
-  "seminar": "500–700 mots : les dispersions humaines exigeaient-elles des innovations anatomiques ou techniques particulières ? Mobiliser Dmanisi et deux autres sites. Barème /20 : données 6, méthodes 5, critique 5, argumentation 4. Corrigé indicatif : Dmanisi contredit la nécessité d'un gros cerveau ; le Sahul pose la question des traversées ; White Sands montre la valeur des datations indépendantes. Éviter les conclusions causales sans preuve.",
+  "seminar": "500–700 mots : les dispersions humaines exigeaient-elles des innovations anatomiques ou techniques particulières ? Mobiliser Dmanisi et deux autres sites. Barème /20 : données 6, méthodes 5, critique 5, argumentation 4. Corrigé indicatif : Dmanisi contredit la nécessité d'un gros cerveau ; le Sahul pose la question des traversées ; White Sands montre la valeur des datations indépendantes. Éviter les conclusions causales sans preuve. Attendus : distinguer les outils datés de Dmanisi et les fossiles ; expliquer que leur anatomie ne permet pas de poser un seuil cérébral nécessaire à la dispersion. Madjedbebe documente une occupation proposée du Sahul, non la technique exacte de traversée. White Sands illustre la confrontation de méthodes indépendantes. Conclusion : les conditions nécessaires à chaque dispersion restent à établir.",
   "review": "J+2 : distinguer Homo et Sapiens, Ma et ka. J+7 : restituer les quatre sites et leurs preuves. J+30 : expliquer le débat de Misliya et l'effet réservoir. Flashcards : D4500 → 546 cm³ ; Sahul → Australie et Nouvelle-Guinée ; OSL → dernière remise à zéro suffisante du signal par la lumière ; présence → pas filiation ; White Sands → empreintes ; Misliya → âge discuté.",
   "sources": [
     [
@@ -437,7 +437,7 @@ const civilisations = [
     0,
     "La dent peut situer un événement biologique ; elle ne démontre pas à elle seule une résidence continue."
   ],
-  "seminar": "500 à 700 mots : discuter la proposition « un village implique une population sédentaire ». Comparer Binford [1] et Hayonim [2], formuler une hypothèse alternative et son test. Barème /20 : concepts 5, sources et méthode 6, alternatives 5, argumentation 4. Corrigé indicatif : distinguer investissement, saison de présence et continuité ; une architecture durable peut être réutilisée. La convergence d’indices stratifiés renforce une hypothèse sans abolir son incertitude.",
+  "seminar": "500 à 700 mots : discuter la proposition « un village implique une population sédentaire ». Comparer Binford [1] et Hayonim [2], formuler une hypothèse alternative et son test. Barème /20 : concepts 5, sources et méthode 6, alternatives 5, argumentation 4. Corrigé indicatif : distinguer investissement, saison de présence et continuité ; une architecture durable peut être réutilisée. La convergence d’indices stratifiés renforce une hypothèse sans abolir son incertitude. Attendus : définir mobilité résidentielle et logistique ; opposer résidence prolongée et retours saisonniers ; expliquer comment les dents renseignent la saison de chasse plutôt que la durée du séjour. Proposer un test par séries stratifiées et indices saisonniers indépendants. Une architecture durable n’exclut pas les déplacements.",
   "review": "Rappel actif : cartes individuelles, puis comparaison des deux stratégies sans notes. Refaire le laboratoire à J+7 et le séminaire à J+30.",
   "flashcards": [
     [
@@ -657,7 +657,7 @@ const civilisations = [
     1,
     "Une série de caractères biologiques contextualisés appuie l'hypothèse ; les outils seuls documentent surtout des activités."
   ],
-  "seminar": "500–700 mots : comparer Tianluoshan et Xihuatoxtla. Pourquoi ne peut-on pas fixer une date mondiale de l'invention agricole ? Barème /20 : concepts 5, comparaison des preuves 6, limites 5, argumentation 4. Corrigé indicatif : les indicateurs, chronologies et populations diffèrent ; distinguer présence, gestion, transformation et dépendance alimentaire.",
+  "seminar": "500–700 mots : comparer Tianluoshan et Xihuatoxtla. Pourquoi ne peut-on pas fixer une date mondiale de l'invention agricole ? Barème /20 : concepts 5, comparaison des preuves 6, limites 5, argumentation 4. Corrigé indicatif : les indicateurs, chronologies et populations diffèrent ; distinguer présence, gestion, transformation et dépendance alimentaire. Attendus : distinguer culture et domestication ; à Tianluoshan, expliquer les bases d’épillets et les proportions de restes végétaux ; à Xihuatoxtla, discuter les microrestes dans leur contexte. Les deux archives ne mesurent pas la même transformation. Conclusion : processus régionaux, progressifs et non synchrones.",
   "review": "Réviser les cartes individuelles ; à J+7 refaire les calculs sans notes ; à J+30 comparer trois dossiers sans confondre leurs indicateurs.",
   "flashcards": [
     [
@@ -903,7 +903,7 @@ const civilisations = [
     1,
     "La forme matérielle seule ne définit pas l'institution politique."
   ],
-  "seminar": "Comparer les deux sites en 500 mots. Barème : contexte 5, preuves 6, limites 5, argumentation 4. Plan indicatif : habitat et durée, coopération et santé, limites de l'inférence politique.",
+  "seminar": "Comparer les deux sites en 500 mots. Barème : contexte 5, preuves 6, limites 5, argumentation 4. Plan indicatif : habitat et durée, coopération et santé, limites de l'inférence politique. Problématique : les villages durables impliquent-ils une autorité politique centralisée ? Corpus : Jéricho [1] et Çatalhöyük [2]. Attendus : la tour et le mur attestent un investissement collectif, mais leur fonction reste discutée ; les dépôts de Çatalhöyük cumulent des occupations et ne donnent pas un effectif simultané. Discuter les biais funéraires de l’indice de juvénilité. Comparer les échelles et proposer une preuve supplémentaire de centralisation. Conclusion : coopération et centralisation ne sont pas synonymes.",
   "review": "J+2 définir les concepts ; J+7 refaire les calculs ; J+30 comparer les deux sites.",
   "flashcards": [
     [
@@ -1106,7 +1106,7 @@ const civilisations = [
     1,
     "Une relation de recoupement établit une chronologie relative."
   ],
-  "seminar": "Dossier de synthèse du cycle : 600 mots comparant deux études des leçons 1 à 5. Identifier contexte, méthode, résultat, incertitude et hypothèse alternative. Barème /20 : contexte 4, méthodes 6, critique 6, références 4. Plan corrigé : deux dossiers distincts, comparaison des événements datés, limites et données complémentaires.",
+  "seminar": "Dossier de synthèse du cycle : 600 mots comparant deux études des leçons 1 à 5. Identifier contexte, méthode, résultat, incertitude et hypothèse alternative. Barème /20 : contexte 4, méthodes 6, critique 6, références 4. Plan corrigé : deux dossiers distincts, comparaison des événements datés, limites et données complémentaires. Attendus : pour chaque dossier, nommer le matériau, son contexte, la méthode et l’événement effectivement daté. Comparer les incertitudes sans confondre intervalle calibré et erreur de mesure. Formuler une hypothèse alternative testable et une donnée susceptible de la départager. Citer les publications effectivement utilisées. La conclusion doit répondre à la problématique commune, non juxtaposer deux résumés.",
   "review": "J+2 reconstruire la coupe ; J+7 interpréter les intervalles ; J+30 refaire le dossier comparatif.",
   "flashcards": [
     [
