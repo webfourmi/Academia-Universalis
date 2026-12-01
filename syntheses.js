@@ -43,6 +43,8 @@ function showWrittenProjects() {
 }
 
 function noteTitle(key) {
+  const examLabels={'synthese:histoire-cycle1-examen-note-initiale':'Examen histoire I · Note initiale','synthese:histoire-cycle1-examen-note-revisee':'Examen histoire I · Note révisée','synthese:histoire-cycle1-examen-revision':'Examen histoire I · Copie révisée'};
+  if(examLabels[key])return examLabels[key];
   const project = writtenProjects.find(item => key==='synthese:'+item.id);
   if (project) return project.title;
   const target = lessonForNote(key);
@@ -54,6 +56,11 @@ function noteTitle(key) {
   return key;
 }
 
+function examGrade(value){
+ const raw=String(value??'').trim().replace(',','.');
+ if(!/^\d+(?:\.\d+)?$/.test(raw))return undefined;
+ const n=Number(raw);return Number.isFinite(n)&&n>=0&&n<=20?n:undefined;
+}
 function installSavedAnswer(input,key){
  const preview=document.createElement('div');preview.style.whiteSpace='pre-wrap';
  const button=document.createElement('button');button.type='button';
@@ -62,6 +69,8 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;preview.textContent=S.notes[key]||'';button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
+ const isExamGrade=/^synthese:histoire-cycle1-examen-note-(initiale|revisee)$/.test(key);
+ if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
  };
