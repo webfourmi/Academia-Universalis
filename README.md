@@ -6,7 +6,7 @@ Université personnelle indépendante et cosmopolite, sans diplôme officiel. PW
 
 ## Version et accès
 
-- Version de référence de cette branche : V0.34.7 (mise à jour des leçons de Psychologie selon la charte du 28 novembre).
+- Dernière version fusionnée dans `main` : **V0.54.0**. Les premiers cycles de psychologie, d’économie, de logique, de chinois et de méthodologie sont intégrés.
 - [Campus](https://webfourmi.github.io/Academia-Universalis/)
 - [Charte fondatrice](docs/Academia_Universalis_charte.pdf)
 - [Contrôle éditorial](docs/controle-editorial.html)
