@@ -2537,10 +2537,360 @@ Object.assign(editorialTutorAnswers, {
     ]
   }
 });
+const literatureTutorAnswers = {
+  "intro-litterature": {
+    "Professeur": [
+      [
+        "Distinguer performance et transcription",
+        "Une transcription conserve des mots mais peut perdre voix, gestes et interaction."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une œuvre orale est-elle nécessairement improvisée ?",
+        "Formulez votre réponse avant de consulter la piste."
+      ],
+      [
+        "Piste",
+        "Non : mémorisation et variation peuvent coexister."
+      ]
+    ],
+    "Examinateur": [
+      [
+        "Distinguer performance et transcription",
+        "Répondez sans consulter le cours."
+      ],
+      [
+        "Réponse attendue",
+        "Une transcription conserve des mots mais peut perdre voix, gestes et interaction."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Comparer deux versions d’un conte",
+        "Identifier provenance, collecteur et conditions de performance. Formulez une question délimitée et un plan."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critère de correction",
+        "Une transcription conserve des mots mais peut perdre voix, gestes et interaction. Vérifiez les indices dans votre copie ; aucune note automatique."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Comparer deux versions d’un conte",
+        "Identifier provenance, collecteur et conditions de performance."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une œuvre orale est-elle nécessairement improvisée ?",
+        "Non : mémorisation et variation peuvent coexister."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Étape de progression",
+        "Comparer deux versions d’un conte. Identifier provenance, collecteur et conditions de performance. Puis reformulez votre conclusion sans notes."
+      ]
+    ]
+  },
+  "genres-litteraires": {
+    "Professeur": [
+      [
+        "Classer une épopée",
+        "Le récit et la versification relèvent de deux axes distincts."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Un genre est-il universel et immuable ?",
+        "Formulez votre réponse avant de consulter la piste."
+      ],
+      [
+        "Piste",
+        "Non : les catégories et usages évoluent selon les contextes."
+      ]
+    ],
+    "Examinateur": [
+      [
+        "Classer une épopée",
+        "Répondez sans consulter le cours."
+      ],
+      [
+        "Réponse attendue",
+        "Le récit et la versification relèvent de deux axes distincts."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Comparer deux genres sans supposer une filiation",
+        "Identifier les conventions et rechercher des preuves de transmission. Formulez une question délimitée et un plan."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critère de correction",
+        "Le récit et la versification relèvent de deux axes distincts. Vérifiez les indices dans votre copie ; aucune note automatique."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Comparer deux genres sans supposer une filiation",
+        "Identifier les conventions et rechercher des preuves de transmission."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Un genre est-il universel et immuable ?",
+        "Non : les catégories et usages évoluent selon les contextes."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Étape de progression",
+        "Comparer deux genres sans supposer une filiation. Identifier les conventions et rechercher des preuves de transmission. Puis reformulez votre conclusion sans notes."
+      ]
+    ]
+  },
+  "odyssee": {
+    "Professeur": [
+      [
+        "Distinguer Ulysse acteur et narrateur",
+        "Le narrateur rétrospectif connaît des événements que son personnage ignorait."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Ulysse se met-il en scène, donc ment-il ?",
+        "Formulez votre réponse avant de consulter la piste."
+      ],
+      [
+        "Piste",
+        "Non : la sélection narrative ne suffit pas à démontrer un mensonge."
+      ]
+    ],
+    "Examinateur": [
+      [
+        "Distinguer Ulysse acteur et narrateur",
+        "Répondez sans consulter le cours."
+      ],
+      [
+        "Réponse attendue",
+        "Le narrateur rétrospectif connaît des événements que son personnage ignorait."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Comparer le faux nom et la révélation du nom",
+        "Lire le chant IX dans une édition identifiée ; distinguer traduction et texte grec. Formulez une question délimitée et un plan."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critère de correction",
+        "Le narrateur rétrospectif connaît des événements que son personnage ignorait. Vérifiez les indices dans votre copie ; aucune note automatique."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Comparer le faux nom et la révélation du nom",
+        "Lire le chant IX dans une édition identifiée ; distinguer traduction et texte grec."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Ulysse se met-il en scène, donc ment-il ?",
+        "Non : la sélection narrative ne suffit pas à démontrer un mensonge."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Étape de progression",
+        "Comparer le faux nom et la révélation du nom. Lire le chant IX dans une édition identifiée ; distinguer traduction et texte grec. Puis reformulez votre conclusion sans notes."
+      ]
+    ]
+  },
+  "fable": {
+    "Professeur": [
+      [
+        "Distinguer réfutation et pouvoir",
+        "Les réponses de l’Agneau contestent les griefs sans empêcher le dénouement."
+      ]
+    ],
+    "Socrate": [
+      [
+        "La morale épuise-t-elle le sens de la fable ?",
+        "Formulez votre réponse avant de consulter la piste."
+      ],
+      [
+        "Piste",
+        "Non : rythme, dialogue et structure permettent d’approfondir la lecture."
+      ]
+    ],
+    "Examinateur": [
+      [
+        "Distinguer réfutation et pouvoir",
+        "Répondez sans consulter le cours."
+      ],
+      [
+        "Réponse attendue",
+        "Les réponses de l’Agneau contestent les griefs sans empêcher le dénouement."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Comparer morale initiale et morale finale hypothétique",
+        "Relever les vers dans une édition identifiée et distinguer texte et réécriture. Formulez une question délimitée et un plan."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critère de correction",
+        "Les réponses de l’Agneau contestent les griefs sans empêcher le dénouement. Vérifiez les indices dans votre copie ; aucune note automatique."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Comparer morale initiale et morale finale hypothétique",
+        "Relever les vers dans une édition identifiée et distinguer texte et réécriture."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "La morale épuise-t-elle le sens de la fable ?",
+        "Non : rythme, dialogue et structure permettent d’approfondir la lecture."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Étape de progression",
+        "Comparer morale initiale et morale finale hypothétique. Relever les vers dans une édition identifiée et distinguer texte et réécriture. Puis reformulez votre conclusion sans notes."
+      ]
+    ]
+  },
+  "japon-heian": {
+    "Professeur": [
+      [
+        "Comparer fragment et narration",
+        "La juxtaposition thématique et la succession événementielle sont deux organisations possibles."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une liste est-elle nécessairement dépourvue d’ordre ?",
+        "Formulez votre réponse avant de consulter la piste."
+      ],
+      [
+        "Piste",
+        "Non : sa disposition peut produire des effets de contraste ou de progression."
+      ]
+    ],
+    "Examinateur": [
+      [
+        "Comparer fragment et narration",
+        "Répondez sans consulter le cours."
+      ],
+      [
+        "Réponse attendue",
+        "La juxtaposition thématique et la succession événementielle sont deux organisations possibles."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Comparer deux passages authentiques traduits",
+        "Noter traducteur, édition, date et limites de la comparaison. Formulez une question délimitée et un plan."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critère de correction",
+        "La juxtaposition thématique et la succession événementielle sont deux organisations possibles. Vérifiez les indices dans votre copie ; aucune note automatique."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Comparer deux passages authentiques traduits",
+        "Noter traducteur, édition, date et limites de la comparaison."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une liste est-elle nécessairement dépourvue d’ordre ?",
+        "Non : sa disposition peut produire des effets de contraste ou de progression."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Étape de progression",
+        "Comparer deux passages authentiques traduits. Noter traducteur, édition, date et limites de la comparaison. Puis reformulez votre conclusion sans notes."
+      ]
+    ]
+  },
+  "commentaire-litteraire": {
+    "Professeur": [
+      [
+        "Relier procédé et interprétation",
+        "La personnification de la maison et la répétition temporelle soutiennent une lecture de l’attente."
+      ]
+    ],
+    "Socrate": [
+      [
+        "Une interprétation plausible est-elle une certitude ?",
+        "Formulez votre réponse avant de consulter la piste."
+      ],
+      [
+        "Piste",
+        "Non : préciser les limites et examiner les indices contraires."
+      ]
+    ],
+    "Examinateur": [
+      [
+        "Relier procédé et interprétation",
+        "Répondez sans consulter le cours."
+      ],
+      [
+        "Réponse attendue",
+        "La personnification de la maison et la répétition temporelle soutiennent une lecture de l’attente."
+      ]
+    ],
+    "Directeur de mémoire": [
+      [
+        "Construire deux lectures concurrentes d’un passage",
+        "Citer précisément le texte, distinguer indice et hypothèse. Formulez une question délimitée et un plan."
+      ]
+    ],
+    "Correcteur": [
+      [
+        "Critère de correction",
+        "La personnification de la maison et la répétition temporelle soutiennent une lecture de l’attente. Vérifiez les indices dans votre copie ; aucune note automatique."
+      ]
+    ],
+    "Chercheur": [
+      [
+        "Construire deux lectures concurrentes d’un passage",
+        "Citer précisément le texte, distinguer indice et hypothèse."
+      ]
+    ],
+    "Contradicteur": [
+      [
+        "Une interprétation plausible est-elle une certitude ?",
+        "Non : préciser les limites et examiner les indices contraires."
+      ]
+    ],
+    "Mentor": [
+      [
+        "Étape de progression",
+        "Construire deux lectures concurrentes d’un passage. Citer précisément le texte, distinguer indice et hypothèse. Puis reformulez votre conclusion sans notes."
+      ]
+    ]
+  }
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
- const result=[...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
+ const result=[...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
  if(mode==='Professeur'){
   sections.forEach(([heading,body])=>add(heading,body));
