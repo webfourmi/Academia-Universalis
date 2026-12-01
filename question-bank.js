@@ -8,8 +8,14 @@ const QuestionBank = (() => {
         function insert(kind, prompt, answer, extra = {}) {
           if(typeof prompt !== 'string' || !prompt.trim() || typeof answer !== 'string' || !answer.trim()) return;
           const id = scope+':'+kind+':'+encodeURIComponent(prompt.normalize('NFC').trim());
-          if(!questions.has(id)) questions.set(id, {id, courseKey:course.key, lessonId:lesson.id, kind, prompt, answer, ...extra});
+          if(!questions.has(id)) questions.set(id, {id, courseKey:course.key, lessonId:lesson.id, kind, prompt, answer, ...annotate(kind,prompt), ...extra});
         }
+        // Métadonnées éditoriales explicites : aucune attribution automatique de notion.
+        const metadata = Array.isArray(lesson.questionMetadata)?lesson.questionMetadata:[];
+        const annotate = (kind,prompt) => {
+          const m=metadata.find(x=>x&&x.kind===kind&&x.prompt===prompt);
+          return {notionIds:Array.isArray(m?.notionIds)?[...new Set(m.notionIds.filter(x=>typeof x==='string'&&x.trim()))]:[],difficulty:['recall','understanding','application','analysis'].includes(m?.difficulty)?m.difficulty:null,remediation:typeof m?.remediation==='string'?m.remediation:null};
+        };
         const quiz = lesson.quiz;
         if(Array.isArray(quiz) && Array.isArray(quiz[1]) && Number.isInteger(quiz[2]) && quiz[2]>=0 && quiz[2]<quiz[1].length && quiz[1].every(x=>typeof x==='string')) {
           insert('quiz',quiz[0],quiz[1][quiz[2]],{choices:[...quiz[1]],correctIndex:quiz[2],explanation:typeof quiz[3]==='string'?quiz[3]:''});
