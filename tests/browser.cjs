@@ -655,6 +655,31 @@ async function verifyEconomicsCycle(browser,viewport){
  await context.close();
 }
 
+async function verifyLogicCycle(browser,viewport){
+ const context=await browser.newContext({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+ const page=await context.newPage();
+ await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
+ const listed=await page.evaluate(()=>courseCampusActivities(firstYearCourses[6],'Laboratoire')
+   .some(entry=>entry.lessonId==='validite'&&entry.section==='lesson-logic-lab'));
+ assert.ok(listed);
+ await page.evaluate(()=>spaceLesson('logique','validite','lesson-logic-lab'));
+ const lab=page.locator('#lesson-logic-lab').locator('..');
+ await lab.getByRole('combobox').selectOption('consequent');
+ await lab.locator('[name=q]').check();
+ await lab.getByRole('button',{name:'Vérifier cette ligne'}).click();
+ assert.match(await lab.getByRole('status').textContent(),/est un contre-modèle/);
+ await lab.getByRole('combobox').selectOption('modus');
+ await lab.getByRole('button',{name:'Vérifier cette ligne'}).click();
+ assert.match(await lab.getByRole('status').textContent(),/ne fournit pas de contre-modèle/);
+ await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await context.setOffline(true);
+ await page.reload();
+ await page.evaluate(()=>spaceLesson('logique','validite','lesson-logic-lab'));
+ await lab.getByRole('button',{name:'Vérifier cette ligne'}).click();
+ assert.match(await lab.getByRole('status').textContent(),/deuxième prémisse/);
+ await context.close();
+}
+
 async function verifyTutor(browser,viewport){
  const context=await browser.newContext({viewport});
  const page=await context.newPage();
@@ -694,6 +719,6 @@ async function verifyTutor(browser,viewport){
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
-    for(const viewport of [{width:390,height:844},{width:1366,height:768}]){await verify(browser,viewport);await verifyMath(browser,viewport);await verifyHistory(browser,viewport);await verifyPhilosophy(browser,viewport);await verifyLiterature(browser,viewport);await verifyPhysics(browser,viewport);await verifyPsychology(browser,viewport);await verifyEconomicsCycle(browser,viewport);await verifyTutor(browser,viewport);}
+    for(const viewport of [{width:390,height:844},{width:1366,height:768}]){await verify(browser,viewport);await verifyMath(browser,viewport);await verifyHistory(browser,viewport);await verifyPhilosophy(browser,viewport);await verifyLiterature(browser,viewport);await verifyPhysics(browser,viewport);await verifyPsychology(browser,viewport);await verifyEconomicsCycle(browser,viewport);await verifyLogicCycle(browser,viewport);await verifyTutor(browser,viewport);}
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
