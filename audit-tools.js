@@ -3069,11 +3069,61 @@ const psychologyCycleOneTutor = [
 ];
 const psychologyTutorRoles = ['Socrate','Examinateur','Directeur de mémoire','Contradicteur','Mentor'];
 
+const economicsCycleOneTutor = {
+  "arbitrages": [
+    "Quel choix abandonnes-tu vraiment si les deux créneaux se chevauchent ?",
+    "Recalculer les gains en valorisant le trajet à 5 €, puis justifier le choix.",
+    "Comparer deux horaires de travail en explicitant les coûts fixes et les coûts par heure.",
+    "Une option moins rémunérée peut libérer du temps. Comparer les gains par créneau complet.",
+    "Refaire le calcul avec deux valuations du temps et indiquer le seuil de changement."
+  ],
+  "equilibre": [
+    "Si tu changes seulement le prix, quel terme des équations doit rester fixe ?",
+    "Résoudre deux équilibres et identifier quelle courbe s’est déplacée.",
+    "Formuler une hypothèse sur un choc de coût, puis proposer des séries de prix et quantités.",
+    "Une hausse de prix peut venir d’une demande plus forte ou d’une offre plus faible.",
+    "Tracer un tableau de prix et quantités, puis retrouver l’équilibre par le calcul."
+  ],
+  "institutions": [
+    "Le plafond empêche-t-il le prix d’équilibre de se former ? Comment le vérifies-tu ?",
+    "Calculer l’excès de demande sous deux plafonds et nommer deux indicateurs d’accès.",
+    "Comparer les délais et le taux de service d’une attribution par file et d’une aide ciblée.",
+    "Une baisse du prix affiché peut s’accompagner d’un délai plus long ou d’un changement de qualité.",
+    "Tracer offre et demande, placer le plafond et colorer l’écart de quantités."
+  ],
+  "monnaie": [
+    "Du point de vue de la banque, le dépôt du client représente-t-il une créance ou une dette ?",
+    "Inscrire un prêt et son dépôt au bilan, puis exprimer un revenu en paniers.",
+    "Construire deux paniers et comparer les indices de coût sur deux dates.",
+    "Une hausse d’un seul prix peut réduire le pouvoir d’achat du ménage sans mesurer l’inflation globale.",
+    "Faire deux tableaux : un bilan avant et après prêt, puis un panier avant et après hausse."
+  ],
+  "crises": [
+    "Quels actifs sont mobilisables aujourd’hui ? Lesquels ne le sont qu’à terme ?",
+    "Calculer la caisse manquante et le montant de perte qui annule l’actif net.",
+    "Comparer deux crises documentées en distinguant retraits, pertes d’actifs et mesures publiques.",
+    "Une banque peut détenir assez d’actifs à long terme et rester incapable d’honorer une échéance immédiate.",
+    "Séparer dans chaque exercice la date des retraits et la date d’évaluation des actifs."
+  ],
+  "elasticite": [
+    "Quel dénominateur faut-il utiliser pour que l’inversion des deux points conserve la valeur absolue ?",
+    "Calculer l’élasticité au point milieu et expliquer l’écart entre recettes et bénéfice.",
+    "Estimer la réaction à un prix en choisissant une période et des produits comparables.",
+    "La saison et une promotion simultanée peuvent expliquer une variation de quantité attribuée au prix.",
+    "Faire un tableau des deux prix, quantités et recettes, puis vérifier les quatre unités."
+  ]
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
  const result=[...(physicsCycleOneTutor[lesson.id]?.[mode]||[]),...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
+ const economicsGuide = Object.hasOwn(economicsCycleOneTutor, lesson.id) ? economicsCycleOneTutor[lesson.id] : null;
+ if (economicsGuide) {
+  const roleIndex = psychologyTutorRoles.indexOf(mode);
+  if (roleIndex >= 0) add('Guide d’économie', economicsGuide[roleIndex]);
+  if (mode === 'Correcteur') add('Corrigé du séminaire', text(lesson.seminarCorrection));
+ }
  const psychologyGuide = psychologyCycleOneTutor.find(([id]) => id === lesson.id);
  if (psychologyGuide) {
   const roleIndex = psychologyTutorRoles.indexOf(mode);
