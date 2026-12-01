@@ -7,7 +7,8 @@ const mathFoundationSources = {
 
 const mathFoundationLessons = [
   {
-    id: 'fondements-1', title: 'Qu’est-ce que les mathématiques ?', source: 'logique', prerequisite: 'Rappel facultatif : Savoir reconnaître un nombre entier pair.',
+    id: 'fondements-1',
+    revisionQuestions: [{"kind":"recall","prompt":"Démontrez que la somme de deux entiers impairs est paire.","answer":"1. Prendre deux entiers impairs quelconques a = 2k + 1 et b = 2m + 1, avec k et m entiers.\n2. Additionner : a + b = 2k + 1 + 2m + 1 = 2k + 2m + 2.\n3. Factoriser : a + b = 2(k + m + 1).\n4. k + m + 1 est entier, donc la somme est paire par définition. Des exemples numériques seuls ne prouvent pas le résultat pour tous les entiers.","notionIds":["Démonstration et parité"],"difficulty":"application","remediation":"Relire Observer puis démontrer ; Exo7, Logique et raisonnements."}], title: 'Qu’est-ce que les mathématiques ?', source: 'logique', prerequisite: 'Rappel facultatif : Savoir reconnaître un nombre entier pair.',
     objective: 'Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.',
     sections: [
       ['Définir et poser les règles', 'Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes.'],
