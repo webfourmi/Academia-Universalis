@@ -427,7 +427,9 @@ async function verifyHistory(browser, viewport) {
     if(await lab.locator('[data-physics-note="hypothese"]').count()){
       await lab.getByText('Carnet expérimental',{exact:true}).click();
       await lab.locator('[data-physics-note="hypothese"]').fill('Prédiction expérimentale de test');
+      await lab.locator('[data-physics-note="hypothese"]').locator('..').getByRole('button',{name:'Enregistrer',exact:true}).click();
       await lab.locator('[data-physics-note="interpretation"]').fill('Interprétation expérimentale de test');
+      await lab.locator('[data-physics-note="interpretation"]').locator('..').getByRole('button',{name:'Enregistrer',exact:true}).click();
       await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='physique'),index),index);
       assert.equal(await lab.locator('[data-physics-note="hypothese"]').inputValue(),'Prédiction expérimentale de test');
       assert.equal(await lab.locator('[data-physics-note="interpretation"]').inputValue(),'Interprétation expérimentale de test');
