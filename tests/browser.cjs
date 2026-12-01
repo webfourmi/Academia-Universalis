@@ -582,15 +582,23 @@ async function verifyPsychology(browser, viewport) {
   await page.locator('.subject-card').getByRole('button',{name:'Psychologie',exact:true}).click();
   await page.getByText('Pour commencer (facultatif)',{exact:true}).click();
   assert.equal(await page.getByRole('link',{name:/Conférence.*Yale/}).getAttribute('target'),'_blank');
-  const openLesson = index => page.evaluate(i => showLesson(firstYearCourses[4], i), index);
-  for (let index=0; index<5; index++) {
-    await openLesson(index);
+  const openLesson = id => page.evaluate(lessonId => {
+    const course = firstYearCourses[4];
+    const index = course.lessons.findIndex(lesson => lesson.id === lessonId);
+    if (index < 0) throw Error(lessonId);
+    showLesson(course,index);
+  },id);
+  const cycleIds = ['intro-psychologie','methodes','perception','attention','mecanismes-memoire','memoire','apprentissage'];
+  const lessonIds = await page.evaluate(() => firstYearCourses[4].lessons.map(lesson => lesson.id));
+  for (const id of cycleIds) {
+    assert.equal(lessonIds.filter(lessonId => lessonId === id).length,1,id);
+    await openLesson(id);
     await page.locator('.lesson-plan a[href="#lesson-section-0"]').click();
     assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
-    await page.getByText('Barème et pistes de réponse',{exact:true}).click();
-    await page.getByRole('heading',{name:'Barème sur 20'}).waitFor();
+    await page.getByText('Corrigé indicatif du séminaire',{exact:true}).click();
+    await page.getByRole('heading',{name:'Notions du séminaire',exact:true}).waitFor();
   }
-  await openLesson(2);
+  await openLesson('memoire');
   await page.getByText('Rappel des prérequis (facultatif)',{exact:true}).click();
   await page.getByText(/Pour comparer deux stratégies, appliquer le même test/).waitFor();
   await page.locator('summary').filter({hasText:/^Quiz$/}).click();
@@ -603,9 +611,9 @@ async function verifyPsychology(browser, viewport) {
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
-  await openLesson(2);
+  await openLesson('memoire');
   assert.equal(await page.locator('#history-done').isChecked(),true);
-  assert.match(await page.locator('#lesson-dossier').textContent(),/swahili/);
+  assert.match(await page.locator('#lesson-dossier').textContent(),/nature du matériel/);
   await context.close();
 }
 
@@ -626,15 +634,21 @@ async function verifyTutor(browser,viewport){
   return n;
  });
  assert.ok(count>=40);
- await page.evaluate(()=>showLesson(firstYearCourses[4],0));
+ await page.evaluate(()=>showLesson(firstYearCourses[4],firstYearCourses[4].lessons.findIndex(lesson=>lesson.id==='methodes')));
  const panel=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
  await panel.locator(':scope > summary').click();
  await panel.locator('select').selectOption('Socrate');
- assert.match(await panel.locator('[data-local-tutor]').textContent(),/troisième variable/);
+ assert.match(await panel.locator('[data-local-tutor]').textContent(),/motivation peut précéder ce choix/);
+ const roleNames=await panel.locator('select option').allTextContents();
+ assert.equal(roleNames.length,8);
+ for(const role of roleNames){
+  await panel.locator('select').selectOption(role);
+  assert.ok(await panel.locator('[data-local-tutor] details').count(),role);
+ }
  await page.waitForFunction(()=>navigator.serviceWorker.controller);
  await context.setOffline(true);
  await page.reload();
- await page.evaluate(()=>showLesson(firstYearCourses[4],0));
+ await page.evaluate(()=>showLesson(firstYearCourses[4],firstYearCourses[4].lessons.findIndex(lesson=>lesson.id==='methodes')));
  assert.ok(await page.locator('[data-local-tutor]').count());
  await context.close();
 }
