@@ -3,7 +3,7 @@ const philosophie = [
     "id": "introduction-philosophie",
     revisionQuestions: [{"kind":"recall","prompt":"Une bibliothèque est fréquentée par 80 % des habitants. Cette donnée suffit-elle à justifier une hausse de son budget ?","answer":"1. La fréquentation est une donnée descriptive.\n2. La hausse du budget est une conclusion normative.\n3. Il faut expliciter un principe, par exemple favoriser l’accès au savoir, et examiner les autres besoins et les coûts.\n4. Une fréquentation élevée peut soutenir une décision sous ces conditions, mais ne la démontre pas à elle seule.","notionIds":["Faits et normes","Justification normative"],"difficulty":"analysis","remediation":"Passer du fait à la norme"},{"kind":"recall","prompt":"L’absence de textes écrits suffit-elle à exclure une tradition de la philosophie ? Construisez une objection.","answer":"1. Identifier la prémisse implicite : toute philosophie devrait être écrite.\n2. Examiner un contre-exemple : les entretiens de Henry Odera Oruka documentent des réflexions critiques exprimées oralement.\n3. Conclure que l’absence d’écriture ne suffit pas à exclure une réflexion philosophique.\n4. Nuancer : la transcription, la traduction et les critères de sélection du chercheur doivent être examinés. Une tradition orale n’est pas automatiquement philosophique pour autant.","notionIds":["Traditions philosophiques","Argumentation critique"],"difficulty":"analysis","remediation":"Relire L’oralité est-elle un obstacle ? et Des traditions plurielles ; référence [3] du cours."}],
     "title": "Qu’est-ce que la philosophie ?",
-    "goal": "Distinguer cinq branches de la philosophie, reconstruire un argument et formuler une objection contextualisée.",
+    "goal": "Distinguer six branches de la philosophie, reconstruire un argument et formuler une objection contextualisée.",
     "prerequisite": "Rappel facultatif : Aucun.",
     "sections": [
       [
@@ -45,6 +45,14 @@ const philosophie = [
       [
         "Lire et comparer",
         "Lire d'abord la question à laquelle répond le texte, repérer la thèse, reconstruire les raisons, puis identifier une difficulté. Dans les deux dossiers [3,4], distinguer parole attribuée, contexte de transmission et interprétation. Une analogie entre entretiens et dialogue ne rend pas les traditions identiques."
+      ],
+      [
+        "De la question à la problématique",
+        "Une question demande une réponse ; une problématique explicite la difficulté qui rend plusieurs réponses défendables. Exemple fictif : faut-il donner à tous le même accès à une salle publique ? L’égalité de traitement favorise une règle commune ; l’égalité d’accès peut demander des aménagements différents. La difficulté consiste à justifier une différence de traitement sans arbitraire. On ne résout pas ce problème en répétant simplement le mot égalité."
+      ],
+      [
+        "Objection, réponse et révision",
+        "Une objection vise une prémisse, une inférence ou la portée d’une conclusion. Si une règle de priorité au besoin exclut durablement les autres habitants, on peut contester sa portée plutôt que nier la valeur du besoin. Une réponse possible limite la priorité dans le temps et prévoit un réexamen. Cette réponse reste à discuter : elle ne prouve pas que tout partage temporaire soit juste."
       ],
       [
         "Glossaire",
@@ -106,7 +114,7 @@ const philosophie = [
     ],
     "dossier": "Lire le passage 38a de Platon [4] et la section 1 de la notice sur Oruka [3]. Relever une question, une réponse et une limite de la transmission pour chaque document. Lecture complémentaire : OpenStax 1.1 [1]. Documents authentiques accessibles par liens ; traduction française intégrale non fournie.",
     "activity": "Atelier : une commune possède une seule salle libre. A affirme qu'elle doit être réservée aux habitants les plus nombreux. B soutient qu'elle doit accueillir ceux qui n'ont aucun autre lieu. 1. Formuler les deux principes. 2. Reconstruire l'argument B en deux prémisses. 3. Proposer un contre-exemple à A. 4. Indiquer une donnée empirique nécessaire. 5. Réviser son propre jugement.",
-    "correction": "A privilégie le nombre, B la priorité au besoin. P1 : à bénéfice comparable, une ressource publique rare devrait prioriser les personnes sans alternative. P2 : le groupe B n'a pas d'alternative, contrairement au groupe A. Conclusion : sous ces conditions, B est prioritaire. Contre-exemple à A : une majorité dispose déjà de plusieurs salles tandis qu'une minorité n'en a aucune. Vérifier les alternatives, les effectifs et les usages. La conclusion reste conditionnelle ; on peut proposer un partage du temps.",
+    "correction": "A privilégie le nombre, B la priorité au besoin. P1 : à bénéfice comparable, une ressource publique rare devrait prioriser les personnes sans alternative. P2 : le groupe B n'a pas d'alternative, contrairement au groupe A. Conclusion : sous ces conditions, B est prioritaire. Contre-exemple à A : une majorité dispose déjà de plusieurs salles tandis qu'une minorité n'en a aucune. Vérifier les alternatives, les effectifs et les usages. La conclusion reste conditionnelle ; on peut proposer un partage du temps. Méthode de correction : distinguer d’abord les faits à vérifier des principes normatifs ; écrire ensuite les prémisses et la conclusion ; tester la règle majoritaire par un contre-exemple ; enfin comparer la priorité temporaire et le partage du temps selon leurs effets et leur justification. Une autre conclusion est recevable si elle explicite ses principes et répond aux objections.",
     "quiz": [
       "Un argument valide garantit-il une conclusion vraie ?",
       [
