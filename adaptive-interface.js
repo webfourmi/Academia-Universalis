@@ -38,9 +38,10 @@ function showAdaptiveRevision(){
   panel.innerHTML='<p>'+e(session.cursor+1)+' / '+e(session.queue.length)+'</p><h3>'+e(q.prompt)+'</h3><div id="ar-answer"></div><p id="ar-feedback" role="status"></p><button id="ar-stop">Terminer cette séance</button>';
   const answer=panel.querySelector('#ar-answer');
   function respond(response){
+   if(S.adaptiveSession?.cursor!==session.cursor)return;
    const result=RevisionSessions.respond(session,bank,S.adaptiveStates||{},response,localStudyDate());
    if(!auditSave({adaptiveSession:result.session,adaptiveStates:result.states}))return;
-   answer.innerHTML='<p role="status">'+(result.feedback.correct===null?'Réponse enregistrée':result.feedback.correct?'Réponse correcte':'Réponse incorrecte')+'</p><p style="white-space:pre-wrap">'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p><button id="ar-next">Suivant</button>';
+   answer.innerHTML='<p role="status">'+(result.feedback.correct===null?'Réponse enregistrée':result.feedback.correct?'Réponse correcte':'Réponse incorrecte')+'</p><p style="white-space:pre-wrap">'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p>'+(result.feedback.needsReview?'<section><h4>À retravailler</h4><p>'+e(result.feedback.notionIds.join(' · '))+'</p><p>'+e(result.feedback.remediation||'Reprendre le passage du cours associé à cette question.')+'</p></section>':'')+'<button id="ar-next">Suivant</button>';
    answer.querySelector('#ar-next').onclick=draw;
   }
   if(q.kind==='quiz'){q.choices.forEach((choice,index)=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>respond({choice:index});answer.append(b);});}
