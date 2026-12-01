@@ -3009,11 +3009,77 @@ const physicsCycleOneTutor={
     ]
   }
 };
+const psychologyCycleOneTutor = [
+  [
+    "intro-psychologie",
+    "Les deux tests donnent-ils le même classement ? Cherche une différence de consigne avant de conclure.",
+    "Proposer deux indicateurs et une prédiction réfutable. Vérifier la distinction entre concept, mesure et résultat.",
+    "Comment le rythme des stimuli modifie-t-il les erreurs ? Comparer deux rythmes et présenter limites et résultats.",
+    "Un score stable peut mesurer surtout la vitesse de lecture. Proposer une tâche réduisant cette exigence.",
+    "Reprendre une définition, puis inventer deux mesures du même concept et préciser ce que chacune laisse de côté."
+  ],
+  [
+    "methodes",
+    "Qui choisit la condition de travail ? Demande-toi si la motivation peut précéder ce choix.",
+    "Distinguer association et causalité, puis concevoir un essai volontaire. Vérifier affectation, contrôle et mesure.",
+    "Le bruit modifie-t-il le repérage de cibles ? Décrire les groupes, le critère de réussite et la portée attendue des résultats.",
+    "Un programme d’étude pourrait sembler efficace parce qu’il attire les étudiants déjà les mieux préparés.",
+    "Redessiner la chaîne hypothèse, manipulation, mesure et conclusion avec un exemple inédit."
+  ],
+  [
+    "perception",
+    "Que changerais-tu pour tester le contexte tout en gardant la forme du signal identique ?",
+    "Proposer quatre conditions croisant contexte et consigne. Expliquer comment calculer et interpréter les contrastes.",
+    "La consigne amplifie-t-elle l’effet du contexte ? Prévoir un plan factoriel et présenter les proportions par condition.",
+    "Un participant peut voir la même forme et choisir une autre catégorie en réponse à la consigne.",
+    "Dessiner les quatre cases du plan ; justifier chaque comparaison à voix haute avant de regarder le corrigé."
+  ],
+  [
+    "attention",
+    "Si le score principal est stable, quelle autre mesure révélerait le coût de la double tâche ?",
+    "Expliquer les résultats des deux tâches et proposer un contrôle du compromis vitesse-précision.",
+    "Comment une consigne de priorité déplace-t-elle le coût de la double tâche ? Mesurer les deux performances et discuter l’entraînement.",
+    "Une hausse de la détection accompagnée de davantage de fausses alarmes peut refléter un changement de stratégie.",
+    "Inventer un jeu de données avec temps et erreurs ; expliquer les conclusions qui changent selon l’indicateur."
+  ],
+  [
+    "mecanismes-memoire",
+    "Quelles informations le test de reconnaissance fournit-il au participant que le rappel libre ne fournit pas ?",
+    "Concevoir deux tests sur des listes comparables. Distinguer réponses correctes, intrusions et fausses alarmes.",
+    "La ressemblance des distracteurs modifie-t-elle la reconnaissance ? Définir les listes, les distracteurs et les limites.",
+    "Un score de reconnaissance élevé peut inclure des réponses devinées. Inclure les fausses alarmes dans la comparaison.",
+    "Écrire un exemple d’encodage, d’indice et de récupération pour un même mot."
+  ],
+  [
+    "memoire",
+    "Si une méthode paraît plus difficile pendant la séance, que prévoir sur un test indépendant une semaine après ?",
+    "Interpréter 9/15 contre 6/15. Attendre 20 points d’écart, une explication concurrente et un contrôle.",
+    "Un retour correctif modifie-t-il l’effet du rappel ? Définir les conditions, le délai et la mesure du rappel final.",
+    "Une liste plus familière pourrait expliquer tout l’écart. Attribuer chaque liste aux deux conditions.",
+    "Construire une fiche avec un calcul de proportions et une autre demandant d’expliquer une limite du protocole."
+  ],
+  [
+    "apprentissage",
+    "À temps total égal, combien de jours séparent la dernière séance et le test pour chaque calendrier ?",
+    "Comparer deux calendriers. Vérifier la durée totale, le délai depuis la dernière séance et le même test final.",
+    "Quel intervalle convient à un horizon de rétention d’une semaine ? Comparer des calendriers et documenter les limites.",
+    "Un avantage apparent du calendrier espacé peut refléter une séance finale plus récente.",
+    "Tester un calendrier sur ses propres notions, noter les erreurs et ajuster sans tirer de conclusion générale."
+  ]
+];
+const psychologyTutorRoles = ['Socrate','Examinateur','Directeur de mémoire','Contradicteur','Mentor'];
+
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
  const result=[...(physicsCycleOneTutor[lesson.id]?.[mode]||[]),...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
+ const psychologyGuide = psychologyCycleOneTutor.find(([id]) => id === lesson.id);
+ if (psychologyGuide) {
+  const roleIndex = psychologyTutorRoles.indexOf(mode);
+  if (roleIndex >= 0) add('Guide de psychologie', psychologyGuide[roleIndex + 1]);
+  if (mode === 'Correcteur') add('Corrigé du séminaire', text(lesson.seminarCorrection));
+ }
  if(mode==='Professeur'){
   sections.forEach(([heading,body])=>add(heading,body));
   add('Exemple ou application commentée',text(lesson.correction));
