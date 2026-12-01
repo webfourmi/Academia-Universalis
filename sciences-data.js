@@ -1433,3 +1433,216 @@ const physicsCycleOneTransfer=[
   ]
 ];
 for(const [id,notion,p1,a1,p2,a2] of physicsCycleOneTransfer){const l=physique.find(x=>x.id===id);if(l){l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:p1,answer:a1,notionIds:[notion],difficulty:'application',remediation:'Relire '+notion},{kind:'recall',prompt:p2,answer:a2,notionIds:[notion],difficulty:'analysis',remediation:'Relire '+notion}];}}
+
+// Psychologie I : nouveaux identifiants, préservation des leçons historiques.
+const psychologyCycleOneNew=[
+  {
+    "id": "intro-psychologie",
+    "title": "La psychologie comme science",
+    "goal": "Distinguer observation, hypothèse et prédiction.",
+    "prerequisite": "Rappel facultatif : démarche expérimentale.",
+    "sections": [
+      [
+        "Introduction",
+        "Parcours universitaire : 1 h 30 à 2 h."
+      ],
+      [
+        "Objet de la psychologie",
+        "Étudier les comportements et les processus mentaux au moyen de méthodes explicites."
+      ],
+      [
+        "Opérationnalisation",
+        "Transformer un concept comme la concentration en indicateur observable, sans assimiler cet indicateur au concept entier."
+      ],
+      [
+        "Éthique",
+        "Une démonstration pédagogique doit rester volontaire, sans collecte de données sensibles ni diagnostic."
+      ]
+    ],
+    "diagram": [
+      "Démarche",
+      [
+        "Étape",
+        "Question"
+      ],
+      [
+        [
+          "Hypothèse",
+          "Que prévoit-on ?"
+        ],
+        [
+          "Mesure",
+          "Quel indicateur ?"
+        ],
+        [
+          "Interprétation",
+          "Quelles limites ?"
+        ]
+      ]
+    ],
+    "dossier": "Consulter la référence et identifier le chapitre pertinent ; distinguer définition et exemple.",
+    "activity": "Proposer deux indicateurs de concentration.",
+    "correction": "Nombre de cibles détectées et erreurs de sélection ; ces mesures décrivent une tâche, pas une capacité générale.",
+    "quiz": [
+      "Qu’est-ce qu’une hypothèse testable ?",
+      [
+        "Une proposition associée à des observations susceptibles de la contredire",
+        "Une opinion irréfutable",
+        "Un diagnostic"
+      ],
+      0,
+      "Nombre de cibles détectées et erreurs de sélection ; ces mesures décrivent une tâche, pas une capacité générale."
+    ],
+    "seminar": "Proposer une comparaison contrôlée et discuter une explication concurrente.",
+    "review": "À J+2, restituer les définitions ; à J+7, proposer un exemple nouveau.",
+    "sources": [
+      [
+        "OpenStax",
+        "Psychology 2e",
+        "2020",
+        "https://openstax.org/books/psychology-2e/pages/preface",
+        "Manuel universitaire ; référence générale, sections détaillées à vérifier."
+      ]
+    ]
+  },
+  {
+    "id": "attention",
+    "title": "Attention · Sélectionner les informations",
+    "goal": "Distinguer sélection attentionnelle et détection.",
+    "prerequisite": "Rappel facultatif : démarche expérimentale.",
+    "sections": [
+      [
+        "Introduction",
+        "Parcours universitaire : 1 h 30 à 2 h."
+      ],
+      [
+        "Sélection",
+        "La présence d’un signal ne garantit pas sa perception consciente."
+      ],
+      [
+        "Mesurer",
+        "Comparer les cibles repérées et les fausses alarmes dans deux conditions de tâche."
+      ],
+      [
+        "Limites",
+        "Une différence de performance peut aussi refléter la difficulté, la stratégie ou la fatigue."
+      ]
+    ],
+    "diagram": [
+      "Démarche",
+      [
+        "Étape",
+        "Question"
+      ],
+      [
+        [
+          "Hypothèse",
+          "Que prévoit-on ?"
+        ],
+        [
+          "Mesure",
+          "Quel indicateur ?"
+        ],
+        [
+          "Interprétation",
+          "Quelles limites ?"
+        ]
+      ]
+    ],
+    "dossier": "Consulter la référence et identifier le chapitre pertinent ; distinguer définition et exemple.",
+    "activity": "Sur 20 cibles, 16 sont détectées en condition A et 12 en B. Calculer les taux.",
+    "correction": "16/20=80 %, 12/20=60 %, écart de 20 points. Examiner aussi les fausses alarmes et l’ordre des tâches.",
+    "quiz": [
+      "Que mesure directement le taux de détection ?",
+      [
+        "La performance dans la tâche",
+        "Toute l’intelligence",
+        "Un diagnostic clinique"
+      ],
+      0,
+      "16/20=80 %, 12/20=60 %, écart de 20 points. Examiner aussi les fausses alarmes et l’ordre des tâches."
+    ],
+    "seminar": "Proposer une comparaison contrôlée et discuter une explication concurrente.",
+    "review": "À J+2, restituer les définitions ; à J+7, proposer un exemple nouveau.",
+    "sources": [
+      [
+        "OpenStax",
+        "Psychology 2e",
+        "2020",
+        "https://openstax.org/books/psychology-2e/pages/5-summary",
+        "Manuel universitaire ; référence générale, sections détaillées à vérifier."
+      ]
+    ]
+  },
+  {
+    "id": "mecanismes-memoire",
+    "title": "Mémoire · Encodage et récupération",
+    "goal": "Distinguer encodage, conservation et récupération.",
+    "prerequisite": "Rappel facultatif : démarche expérimentale.",
+    "sections": [
+      [
+        "Introduction",
+        "Parcours universitaire : 1 h 30 à 2 h."
+      ],
+      [
+        "Opérations",
+        "L’encodage transforme une information en représentation exploitable ; la récupération permet son utilisation ultérieure."
+      ],
+      [
+        "Mesures",
+        "Rappel libre et reconnaissance imposent des exigences différentes."
+      ],
+      [
+        "Interprétation",
+        "Un oubli apparent peut dépendre des indices disponibles au moment du test. Une réponse correcte ne révèle pas à elle seule le mécanisme responsable."
+      ]
+    ],
+    "diagram": [
+      "Démarche",
+      [
+        "Étape",
+        "Question"
+      ],
+      [
+        [
+          "Hypothèse",
+          "Que prévoit-on ?"
+        ],
+        [
+          "Mesure",
+          "Quel indicateur ?"
+        ],
+        [
+          "Interprétation",
+          "Quelles limites ?"
+        ]
+      ]
+    ],
+    "dossier": "Consulter la référence et identifier le chapitre pertinent ; distinguer définition et exemple.",
+    "activity": "Comparer un rappel libre à un test de reconnaissance.",
+    "correction": "Utiliser des listes comparables et un délai identique ; comparer les résultats sans conclure que les deux tâches mesurent la même opération.",
+    "quiz": [
+      "Quel test fournit des options de réponse ?",
+      [
+        "Reconnaissance",
+        "Rappel libre",
+        "Aucun"
+      ],
+      0,
+      "Utiliser des listes comparables et un délai identique ; comparer les résultats sans conclure que les deux tâches mesurent la même opération."
+    ],
+    "seminar": "Proposer une comparaison contrôlée et discuter une explication concurrente.",
+    "review": "À J+2, restituer les définitions ; à J+7, proposer un exemple nouveau.",
+    "sources": [
+      [
+        "OpenStax",
+        "Psychology 2e",
+        "2020",
+        "https://openstax.org/books/psychology-2e/pages/preface",
+        "Manuel universitaire ; référence générale, sections détaillées à vérifier."
+      ]
+    ]
+  }
+];
+psychologie.splice(0,0,psychologyCycleOneNew[0]);
+psychologie.splice(3,0,psychologyCycleOneNew[1],psychologyCycleOneNew[2]);
