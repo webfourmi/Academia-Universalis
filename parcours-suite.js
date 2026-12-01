@@ -176,3 +176,43 @@ for (const [id, title, task, correction, glossary, source] of economicsCycleOneC
   ];
   if (source) lesson.sources.push(source);
 }
+
+const economicsCycleOneSeminars = [
+  [
+    "arbitrages",
+    "Une ville peut ouvrir une salle de révision ou un espace associatif pendant les mêmes heures. Construire une comparaison et distinguer coûts, bénéfices et effets distributifs.",
+    "Critères : contrainte et options (5), comparaison marginale (7), bénéficiaires et limites (8). Fixer le budget et la période. Comparer les bénéfices de l’option retenue à ceux de la meilleure option réalisable écartée. Tester l’effet d’un changement du nombre de personnes concernées. Décrire séparément coûts monétaires, temps d’accès et accès des groupes. Sans pondération justifiée, présenter plusieurs conclusions conditionnelles."
+  ],
+  [
+    "equilibre",
+    "Deux déplacements de courbes font monter le prix et baisser la quantité. Quelles hypothèses peut-on écarter dans le modèle du cours ?",
+    "Critères : hypothèses (6), raisonnement (8), données et limites (6). À demande inchangée, une contraction de l’offre produit les deux signes. Une hausse seule de la demande augmente normalement les deux dans ce modèle. Un mouvement conjoint des deux courbes reste possible. Chercher des données sur coûts, volumes et caractéristiques du marché, puis préciser la période et la comparabilité."
+  ],
+  [
+    "institutions",
+    "Comparer un prix plafond et une aide ciblée pour améliorer l’accès à une ressource rare. Proposer des indicateurs de résultat et des groupes à comparer.",
+    "Critères : mécanismes (7), indicateurs (7), limites (6). Le plafond contraignant peut créer un excès de demande et déplacer l’attribution vers la file d’attente. L’aide ciblée réduit le prix payé par certains ménages, mais une part peut se répercuter dans le prix du marché selon les réponses de l’offre et de la demande. Comparer taux d’accès, délais, qualité, coût public et effets pour les personnes non aidées."
+  ],
+  [
+    "monnaie",
+    "Deux ménages reçoivent la même hausse de revenu nominal, mais composent des paniers différents. Comment comparer l’évolution de leur pouvoir d’achat ?",
+    "Critères : définition (5), procédure (8), limites (7). Fixer les quantités de chaque panier et calculer son coût aux deux dates. Rapporter le revenu disponible au coût du panier pour exprimer le nombre de paniers achetables. Les résultats peuvent diverger si les prix relatifs changent. Documenter les sources de prix, la couverture et la substitution possible."
+  ],
+  [
+    "crises",
+    "Comment un soutien de liquidité et une garantie des dépôts peuvent-ils agir sur les retraits ? Distinguer une difficulté temporaire et une perte persistante de valeur.",
+    "Critères : diagnostic (7), mécanismes (7), limites (6). Comparer la caisse aux retraits à l’échéance et la valeur des actifs aux engagements. Un soutien de liquidité peut éviter de vendre des actifs en urgence. Une garantie crédible peut réduire l’incitation à retirer avant les autres. Une valeur d’actif durablement insuffisante réclame un diagnostic de solvabilité et d’autres mesures. Mentionner les conditions d’éligibilité et les incitations."
+  ],
+  [
+    "elasticite",
+    "Une entreprise relève son prix et voit ses recettes augmenter. Peut-on déduire une hausse du bénéfice ou estimer l’élasticité à partir de ces deux observations ?",
+    "Critères : données et calcul (7), identification (7), portée (6). Les quantités et prix aux deux dates sont nécessaires au calcul du point milieu. Pour l’interpréter comme un mouvement le long d’une demande, examiner promotions, concurrence et saisonnalité. La hausse de recettes ne suffit pas pour déduire le bénéfice, qui dépend aussi des coûts. Proposer une comparaison et définir l’intervalle étudié."
+  ]
+];
+for (const [id, task, correction] of economicsCycleOneSeminars) {
+  const lesson = economicsLessons.find(item => item.id === id);
+  lesson.seminar = task;
+  lesson.seminarCorrection = correction;
+  const rubric = correction.slice(10, correction.indexOf(').') + 1).split(', ');
+  lesson.assessmentGuide = {...lesson.assessmentGuide, rubric, answer: correction};
+}
