@@ -701,6 +701,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
   if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
   if(course.key==='logique')bindLogicLab(v,lesson);
+  if(course.key==='chinois')bindMandarinCycleLab(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1290,6 +1291,77 @@ function bindLogicLab(view, lesson) {
     panel.querySelector('[role=status]').textContent = 'P → Q : '+label(implication)
       +' ; deuxième prémisse : '+label(premise)+' ; conclusion : '+label(conclusion)
       +'. '+(countermodel ? 'Cette ligne est un contre-modèle.' : 'Cette ligne ne fournit pas de contre-modèle.');
+  };
+  view.querySelector('#lesson-reading')?.append(panel);
+}
+
+const mandarinCycleLabs = {
+  "tons": [
+    "Quels sont les tons lexicaux écrits dans nǐ hǎo ?",
+    [
+      "2 puis 3",
+      "3 puis 3",
+      "3 puis 4"
+    ],
+    1,
+    "Les deux accents caron indiquent le troisième ton. La réalisation du premier change devant le second."
+  ],
+  "saluer": [
+    "Quel début convient à « Je m’appelle Wang Li » ?",
+    [
+      "我叫王丽。",
+      "你叫王丽。",
+      "你好吗？"
+    ],
+    0,
+    "我 wǒ désigne le locuteur, 叫 jiào introduit ici le nom."
+  ],
+  "caracteres": [
+    "Que permet d’inférer la présence de 马 dans 吗 ?",
+    [
+      "Le ton est forcément le troisième.",
+      "Le caractère signifie forcément cheval.",
+      "Une piste sur la lecture, à vérifier dans le lexique."
+    ],
+    2,
+    "吗 ma sert notamment de particule interrogative. Sa lecture n’a pas le ton de 马 mǎ."
+  ],
+  "qin": [
+    "Un objet inscrit est identifié comme Qin. Quelle démarche aide à examiner sa fonction ?",
+    [
+      "Comparer provenance, transcription et objets analogues.",
+      "Déduire sa fonction du nom de la dynastie.",
+      "Généraliser son usage à tout le territoire."
+    ],
+    0,
+    "Les indices matériels et les objets de comparaison permettent de discuter la fonction."
+  ],
+  "han": [
+    "Que permet d’établir directement un objet bien documenté trouvé dans une tombe Han ?",
+    [
+      "Son usage dans tous les foyers.",
+      "Sa présence dans le dépôt funéraire documenté.",
+      "L’absence de cet objet dans les habitations."
+    ],
+    1,
+    "La découverte renseigne sur le dépôt. L’usage quotidien doit être argumenté à partir d’autres indices."
+  ]
+};
+function bindMandarinCycleLab(view, lesson) {
+  const item = mandarinCycleLabs[lesson.id];
+  if (!item) return;
+  const [question, options, correct, explanation] = item;
+  const panel = document.createElement('section');
+  panel.className = 'card';
+  panel.innerHTML = `<h3 id="lesson-mandarin-lab" tabindex="-1" class="au-activity-heading au-lab-heading">Laboratoire · Langue et civilisation</h3>
+    <form><fieldset><legend>${e(question)}</legend>
+    ${options.map((option,index)=>`<label class="quiz-option"><input type="radio" name="mandarin-choice" value="${index}" required> ${e(option)}</label>`).join('')}
+    </fieldset><button type="submit">Vérifier</button><p role="status"></p></form>`;
+  panel.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const selected = panel.querySelector('[name="mandarin-choice"]:checked');
+    if (!selected) return;
+    panel.querySelector('[role=status]').textContent = (Number(selected.value) === correct ? 'Correct. ' : 'À revoir. ')+explanation;
   };
   view.querySelector('#lesson-reading')?.append(panel);
 }

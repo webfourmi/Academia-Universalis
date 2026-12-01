@@ -3136,11 +3136,54 @@ const logicCycleOneTutor = {
     "Présenter séparément la fréquence observée, la population et les limites de généralisation."
   ]
 };
+const mandarinCycleOneTutor = {
+  "tons": [
+    "Le premier caron change-t-il dans l’écriture quand la prononciation monte devant un autre troisième ton ?",
+    "Donner les quatre tons de ma et décrire la réalisation de nǐ hǎo.",
+    "Comparer deux locuteurs sur des paires et sur les mêmes syllabes en contexte.",
+    "Le troisième ton n’a pas toujours la même réalisation. Comparer position isolée et contexte.",
+    "Commencer par reconnaître les marques, puis passer à l’écoute de syllabes en contexte."
+  ],
+  "saluer": [
+    "Quel mot indique qui porte le nom : 我 ou 你 ?",
+    "Jouer les deux rôles d’une première rencontre et vérifier caractères, pinyin, traduction.",
+    "Observer des salutations dans des dialogues documentés et distinguer contexte et niveau de familiarité.",
+    "Un dialogue de manuel fournit un exemple possible. L’usage exact peut dépendre de la situation.",
+    "Mémoriser une question et deux réponses, puis remplacer le nom sans relire le modèle."
+  ],
+  "caracteres": [
+    "Les trois graphies conservent-elles le même ton ? Que dit le lexique ?",
+    "Comparer 妈, 马 et 吗, puis expliquer ce que le composant commun permet de supposer.",
+    "Construire un tableau de composants et comparer leur régularité dans un corpus défini.",
+    "La forme commune suggère parfois une parenté sonore et laisse souvent le ton indéterminé.",
+    "Faire une fiche par caractère avec graphie, exemple, pinyin et fonction."
+  ],
+  "qin": [
+    "La notice indique-t-elle une provenance ou seulement une attribution dynastique ?",
+    "Distinguer datation, inscription, hypothèse de fonction et moyen de vérification.",
+    "Comparer deux ensembles inscrits d’origine documentée, avec des critères communs.",
+    "Une inscription administrative attestée sur un site n’établit pas l’usage uniforme sur tout le territoire.",
+    "Annoter la notice en distinguant objet, contexte et inférence."
+  ],
+  "han": [
+    "L’objet a-t-il seulement été trouvé dans la tombe ou observe-t-on des indices d’usage antérieur ?",
+    "Comparer un dépôt funéraire et un contexte d’habitation en explicitant les limites.",
+    "Comparer des objets analogues retrouvés en habitat et en tombe, en tenant compte du statut social.",
+    "Un objet rare dans les habitats peut être mal conservé ou peu fouillé.",
+    "Associer à chaque repère chronologique une preuve matérielle et une question ouverte."
+  ]
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
  const result=[...(physicsCycleOneTutor[lesson.id]?.[mode]||[]),...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
+ const mandarinGuide = Object.hasOwn(mandarinCycleOneTutor, lesson.id) ? mandarinCycleOneTutor[lesson.id] : null;
+ if (mandarinGuide) {
+  const roleIndex = psychologyTutorRoles.indexOf(mode);
+  if (roleIndex >= 0) add('Guide de chinois', mandarinGuide[roleIndex]);
+  if (mode === 'Correcteur') add('Corrigé du séminaire', text(lesson.seminarCorrection));
+ }
  const logicGuide = Object.hasOwn(logicCycleOneTutor, lesson.id) ? logicCycleOneTutor[lesson.id] : null;
  if (logicGuide) {
   const roleIndex = psychologyTutorRoles.indexOf(mode);
