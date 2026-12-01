@@ -2,7 +2,7 @@ let restoringCampusRoute = false;
 
 function rememberCampusRoute(kind, fields = {}) {
   if (restoringCampusRoute) return;
-  const route = {kind, tab, ...fields};
+  const route = {kind, tab, curriculum:curriculumMode(), ...fields};
   const previous = history.state?.academia;
   if (JSON.stringify(previous?.route) === JSON.stringify(route)) return;
   if (previous) {
@@ -21,8 +21,14 @@ function restoreCampusRoute(entry) {
     saveReading();
     toggleInstallation(false);
     tab = route.tab;
+    if (validCurriculum(route.curriculum) && route.curriculum && curriculumMode()!==route.curriculum) {
+      auditSave({curriculum:route.curriculum});
+    }
     render();
     switch (route.kind) {
+      case 'curriculum':
+        if (curriculumMode()!=='libre') showCurriculum(route.yearIndex);
+        break;
       case 'tools': toggleInstallation(true); break;
       case 'course': {
         const item = allStudyCourses().find(course=>course.key===route.key);
@@ -60,7 +66,7 @@ function restoreCampusRoute(entry) {
 
 function initializeCampusHistory() {
   if ('scrollRestoration' in history) history.scrollRestoration='manual';
-  history.replaceState({academia:{route:{kind:'tab',tab},scroll:0}},'');
+  history.replaceState({academia:{route:{kind:'tab',tab,curriculum:curriculumMode()},scroll:0}},'');
   render();
   window.addEventListener('popstate',event=>restoreCampusRoute(event.state?.academia));
 }

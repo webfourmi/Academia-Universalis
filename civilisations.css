@@ -505,3 +505,18 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 /* Planning mobile : une ligne lisible par jour. */
 .planning-days label { grid-template-columns:minmax(0,1fr) minmax(3.5rem,5rem) auto; overflow-wrap:normal; word-break:normal; }
 @media(max-width:600px){ .planning-days { grid-template-columns:minmax(0,1fr); } }
+
+.curriculum-switch{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.1rem 0 .6rem}
+.curriculum-switch label{font-size:.875rem;font-weight:650}
+.curriculum-switch select{max-inline-size:100%;min-block-size:44px;padding:.42rem .55rem;font:inherit;font-size:.875rem}
+.curriculum-switch select:focus-visible{outline:2px solid #287367;outline-offset:2px}
+.curriculum-switch [role="status"]:empty{display:none}
+.curriculum-switch [role="status"]{flex-basis:100%}
+.curriculum-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.55em;height:1.55em;vertical-align:middle;margin-inline-end:.4em;border-radius:50%;background:#dfede6;color:#184d40}
+.curriculum-badge svg{width:1.06em;height:1.06em}
+.lesson-title .curriculum-badge{margin:0}
+.curriculum-intro{font-weight:600}
+.curriculum-year h3 button,.curriculum-semester h4,.curriculum-unit .title-action{white-space:normal;overflow-wrap:anywhere}
+.curriculum-unit ul{padding-inline-start:1.1rem}
+.curriculum-unit li+li{margin-block-start:.45rem}
+.curriculum-state{font-size:.875rem;font-weight:650}

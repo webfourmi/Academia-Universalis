@@ -124,7 +124,7 @@ function showMathFoundationIndex(content) {
   const lessons=mathFoundationLessons.map(({id,title})=>{
     const review=S.reviews?.['math-'+id+'-rappel'];
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
-    return `<li><button type="button" class="title-action" data-math-open="${id}">${title}${S.done['math-'+id]?' ✓':''}</button>${reminder}</li>`;
+    return `<li><button type="button" class="title-action" data-math-open="${id}">${curriculumBadge("math",id)}${title}${S.done['math-'+id]?' ✓':''}</button>${reminder}</li>`;
   }).join('');
   content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
     <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>

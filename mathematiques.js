@@ -90,7 +90,7 @@ function showMath(space = 'accueil') {
   const names=Object.entries({'cycle-1':'Cycle I · Fondements',...mathSpaces});
   const title=lesson?.title || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
   v.innerHTML = `<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
-    <h2 tabindex="-1">${title}</h2>
+    <h2 tabindex="-1">${curriculumBadge("math",lesson?.id)}${title}</h2>
     <p data-math-progress role="status">${mathProgress()}</p>
     <nav class="lesson-jumps" aria-label="Espaces mathématiques">${names.map(([id,name])=>`<button type="button" data-math-space="${id}" ${id===space?'aria-current="page"':''}>${name}</button>`).join('')}</nav>
     <section data-math-content></section>`;

@@ -8,6 +8,11 @@ const campusShortcuts = [
 
 function updateCampusNavigation() {
   renderTopTools();
+  const selector = document.querySelector('#curriculum-mode');
+  if (selector.options.length === 1) {
+    for (const [id, program] of Object.entries(curricula)) selector.add(new Option(program.title,id));
+  }
+  selector.value = curriculumMode();
   const shortcuts = document.querySelector('#campus-shortcuts');
   if (!shortcuts.children.length) {
     shortcuts.innerHTML = campusShortcuts.map(([id,label,path]) =>
