@@ -695,6 +695,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique')bindPhysicsLab(v,lesson);
+  if(course.key==='psychologie')bindPsychologyLab(v,lesson);
   if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
@@ -1242,5 +1243,24 @@ function bindEconomicsWorkshop(v,lesson){
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-economics-workshop" tabindex="-1">Laboratoire économique</h3><p>Modèle simplifié, données fictives. Les résultats ne sont pas des prévisions empiriques.</p><label>'+e(item[0])+' <input data-econ-slider type="range" min="'+item[1]+'" max="'+item[2]+'" value="'+item[3]+'"></label><output data-econ-result role="status"></output><label>Hypothèses et interprétation <textarea data-econ="analysis" rows="3"></textarea></label><label>Limites du modèle et données nécessaires <textarea data-econ="limits" rows="3"></textarea></label><p data-econ-save role="status"></p>';
  const input=root.querySelector('input'),draw=()=>{root.querySelector('output').textContent=input.value+' '+item[4]+' : '+item[5](Number(input.value));};input.oninput=draw;draw();
  root.querySelectorAll('textarea').forEach(f=>{const key='economie:'+lesson.id+':atelier:'+f.dataset.econ;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-econ-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
+ v.querySelector('#lesson-reading')?.append(root);
+}
+
+const psychologyLabSpecs={
+ 'intro-psychologie':['Mesurer un concept','Deux tâches censées mesurer la concentration donnent des résultats différents.','Conclure que la concentration est inexistante','Examiner la validité des deux mesures','Une mesure ne couvre pas nécessairement tout le concept.'],
+ 'methodes':['Facteur de confusion','Données fictives : 80 % des étudiants motivés fréquentent la bibliothèque contre 20 % des autres. La motivation favorise aussi la réussite.','Attribuer toute la réussite à la bibliothèque','Contrôler la motivation ou randomiser une intervention','Une association peut refléter une troisième variable.'],
+ 'perception':['Stimulus ambigu','Comparer le symbole central dans A 13 C et 12 13 14. La chaîne centrale reste identique ; cet exemple typographique illustre le contexte, sans constituer un stimulus ambigu validé.','Changer aussi le symbole central','Garder le symbole identique et contrebalancer l’ordre','Le contrôle du signal aide à isoler le contexte.'],
+ 'attention':['Double tâche','Données fictives : 18/20 cibles détectées seul, 14/20 en double tâche.','Conclure à une capacité universelle','Calculer 20 points de différence et contrôler la difficulté','La différence descriptive ne suffit pas à identifier un mécanisme universel.'],
+ 'memoire':['Rétention différée','Données fictives : rappel actif 7/12, relecture 5/12 au même délai.','Comparer seulement la facilité ressentie','Calculer 16,7 points de différence et discuter les listes','Un essai individuel ne démontre pas un effet général.'],
+ 'apprentissage':['Espacement','Deux calendriers de pratique sont comparés.','Donner davantage de temps à un groupe','Égaliser le temps et utiliser un test différé commun','Le temps total est une explication concurrente à contrôler.']
+};
+function bindPsychologyLab(v,lesson){
+ const s=psychologyLabSpecs[lesson.id];if(!s)return;
+ const root=document.createElement('section');root.className='card';
+ root.innerHTML='<h3 id="lesson-psychology-lab" tabindex="-1" class="au-activity-heading au-lab-heading">Laboratoire de psychologie</h3><h4></h4><p data-scenario></p><label>Hypothèse et prédiction<textarea rows="4" data-psychology-note="hypothese"></textarea></label><label>Choisir une démarche<select><option value="">Choisir</option><option value="0"></option><option value="1"></option></select></label><button type="button" data-compare>Analyser</button><p data-feedback role="status"></p><label>Interprétation et limites<textarea rows="5" data-psychology-note="interpretation"></textarea></label><p>Activité pédagogique, sans valeur diagnostique ou psychométrique.</p>';
+ root.querySelector('h4').textContent=s[0];root.querySelector('[data-scenario]').textContent=s[1];
+ const select=root.querySelector('select');select.options[1].textContent=s[2];select.options[2].textContent=s[3];
+ root.querySelector('[data-compare]').onclick=()=>{root.querySelector('[data-feedback]').textContent=select.value===''?'Choisissez une démarche.':(select.value==='1'?'Démarche pertinente. ':'À revoir. ')+s[4];};
+ root.querySelectorAll('textarea').forEach(input=>{const key='psychologie:'+lesson.id+':laboratoire-'+input.dataset.psychologyNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
  v.querySelector('#lesson-reading')?.append(root);
 }
