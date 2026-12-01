@@ -30,7 +30,7 @@ const RevisionSessions = (() => {
     }
     const next=AdaptiveLearning.record(states[q.id],rating,today);
     const answer={id:q.id,date:today,rating,correct,choice:q.kind==='quiz'?response.choice:null};
-    return {session:{...session,cursor:session.cursor+1,answers:[...session.answers,answer]},states:{...states,[q.id]:next},feedback:{answer:q.answer,explanation:q.explanation||'',correct}};
+    return {session:{...session,cursor:session.cursor+1,answers:[...session.answers,answer]},states:{...states,[q.id]:next},feedback:{answer:q.answer,explanation:q.explanation||'',remediation:q.remediation||'',notionIds:q.notionIds||[],needsReview:rating==='again'||rating==='hard',correct}};
   }
   function summary(session){
     return {total:session.queue.length,answered:session.answers.length,remaining:Math.max(0,session.queue.length-session.cursor),complete:session.cursor>=session.queue.length,review:session.answers.filter(a=>a.rating==='again'||a.rating==='hard').length};
