@@ -1347,3 +1347,37 @@ const physicsCycleOneEnrichment=[
 ];
 for(const [id,title,body,glossary,seminarCorrection] of physicsCycleOneEnrichment){const l=physique.find(x=>x.id===id);if(l){l.sections.push([title,body],['Glossaire complémentaire',glossary]);l.seminarCorrection=seminarCorrection;l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:'Expliquer et appliquer : '+title,answer:body+' '+seminarCorrection,notionIds:[title],difficulty:'application',remediation:'Relire '+title}];}}
 physique.find(l=>l.id==='mesures').sources.push(['JCGM','Guide pour l’expression de l’incertitude de mesure','2008','https://doi.org/10.59161/JCGM100-2008F','Référence métrologique française répertoriée par BIPM ; concepts de mesure, lien externe uniquement.'],['BIPM','Système international d’unités','s. d.','https://www.bipm.org/en/measurement-units','Page institutionnelle consultée le 1 décembre 2026 ; définitions SI.']);
+
+const physicsCycleOnePracticals=[
+  [
+    "intro-physique",
+    "Calculer les périodes pour L=0,25 et 1,00 m, avec g=9,81 m/s². Comparer leur rapport. Proposer un protocole de mesure de dix oscillations à faible amplitude.",
+    "T₁=2π√(0,25/9,81)≈1,003 s ; T₂≈2,006 s. Le rapport vaut 2. Chronométrer dix périodes, répéter et diviser par dix ; maintenir une faible amplitude et mesurer la longueur du pivot au centre de masse. Les résultats calculés ne sont pas des observations."
+  ],
+  [
+    "mesures",
+    "Données fictives : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne, écart-type expérimental et incertitude-type de la moyenne. Ajouter ensuite 0,3 cm à chaque lecture.",
+    "Moyenne 10,2 cm ; somme des carrés des écarts 0,08 cm² ; s=√(0,08/2)=0,2 cm ; uA=0,2/√3≈0,115 cm. Après ajout, moyenne 10,5 cm ; s et uA inchangés. Un biais commun ne se révèle pas par la dispersion seule."
+  ],
+  [
+    "maths-physicien",
+    "Données fictives : x=2, 5, 8 m aux instants 0, 1, 2 s. Déterminer pente, ordonnée à l’origine et position à 4 s. Vérifier les dimensions.",
+    "Pente (8−2)/(2−0)=3 m/s ; origine 2 m ; x=2 m+(3 m/s)t ; à 4 s, x=14 m. Chaque terme est en mètres. L’extrapolation suppose que le mouvement uniforme se poursuit."
+  ],
+  [
+    "referentiels",
+    "Un objet se déplace à 5 m/s dans A. B se déplace à 3 m/s dans le même sens, origines confondues à t=0. L’objet part de x=2 m. Calculer les positions à 4 s.",
+    "Dans A : x=2+5×4=22 m. Origine B dans A : 3×4=12 m. Dans B : x′=22−12=10 m, v′=2 m/s. Vérification x′=2+2×4. Hypothèses : axes parallèles, vitesses classiques et constantes."
+  ],
+  [
+    "vitesse-acceleration",
+    "Un mobile suit x=2+3t−t² (SI). Calculer v et a, déterminer l’instant du changement de sens et le déplacement entre 0 et 3 s.",
+    "v=3−2t ; a=−2 m/s². v=0 à 1,5 s et change de signe. x(0)=2 m, x(3)=2 m, déplacement nul. Distance parcourue : 2×(4,25−2)=4,5 m. Ne pas confondre déplacement et distance."
+  ],
+  [
+    "prevoir-mouvement",
+    "Données fictives : x=0,2,8 m à t=0,1,2 s. Comparer x=4t et x=2t². Tester la prédiction à 3 s avec une observation indépendante de 17,7 m et une tolérance de 0,5 m.",
+    "Le modèle uniforme donne 4 m à 1 s, écart −2 m ; le modèle quadratique reproduit les trois points. À 3 s il prévoit 18 m, résidu −0,3 m, valeur absolue 0,3 m inférieure à la tolérance. Ce test ne prouve ni unicité ni validité universelle."
+  ]
+];
+for(const [id,task,solution] of physicsCycleOnePracticals){const l=physique.find(x=>x.id===id);if(l){l.activity+='\n\nTravail pratique complémentaire : '+task;l.correction+='\n\nCorrigé du travail pratique : '+solution;}}
