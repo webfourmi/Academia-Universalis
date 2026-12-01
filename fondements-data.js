@@ -187,3 +187,48 @@ Object.assign(firstYearCourses, {
   6: {title:'Logique · Évaluer les raisons', introduction:'Reconstruire un raisonnement, tester sa forme et évaluer la preuve.', key:'logique', lessons:logicLessons},
   7: {title:'Chinois · Langue et civilisation', introduction:'Lire les tons, se présenter et contextualiser un objet de l’époque Qin.', key:'chinois', lessons:mandarinLessons}
 });
+
+/* Logique I : cas originaux, contre-modèles et critères de révision. */
+const formalLogicSource = ['Open Logic Project','forall x: Calgary · An Introduction to Formal Logic','s. d.','https://forallx.openlogicproject.org/','Conséquence logique, logique propositionnelle et tables de vérité.'];
+const logicCycleOneCases = [
+  [
+    "premisses",
+    "Reconstruire un argument",
+    "« Aucun manuscrit non daté n’entre dans la sélection. Ce fragment est non daté, il n’entre donc pas dans la sélection. » Identifier les prémisses et la conclusion. Tester le raisonnement si la première phrase devient « Certains manuscrits non datés n’entrent pas dans la sélection ».",
+    "1. La première phrase énonce une règle universelle, la seconde classe le fragment. 2. La conclusion applique la règle au fragment. 3. Une règle portant seulement sur certains manuscrits ne couvre pas forcément ce cas. Contre-exemple : deux manuscrits non datés existent, un seul est écarté et le fragment est celui qui reste.",
+    "Prémisse : proposition avancée à l’appui d’une conclusion. Contre-modèle : situation où les prémisses sont vraies et la conclusion fausse.",
+    "Reconstruire deux arguments qui aboutissent à la même conclusion, l’un valide et l’autre invalide. Indiquer comment vérifier la vérité d’une de leurs prémisses.",
+    "Barème sur 20. Quatre points pour la conclusion commune, six pour l’inférence valide, six pour le contre-modèle et quatre pour la méthode de vérification. Exemple : Tous les documents authentifiés ont une notice. A est authentifié. Donc A a une notice. Inverser la première prémisse en affirmant seulement que tous les documents avec notice sont authentifiés, sans changer l’application, produit une autre structure si l’on part de A authentifié pour inférer sa notice : un document authentifié sans notice suffit à l’invalider. Vérifier la règle dans le règlement ou par un audit des documents."
+  ],
+  [
+    "validite",
+    "Tester par une valuation",
+    "Comparer P → Q, P, donc Q, et P → Q, Q, donc P. Construire une valuation qui réfute l’une des deux formes.",
+    "1. Dans la première, P est vrai. La seule façon de rendre P → Q vrai impose Q vrai. 2. Dans la seconde, choisir P faux et Q vrai. Alors P → Q et Q sont vrais et P est faux. 3. Le cas montre l’invalidité de l’affirmation du conséquent. Une conclusion peut être vraie dans d’autres cas sans rendre l’inférence valide.",
+    "Validité : absence de contre-modèle. Implication matérielle : fausse uniquement si l’antécédent est vrai et le conséquent faux.",
+    "Comparer « si la date est vérifiée, une mention figure au catalogue » et « une mention figure au catalogue seulement si la date est vérifiée ». Écrire les deux implications et donner un scénario qui les distingue.",
+    "Barème sur 20. Quatre points pour définir P (date vérifiée) et Q (mention), huit pour les traductions P → Q et Q → P, quatre pour le scénario P faux et Q vrai, quatre pour l’explication des deux valeurs de vérité. Dans le scénario, la première implication est vraie et la seconde fausse."
+  ],
+  [
+    "induction",
+    "Évaluer une généralisation",
+    "Une bibliothèque a reçu 90 réponses positives sur 100 parmi les personnes inscrites à son bulletin. Peut-on conclure que 90 % de tous ses visiteurs sont satisfaits ?",
+    "1. La proportion est 90 % parmi les répondants. 2. La population visée comprend aussi des personnes non inscrites et les inscrits n’ayant pas répondu. 3. L’échantillonnage et la non-réponse peuvent modifier l’estimation. 4. Proposer une sélection aléatoire sur plusieurs créneaux, documenter la non-réponse et distinguer l’estimation de la certitude déductive.",
+    "Induction : inférence dont les prémisses peuvent soutenir la conclusion sans l’impliquer. Biais de sélection : distorsion liée aux modalités d’inclusion.",
+    "Deux sondages donnent des résultats divergents. Le premier sollicite les habitués. Le second interroge des visiteurs sur plusieurs créneaux, mais exclut le week-end. Comparer les conclusions admissibles et proposer une amélioration.",
+    "Barème sur 20. Quatre points pour les deux populations effectivement observées, six pour les mécanismes de sélection, six pour un protocole couvrant semaine et week-end et quatre pour une conclusion nuancée. Le deuxième plan couvre des visiteurs différents, mais sa meilleure couverture ne garantit pas la représentativité sans méthode de tirage et contrôle de la non-réponse."
+  ]
+];
+for (const [id, title, task, correction, glossary, seminar, seminarCorrection] of logicCycleOneCases) {
+  const lesson = logicLessons.find(item => item.id === id);
+  lesson.sections.push([title, task], ['Notion à retenir', glossary]);
+  lesson.activity += '\n\nTravail pratique : '+task;
+  lesson.correction += '\n\nCorrigé détaillé : '+correction;
+  lesson.seminar = seminar;
+  lesson.seminarCorrection = seminarCorrection;
+  lesson.revisionQuestions = [...(lesson.revisionQuestions || []), {
+    kind:'recall', prompt:task, answer:correction, notionIds:[title], difficulty:'application',
+    remediation:'Identifier ce qui est admis et ce qui doit être établi, puis essayer un contre-exemple.'
+  }];
+  if (id !== 'induction') lesson.sources.push(formalLogicSource);
+}
