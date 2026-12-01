@@ -83,3 +83,136 @@ libraryAdditions.push(...[
   region:'Amériques',author,title,year,url,evidence,courseKey,lessonId,language:'anglais',
   level:'premier cycle',access:'lecture publique',rights:'Conditions de réutilisation indiquées par la source',consulted:'27/11/2026'
 })));
+
+/* Économie I : six cas d’application originaux et leurs références. */
+const economicsCycleOneCases = [
+  [
+    "arbitrages",
+    "Comparer des gains nets",
+    "Deux créneaux incompatibles : tutorat à 24 € avec 7 € de trajet, traduction à 19 € sans frais. Que choisir et quel est le coût d’opportunité de ce choix ?",
+    "1. Le tutorat rapporte 24 − 7 = 17 € nets. 2. La traduction rapporte 19 €. 3. Choisir la traduction sur le seul critère monétaire. 4. Le coût d’opportunité est la valeur de la meilleure option abandonnée, soit 17 €. L’avantage net du choix est de 2 €. Si un créneau de repos est mieux valorisé, le classement peut changer.",
+    "Coût d’opportunité : valeur de la meilleure possibilité réalisable à laquelle on renonce.",
+    [
+      "CORE Econ",
+      "The Economy 2.0 Microeconomics · Unité 3",
+      "s. d.",
+      "https://books.core-econ.org/the-economy/en/index.html",
+      "Arbitrage entre revenu et temps libre."
+    ]
+  ],
+  [
+    "equilibre",
+    "Comparer deux équilibres",
+    "Avec Qd = 28 − 2P et Qs = 2P, calculez l’équilibre, puis recommencez si la constante de demande passe à 32.",
+    "1. Résoudre 28 = 4P, soit P = 7 et Q = 14. 2. Après changement, 32 = 4P, soit P = 8 et Q = 16. 3. La demande s’est déplacée : à chaque prix elle augmente de quatre unités. L’offre reste identique et la quantité offerte augmente le long de la courbe. Vérifier les unités et préciser que le modèle suppose les autres facteurs constants.",
+    "Équilibre partiel : prix et quantité qui égalisent offre et demande sur le marché modélisé.",
+    null
+  ],
+  [
+    "institutions",
+    "Distinguer accès et prix réglementé",
+    "Dans le modèle Qd = 20 − 2P et Qs = 2P, comparez les effets des plafonds à 3 et 6. Que faut-il savoir pour juger l’accès ?",
+    "1. P équilibre = 5, Q = 10. 2. À 3, Qd = 14 et Qs = 6. L’excès de demande vaut 8 unités. 3. À 6, le plafond est supérieur au prix d’équilibre et ne s’applique pas au résultat. 4. Identifier les bénéficiaires, les critères d’attribution et la qualité. Le calcul seul ne détermine pas l’équité.",
+    "Excès de demande : quantité demandée moins quantité offerte au prix considéré.",
+    [
+      "OpenStax",
+      "Principles of Economics 3e · §3.5",
+      "2022",
+      "https://openstax.org/books/principles-economics-3e/pages/3-5-demand-supply-and-efficiency",
+      "Effets des plafonds et limites d’une appréciation par le surplus."
+    ]
+  ],
+  [
+    "monnaie",
+    "Relier bilan bancaire et pouvoir d’achat",
+    "Une banque accorde un prêt de 200 € et crédite le dépôt de son client. Indiquez les deux écritures pour la banque. Que devient le nombre de paniers achetables avec 200 € si le panier passe de 40 € à 50 € ?",
+    "1. À l’actif, la banque inscrit une créance de 200 €. 2. Au passif, elle inscrit un dépôt de 200 €. Ce bilan décrit l’octroi, avant un paiement ou un remboursement. 3. 200 ÷ 40 = 5 paniers, puis 200 ÷ 50 = 4. 4. La quantité achetable baisse de 20 % et le prix du panier monte de 25 %. Un panier isolé ne mesure pas l’inflation générale.",
+    "Dépôt bancaire : créance du client et dette de la banque à son égard.",
+    [
+      "McLeay, Radia et Thomas · Bank of England",
+      "Money creation in the modern economy",
+      "2014",
+      "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy",
+      "Écritures de prêt et dépôt, et contraintes imposées à la création monétaire."
+    ]
+  ],
+  [
+    "crises",
+    "Distinguer liquidité et solvabilité",
+    "Une banque fictive a 15 en caisse et 95 de prêts. Ses engagements valent 90 et elle reçoit 30 de demandes de remboursement. Calculez le besoin de liquidité et l’effet d’une décote de 25 sur les prêts.",
+    "1. À la valeur retenue initialement, 15 + 95 − 90 = 20 d’actif net. 2. La caisse manque de 30 − 15 = 15 pour les retraits immédiats. 3. Après la décote, l’actif net est 20 − 25 = −5. 4. La banque était initialement illiquide face à ces retraits, puis devient insolvable dans le modèle si la baisse de valeur se matérialise. Les deux diagnostics supposent une date et des valeurs d’actifs explicites.",
+    "Liquidité : capacité à payer à temps. Solvabilité : capacité à couvrir les engagements avec la valeur des actifs dans le cadre retenu.",
+    [
+      "Gary Richardson · Federal Reserve History",
+      "Banking Panics of 1930–31",
+      "2013",
+      "https://www.federalreservehistory.org/essays/banking-panics-1930-31",
+      "Étude historique américaine, distincte du bilan fictif."
+    ]
+  ],
+  [
+    "elasticite",
+    "Relier sensibilité et recettes",
+    "Le prix passe de 8 à 12 et la quantité de 120 à 80. Calculez l’élasticité-prix de la demande par le point milieu et comparez les recettes.",
+    "1. Variation relative de Q : −40 ÷ 100 = −40 %. 2. Variation relative de P : 4 ÷ 10 = +40 %. 3. Élasticité signée = −1, valeur absolue = 1. 4. Recettes : 8 × 120 = 960 et 12 × 80 = 960. Les recettes sont identiques aux deux points. Cela ne décrit ni le bénéfice ni l’élasticité en dehors de cet intervalle.",
+    "Élasticité-prix : rapport d’une variation relative de quantité à une variation relative de prix.",
+    [
+      "OpenStax",
+      "Principles of Economics 3e · §5.3",
+      "2022",
+      "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing",
+      "Relation entre élasticité et recettes."
+    ]
+  ]
+];
+for (const [id, title, task, correction, glossary, source] of economicsCycleOneCases) {
+  const lesson = economicsLessons.find(item => item.id === id);
+  lesson.sections.push([title, task], ['Notion à retenir', glossary]);
+  lesson.activity += '\n\nTravail pratique complémentaire : ' + task;
+  lesson.correction += '\n\nCorrigé du travail pratique : ' + correction;
+  lesson.revisionQuestions = [
+    ...(lesson.revisionQuestions || []),
+    {kind:'recall', prompt:task, answer:correction, notionIds:[title], difficulty:'application', remediation:'Reprendre les calculs et isoler la conclusion qui dépend des hypothèses.'}
+  ];
+  if (source) lesson.sources.push(source);
+}
+
+const economicsCycleOneSeminars = [
+  [
+    "arbitrages",
+    "Une ville peut ouvrir une salle de révision ou un espace associatif pendant les mêmes heures. Construire une comparaison et distinguer coûts, bénéfices et effets distributifs.",
+    "Critères : contrainte et options (5), comparaison marginale (7), bénéficiaires et limites (8). Fixer le budget et la période. Comparer les bénéfices de l’option retenue à ceux de la meilleure option réalisable écartée. Tester l’effet d’un changement du nombre de personnes concernées. Décrire séparément coûts monétaires, temps d’accès et accès des groupes. Sans pondération justifiée, présenter plusieurs conclusions conditionnelles."
+  ],
+  [
+    "equilibre",
+    "Deux déplacements de courbes font monter le prix et baisser la quantité. Quelles hypothèses peut-on écarter dans le modèle du cours ?",
+    "Critères : hypothèses (6), raisonnement (8), données et limites (6). À demande inchangée, une contraction de l’offre produit les deux signes. Une hausse seule de la demande augmente normalement les deux dans ce modèle. Un mouvement conjoint des deux courbes reste possible. Chercher des données sur coûts, volumes et caractéristiques du marché, puis préciser la période et la comparabilité."
+  ],
+  [
+    "institutions",
+    "Comparer un prix plafond et une aide ciblée pour améliorer l’accès à une ressource rare. Proposer des indicateurs de résultat et des groupes à comparer.",
+    "Critères : mécanismes (7), indicateurs (7), limites (6). Le plafond contraignant peut créer un excès de demande et déplacer l’attribution vers la file d’attente. L’aide ciblée réduit le prix payé par certains ménages, mais une part peut se répercuter dans le prix du marché selon les réponses de l’offre et de la demande. Comparer taux d’accès, délais, qualité, coût public et effets pour les personnes non aidées."
+  ],
+  [
+    "monnaie",
+    "Deux ménages reçoivent la même hausse de revenu nominal, mais composent des paniers différents. Comment comparer l’évolution de leur pouvoir d’achat ?",
+    "Critères : définition (5), procédure (8), limites (7). Fixer les quantités de chaque panier et calculer son coût aux deux dates. Rapporter le revenu disponible au coût du panier pour exprimer le nombre de paniers achetables. Les résultats peuvent diverger si les prix relatifs changent. Documenter les sources de prix, la couverture et la substitution possible."
+  ],
+  [
+    "crises",
+    "Comment un soutien de liquidité et une garantie des dépôts peuvent-ils agir sur les retraits ? Distinguer une difficulté temporaire et une perte persistante de valeur.",
+    "Critères : diagnostic (7), mécanismes (7), limites (6). Comparer la caisse aux retraits à l’échéance et la valeur des actifs aux engagements. Un soutien de liquidité peut éviter de vendre des actifs en urgence. Une garantie crédible peut réduire l’incitation à retirer avant les autres. Une valeur d’actif durablement insuffisante réclame un diagnostic de solvabilité et d’autres mesures. Mentionner les conditions d’éligibilité et les incitations."
+  ],
+  [
+    "elasticite",
+    "Une entreprise relève son prix et voit ses recettes augmenter. Peut-on déduire une hausse du bénéfice ou estimer l’élasticité à partir de ces deux observations ?",
+    "Critères : données et calcul (7), identification (7), portée (6). Les quantités et prix aux deux dates sont nécessaires au calcul du point milieu. Pour l’interpréter comme un mouvement le long d’une demande, examiner promotions, concurrence et saisonnalité. La hausse de recettes ne suffit pas pour déduire le bénéfice, qui dépend aussi des coûts. Proposer une comparaison et définir l’intervalle étudié."
+  ]
+];
+for (const [id, task, correction] of economicsCycleOneSeminars) {
+  const lesson = economicsLessons.find(item => item.id === id);
+  lesson.seminar = task;
+  lesson.seminarCorrection = correction;
+  const rubric = correction.slice(10, correction.indexOf(').') + 1).split(', ');
+  lesson.assessmentGuide = {...lesson.assessmentGuide, rubric, answer: correction};
+}
