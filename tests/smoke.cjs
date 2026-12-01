@@ -244,3 +244,16 @@ assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="philosophie-cycle1-ex
  }
  assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="litterature-cycle1-examen"&&p.rubric.length===4)',examContext));
  console.log('Littérature I : six leçons, douze questions, 48 ressources leçon-rôle et examen contrôlés');
+
+{
+ const ids=['intro-physique','mesures','maths-physicien','referentiels','vitesse-acceleration','prevoir-mouvement'];
+ const lessons=vm.runInContext('physique',sandbox);
+ const questions=require('../question-bank.js').build([{key:'physique',lessons}],l=>l.flashcards||[]);
+ const ctx=vm.createContext({});
+ vm.runInContext(philoSource.slice(philoSource.indexOf('const physicsLabSpecs='),philoSource.indexOf('const philosophyWorkshopItems=')),ctx);
+ const model=vm.runInContext('physicsModel',ctx);
+ assert.ok(Math.abs(model('intro-physique',0.8,3)/model('intro-physique',0.2,3)-2)<1e-10);
+ assert.equal(model('referentiels',2,3),2);assert.equal(model('prevoir-mouvement',2,3),12);
+ for(const id of ids){const l=lessons.find(x=>x.id===id);assert.ok(l.activity.includes('Travail pratique complémentaire')&&l.correction.includes('Corrigé du travail pratique'));assert.ok(questions.filter(q=>q.lessonId===id&&['application','analysis'].includes(q.difficulty)).length>=3);assert.ok(vm.runInContext('physicsCycleOneTutor',tutorContext)[id]['Chercheur'].length);}
+ assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="physique-cycle1-examen"&&p.rubric.length===4)',examContext));
+}
