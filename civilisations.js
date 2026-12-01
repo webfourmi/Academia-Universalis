@@ -548,6 +548,24 @@ function philosophyLab(lesson){
  return '<section class="card" aria-label="Laboratoire du raisonnement"><h3>Laboratoire du raisonnement</h3><p>'+e(item[0])+'</p>'+[1,2].map((n,i)=>'<details><summary>'+e(item[n])+'</summary><p><strong>'+(i===right?'Réponse correcte.':'Réponse à revoir.')+'</strong> '+e(item[3])+'</p></details>').join('')+'<p>Justifiez votre choix avant d’ouvrir le retour.</p></section>';
 }
 
+function literatureExperiment(lesson){
+ const item=({"intro-litterature":["Que conserve une transcription ?",[["Les mots prononcés","Elle peut conserver les mots, mais pas nécessairement les gestes ou l’intonation."],["Toute la performance","Non : le contexte et les réactions du public peuvent disparaître."]]],"genres-litteraires":["Classez une épopée en vers.",[["Poésie uniquement","La versification ne supprime pas la narration."],["Poésie et récit","Les axes de classement peuvent se recouvrir."]]],"odyssee":["Que comprend le voisin du Cyclope ?",[["Personne est un nom propre","Le public informé comprend cette lecture, mais le voisin ignore le stratagème."],["Aucun agresseur","Le voisin interprète le mot autrement que le public : cet écart produit l’ironie."]]],"fable":["Que se passe-t-il après la réfutation du grief ancien ?",[["Le Loup accepte la défense","Non : il déplace le grief."],["Le Loup change de responsable","La réfutation ne suffit pas face au pouvoir de décider du Loup."]]],"japon-heian":["Inversez deux éléments de la liste inventée, puis deux événements du récit.",[["Liste : lettre puis branche, ou inversement","Le rapprochement thématique demeure possible ; l’ordre peut néanmoins modifier l’accent."],["Récit : elle voit la lettre puis entend la branche","La succession des perceptions change ; cela peut modifier l’attente du lecteur."]]],"commentaire-litteraire":["La maison attendait. Chaque soir, la lampe restait éteinte. Quelle conclusion est soutenue ?",[["Une personne est certainement morte","La cause de l’absence n’est pas donnée."],["Le texte suggère une attente prolongée","La personnification et la répétition temporelle soutiennent cette lecture, sans déterminer la cause."]]]})[lesson.id];
+ if(!item)return '';
+ const id='literature-experiment-'+lesson.id;
+ return '<section class="card" data-literature-lab="'+e(lesson.id)+'"><h3>Laboratoire du texte</h3><p>'+e(item[0])+'</p><label for="'+id+'">Choisir une lecture</label><select id="'+id+'"><option value="">Choisir…</option>'+item[1].map(([label],i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+'</select><label for="'+id+'-hyp">Mon hypothèse et ses indices</label><textarea id="'+id+'-hyp" rows="4" data-literature-note="hypothese"></textarea><button type="button" data-literature-reveal>Afficher le retour explicatif</button><p role="status" aria-live="polite" data-literature-result></p><label for="'+id+'-rev">Mon interprétation révisée</label><textarea id="'+id+'-rev" rows="4" data-literature-note="revision"></textarea><script type="application/json" data-literature-data>'+JSON.stringify(item[1]).replace(/</g,'\\u003c')+'</script></section>';
+}
+function bindLiteratureExperiments(root){
+ root.querySelectorAll('[data-literature-lab]').forEach(section=>{
+ const select=section.querySelector('select'),result=section.querySelector('[data-literature-result]'),data=JSON.parse(section.querySelector('[data-literature-data]').textContent);
+ section.querySelectorAll('[data-literature-note]').forEach(input=>{
+ const key='litterature:'+section.dataset.literatureLab+':laboratoire-'+input.dataset.literatureNote;
+ input.value=S.notes[key]||'';installSavedAnswer(input,key);
+ });
+ select.addEventListener('change',()=>{result.textContent='';});
+ section.querySelector('[data-literature-reveal]').addEventListener('click',()=>{result.textContent=select.value===''?'Choisissez une lecture.':data[Number(select.value)][1];});
+ });
+}
+
 function cycleOneVisual(lesson){
  const wrap=(title,svg,caption)=>'<figure class="card"><h3>'+title+'</h3><svg viewBox="0 0 340 155" width="100%" role="img" aria-label="'+e(caption)+'">'+svg+'</svg><figcaption>'+caption+'</figcaption></figure>';
  if(lesson.id==='neolithiques'){
@@ -602,6 +620,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${archaeologyInteractive(lesson)}
       ${cycleOneVisual(lesson)}
       ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
+      ${key==='litterature'?literatureExperiment(lesson):''}
       ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
@@ -657,6 +676,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${index < lessons.length - 1 ? '<button id="history-next">Leçon suivante</button>' : ''}
     </nav>`;
   bindPhilosophyExperiments(v);
+  bindLiteratureExperiments(v);
   v.querySelectorAll('[data-jump]').forEach(button=>{
     button.onclick=()=>jumpToStudySection(button.dataset.jump);
   });
