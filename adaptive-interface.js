@@ -40,11 +40,11 @@ function showAdaptiveRevision(){
   function respond(response){
    const result=RevisionSessions.respond(session,bank,S.adaptiveStates||{},response,localStudyDate());
    if(!auditSave({adaptiveSession:result.session,adaptiveStates:result.states}))return;
-   answer.innerHTML='<p role="status">'+(result.feedback.correct===null?'Réponse enregistrée':result.feedback.correct?'Réponse correcte':'Réponse incorrecte')+'</p><p>'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p><button id="ar-next">Suivant</button>';
+   answer.innerHTML='<p role="status">'+(result.feedback.correct===null?'Réponse enregistrée':result.feedback.correct?'Réponse correcte':'Réponse incorrecte')+'</p><p style="white-space:pre-wrap">'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p><button id="ar-next">Suivant</button>';
    answer.querySelector('#ar-next').onclick=draw;
   }
   if(q.kind==='quiz'){q.choices.forEach((choice,index)=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>respond({choice:index});answer.append(b);});}
-  else {const b=document.createElement('button');b.textContent='Afficher la réponse';answer.append(b);b.onclick=()=>{answer.textContent=q.answer;for(const [rating,label] of [['again','À revoir'],['hard','Difficile'],['good','Bien compris'],['easy','Facile']]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>respond({rating});answer.append(btn);}};}
+  else {const b=document.createElement('button');b.textContent='Afficher la réponse';answer.append(b);b.onclick=()=>{answer.style.whiteSpace='pre-wrap';answer.textContent=q.answer;for(const [rating,label] of [['again','À revoir'],['hard','Difficile'],['good','Bien compris'],['easy','Facile']]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>respond({rating});answer.append(btn);}};}
   panel.querySelector('#ar-stop').onclick=()=>{if(confirm('Terminer la séance ? Les réponses restent enregistrées.')&&auditSave({adaptiveSession:null}))setup();};
  }
  draw();
