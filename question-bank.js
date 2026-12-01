@@ -20,6 +20,14 @@ const QuestionBank = (() => {
         if(Array.isArray(quiz) && Array.isArray(quiz[1]) && Number.isInteger(quiz[2]) && quiz[2]>=0 && quiz[2]<quiz[1].length && quiz[1].every(x=>typeof x==='string')) {
           insert('quiz',quiz[0],quiz[1][quiz[2]],{choices:[...quiz[1]],correctIndex:quiz[2],explanation:typeof quiz[3]==='string'?quiz[3]:''});
         }
+        for(const q of Array.isArray(lesson.revisionQuestions)?lesson.revisionQuestions:[]){
+          if(!q||!['quiz','recall'].includes(q.kind))continue;
+          const extra={notionIds:Array.isArray(q.notionIds)?[...new Set(q.notionIds.filter(x=>typeof x==='string'&&x.trim()))]:[],difficulty:['recall','understanding','application','analysis'].includes(q.difficulty)?q.difficulty:null,remediation:typeof q.remediation==='string'?q.remediation:null};
+          if(q.kind==='quiz'){
+            if(!Array.isArray(q.choices)||!q.choices.every(x=>typeof x==='string')||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>=q.choices.length)continue;
+            insert('quiz',q.prompt,q.choices[q.correctIndex],{...extra,choices:[...q.choices],correctIndex:q.correctIndex,explanation:typeof q.explanation==='string'?q.explanation:''});
+          }else insert('recall',q.prompt,q.answer,extra);
+        }
         const cards = cardsFor(lesson);
         for(const [index,card] of (Array.isArray(cards)?cards:[]).entries()) {
           if(!Array.isArray(card)) continue;
