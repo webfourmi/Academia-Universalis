@@ -190,6 +190,7 @@ const civilisations = [
 },
 {
   "id": "migrations-humaines",
+    "revisionQuestions": [{"kind":"recall","prompt":"Convertissez 1,85–1,78 Ma en ka et expliquez ce que cette datation établit.","answer":"1. 1 Ma=1000 ka.\n2. 1,85×1000=1850 ka ; 1,78×1000=1780 ka.\n3. La borne 1850 ka est la plus ancienne.\n4. Les outils attestent une occupation locale dans les couches concernées, non la date du premier départ d’Afrique ni un itinéraire précis.","notionIds":["Datation et dispersion"],"difficulty":"application","remediation":"Dmanisi : premiers Homo en Eurasie"}],
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
