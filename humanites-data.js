@@ -1745,3 +1745,40 @@ for(const [id,questions] of literatureCycleOneRevision){
  const lesson=litterature.find(l=>l.id===id);
  if(lesson)lesson.revisionQuestions=[...(lesson.revisionQuestions||[]),...questions];
 }
+
+const literatureCycleOneEditorial = [
+  [
+    "intro-litterature",
+    "Oralité : transmission par la parole et la performance. Transcription : fixation écrite d’une parole. Réception : appropriation d’une œuvre par ses publics.",
+    "Distinguer œuvre, version et performance. Comparer un récit transmis oralement et sa transcription ; montrer ce qui demeure et ce qui varie. Examiner l’objection selon laquelle une œuvre écrite existe sans lecture publique. Conclure en distinguant les traditions plutôt qu’en imposant une définition universelle."
+  ],
+  [
+    "genres-litteraires",
+    "Genre : catégorie historique de textes. Mode narratif : présentation d’événements. Hybridité : coexistence de conventions différentes.",
+    "Choisir deux textes identifiés. Relever trois indices précis (voix, disposition, dialogue, par exemple), expliquer leurs fonctions et comparer les catégories. Signaler les recouvrements et les limites culturelles du classement."
+  ],
+  [
+    "odyssee",
+    "Récit enchâssé : récit inséré dans un autre. Focalisation : restriction de l’information narrative. Ironie dramatique : écart de savoir entre public et personnage.",
+    "Situer le récit devant les Phéaciens et l’épisode du Cyclope. Comparer la ruse du faux nom et la révélation ultérieure du nom : elles permettent de discuter prudence et désir de reconnaissance. Distinguer Ulysse acteur et narrateur. Une mise en scène de soi ne prouve pas nécessairement un mensonge."
+  ],
+  [
+    "fable",
+    "Apologue : récit bref à portée argumentative. Morale : proposition générale orientant la lecture. Réfutation : contestation argumentée d’une affirmation.",
+    "Comparer la morale initiale et une disposition hypothétique finale. Analyser les accusations, les réfutations et le dénouement ; expliquer comment la morale initiale prépare la lecture du rapport de force. Une morale finale pourrait produire un effet rétrospectif. Justifier toute observation rythmique par le texte."
+  ],
+  [
+    "japon-heian",
+    "Fragment : unité textuelle relativement autonome. Juxtaposition : rapprochement sans lien explicite de succession. Narration : organisation d’événements par un récit.",
+    "Identifier les éditions et traducteurs de deux passages authentiques. Comparer les détails, leur organisation et les effets de succession ou de juxtaposition. Distinguer observations sur les traductions et conclusions sur les originaux. Ne pas généraliser à toutes les œuvres japonaises."
+  ],
+  [
+    "commentaire-litteraire",
+    "Problématique : question directrice de l’analyse. Indice : élément textuel soutenant une hypothèse. Interprétation : proposition de sens argumentée.",
+    "Identifier le passage et son édition. Formuler une problématique précise, puis deux axes soutenus chacun par des citations courtes. Expliquer le lien entre procédé, effet et thèse. Examiner une lecture concurrente et conclure sans attribuer au texte ce qu’il ne permet pas d’établir."
+  ]
+];
+for(const [id,glossary,seminarCorrection] of literatureCycleOneEditorial){
+ const lesson=litterature.find(l=>l.id===id);
+ if(lesson){lesson.sections.push(['Glossaire complémentaire',glossary]);lesson.seminarCorrection=seminarCorrection;}
+}
