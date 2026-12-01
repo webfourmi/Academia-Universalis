@@ -1,6 +1,61 @@
 const civilisations = [
 {
   "id": "evolution-humaine",
+  "questionMetadata": [
+    {
+      "kind": "quiz",
+      "prompt": "Quel modèle décrit le mieux l’évolution humaine ?",
+      "notionIds": [
+        "Divergence des lignées",
+        "Coexistence des lignées"
+      ],
+      "difficulty": "understanding",
+      "remediation": "Relire Parentés et Chronologie indicative."
+    }
+  ],
+  "revisionQuestions": [
+    {
+      "kind": "recall",
+      "prompt": "Pourquoi la morphologie de Jebel Irhoud illustre-t-elle une évolution en mosaïque ?",
+      "answer": "Une face relativement moderne coexiste avec une boîte crânienne plus allongée : les caractères évoluent à des rythmes différents.",
+      "notionIds": [
+        "Évolution en mosaïque"
+      ],
+      "difficulty": "understanding",
+      "remediation": "Relire Jebel Irhoud : anatomie (Hublin et al., 2017)."
+    },
+    {
+      "kind": "recall",
+      "prompt": "Calculez le recouvrement des intervalles 315 000 ± 34 000 et 286 000 ± 32 000 ans. Que permet-il de conclure ?",
+      "answer": "1. Thermoluminescence : 315 000 − 34 000 = 281 000 ; 315 000 + 34 000 = 349 000 ans. Intervalle : 281 000–349 000 ans.\n2. Dent (ESR/U) : 286 000 − 32 000 = 254 000 ; 286 000 + 32 000 = 318 000 ans. Intervalle : 254 000–318 000 ans.\n3. Recouvrement : prendre la plus grande borne inférieure (281 000) et la plus petite borne supérieure (318 000). La première est inférieure à la seconde : les intervalles se recouvrent sur 281 000–318 000 ans, soit 37 000 ans de largeur (318 000 − 281 000).\n4. Interprétation : ce recouvrement descriptif ne prouve ni une identité d’âge ni un accord statistique. La thermoluminescence date la dernière chauffe des silex ; l’autre estimation repose sur une dent. Le contexte stratigraphique relie les matériaux. Source : Richter et al. (2017), DOI 10.1038/nature22335.",
+      "notionIds": [
+        "Interprétation des datations"
+      ],
+      "difficulty": "application",
+      "remediation": "Relire Jebel Irhoud : datation (Richter et al., 2017)."
+    },
+    {
+      "kind": "recall",
+      "prompt": "Pourquoi un chevauchement chronologique de deux lignées ne suffit-il pas à démontrer leur rencontre ?",
+      "answer": "Il faut aussi établir une proximité géographique et, si possible, une preuve indépendante.",
+      "notionIds": [
+        "Coexistence des lignées",
+        "Limites des preuves"
+      ],
+      "difficulty": "analysis",
+      "remediation": "Relire Chronologie indicative."
+    },
+    {
+      "kind": "recall",
+      "prompt": "Que montrent les génomes anciens sur les relations entre Sapiens et Néandertal ?",
+      "answer": "Ils documentent des échanges génétiques entre populations déjà différenciées.",
+      "notionIds": [
+        "Introgression"
+      ],
+      "difficulty": "understanding",
+      "remediation": "Relire Populations et échanges (Green et al., 2010)."
+    }
+  ],
   "title": "L’évolution humaine : un arbre, non une échelle",
   "goal": "Expliquer divergence, coexistence et évolution en mosaïque ; interpréter deux datations.",
   "prerequisite": "Aucun. Durée indicative : 2 heures, hors séminaire.",

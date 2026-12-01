@@ -7,7 +7,7 @@ function validAdaptiveBackup(data){
  if(data.adaptiveMinutes!==undefined&&(!Array.isArray(data.adaptiveMinutes)||data.adaptiveMinutes.length!==7||!data.adaptiveMinutes.every(x=>integer(x)&&x<=180)))return false;
  if(data.adaptiveStates!==undefined&&(!record(data.adaptiveStates)||!Object.values(data.adaptiveStates).every(x=>record(x)&&integer(x.step)&&x.step<=5&&integer(x.attempts)&&integer(x.successes)&&x.successes<=x.attempts&&integer(x.streak)&&x.streak<=x.successes&&Array.isArray(x.days)&&x.days.length<=30&&x.days.every(date)&&(x.last===null||date(x.last))&&(x.due===null||date(x.due))&&Array.isArray(x.history)&&x.history.length<=100&&x.history.every(h=>record(h)&&date(h.date)&&rating(h.rating)))))return false;
  const s=data.adaptiveSession;
- return s==null||(record(s)&&s.version===1&&date(s.created)&&['recommended','weak','free'].includes(s.mode)&&Number.isFinite(s.minutes)&&s.minutes>=1&&s.minutes<=180&&Array.isArray(s.queue)&&s.queue.length<=180&&s.queue.every(x=>typeof x==='string')&&integer(s.cursor)&&s.cursor<=s.queue.length&&Array.isArray(s.answers)&&s.answers.length===s.cursor&&s.answers.every((a,i)=>record(a)&&a.id===s.queue[i]&&date(a.date)&&rating(a.rating)&&(a.correct===null||typeof a.correct==='boolean')&&(a.choice===null||integer(a.choice))));
+ return s==null||(record(s)&&s.version===1&&date(s.created)&&['recommended','weak','free','mixed'].includes(s.mode)&&Number.isFinite(s.minutes)&&s.minutes>=1&&s.minutes<=180&&Array.isArray(s.queue)&&s.queue.length<=180&&s.queue.every(x=>typeof x==='string')&&integer(s.cursor)&&s.cursor<=s.queue.length&&Array.isArray(s.answers)&&s.answers.length===s.cursor&&s.answers.every((a,i)=>record(a)&&a.id===s.queue[i]&&date(a.date)&&rating(a.rating)&&(a.correct===null||typeof a.correct==='boolean')&&(a.choice===null||integer(a.choice))));
 }
 function downloadBackup(data, name) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'}));
@@ -351,6 +351,19 @@ function appendPassageNotebook(){
     for(const range of mark.ranges||[]){const quote=document.createElement('blockquote');const highlight=document.createElement('mark');highlight.textContent=range.text;quote.append(highlight);card.append(quote);}
     if(mark.highlight){const p=document.createElement('p');p.textContent='Passage entier surligné';card.append(p);}
     if(target){const link=document.createElement('button');link.type='button';link.textContent='Revenir au passage annoté / modifier';link.onclick=()=>{showLesson(target.course,target.index,{fromNote:key});jumpToStudySection('lesson-section-'+section);};card.append(link);}
+    if(target&&lesson){
+      const excerpts=(mark.ranges||[]).map(r=>r.text).filter(t=>typeof t==='string'&&t.trim());
+      if(mark.highlight&&typeof lesson.sections[section]?.[1]==='string')excerpts.push(lesson.sections[section][1]);
+      for(const excerpt of [...new Set(excerpts)]){
+        const create=document.createElement('button');create.type='button';create.textContent='Créer une carte depuis ce surlignage';card.append(create);
+        create.onclick=()=>{
+          if(create.disabled)return;
+          const question=prompt('Formule une question sur ce passage');if(!question?.trim())return;
+          const answer=prompt('Réponse à mémoriser (modifiable)',excerpt);if(!answer?.trim())return;
+          try{const cards=ActiveNotebook.create(S.activeCards||[],{courseKey:target.course.key,lessonId:lesson.id,sourceNote:key,prompt:question,answer},crypto.randomUUID(),localStudyDate());if(auditSave({activeCards:cards})){create.textContent='Carte enregistrée';create.disabled=true;}}catch(err){alert(err.message);}
+        };
+      }
+    }
     const edit=document.createElement('button');edit.type='button';edit.textContent='Modifier ici';card.append(edit);
     edit.onclick=()=>{
       if(card.querySelector('.annotation-editor'))return;

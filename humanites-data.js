@@ -1,6 +1,7 @@
 const philosophie = [
   {
     "id": "introduction-philosophie",
+    revisionQuestions: [{"kind":"recall","prompt":"L’absence de textes écrits suffit-elle à exclure une tradition de la philosophie ? Construisez une objection.","answer":"1. Identifier la prémisse implicite : toute philosophie devrait être écrite.\n2. Examiner un contre-exemple : les entretiens de Henry Odera Oruka documentent des réflexions critiques exprimées oralement.\n3. Conclure que l’absence d’écriture ne suffit pas à exclure une réflexion philosophique.\n4. Nuancer : la transcription, la traduction et les critères de sélection du chercheur doivent être examinés. Une tradition orale n’est pas automatiquement philosophique pour autant.","notionIds":["Traditions philosophiques","Argumentation critique"],"difficulty":"analysis","remediation":"Relire L’oralité est-elle un obstacle ? et Des traditions plurielles ; référence [3] du cours."}],
     "title": "Qu’est-ce que la philosophie ?",
     "goal": "Distinguer cinq branches de la philosophie, reconstruire un argument et formuler une objection contextualisée.",
     "prerequisite": "Rappel facultatif : Aucun.",
@@ -1336,7 +1337,8 @@ const philosophie = [
 
 const litterature = [
   {
-    id: 'odyssee', title: 'L’Odyssée · Ulysse raconte sa propre ruse',
+    id: 'odyssee',
+    revisionQuestions: [{"kind":"recall","prompt":"Pourquoi le nom Personne produit-il une ironie narrative ?","answer":"1. Ulysse donne un faux nom à Polyphème.\n2. Lors de l’appel au secours, les voisins interprètent Personne comme l’absence d’agresseur.\n3. Le public connaît le stratagème et comprend les deux sens, contrairement aux voisins.\n4. L’ironie repose donc sur une distribution inégale du savoir, et non simplement sur un mensonge. Une autre lecture argumentée peut insister sur le pouvoir du langage.","notionIds":["Ironie narrative"],"difficulty":"analysis","remediation":"Relire Un nom distribue l’information ; Homère, chant IX, référence [1]."}], title: 'L’Odyssée · Ulysse raconte sa propre ruse',
     goal: 'Distinguer l’ordre des événements et celui du récit, puis montrer ce que le public sait à chaque étape.',
     prerequisite: 'Rappel facultatif : Aucun. Lire le dossier ou sa reformulation dans le cours.',
     sections: [

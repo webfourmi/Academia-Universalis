@@ -14,3 +14,22 @@ assert.equal(run("LearningMastery.report(bank,states,courses,'2026-12-01')[0].co
 assert.equal(run("AdaptivePlanning.build({days:[{day:'2026-12-01',minutes:0}],bank,states})[0].activities.length"),0);
 assert.equal(run("ActiveNotebook.valid(ActiveNotebook.create([],{courseKey:'h',prompt:'Q',answer:'A'},'test','2026-12-01'))"),true);
 console.log('Tests adaptatifs réussis');
+
+run("var enriched=[{key:'h',lessons:[{id:'a',revisionQuestions:[{kind:'recall',prompt:'Q1',answer:'Étape 1\\nÉtape 2',notionIds:['preuve'],difficulty:'analysis',remediation:'Relire section 2'},{kind:'recall',prompt:'Q2',answer:'A2'}]}]},{key:'p',lessons:[{id:'b',revisionQuestions:[{kind:'recall',prompt:'Q3',answer:'A3'}]}]}];var eb=QuestionBank.build(enriched,()=>[]);var mixed=RevisionSessions.create(eb,{}, {today:'2026-12-01',minutes:5,mode:'mixed'});");
+assert.equal(run('eb.length'),3);
+assert.equal(run('eb[0].difficulty'),'analysis');
+assert.equal(run('eb[0].notionIds[0]'),'preuve');
+assert.equal(run('eb.find(q=>q.id===mixed.queue[1]).courseKey'),'p');
+assert.equal(run("RevisionSessions.respond(mixed,eb,{}, {rating:'again'},'2026-12-01').feedback.remediation"),'Relire section 2');
+assert.equal(run("RevisionSessions.respond(mixed,eb,{}, {rating:'again'},'2026-12-01').feedback.needsReview"),true);
+assert.equal(run("LearningMastery.notions(eb,{},'2026-12-01')[0].notionId"),'preuve');
+console.log('Contrôles V0.45 : métadonnées, remédiation, alternance des matières');
+
+vm.runInContext(fs.readFileSync('notes.js','utf8'),ctx,{filename:'notes.js'});
+assert.equal(run('validAdaptiveBackup({adaptiveSession:mixed})'),true);
+assert.equal(run("validAdaptiveBackup({adaptiveSession:{...mixed,mode:'invalid'}})"),false);
+
+run("var recurrentState={ [eb[0].id]:{history:[{date:'2026-12-01',rating:'again'},{date:'2026-12-01',rating:'hard'},{date:'2026-12-02',rating:'hard'}]}}");
+assert.equal(run('LearningMastery.recurring(eb,recurrentState)[0].difficultyDays'),2);
+run("recurrentState[eb[0].id].history.push({date:'2026-12-03',rating:'good'})");
+assert.equal(run('LearningMastery.recurring(eb,recurrentState).length'),0);

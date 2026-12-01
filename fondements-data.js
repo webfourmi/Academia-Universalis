@@ -24,7 +24,8 @@ const economicsLessons = [
     sources: [coreEconomy]
   },
   {
-    id: 'equilibre', title: 'Offre, demande et équilibre',
+    id: 'equilibre',
+    revisionQuestions: [{"kind":"recall","prompt":"Si Qd = 24 − 2P et Qs = 2P, calculez le prix et la quantité d’équilibre.","answer":"1. À l’équilibre, Qd = Qs : 24 − 2P = 2P.\n2. Ajouter 2P aux deux membres : 24 = 4P.\n3. Diviser par 4 : P = 6.\n4. Remplacer P dans l’offre : Q = 2 × 6 = 12. Vérifier la demande : 24 − 12 = 12.\n5. Par rapport au modèle initial (P = 5, Q = 10), les deux augmentent. Ce résultat dépend des courbes supposées ; il ne constitue pas un jugement sur l’équité.","notionIds":["Équilibre de marché"],"difficulty":"application","remediation":"Relire Trouver le point commun ; OpenStax Principles of Economics 3e, §3.1."}], title: 'Offre, demande et équilibre',
     goal: 'Calculer un prix d’équilibre et distinguer un mouvement sur une courbe de son déplacement.',
     prerequisite: 'Rappel facultatif : Résoudre une équation du premier degré.',
     sections: [
