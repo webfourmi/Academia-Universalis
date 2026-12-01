@@ -1644,8 +1644,7 @@ const psychologyCycleOneNew=[
     ]
   }
 ];
-psychologie.splice(0,0,psychologyCycleOneNew[0]);
-psychologie.splice(3,0,psychologyCycleOneNew[1],psychologyCycleOneNew[2]);
+psychologie.splice(2, 0, psychologyCycleOneNew[2]);
 
 /* Psychologie I : enrichissement des fondements, identifiants historiques conservés. */
 const psychologyCycleOneEnrichment=[
@@ -1665,6 +1664,13 @@ const psychologyNewLessons=[
 {id:'attention',title:'Attention et ressources cognitives',goal:'Comparer sélection attentionnelle et partage des ressources.',prerequisite:'Méthodes et perception.',sections:[['Sélection','Une tâche peut exiger de sélectionner une cible parmi des distracteurs. La performance dépend notamment des consignes et de la difficulté.'],['Double tâche','Comparer une tâche seule à la même tâche accompagnée d’une seconde activité. Une baisse de performance peut signaler une interférence, sans démontrer une capacité fixe universelle.'],['Cas fictif','Une personne détecte 18 cibles sur 20 seule et 14 sur 20 en double tâche : 90 % contre 70 %, soit 20 points de différence.'],['Glossaire','Attention sélective : priorité donnée à certaines informations ; interférence : perturbation entre tâches.']],activity:'Proposer une comparaison simple et calculer la différence du cas fictif.',correction:'18/20=90 % ; 14/20=70 % ; différence de 20 points. Contrebalancer l’ordre, garder les cibles comparables et mesurer aussi la seconde tâche.',quiz:['Que faut-il contrôler ?',['La difficulté des tâches','La couleur des chaussures'],0,'Une différence de difficulté peut brouiller la comparaison.'],seminar:'Une baisse en double tâche prouve-t-elle une limite universelle ?',seminarCorrection:'Non. Examiner difficulté, stratégies, entraînement, ordre et compromis entre vitesse et précision.',sources:[['OpenStax','Psychology 2e','2020','https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception','Attention et perception ; vérification documentaire à compléter.']]},
 {id:'apprentissage',title:'Apprentissage et stratégies de mémorisation',goal:'Concevoir un programme de rappel espacé avec retour correctif.',prerequisite:'Mémoire.',sections:[['Rappel','Tenter de restituer une information avant de consulter la réponse. Corriger ensuite les erreurs.'],['Espacement','Répartir les occasions de pratique dans le temps. Le délai pertinent dépend de la tâche et de l’horizon de rétention.'],['Évaluer','Comparer les méthodes à temps de pratique égal et avec un test différé commun. Ne pas confondre facilité ressentie et rétention.'],['Glossaire','Rappel actif : récupération sans réponse visible ; espacement : distribution temporelle de la pratique.']],activity:'Construire un planning sur sept jours pour douze notions.',correction:'Étudier à J1, rappeler et corriger à J2, J4 et J7. Adapter les reprises aux erreurs. Ce calendrier est un exemple, pas un optimum démontré.',quiz:['Quel indicateur mesure la rétention ?',['Le sentiment de facilité','Un test différé commun'],1,'Le test mesure la performance à un délai défini.'],seminar:'Comment comparer deux calendriers de révision ?',seminarCorrection:'Égaliser le temps total, répartir les contenus, contrôler les connaissances initiales et utiliser un test commun au même délai.',sources:[['Karpicke et Roediger','The Critical Importance of Retrieval for Learning','2008','https://pubmed.ncbi.nlm.nih.gov/18276894/','Étude du rappel répété ; ne démontre pas à elle seule un calendrier optimal.']]}
 ];
+for (const lesson of psychologyNewLessons.slice(0, 2)) {
+ const previous = psychologyCycleOneNew.find(item => item.id === lesson.id);
+ lesson.diagram = previous.diagram;
+ lesson.dossier = previous.dossier;
+ lesson.review = previous.review;
+ lesson.sections.push(previous.sections[3]);
+}
 for(const l of psychologyNewLessons){l.revisionQuestions=[{kind:'recall',prompt:l.activity,answer:l.correction,notionIds:[l.title],difficulty:'application',remediation:'Relire le cours'},{kind:'recall',prompt:l.seminar,answer:l.seminarCorrection,notionIds:[l.title],difficulty:'analysis',remediation:'Revoir les limites'}];}
 psychologie.unshift(psychologyNewLessons[0]);
 psychologie.splice(psychologie.findIndex(l=>l.id==='memoire'),0,psychologyNewLessons[1]);
@@ -1679,3 +1685,55 @@ const psychologyPracticals=[
 ['apprentissage','Comparer quatre séances de dix minutes réparties sur une semaine à une séance de quarante minutes.','1. Temps total identique : 40 minutes. 2. Garder matériel et feedback comparables. 3. Fixer un délai commun depuis la dernière pratique. 4. Mesurer la rétention et discuter les différences de calendrier.','Pourquoi contrôler le délai depuis la dernière pratique ?','Pour éviter de confondre espacement et récence de la dernière séance.']
 ];
 for(const [id,task,answer,prompt,response] of psychologyPracticals){const l=psychologie.find(x=>x.id===id);l.activity+='\n\nTravail pratique complémentaire : '+task;l.correction+='\n\nCorrigé détaillé : '+answer;l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:task,answer,notionIds:[l.title],difficulty:'application',remediation:'Reprendre le travail pratique'},{kind:'recall',prompt,answer:response,notionIds:[l.title],difficulty:'analysis',remediation:'Revoir les limites du protocole'}];}
+
+/* Psychologie I : notions et corrigés consultables dans la leçon. */
+const psychologyCycleOneSeminars = [
+  [
+    "intro-psychologie",
+    "Opérationnalisation : choix d’un indicateur observable pour étudier un concept. Fidélité : cohérence des mesures répétées.",
+    "Comparer cibles détectées et fausses alarmes : répondre plus souvent peut augmenter les deux. Garder les consignes identiques et ajouter une tâche différente. Un score reproductible peut surtout mesurer la vitesse de réponse. Indiquer quelle observation affaiblirait chacune des interprétations."
+  ],
+  [
+    "methodes",
+    "Affectation aléatoire : répartition des volontaires par tirage au sort entre conditions. Facteur de confusion : facteur qui varie avec la condition et peut influer sur le résultat.",
+    "Prévoir un effet sur le rappel différé après deux méthodes d’étude. Recruter des volontaires, garantir le droit de retrait, travailler sur des supports sans incidence scolaire et répartir au hasard. Égaliser contenu, durée et délai. Comparer les résultats à un test commun, avec leur incertitude. Si les personnes avaient choisi leur groupe, leurs connaissances ou leur motivation pourraient aussi expliquer l’écart."
+  ],
+  [
+    "perception",
+    "Contrebalancement : répartition organisée des ordres de présentation. Biais de réponse : préférence pour une option indépendamment de la discrimination du signal.",
+    "Croiser contexte alphabétique ou numérique et consigne neutre ou suggestive. Utiliser le même symbole dans les quatre conditions et équilibrer l’ordre. Comparer les effets du contexte sous chaque consigne. Si l’écart dépend de la consigne, envisager une interaction. Un classement en lettre ou en chiffre laisse ouverte la contribution respective de l’interprétation perceptive et de la décision."
+  ],
+  [
+    "attention",
+    "Double tâche : réalisation de deux activités pendant une période commune. Fausse alarme : réponse positive quand la cible est absente.",
+    "Comparer les performances seules et simultanées pour les deux tâches. Examiner cibles détectées, fausses alarmes et temps de réponse. Équilibrer l’ordre et varier les consignes de priorité. Une baisse limitée à une consigne peut refléter une stratégie. Proposer une répétition à une autre difficulté avant de généraliser."
+  ],
+  [
+    "mecanismes-memoire",
+    "Rappel libre : restitution sans liste de réponses proposées. Reconnaissance : identification d’éléments déjà présentés parmi des options.",
+    "Répartir deux listes comparables entre les formats et équilibrer l’attribution des listes et l’ordre des conditions. Maintenir le même délai. Relever les mots rappelés et les intrusions, puis les reconnaissances correctes et les fausses alarmes. Une réussite supérieure en reconnaissance peut tenir aux indices ou aux réponses devinées. Expliquer comment la ressemblance des distracteurs pourrait modifier le résultat."
+  ],
+  [
+    "memoire",
+    "Rétention différée : performance mesurée après un intervalle défini. Indice de récupération : information disponible au test qui facilite l’accès à une réponse mémorisée.",
+    "Sur 20, hypothèse (4) : prévoir un avantage du rappel actif au test différé. Protocole (6) : répartir les listes et méthodes, équilibrer l’ordre et égaliser temps, feedback et délai. Mesure (4) : définir la proportion de mots rappelés au test final commun et expliquer comment comparer les résultats. Limites (4) : examiner difficulté des listes, acquis initiaux et généralisation à d’autres tâches. Clarté (2) : relier la conclusion à la prédiction et expliciter l’incertitude."
+  ],
+  [
+    "apprentissage",
+    "Espacement : répartition des séances dans le temps. Pratique massée : regroupement des séances sur une période courte. Rappel actif : tentative de restitution avant de consulter la réponse.",
+    "Comparer des séances distribuées et massées à temps total égal. Répartir les contenus, contrôler les acquis initiaux et prévoir le même feedback. Placer le test commun au même délai après la dernière séance. Discuter l’intervalle entre séances et la durée totale du calendrier. La synthèse de Cepeda et ses collègues indique que l’intervalle favorable dépend notamment du délai visé pour le test de rappel verbal."
+  ]
+];
+const memoryMechanisms = psychologie.find(lesson => lesson.id === 'mecanismes-memoire');
+memoryMechanisms.seminar = 'Comment comparer le rappel libre et la reconnaissance en tenant compte des indices et du hasard ?';
+memoryMechanisms.sources = [
+ ['OpenStax','Psychology 2e, §8.1 · How Memory Functions','2020','https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions','Encodage, stockage, rappel et reconnaissance.']
+];
+psychologie.find(lesson => lesson.id === 'apprentissage').sources.push(
+ ['Cepeda et al.','Distributed practice in verbal recall tasks: A review and quantitative synthesis','2006','https://pubmed.ncbi.nlm.nih.gov/16719566/','Méta-analyse centrée sur des tâches de rappel verbal.']
+);
+for (const [id, glossary, correction] of psychologyCycleOneSeminars) {
+ const lesson = psychologie.find(item => item.id === id);
+ lesson.sections.push(['Notions du séminaire', glossary]);
+ lesson.seminarCorrection = correction;
+}
