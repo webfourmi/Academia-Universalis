@@ -511,6 +511,15 @@ function bindHistoryBridges(view){
  view.querySelectorAll('[data-bridge-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.bridgeCourse,button.dataset.bridgeId));
 }
 
+function philosophyLab(lesson){
+ const items={"introduction-philosophie":["Une bibliothèque est fréquentée par 80 % des étudiants. Doit-elle supprimer les services destinés aux autres ?","Oui, la statistique suffit.","Non, il faut aussi justifier le principe normatif.","Une fréquence ne détermine pas à elle seule ce qui est juste."],"socrate":["Une personne affirme que toute règle juste doit être suivie, puis accepte une exception à une règle qu’elle juge juste. Que faire ?","Examiner la compatibilité des deux engagements.","Conclure que toute règle est injuste.","La tension invite à préciser les engagements, non à rejeter toutes les règles."],"confucius":["Une étudiante connaît une règle mais ne sait pas l’appliquer à un cas inédit.","Réciter encore la règle.","Comparer les cas et justifier une adaptation.","L’étude nourrit la réflexion et la réflexion éprouve l’application."],"conditions":["Dans un modèle où une lampe fonctionne exactement si alimentation et interrupteur sont actifs, l’alimentation seule est-elle suffisante ?","Non, les deux conditions sont requises.","Oui, elle garantit le fonctionnement.","Chaque condition est nécessaire ; leur conjonction est suffisante dans ce modèle moderne."],"aristote-raisonnement":["Tous les chats sont des animaux ; tous les mammifères sont des animaux ; donc tous les chats sont des mammifères. La forme est-elle valide ?","Oui, la conclusion est vraie.","Non, une catégorie commune ne garantit pas l’inclusion.","Une conclusion vraie ne garantit pas la validité. Deux sous-ensembles peuvent être disjoints."],"doute-argumentation":["Trois étudiants réussissent après un changement de méthode. Que peut-on conclure ?","La méthode mérite d’être étudiée parmi d’autres explications.","La méthode garantit toute réussite.","La succession temporelle et trois cas ne démontrent pas un effet causal universel."]};
+ const answers={"introduction-philosophie":1,"socrate":0,"confucius":1,"conditions":0,"aristote-raisonnement":1,"doute-argumentation":0};
+ const item=items[lesson.id];
+ if(!item)return '';
+ const right=answers[lesson.id];
+ return '<section class="card" aria-label="Laboratoire du raisonnement"><h3>Laboratoire du raisonnement</h3><p>'+e(item[0])+'</p>'+[1,2].map((n,i)=>'<details><summary>'+e(item[n])+'</summary><p><strong>'+(i===right?'Réponse correcte.':'Réponse à revoir.')+'</strong> '+e(item[3])+'</p></details>').join('')+'<p>Justifiez votre choix avant d’ouvrir le retour.</p></section>';
+}
+
 function cycleOneVisual(lesson){
  const wrap=(title,svg,caption)=>'<figure class="card"><h3>'+title+'</h3><svg viewBox="0 0 340 155" width="100%" role="img" aria-label="'+e(caption)+'">'+svg+'</svg><figcaption>'+caption+'</figcaption></figure>';
  if(lesson.id==='neolithiques'){
@@ -564,6 +573,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
       ${cycleOneVisual(lesson)}
+      ${key==='philosophie'?philosophyLab(lesson):''}
       ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
