@@ -701,7 +701,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
   if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
   if(course.key==='logique')bindLogicLab(v,lesson);
-  if(course.key==='chinois')bindMandarinCycleLab(v,lesson);
+  if(course.key==='chinois')bindCourseChoiceLab(v,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
+  if(course.key==='methode')bindCourseChoiceLab(v,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1347,19 +1348,50 @@ const mandarinCycleLabs = {
     "La découverte renseigne sur le dépôt. L’usage quotidien doit être argumenté à partir d’autres indices."
   ]
 };
-function bindMandarinCycleLab(view, lesson) {
-  const item = mandarinCycleLabs[lesson.id];
+const methodologyCycleLabs = {
+  "verification": [
+    "Quel document consulter d’abord pour confirmer le chiffre cité ?",
+    [
+      "La publication primaire qui calcule le chiffre.",
+      "Un autre article qui cite la même infographie.",
+      "La page d’accueil du diffuseur."
+    ],
+    0,
+    "Remonter au résultat primaire puis vérifier son contexte et son indépendance."
+  ],
+  "lecture": [
+    "Une étude compare deux groupes volontaires et rapporte 10 points d’écart. Quelle inférence est justifiée ?",
+    [
+      "Le traitement a nécessairement causé l’écart.",
+      "Un écart est observé et des différences initiales restent possibles.",
+      "L’écart vaut 10 % dans toute population."
+    ],
+    1,
+    "La sélection des volontaires peut expliquer une part de l’association. Il faut examiner le protocole."
+  ],
+  "synthese-documentee": [
+    "Deux études utilisent des délais et des tâches de rappel différents. Comment les agréger dans un texte ?",
+    [
+      "Faire la moyenne des scores bruts.",
+      "Retenir celle dont le chiffre est le plus élevé.",
+      "Comparer leurs questions, leurs mesures et leurs délais avant de synthétiser."
+    ],
+    2,
+    "Décrire les mesures et la portée de chaque résultat évite de confondre deux critères de réussite."
+  ]
+};
+function bindCourseChoiceLab(view, item, id, heading) {
   if (!item) return;
   const [question, options, correct, explanation] = item;
   const panel = document.createElement('section');
   panel.className = 'card';
-  panel.innerHTML = `<h3 id="lesson-mandarin-lab" tabindex="-1" class="au-activity-heading au-lab-heading">Laboratoire · Langue et civilisation</h3>
+  panel.innerHTML = `<h3 id="${id}" tabindex="-1" class="au-activity-heading au-lab-heading">${e(heading)}</h3>
     <form><fieldset><legend>${e(question)}</legend>
-    ${options.map((option,index)=>`<label class="quiz-option"><input type="radio" name="mandarin-choice" value="${index}" required> ${e(option)}</label>`).join('')}
+    ${options.map((option,index)=>`<label class="quiz-option"><input type="radio" name="course-lab-choice" value="${index}" required> ${e(option)}</label>`).join('')}
     </fieldset><button type="submit">Vérifier</button><p role="status"></p></form>`;
   panel.querySelector('form').onsubmit = event => {
     event.preventDefault();
-    const selected = panel.querySelector('[name="mandarin-choice"]:checked');
+    const selected = panel.querySelector('[name="course-lab-choice"]:checked');
     if (!selected) return;
     panel.querySelector('[role=status]').textContent = (Number(selected.value) === correct ? 'Correct. ' : 'À revoir. ')+explanation;
   };
