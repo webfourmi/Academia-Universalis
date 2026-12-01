@@ -83,3 +83,96 @@ libraryAdditions.push(...[
   region:'Amériques',author,title,year,url,evidence,courseKey,lessonId,language:'anglais',
   level:'premier cycle',access:'lecture publique',rights:'Conditions de réutilisation indiquées par la source',consulted:'27/11/2026'
 })));
+
+/* Économie I : six cas d’application originaux et leurs références. */
+const economicsCycleOneCases = [
+  [
+    "arbitrages",
+    "Comparer des gains nets",
+    "Deux créneaux incompatibles : tutorat à 24 € avec 7 € de trajet, traduction à 19 € sans frais. Que choisir et quel est le coût d’opportunité de ce choix ?",
+    "1. Le tutorat rapporte 24 − 7 = 17 € nets. 2. La traduction rapporte 19 €. 3. Choisir la traduction sur le seul critère monétaire. 4. Le coût d’opportunité est la valeur de la meilleure option abandonnée, soit 17 €. L’avantage net du choix est de 2 €. Si un créneau de repos est mieux valorisé, le classement peut changer.",
+    "Coût d’opportunité : valeur de la meilleure possibilité réalisable à laquelle on renonce.",
+    [
+      "CORE Econ",
+      "The Economy 2.0 Microeconomics · Unité 3",
+      "s. d.",
+      "https://books.core-econ.org/the-economy/en/index.html",
+      "Arbitrage entre revenu et temps libre."
+    ]
+  ],
+  [
+    "equilibre",
+    "Comparer deux équilibres",
+    "Avec Qd = 28 − 2P et Qs = 2P, calculez l’équilibre, puis recommencez si la constante de demande passe à 32.",
+    "1. Résoudre 28 = 4P, soit P = 7 et Q = 14. 2. Après changement, 32 = 4P, soit P = 8 et Q = 16. 3. La demande s’est déplacée : à chaque prix elle augmente de quatre unités. L’offre reste identique et la quantité offerte augmente le long de la courbe. Vérifier les unités et préciser que le modèle suppose les autres facteurs constants.",
+    "Équilibre partiel : prix et quantité qui égalisent offre et demande sur le marché modélisé.",
+    null
+  ],
+  [
+    "institutions",
+    "Distinguer accès et prix réglementé",
+    "Dans le modèle Qd = 20 − 2P et Qs = 2P, comparez les effets des plafonds à 3 et 6. Que faut-il savoir pour juger l’accès ?",
+    "1. P équilibre = 5, Q = 10. 2. À 3, Qd = 14 et Qs = 6. L’excès de demande vaut 8 unités. 3. À 6, le plafond est supérieur au prix d’équilibre et ne s’applique pas au résultat. 4. Identifier les bénéficiaires, les critères d’attribution et la qualité. Le calcul seul ne détermine pas l’équité.",
+    "Excès de demande : quantité demandée moins quantité offerte au prix considéré.",
+    [
+      "OpenStax",
+      "Principles of Economics 3e · §3.5",
+      "2022",
+      "https://openstax.org/books/principles-economics-3e/pages/3-5-demand-supply-and-efficiency",
+      "Effets des plafonds et limites d’une appréciation par le surplus."
+    ]
+  ],
+  [
+    "monnaie",
+    "Relier bilan bancaire et pouvoir d’achat",
+    "Une banque accorde un prêt de 200 € et crédite le dépôt de son client. Indiquez les deux écritures pour la banque. Que devient le nombre de paniers achetables avec 200 € si le panier passe de 40 € à 50 € ?",
+    "1. À l’actif, la banque inscrit une créance de 200 €. 2. Au passif, elle inscrit un dépôt de 200 €. Ce bilan décrit l’octroi, avant un paiement ou un remboursement. 3. 200 ÷ 40 = 5 paniers, puis 200 ÷ 50 = 4. 4. La quantité achetable baisse de 20 % et le prix du panier monte de 25 %. Un panier isolé ne mesure pas l’inflation générale.",
+    "Dépôt bancaire : créance du client et dette de la banque à son égard.",
+    [
+      "McLeay, Radia et Thomas · Bank of England",
+      "Money creation in the modern economy",
+      "2014",
+      "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy",
+      "Écritures de prêt et dépôt, et contraintes imposées à la création monétaire."
+    ]
+  ],
+  [
+    "crises",
+    "Distinguer liquidité et solvabilité",
+    "Une banque fictive a 15 en caisse et 95 de prêts. Ses engagements valent 90 et elle reçoit 30 de demandes de remboursement. Calculez le besoin de liquidité et l’effet d’une décote de 25 sur les prêts.",
+    "1. À la valeur retenue initialement, 15 + 95 − 90 = 20 d’actif net. 2. La caisse manque de 30 − 15 = 15 pour les retraits immédiats. 3. Après la décote, l’actif net est 20 − 25 = −5. 4. La banque était initialement illiquide face à ces retraits, puis devient insolvable dans le modèle si la baisse de valeur se matérialise. Les deux diagnostics supposent une date et des valeurs d’actifs explicites.",
+    "Liquidité : capacité à payer à temps. Solvabilité : capacité à couvrir les engagements avec la valeur des actifs dans le cadre retenu.",
+    [
+      "Gary Richardson · Federal Reserve History",
+      "Banking Panics of 1930–31",
+      "2013",
+      "https://www.federalreservehistory.org/essays/banking-panics-1930-31",
+      "Étude historique américaine, distincte du bilan fictif."
+    ]
+  ],
+  [
+    "elasticite",
+    "Relier sensibilité et recettes",
+    "Le prix passe de 8 à 12 et la quantité de 120 à 80. Calculez l’élasticité-prix de la demande par le point milieu et comparez les recettes.",
+    "1. Variation relative de Q : −40 ÷ 100 = −40 %. 2. Variation relative de P : 4 ÷ 10 = +40 %. 3. Élasticité signée = −1, valeur absolue = 1. 4. Recettes : 8 × 120 = 960 et 12 × 80 = 960. Les recettes sont identiques aux deux points. Cela ne décrit ni le bénéfice ni l’élasticité en dehors de cet intervalle.",
+    "Élasticité-prix : rapport d’une variation relative de quantité à une variation relative de prix.",
+    [
+      "OpenStax",
+      "Principles of Economics 3e · §5.3",
+      "2022",
+      "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing",
+      "Relation entre élasticité et recettes."
+    ]
+  ]
+];
+for (const [id, title, task, correction, glossary, source] of economicsCycleOneCases) {
+  const lesson = economicsLessons.find(item => item.id === id);
+  lesson.sections.push([title, task], ['Notion à retenir', glossary]);
+  lesson.activity += '\n\nTravail pratique complémentaire : ' + task;
+  lesson.correction += '\n\nCorrigé du travail pratique : ' + correction;
+  lesson.revisionQuestions = [
+    ...(lesson.revisionQuestions || []),
+    {kind:'recall', prompt:task, answer:correction, notionIds:[title], difficulty:'application', remediation:'Reprendre les calculs et isoler la conclusion qui dépend des hypothèses.'}
+  ];
+  if (source) lesson.sources.push(source);
+}
