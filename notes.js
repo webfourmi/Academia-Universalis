@@ -1,3 +1,14 @@
+function validAdaptiveBackup(data){
+ const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+ const rating=x=>['again','hard','good','easy'].includes(x);
+ const integer=x=>Number.isSafeInteger(x)&&x>=0;
+ const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(data.activeCards!==undefined&&!ActiveNotebook.valid(data.activeCards))return false;
+ if(data.adaptiveMinutes!==undefined&&(!Array.isArray(data.adaptiveMinutes)||data.adaptiveMinutes.length!==7||!data.adaptiveMinutes.every(x=>integer(x)&&x<=180)))return false;
+ if(data.adaptiveStates!==undefined&&(!record(data.adaptiveStates)||!Object.values(data.adaptiveStates).every(x=>record(x)&&integer(x.step)&&x.step<=5&&integer(x.attempts)&&integer(x.successes)&&x.successes<=x.attempts&&integer(x.streak)&&x.streak<=x.successes&&Array.isArray(x.days)&&x.days.length<=30&&x.days.every(date)&&(x.last===null||date(x.last))&&(x.due===null||date(x.due))&&Array.isArray(x.history)&&x.history.length<=100&&x.history.every(h=>record(h)&&date(h.date)&&rating(h.rating)))))return false;
+ const s=data.adaptiveSession;
+ return s==null||(record(s)&&s.version===1&&date(s.created)&&['recommended','weak','free'].includes(s.mode)&&Number.isFinite(s.minutes)&&s.minutes>=1&&s.minutes<=180&&Array.isArray(s.queue)&&s.queue.length<=180&&s.queue.every(x=>typeof x==='string')&&integer(s.cursor)&&s.cursor<=s.queue.length&&Array.isArray(s.answers)&&s.answers.length===s.cursor&&s.answers.every((a,i)=>record(a)&&a.id===s.queue[i]&&date(a.date)&&rating(a.rating)&&(a.correct===null||typeof a.correct==='boolean')&&(a.choice===null||integer(a.choice))));
+}
 function downloadBackup(data, name) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'}));
   const link = document.createElement('a');
@@ -56,7 +67,7 @@ async function restore(input) {
   const records = (value,type) => value && typeof value === 'object' &&
     !Array.isArray(value) && Object.values(value).every(entry=>typeof entry === type);
   try {
-    if (!validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
+    if (!validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
         !records(data?.done,'boolean') || !records(data.notes,'string') ||
         (data.history !== undefined && !records(data.history,'boolean')) ||
         (data.lessonRevisions !== undefined && (!records(data.lessonRevisions,'number') ||
@@ -193,6 +204,17 @@ function showNotebook() {
     </div></section>${backupControls()}`;
   appendPassageNotebook();
   unifyNotebookTimeline();
+  for(const card of v.querySelectorAll('.note-entry')){
+    const key=card.dataset.noteKey;
+    const target=lessonForNote(key);
+    if(!target)continue;
+    const button=document.createElement('button');button.type='button';button.textContent='Créer une carte de révision';
+    button.onclick=()=>{
+      const question=prompt('Question de révision');if(!question?.trim())return;
+      const answer=prompt('Réponse attendue',S.notes[key]);if(!answer?.trim())return;
+      try{const cards=ActiveNotebook.create(S.activeCards||[],{courseKey:target.course.key,lessonId:target.lesson?.id,sourceNote:key,prompt:question,answer},crypto.randomUUID(),localStudyDate());if(auditSave({activeCards:cards}))button.textContent='Carte enregistrée';}catch(err){alert(err.message);}
+    };card.append(button);
+  }
   {
     const year=v.querySelector('#note-year');
     const tabs=[...v.querySelectorAll('[data-notebook-tab]')];

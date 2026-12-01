@@ -199,3 +199,5 @@ assert.deepEqual(listCampusActivities(sampleHistory,'Observatoire'),['lesson-rea
 sampleHistory.lessons.pop();
 assert.deepEqual(listCampusActivities(sampleHistory,'Observatoire'),[]);
 console.log('Classement et actualisation des activités du campus vérifiés');
+
+require('./adaptive.cjs');
