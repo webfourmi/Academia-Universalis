@@ -1,7 +1,8 @@
 /* Interface de révision libre V0.44.0 */
 function showAdaptiveRevision(){
  const courses=allStudyCourses();
- const bank=ActiveNotebook.combine(QuestionBank.build(courses,lessonCardDefinitions),S.activeCards||[]);
+ if(!courses.some(c=>c.lessons.some(l=>l.id==='fondements-1'))){courses.push({key:'math-foundations',title:'Mathématiques · Fondements',year:1,lessons:mathFoundationLessons});}
+ const bank=ActiveNotebook.combine(QuestionBank.build(courses,lesson=>lesson.recall?[lesson.recall]:lessonCardDefinitions(lesson)),S.activeCards||[]);
  const migrated={...S.adaptiveStates};let changed=false;
  for(const q of bank){if(q.kind!=='recall'||q.legacyIndex===undefined||migrated[q.id])continue;const course=courses.find(c=>c.key===q.courseKey),lesson=course?.lessons.find(l=>l.id===q.lessonId);if(!lesson)continue;const old=S.reviews?.[lessonCardKey(course,lesson,q.legacyIndex)];if(!old?.last)continue;try{const state=AdaptiveLearning.record(null,old.correct?'good':'again',old.last);if(old.due&&/^\d{4}-\d{2}-\d{2}$/.test(old.due))state.due=old.due;migrated[q.id]=state;changed=true;}catch{}}
  if(changed)auditSave({adaptiveStates:migrated});
