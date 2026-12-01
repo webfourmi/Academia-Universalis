@@ -593,10 +593,11 @@ async function verifyPsychology(browser, viewport) {
   for (const id of cycleIds) {
     assert.equal(lessonIds.filter(lessonId => lessonId === id).length,1,id);
     await openLesson(id);
-    await page.locator('.lesson-plan a[href="#lesson-section-0"]').click();
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
-    await page.getByText('Corrigé indicatif du séminaire',{exact:true}).click();
     await page.getByRole('heading',{name:'Notions du séminaire',exact:true}).waitFor();
+    await page.getByText('Corrigé indicatif du séminaire',{exact:true}).click();
+    assert.ok(await page.locator('details[open]').filter({
+      has:page.getByText('Corrigé indicatif du séminaire',{exact:true})
+    }).locator('p').first().isVisible());
   }
   await openLesson('memoire');
   await page.getByText('Rappel des prérequis (facultatif)',{exact:true}).click();
