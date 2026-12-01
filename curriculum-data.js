@@ -8,7 +8,7 @@ const curricula = {
         project: 'AU-01 · Robot mobile explorateur',
         semesters: [
           [
-            ['Mathématiques', 'Nombres, fonctions, trigonométrie, vecteurs, dérivation et équations.', ['math:fondements-2', 'math:fondements-3', 'math:fonctions-vecteurs']],
+            ['Mathématiques', 'Nombres, fonctions, trigonométrie, vecteurs, dérivation et équations.', ['math:fondements-2', 'math:fondements-3', 'mathematiques-appliquees:fonctions-vecteurs']],
             ['Physique', 'Mesures, cinématique, lois de Newton, frottements, énergie et moments.', ['physique:mesures', 'physique:referentiels', 'physique:vitesse-acceleration', 'physique:prevoir-mouvement', 'physique:forces', 'physique:energie', 'physique:moments']],
             ['Logique', 'Propositions, tables de vérité, algèbre de Boole et algorithmique.', ['logique:premisses', 'logique:validite', 'logique:boole']],
             ['Informatique', 'Python, structures de données, décomposition et tests.', ['informatique:python', 'informatique:tests']],
@@ -17,9 +17,9 @@ const curricula = {
             ['Anglais scientifique et technique', 'Lire une fiche technique et rédiger un résultat d’essai.', ['anglais-technique:datasheet']]
           ],
           [
-            ['Mathématiques', 'Intégration, matrices, complexes, équations différentielles et statistiques.', ['math:integration-matrices']],
+            ['Mathématiques', 'Intégration, matrices, complexes, équations différentielles et statistiques.', ['mathematiques-appliquees:integration-matrices']],
             ['Physique', 'Électricité, magnétisme, induction, rotation et puissance.', ['physique:puissance', 'physique:induction-rotation']],
-            ['Chimie et sciences des matériaux', 'Métaux, polymères, PLA, PETG, propriétés mécaniques et batteries.', ['materiaux:polymères-structure', 'materiaux:energie-stockee']],
+            ['Chimie et sciences des matériaux', 'Métaux, polymères, PLA, PETG, propriétés mécaniques et batteries.', ['materiaux:polymeres-structure', 'materiaux:energie-stockee']],
             ['Génie électrique et électronique', 'Composants, circuits, transistors, instrumentation et protections.', ['electronique:circuits', 'electronique:commande-et-protection']],
             ['Informatique embarquée', 'Microcontrôleurs, C/C++, entrées-sorties, PWM et communication série.', ['informatique:embarque']],
             ['Génie mécanique', 'Liaisons, axes, roulements, engrenages, moteurs et châssis.', ['genie-mecanique:transmissions']],

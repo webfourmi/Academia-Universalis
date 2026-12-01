@@ -121,10 +121,12 @@ function mathFoundationSource(key) {
 
 function showMathFoundationIndex(content) {
   const done = mathFoundationLessons.filter(({id})=>S.done['math-'+id]).length;
-  const lessons=mathFoundationLessons.map(({id,title})=>{
+  const lessons=mathFoundationLessons.map(({id,title,revision})=>{
     const review=S.reviews?.['math-'+id+'-rappel'];
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
-    return `<li><button type="button" class="title-action" data-math-open="${id}">${curriculumBadge("math",id)}${title}${S.done['math-'+id]?' ✓':''}</button>${reminder}</li>`;
+    const updated=S.done['math-'+id]&&(revision??1)>(S.lessonRevisions?.['math-'+id]??1);
+    const status=updated?' <small class="lesson-updated">NEW</small>':S.done['math-'+id]?' ✓':'';
+    return `<li><button type="button" class="title-action" data-math-open="${id}">${curriculumBadge("math",id)}${title}${status}</button>${reminder}</li>`;
   }).join('');
   content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
     <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>
@@ -221,6 +223,8 @@ function showMathFoundationLesson(content,lesson) {
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
+    ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
+      <p>${e(lesson.engineeringExtension[1])}</p><p><a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
     ${mathVisualLab(lesson)}
     ${mathExplorationPanel(lesson)}
     ${mathModelQuizMarkup(quiz)}
@@ -290,7 +294,10 @@ function showMathFoundationLesson(content,lesson) {
     status.textContent='Tentative enregistrée. Le corrigé est disponible ci-dessous.';
   };
   assessed.onchange=()=>{
-    const saved=storeMathRecord('done',key,assessed.checked);
+    const revisions={...S.lessonRevisions};
+    if (assessed.checked) revisions[key]=lesson.revision??1;
+    else delete revisions[key];
+    const saved=auditSave({done:{...S.done,[key]:assessed.checked},lessonRevisions:revisions});
     if(!saved) assessed.checked=Boolean(S.done[key]);
     content.querySelector('[data-math-assessment-status]').textContent=saved?'Autoévaluation enregistrée.':'Enregistrement impossible.';
   };

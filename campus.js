@@ -30,7 +30,7 @@ const studyLevels = [
 ];
 
 function campusCatalog() {
-  return [histoire, antiquite, ...Object.values(firstYearCourses), studyMethods];
+  return [histoire, antiquite, ...Object.values(firstYearCourses), studyMethods, appliedMathCourse, ...engineeringDisciplines];
 }
 
 function studyLevel() {
@@ -285,9 +285,9 @@ function libraryCatalog(){
   const course=courses.find(x=>x.key===resource.courseKey),lesson=course?.lessons.find(x=>x.id===resource.lessonId);
   add({...resource,theme:libraryTheme(resource)},lesson?{courseKey:course.key,lessonId:lesson.id,title:lesson.title,discipline:course.title,year:course.year||1}:null);
  }
- for(const course of courses)for(const lesson of course.lessons)for(const [author,title,year,url,evidence,language] of lesson.sources||[]){
+ for(const course of courses)for(const lesson of course.lessons)for(const [author,title,year,url,evidence,language,consulted] of lesson.sources||[]){
   const reference = historyReference(url);
-  add({author,title,year,url,evidence,language:language||'Non renseignée',region:'Non renseignée',level:'Non renseigné',access:'Accès à vérifier',rights:'Droits à vérifier',theme:libraryTheme({courseKey:course.key})},{courseKey:course.key,lessonId:lesson.id,title:lesson.title,discipline:course.title,year:course.year||1});
+  add({author,title,year,url,evidence,language:language||'Non renseignée',region:'Non renseignée',level:'Non renseigné',access:consulted?'Consultation du '+consulted:'Accès à vérifier',rights:consulted?'Lien vers la ressource originale':'Droits à vérifier',theme:libraryTheme({courseKey:course.key})},{courseKey:course.key,lessonId:lesson.id,title:lesson.title,discipline:course.title,year:course.year||1});
   if(reference && records.has(url)) Object.assign(records.get(url),reference);
  }
  return [...records.values()].map(item=>({...item,type:item.type||(/programme|descriptif/i.test(item.access)?'Programme':/simulation/i.test(item.access)?'Simulation':/vidéo|conférence/i.test(item.access)?'Conférence':'Non classé')})).sort((a,b)=>a.title.localeCompare(b.title,'fr'));
