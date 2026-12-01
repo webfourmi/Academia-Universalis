@@ -618,6 +618,36 @@ async function verifyPsychology(browser, viewport) {
   await context.close();
 }
 
+async function verifyEconomicsCycle(browser,viewport){
+ const context=await browser.newContext({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+ const page=await context.newPage();
+ await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
+ const ids=await page.evaluate(()=>firstYearCourses[5].lessons.map(lesson=>lesson.id));
+ for(const id of ['arbitrages','equilibre','institutions','monnaie','crises','elasticite']){
+  assert.equal(ids.filter(value=>value===id).length,1,id);
+  await page.evaluate(id=>spaceLesson('economie',id),id);
+  await page.getByText('Corrigé indicatif du séminaire',{exact:true}).click();
+  assert.ok(await page.locator('#lesson-economics-workshop').isVisible(),id);
+  const localCoverage=await page.evaluate(id=>{
+   const lesson=firstYearCourses[5].lessons.find(item=>item.id===id);
+   return Object.keys(tutorModes).every(mode=>localTutorAnswers(lesson,mode).length);
+  },id);
+  assert.ok(localCoverage,id);
+ }
+ await page.evaluate(()=>showWrittenProjects());
+ await page.getByText('Économie · Cycle I · Épreuve écrite (2 heures)',{exact:true}).click();
+ await page.locator('#exam-first-economie-cycle1-examen').fill('12');
+ await page.locator('#exam-second-economie-cycle1-examen').fill('16');
+ await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ await context.setOffline(true);
+ await page.reload();
+ await page.evaluate(()=>showWrittenProjects());
+ await page.getByText('Économie · Cycle I · Épreuve écrite (2 heures)',{exact:true}).click();
+ assert.equal(await page.locator('#exam-first-economie-cycle1-examen').inputValue(),'12');
+ assert.equal(await page.locator('#exam-second-economie-cycle1-examen').inputValue(),'16');
+ await context.close();
+}
+
 async function verifyTutor(browser,viewport){
  const context=await browser.newContext({viewport});
  const page=await context.newPage();
@@ -657,6 +687,6 @@ async function verifyTutor(browser,viewport){
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
-    for(const viewport of [{width:390,height:844},{width:1366,height:768}]){await verify(browser,viewport);await verifyMath(browser,viewport);await verifyHistory(browser,viewport);await verifyPhilosophy(browser,viewport);await verifyLiterature(browser,viewport);await verifyPhysics(browser,viewport);await verifyPsychology(browser,viewport);await verifyTutor(browser,viewport);}
+    for(const viewport of [{width:390,height:844},{width:1366,height:768}]){await verify(browser,viewport);await verifyMath(browser,viewport);await verifyHistory(browser,viewport);await verifyPhilosophy(browser,viewport);await verifyLiterature(browser,viewport);await verifyPhysics(browser,viewport);await verifyPsychology(browser,viewport);await verifyEconomicsCycle(browser,viewport);await verifyTutor(browser,viewport);}
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
