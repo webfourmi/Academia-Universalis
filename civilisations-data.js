@@ -787,7 +787,7 @@ const civilisations = [
       "The domestication process and domestication rate in rice: spikelet bases from the Lower Yangtze",
       "2009",
       "https://pubmed.ncbi.nlm.nih.gov/19299619/",
-      "Science 323, 1607–1610 ; DOI 10.1126/science.1166605 ; résumé consulté",
+      "Science 323, 1607–1610 ; DOI 10.1126/science.1166605 ; résumé et manuscrit UCL (figure 4) vérifiés le 1 décembre 2026 ; manuscrit accessible pour usage personnel : https://discovery.ucl.ac.uk/id/eprint/108026/ ; ne pas redistribuer.",
       "EN"
     ],
     [
@@ -843,7 +843,7 @@ const civilisations = [
     ],
     [
       "Çatalhöyük",
-      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. Il faut distinguer surface totale du site, surface occupée pendant une phase et incertitude sur le nombre de personnes par habitation. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
+      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. Larsen et al. rapportent néanmoins une estimation de 3 500 à 8 000 habitants au maximum de la phase intermédiaire, fondée sur des reconstructions archéologiques des maisons et de leur densité ; ce n’est pas un recensement. [2] Il faut distinguer surface totale du site, surface occupée pendant une phase et incertitude sur le nombre de personnes par habitation. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
     ],
     [
       "Maison et société",
