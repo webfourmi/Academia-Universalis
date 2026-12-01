@@ -28,3 +28,8 @@ console.log('Contrôles V0.45 : métadonnées, remédiation, alternance des mati
 vm.runInContext(fs.readFileSync('notes.js','utf8'),ctx,{filename:'notes.js'});
 assert.equal(run('validAdaptiveBackup({adaptiveSession:mixed})'),true);
 assert.equal(run("validAdaptiveBackup({adaptiveSession:{...mixed,mode:'invalid'}})"),false);
+
+run("var recurrentState={ [eb[0].id]:{history:[{date:'2026-12-01',rating:'again'},{date:'2026-12-01',rating:'hard'},{date:'2026-12-02',rating:'hard'}]}}");
+assert.equal(run('LearningMastery.recurring(eb,recurrentState)[0].difficultyDays'),2);
+run("recurrentState[eb[0].id].history.push({date:'2026-12-03',rating:'good'})");
+assert.equal(run('LearningMastery.recurring(eb,recurrentState).length'),0);
