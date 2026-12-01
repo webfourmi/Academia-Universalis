@@ -589,6 +589,10 @@ async function verifyPsychology(browser, viewport) {
     showLesson(course,index);
   },id);
   const cycleIds = ['intro-psychologie','methodes','perception','attention','mecanismes-memoire','memoire','apprentissage'];
+  const campusLabs = await page.evaluate(() => courseCampusActivities(firstYearCourses[4],'Laboratoire'));
+  for (const id of ['intro-psychologie','attention','apprentissage']) {
+    assert.ok(campusLabs.some(activity=>activity.lessonId===id&&activity.section==='lesson-psychology-lab'),id);
+  }
   const lessonIds = await page.evaluate(() => firstYearCourses[4].lessons.map(lesson => lesson.id));
   for (const id of cycleIds) {
     assert.equal(lessonIds.filter(lessonId => lessonId === id).length,1,id);
