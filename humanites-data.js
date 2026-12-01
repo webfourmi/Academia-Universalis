@@ -742,6 +742,7 @@ const philosophie = [
   },
   {
     "id": "conditions",
+    revisionQuestions: [{"kind":"recall","prompt":"Dans un modèle où une lampe fonctionne exactement si alimentation et interrupteur sont actifs, quelles conditions sont nécessaires ou suffisantes ?","answer":"Chacune est nécessaire, aucune n’est suffisante seule. Leur conjonction est suffisante dans le modèle. Une panne réelle oblige à revoir les hypothèses.","notionIds":["Condition nécessaire","Condition suffisante"],"difficulty":"analysis","remediation":"Laboratoire : nécessité et suffisance"},{"kind":"recall","prompt":"Pourquoi une analogie avec une rumeur ne constitue-t-elle pas une explication complète de SN 12.15 ?","answer":"Elle illustre seulement une dépendance et une variation de conditions. Le discours transmis porte aussi sur la vue juste et la cessation de la souffrance, dans une tradition de pratique. Il faut distinguer l’analogie moderne du texte et de son interprétation.","notionIds":["Production conditionnée","Interprétation"],"difficulty":"analysis","remediation":"Pourquoi étudier les conditions de la souffrance ?"}],
     "title": "Philosophie bouddhique ancienne · Penser les conditions",
     "goal": "Distinguer une hypothèse de dépendance d’une opposition absolue et produire un exemple argumenté.",
     "prerequisite": "Rappel facultatif : Savoir formuler une objection qui vise une proposition précise. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -791,6 +792,14 @@ const philosophie = [
         "Socrate motive une conduite, les Entretiens mettent en relation deux pratiques d’apprentissage, et SN 12.15 relie la vue juste à la compréhension des conditions. Comparez la fonction du raisonnement dans chaque passage en citant un détail précis. Pour le parcours recherche, discutez ce que perd l’analogie de la rumeur lorsqu’on l’emploie pour éclairer un texte orienté vers la cessation de la souffrance. [1, 2, 3, 4]"
       ],
       [
+        "Laboratoire : nécessité et suffisance",
+        "Modèle fictif : une lampe fonctionne exactement lorsque son alimentation et son interrupteur sont actifs. Chaque condition est nécessaire, aucune n’est suffisante seule, et leur conjonction est suffisante dans ce modèle idéalisé. Dans la réalité, une ampoule défectueuse constitue une condition supplémentaire. Une condition contributive favorise un résultat sans devoir être indispensable ni le garantir. Ces distinctions modernes servent à éprouver nos exemples, non à formaliser le discours canonique."
+      ],
+      [
+        "Pourquoi étudier les conditions de la souffrance ?",
+        "La présentation philosophique de Mark Siderits relie l’origine de la souffrance, sa cessation et les pratiques destinées à cette cessation. Elle souligne aussi les difficultés de transmission des enseignements anciens. La lecture proposée ici distingue le texte transmis, son interprétation philosophique et nos modèles pédagogiques contemporains. [4]"
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -818,7 +827,7 @@ const philosophie = [
     ],
     "dossier": "Lisez les premières sections de SN 12.15 [1]. Délimitez le passage sur les deux positions générales, puis celui qui les suit. Demandez-vous pourquoi cette succession importe.",
     "activity": "En 150 mots, explicitez une dépendance dans un cas de votre choix. Proposez un contrefactuel, puis précisez ce que cet exemple permet de comprendre du déplacement opéré par le texte.",
-    "correction": "Une rumeur est facilitée par un récit ambigu et répétée lorsque personne ne peut vérifier son origine. Si l’on publie un document qui identifie la source, certaines répétitions peuvent cesser. L’exemple déplace une opposition du type « la rumeur est partout ou nulle part » vers les conditions d’apparition et de cessation. Sa portée reste celle d’une analogie.",
+    "correction": "Une rumeur est facilitée par un récit ambigu et répétée lorsque personne ne peut vérifier son origine. Si l’on publie un document qui identifie la source, certaines répétitions peuvent cesser. L’exemple déplace une opposition du type « la rumeur est partout ou nulle part » vers les conditions d’apparition et de cessation. Sa portée reste celle d’une analogie. Étape 1 : définir le phénomène observé, par exemple la répétition du récit. Étape 2 : formuler une condition contributive sans la déclarer nécessaire. Étape 3 : proposer une variation, ici rendre la source vérifiable. Étape 4 : comparer la prédiction à une possibilité concurrente : la rumeur peut persister malgré la clarification. Étape 5 : expliquer que cet exercice illustre une démarche conditionnelle mais ne traduit ni ne démontre la doctrine bouddhique.",
     "quiz": [
       "Quel énoncé précise une dépendance ?",
       [
