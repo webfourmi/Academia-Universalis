@@ -1153,7 +1153,8 @@ const psychologie = [
     sources: [['OpenStax', 'Psychology 2e, §2.3 · Analyzing Findings', '2020', 'https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings', 'Corrélation, causalité et expérience.']]
   },
   {
-    id: 'perception', title: 'Perception · Interpréter un signal en contexte',
+    id: 'perception',
+    revisionQuestions: [{"kind":"recall","prompt":"Comment isoler l’effet du contexte sur la lecture d’un symbole ambigu ?","answer":"1. Garder la forme centrale identique.\n2. Modifier seulement les voisins : lettres ou nombres.\n3. Contrebalancer l’ordre des présentations entre groupes et garder une consigne neutre.\n4. Comparer les proportions de lectures comme lettre. Une différence soutient un effet du contexte, sans exclure tous les biais de réponse.","notionIds":["Contrôle expérimental"],"difficulty":"application","remediation":"Contrôler l’ordre"}], title: 'Perception · Interpréter un signal en contexte',
     goal: 'Distinguer les indices sensoriels et l’effet du contexte, puis décrire un test qui sépare leurs contributions.',
     prerequisite: 'Rappel facultatif : leçon Méthodes.',
     sections: [
@@ -1171,7 +1172,8 @@ const psychologie = [
     sources: [['OpenStax', 'Psychology 2e, §5.1 · Sensation versus Perception', '2020', 'https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception', 'Traitements ascendant et descendant.']]
   },
   {
-    id: 'memoire', title: 'Mémoire · Apprendre en se testant',
+    id: 'memoire',
+    revisionQuestions: [{"kind":"recall","prompt":"Calculez l’écart de rétention entre 7/12 et 5/12 mots rappelés.","answer":"1. 7÷12×100≈58,3 %.\n2. 5÷12×100≈41,7 %.\n3. Calculer avant arrondi : (7−5)÷12×100≈16,7 points de pourcentage.\n4. Ce résultat fictif individuel ne démontre pas un effet général : difficulté des listes et ordre peuvent intervenir.","notionIds":["Rétention différée"],"difficulty":"application","remediation":"Essayer avec contrôle"}], title: 'Mémoire · Apprendre en se testant',
     goal: 'Comparer rappel actif et relecture à l’aide d’un indicateur de rétention différée.',
     prerequisite: 'Rappel facultatif : leçon Méthodes.',
     sections: [
