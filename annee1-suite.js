@@ -1,6 +1,7 @@
 physique.push(
   {
-    id:'ondes', title:'Ondes · Mesurer la propagation',
+    id:'ondes',
+    revisionQuestions: [{"kind":"recall","prompt":"Une onde avance de 1,8 m en 0,6 s et sa période vaut 0,20 s. Calculez sa vitesse, sa fréquence et sa longueur d’onde.","answer":"1. Vitesse : v = distance/durée = 1,8/0,6 = 3,0 m/s.\n2. Fréquence : f = 1/T = 1/0,20 = 5 Hz.\n3. Longueur d’onde : λ = v/f = 3,0/5 = 0,60 m.\n4. Vérification : λ/T = 0,60/0,20 = 3,0 m/s. Ne pas confondre période (temps) et longueur d’onde (distance).","notionIds":["Vitesse de propagation","Fréquence","Longueur d’onde"],"difficulty":"application","remediation":"Relire Deux regards sur une même onde et Relier les mesures, référence [1]."}], title:'Ondes · Mesurer la propagation',
     goal:'Distinguer période et longueur d’onde et calculer une vitesse de propagation.',
     prerequisite:'Savoir convertir des unités et calculer un rapport.',
     sections:[
