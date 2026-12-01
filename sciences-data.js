@@ -1729,7 +1729,9 @@ memoryMechanisms.seminar = 'Comment comparer le rappel libre et la reconnaissanc
 memoryMechanisms.sources = [
  ['OpenStax','Psychology 2e, §8.1 · How Memory Functions','2020','https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions','Encodage, stockage, rappel et reconnaissance.']
 ];
-psychologie.find(lesson => lesson.id === 'apprentissage').sources.push(
+const psychologyLearning = psychologie.find(lesson => lesson.id === 'apprentissage');
+psychologyLearning.dossier = 'Dans la synthèse de Cepeda et ses collègues [2], distinguez l’intervalle entre deux séances du délai avant le test. Expliquez pourquoi un calendrier comparé sur un test de rappel verbal à une semaine pourrait donner un résultat différent à un mois.';
+psychologyLearning.sources.push(
  ['Cepeda et al.','Distributed practice in verbal recall tasks: A review and quantitative synthesis','2006','https://pubmed.ncbi.nlm.nih.gov/16719566/','Méta-analyse centrée sur des tâches de rappel verbal.']
 );
 for (const [id, glossary, correction] of psychologyCycleOneSeminars) {
