@@ -541,6 +541,7 @@ const philosophie = [
   },
   {
     "id": "confucius",
+    revisionQuestions: [{"kind":"recall","prompt":"Une étudiante récite une règle mais ne sait pas l’appliquer à un cas inédit. Quel exercice proposer et pourquoi ?","answer":"Identifier le but de la règle, comparer un cas habituel et un cas inédit, puis justifier une adaptation. La réflexion éprouve les conditions d’application de ce qui a été appris.","notionIds":["Étude et réflexion","Transfert"],"difficulty":"analysis","remediation":"Mettre la règle à l’épreuve"},{"kind":"recall","prompt":"Pourquoi comparer les traductions des Entretiens 2.15 sans les traiter comme des textes identiques ?","answer":"Les choix lexicaux peuvent modifier la portée des conséquences attribuées à l’étude ou à la réflexion isolées. Comparer les termes, le parallélisme et les interprétations, puis distinguer ce que le passage dit de ce que le lecteur en infère.","notionIds":["Étude et réflexion","Interprétation"],"difficulty":"analysis","remediation":"Lecture ligne à ligne"}],
     "title": "Confucius · Apprendre et réfléchir",
     "goal": "Distinguer deux manières d’échouer à apprendre et définir une pratique qui les corrige.",
     "prerequisite": "Rappel facultatif : Savoir distinguer une proposition et les raisons qui la soutiennent. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -590,6 +591,10 @@ const philosophie = [
         "Dans l’Apologie, l’examen soutient un choix de conduite dans une situation de procès. Dans les Entretiens, étude et réflexion façonnent progressivement le jugement. On peut comparer leurs manières de corriger une conviction en distinguant le cadre judiciaire, l’apprentissage et le rôle des traditions reçues. Pour le parcours recherche, rédigez une page qui défend une ressemblance limitée et une différence décisive. [1, 2, 3]"
       ],
       [
+        "Apprendre, appliquer, réviser",
+        "Exercice de transfert fictif : un étudiant sait définir un argument valide mais accepte une conclusion parce qu’elle lui paraît vraie. Il doit construire un exemple où la conclusion est vraie malgré une inférence invalide, puis expliquer pourquoi sa règle initiale ne suffit pas. Un autre étudiant invente une définition sans consulter les exemples du cours : il doit la confronter à deux cas documentés. Cette boucle étude, application, réflexion et révision est une transposition pédagogique contemporaine du problème étudié, non une méthode attribuée historiquement à Confucius."
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -617,7 +622,7 @@ const philosophie = [
     ],
     "dossier": "Entretiens 2.15 [3] : comparez les formulations et associez chaque conséquence à l’activité laissée de côté. Vérifiez votre lecture avec la section sur la formation personnelle de la notice [1].",
     "activity": "Une étudiante mémorise les règles du débat. Un autre invente ses propres règles sans examiner de débat réel. Proposez une tâche qui aiderait chacun.",
-    "correction": "À la première, proposer d’analyser un débat où deux règles semblent entrer en conflit et de justifier sa priorité. Au second, demander d’annoter un échange et de distinguer précisément les exemples que ses règles expliquent de ceux qui les contredisent.",
+    "correction": "À la première, proposer d’analyser un débat où deux règles semblent entrer en conflit et de justifier sa priorité. Au second, demander d’annoter un échange et de distinguer précisément les exemples que ses règles expliquent de ceux qui les contredisent. Étape 1 : identifier le déséquilibre de chaque étudiant. Étape 2 : choisir un cas inédit pour la première et un échange documenté pour le second. Étape 3 : expliciter le but de la règle et ses conditions d’application. Étape 4 : proposer une adaptation et la tester sur un contre-exemple. Étape 5 : expliquer ce qui a changé dans le jugement. La réussite ne se mesure pas à la seule récitation ni à la nouveauté de l’opinion, mais à la justification de la révision.",
     "quiz": [
       "Quelle tâche associe apprentissage et réflexion ?",
       [
