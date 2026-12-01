@@ -954,6 +954,7 @@ const philosophie = [
   },
   {
     "id": "aristote-raisonnement",
+    revisionQuestions: [{"kind":"recall","prompt":"Construisez un contre-modèle à l’inférence A inclus dans C, B inclus dans C, donc A inclus dans B.","answer":"A={1}, B={2}, C={1,2}. Les deux prémisses sont vraies mais 1 appartient à A et pas à B : la conclusion est fausse. La forme est invalide.","notionIds":["Validité","Contre-modèle"],"difficulty":"analysis","remediation":"Laboratoire des contre-modèles"},{"kind":"recall","prompt":"Pourquoi une déduction valide aux prémisses vraies ne suffit-elle pas à constituer une démonstration au sens des Seconds Analytiques I.2 ?","answer":"La validité et la vérité ne suffisent pas : Aristote exige notamment des prémisses premières, immédiates et explicatives, antérieures à la conclusion. La démonstration vise un savoir du pourquoi, pas seulement du fait.","notionIds":["Démonstration","Validité"],"difficulty":"analysis","remediation":"Trois niveaux de justification"}],
     "title": "Aristote · Raisonner et démontrer",
     "goal": "Tester un syllogisme et distinguer validité et démonstration.",
     "prerequisite": "Rappel facultatif : Leçons 1 à 4. Socle (30–45 min) : cours, atelier et quiz. Universitaire (1 h 30–2 h) : ajouter le dossier et le séminaire. Recherche (3–5 h) : prolonger par une comparaison documentée et réviser sa conclusion.",
@@ -999,6 +1000,14 @@ const philosophie = [
         "À partir d’un exemple scientifique de votre choix, comparez un indice qui permet de repérer un phénomène et le mécanisme qui l’explique. Donnez deux raisons de préférer une explication, puis indiquez une hypothèse concurrente à tester. La comparaison transpose une question d’Aristote dans une enquête actuelle dont les méthodes et les critères peuvent différer."
       ],
       [
+        "Laboratoire des contre-modèles",
+        "Dans un modèle ensembliste moderne, A = {1}, B = {2}, C = {1, 2}. Chaque élément de A et de B appartient à C, mais 1 n’appartient pas à B : A n’est donc pas inclus dans B. Ce contre-modèle invalide l’inférence. En revanche, si A est inclus dans B et B dans C, tout élément de A appartient à C. Cette représentation moderne ne reproduit pas exactement la logique historique d’Aristote. [1]"
+      ],
+      [
+        "Trois niveaux de justification",
+        "Une déduction valide garantit la conclusion si ses prémisses sont vraies. Un argument déductif solide ajoute la vérité effective des prémisses. Dans les Seconds Analytiques I.2, la démonstration exige en outre des principes premiers et immédiats, antérieurs et mieux connus au sens précisé par Aristote, qui rendent compte de la conclusion. Cette conception du savoir scientifique ne se confond pas avec les méthodes expérimentales contemporaines. Dans son vocabulaire, une déduction (sullogismos) est nécessairement valide ; l’expression moderne syllogisme invalide désigne une tentative de déduction qui échoue. [1, 3]"
+      ],
+      [
         "Repères documentaires",
         "Les passages antiques sont repérés par leur numérotation usuelle. Les lectures en français sont des reformulations pédagogiques originales. Les sources externes donnent accès aux éditions et aux commentaires. Relecture scientifique indépendante à organiser."
       ]
@@ -1021,8 +1030,8 @@ const philosophie = [
       ]
     ],
     "dossier": "Lisez Seconds Analytiques I.2 [3], puis la section sur la démonstration dans la notice [1]. Repérez une différence entre une déduction valide et une démonstration scientifique. Vérifiez pourquoi la vérité des prémisses ne garantit pas à elle seule leur rôle explicatif.",
-    "activity": "Construire un syllogisme valide sur les arbres puis un syllogisme invalide ayant deux prémisses vraies. Identifier le terme moyen.",
-    "correction": "Tous les chênes sont des arbres ; tous les arbres sont des plantes ; donc tous les chênes sont des plantes. Terme moyen : arbres. Tous les chênes sont des arbres et tous les pins sont des arbres ne permet pas de conclure que tous les pins sont des chênes.",
+    "activity": "Construire un syllogisme valide sur les arbres puis une tentative de syllogisme invalide ayant deux prémisses vraies. Identifier le terme moyen. Construire un contre-modèle ensembliste de la seconde forme.",
+    "correction": "Tous les chênes sont des arbres ; tous les arbres sont des plantes ; donc tous les chênes sont des plantes. Terme moyen : arbres. Les deux prémisses « tous les chênes sont des arbres » et « tous les pins sont des arbres » ne permettent pas de conclure que tous les pins sont des chênes. Étape 1 : isoler le terme moyen, arbres. Étape 2 : traduire les prémisses en inclusions. Étape 3 : constater que deux sous-ensembles d’un même ensemble peuvent être disjoints. Étape 4 : construire A = {1}, B = {2}, C = {1, 2}, qui satisfait les prémisses mais pas la conclusion. Étape 5 : distinguer ce test formel de la vérification des faits et de l’explication scientifique.",
     "quiz": [
       "Deux catégories incluses dans une troisième sont-elles identiques ?",
       [
