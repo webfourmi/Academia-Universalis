@@ -3113,11 +3113,40 @@ const economicsCycleOneTutor = {
     "Faire un tableau des deux prix, quantités et recettes, puis vérifier les quatre unités."
   ]
 };
+const logicCycleOneTutor = {
+  "premisses": [
+    "Quel énoncé les autres propositions cherchent-elles à établir ? Essaie de retirer la conclusion et considère ce qui subsiste.",
+    "Reconstruire un argument en deux prémisses, puis justifier explicitement le passage à la conclusion.",
+    "Comparer des arguments institutionnels en identifiant prémisses tacites et preuves accessibles.",
+    "Deux auteurs peuvent accepter la même conclusion à partir de prémisses incompatibles.",
+    "Souligner la conclusion puis classer chaque phrase selon sa fonction dans le raisonnement."
+  ],
+  "validite": [
+    "Peux-tu garder les prémisses vraies et rendre la conclusion fausse ? Commence par fixer la valeur de la conclusion.",
+    "Comparer modus ponens et affirmation du conséquent, puis exhiber un contre-modèle.",
+    "Étudier les reformulations conditionnelles en langage courant et distinguer nécessité et suffisance.",
+    "Une conclusion vraie par hasard ne répare pas une forme invalide.",
+    "Faire les quatre lignes de P → Q avant de travailler sur deux prémisses."
+  ],
+  "induction": [
+    "Qui figure dans les données et qui figure dans la population visée ?",
+    "Repérer deux biais possibles et proposer un plan de collecte plus solide.",
+    "Comparer la couverture de deux méthodes de recrutement et documenter la non-réponse.",
+    "Une taille d’échantillon élevée ne corrige pas un recrutement systématiquement biaisé.",
+    "Présenter séparément la fréquence observée, la population et les limites de généralisation."
+  ]
+};
 function localTutorAnswers(lesson,mode){
  const sections=(lesson.sections||[]).filter(s=>Array.isArray(s)&&typeof s[1]==='string');
  const text=v=>typeof v==='string'?v:'';
  const result=[...(physicsCycleOneTutor[lesson.id]?.[mode]||[]),...(literatureTutorAnswers[lesson.id]?.[mode]||[]),...(editorialTutorAnswers[lesson.id]?.[mode]||[])];
  const add=(q,a)=>{if(a)result.push([q,a]);};
+ const logicGuide = Object.hasOwn(logicCycleOneTutor, lesson.id) ? logicCycleOneTutor[lesson.id] : null;
+ if (logicGuide) {
+  const roleIndex = psychologyTutorRoles.indexOf(mode);
+  if (roleIndex >= 0) add('Guide de logique', logicGuide[roleIndex]);
+  if (mode === 'Correcteur') add('Corrigé du séminaire', text(lesson.seminarCorrection));
+ }
  const economicsGuide = Object.hasOwn(economicsCycleOneTutor, lesson.id) ? economicsCycleOneTutor[lesson.id] : null;
  if (economicsGuide) {
   const roleIndex = psychologyTutorRoles.indexOf(mode);
