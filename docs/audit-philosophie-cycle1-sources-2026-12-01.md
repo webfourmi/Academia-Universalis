@@ -12,3 +12,8 @@ Contrôle du 1 décembre 2026. Vérification partielle, pas de validation scient
 | https://suttacentral.net/sn12.15/en/sujato?lang=en | Interface exigeant JavaScript ; texte non relu, contrôle à poursuivre. |
 
 À contrôler encore : introduction et Oruka, Apologie 37e–38a, Euthyphron 9e–11b, Entretiens 2.15 dans plusieurs traductions, SN 12.15 dans une édition accessible, notice Aristotle’s Logic, OpenStax sur les sophismes et références de l’ensemble des six leçons. Ne pas considérer les dates de consultation héritées comme garanties de ce contrôle. Exemples et analogies modernes restent distincts des textes primaires.
+
+## Complément de contrôle
+
+- SN 12.15 : traduction Thanissaro Bhikkhu consultée sur https://www.dhammatalks.org/suttas/SN/SN12_15.html ; version Sujato reproduite sur https://www.ruyimeditation.org/discourses/samyutta-nikaya/sn-12.15.html . La question de la vue juste, les deux extrêmes et l’apparition/cessation de la souffrance sont confirmés. L’accès direct à SuttaCentral reste non confirmé.
+- OpenStax 5.5 https://openstax.org/books/introduction-philosophy/pages/5-5-informal-fallacies : généralisation hâtive, échantillon biaisé, attribution causale erronée, faux dilemme et attaque personnelle contrôlés. Le chapitre 5.4 est résumé dans https://openstax.org/books/introduction-philosophy/pages/5-summary ; distinction déduction, induction et abduction confirmée.
