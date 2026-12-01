@@ -636,8 +636,11 @@ async function verifyEconomicsCycle(browser,viewport){
  }
  await page.evaluate(()=>showWrittenProjects());
  await page.getByText('Économie · Cycle I · Épreuve écrite (2 heures)',{exact:true}).click();
- await page.locator('#exam-first-economie-cycle1-examen').fill('12');
- await page.locator('#exam-second-economie-cycle1-examen').fill('16');
+ for(const [suffix,grade] of [['first','12'],['second','16']]){
+  const field=page.locator('#exam-'+suffix+'-economie-cycle1-examen');
+  await field.fill(grade);
+  await field.locator('xpath=following-sibling::button[1]').click();
+ }
  await page.waitForFunction(()=>navigator.serviceWorker.controller);
  await context.setOffline(true);
  await page.reload();
