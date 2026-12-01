@@ -6,7 +6,8 @@ const qin = ['Smithsonian National Museum of Asian Art', 'Qin Dynasty (221–206
 
 const economicsLessons = [
   {
-    id: 'arbitrages', title: 'Choisir sous contrainte',
+    id: 'arbitrages',
+    revisionQuestions: [{"kind":"recall","prompt":"Une heure de tutorat rapporte 22 €, la traduction 18 € et la saisie 12 €. Le trajet du tutorat coûte 6 €. Quel choix maximise le gain net ?","answer":"1. Calculer le gain net du tutorat : 22 − 6 = 16 €.\n2. Comparer les trois gains nets : 16 €, 18 €, 12 €.\n3. Choisir la traduction (18 €), soit 2 € de plus que le tutorat.\n4. Le coût d’opportunité du tutorat est 18 €, valeur de la meilleure alternative, et non la somme des alternatives. Le modèle ignore la fatigue et la formation.","notionIds":["Coût d’opportunité","Choix sous contrainte"],"difficulty":"application","remediation":"Reprendre Identifier les options et Poser un modèle."}], title: 'Choisir sous contrainte',
     goal: 'Calculer un coût d’opportunité et justifier une décision à la marge.',
     prerequisite: 'Rappel facultatif : Opérations arithmétiques simples.',
     sections: [
@@ -17,7 +18,7 @@ const economicsLessons = [
     diagram: ['Une heure disponible', ['Option', 'Valeur fictive'], [['Tutorat', '22 €'], ['Traduction', '18 €'], ['Saisie', '12 €']]],
     dossier: 'Dans [1], repérez une situation où le budget réduit l’ensemble des choix possibles. Identifiez l’option sacrifiée à la marge.',
     activity: 'Dans le tableau, calculez le coût d’opportunité du tutorat. Si le tutorat entraîne 6 € de trajet et les autres options aucun frais, que choisissez-vous sur le seul critère monétaire ?',
-    correction: 'Sans coût de trajet, la meilleure alternative au tutorat rapporte 18 €. Après prise en compte du trajet, le tutorat rapporte 16 € et la traduction devient le meilleur choix monétaire.',
+    correction: '1) Comparer les alternatives au tutorat : 18 € > 12 €, donc son coût d’opportunité est 18 €. 2) Soustraire les frais du gain brut : 22 − 6 = 16 €. 3) Comparer 16 €, 18 € et 12 € : la traduction maximise le gain net, avec 2 € de plus que le tutorat. Cette conclusion repose sur le seul critère monétaire.',
     quiz: ['Quel montant désigne la meilleure alternative au tutorat avant frais ?', ['12 €', '18 €', '30 €'], 1, 'La traduction domine la saisie si les activités sont mutuellement exclusives.'],
     seminar: 'Qu’ajouteriez-vous au modèle pour tenir compte d’un objectif de formation ?',
     review: 'À J+2, refaites le calcul avec un trajet à 3 €. À J+7, trouvez un exemple sans argent.',
@@ -36,14 +37,15 @@ const economicsLessons = [
     diagram: ['Quantités fictives', ['Prix', 'Demandée', 'Offerte'], [['4', '12', '8'], ['5', '10', '10'], ['6', '8', '12']]],
     dossier: 'Dans [1], vérifiez comment les auteurs définissent un excès d’offre et un excès de demande.',
     activity: 'Supposez que la demande devienne Qd = 24 − 2P. Recalculez le prix et la quantité et décrivez le changement de la courbe.',
-    correction: '24 − 2P = 2P donne P = 6 et Q = 12. À chaque prix la quantité demandée est supérieure de quatre unités. La demande s’est déplacée et le nouvel équilibre se situe plus haut sur la courbe d’offre.',
+    correction: '1) Égaliser offre et demande : 24 − 2P = 2P. 2) Ajouter 2P aux deux membres : 24 = 4P. 3) Diviser par 4 : P = 6. 4) Substituer dans l’offre : Q = 2 × 6 = 12 ; vérifier dans la demande : 24 − 2 × 6 = 12. 5) Comparer au modèle initial : à chaque prix, la demande augmente de 4 unités. La courbe de demande se déplace ; le nouvel équilibre se situe plus haut sur la courbe d’offre inchangée.',
     quiz: ['À P = 6 dans le tableau initial, l’excès d’offre est de…', ['2 unités', '4 unités', '6 unités'], 1, '12 unités offertes moins 8 demandées donnent 4.'],
     seminar: 'Que faudrait-il mesurer pour distinguer un choc de coûts d’un changement de préférences ?',
     review: 'À J+2, refaites le calcul de mémoire. À J+7, dessinez les courbes.',
     sources: [markets]
   },
   {
-    id: 'institutions', title: 'Règles de marché et accès aux biens',
+    id: 'institutions',
+    revisionQuestions: [{"kind":"recall","prompt":"Dans le modèle du cours, un prix plafond de 4 est imposé. Calculez la pénurie et expliquez pourquoi elle ne suffit pas à juger l’équité.","answer":"1. Au prix 4, Qd = 20 − 2 × 4 = 12.\n2. Qs = 2 × 4 = 8.\n3. Excès de demande : 12 − 8 = 4 unités.\n4. Le plafond est inférieur au prix d’équilibre 5 : il est contraignant sous les hypothèses du modèle.\n5. L’équité dépend notamment de la répartition des 8 unités et des coûts d’accès. Il faut un critère normatif explicite.","notionIds":["Prix plafond","Rationnement","Analyse positive et normative"],"difficulty":"analysis","remediation":"Reprendre Modifier une règle et Évaluer une proposition."}], title: 'Règles de marché et accès aux biens',
     goal: 'Séparer un résultat positif (ce qui se produit) d’un jugement normatif (ce qui devrait être).',
     prerequisite: 'Rappel facultatif : Offre, demande et équilibre.',
     sections: [
