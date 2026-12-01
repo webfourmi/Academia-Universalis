@@ -1039,6 +1039,10 @@ const civilisations = [
       "IntCal20 couvre les échantillons terrestres de l'hémisphère Nord jusqu'à 55 000 années calendaires BP. Pour les échantillons terrestres de l’hémisphère Sud, examiner la pertinence de SHCal20 et, en zone de transition, la provenance effective du carbone. Les échantillons marins demandent une autre courbe et une correction du réservoir local lorsque pertinente. [1, 2] Le choix dépend de la provenance du carbone. Pour un échantillon terrestre pertinent de l’hémisphère Nord, IntCal20 est une référence dans sa plage de couverture. Pour des ressources marines, la calibration doit tenir compte du réservoir marin. De l’eau douce contenant du carbone ancien peut aussi fausser l’âge apparent, comme dans le cas de White Sands étudié dans le cours sur les migrations. [1, 2]"
     ],
     [
+      "Conventions chronologiques",
+      "ka signifie mille ans et Ma un million d’années. La convention radiocarbone BP prend 1950 comme origine. Un âge radiocarbone BP non calibré ne se convertit pas en date civile par une simple soustraction : il faut une calibration. cal BP désigne un âge calendaire rapporté à 1950. Ne pas supposer que toutes les publications utilisant ka adoptent la même origine ou la même méthode. Vérifier la convention et l’incertitude dans chaque article."
+    ],
+    [
       "Lire une date",
       "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2]"
     ],
