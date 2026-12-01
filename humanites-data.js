@@ -1357,7 +1357,8 @@ const litterature = [
     sources: [['Homère, trad. A. T. Murray', 'Odyssey, Book 9', '1919 pour la traduction', 'https://homer.johnhboyer.com/odyssey/book/9/', 'Texte grec issu de Perseus et traduction anglaise pour suivre l’épisode.']]
   },
   {
-    id: 'fable', title: 'La Fontaine · La fable comme procès',
+    id: 'fable',
+    revisionQuestions: [{"kind":"recall","prompt":"Pourquoi le changement d’accusation dans Le Loup et l’Agneau révèle-t-il un rapport de force ?","answer":"1. L’Agneau oppose au premier grief sa position en aval.\n2. Son âge exclut ensuite le tort ancien.\n3. Le Loup déplace l’accusation vers un groupe plutôt que d’accepter les réfutations.\n4. Le dénouement montre que le pouvoir de décider prévaut sur la vérification des arguments.","notionIds":["Argumentation et rapport de force"],"difficulty":"application","remediation":"Du fait individuel à la culpabilité collective"}], title: 'La Fontaine · La fable comme procès',
     goal: 'Analyser la succession des accusations dans « Le Loup et l’Agneau » et identifier le renversement de la charge de la preuve.',
     prerequisite: 'Rappel facultatif : Savoir repérer qui parle et à quel moment.',
     sections: [
