@@ -136,6 +136,7 @@ function courseCampusActivities(course, name) {
     if(name==='Atelier'&&course.key==='philosophie'&&philosophyWorkshopItems[lesson.id]) add('Atelier de raisonnement · '+lesson.title,'lesson-philosophy-workshop');
     if(name==='Atelier'&&course.key==='litterature'&&literatureWorkshopItems[lesson.id]) add('Lecture et écriture · '+lesson.title,'lesson-literature-workshop');
     if(name==='Laboratoire'&&course.key==='psychologie'&&psychologyWorkshopItems[lesson.id]) add('Laboratoire de psychologie · '+lesson.title,'lesson-psychology-workshop');
+    if(name==='Laboratoire'&&course.key==='psychologie'&&psychologyLabSpecs[lesson.id]) add(psychologyLabSpecs[lesson.id][0]+' · '+lesson.title,'lesson-psychology-lab');
     if(name==='Laboratoire'&&course.key==='economie'&&economicsWorkshopItems[lesson.id]) add('Laboratoire économique · '+lesson.title,'lesson-economics-workshop');
     return [...entries.values()];
   });
