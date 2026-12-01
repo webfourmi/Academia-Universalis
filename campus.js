@@ -66,7 +66,11 @@ function recordReview(course,lesson,correct){
 
 function showCampus() {
   const accents={'Amphithéâtre':'lecture','Séminaires':'seminar','Laboratoire':'lab','Atelier':'workshop','Musée':'museum'};
-  v.innerHTML='<h2>Le campus universitaire</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+Object.entries(campusSpaces)
+  const engineering=curriculumMode()!=='libre';
+  const entries=Object.entries(campusSpaces).filter(([name])=>!engineering||
+    !['Salon de lecture','Vie du campus','Musée','Observatoire'].includes(name));
+  const heading=engineering?'Campus · Sciences de l’ingénieur':'Le campus universitaire';
+  v.innerHTML='<h2>'+heading+'</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+entries
     .map(([name,purpose])=>'<article class="card au-campus-space" data-accent="'+(accents[name]||'default')+'"><h3><button type="button" class="title-action" data-space="'+e(name)+'">'+e(name)+'</button></h3><p>'+e(purpose)+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
   v.querySelectorAll('[data-space]').forEach(button=>button.onclick=()=>showSpace(button.dataset.space));
 }
@@ -148,7 +152,7 @@ function courseCampusActivities(course, name) {
 function campusCourseActivityPanel(name) {
   const mathActivities=mathCampusSpaces[name]||[];
   const groups=allStudyCourses().map(course=>({
-    course, entries:courseCampusActivities(course,name)
+    course, entries:courseCampusActivities(course,name).filter(({lessonId})=>curriculumAllows(course.key,lessonId))
   })).filter(({entries})=>entries.length);
   const panel=document.createElement('section');
   panel.className='card au-campus-activities';
@@ -157,7 +161,7 @@ function campusCourseActivityPanel(name) {
     const button=document.createElement('button');
     button.type='button';
     button.className='title-action';
-    button.textContent=mathSpaces[mathSpace]+' · Mathématiques, année 1';
+    button.innerHTML=curriculumBadge('math')+e(mathSpaces[mathSpace])+' · Mathématiques, année 1';
     button.onclick=()=>showMath(mathSpace);
     const row=document.createElement('p');
     row.append(button);
@@ -166,14 +170,14 @@ function campusCourseActivityPanel(name) {
   for(const {course,entries} of groups) {
     const group=document.createElement('details');
     const heading=document.createElement('summary');
-    heading.textContent=course.title+' · Année '+(course.year||1)+' ('+entries.length+')';
+    heading.innerHTML=curriculumBadge(course.key)+e(course.title)+' · Année '+(course.year||1)+' ('+entries.length+')';
     const list=document.createElement('ul');
     for(const {lessonId,title,section} of entries) {
       const row=document.createElement('li');
       const button=document.createElement('button');
       button.type='button';
       button.className='title-action';
-      button.textContent=title;
+      button.innerHTML=curriculumBadge(course.key,lessonId)+e(title);
       button.onclick=()=>spaceLesson(course.key,lessonId,section);
       row.append(button);
       list.append(row);
@@ -208,12 +212,13 @@ function showSpace(name) {
   if(name==='Compétences et erreurs'){showCompetencies();return;}
   if(name==='Vie du campus'){showCampusLife();return;}
   if(name==='Qualité scientifique'){showEditorialQuality();return;}
-  const catalog=campusCatalog();
+  const engineering=curriculumMode()!=='libre';
+  const catalog=engineering?allStudyCourses():campusCatalog();
   const due=allStudyCourses().flatMap(course=>course.lessons.filter(lesson=>{
     const review=S.reviews?.[lessonProgressKey(course.key,lesson.id)];
-    return review && reviewDue(review);
+    return curriculumAllows(course.key,lesson.id) && review && reviewDue(review);
   }).map(lesson=>spaceButton(course.key,lesson.id,'Réviser · '+lesson.title)));
-  const lessons=catalog.flatMap(course=>course.lessons.map(lesson=>({course,lesson})));
+  const lessons=catalog.flatMap(course=>course.lessons.filter(lesson=>curriculumAllows(course.key,lesson.id)).map(lesson=>({course,lesson})));
   const weeklyPlan=Array.from({length:40}, (_, index)=>{
     const first=Math.floor(index*lessons.length/40);
     const last=Math.floor((index+1)*lessons.length/40);
@@ -231,13 +236,15 @@ function showSpace(name) {
     Observatoire:'<h3>Observer le ciel et documenter une mesure</h3><p>Dans la représentation de la NASA, compare deux planètes en lisant les unités avant d’estimer un rapport de distances. Indique si la vue est à l’échelle ou schématique et garde une trace de la date de consultation.</p><p><a target="_blank" rel="noopener" href="https://science.nasa.gov/solar-system/">NASA · Solar System Exploration (anglais, en ligne)</a></p>',
     'Cabinet de recherche':'<h3>Construire une enquête</h3><ol><li>Formule une question et une hypothèse réfutable.</li><li>Repère une publication primaire et une synthèse. Note auteur, titre, date, accès, droits et proposition soutenue.</li><li>Distingue ce que la source observe de ce qu’elle extrapole et cherche un contre-exemple.</li><li>Si tu utilises une IA, conserve une trace de son rôle et remonte aux documents originaux avant de citer.</li></ol><p><a href="docs/controle-editorial.html">Contrôle éditorial et grille de relecture</a></p>'
   };
-  v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>'+name+'</h2><article class="card">'+activities[name]+'</article>';
+  const showDescription=!engineering || name==='Planning';
+  v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>'+name+'</h2>'+
+    (showDescription?'<article class="card">'+activities[name]+'</article>':'');
   v.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.course,button.dataset.lessonId));
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
   if(['Séminaires','Laboratoire','Atelier','Cabinet de recherche'].includes(name))v.append(practicePanel(name));
   if(name==='Planning')v.querySelector('article').before(planningPanel());
-  if(['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));
-  addDisciplineWorkshops(name);
+  if(!engineering && ['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));
+  if(!engineering)addDisciplineWorkshops(name);
   const hours=v.querySelector('#campus-hours');
   if(hours) hours.onchange=()=>{S.hours=Number(hours.value);save();showSpace(name);};
 }
@@ -364,7 +371,7 @@ function studentDesk() {
   const log=validStudyMinutes(S.studyMinutes)?(S.studyMinutes||{}):{};
   const minutes=week.filter(day=>day<=today).reduce((sum,day)=>sum+(log[day]||0),0);
   const target=S.hours*60;
-  const due=allStudyCourses().flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index,review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]}))).filter(item=>item.review&&reviewDue(item.review));
+  const due=allStudyCourses().flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index,review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]}))).filter(item=>curriculumAllows(item.course.key,item.lesson.id)&&item.review&&reviewDue(item.review));
   due.sort((a,b)=>Number(a.review.correct)-Number(b.review.correct)||a.review.date.localeCompare(b.review.date));
   v.innerHTML=`<div class="au-desk"><div class="au-desk-heading"><h2>Mon bureau étudiant</h2><p class="session-label">${e(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><div class="au-desk-grid"><div class="au-desk-main">
   ${studentSessionCard()}

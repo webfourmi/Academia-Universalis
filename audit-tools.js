@@ -76,14 +76,22 @@ function adaptiveSchedule(plan, items, today = new Date()) {
   }).filter(({day,weekday})=>plannedMinutes(plan,weekday)>0&&!(plan.from&&day>=plan.from&&day<=plan.to));
   const used = new Set();
   const ordered = [...items].sort((a,b)=>Number(b.course.key===plan.priority)-Number(a.course.key===plan.priority));
+  const previous = new Map(), lastByCourse = new Map();
+  for (const item of items) {
+    previous.set(item.key,lastByCourse.get(item.course.key));
+    lastByCourse.set(item.course.key,item);
+  }
   return dates.map(({day,weekday})=>{
     const review = ordered.find(item=>{
-      const entry=S.reviews?.[item.key];
+      const entry=S.reviews?.[item.key+(item.legacyMath?'-rappel':'')];
       return !used.has(item.key)&&entry&&reviewDate(entry)<=day;
     });
     // The preceding lesson in each course supplies the progression dependency.
-    const next = ordered.find(item=>!S.history?.[item.key]&&!used.has(item.key)&&
-      (item.index===0||S.history?.[lessonProgressKey(item.course.key,item.course.lessons[item.index-1].id)]));
+    const next = ordered.find(item=>{
+      const prerequisite = previous.get(item.key);
+      return !studyItemComplete(item)&&!used.has(item.key)&&
+        (!prerequisite||studyItemComplete(prerequisite));
+    });
     const item = review||next;
     if(item) used.add(item.key);
     return {day,minutes:plannedMinutes(plan,weekday),item,review:Boolean(review)};
@@ -92,7 +100,9 @@ function adaptiveSchedule(plan, items, today = new Date()) {
 
 function planningPanel(message='') {
   const plan=S.studyPlan||{days:[0,2,4],minutes:S.hours*20,priority:'',from:'',to:''};
-  const schedule=adaptiveSchedule(plan,studyItems());
+  const items=curriculumStudyItems();
+  const courses=[...new Map(items.map(item=>[item.course.key,item.course])).values()];
+  const schedule=adaptiveSchedule(plan,items);
   const durations=studyDays.map((_,i)=>plannedMinutes(plan,i));
   const total=durations.reduce((sum,minutes)=>sum+minutes,0);
   const panel=document.createElement('section');
@@ -102,7 +112,7 @@ function planningPanel(message='') {
     <form>
       <fieldset><legend>Durée par jour</legend><p id="planning-hint">Laisse 0 pour un jour sans séance. Les séances durent de 5 à 240 min.</p>
       <div class="planning-days">${studyDays.map((day,i)=>`<label><span>${day}</span><input type="number" name="day-${i}" min="0" max="240" step="1" required aria-label="${day}, minutes" aria-describedby="planning-hint" value="${durations[i]}"><span aria-hidden="true">min</span></label>`).join('')}</div></fieldset>
-      <label class="planning-priority">Matière prioritaire <select name="priority"><option value="">Toutes les matières</option>${allStudyCourses().map(c=>`<option value="${e(c.key)}" ${c.key===plan.priority?'selected':''}>${e(c.title)} · année ${c.year||1}</option>`).join('')}</select></label>
+      <label class="planning-priority">Matière prioritaire <select name="priority"><option value="">Toutes les matières</option>${courses.map(c=>`<option value="${e(c.key)}" ${c.key===plan.priority?'selected':''}>${e(c.title)} · année ${c.year||1}</option>`).join('')}</select></label>
       <details class="planning-break" ${plan.from?'open':''}><summary>Vacances</summary><div>
         <label>Du <input type="date" name="from" value="${e(plan.from)}"></label>
         <label>Au <input type="date" name="to" value="${e(plan.to)}"></label></div></details>
@@ -114,7 +124,10 @@ function planningPanel(message='') {
     event.preventDefault();
     const fields=new FormData(form);
     const dailyMinutes=studyDays.map((_,i)=>Number(fields.get('day-'+i)));
-    const next={dailyMinutes,priority:fields.get('priority'),from:fields.get('from'),to:fields.get('to')};
+    const chosenPriority=fields.get('priority');
+    const priority=!chosenPriority&&plan.priority&&!courses.some(course=>course.key===plan.priority)
+      ? plan.priority : chosenPriority;
+    const next={dailyMinutes,priority,from:fields.get('from'),to:fields.get('to')};
     const status=panel.querySelector('[role=status]');
     if(dailyMinutes.some(minutes=>minutes!==0&&!validDailyMinutes(minutes))){
       status.textContent='Indique 0 pour un jour sans séance, ou de 5 à 240 minutes.';
@@ -142,13 +155,14 @@ function sessionElapsed(session) {
 }
 
 function studentSessionCard() {
-  const items=studyItems();
-  const item=items.find(i=>i.key===S.studySession?.key);
+  const items=curriculumStudyItems();
+  const allItems=curriculumMode()==='libre' ? [...items,...curriculumMathItems()] : [...studyItems(),...curriculumMathItems()];
+  const item=allItems.find(i=>i.key===S.studySession?.key);
   const next=adaptiveSchedule(S.studyPlan||{days:[0,1,2,3,4,5,6],priority:''},items).find(slot=>slot.item);
   const key=item?.key||next?.item.key;
   const journal=(S.studyJournal||[]).slice(-7).reverse();
-  const titles=new Map(items.map(i=>[i.key,i.lesson.title]));
-  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${S.studySession?.minutes??next?.minutes??45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button onclick="showSpace('Planning')">Planning personnalisé</button> <button onclick="showSpace('Compétences et erreurs')">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
+  const titles=new Map(allItems.map(i=>[i.key,i.lesson.title]));
+  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${(item&&S.studySession?.minutes)||next?.minutes||45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button onclick="showSpace('Planning')">Planning personnalisé</button> <button onclick="showSpace('Compétences et erreurs')">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
 }
 
 function showStudySession(key,planned) {
@@ -158,7 +172,7 @@ function showStudySession(key,planned) {
     key=session.key;
   }
   key ||= session?.key;
-  const item=studyItems().find(i=>i.key===key);
+  const item=[...studyItems(),...curriculumMathItems()].find(i=>i.key===key);
   const weekday=(new Date().getDay()+6)%7;
   const minutes=session?.minutes||(session?S.studyPlan?.minutes:planned)||(S.studyPlan?plannedMinutes(S.studyPlan,weekday):0)||45;
   rememberCampusRoute('session',{key,minutes});
@@ -193,8 +207,7 @@ function showStudySession(key,planned) {
   }
   v.querySelector('#session-open').onclick=()=>{
     if(!S.studySession&&!auditSave({studySession:{...state,started:Date.now()}}))return;
-    showLesson(item.course,item.index);
-    jumpToStudySection(section);
+    openStudyItem(item,section);
   };
   v.querySelector('#session-finish').onsubmit=event=>{
     event.preventDefault();

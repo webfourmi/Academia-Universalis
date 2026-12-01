@@ -63,3 +63,55 @@ function showCurriculum(yearIndex) {
   v.querySelector('#curriculum-back').onclick=()=>go(12);
   v.querySelectorAll('[data-curriculum-lesson]').forEach(button=>button.onclick=()=>catalog.get(button.dataset.curriculumLesson).open());
 }
+
+function curriculumMathItems() {
+  return mathFoundationLessons.map(lesson=>({
+    key:'math-'+lesson.id,
+    course:{key:'math',title:'Mathématiques',year:1},
+    lesson,
+    legacyMath:true
+  }));
+}
+
+function curriculumStudyItems() {
+  const items = studyItems();
+  const references = curriculumReferences.get(curriculumMode());
+  if (!references) return items;
+  const byReference = new Map([...items,...curriculumMathItems()].map(item=>
+    [item.course.key+':'+item.lesson.id,item]
+  ));
+  return [...references].map(reference=>byReference.get(reference)).filter(Boolean);
+}
+
+function curriculumProgressCards() {
+  const program = curricula[curriculumMode()];
+  if (!program) return '';
+  return `<section class="card" id="curriculum-progress"><h3>${curriculumBadge()}Progression du parcours ingénieur</h3>
+    <p>Les leçons du socle commun comptent dès leur validation. Les modules à venir ne sont pas inclus.</p>
+    <div class="grid">${program.years.map((year,index)=>{
+      const items = [...new Set(year.semesters.flat(1).flatMap(([, , references = []])=>references))]
+        .map(curriculumLesson).filter(Boolean);
+      const done = items.filter(item=>item.done).length;
+      return `<article><h4><button type="button" class="title-action" onclick="openCurriculumYear(${index})">Année ${index+1} · ${e(year.title)}</button></h4>
+        ${items.length?`<p>${done} / ${items.length} leçons disponibles validées</p><progress aria-label="Leçons validées en année ${index+1} du cursus" value="${done}" max="${items.length}"></progress>`:'<p>Leçons à venir</p>'}
+      </article>`;
+    }).join('')}</div></section>`;
+}
+
+function openCurriculumYear(index) {
+  go(12);
+  showCurriculum(index);
+}
+
+function studyItemComplete(item) {
+  return Boolean(item.legacyMath ? S.done[item.key] : S.history?.[item.key]);
+}
+
+function openStudyItem(item, section) {
+  if (item.legacyMath) {
+    showMath(item.lesson.id);
+    return;
+  }
+  showLesson(item.course,item.index);
+  if (section) jumpToStudySection(section);
+}

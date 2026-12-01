@@ -791,18 +791,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
 }
 
 function guidedJourney() {
-  const plan = campusCatalog().flatMap(course =>
-    course.lessons.map((lesson, index) => ({course, lesson, index}))
-  );
-  const remaining = plan.filter(({course, lesson}) =>
-    !S.history?.[lessonProgressKey(course.key, lesson.id)]
-  );
+  const plan = curriculumMode()==='libre' ? campusCatalog().flatMap(course =>
+    course.lessons.map((lesson,index)=>({course,lesson,index,key:lessonProgressKey(course.key,lesson.id)}))
+  ) : curriculumStudyItems();
+  const remaining = plan.filter(item=>!studyItemComplete(item));
   return {next: remaining[0], total: plan.length, completed: plan.length - remaining.length};
 }
 
 function openGuidedLesson() {
   const {next} = guidedJourney();
-  if (next) showLesson(next.course, next.index);
+  if (next) openStudyItem(next);
 }
 
 function jumpToStudySection(id) {
@@ -835,7 +833,7 @@ function quizReadingTarget(lesson) {
 function guidedJourneyCard() {
   const record = readingPosition();
   const bookmark = record && locateLesson(record.courseKey,record.lessonId);
-  const resume = bookmark && !S.history?.[lessonProgressKey(bookmark.course.key,bookmark.lesson.id)];
+  const resume = bookmark && curriculumAllows(bookmark.course.key,bookmark.lesson.id) && !S.history?.[lessonProgressKey(bookmark.course.key,bookmark.lesson.id)];
   const journey = guidedJourney();
   const target = resume ? bookmark : journey.next;
   return `<article class="card next-session">
