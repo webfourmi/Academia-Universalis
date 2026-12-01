@@ -1383,23 +1383,25 @@ const philosophie = [
 const litterature = [
   {
     id: 'odyssee',
-    revisionQuestions: [{"kind":"recall","prompt":"Pourquoi le nom Personne produit-il une ironie narrative ?","answer":"1. Ulysse donne un faux nom à Polyphème.\n2. Lors de l’appel au secours, les voisins interprètent Personne comme l’absence d’agresseur.\n3. Le public connaît le stratagème et comprend les deux sens, contrairement aux voisins.\n4. L’ironie repose donc sur une distribution inégale du savoir, et non simplement sur un mensonge. Une autre lecture argumentée peut insister sur le pouvoir du langage.","notionIds":["Ironie narrative"],"difficulty":"analysis","remediation":"Relire Un nom distribue l’information ; Homère, chant IX, référence [1]."}], title: 'L’Odyssée · Ulysse raconte sa propre ruse',
+    revisionQuestions: [{"kind":"recall","prompt":"Pourquoi le nom Personne produit-il une ironie narrative ?","answer":"1. Ulysse donne un faux nom à Polyphème.\n2. Lors de l’appel au secours, les voisins interprètent Personne comme l’absence d’agresseur.\n3. Le public connaît le stratagème et comprend les deux sens, contrairement aux voisins.\n4. L’ironie repose donc sur une distribution inégale du savoir, et non simplement sur un mensonge. Une autre lecture argumentée peut insister sur le pouvoir du langage.","notionIds":["Ironie narrative"],"difficulty":"analysis","remediation":"Relire Un nom distribue l’information ; Homère, chant IX, référence [2]."}], title: 'L’Odyssée · Ulysse raconte sa propre ruse',
     goal: 'Distinguer l’ordre des événements et celui du récit, puis montrer ce que le public sait à chaque étape.',
     prerequisite: 'Rappel facultatif : Aucun. Lire le dossier ou sa reformulation dans le cours.',
     sections: [
-      ['Un récit dans le récit', 'Au chant IX, Ulysse prend la parole devant les Phéaciens et raconte rétrospectivement des aventures. Le public entend le voyageur lui-même reconstruire les événements. Cette situation permet de distinguer ce que vit le personnage au moment des faits et ce que choisit de souligner le narrateur qui a survécu. [1]'],
-      ['Un nom distribue l’information', 'Dans la scène du Cyclope, Ulysse se présente sous le nom de Personne. Les compagnons peuvent saisir le projet de ruse. Polyphème reçoit un nom qu’il croit propre à son visiteur. Quand il appelle les autres Cyclopes, ceux-ci entendent une phrase compatible avec l’absence d’agresseur. L’efficacité du stratagème dépend de la différence entre ces interprétations. [1]'],
-      ['Un savoir qui change', 'Pour analyser la scène, arrêtez la lecture après chaque réplique et notez ce que chacun sait. Le public qui connaît le double sens peut anticiper l’erreur des Cyclopes. Quand Ulysse révélera son vrai nom, son geste fera passer du secret au désir d’être reconnu. Il donne alors à Polyphème un moyen de nommer l’auteur de l’attaque. [1]'],
-      ['Interpréter une décision narrative', 'Le narrateur pouvait passer rapidement sur le nom et raconter seulement la fuite. En développant le malentendu, le récit donne au langage une action propre dans l’intrigue. Pour appuyer cette lecture, comparez la demande de secours et la réponse des Cyclopes, puis expliquez comment la seconde transforme la première.']
+      ['Un récit dans le récit', 'Au chant IX, Ulysse prend la parole devant les Phéaciens et raconte rétrospectivement des aventures. Le public entend le voyageur lui-même reconstruire les événements. Cette situation permet de distinguer ce que vit le personnage au moment des faits et ce que choisit de souligner le narrateur qui a survécu. [2]'],
+      ['Un nom distribue l’information', 'Dans la scène du Cyclope, Ulysse se présente sous le nom de Personne. Les compagnons peuvent saisir le projet de ruse. Polyphème reçoit un nom qu’il croit propre à son visiteur. Quand il appelle les autres Cyclopes, ceux-ci entendent une phrase compatible avec l’absence d’agresseur. L’efficacité du stratagème dépend de la différence entre ces interprétations. [2]'],
+      ['Un savoir qui change', 'Pour analyser la scène, arrêtez la lecture après chaque réplique et notez ce que chacun sait. Le public qui connaît le double sens peut anticiper l’erreur des Cyclopes. Quand Ulysse révélera son vrai nom, son geste fera passer du secret au désir d’être reconnu. Il donne alors à Polyphème un moyen de nommer l’auteur de l’attaque. [2]'],
+      ['Interpréter une décision narrative', 'Le narrateur pouvait passer rapidement sur le nom et raconter seulement la fuite. En développant le malentendu, le récit donne au langage une action propre dans l’intrigue. Pour appuyer cette lecture, comparez la demande de secours et la réponse des Cyclopes, puis expliquez comment la seconde transforme la première.'],
+      ["Atelier : chronologie et ordre du récit","Distinguez le moment où Ulysse vit l’épisode, le moment où il le raconte aux Phéaciens et le moment où le public découvre chaque information. Tracez deux lignes : événements et narration. Le récit rétrospectif ne prouve pas à lui seul que le narrateur ment ; il invite à examiner ses choix de présentation."],
+      ["Interprétation et preuve","Comparez le succès du faux nom et les conséquences de la révélation du vrai nom. Formulez deux hypothèses sur la représentation du héros : maîtrise du langage et désir de reconnaissance. Pour chacune, indiquez un passage précis du chant IX et une limite de votre interprétation. [2]"]
     ],
     diagram: ['Qui comprend quoi ?', ['Moment', 'Interprétation des personnages'], [['Le nom est annoncé', 'Polyphème entend un nom, Ulysse prépare une équivoque.'], ['L’appel au secours', 'Les voisins entendent une absence d’agresseur.'], ['Le vrai nom est révélé', 'Polyphème peut nommer le responsable.']]],
-    dossier: 'Dans le chant IX [1], comparez la scène du faux nom et celle de l’appel aux voisins. Si vous lisez en traduction, repérez le choix fait pour conserver l’équivoque.',
+    dossier: 'Dans le chant IX, en français [1] ou en grec et anglais [2], comparez la scène du faux nom et celle de l’appel aux voisins. Si vous lisez en traduction, repérez le choix fait pour conserver l’équivoque.',
     activity: 'Réécrivez l’appel au secours du point de vue d’un Cyclope voisin en quatre phrases. Dans une cinquième phrase, indiquez ce que votre version rend inaccessible au lecteur.',
-    correction: 'Le voisin entend un cri, demande qui attaque, interprète la réponse littéralement et repart en croyant l’attaque exclue. La réécriture limite son savoir sur l’intérieur de la grotte et sur l’identité du visiteur. Pour préserver l’ironie, il faudrait que le lecteur ait déjà entendu le faux nom.',
+    correction:"1. Identifier le point de vue demandé : un voisin extérieur à la grotte, qui ignore le faux nom.\n2. Exemple de réécriture originale : J’entendis un cri. Je demandai qui faisait du mal à Polyphème. Sa réponse me fit croire que nul ne l’attaquait. Je repartis.\n3. Cinquième phrase : cette version ne révèle ni le stratagème ni l’identité du visiteur.\n4. Comparer avec le chant IX : le public connaît le faux nom avant l’appel, ce qui crée un écart de savoir.\n5. Erreur : confondre narrateur et auteur, ou attribuer au voisin le savoir du public. D’autres réécritures sont possibles si elles respectent la restriction d’information.",
     quiz: ['D’où vient l’effet d’ironie ?', ['Ulysse ignore qu’il a donné un faux nom.', 'Les voisins et le public interprètent la même réponse différemment.', 'Le narrateur ne survit pas.'], 1, 'Le lecteur ou l’auditeur peut relier le faux nom à la réponse que les voisins interprètent littéralement.'],
-    seminar: 'Comment le récit encadré invite-t-il à discuter l’image qu’Ulysse compose de lui-même ?',
+    seminar: 'Comment le récit encadré invite-t-il à discuter l’image qu’Ulysse compose de lui-même ? Barème /20 : passages précis (6), distinction des niveaux narratifs (5), interprétation (5), objection et clarté (4).',
     review: 'À J+2, reconstituez la scène en trois étapes. À J+7, comparez deux répartitions possibles de l’information.',
-    sources: [['Homère, trad. A. T. Murray', 'Odyssey, Book 9', '1919 pour la traduction', 'https://homer.johnhboyer.com/odyssey/book/9/', 'Texte grec issu de Perseus et traduction anglaise pour suivre l’épisode.']]
+    sources: [["Homère, traduction Leconte de Lisle","Odyssée, édition A. Lemerre","1893","https://fr.wikisource.org/wiki/L%E2%80%99Odyss%C3%A9e/Traduction_Leconte_de_Lisle","Édition française ancienne du domaine public ; consulter la rhapsodie IX.","français"], ['Homère, trad. A. T. Murray', 'Odyssey, Book 9', '1919 pour la traduction', 'https://homer.johnhboyer.com/odyssey/book/9/', 'Texte grec issu de Perseus et traduction anglaise pour suivre l’épisode.']]
   },
   {
     id: 'fable',
@@ -1410,14 +1412,16 @@ const litterature = [
       ['Lire la morale comme une question', 'La morale ouvre la fable [1]. Elle invite à observer le mécanisme qui fera prévaloir la parole du plus fort. Lisez ensuite le dialogue en cherchant quel personnage est contraint de fournir des réponses et lequel peut changer les règles à mesure que l’échange avance.'],
       ['La première accusation', 'Le Loup accuse l’Agneau de troubler l’eau. L’Agneau répond en situant les deux corps par rapport au courant. Cette justification concerne une relation vérifiable dans le monde de la fable. Le rapport de force permet au Loup d’abandonner cette question et de choisir un autre grief. [1]'],
       ['Du fait individuel à la culpabilité collective', 'Le Loup passe à un tort prétendu de l’année précédente, puis change de responsable après que l’âge de l’Agneau rend l’accusation impossible. À chaque déplacement, il élargit le groupe des personnes que l’Agneau pourrait représenter. La dernière action met fin à cet échange sans examen commun des raisons invoquées. [1]'],
-      ['Ce que fait la versification', 'Les échanges brefs accélèrent le déplacement des accusations. Une lecture à voix haute permet de repérer les changements de tour et de rythme. Pour relier forme et interprétation, marquez deux endroits où une réponse précise est immédiatement suivie d’un nouveau grief. Expliquez comment cette juxtaposition modifie la perception du débat.']
+      ['Ce que fait la versification', 'Les échanges brefs accélèrent le déplacement des accusations. Une lecture à voix haute permet de repérer les changements de tour et de rythme. Pour relier forme et interprétation, marquez deux endroits où une réponse précise est immédiatement suivie d’un nouveau grief. Expliquez comment cette juxtaposition modifie la perception du débat.'],
+      ["Atelier : rythme et argumentation","Repérez les changements de locuteur, les fins de vers et les reprises d’accusation. Lisez deux fois le dialogue, en marquant puis en effaçant les pauses. Distinguez les observations métriques des effets interprétés : une lecture expressive ne suffit pas à démontrer une intention de l’auteur."],
+      ["Comparer sans confondre","La fable peut mettre en scène un conflit entre justification et pouvoir. Comparez la morale initiale au dénouement : la première annonce une proposition générale, le second en donne une mise en scène singulière. Une interprétation politique est possible mais doit être argumentée à partir du texte, sans identifier automatiquement les animaux à des personnages historiques. [1]"]
     ],
     diagram: ['Suivre le déplacement des accusations', ['Accusation', 'Réponse ou déplacement'], [['Eau troublée', 'L’écoulement rend le grief incohérent.'], ['Tort de l’année passée', 'L’âge de l’Agneau exclut cette responsabilité.'], ['Tort imputé au groupe', 'Le Loup élargit l’accusation et décide de l’issue.']]],
     dossier: 'Lisez la fable I, 10 [1]. Annotez successivement l’accusation, la réponse et le nouveau grief. Comparez le dernier échange au premier.',
     activity: 'Dans un paragraphe, citez un détail sur l’eau et un détail sur l’âge. Montrez comment chacun fait échouer une accusation, puis expliquez le dénouement.',
-    correction: 'Le courant permet d’exclure un effet de la présence de l’Agneau sur l’eau du Loup. L’âge permet de rejeter un tort ancien. Chaque réponse circonscrit ce qui peut être prouvé. Le Loup reformule le grief et tranche lui-même, ce qui importe davantage pour l’issue que la vérification des faits.',
+    correction:"1. Relever dans la fable I, 10 la position de l’Agneau en aval du Loup : le courant contredit le premier grief.\n2. Relever son âge : il ne pouvait commettre le tort de l’année précédente.\n3. Observer que le Loup déplace ensuite la responsabilité vers d’autres individus au lieu d’accepter la réfutation.\n4. Relier cette progression au dénouement : la force décide malgré l’échec des accusations. La morale initiale oriente cette lecture.\n5. Erreur : résumer seulement l’intrigue ou attribuer une intention historique précise sans preuve. Vérifier les citations dans l’édition choisie ; une autre lecture argumentée est recevable.",
     quiz: ['Que produit le passage de l’accusation individuelle au grief collectif ?', ['Un test plus précis du courant.', 'Une manière de poursuivre malgré les réfutations.', 'L’acceptation de la défense.'], 1, 'Le Loup déplace l’objet de la preuve pour conserver le pouvoir de décider.'],
-    seminar: 'Comment lirait-on la fable si la morale était placée après le dénouement ?',
+    seminar: 'Comment lirait-on la fable si la morale était placée après le dénouement ? Barème /20 : preuves textuelles (6), analyse du rythme et de la structure (5), comparaison des deux dispositions (5), nuance et clarté (4).',
     review: 'À J+2, restituez l’ordre des accusations. À J+7, expliquez comment la position de la morale prépare la lecture.',
     sources: [['Jean de La Fontaine', 'Le Loup et l’Agneau, Fables, I, 10', '1668 pour le premier recueil', 'https://fr.wikisource.org/wiki/Le_Loup_et_l%E2%80%99Agneau_%28La_Fontaine%29', 'Texte intégral en français, éditions du domaine public.', 'français']]
   },
@@ -1458,8 +1462,8 @@ const firstYearCourses = {
 };
 
 // Cycle I : première livraison éditoriale, références à contrôler avant publication.
-litterature.unshift({"id":"intro-litterature","title":"Qu’est-ce que la littérature ?","goal":"Distinguer oralité, écriture, fiction et littérarité ; justifier une interprétation.","prerequisite":"Rappel facultatif : Aucun achat nécessaire. Lire les exemples originaux du cours.","sections":[["Introduction","Une histoire racontée devant un public peut être littéraire sans être écrite. La littérature n’est pas une catégorie universelle aux frontières fixes."],["Écriture et fiction","Un récit autobiographique peut relever de la littérature sans être fictif. Un manuel écrit n’est pas nécessairement littéraire. La forme, les usages et la réception comptent."],["Oralité","La performance associe voix, rythme, gestes et auditoire. La transmission peut comporter des variantes ; celles-ci ne sont pas automatiquement des erreurs. [1]"],["Du récit au texte","La transcription fixe une version et peut perdre des éléments sonores ou gestuels. Identifier le collecteur, le contexte et les droits culturels."],["Auteur et communauté","Une œuvre peut être attribuée à une personne, à plusieurs contributeurs ou à une tradition. Ne pas imposer la notion moderne d’auteur individuel à tous les corpus."],["Canon","Les institutions, traductions, écoles et éditeurs contribuent à sélectionner les œuvres transmises. Le canon évolue ; sa composition n’est pas une mesure absolue de qualité."],["Exemple original","Une voyageuse revient au village avec une graine. Elle la confie à un enfant. Au printemps, l’arbre fleurit. Raconté à voix haute, ce récit peut changer selon les réactions du public."],["Bilan","Distinguer observation, interprétation et contexte. La source institutionnelle décrit les traditions orales ; elle ne propose pas une définition exhaustive de la littérature."]],"activity":"Réécrire l’exemple pour un enfant puis en trois vers. Comparer deux choix de forme.","correction":"Exemple oral : « Tu sais ce qu’elle cachait dans sa main ? Une graine ! » Version poétique : « Une graine au creux des mains / Un enfant attend demain / Le printemps ouvre ses branches. » L’interrogation sollicite le public ; les vers condensent et rythment.","quiz":["Une œuvre littéraire doit-elle être écrite ?",["Oui","Non","Seulement si elle est fictive"],1,"Les traditions orales montrent que la création verbale ne dépend pas nécessairement de l’écriture."],"seminar":"En 400 à 600 mots, discuter la question : une œuvre existe-t-elle indépendamment de sa performance ? Barème : notions 5, exemples 5, argumentation 6, limites 4.","sources":[["UNESCO","Traditions et expressions orales","s. d.","https://ich.unesco.org/fr/traditions-et-expressions-orales-00053","Ressource institutionnelle gratuite en français ; transmission orale."]],"flashcards":[["Oralité ?","Transmission par la parole et la performance."],["Fiction ?","Construction d’un monde ou d’événements imaginés."],["Canon ?","Ensemble d’œuvres privilégiées par des institutions ou traditions."],["Transcription ?","Fixation écrite d’une parole."],["Une variante est-elle une erreur ?","Pas nécessairement."],["Auteur collectif ?","Création ou transmission impliquant plusieurs personnes."],["Performance ?","Actualisation d’un récit devant un public."],["Littérature et fiction sont-elles synonymes ?","Non."],["Pourquoi contextualiser ?","Pour comprendre les usages et limites du document."],["Droits culturels ?","Conditions de transmission propres à une communauté."],["Observation ?","Élément repérable dans le document."],["Interprétation ?","Proposition argumentée sur son sens."]],"review":"J+2 : rappel sans notes. J+7 : appliquer à un autre texte. J+30 : reprendre les cartes fragiles.","dossier":"Consulter les références gratuites indiquées ; distinguer document primaire et commentaire. Les exemples du cours sont originaux.","diagram":["Notions essentielles",["Notion","Définition"],[["Oralité ?","Transmission par la parole et la performance."],["Fiction ?","Construction d’un monde ou d’événements imaginés."],["Canon ?","Ensemble d’œuvres privilégiées par des institutions ou traditions."],["Transcription ?","Fixation écrite d’une parole."]]]},{"id":"genres-litteraires","title":"Les genres et les formes littéraires du monde","goal":"Identifier des conventions de genre et expliquer leurs limites.","prerequisite":"Rappel facultatif : Aucun achat nécessaire. Lire les exemples originaux du cours.","sections":[["Genre","Une catégorie de textes définie par des conventions historiques, non une essence immuable."],["Récit","Une succession d’événements organisée par une voix narrative."],["Poésie","Le rythme, les images et la disposition peuvent structurer le sens ; la rime n’est pas obligatoire."],["Théâtre","Le texte dramatique peut être destiné à la représentation ; distinguer réplique et didascalie."],["Hybridité","Une épopée peut être versifiée et narrative. Un récit chanté associe plusieurs pratiques."],["Comparer","Les catégories européennes ne doivent pas effacer les conventions propres aux traditions étudiées. [1]"],["Exemples originaux","A : « La porte s’ouvrit ; Lina entra. » B : « Porte de pluie / silence du seuil ». C : « LINA. Ouvre ! (Elle frappe.) »"]],"activity":"Classer A, B et C et justifier chaque choix.","correction":"A : récit, événements successifs. B : poésie, disposition et image. C : théâtre, réplique et didascalie. Ces indices ne suffisent pas à classer toutes les œuvres.","quiz":["Une épopée versifiée est-elle nécessairement non narrative ?",["Oui","Non"],1,"Les catégories peuvent se recouvrir."],"seminar":"Comparer deux genres à partir de trois indices formels. Barème : indices 8, analyse 8, nuance 4.","sources":[["UNESCO","Traditions et expressions orales","s. d.","https://ich.unesco.org/fr/traditions-et-expressions-orales-00053","Ressource institutionnelle gratuite en français ; transmission orale."]],"flashcards":[["Genre ?","Convention historique de classement."],["Récit ?","Organisation d’événements."],["Didascalie ?","Indication scénique."],["Hybridité ?","Combinaison de conventions."],["Rime obligatoire ?","Non."],["Épopée narrative ?","Oui, elle peut aussi être versifiée."],["Réplique ?","Parole d’un personnage."],["Vers ?","Unité de disposition poétique."],["Prose ?","Écriture non organisée en vers."],["Convention ?","Attente partagée historiquement."],["Pourquoi comparer ?","Identifier ressemblances et différences."],["Genre fixe ?","Non, il évolue."]],"review":"J+2 : rappel sans notes. J+7 : appliquer à un autre texte. J+30 : reprendre les cartes fragiles.","dossier":"Consulter les références gratuites indiquées ; distinguer document primaire et commentaire. Les exemples du cours sont originaux.","diagram":["Notions essentielles",["Notion","Définition"],[["Genre ?","Convention historique de classement."],["Récit ?","Organisation d’événements."],["Didascalie ?","Indication scénique."],["Hybridité ?","Combinaison de conventions."]]]});
-litterature.splice(4,0,{"id":"commentaire-litteraire","title":"Interpréter un texte et construire un commentaire","goal":"Construire une thèse soutenue par des indices textuels.","prerequisite":"Rappel facultatif : Aucun achat nécessaire. Lire les exemples originaux du cours.","sections":[["Observation","Relever un mot, une répétition ou une structure avant de proposer un sens."],["Hypothèse","Formuler une lecture susceptible d’être discutée."],["Preuve","Citer précisément un passage et expliquer son rapport à la thèse."],["Analyse","Ne pas se contenter de nommer une figure ; expliquer son effet dans le contexte."],["Plan","Organiser les arguments selon une progression, non selon une liste de procédés."],["Limites","Une interprétation alternative peut être recevable si elle explique les indices."],["Exemple original","« La maison attendait. Chaque soir, la lampe restait éteinte. » La personnification et la répétition temporelle peuvent suggérer une absence."]],"activity":"Rédiger un paragraphe sur l’exemple.","correction":"La personnification « attendait » prête une attitude humaine à la maison. « Chaque soir » inscrit l’attente dans la durée. La lampe éteinte suggère une absence, sans prouver sa cause.","quiz":["Que faut-il après une citation ?",["Une explication","Une autre citation sans lien"],0,"La preuve doit être reliée à l’argument."],"seminar":"Commenter un passage librement accessible en 400 mots. Barème : thèse 4, preuves 6, analyse 6, organisation 4.","sources":[["Open University","Approaching prose fiction","s. d.","https://www.open.edu/openlearn/history-the-arts/literature/approaching-prose-fiction/","Cours universitaire gratuit en anglais ; lien à revérifier."]],"flashcards":[["Thèse ?","Proposition centrale défendue."],["Indice ?","Élément précis du texte."],["Citation ?","Reproduction exacte d’un passage."],["Analyse ?","Explication du fonctionnement et de l’effet."],["Personnification ?","Attribution de traits humains à une entité non humaine."],["Hypothèse ?","Interprétation à éprouver."],["Plan ?","Organisation progressive des arguments."],["Paraphrase ?","Reformulation du contenu."],["Contexte ?","Conditions de production ou réception."],["Contre-lecture ?","Interprétation alternative argumentée."],["Preuve suffisante ?","Elle doit soutenir la thèse."],["Intention certaine ?","Non, elle demande des preuves distinctes."]],"review":"J+2 : rappel sans notes. J+7 : appliquer à un autre texte. J+30 : reprendre les cartes fragiles.","dossier":"Consulter les références gratuites indiquées ; distinguer document primaire et commentaire. Les exemples du cours sont originaux.","diagram":["Notions essentielles",["Notion","Définition"],[["Thèse ?","Proposition centrale défendue."],["Indice ?","Élément précis du texte."],["Citation ?","Reproduction exacte d’un passage."],["Analyse ?","Explication du fonctionnement et de l’effet."]]]});
+litterature.unshift({"id":"intro-litterature","title":"Qu’est-ce que la littérature ?","goal":"Distinguer oralité, écriture, fiction et littérarité ; justifier une interprétation.","prerequisite":"Rappel facultatif : Aucun achat nécessaire. Lire les exemples originaux du cours.","sections":[["Introduction","Une histoire racontée devant un public peut être littéraire sans être écrite. La littérature n’est pas une catégorie universelle aux frontières fixes."],["Écriture et fiction","Un récit autobiographique peut relever de la littérature sans être fictif. Un manuel écrit n’est pas nécessairement littéraire. La forme, les usages et la réception comptent."],["Oralité","La performance associe voix, rythme, gestes et auditoire. La transmission peut comporter des variantes ; celles-ci ne sont pas automatiquement des erreurs. [1]"],["Du récit au texte","La transcription fixe une version et peut perdre des éléments sonores ou gestuels. Identifier le collecteur, le contexte et les droits culturels."],["Auteur et communauté","Une œuvre peut être attribuée à une personne, à plusieurs contributeurs ou à une tradition. Ne pas imposer la notion moderne d’auteur individuel à tous les corpus."],["Canon","Les institutions, traductions, écoles et éditeurs contribuent à sélectionner les œuvres transmises. Le canon évolue ; sa composition n’est pas une mesure absolue de qualité."],["Exemple original","Une voyageuse revient au village avec une graine. Elle la confie à un enfant. Au printemps, l’arbre fleurit. Raconté à voix haute, ce récit peut changer selon les réactions du public."],["Bilan","Distinguer observation, interprétation et contexte. La source institutionnelle décrit les traditions orales ; elle ne propose pas une définition exhaustive de la littérature."],["Atelier : de la performance à la transcription","Racontez deux fois le récit de la graine, en variant une pause et une adresse au public. Transcrivez ensuite les paroles. Comparez les éléments conservés et perdus : mots, rythme, intonation, réactions. La transcription est un document situé, non une reproduction intégrale de la performance."],["Définir sans exclure","Testez trois critères possibles de littérarité : fiction, travail de la langue et reconnaissance institutionnelle. Pour chacun, cherchez un contre-exemple. Un témoignage non fictif peut être littéraire ; un texte publicitaire peut travailler la langue. Les critères sont des outils de discussion, non des conditions universelles."]],"activity":"Réécrire l’exemple pour un enfant puis en trois vers. Comparer deux choix de forme.","correction":"1. Conserver le noyau narratif : voyageuse, graine, enfant, floraison.\n2. Pour le jeune auditoire, employer une question et une pause : « Tu sais ce qu’elle cachait ? Une graine ! »\n3. En trois vers : « Une graine au creux des mains / Un enfant attend demain / Le printemps ouvre ses branches. »\n4. Comparer l’adresse au public et la condensation poétique. Les vers ne reproduisent pas nécessairement les gestes ou la voix.\n5. Erreur à éviter : assimiler oralité à improvisation et poésie à rime obligatoire. D’autres versions sont recevables si les choix sont expliqués.","quiz":["Une œuvre littéraire doit-elle être écrite ?",["Oui","Non","Seulement si elle est fictive"],1,"Les traditions orales montrent que la création verbale ne dépend pas nécessairement de l’écriture."],"seminar":"En 400 à 600 mots, discuter la question : une œuvre existe-t-elle indépendamment de sa performance ? Barème : notions 5, exemples 5, argumentation 6, limites 4.","sources":[["UNESCO","Traditions et expressions orales","s. d.","https://ich.unesco.org/fr/traditions-et-expressions-orales-00053","Ressource institutionnelle gratuite en français ; transmission orale."]],"flashcards":[["Oralité ?","Transmission par la parole et la performance."],["Fiction ?","Construction d’un monde ou d’événements imaginés."],["Canon ?","Ensemble d’œuvres privilégiées par des institutions ou traditions."],["Transcription ?","Fixation écrite d’une parole."],["Une variante est-elle une erreur ?","Pas nécessairement."],["Auteur collectif ?","Création ou transmission impliquant plusieurs personnes."],["Performance ?","Actualisation d’un récit devant un public."],["Littérature et fiction sont-elles synonymes ?","Non."],["Pourquoi contextualiser ?","Pour comprendre les usages et limites du document."],["Droits culturels ?","Conditions de transmission propres à une communauté."],["Observation ?","Élément repérable dans le document."],["Interprétation ?","Proposition argumentée sur son sens."]],"review":"J+2 : rappel sans notes. J+7 : appliquer à un autre texte. J+30 : reprendre les cartes fragiles.","dossier":"Consulter les références gratuites indiquées ; distinguer document primaire et commentaire. Les exemples du cours sont originaux.","diagram":["Notions essentielles",["Notion","Définition"],[["Oralité ?","Transmission par la parole et la performance."],["Fiction ?","Construction d’un monde ou d’événements imaginés."],["Canon ?","Ensemble d’œuvres privilégiées par des institutions ou traditions."],["Transcription ?","Fixation écrite d’une parole."]]]},{"id":"genres-litteraires","title":"Les genres et les formes littéraires du monde","goal":"Identifier des conventions de genre et expliquer leurs limites.","prerequisite":"Rappel facultatif : Aucun achat nécessaire. Lire les exemples originaux du cours.","sections":[["Genre","Une catégorie de textes définie par des conventions historiques, non une essence immuable."],["Récit","Une succession d’événements organisée par une voix narrative."],["Poésie","Le rythme, les images et la disposition peuvent structurer le sens ; la rime n’est pas obligatoire."],["Théâtre","Le texte dramatique peut être destiné à la représentation ; distinguer réplique et didascalie."],["Hybridité","Une épopée peut être versifiée et narrative. Un récit chanté associe plusieurs pratiques."],["Comparer","Les catégories européennes ne doivent pas effacer les conventions propres aux traditions étudiées. [1]"],["Exemples originaux","A : « La porte s’ouvrit ; Lina entra. » B : « Porte de pluie / silence du seuil ». C : « LINA. Ouvre ! (Elle frappe.) »"],["Laboratoire : une scène, trois formes","Transformez l’entrée de Lina en récit, en poème puis en scène dialoguée. Conservez le même événement et comparez la distribution des informations, le rythme et la place du lecteur ou spectateur."],["Classer selon plusieurs axes","Distinguez le mode de transmission (oral ou écrit), la forme (vers ou prose), le mode de présentation (narration ou dialogue) et la fonction. Une épopée peut relever simultanément de plusieurs catégories. Ne déduisez pas une origine commune d’une simple ressemblance."]],"activity":"Classer A, B et C et justifier chaque choix.","correction":"1. A : relever les deux actions successives, ouverture et entrée ; elles soutiennent une lecture narrative.\n2. B : observer la disposition en vers et l’association porte/pluie ; elles favorisent une lecture poétique.\n3. C : distinguer la réplique de Lina et la didascalie entre parenthèses ; elles signalent une convention dramatique.\n4. Comparer les axes : forme, mode de présentation et fonction. Ils ne s’excluent pas.\n5. Erreur : croire que tout texte bref en vers est exclusivement poétique. Une autre classification argumentée peut être pertinente.","quiz":["Une épopée versifiée est-elle nécessairement non narrative ?",["Oui","Non"],1,"Les catégories peuvent se recouvrir."],"seminar":"Comparer deux genres à partir de trois indices formels. Barème : indices 8, analyse 8, nuance 4.","sources":[["UNESCO","Traditions et expressions orales","s. d.","https://ich.unesco.org/fr/traditions-et-expressions-orales-00053","Ressource institutionnelle gratuite en français ; transmission orale."]],"flashcards":[["Genre ?","Convention historique de classement."],["Récit ?","Organisation d’événements."],["Didascalie ?","Indication scénique."],["Hybridité ?","Combinaison de conventions."],["Rime obligatoire ?","Non."],["Épopée narrative ?","Oui, elle peut aussi être versifiée."],["Réplique ?","Parole d’un personnage."],["Vers ?","Unité de disposition poétique."],["Prose ?","Écriture non organisée en vers."],["Convention ?","Attente partagée historiquement."],["Pourquoi comparer ?","Identifier ressemblances et différences."],["Genre fixe ?","Non, il évolue."]],"review":"J+2 : rappel sans notes. J+7 : appliquer à un autre texte. J+30 : reprendre les cartes fragiles.","dossier":"Consulter les références gratuites indiquées ; distinguer document primaire et commentaire. Les exemples du cours sont originaux.","diagram":["Notions essentielles",["Notion","Définition"],[["Genre ?","Convention historique de classement."],["Récit ?","Organisation d’événements."],["Didascalie ?","Indication scénique."],["Hybridité ?","Combinaison de conventions."]]]});
+litterature.splice(4,0,{"id":"commentaire-litteraire","title":"Interpréter un texte et construire un commentaire","goal":"Construire une thèse soutenue par des indices textuels.","prerequisite":"Rappel facultatif : Aucun achat nécessaire. Lire les exemples originaux du cours.","sections":[["Observation","Relever un mot, une répétition ou une structure avant de proposer un sens."],["Hypothèse","Formuler une lecture susceptible d’être discutée."],["Preuve","Citer précisément un passage et expliquer son rapport à la thèse."],["Analyse","Ne pas se contenter de nommer une figure ; expliquer son effet dans le contexte."],["Plan","Organiser les arguments selon une progression, non selon une liste de procédés."],["Limites","Une interprétation alternative peut être recevable si elle explique les indices."],["Exemple original","« La maison attendait. Chaque soir, la lampe restait éteinte. » La personnification et la répétition temporelle peuvent suggérer une absence."],["Atelier guidé : construire un paragraphe","À partir de la maison qui attend, formulez une thèse limitée : le passage construit une impression d’attente prolongée. Citez attendait et chaque soir, expliquez la personnification puis la répétition temporelle. Terminez en distinguant l’impression produite de la cause de l’absence, qui demeure inconnue."],["Réviser une interprétation","Comparez deux hypothèses : absence d’une personne ou abandon durable du lieu. Cherchez ce que chacune explique et ce qu’aucune ne démontre. Réécrivez votre conclusion en conservant les indices solides et en signalant l’incertitude."]],"activity":"Rédiger un paragraphe sur l’exemple.","correction":"1. Formuler une thèse limitée : le passage construit une impression d’attente prolongée.\n2. Citer « attendait » : la personnification attribue une attitude humaine à la maison.\n3. Citer « Chaque soir » : la répétition temporelle inscrit l’attente dans la durée.\n4. Relier la lampe éteinte à une possible absence. Exemple de conclusion : le lieu semble suspendu à un retour, dont le texte ne précise ni la cause ni la possibilité.\n5. Erreur : affirmer un décès ou une intention de l’auteur sans indice. Une lecture de l’abandon est également recevable si elle distingue hypothèse et preuve.","quiz":["Que faut-il après une citation ?",["Une explication","Une autre citation sans lien"],0,"La preuve doit être reliée à l’argument."],"seminar":"Commenter un passage librement accessible en 400 mots. Barème : thèse 4, preuves 6, analyse 6, organisation 4.","sources":[["Open University","Approaching prose fiction","s. d.","https://www.open.edu/openlearn/history-the-arts/literature/approaching-prose-fiction/content-section-0","Cours universitaire gratuit en anglais, 20 heures ; accès vérifié le 1 décembre 2026. Documents tiers soumis à leurs propres droits."]],"flashcards":[["Thèse ?","Proposition centrale défendue."],["Indice ?","Élément précis du texte."],["Citation ?","Reproduction exacte d’un passage."],["Analyse ?","Explication du fonctionnement et de l’effet."],["Personnification ?","Attribution de traits humains à une entité non humaine."],["Hypothèse ?","Interprétation à éprouver."],["Plan ?","Organisation progressive des arguments."],["Paraphrase ?","Reformulation du contenu."],["Contexte ?","Conditions de production ou réception."],["Contre-lecture ?","Interprétation alternative argumentée."],["Preuve suffisante ?","Elle doit soutenir la thèse."],["Intention certaine ?","Non, elle demande des preuves distinctes."]],"review":"J+2 : rappel sans notes. J+7 : appliquer à un autre texte. J+30 : reprendre les cartes fragiles.","dossier":"Consulter les références gratuites indiquées ; distinguer document primaire et commentaire. Les exemples du cours sont originaux.","diagram":["Notions essentielles",["Notion","Définition"],[["Thèse ?","Proposition centrale défendue."],["Indice ?","Élément précis du texte."],["Citation ?","Reproduction exacte d’un passage."],["Analyse ?","Explication du fonctionnement et de l’effet."]]]});
 
 const japanLesson={
 id:"japon-heian",title:"Sei Shōnagon et Murasaki Shikibu : observer et raconter",goal:"Comparer le fragment et le récit long, distinguer autrice, narrateur et personnage.",prerequisite:"Genres littéraires ; aucun achat obligatoire.",
@@ -1471,8 +1475,10 @@ sections:[
 ["Document authentique","Le catalogue du Metropolitan Museum [1] présente des objets et illustrations liés à la réception du Genji. Une illustration postérieure ne constitue pas un témoignage direct sur la cour de Heian."],
 ["Traduction","Les titres, termes de cour et registres de politesse posent des problèmes de traduction. Identifier le traducteur et la date avant de comparer."],
 ["Exemples originaux","Fragment : Choses qui troublent le silence : une lettre sous la porte ; une branche contre la fenêtre. Récit : Elle entendit la branche, puis aperçut la lettre. Ces exemples inventés ne sont pas des citations des autrices."],
-["Limites","Le catalogue est accessible en anglais ; les traductions intégrales françaises restent facultatives tant que leur accès gratuit n’est pas confirmé."]
-],diagram:["Deux organisations",["Fragment","Récit"],[["Juxtaposition","Enchaînement"],["Sélection de détails","Évolution des situations"]]],dossier:"Consulter le catalogue [1] et identifier la date d’un objet illustrant le Genji ; distinguer œuvre et réception.",activity:"Comparer les deux exemples originaux : relever deux détails communs et expliquer leur organisation.",correction:"La lettre et la branche apparaissent dans les deux textes. La liste les rapproche par thème ; le récit les ordonne dans le temps et les rapporte à un personnage.",quiz:["Une illustration tardive du Genji prouve-t-elle directement les usages de Heian ?",["Oui","Non"],1,"Elle renseigne d’abord sur la réception de l’œuvre et son propre contexte."],seminar:"Comparer les formes fragmentaire et narrative en 400 mots. Barème : indices 8, analyse 8, limites 4.",review:"J+2 : distinguer fragment et récit ; J+7 : comparer deux passages ; J+30 : revoir les cartes fragiles.",sources:[["Metropolitan Museum of Art","The Tale of Genji: A Japanese Classic Illuminated","2019","https://www.metmuseum.org/met-publications/the-tale-of-genji-a-japanese-classic-illuminated","Catalogue scientifique ; accès à vérifier avant validation définitive.","anglais"]],flashcards:[["Heian ?","Période de l’histoire japonaise, 794–1185 selon la périodisation usuelle."],["Notes de chevet ?","Œuvre de Sei Shōnagon."],["Dit du Genji ?","Œuvre attribuée à Murasaki Shikibu."],["Fragment ?","Unité relativement autonome."],["Juxtaposition ?","Rapprochement sans lien causal nécessaire."],["Récit long ?","Organisation d’événements dans la durée."],["Narrateur ?","Instance qui raconte."],["Autrice ?","Personne historique qui compose l’œuvre."],["Réception ?","Usages et interprétations ultérieurs."],["Illustration tardive ?","Document sur la réception, pas preuve directe du contexte initial."],["Traduction ?","Interprétation linguistique située."],["Corpus aristocratique ?","Ne représente pas toute la société."]]};
+["Limites","Le catalogue est accessible en anglais ; les traductions intégrales françaises restent facultatives tant que leur accès gratuit n’est pas confirmé."],
+["Laboratoire : fragment et continuité","Dans les exemples inventés, inversez l’ordre des deux éléments de la liste, puis celui des deux événements du récit. Examinez ce qui change : rapprochement thématique, succession temporelle ou accès aux perceptions du personnage. Ce test ne définit pas toutes les formes fragmentaires."],
+["Lire une traduction avec prudence","Pour comparer deux traductions autorisées d’un même passage, notez l’édition, le traducteur et la date. Relevez une différence de registre ou de segmentation. Sans compétence suffisante en japonais classique, formulez une observation sur les traductions plutôt qu’un verdict sur leur fidélité."]
+],diagram:["Deux organisations",["Fragment","Récit"],[["Juxtaposition","Enchaînement"],["Sélection de détails","Évolution des situations"]]],dossier:"Lire les extraits des Notes de chevet [2] et le dossier Genji [3]. Identifier les passages primaires et les commentaires. En complément, consulter le catalogue [1] et dater un objet illustrant le Genji.",activity:"Comparer les deux exemples originaux : relever deux détails communs et expliquer leur organisation.",correction:"1. Identifier les deux exemples comme des créations pédagogiques, non des citations des autrices.\n2. Relever les motifs communs : lettre et branche.\n3. Dans le fragment, leur rapprochement est thématique ; dans le récit, leur succession est liée aux perceptions d’un personnage.\n4. Inverser les éléments : la liste peut garder sa cohérence, tandis que le récit modifie la succession des perceptions. L’ordre d’une liste peut néanmoins avoir un effet.\n5. Erreur : généraliser à toutes les listes ou à toute la littérature japonaise. Pour une analyse historique, revenir aux textes authentiques et identifier la traduction.",quiz:["Une illustration tardive du Genji prouve-t-elle directement les usages de Heian ?",["Oui","Non"],1,"Elle renseigne d’abord sur la réception de l’œuvre et son propre contexte."],seminar:"Comparer les formes fragmentaire et narrative en 400 mots. Barème : indices 8, analyse 8, limites 4.",review:"J+2 : distinguer fragment et récit ; J+7 : comparer deux passages ; J+30 : revoir les cartes fragiles.",sources:[["Metropolitan Museum of Art","The Tale of Genji: A Japanese Classic Illuminated","2019","https://www.metmuseum.org/met-publications/the-tale-of-genji-a-japanese-classic-illuminated","Catalogue scientifique ; accès à vérifier avant validation définitive.","anglais"],["Columbia University, Asia for Educators","Excerpts from The Pillow Book of Sei Shônagon","s. d.","https://afe.easia.columbia.edu/special/japan_600ce_pillowbook.htm","Extraits en anglais consultables gratuitement ; lien seulement, droits de traduction à contrôler."],["Columbia University, Asia for Educators","The Tale of Genji","s. d.","https://afe.easia.columbia.edu/special/japan_600ce_genji.htm","Introduction et analyse du chapitre Yūgao ; lien externe."]],flashcards:[["Heian ?","Période de l’histoire japonaise, 794–1185 selon la périodisation usuelle."],["Notes de chevet ?","Œuvre de Sei Shōnagon."],["Dit du Genji ?","Œuvre attribuée à Murasaki Shikibu."],["Fragment ?","Unité relativement autonome."],["Juxtaposition ?","Rapprochement sans lien causal nécessaire."],["Récit long ?","Organisation d’événements dans la durée."],["Narrateur ?","Instance qui raconte."],["Autrice ?","Personne historique qui compose l’œuvre."],["Réception ?","Usages et interprétations ultérieurs."],["Illustration tardive ?","Document sur la réception, pas preuve directe du contexte initial."],["Traduction ?","Interprétation linguistique située."],["Corpus aristocratique ?","Ne représente pas toute la société."]]};
 litterature.splice(4,0,japanLesson);
 const od=litterature.find(l=>l.id==="odyssee");
 od.sections.push(["Épopée et oralité","L’épopée homérique relève d’une tradition poétique dont la composition et la transmission sont discutées. Le texte conservé ne permet pas de reconstituer exactement chaque performance ancienne."],["Chronologie","L’ordre du récit diffère de celui des événements : le récit rétrospectif est une analepse."]);
@@ -1580,4 +1586,205 @@ for (const lesson of litterature) {
   lesson.flashcards ||= [];
   lesson.flashcards.push(...guide.terms.map(([term,definition])=>['Que signifie « '+term.toLowerCase()+' » ?',definition]));
   lesson.revision = (lesson.revision ?? 1) + 1;
+}
+
+// Révision adaptative du cycle I : conserver les cartes et identifiants existants.
+const literatureCycleOneRevision = [
+  [
+    "intro-litterature",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Un conte transcrit perd ses pauses et les réponses du public. Que peut-on encore étudier ?",
+        "answer": "Les mots et leur organisation restent étudiables ; les pauses et interactions ne peuvent être reconstruites avec certitude. Identifier le contexte de collecte et distinguer texte et performance.",
+        "notionIds": [
+          "Oralité et transcription"
+        ],
+        "difficulty": "application",
+        "remediation": "Du récit au texte"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Pourquoi la fiction ne suffit-elle pas à définir la littérature ?",
+        "answer": "Un témoignage non fictif peut être littéraire ; inversement un exemple fictif dans un manuel ne constitue pas nécessairement une œuvre littéraire. Les usages, la forme et la réception comptent.",
+        "notionIds": [
+          "Oralité et transcription"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Du récit au texte"
+      }
+    ]
+  ],
+  [
+    "genres-litteraires",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Un récit chanté en vers raconte une bataille. Pourquoi plusieurs classements sont-ils possibles ?",
+        "answer": "Il est narratif par son organisation événementielle, poétique par sa forme versifiée et oral par son mode de transmission. Ces axes ne s’excluent pas.",
+        "notionIds": [
+          "Hybridité"
+        ],
+        "difficulty": "application",
+        "remediation": "Classer selon plusieurs axes"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Deux traditions utilisent des récits animaliers. Cela démontre-t-il une filiation ?",
+        "answer": "Non. Une ressemblance formelle motive une comparaison, mais une filiation exige des indices historiques de transmission.",
+        "notionIds": [
+          "Hybridité"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Classer selon plusieurs axes"
+      }
+    ]
+  ],
+  [
+    "odyssee",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Ulysse raconte aux Phéaciens un épisode passé. Distinguez deux moments et deux positions du personnage.",
+        "answer": "Le moment vécu précède le moment raconté. Ulysse acteur ignore encore certaines conséquences ; Ulysse narrateur connaît la suite. Cette différence ne démontre pas à elle seule un mensonge.",
+        "notionIds": [
+          "Niveaux narratifs"
+        ],
+        "difficulty": "application",
+        "remediation": "Atelier : chronologie et ordre du récit"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Que perd une réécriture limitée au voisin du Cyclope ?",
+        "answer": "Elle ne donne pas directement accès au stratagème intérieur à la grotte. Si le public ignore aussi le faux nom, l’écart de savoir qui produit l’ironie disparaît.",
+        "notionIds": [
+          "Niveaux narratifs"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Atelier : chronologie et ordre du récit"
+      }
+    ]
+  ],
+  [
+    "fable",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Que changerait le déplacement de la morale à la fin de la fable ?",
+        "answer": "La morale initiale oriente l’attente ; placée à la fin, elle pourrait fonctionner comme généralisation rétrospective. Comparer les effets sans prétendre connaître avec certitude la réaction de tous les lecteurs.",
+        "notionIds": [
+          "Forme et argumentation"
+        ],
+        "difficulty": "application",
+        "remediation": "Comparer sans confondre"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Pourquoi une réfutation exacte ne sauve-t-elle pas l’Agneau ?",
+        "answer": "Le Loup contrôle les accusations et l’issue. Il déplace les griefs plutôt que d’accepter la réfutation ; le pouvoir de décider est distinct de la validité argumentative.",
+        "notionIds": [
+          "Forme et argumentation"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Comparer sans confondre"
+      }
+    ]
+  ],
+  [
+    "japon-heian",
+    [
+      {
+        "kind": "recall",
+        "prompt": "Inversez deux éléments d’une liste puis deux perceptions dans un récit. Quels effets comparer ?",
+        "answer": "Dans la liste, le rapprochement thématique peut subsister mais l’accent changer. Dans le récit, la succession des perceptions peut modifier l’attente. Ce contraste n’est pas une règle universelle.",
+        "notionIds": [
+          "Fragment et récit"
+        ],
+        "difficulty": "application",
+        "remediation": "Laboratoire : fragment et continuité"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Une illustration du Genji réalisée plusieurs siècles après le texte documente-t-elle directement Heian ?",
+        "answer": "Elle documente d’abord la réception et les conventions de son époque. Pour en tirer une information sur Heian, il faut la confronter à des sources contemporaines.",
+        "notionIds": [
+          "Fragment et récit"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Laboratoire : fragment et continuité"
+      }
+    ]
+  ],
+  [
+    "commentaire-litteraire",
+    [
+      {
+        "kind": "recall",
+        "prompt": "La maison attendait. Chaque soir, la lampe restait éteinte. Construisez une interprétation limitée.",
+        "answer": "La personnification et la répétition temporelle suggèrent une attente prolongée. La lampe éteinte peut évoquer une absence ; sa cause n’est pas établie.",
+        "notionIds": [
+          "Preuve et interprétation"
+        ],
+        "difficulty": "application",
+        "remediation": "Atelier guidé : construire un paragraphe"
+      },
+      {
+        "kind": "recall",
+        "prompt": "Pourquoi nommer une personnification ne suffit-il pas à commenter ?",
+        "answer": "Il faut expliquer comment l’attribution d’une attitude humaine à la maison contribue à l’impression d’attente, puis relier cet effet à la thèse et signaler ses limites.",
+        "notionIds": [
+          "Preuve et interprétation"
+        ],
+        "difficulty": "analysis",
+        "remediation": "Atelier guidé : construire un paragraphe"
+      }
+    ]
+  ]
+];
+for(const [id,questions] of literatureCycleOneRevision){
+ const lesson=litterature.find(l=>l.id===id);
+ if(lesson)lesson.revisionQuestions=[...(lesson.revisionQuestions||[]),...questions];
+}
+
+const literatureCycleOneEditorial = [
+  [
+    "intro-litterature",
+    "Oralité : transmission par la parole et la performance. Transcription : fixation écrite d’une parole. Réception : appropriation d’une œuvre par ses publics.",
+    "Distinguer œuvre, version et performance. Comparer un récit transmis oralement et sa transcription ; montrer ce qui demeure et ce qui varie. Examiner l’objection selon laquelle une œuvre écrite existe sans lecture publique. Conclure en distinguant les traditions plutôt qu’en imposant une définition universelle."
+  ],
+  [
+    "genres-litteraires",
+    "Genre : catégorie historique de textes. Mode narratif : présentation d’événements. Hybridité : coexistence de conventions différentes.",
+    "Choisir deux textes identifiés. Relever trois indices précis (voix, disposition, dialogue, par exemple), expliquer leurs fonctions et comparer les catégories. Signaler les recouvrements et les limites culturelles du classement."
+  ],
+  [
+    "odyssee",
+    "Récit enchâssé : récit inséré dans un autre. Focalisation : restriction de l’information narrative. Ironie dramatique : écart de savoir entre public et personnage.",
+    "Situer le récit devant les Phéaciens et l’épisode du Cyclope. Comparer la ruse du faux nom et la révélation ultérieure du nom : elles permettent de discuter prudence et désir de reconnaissance. Distinguer Ulysse acteur et narrateur. Une mise en scène de soi ne prouve pas nécessairement un mensonge."
+  ],
+  [
+    "fable",
+    "Apologue : récit bref à portée argumentative. Morale : proposition générale orientant la lecture. Réfutation : contestation argumentée d’une affirmation.",
+    "Comparer la morale initiale et une disposition hypothétique finale. Analyser les accusations, les réfutations et le dénouement ; expliquer comment la morale initiale prépare la lecture du rapport de force. Une morale finale pourrait produire un effet rétrospectif. Justifier toute observation rythmique par le texte."
+  ],
+  [
+    "japon-heian",
+    "Fragment : unité textuelle relativement autonome. Juxtaposition : rapprochement sans lien explicite de succession. Narration : organisation d’événements par un récit.",
+    "Identifier les éditions et traducteurs de deux passages authentiques. Comparer les détails, leur organisation et les effets de succession ou de juxtaposition. Distinguer observations sur les traductions et conclusions sur les originaux. Ne pas généraliser à toutes les œuvres japonaises."
+  ],
+  [
+    "commentaire-litteraire",
+    "Problématique : question directrice de l’analyse. Indice : élément textuel soutenant une hypothèse. Interprétation : proposition de sens argumentée.",
+    "Identifier le passage et son édition. Formuler une problématique précise, puis deux axes soutenus chacun par des citations courtes. Expliquer le lien entre procédé, effet et thèse. Examiner une lecture concurrente et conclure sans attribuer au texte ce qu’il ne permet pas d’établir."
+  ]
+];
+for(const [id,glossary,seminarCorrection] of literatureCycleOneEditorial){
+ const lesson=litterature.find(l=>l.id===id);
+ if(lesson){lesson.sections.push(['Glossaire complémentaire',glossary]);lesson.seminarCorrection=seminarCorrection;}
+}
+
+const literatureNarratologySources=[["John Pier","Narrative Levels","2016 (révision)","https://www-archiv.fdm.uni-hamburg.de/lhn/node/32.html","Handbook universitaire, anglais, consultation gratuite vérifiée ; distinguer voix et niveau narratif. Lien externe uniquement."],["Burkhard Niederhoff","Focalization","2013 (révision)","https://www-archiv.fdm.uni-hamburg.de/lhn/node/18.html","Handbook universitaire, anglais, consultation gratuite vérifiée ; distribution de l’information. Lien externe uniquement."]];
+for(const id of ['odyssee','commentaire-litteraire']){
+ const lesson=litterature.find(l=>l.id===id);
+ if(lesson){lesson.sources.push(...literatureNarratologySources);lesson.sections.push(['Lecture universitaire guidée','Lire John Pier sur les niveaux narratifs et Burkhard Niederhoff sur la focalisation (bibliographie). Distinguer celui qui raconte, le niveau auquel il raconte et les informations auxquelles le lecteur accède. Appliquer ces distinctions au texte étudié ; les catégories théoriques sont des outils d’analyse, non des preuves d’intention de l’auteur.']);}
 }

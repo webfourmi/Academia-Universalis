@@ -221,3 +221,26 @@ for(const id of ['introduction-philosophie','socrate','confucius','conditions','
 }
 assert.equal(vm.runInContext('philosophyExperiment',philoContext)({id:'unknown'}),'');
 assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="philosophie-cycle1-examen"&&p.rubric.length===4)',examContext));
+
+ // Littérature I : conservation des identifiants, ressources et rendu.
+ const litIds=['intro-litterature','genres-litteraires','odyssee','fable','japon-heian','commentaire-litteraire'];
+ const litLessons=vm.runInContext('litterature',sandbox);
+ assert.deepEqual(Array.from(litLessons.slice(0,6),l=>l.id),litIds);
+ const litContext=vm.createContext({e:x=>String(x??'')});
+ vm.runInContext(philoSource.slice(philoSource.indexOf('function literatureExperiment('),philoSource.indexOf('function cycleOneVisual(')),litContext);
+ const tutorSource=fs.readFileSync('audit-tools.js','utf8');
+ const tutorContext=vm.createContext({});
+ vm.runInContext(tutorSource.slice(tutorSource.indexOf('const literatureTutorAnswers ='),tutorSource.indexOf('function localTutorAnswers(')),tutorContext);
+ const roles=['Professeur','Socrate','Examinateur','Directeur de mémoire','Correcteur','Chercheur','Contradicteur','Mentor'];
+ const bank=require('../question-bank.js').build([{key:'litterature',lessons:litLessons}],l=>l.flashcards||[]);
+ for(const id of litIds){
+  const lesson=litLessons.find(l=>l.id===id);
+  assert.ok(lesson.correction&&lesson.seminarCorrection&&lesson.sources.length);
+  assert.ok(lesson.sections.some(s=>s[0]==='Glossaire complémentaire'));
+  assert.ok(bank.filter(q=>q.lessonId===id&&['application','analysis'].includes(q.difficulty)).length>=2);
+  const html=vm.runInContext('literatureExperiment',litContext)({id});
+  assert.ok(html.includes('data-literature-note="hypothese"')&&html.includes('data-literature-note="revision"'));
+  for(const role of roles)assert.ok(vm.runInContext('literatureTutorAnswers',tutorContext)[id][role].length);
+ }
+ assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="litterature-cycle1-examen"&&p.rubric.length===4)',examContext));
+ console.log('Littérature I : six leçons, douze questions, 48 ressources leçon-rôle et examen contrôlés');
