@@ -33,6 +33,13 @@ const LearningMastery = (() => {
     }
     return [...groups.values()].map(({questions,...group})=>({...group,...summarize(questions,states,today)}));
   }
-  return Object.freeze({summarize,report,notions});
+  function recurring(bank,states){
+    return bank.filter(q=>!q.id.startsWith('personal:')).map(q=>{
+      const history=states[q.id]?.history||[];
+      const days=new Set(history.filter(h=>h.rating==='again'||h.rating==='hard').map(h=>h.date));
+      return {id:q.id,courseKey:q.courseKey,prompt:q.prompt,notionIds:q.notionIds||[],remediation:q.remediation||'',difficultyDays:days.size,lastRating:history[history.length-1]?.rating};
+    }).filter(q=>q.difficultyDays>=2&&['again','hard'].includes(q.lastRating)).sort((a,b)=>b.difficultyDays-a.difficultyDays);
+  }
+  return Object.freeze({summarize,report,notions,recurring});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=LearningMastery;
