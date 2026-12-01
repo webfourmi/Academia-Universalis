@@ -351,6 +351,19 @@ function appendPassageNotebook(){
     for(const range of mark.ranges||[]){const quote=document.createElement('blockquote');const highlight=document.createElement('mark');highlight.textContent=range.text;quote.append(highlight);card.append(quote);}
     if(mark.highlight){const p=document.createElement('p');p.textContent='Passage entier surligné';card.append(p);}
     if(target){const link=document.createElement('button');link.type='button';link.textContent='Revenir au passage annoté / modifier';link.onclick=()=>{showLesson(target.course,target.index,{fromNote:key});jumpToStudySection('lesson-section-'+section);};card.append(link);}
+    if(target&&lesson){
+      const excerpts=(mark.ranges||[]).map(r=>r.text).filter(t=>typeof t==='string'&&t.trim());
+      if(mark.highlight&&typeof lesson.sections[section]?.[1]==='string')excerpts.push(lesson.sections[section][1]);
+      for(const excerpt of [...new Set(excerpts)]){
+        const create=document.createElement('button');create.type='button';create.textContent='Créer une carte depuis ce surlignage';card.append(create);
+        create.onclick=()=>{
+          if(create.disabled)return;
+          const question=prompt('Formule une question sur ce passage');if(!question?.trim())return;
+          const answer=prompt('Réponse à mémoriser (modifiable)',excerpt);if(!answer?.trim())return;
+          try{const cards=ActiveNotebook.create(S.activeCards||[],{courseKey:target.course.key,lessonId:lesson.id,sourceNote:key,prompt:question,answer},crypto.randomUUID(),localStudyDate());if(auditSave({activeCards:cards})){create.textContent='Carte enregistrée';create.disabled=true;}}catch(err){alert(err.message);}
+        };
+      }
+    }
     const edit=document.createElement('button');edit.type='button';edit.textContent='Modifier ici';card.append(edit);
     edit.onclick=()=>{
       if(card.querySelector('.annotation-editor'))return;
