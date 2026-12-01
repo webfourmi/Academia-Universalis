@@ -511,6 +511,28 @@ function bindHistoryBridges(view){
  view.querySelectorAll('[data-bridge-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.bridgeCourse,button.dataset.bridgeId));
 }
 
+function philosophyExperiment(lesson){
+ const scenarios=lesson.id==='conditions'?[
+ ['Alimentation inactive, interrupteur ouvert','Lampe éteinte : aucune condition nécessaire satisfaite.'],
+ ['Alimentation active, interrupteur ouvert','Lampe éteinte : alimentation seule insuffisante.'],
+ ['Alimentation inactive, interrupteur fermé','Lampe éteinte : interrupteur seul insuffisant.'],
+ ['Alimentation active, interrupteur fermé','Lampe allumée : les deux conditions réunies sont suffisantes dans ce modèle.']
+ ]:lesson.id==='aristote-raisonnement'?[
+ ['A = {1}, B = {2}, C = {1, 2}','A et B sont inclus dans C mais A ne l’est pas dans B : contre-modèle.'],
+ ['A = {1}, B = {1, 2}, C = {1, 2, 3}','A est inclus dans B et B dans C ; A est inclus dans C.'],
+ ['A = {1}, B = {1}, C = {1, 2}','Les deux prémisses et la conclusion peuvent être vraies sans que la forme générale soit valide.']
+ ]:null;
+ if(!scenarios)return '';
+ const id='philosophy-experiment-'+lesson.id;
+ return '<section class="card"><h3>Expérimentation</h3><p>'+ (lesson.id==='conditions'?'Modèle idéalisé : la lampe fonctionne exactement si alimentation et interrupteur sont actifs.':'Testez la forme : A et B inclus dans C impliquent-ils A inclus dans B ?')+'</p><label for="'+id+'">Choisissez une configuration et prédisez le résultat.</label><select id="'+id+'" data-philosophy-experiment><option value="">Choisir…</option>'+scenarios.map(([label],i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+'</select><button type="button" data-philosophy-reveal>Vérifier ma prédiction</button><p role="status" aria-live="polite" data-philosophy-result></p><script type="application/json" data-philosophy-data>'+JSON.stringify(scenarios).replace(/</g,'\\u003c')+'</script></section>';
+}
+function bindPhilosophyExperiments(root){
+ root.querySelectorAll('[data-philosophy-reveal]').forEach(button=>{
+ const section=button.closest('section'), select=section.querySelector('[data-philosophy-experiment]'), result=section.querySelector('[data-philosophy-result]'), data=JSON.parse(section.querySelector('[data-philosophy-data]').textContent);
+ select.addEventListener('change',()=>{result.textContent='';});
+ button.addEventListener('click',()=>{result.textContent=select.value===''?'Choisissez une configuration.':data[Number(select.value)][1];});
+ });
+}
 function philosophyLab(lesson){
  const items={"introduction-philosophie":["Une bibliothèque est fréquentée par 80 % des étudiants. Doit-elle supprimer les services destinés aux autres ?","Oui, la statistique suffit.","Non, il faut aussi justifier le principe normatif.","Une fréquence ne détermine pas à elle seule ce qui est juste."],"socrate":["Une personne affirme que toute règle juste doit être suivie, puis accepte une exception à une règle qu’elle juge juste. Que faire ?","Examiner la compatibilité des deux engagements.","Conclure que toute règle est injuste.","La tension invite à préciser les engagements, non à rejeter toutes les règles."],"confucius":["Une étudiante connaît une règle mais ne sait pas l’appliquer à un cas inédit.","Réciter encore la règle.","Comparer les cas et justifier une adaptation.","L’étude nourrit la réflexion et la réflexion éprouve l’application."],"conditions":["Dans un modèle où une lampe fonctionne exactement si alimentation et interrupteur sont actifs, l’alimentation seule est-elle suffisante ?","Non, les deux conditions sont requises.","Oui, elle garantit le fonctionnement.","Chaque condition est nécessaire ; leur conjonction est suffisante dans ce modèle moderne."],"aristote-raisonnement":["Tous les chats sont des animaux ; tous les mammifères sont des animaux ; donc tous les chats sont des mammifères. La forme est-elle valide ?","Oui, la conclusion est vraie.","Non, une catégorie commune ne garantit pas l’inclusion.","Une conclusion vraie ne garantit pas la validité. Deux sous-ensembles peuvent être disjoints."],"doute-argumentation":["Trois étudiants réussissent après un changement de méthode. Que peut-on conclure ?","La méthode mérite d’être étudiée parmi d’autres explications.","La méthode garantit toute réussite.","La succession temporelle et trois cas ne démontrent pas un effet causal universel."]};
  const answers={"introduction-philosophie":1,"socrate":0,"confucius":1,"conditions":0,"aristote-raisonnement":1,"doute-argumentation":0};
@@ -573,7 +595,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
       ${cycleOneVisual(lesson)}
-      ${key==='philosophie'?philosophyLab(lesson):''}
+      ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
       ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
@@ -628,6 +650,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}
       ${index < lessons.length - 1 ? '<button id="history-next">Leçon suivante</button>' : ''}
     </nav>`;
+  bindPhilosophyExperiments(v);
   v.querySelectorAll('[data-jump]').forEach(button=>{
     button.onclick=()=>jumpToStudySection(button.dataset.jump);
   });
