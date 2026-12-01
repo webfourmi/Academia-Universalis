@@ -644,7 +644,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       </form>
       ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}</details>
-      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}` : ''}
+      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${lesson.seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(lesson.seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
       ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
