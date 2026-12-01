@@ -700,6 +700,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
   if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
+  if(course.key==='logique')bindLogicLab(v,lesson);
   const exercise=v.querySelector('#written-exercise');
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
@@ -1263,4 +1264,32 @@ function bindPsychologyLab(v,lesson){
  root.querySelector('[data-compare]').onclick=()=>{root.querySelector('[data-feedback]').textContent=select.value===''?'Choisissez une démarche.':(select.value==='1'?'Démarche pertinente. ':'À revoir. ')+s[4];};
  root.querySelectorAll('textarea').forEach(input=>{const key='psychologie:'+lesson.id+':laboratoire-'+input.dataset.psychologyNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
  v.querySelector('#lesson-reading')?.append(root);
+}
+
+function bindLogicLab(view, lesson) {
+  if (lesson.id !== 'validite') return;
+  const panel = document.createElement('section');
+  panel.className = 'card';
+  panel.innerHTML = `<h3 id="lesson-logic-lab" tabindex="-1" class="au-activity-heading au-lab-heading">Laboratoire · Tester un contre-modèle</h3>
+    <p>L’implication P → Q est la première prémisse. Choisissez la seconde prémisse et la conclusion, puis faites varier P et Q.</p>
+    <label>Raisonnement <select><option value="modus">P, donc Q</option><option value="consequent">Q, donc P</option></select></label>
+    <fieldset><legend>Valeurs de vérité</legend><label><input type="checkbox" name="p"> P est vrai</label>
+    <label><input type="checkbox" name="q"> Q est vrai</label></fieldset>
+    <button type="button">Vérifier cette ligne</button><p role="status"></p>
+    <p>Pour tester la validité, examinez les quatre lignes. Une seule ligne avec toutes les prémisses vraies et une conclusion fausse suffit à réfuter le raisonnement.</p>`;
+  const value = name => panel.querySelector('[name="'+name+'"]').checked;
+  const label = truth => truth ? 'vrai' : 'faux';
+  panel.querySelector('button').onclick = () => {
+    const p = value('p');
+    const q = value('q');
+    const implication = !p || q;
+    const modus = panel.querySelector('select').value === 'modus';
+    const premise = modus ? p : q;
+    const conclusion = modus ? q : p;
+    const countermodel = implication && premise && !conclusion;
+    panel.querySelector('[role=status]').textContent = 'P → Q : '+label(implication)
+      +' ; deuxième prémisse : '+label(premise)+' ; conclusion : '+label(conclusion)
+      +'. '+(countermodel ? 'Cette ligne est un contre-modèle.' : 'Cette ligne ne fournit pas de contre-modèle.');
+  };
+  view.querySelector('#lesson-reading')?.append(panel);
 }
