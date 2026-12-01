@@ -1,0 +1,14 @@
+# Audit documentaire — Philosophie I
+
+Contrôle du 1 décembre 2026. Vérification partielle, pas de validation scientifique indépendante.
+
+| Source consultée | Résultat |
+|---|---|
+| https://plato.stanford.edu/entries/socrates/ | Révision 26 mai 2022 ; introduction et problème socratique : distinction des témoignages et du personnage historique confirmée. |
+| https://plato.stanford.edu/archives/spr2017/entries/confucius/ | Archive printemps 2017, révision 23 mars 2013 ; transmission des Entretiens par disciples et successeurs confirmée. |
+| https://plato.stanford.edu/entries/buddha/ | Révision 6 mars 2023 ; introduction et section 1 : finalité de libération de la souffrance, contexte et prudence historique confirmés. |
+| https://classics.mit.edu/Aristotle/posterior.1.i.html | Traduction G. R. G. Mure, livre I chapitre 2 lu : prémisses vraies, premières, immédiates, antérieures et explicatives. |
+| https://openstax.org/books/introduction-philosophy/pages/5-3-arguments | Section 5.3 accessible : analyse des prémisses, distinction vérité/logique. |
+| https://suttacentral.net/sn12.15/en/sujato?lang=en | Interface exigeant JavaScript ; texte non relu, contrôle à poursuivre. |
+
+À contrôler encore : introduction et Oruka, Apologie 37e–38a, Euthyphron 9e–11b, Entretiens 2.15 dans plusieurs traductions, SN 12.15 dans une édition accessible, notice Aristotle’s Logic, OpenStax sur les sophismes et références de l’ensemble des six leçons. Ne pas considérer les dates de consultation héritées comme garanties de ce contrôle. Exemples et analogies modernes restent distincts des textes primaires.
