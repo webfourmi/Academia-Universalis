@@ -201,3 +201,10 @@ assert.deepEqual(listCampusActivities(sampleHistory,'Observatoire'),[]);
 console.log('Classement et actualisation des activités du campus vérifiés');
 
 require('./adaptive.cjs');
+
+// Contrôles sur les données réelles du cycle I et la validation des notes.
+assert.ok(vm.runInContext('civilisations.slice(0,6).every(l=>l.activity&&l.correction&&l.seminar&&l.sources.length)',sandbox));
+const examContext=vm.createContext({});
+vm.runInContext(fs.readFileSync('syntheses.js','utf8'),examContext);
+for(const [raw,expected] of [['0',0],['20',20],['12,5',12.5],['12.5',12.5],['21',undefined],['-1',undefined],['',undefined],['abc',undefined]]) assert.equal(vm.runInContext('examGrade',examContext)(raw),expected);
+assert.ok(vm.runInContext('writtenProjects.some(p=>p.id==="histoire-cycle1-examen"&&p.rubric.length===4)',examContext));
