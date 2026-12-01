@@ -23,7 +23,9 @@ function assessmentOptions() {
     const readingTarget = key === 'histoire' ? 'lesson-section-5' : key === 'antiquite' ? 'lesson-section-1' : null;
     return {course, lesson: course.lessons[index], index, quiz, readingTarget};
   });
-  return [...assessments, {key:'synthese',title:'Bilan transversal de l’Année 1',items}];
+  const cycleCourse=catalog.find(c=>c.key==='histoire');
+  const cycleItems=[["evolution-humaine","Deux lignées sont attestées à la même époque. Que démontre ce recouvrement ?",["Une filiation directe","Une coexistence chronologique","Un métissage certain"],1,"Le recouvrement temporel ne suffit pas à établir une rencontre ou un échange génétique."],["migrations-humaines","Convertir 0,065 Ma en ka.",["6,5 ka","65 ka","650 ka"],1,"1 Ma = 1000 ka ; 0,065 × 1000 = 65 ka."],["mobilites","Données fictives : 9 dents sur 15 indiquent une chasse automnale. Quelle proportion ?",["60 %","40 %","9 %"],0,"9 ÷ 15 × 100 = 60 %. Le dénominateur est le nombre de dents, non celui des animaux."],["neolithiques","Une proportion passe de 20 à 30 %. Quelle hausse relative ?",["10 %","50 %","150 %"],1,"30 − 20 = 10 points ; 10 ÷ 20 × 100 = 50 %."],["villages-neolithiques","Un monument collectif suffit-il à prouver un État ?",["Oui","Non","Seulement s’il est ancien"],1,"La coordination du travail ne démontre pas à elle seule une autorité centralisée."],["methodes-archeologiques","Une fosse recoupe un sol intact. Quel événement est plus récent ?",["La formation du sol","Le creusement de la fosse","Impossible à ordonner"],1,"Le creusement est postérieur au dépôt qu’il recoupe."]].map(([id,...quiz])=>{const index=cycleCourse.lessons.findIndex(l=>l.id===id);return {course:cycleCourse,lesson:cycleCourse.lessons[index],index,quiz};});
+  return [...assessments, {key:'histoire-cycle1-diagnostic',title:'Histoire · Cycle I · Diagnostic de connaissances',items:cycleItems}, {key:'synthese',title:'Bilan transversal de l’Année 1',items}];
 }
 
 function assessmentSection(options) {

@@ -511,6 +511,19 @@ function bindHistoryBridges(view){
  view.querySelectorAll('[data-bridge-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.bridgeCourse,button.dataset.bridgeId));
 }
 
+function cycleOneVisual(lesson){
+ const wrap=(title,svg,caption)=>'<figure class="card"><h3>'+title+'</h3><svg viewBox="0 0 340 155" width="100%" role="img" aria-label="'+e(caption)+'">'+svg+'</svg><figcaption>'+caption+'</figcaption></figure>';
+ if(lesson.id==='neolithiques'){
+ const bars=[[27,39],[8,24]].map((pair,i)=>pair.map((n,j)=>'<rect x="'+(80+i*150+j*42)+'" y="'+(112-n*2)+'" width="30" height="'+n*2+'" fill="'+(j?'#39766a':'#a47b49')+'"/><text x="'+(95+i*150+j*42)+'" y="'+(106-n*2)+'" text-anchor="middle" fill="currentColor" font-size="12">'+n+' %</text>').join('')).join('');
+ return wrap('Tianluoshan : deux indicateurs',bars+'<path d="M45 112 H330" stroke="currentColor"/><g fill="currentColor" font-size="10" text-anchor="middle"><text x="116" y="130">Bases domestiques</text><text x="266" y="130">Restes de riz</text><text x="170" y="148">Brun : début ; vert : fin de la séquence</text></g>','Fuller et al. [2] : 27 à 39 % et 8 à 24 %. Les deux proportions ont des dénominateurs différents.');
+ }
+ if(lesson.id==='villages-neolithiques'){
+ const bounds=[7100,6700,6500,5950],x=n=>20+(7100-n)*300/1150;
+ return wrap('Çatalhöyük : durée des phases',bounds.slice(0,3).map((n,i)=>'<rect x="'+x(n)+'" y="50" width="'+(x(bounds[i+1])-x(n))+'" height="35" fill="'+['#39766a','#a47b49','#53789c'][i]+'"/><text x="'+((x(n)+x(bounds[i+1]))/2)+'" y="72" fill="white" text-anchor="middle" font-size="12">'+(n-bounds[i+1])+' ans</text>').join('')+bounds.map(n=>'<text x="'+x(n)+'" y="103" text-anchor="middle" font-size="10" fill="currentColor">'+n+'</text>').join('')+'<text x="170" y="130" text-anchor="middle" fill="currentColor" font-size="11">Années cal BCE</text>','Bornes utilisées dans le cours [2] ; durée totale 1150 ans. La frise ne représente pas les effectifs de population.');
+ }
+ return '';
+}
+
 function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
@@ -550,6 +563,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
+      ${cycleOneVisual(lesson)}
       ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>

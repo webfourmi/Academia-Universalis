@@ -114,8 +114,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Deux notices intégrées : Hublin et ses collègues décrivent une face relativement moderne associée à une boîte crânienne allongée [3]. Richter et ses collègues datent les silex chauffés associés aux fossiles, avec une estimation de 315 000 ± 34 000 ans [4]. Classez les observations selon qu’elles éclairent l’attribution anatomique ou la datation. Les articles originaux prolongent l’exercice.",
-  "activity": "Calculez les intervalles des deux datations. Se recouvrent-ils ? Pourquoi un silex ne date-t-il pas directement un fossile ? Pourquoi ne peut-on identifier un lieu de naissance unique de Sapiens ?",
-  "correction": "Recouvrement arithmétique : 281 000–318 000 ans. Il ne démontre ni une identité d’âge ni un accord statistique. Le silex date une chauffe, son association dépend de la stratigraphie. Le registre fossile incomplet ne permet pas d’identifier le premier individu ni une origine géographique unique.",
+  "activity": "Calculez les intervalles des deux datations. Se recouvrent-ils ? Pourquoi un silex ne date-t-il pas directement un fossile ? Pourquoi ne peut-on identifier un lieu de naissance unique de Sapiens ?\n\nAtelier complémentaire : Comparer les deux méthodes de datation dans un tableau : matériau, événement daté, intervalle, limite. Conclure en deux phrases.",
+  "correction": "1. Thermoluminescence : 315 000 − 34 000 = 281 000 ; 315 000 + 34 000 = 349 000 ans.\n2. Dent ESR/U : 286 000 − 32 000 = 254 000 ; 286 000 + 32 000 = 318 000 ans.\n3. Intersection : retenir la plus grande borne inférieure (281 000) et la plus petite borne supérieure (318 000). Le recouvrement vaut 318 000 − 281 000 = 37 000 ans. Il ne démontre pas un accord statistique.\n4. Le silex date une chauffe ; son association au fossile dépend du contexte stratigraphique.\n5. Le registre fossile incomplet ne permet pas de désigner un premier individu ou un lieu unique d’origine.\n\nAtelier complémentaire : Silex : chauffe, 281–349 ka ; dent : estimation ESR/U, 254–318 ka. Les événements et modèles de mesure diffèrent. Le contexte permet de discuter leur association, sans établir une identité d’âge.",
   "quiz": [
     "Quel modèle décrit le mieux l’évolution humaine ?",
     [
@@ -126,7 +126,7 @@ const civilisations = [
     1,
     "Plusieurs lignées ont coexisté et parfois échangé des gènes."
   ],
-  "seminar": "400 à 600 mots : Pourquoi l’évolution humaine ressemble-t-elle davantage à un arbre avec plusieurs branches qu’à une échelle dont les étapes se succèdent jusqu’à Homo sapiens ? Appuyez votre réponse sur un exemple du cours. Barème sur 20 : exactitude 6, parentés 5, preuves 5, argumentation 4. Corrigé indicatif : divergence depuis un ancêtre commun, coexistence des lignées, évolution en mosaïque, fossiles et génétique avec leurs limites.",
+  "seminar": "400 à 600 mots : Pourquoi l’évolution humaine ressemble-t-elle davantage à un arbre avec plusieurs branches qu’à une échelle dont les étapes se succèdent jusqu’à Homo sapiens ? Appuyez votre réponse sur un exemple du cours. Barème sur 20 : exactitude 6, parentés 5, preuves 5, argumentation 4. Corrigé indicatif : divergence depuis un ancêtre commun, coexistence des lignées, évolution en mosaïque, fossiles et génétique avec leurs limites. Corpus : Jebel Irhoud et génomes anciens du cours. Attendus : distinguer divergence et coexistence ; expliquer pourquoi la face et la boîte crânienne d’Irhoud illustrent une évolution en mosaïque ; distinguer preuve anatomique et preuve génétique. Une coexistence chronologique ne démontre pas à elle seule un métissage. Conclusion : le modèle ramifié admet des échanges entre certaines lignées.",
   "review": "J+2 : définir divergence et mosaïque. J+7 : expliquer les deux datations et leurs limites. J+30 : reconstruire une chronologie et expliquer les échanges génétiques.",
   "sources": [
     [
@@ -190,6 +190,7 @@ const civilisations = [
 },
 {
   "id": "migrations-humaines",
+    "revisionQuestions": [{"kind":"recall","prompt":"Convertissez 1,85–1,78 Ma en ka et expliquez ce que cette datation établit.","answer":"1. 1 Ma=1000 ka.\n2. 1,85×1000=1850 ka ; 1,78×1000=1780 ka.\n3. La borne 1850 ka est la plus ancienne.\n4. Les outils attestent une occupation locale dans les couches concernées, non la date du premier départ d’Afrique ni un itinéraire précis.","notionIds":["Datation et dispersion"],"difficulty":"application","remediation":"Dmanisi : premiers Homo en Eurasie"}],
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
@@ -262,8 +263,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Atlas documentaire : figure 1 et coupes de Ferring [1], crâne D4500/D2600 décrit dans [3], figures de fouille de Madjedbebe [6], données originales White Sands [8, CC0]. Suivre les liens bibliographiques ; aucune reproduction photographique locale. Comparer objet, contexte, méthode et incertitude. Les résumés sont accessibles ; certains articles complets peuvent être restreints.",
-  "activity": "1. Convertir 1,80 Ma en ka. 2. Comparer l'intervalle de Misliya et celui de White Sands. 3. Expliquer pourquoi dater des graines aquatiques peut biaiser l'âge. 4. Concevoir une carte avec quatre sites ponctuels, sans transformer les sites en étapes obligatoires d'un itinéraire.",
-  "correction": "1. 1 800 ka. 2. Misliya est beaucoup plus ancien selon les estimations proposées ; cela ne prouve aucune filiation. 3. Un apport de carbone ancien peut augmenter l'âge apparent ; pollen terrestre et OSL testent indépendamment cette hypothèse. 4. Chaque point porte une date, un type de preuve et un degré d'incertitude ; les itinéraires demeurent hypothétiques.",
+  "activity": "1. Convertir 1,80 Ma en ka. 2. Comparer l'intervalle de Misliya et celui de White Sands. 3. Expliquer pourquoi dater des graines aquatiques peut biaiser l'âge. 4. Concevoir une carte avec quatre sites ponctuels, sans transformer les sites en étapes obligatoires d'un itinéraire.\n\nAtelier complémentaire : Construire une fiche pour chacun des quatre sites : preuve, méthode, âge et conclusion minimale. Indiquer une affirmation non démontrée.",
+  "correction": "1. Convertir : 1 Ma = 1000 ka ; 1,80 × 1000 = 1800 ka.\n2. Misliya : 177–194 ka ; White Sands : 21–23 ka. Même la borne la plus récente de Misliya (177 ka) dépasse la borne ancienne de White Sands (23 ka). Cela compare des estimations de présence, non une filiation.\n3. Le carbone ancien incorporé par des plantes aquatiques peut donner un âge radiocarbone apparent trop élevé. Les datations de pollen terrestre et par luminescence apportent des contrôles distincts.\n4. Placer Dmanisi, Misliya, Madjedbebe et White Sands ; préciser pour chacun date, matériau et incertitude. Ne pas tracer une route démontrée entre eux.\n\nAtelier complémentaire : Dmanisi : occupation ancienne ; Misliya : présence attestée par un maxillaire attribué à Sapiens ; Madjedbebe : occupation proposée à 65 ka ; White Sands : empreintes et contrôles chronologiques. Aucun de ces dossiers ne suffit à reconstruire une route complète.",
   "quiz": [
     "Que démontre une occupation datée ?",
     [
@@ -274,7 +275,7 @@ const civilisations = [
     1,
     "Une occupation est une preuve locale, non une généalogie ni un itinéraire."
   ],
-  "seminar": "500–700 mots : les dispersions humaines exigeaient-elles des innovations anatomiques ou techniques particulières ? Mobiliser Dmanisi et deux autres sites. Barème /20 : données 6, méthodes 5, critique 5, argumentation 4. Corrigé indicatif : Dmanisi contredit la nécessité d'un gros cerveau ; le Sahul pose la question des traversées ; White Sands montre la valeur des datations indépendantes. Éviter les conclusions causales sans preuve.",
+  "seminar": "500–700 mots : les dispersions humaines exigeaient-elles des innovations anatomiques ou techniques particulières ? Mobiliser Dmanisi et deux autres sites. Barème /20 : données 6, méthodes 5, critique 5, argumentation 4. Corrigé indicatif : Dmanisi contredit la nécessité d'un gros cerveau ; le Sahul pose la question des traversées ; White Sands montre la valeur des datations indépendantes. Éviter les conclusions causales sans preuve. Attendus : distinguer les outils datés de Dmanisi et les fossiles ; expliquer que leur anatomie ne permet pas de poser un seuil cérébral nécessaire à la dispersion. Madjedbebe documente une occupation proposée du Sahul, non la technique exacte de traversée. White Sands illustre la confrontation de méthodes indépendantes. Conclusion : les conditions nécessaires à chaque dispersion restent à établir.",
   "review": "J+2 : distinguer Homo et Sapiens, Ma et ka. J+7 : restituer les quatre sites et leurs preuves. J+30 : expliquer le débat de Misliya et l'effet réservoir. Flashcards : D4500 → 546 cm³ ; Sahul → Australie et Nouvelle-Guinée ; OSL → dernière remise à zéro suffisante du signal par la lumière ; présence → pas filiation ; White Sands → empreintes ; Misliya → âge discuté.",
   "sources": [
     [
@@ -346,6 +347,7 @@ const civilisations = [
 },
   {
   "id": "mobilites",
+  "revisionQuestions": [{"kind":"recall","prompt":"Dix dents sont étudiées, quatre attribuées à l’automne. Calculez la proportion et discutez la résidence.","answer":"1. Diviser 4 par 10 : 0,4.\n2. Multiplier par 100 : 40 % des dents.\n3. Plusieurs dents peuvent appartenir au même animal ; ce n’est pas nécessairement 40 % des animaux.\n4. Des visites automnales répétées peuvent produire le même dépôt. Examiner les unités stratigraphiques et des indices saisonniers indépendants.","notionIds":["Mobilité saisonnière"],"difficulty":"analysis","remediation":"Comparer les preuves"}],
   "title": "Chasseurs-cueilleurs et mobilités",
   "goal": "Distinguer mobilité résidentielle et logistique, interpréter trois indices archéologiques et défendre une hypothèse réfutable.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines ; distinguer observation et interprétation.",
@@ -423,8 +425,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Document authentique : Lieberman [2], figure 1 (carte des sites) et illustrations de la méthode dentaire dans l’article original, accessible sur Persée. Observer les documents dans leur contexte ; aucune reproduction locale sans licence vérifiée. Question : que mesure la dent directement ? Corrigé : un signal biologique servant à estimer une saison, non la durée de présence humaine. Comparer ensuite le résumé et les figures de Migliano [3], accessibles selon les droits de l’éditeur. Pour l’activité obligatoire, retenez la chaîne expliquée dans le cours : dépôt de cément → indice de saison de mort → hypothèse de chasse → scénario d’occupation à vérifier. Les mesures du laboratoire sont fictives.",
-  "activity": "Laboratoire sur données fictives : une couche A contient 8 dents attribuées à l’automne ; une couche B, indépendante, contient 6 dents attribuées au printemps. Les deux couches comportent des traces de foyer. 1. Calculer la proportion automnale de l’ensemble. 2. Proposer deux scénarios. 3. Identifier une preuve complémentaire et un biais. 4. Expliquer pourquoi le regroupement des couches est risqué.",
-  "correction": "1. 8/14 = 57,1 %. 2. Résidence prolongée avec activités variables, ou visites distinctes en automne et au printemps. 3. Chercher plusieurs séries saisonnières dans un contexte stratigraphique fin ; contrôler le remaniement et la conservation différentielle. 4. Le total efface la séparation des événements. Il décrit les dents échantillonnées, non la proportion des animaux chassés ni la durée des séjours. Ces nombres sont inventés pour l’exercice et ne proviennent pas de Hayonim.",
+  "activity": "Laboratoire sur données fictives : une couche A contient 8 dents attribuées à l’automne ; une couche B, indépendante, contient 6 dents attribuées au printemps. Les deux couches comportent des traces de foyer. 1. Calculer la proportion automnale de l’ensemble. 2. Proposer deux scénarios. 3. Identifier une preuve complémentaire et un biais. 4. Expliquer pourquoi le regroupement des couches est risqué.\n\nAtelier complémentaire : Données fictives : sur les huit dents automnales, trois proviennent du même animal ; les cinq autres et les six printanières sont supposées provenir d’individus distincts. Recalculer la proportion automnale par individu.",
+  "correction": "1. Additionner les dents : 8 + 6 = 14. Diviser les dents automnales par le total : 8 ÷ 14 ≈ 0,5714. Multiplier par 100 : 57,1 %.\n2. Une résidence prolongée ou des visites saisonnières séparées sont compatibles avec ces données.\n3. Rechercher des indices indépendants et des couches finement documentées ; contrôler le remaniement et la conservation.\n4. Regrouper les couches efface leur séparation chronologique. Le résultat concerne les dents échantillonnées, pas nécessairement les animaux ni la durée de résidence. Données fictives.\n\nAtelier complémentaire : Automne : 1 + 5 = 6 individus. Total : 6 + 6 = 12. Proportion : 6 ÷ 12 × 100 = 50 %. Ce résultat dépend des hypothèses d’attribution et ne mesure pas la durée de résidence.",
   "quiz": [
     "Quel résultat permet le mieux de discuter la saison de chasse ?",
     [
@@ -435,7 +437,7 @@ const civilisations = [
     0,
     "La dent peut situer un événement biologique ; elle ne démontre pas à elle seule une résidence continue."
   ],
-  "seminar": "500 à 700 mots : discuter la proposition « un village implique une population sédentaire ». Comparer Binford [1] et Hayonim [2], formuler une hypothèse alternative et son test. Barème /20 : concepts 5, sources et méthode 6, alternatives 5, argumentation 4. Corrigé indicatif : distinguer investissement, saison de présence et continuité ; une architecture durable peut être réutilisée. La convergence d’indices stratifiés renforce une hypothèse sans abolir son incertitude.",
+  "seminar": "500 à 700 mots : discuter la proposition « un village implique une population sédentaire ». Comparer Binford [1] et Hayonim [2], formuler une hypothèse alternative et son test. Barème /20 : concepts 5, sources et méthode 6, alternatives 5, argumentation 4. Corrigé indicatif : distinguer investissement, saison de présence et continuité ; une architecture durable peut être réutilisée. La convergence d’indices stratifiés renforce une hypothèse sans abolir son incertitude. Attendus : définir mobilité résidentielle et logistique ; opposer résidence prolongée et retours saisonniers ; expliquer comment les dents renseignent la saison de chasse plutôt que la durée du séjour. Proposer un test par séries stratifiées et indices saisonniers indépendants. Une architecture durable n’exclut pas les déplacements.",
   "review": "Rappel actif : cartes individuelles, puis comparaison des deux stratégies sans notes. Refaire le laboratoire à J+7 et le séminaire à J+30.",
   "flashcards": [
     [
@@ -556,6 +558,7 @@ const civilisations = [
 },
   {
   "id": "neolithiques",
+  "revisionQuestions": [{"kind":"recall","prompt":"À Tianluoshan, un caractère passe de 27 % à 39 %. Calculez l’écart en points et la hausse relative.","answer":"1. Soustraire : 39−27=12 points de pourcentage.\n2. Rapporter l’écart à la valeur initiale : 12÷27≈0,4444.\n3. Multiplier par 100 : hausse relative d’environ 44,4 %.\n4. Il s’agit de la fréquence du caractère dans les restes étudiés, pas de la part calorique du riz ni de la date initiale de domestication.","notionIds":["Indicateurs de domestication"],"difficulty":"analysis","remediation":"Chine : Tianluoshan"}],
   "title": "Néolithiques et domestications",
   "goal": "Distinguer collecte, culture, domestication et agriculture ; comparer quatre régions ; interpréter une série archéobotanique quantitative.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
@@ -642,8 +645,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Atlas documentaire : carte mondiale de Fuller et al. [1], figure 1 ; photographie de l'abri Xihuatoxtla et coupe stratigraphique de Ranere et al. [4], figures 2 et 3 ; résultats de Tianluoshan [2]. Consulter les originaux via les références. Questions : que montre la coupe ? Corrigé : la succession des unités et leur contexte, non une datation directe de chaque résidu. La carte de synthèse n'est pas une carte des frontières politiques. Documents externes en anglais ; aucune reproduction sans vérification de licence.",
-  "activity": "Laboratoire sur données publiées [2] : bases d'épillets de type domestique 27 % puis 39 % ; part du riz parmi les restes végétaux 8 % puis 24 %. 1. Calculer les variations en points et en pourcentage relatif. 2. Interpréter séparément les indicateurs. 3. Proposer deux biais. 4. Peut-on déduire la part calorique du riz ?",
-  "correction": "1. 12 points, soit environ 44,4 % d'augmentation relative ; 16 points, soit 200 % d'augmentation relative. 2. Le premier indicateur concerne la morphologie, le second la composition du dépôt végétal. 3. Conservation et échantillonnage, maturité de récolte ou traitement des déchets. 4. Non : nombre de restes et apport calorique sont distincts. Les quatre proportions sont celles du résumé de Fuller et al. [2] ; les calculs sont pédagogiques.",
+  "activity": "Laboratoire sur données publiées [2] : bases d'épillets de type domestique 27 % puis 39 % ; part du riz parmi les restes végétaux 8 % puis 24 %. 1. Calculer les variations en points et en pourcentage relatif. 2. Interpréter séparément les indicateurs. 3. Proposer deux biais. 4. Peut-on déduire la part calorique du riz ?\n\nAtelier complémentaire : Données fictives : 27 bases domestiques sur 100 au début, 78 sur 200 à la fin. Comparer les effectifs et les proportions.",
+  "correction": "1. Bases d’épillets : 39 − 27 = 12 points ; (12 ÷ 27) × 100 ≈ 44,4 % de hausse relative.\n2. Restes de riz : 24 − 8 = 16 points ; (16 ÷ 8) × 100 = 200 % de hausse relative, soit une proportion triplée.\n3. Le premier indicateur décrit un caractère morphologique ; le second la composition des restes végétaux. Les dénominateurs diffèrent.\n4. Conservation, échantillonnage et traitement des plantes peuvent modifier les proportions. Le nombre de restes ne donne pas directement l’apport calorique. Les données proviennent de Fuller et al. [2], les calculs sont pédagogiques.\n\nAtelier complémentaire : 27 ÷ 100 = 27 % ; 78 ÷ 200 = 39 %. Effectif : +51 ; proportion : +12 points. Les tailles d’échantillon diffèrent ; comparer les effectifs seuls serait trompeur.",
   "quiz": [
     "Quel résultat soutient spécifiquement une domestication végétale ?",
     [
@@ -654,7 +657,7 @@ const civilisations = [
     1,
     "Une série de caractères biologiques contextualisés appuie l'hypothèse ; les outils seuls documentent surtout des activités."
   ],
-  "seminar": "500–700 mots : comparer Tianluoshan et Xihuatoxtla. Pourquoi ne peut-on pas fixer une date mondiale de l'invention agricole ? Barème /20 : concepts 5, comparaison des preuves 6, limites 5, argumentation 4. Corrigé indicatif : les indicateurs, chronologies et populations diffèrent ; distinguer présence, gestion, transformation et dépendance alimentaire.",
+  "seminar": "500–700 mots : comparer Tianluoshan et Xihuatoxtla. Pourquoi ne peut-on pas fixer une date mondiale de l'invention agricole ? Barème /20 : concepts 5, comparaison des preuves 6, limites 5, argumentation 4. Corrigé indicatif : les indicateurs, chronologies et populations diffèrent ; distinguer présence, gestion, transformation et dépendance alimentaire. Attendus : distinguer culture et domestication ; à Tianluoshan, expliquer les bases d’épillets et les proportions de restes végétaux ; à Xihuatoxtla, discuter les microrestes dans leur contexte. Les deux archives ne mesurent pas la même transformation. Conclusion : processus régionaux, progressifs et non synchrones.",
   "review": "Réviser les cartes individuelles ; à J+7 refaire les calculs sans notes ; à J+30 comparer trois dossiers sans confondre leurs indicateurs.",
   "flashcards": [
     [
@@ -784,7 +787,7 @@ const civilisations = [
       "The domestication process and domestication rate in rice: spikelet bases from the Lower Yangtze",
       "2009",
       "https://pubmed.ncbi.nlm.nih.gov/19299619/",
-      "Science 323, 1607–1610 ; DOI 10.1126/science.1166605 ; résumé consulté",
+      "Science 323, 1607–1610 ; DOI 10.1126/science.1166605 ; résumé et manuscrit UCL (figure 4) vérifiés le 1 décembre 2026 ; manuscrit accessible pour usage personnel : https://discovery.ucl.ac.uk/id/eprint/108026/ ; ne pas redistribuer.",
       "EN"
     ],
     [
@@ -823,6 +826,7 @@ const civilisations = [
 },
   {
   "id": "villages-neolithiques",
+  "revisionQuestions": [{"kind":"recall","prompt":"Pourquoi 13 hectares de tell ne suffisent-ils pas à estimer la population simultanée de Çatalhöyük ?","answer":"1. La surface totale cumule des occupations successives.\n2. Isoler les maisons contemporaines d’une phase.\n3. Multiplier leur nombre par une hypothèse explicite d’occupants par maison, en proposant une plage plausible.\n4. Discuter les bâtiments non résidentiels, les lacunes de fouille et les reconstructions. Sans ces données, aucun effectif précis n’est justifié.","notionIds":["Démographie archéologique"],"difficulty":"analysis","remediation":"Çatalhöyük"}],
   "title": "Villages et premières sociétés agricoles",
   "revision": 1,
   "goal": "Comparer deux habitats, interpréter les indices de santé et discuter les modèles d'organisation sociale.",
@@ -839,7 +843,7 @@ const civilisations = [
     ],
     [
       "Çatalhöyük",
-      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. Il faut distinguer surface totale du site, surface occupée pendant une phase et incertitude sur le nombre de personnes par habitation. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
+      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. Larsen et al. rapportent néanmoins une estimation de 3 500 à 8 000 habitants au maximum de la phase intermédiaire, fondée sur des reconstructions archéologiques des maisons et de leur densité ; ce n’est pas un recensement. [2] Il faut distinguer surface totale du site, surface occupée pendant une phase et incertitude sur le nombre de personnes par habitation. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
     ],
     [
       "Maison et société",
@@ -887,8 +891,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Consulter les photographies patrimoniales de Tell es-Sultan [1] et le tableau 1 de Larsen et al. [2]. Identifier les observations et les interprétations. Documents originaux externes, non reproduits ; droits de reproduction non contrôlés.",
-  "activity": "À partir des bornes de Çatalhöyük [2], calculer la durée des phases 7100–6700, 6700–6500 et 6500–5950 cal BCE. Le tableau 1 indique une hausse puis une baisse de l'indice de juvénilité interprété en termes de natalité. Pourquoi ne s'agit-il pas d'un recensement ?",
-  "correction": "400, 200 et 550 ans, total 1150 ans. La représentation des jeunes dans les sépultures dépend aussi de la mortalité, des rites et de la conservation. L'interprétation démographique exige un modèle et des contrôles.",
+  "activity": "À partir des bornes de Çatalhöyük [2], calculer la durée des phases 7100–6700, 6700–6500 et 6500–5950 cal BCE. Le tableau 1 indique une hausse puis une baisse de l'indice de juvénilité interprété en termes de natalité. Pourquoi ne s'agit-il pas d'un recensement ?\n\nAtelier complémentaire : Modèle fictif : 40 maisons contemporaines, 3 à 6 occupants chacune. Estimer une plage et préciser deux hypothèses.",
+  "correction": "1. En dates avant notre ère, soustraire la borne récente de la borne ancienne : 7100 − 6700 = 400 ans ; 6700 − 6500 = 200 ans ; 6500 − 5950 = 550 ans.\n2. Additionner : 400 + 200 + 550 = 1150 ans. Vérifier : 7100 − 5950 = 1150 ans.\n3. L’indice de juvénilité est fondé sur les restes funéraires étudiés, pas sur un dénombrement des vivants. Mortalité, pratiques funéraires et conservation influencent sa valeur. L’interprétation démographique exige un modèle et des contrôles.\n\nAtelier complémentaire : 40 × 3 = 120 ; 40 × 6 = 240 occupants. Il faut supposer les maisons résidentielles, occupées simultanément, et les tailles de ménages plausibles. Ce n’est pas une estimation réelle de Çatalhöyük.",
   "quiz": [
     "Une tour monumentale démontre-t-elle un État ?",
     [
@@ -899,7 +903,7 @@ const civilisations = [
     1,
     "La forme matérielle seule ne définit pas l'institution politique."
   ],
-  "seminar": "Comparer les deux sites en 500 mots. Barème : contexte 5, preuves 6, limites 5, argumentation 4. Plan indicatif : habitat et durée, coopération et santé, limites de l'inférence politique.",
+  "seminar": "Comparer les deux sites en 500 mots. Barème : contexte 5, preuves 6, limites 5, argumentation 4. Plan indicatif : habitat et durée, coopération et santé, limites de l'inférence politique. Problématique : les villages durables impliquent-ils une autorité politique centralisée ? Corpus : Jéricho [1] et Çatalhöyük [2]. Attendus : la tour et le mur attestent un investissement collectif, mais leur fonction reste discutée ; les dépôts de Çatalhöyük cumulent des occupations et ne donnent pas un effectif simultané. Discuter les biais funéraires de l’indice de juvénilité. Comparer les échelles et proposer une preuve supplémentaire de centralisation. Conclusion : coopération et centralisation ne sont pas synonymes.",
   "review": "J+2 définir les concepts ; J+7 refaire les calculs ; J+30 comparer les deux sites.",
   "flashcards": [
     [
@@ -1004,6 +1008,7 @@ const civilisations = [
 },
 {
   "id": "methodes-archeologiques",
+  "revisionQuestions": [{"kind":"recall","prompt":"Une fosse coupe deux sols superposés et contient un charbon ancien. Reconstituez l’ordre des événements.","answer":"1. Le sol inférieur précède le supérieur si la succession est intacte.\n2. Le creusement de la fosse est postérieur aux deux sols qu’il coupe.\n3. Le comblement est postérieur au creusement.\n4. Le charbon peut être résiduel : sa date renseigne le matériau, pas automatiquement le creusement. Contrôler son association et rechercher un échantillon pertinent.","notionIds":["Stratigraphie et résidualité"],"difficulty":"analysis","remediation":"Stratigraphie et Taphonomie"}],
   "title": "Méthodes archéologiques : de la trace à la preuve",
   "goal": "Construire une chronologie relative, interpréter une datation et distinguer observation, hypothèse et conclusion.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçons 1 à 5.",
@@ -1034,8 +1039,12 @@ const civilisations = [
       "IntCal20 couvre les échantillons terrestres de l'hémisphère Nord jusqu'à 55 000 années calendaires BP. Pour les échantillons terrestres de l’hémisphère Sud, examiner la pertinence de SHCal20 et, en zone de transition, la provenance effective du carbone. Les échantillons marins demandent une autre courbe et une correction du réservoir local lorsque pertinente. [1, 2] Le choix dépend de la provenance du carbone. Pour un échantillon terrestre pertinent de l’hémisphère Nord, IntCal20 est une référence dans sa plage de couverture. Pour des ressources marines, la calibration doit tenir compte du réservoir marin. De l’eau douce contenant du carbone ancien peut aussi fausser l’âge apparent, comme dans le cas de White Sands étudié dans le cours sur les migrations. [1, 2]"
     ],
     [
+      "Conventions chronologiques",
+      "ka signifie mille ans et Ma un million d’années. La convention radiocarbone BP prend 1950 comme origine. Un âge radiocarbone BP non calibré ne se convertit pas en date civile par une simple soustraction : il faut une calibration. cal BP désigne un âge calendaire rapporté à 1950. Ne pas supposer que toutes les publications utilisant ka adoptent la même origine ou la même méthode. Vérifier la convention et l’incertitude dans chaque article."
+    ],
+    [
       "Lire une date",
-      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2]"
+      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2] Les intervalles non arrondis sont 749–685, 666–638 et 567–385 cal BC. Le protocole arrondit ici vers l’extérieur à la décennie : 749 devient 750 et 685 devient 680, par exemple. On conserve les poids de probabilité indiqués pour les plages d’origine ; l’arrondi ne constitue pas un nouveau calcul de probabilité. [2]"
     ],
     [
       "Datations complémentaires",
@@ -1085,8 +1094,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Lire le graphique de calibration et l'exemple GrA-24663 dans Historic England [2], puis le résumé de Reimer et al. [1]. Pourquoi plusieurs plages ? Corrigé : les irrégularités de la courbe rendent plusieurs dates calendaires compatibles avec une mesure. Liens originaux externes ; article [1] CC BY 4.0, aucune figure reproduite.",
-  "activity": "Laboratoire : dans la coupe fictive, ordonner A, B, C, D. Un charbon ancien est redéposé dans D : date-t-il exactement la fosse ? Dans l'exemple réel GrA-24663 [2], les plages sont 750–680, 670–630 et 570–380 cal BC, avec 11 %, 5 % et 79 %. Calculer la somme et expliquer pourquoi une date moyenne est trompeuse.",
-  "correction": "A puis B puis C puis D. Le charbon résiduel peut être bien antérieur au remplissage. Les probabilités totalisent 95 %. Une moyenne peut tomber hors des plages plausibles ; conserver les intervalles et le protocole de calibration.",
+  "activity": "Laboratoire : dans la coupe fictive, ordonner A, B, C, D. Un charbon ancien est redéposé dans D : date-t-il exactement la fosse ? Dans l'exemple réel GrA-24663 [2], les plages sont 750–680, 670–630 et 570–380 cal BC, avec 11 %, 5 % et 79 %. Calculer la somme et expliquer pourquoi une date moyenne est trompeuse.\n\nAtelier complémentaire : Dans une coupe fictive, un objet récent pénètre dans une couche ancienne par un terrier. Distinguer intrusion et résidualité et proposer un contrôle.",
+  "correction": "1. A précède B par superposition ; C recoupe A et B ; D remplit C. Ordre : A, B, C, D.\n2. Le charbon résiduel a pu être produit bien avant son redépôt. Sa mesure ne date donc pas exactement le creusement.\n3. Additionner les probabilités des plages disjointes : 11 + 5 + 79 = 95 %.\n4. Les années entre les plages ne sont pas incluses dans cet ensemble d’intervalles. Une moyenne peut tomber dans un creux de probabilité ; conserver les plages, leurs poids et le protocole de calibration.\n\nAtelier complémentaire : Intrusion : objet plus récent introduit dans un dépôt ancien. Résidualité : matériau ancien redéposé dans un dépôt récent. Documenter les limites du terrier et les relations stratigraphiques avant de dater le dépôt.",
   "quiz": [
     "Une fosse coupe deux couches. Quand a-t-elle été creusée ?",
     [
@@ -1097,7 +1106,7 @@ const civilisations = [
     1,
     "Une relation de recoupement établit une chronologie relative."
   ],
-  "seminar": "Dossier de synthèse du cycle : 600 mots comparant deux études des leçons 1 à 5. Identifier contexte, méthode, résultat, incertitude et hypothèse alternative. Barème /20 : contexte 4, méthodes 6, critique 6, références 4. Plan corrigé : deux dossiers distincts, comparaison des événements datés, limites et données complémentaires.",
+  "seminar": "Dossier de synthèse du cycle : 600 mots comparant deux études des leçons 1 à 5. Identifier contexte, méthode, résultat, incertitude et hypothèse alternative. Barème /20 : contexte 4, méthodes 6, critique 6, références 4. Plan corrigé : deux dossiers distincts, comparaison des événements datés, limites et données complémentaires. Attendus : pour chaque dossier, nommer le matériau, son contexte, la méthode et l’événement effectivement daté. Comparer les incertitudes sans confondre intervalle calibré et erreur de mesure. Formuler une hypothèse alternative testable et une donnée susceptible de la départager. Citer les publications effectivement utilisées. La conclusion doit répondre à la problématique commune, non juxtaposer deux résumés.",
   "review": "J+2 reconstruire la coupe ; J+7 interpréter les intervalles ; J+30 refaire le dossier comparatif.",
   "flashcards": [
     [
