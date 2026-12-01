@@ -1646,3 +1646,16 @@ const psychologyCycleOneNew=[
 ];
 psychologie.splice(0,0,psychologyCycleOneNew[0]);
 psychologie.splice(3,0,psychologyCycleOneNew[1],psychologyCycleOneNew[2]);
+
+/* Psychologie I : enrichissement des fondements, identifiants historiques conservés. */
+const psychologyCycleOneEnrichment=[
+['methodes','Évaluer une différence expérimentale','Données fictives : 18 participants sur 30 réussissent une tâche en silence, contre 12 sur 30 avec bruit. Les proportions sont 60 % et 40 %, soit 20 points de pourcentage de différence. Cet écart descriptif ne suffit pas à établir sa précision ni sa généralisation.','Variable indépendante : facteur manipulé ; variable dépendante : résultat mesuré ; facteur de confusion : facteur susceptible de brouiller une association.','Utiliser une tâche sans conséquence scolaire, obtenir le consentement, répartir aléatoirement les volontaires, égaliser le temps de travail et mesurer la rétention avec un test commun. Discuter les biais et le droit de retrait.'],
+['perception','Signal, contexte et décision','Données fictives : un symbole identique est classé comme lettre dans 24 réponses sur 30 en contexte alphabétique, contre 9 sur 30 en contexte numérique. Les proportions sont 80 % et 30 %. Le contraste est de 50 points. Il ne permet pas à lui seul de localiser le mécanisme dans le traitement perceptif plutôt que dans la décision.','Sensation : détection sensorielle ; perception : organisation et interprétation ; contrebalancement : variation organisée de l’ordre des conditions.','Croiser contexte et formulation de consigne dans quatre conditions, conserver le symbole identique, comparer les proportions et discuter un éventuel biais de réponse.'],
+['memoire','Rétention et performance immédiate','Une performance élevée pendant la pratique ne garantit pas une bonne rétention différée. Pour comparer rappel et relecture, égaliser le temps, contrebalancer les listes et utiliser un test final commun. L’étude de Karpicke et Roediger (2008) porte sur un apprentissage de vocabulaire ; elle ne démontre pas un avantage universel pour toutes les tâches. [1]','Encodage : acquisition de l’information ; récupération : accès à une information mémorisée ; rétention : maintien évalué après un délai.','Hypothèse : le rappel répété améliore le résultat différé. Répartir les listes et conditions, contrôler le temps, mesurer la proportion de mots rappelés après un délai identique, discuter difficulté, ordre et généralisation.']
+];
+for(const [id,title,body,glossary,seminarCorrection] of psychologyCycleOneEnrichment){
+ const l=psychologie.find(x=>x.id===id);
+ l.sections.push([title,body],['Glossaire complémentaire',glossary]);
+ l.seminarCorrection=seminarCorrection;
+ l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:'Expliquer et appliquer : '+title,answer:body+' '+seminarCorrection,notionIds:[title],difficulty:'analysis',remediation:'Relire '+title}];
+}
