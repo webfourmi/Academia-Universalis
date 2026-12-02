@@ -11,3 +11,7 @@ Extraction Node réussie. Comparaison JSON/CSV avec Python réussie. 154 leçons
 ## Phase 3 · Audit scientifique
 
 Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commun et calculs de référence reproduits. 23 fiches de constats ciblés pour 35 leçons. Le CSV distingue le reste du corpus contrôlé structurellement. La relecture scientifique intégrale reste ouverte.
+
+## Phase 4 · Grille d’évaluation
+
+17 lignes bornées et recalculées. Barème de 100 contrôlé, y compris les neuf critères du sous-total sur 85. Aucun total sur 100 calculé faute d’éléments probants sur l’exactitude scientifique du corpus complet.
