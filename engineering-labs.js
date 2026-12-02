@@ -537,3 +537,30 @@ Object.assign(engineeringLabs,{
  calculate({bits,before,elapsed}){const M=2**bits,a=Math.floor((M-1)*before/100),b=(a+elapsed)%M,d=(b-a+M)%M;return {metrics:[['Module',M,'ticks'],['Lecture initiale',a,''],['Lecture finale',b,''],['Différence modulaire',d,'ticks'],['Durée reconstructible sous hypothèse < un tour',elapsed<M?'Oui':'Non','']]};}
  }
 });
+
+Object.assign(engineeringLabs,{
+ 'odometrie-erreur':{
+ title:'Odométrie et erreur de diamètre des roues',references:['mobile','odometry'],
+ parameters:[['speed','Vitesse nominale (m/s)',.05,.4,.01,.2],['track','Voie (m)',.1,.4,.01,.24],['time','Durée (s)',1,20,1,10],['error','Erreur relative roue droite (%)',-10,10,.5,2]],
+ model:'Roulement sans glissement, vitesses constantes. La roue droite réelle diffère de la vitesse nominale ; la gauche est exacte. L’odométrie nominale prédit une droite.',
+ task:'Comparer une erreur nulle et +2 % avec les valeurs initiales.',
+ answer:'Sans erreur : 2 m en ligne droite. Avec +2 % : angle final 0,1667 rad, soit 9,55°, et déviation latérale environ 0,168 m.',
+ calculate({speed,track,time,error}){const right=speed*(1+error/100),p=robotPose(speed,right,track,time),rows=Array.from({length:101},(_,i)=>{const q=robotPose(speed,right,track,time*i/100);return [q.x,q.y]});const extent=Math.max(.1,speed*time,...rows.map(q=>Math.abs(q[0])),...rows.map(q=>Math.abs(q[1])));return {metrics:[['Position réelle x',p.x,'m'],['Déviation latérale',p.y,'m'],['Erreur de cap',p.angle*180/Math.PI,'°'],['Erreur de position',Math.hypot(p.x-speed*time,p.y),'m']],plot:labPlot(rows,[-extent,-extent,extent,extent],'Trajectoire réelle et nominale','x (m)','y (m)',[[0,0],[speed*time,0]])};}
+ },
+ 'capteur-bruit':{
+ title:'Bruit, biais et filtrage de distance',references:['sensor','uncertainty'],
+ parameters:[['distance','Distance réelle (mm)',50,400,5,150],['bias','Biais (mm)',-30,30,1,5],['noise','Amplitude du bruit simulé (mm)',0,40,1,20],['window','Fenêtre de moyenne',1,10,1,5],['threshold','Seuil (mm)',50,400,5,160]],
+ model:'Suite déterministe de perturbations, non aléatoire : alternance ± amplitude. Moyenne glissante causale sur les échantillons disponibles. Aucun modèle de probabilité ni garantie de détection.',
+ task:'Comparer les fenêtres 1 et 2 avec les valeurs initiales. Le filtrage supprime-t-il le biais ?',
+ answer:'Les lectures alternent 175 et 135 mm. Après deux lectures la moyenne vaut 155 mm ; le biais de +5 mm demeure. Une fenêtre peut retarder la détection d’un changement réel.',
+ calculate({distance,bias,noise,window,threshold}){const raw=Array.from({length:20},(_,i)=>distance+bias+noise*(i%2?-1:1)),filtered=raw.map((_,i)=>{const a=raw.slice(Math.max(0,i-window+1),i+1);return a.reduce((s,v)=>s+v,0)/a.length}),lo=Math.min(distance,threshold,...raw)-5,hi=Math.max(distance,threshold,...raw)+5;return {metrics:[['Dernière lecture filtrée',filtered[19],'mm'],['Lectures brutes sous seuil',raw.filter(v=>v<threshold).length,'/ 20'],['Lectures filtrées sous seuil',filtered.filter(v=>v<threshold).length,'/ 20']],plot:labPlot(filtered.map((v,i)=>[i+1,v]),[1,lo,20,hi],'Distance filtrée et brute','Échantillon','Distance (mm)',raw.map((v,i)=>[i+1,v]))};}
+ },
+ 'pid-perturbation':{
+ title:'Régulation PI et perturbation de charge (année 2)',references:['pid'],
+ parameters:[['kp','Gain proportionnel',0,10,.1,3],['ki','Gain intégral',0,10,.1,2],['target','Consigne (m/s)',.05,.4,.01,.25],['load','Perte de vitesse équivalente (m/s)',0,.3,.01,.1]],
+ model:'Premier ordre, τ=0,7 s, gain 0,5 m/s, commande bornée entre 0 et 1. Perturbation constante à partir de 3 s, intégration conditionnelle anti-saturation. Modèle pédagogique sans validation matérielle.',
+ task:'Comparer ki=0 et ki=2 avec une perturbation de 0,1 m/s. Observer erreur finale et saturation.',
+ answer:'L’intégrale peut réduire l’erreur permanente si la consigne est atteignable et la boucle stable. Si la charge impose une commande supérieure à 1, aucun réglage ne peut atteindre la consigne dans ce modèle.',
+ calculate({kp,ki,target,load}){const dt=.05;let y=0,I=0,sat=0;const rows=[[0,0]];for(let i=1;i<=200;i++){const e=target-y,j=I+e*dt,trial=kp*e+ki*j;if(!((trial>1&&e>0)||(trial<0&&e<0)))I=j;const cmd=kp*e+ki*I,u=Math.max(0,Math.min(1,cmd));if(cmd!==u)sat++;const eq=.5*u-(i>60?load:0);y=eq+(y-eq)*Math.exp(-dt/.7);rows.push([i*dt,y]);}return {metrics:[['Vitesse finale',y,'m/s'],['Erreur finale',target-y,'m/s'],['Pas saturés',sat,'/ 200'],['Consigne atteignable après perturbation',target<=.5-load?'Oui en régime permanent':'Non','']],plot:labPlot(rows,[0,Math.min(-.01,...rows.map(p=>p[1])),10,Math.max(.5,target,...rows.map(p=>p[1]))],'Réponse à une charge à 3 s','Temps (s)','Vitesse (m/s)',[[0,target],[10,target]])};}
+ }
+});
