@@ -1,0 +1,155 @@
+﻿identifiant;mots;sources;renvois_detectes;renvois_hors_bornes;structure_quiz;fiche_scientifique;portee
+histoire:evolution-humaine;758;9;19;0;conforme;S01;contrôle ciblé et structure
+histoire:migrations-humaines;818;8;18;0;conforme;;structure uniquement
+histoire:mobilites;930;4;10;0;conforme;;structure uniquement
+histoire:neolithiques;1046;6;18;0;conforme;;structure uniquement
+histoire:villages-neolithiques;765;2;12;0;conforme;;structure uniquement
+histoire:methodes-archeologiques;979;2;14;0;conforme;;structure uniquement
+histoire:uruk;545;3;9;0;conforme;;structure uniquement
+histoire:nil;505;5;11;0;conforme;;structure uniquement
+histoire:indus;513;2;7;0;conforme;;structure uniquement
+histoire:chine;507;4;14;0;conforme;;structure uniquement
+histoire:ameriques;523;3;17;0;conforme;;structure uniquement
+histoire:comparaison;533;2;7;0;conforme;;structure uniquement
+antiquite:athenes;562;2;10;0;conforme;;structure uniquement
+antiquite:empire-athenien;496;2;10;0;conforme;;structure uniquement
+antiquite:republique-romaine;539;2;12;0;conforme;;structure uniquement
+antiquite:auguste;541;4;16;0;conforme;;structure uniquement
+philosophie:introduction-philosophie;930;4;13;0;conforme;;structure uniquement
+philosophie:socrate;976;4;16;0;conforme;S05;contrôle ciblé et structure
+philosophie:confucius;629;3;12;0;conforme;S06;contrôle ciblé et structure
+philosophie:conditions;741;5;16;0;conforme;;structure uniquement
+philosophie:aristote-raisonnement;568;3;13;0;conforme;;structure uniquement
+philosophie:doute-argumentation;540;3;8;0;conforme;;structure uniquement
+philosophie:aristote;117;1;3;0;conforme;;structure uniquement
+philosophie:descartes;121;1;3;0;conforme;;structure uniquement
+philosophie:kant;119;1;3;0;conforme;;structure uniquement
+philosophie:nietzsche;100;1;3;0;conforme;;structure uniquement
+litterature:intro-litterature;418;2;1;0;conforme;S07;contrôle ciblé et structure
+litterature:genres-litteraires;277;2;1;0;conforme;;structure uniquement
+litterature:odyssee;563;5;5;0;conforme;S07;contrôle ciblé et structure
+litterature:fable;465;2;5;0;conforme;;structure uniquement
+litterature:japon-heian;445;4;2;0;conforme;;structure uniquement
+litterature:commentaire-litteraire;324;4;0;0;conforme;;structure uniquement
+litterature:achebe;259;2;5;0;conforme;;structure uniquement
+litterature:tragedie;98;1;3;0;conforme;;structure uniquement
+litterature:heian;124;1;2;0;conforme;;structure uniquement
+physique:intro-physique;357;2;2;0;conforme;S23;contrôle ciblé et structure
+physique:mesures;635;7;4;0;conforme;S04;contrôle ciblé et structure
+physique:maths-physicien;327;3;2;0;conforme;;structure uniquement
+physique:referentiels;374;3;3;0;conforme;;structure uniquement
+physique:vitesse-acceleration;469;4;4;0;conforme;;structure uniquement
+physique:prevoir-mouvement;461;3;4;0;conforme;;structure uniquement
+physique:forces;340;2;6;0;conforme;S03;contrôle ciblé et structure
+physique:energie;308;2;5;0;conforme;;structure uniquement
+physique:ondes;195;1;4;0;conforme;;structure uniquement
+physique:relativite;225;1;4;0;conforme;;structure uniquement
+physique:puissance;206;2;4;0;conforme;;structure uniquement
+physique:moments;135;2;4;0;conforme;;structure uniquement
+physique:induction-rotation;135;2;5;0;conforme;;structure uniquement
+physique:champs-et-courant;179;2;4;0;conforme;;structure uniquement
+psychologie:intro-psychologie;104;2;0;0;conforme;;structure uniquement
+psychologie:methodes;362;2;5;0;conforme;S08;contrôle ciblé et structure
+psychologie:perception;305;1;3;0;conforme;;structure uniquement
+psychologie:mecanismes-memoire;69;1;0;0;conforme;S09;contrôle ciblé et structure
+psychologie:attention;156;3;2;0;conforme;;structure uniquement
+psychologie:memoire;329;1;5;0;conforme;S09;contrôle ciblé et structure
+psychologie:apprentissage;93;2;1;0;conforme;;structure uniquement
+psychologie:emotions;193;1;2;0;conforme;;structure uniquement
+psychologie:sociale;206;1;2;0;conforme;;structure uniquement
+economie:arbitrages;202;2;2;0;conforme;S10;contrôle ciblé et structure
+economie:equilibre;148;1;1;0;conforme;S10;contrôle ciblé et structure
+economie:institutions;165;2;1;0;conforme;;structure uniquement
+economie:monnaie;222;2;2;0;conforme;S10;contrôle ciblé et structure
+economie:crises;178;2;2;0;conforme;;structure uniquement
+economie:elasticite;195;2;3;0;conforme;S10;contrôle ciblé et structure
+logique:premisses;211;3;2;0;conforme;;structure uniquement
+logique:validite;178;3;2;0;conforme;S11;contrôle ciblé et structure
+logique:induction;160;1;1;0;conforme;;structure uniquement
+logique:boole;168;1;2;0;conforme;;structure uniquement
+logique:algorithmes-etats;434;2;2;0;conforme;S11;contrôle ciblé et structure
+chinois:tons;167;1;1;0;conforme;S12;contrôle ciblé et structure
+chinois:saluer;130;1;1;0;conforme;;structure uniquement
+chinois:qin;168;2;2;0;conforme;;structure uniquement
+chinois:han;236;2;7;0;conforme;S13;contrôle ciblé et structure
+chinois:caracteres;148;1;3;0;conforme;S12;contrôle ciblé et structure
+methode:verification;214;3;3;0;conforme;;structure uniquement
+methode:lecture;164;2;1;0;conforme;S14;contrôle ciblé et structure
+methode:synthese-documentee;208;3;2;0;conforme;;structure uniquement
+methode:protocole-robotique;160;2;3;0;conforme;;structure uniquement
+methode:validation-experimentale;259;2;3;0;conforme;S04;contrôle ciblé et structure
+mathematiques-appliquees:fonctions-vecteurs;136;2;4;0;conforme;;structure uniquement
+mathematiques-appliquees:integration-matrices;142;2;5;0;conforme;;structure uniquement
+mathematiques-appliquees:equations-calibrage;355;1;2;0;conforme;;structure uniquement
+mathematiques-appliquees:derivees-optimisation;289;1;2;0;conforme;;structure uniquement
+mathematiques-appliquees:integration-numerique;294;2;2;0;conforme;;structure uniquement
+mathematiques-appliquees:complexes-rotation;280;2;5;0;conforme;;structure uniquement
+mathematiques-appliquees:equations-differentielles;338;1;2;0;conforme;;structure uniquement
+mathematiques-appliquees:statistiques-essais;402;5;8;0;conforme;S04;contrôle ciblé et structure
+informatique:python;125;1;2;0;conforme;;structure uniquement
+informatique:tests;123;2;2;0;conforme;;structure uniquement
+informatique:embarque;128;3;4;0;conforme;;structure uniquement
+informatique:python-journal;246;2;2;0;conforme;S15;contrôle ciblé et structure
+informatique:c-types-echantillons;288;2;3;0;conforme;S16;contrôle ciblé et structure
+informatique:cpp-boucle-embarquee;283;3;6;0;conforme;;structure uniquement
+conception-numerique:chassis;155;3;5;0;conforme;;structure uniquement
+conception-numerique:cao-cotation;355;3;6;0;conforme;S17;contrôle ciblé et structure
+conception-numerique:fabrication-coupon;376;2;4;0;conforme;S17;contrôle ciblé et structure
+materiaux:polymeres-structure;227;2;3;0;conforme;;structure uniquement
+materiaux:energie-stockee;195;2;3;0;conforme;;structure uniquement
+materiaux:metaux-rigidite;297;2;4;0;conforme;S18;contrôle ciblé et structure
+electronique:circuits;237;2;4;0;conforme;;structure uniquement
+electronique:commande-et-protection;247;2;3;0;conforme;;structure uniquement
+electronique:composants-rc;283;2;3;0;conforme;S19;contrôle ciblé et structure
+electronique:instrumentation-basse-tension;248;2;3;0;conforme;;structure uniquement
+genie-mecanique:transmissions;253;2;4;0;conforme;S20;contrôle ciblé et structure
+genie-mecanique:axes-roulements;301;2;3;0;conforme;;structure uniquement
+genie-mecanique:moteurs-et-point-de-service;307;2;3;0;conforme;;structure uniquement
+anglais-technique:datasheet;167;2;3;0;conforme;;structure uniquement
+anglais-technique:rapport-laboratoire;219;1;3;0;conforme;S22;contrôle ciblé et structure
+automatique:pid;296;1;2;0;conforme;;structure uniquement
+anthropologie:ouverture;124;1;2;0;conforme;;structure uniquement
+anthropologie:enquete;129;1;2;0;conforme;;structure uniquement
+medievale:ouverture;131;1;2;0;conforme;;structure uniquement
+neurosciences:ouverture;122;1;3;0;conforme;;structure uniquement
+geopolitique:ouverture;123;1;2;0;conforme;;structure uniquement
+art:ouverture;104;1;2;0;conforme;;structure uniquement
+art:composition;104;1;2;0;conforme;;structure uniquement
+musicologie:ouverture;128;1;3;0;conforme;;structure uniquement
+musicologie:syncope;123;1;2;0;conforme;;structure uniquement
+religions:ouverture;117;1;2;0;conforme;;structure uniquement
+archeologie:ouverture;115;1;2;0;conforme;;structure uniquement
+archeologie:site;126;1;2;0;conforme;;structure uniquement
+ia:ouverture;125;1;2;0;conforme;;structure uniquement
+ia:fuite;124;1;2;0;conforme;;structure uniquement
+robotique:ouverture;118;1;2;0;conforme;;structure uniquement
+robotique:reperes;136;1;3;0;conforme;;structure uniquement
+robotique:mobile-differentiel;262;2;4;0;conforme;S21;contrôle ciblé et structure
+robotique:capteurs-obstacles;190;2;4;0;conforme;S21;contrôle ciblé et structure
+robotique:actionneurs-integration;211;2;4;0;conforme;;structure uniquement
+evolution:ouverture;122;1;2;0;conforme;;structure uniquement
+medecine:ouverture;129;1;2;0;conforme;;structure uniquement
+astronomie:ouverture;104;1;3;0;conforme;;structure uniquement
+astronomie:couleur;123;1;3;0;conforme;;structure uniquement
+finance:ouverture;110;1;2;0;conforme;;structure uniquement
+ecologie:ouverture;122;1;3;0;conforme;;structure uniquement
+ecologie:azote;119;1;3;0;conforme;;structure uniquement
+ethique:ouverture;131;1;2;0;conforme;;structure uniquement
+ecriture:ouverture;116;1;2;0;conforme;;structure uniquement
+narratologie:ouverture;113;1;4;0;conforme;;structure uniquement
+narratologie:focalisation;126;1;2;0;conforme;;structure uniquement
+jeu:ouverture;125;1;2;0;conforme;;structure uniquement
+jeu:observation;106;1;3;0;conforme;;structure uniquement
+bonheur:ouverture;128;1;2;0;conforme;;structure uniquement
+esthetique:ouverture;124;1;2;0;conforme;;structure uniquement
+applications:ouverture;114;1;2;0;conforme;;structure uniquement
+applications:formulaire;119;1;3;0;conforme;;structure uniquement
+pedagogie:ouverture;111;1;2;0;conforme;;structure uniquement
+pedagogie:bareme;109;1;2;0;conforme;;structure uniquement
+memoire-recherche:ouverture;120;1;2;0;conforme;;structure uniquement
+math:fondements-1;438;2;;;conforme;S02;contrôle ciblé et structure
+math:fondements-2;288;2;;;conforme;;structure uniquement
+math:fondements-3;330;2;;;conforme;;structure uniquement
+math:fondements-4;272;1;;;conforme;S02;contrôle ciblé et structure
+math:fondements-5;363;1;;;conforme;;structure uniquement
+math:fondements-6;241;2;;;conforme;;structure uniquement
