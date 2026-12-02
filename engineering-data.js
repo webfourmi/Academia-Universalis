@@ -143,7 +143,7 @@ const engineeringLogic = engineeringLesson('boole','Algèbre de Boole et décisi
     ['Variables observables','Définis des booléens A = ordre de marche, V = mesure valide et O = obstacle détecté. Sépare les valeurs des mesures (par exemple 0,18 m) des propositions calculées.'],
     ['Portes logiques','ET est vrai si toutes les entrées sont vraies. OU est vrai si au moins une est vraie. NON inverse un bit [1]. La permission de marche M = A ET V ET NON O.'],
     ['Complément et tests','L’arrêt est NON A OU NON V OU O par les lois de De Morgan. Une table à trois entrées a huit lignes. Une seule ligne autorise la marche : A vrai, V vrai et O faux.'],
-    ['Du calcul au comportement','Recalculer la règle à chaque lecture. Une lecture indisponible force V à faux. Pour garder une marge d’arrêt, il faut aussi borner le délai de lecture, la vitesse et la distance de freinage.']
+    ['Du calcul au comportement','Recalculer la règle à chaque lecture. Une lecture indisponible force V à faux. Pour garder une marge d’arrêt, il faut aussi borner le délai de lecture, la vitesse et la distance de freinage. Une décision logique correcte ne garantit pas l’arrêt physique : un défaut du capteur, du pilote ou de l’alimentation peut invalider le modèle. Prévoir une coupure indépendante accessible et ne pas assimiler cet exercice à une fonction de sécurité certifiée.']
   ],
   dossier:'Résous un exercice de table de vérité du MIT [1] et repère la place des parenthèses dans la négation d’une expression.',
   activity:'Un mode d’essai ajoute une autorisation B. Propose une règle où un ordre de marche A ou d’essai B suffit, sous réserve d’une mesure valide et d’une zone libre.',
