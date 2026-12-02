@@ -351,3 +351,38 @@ Object.assign(engineeringLabs,{
     }
   }
 });
+
+Object.assign(engineeringLabs,{
+ calibrage:{
+ title:'Calibrage affine et résidu',references:['systems'],
+ parameters:[['x1','Référence 1 (mm)',0,100,1,20],['x2','Référence 2 (mm)',101,200,1,120],['y1','Lecture 1 (mm)',0,150,1,25],['y2','Lecture 2 (mm)',0,250,1,130],['x','Référence indépendante (mm)',0,200,1,80],['y','Lecture indépendante (mm)',0,250,1,91]],
+ model:'Deux points déterminent une droite y=ax+b. Le troisième point est indépendant ; le résidu est la lecture moins la prédiction. Pas de modèle probabiliste.',
+ task:'Prédire la lecture à 80 mm avant de calculer. Modifier ensuite la lecture indépendante sans modifier les points de calibrage.',
+ answer:'Avec les valeurs initiales a=1,05, b=4 mm, prédiction 88 mm et résidu +3 mm. La lecture indépendante ne change pas la droite.',
+ calculate({x1,x2,y1,y2,x,y}){const a=(y2-y1)/(x2-x1),b=y1-a*x1,p=a*x+b;return {metrics:[['Gain',a,''],['Décalage',b,'mm'],['Prédiction',p,'mm'],['Résidu',y-p,'mm']],plot:labPlot([[0,b],[200,200*a+b]],[0,Math.min(0,b,200*a+b),200,Math.max(1,b,200*a+b,y)],'Droite de calibrage','Référence (mm)','Lecture (mm)',[[x,p],[x,y]])};}
+ },
+ optimisation:{
+ title:'Optimiser une vitesse sous contrainte',references:['derivative'],
+ parameters:[['v0','Vitesse initiale (m/s)',0,1,.05,.2],['a','Coefficient linéaire (m/s²)',0,1,.05,.6],['b','Coefficient quadratique (m/s³)',.05,.5,.05,.15],['T','Durée maximale (s)',.5,4,.5,1]],
+ model:'v(t)=v0+at−bt² sur [0,T]. Maximum de la fonction signée, pas de sa valeur absolue. Modèle mathématique, sans limites de motorisation.',
+ task:'Comparer T=1 s puis T=3 s. Prédire si le maximum est intérieur ou sur une borne.',
+ answer:'Le sommet est à 2 s. Sur [0,1], maximum 0,65 m/s à 1 s ; sur [0,3], maximum 0,80 m/s à 2 s.',
+ calculate({v0,a,b,T}){const f=t=>v0+a*t-b*t*t,t=Math.min(T,a/(2*b)),pts=Array.from({length:81},(_,i)=>[T*i/80,f(T*i/80)]);return {metrics:[['Temps optimal',t,'s'],['Vitesse maximale',f(t),'m/s'],['Dérivée au maximum',a-2*b*t,'m/s²']],plot:labPlot(pts,[0,Math.min(0,f(T)),T,Math.max(.01,f(t))],'Vitesse selon le temps','Temps (s)','Vitesse (m/s)',[[t,Math.min(0,f(T))],[t,f(t)]])};}
+ },
+ rotations:{
+ title:'Rotations planes et composition',references:['complex','polar'],
+ parameters:[['x','Coordonnée x (m)',-5,5,.1,3],['y','Coordonnée y (m)',-5,5,.1,4],['alpha','Première rotation (°)',-180,180,1,90],['beta','Seconde rotation (°)',-180,180,1,0]],
+ model:'Rotation active autour de l’origine, sens positif antihoraire. Composition par addition des angles. Norme conservée.',
+ task:'Prédire la rotation de (3,4) de 90°, puis ajouter −90°. Comparer les normes.',
+ answer:'Après 90°, (−4,3) ; après −90° supplémentaire, (3,4). Norme 5 m dans les deux cas.',
+ calculate({x,y,alpha,beta}){const t=(alpha+beta)*Math.PI/180,X=x*Math.cos(t)-y*Math.sin(t),Y=x*Math.sin(t)+y*Math.cos(t),n=Math.hypot(x,y),m=Math.max(1,n)*1.1;return {metrics:[['x final',X,'m'],['y final',Y,'m'],['Norme initiale',n,'m'],['Norme finale',Math.hypot(X,Y),'m']],plot:labPlot([[0,0],[X,Y]],[-m,-m,m,m],'Vecteur tourné et vecteur initial','x (m)','y (m)',[[0,0],[x,y]])};}
+ },
+ fiabilite:{
+ title:'Série sans échec et borne de fiabilité',references:['binomial'],
+ parameters:[['n','Essais indépendants tous réussis',1,500,1,20],['confidence','Confiance unilatérale (%)',80,99,1,95]],
+ model:'Essais de Bernoulli indépendants à probabilité constante. Pour n succès sur n, borne inférieure exacte unilatérale p=(1−confiance)^(1/n). Ne démontre pas la sûreté du robot.',
+ task:'Comparer 20 et 299 succès à 95 %. Expliquer pourquoi répéter un seul scénario ne suffit pas à valider tous les usages.',
+ answer:'Bornes ≈86,09 % et 99,003 %. Les hypothèses d’indépendance et de probabilité constante doivent être justifiées.',
+ calculate({n,confidence}){const a=1-confidence/100,p=a**(1/n);return {metrics:[['Borne inférieure',100*p,'%'],['Borne supérieure du taux d’échec',100*(1-p),'%']],plot:labPlot(Array.from({length:100},(_,i)=>{const k=1+5*i;return [k,100*a**(1/k)]}),[1,0,500,100],'Borne selon le nombre de succès','Nombre de succès','Borne (%)')};}
+ }
+});
