@@ -42,32 +42,37 @@ function showCurriculum(yearIndex) {
       <div class="grid">${program.years.map((item,index)=>`<article class="card curriculum-year">
         <h3><button type="button" class="title-action" data-curriculum-year="${index}">Année ${index+1} · ${e(item.title)}</button></h3>
         <p>Semestres ${index*2+1} et ${index*2+2} · ${item.hours} h</p>
-        <p>${e(item.project)}</p><p class="curriculum-state">${curriculumYearStatus(item,catalog)}</p>
+        <p>${e(item.project)}</p>${curriculumUnitProgress(item.semesters.flat().flatMap(([, , refs=[]])=>refs),catalog)}<p class="curriculum-state">${curriculumYearStatus(item,catalog)}</p>
       </article>`).join('')}</div>${engineeringCompetencyPanel()}`;
     bindEngineeringCompetencies();
     v.querySelectorAll('[data-curriculum-year]').forEach(button=>button.onclick=()=>showCurriculum(Number(button.dataset.curriculumYear)));
     return;
   }
   v.innerHTML = `<button type="button" id="curriculum-back">Toutes les années du parcours</button>
-    <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>
+    <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>${curriculumUnitProgress(year.semesters.flat().flatMap(([, , refs=[]])=>refs),catalog)}<p><label for="curriculum-filter">Afficher les leçons</label> <select id="curriculum-filter"><option value="all">Toutes</option><option value="todo">À étudier</option><option value="done">Validées</option></select></p><p role="status" id="curriculum-filter-status"></p>
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
     ${year.workload?'<p>Les durées incluent les lectures, travaux dirigés, révisions et essais personnels.</p>':''}
     ${yearIndex===0?`<p><button type="button" onclick="showSpace('Hangar robotique')">${curriculumBadge()}Ouvrir AU-01</button>
     <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
-      <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>
+      <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>${curriculumUnitProgress(groups.flatMap(([, , refs=[]])=>refs),catalog)}
       ${yearIndex===0?`<p><button type="button" onclick="showEngineeringExam('semestre${index+1}')">Examen du semestre ${index+1}</button></p>`:''}
       ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
       <div class="grid">${groups.map(([name,topics,references = []],unitIndex)=>{
         const ready = references.filter(reference=>catalog.has(reference));
-        return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4><p>${e(topics)}${year.workload?.[index]?' · '+year.workload[index].units[unitIndex]+' h indicatives':''}</p>
+        return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4>${curriculumUnitProgress(references,catalog)}<p>${e(topics)}${year.workload?.[index]?' · '+year.workload[index].units[unitIndex]+' h indicatives':''}</p>
           ${ready.length?`<ul>${ready.map(reference=>{
             const {lesson,done}=catalog.get(reference);
-            return `<li><button type="button" class="title-action" data-curriculum-lesson="${e(reference)}">${curriculumBadge()}${e(lesson.title)}${done?' ✓':''}</button></li>`;
+            return `<li data-curriculum-complete="${done}"><button type="button" class="title-action" data-curriculum-lesson="${e(reference)}">${curriculumBadge()}${e(lesson.title)}${done?' <span aria-label="Validée">✓</span>':''}</button></li>`;
           }).join('')}</ul><p class="curriculum-state">Leçons disponibles${year.coverage?'':' · module en développement'}</p>`:'<p class="curriculum-state">À venir</p>'}
         </article>`;
       }).join('')}</div></section>`).join('')}`;
   v.querySelector('#curriculum-back').onclick=()=>go(12);
+  v.querySelector('#curriculum-filter').onchange=event=>{
+    const mode=event.target.value;let visible=0;
+    v.querySelectorAll('[data-curriculum-complete]').forEach(row=>{row.hidden=mode!=='all'&&(row.dataset.curriculumComplete==='true')!==(mode==='done');if(!row.hidden)visible++;});
+    v.querySelector('#curriculum-filter-status').textContent=visible+' leçons affichées (occurrences dans les unités).';
+  };
   v.querySelectorAll('[data-curriculum-lesson]').forEach(button=>button.onclick=()=>catalog.get(button.dataset.curriculumLesson).open());
 }
 
@@ -366,4 +371,10 @@ function universityDashboard(){
   panel.querySelector('[data-dashboard-progress]').onclick=()=>go(13);
   panel.querySelector('[data-dashboard-campus]').onclick=()=>go(11);
   return panel;
+}
+
+function curriculumUnitProgress(refs,catalog){
+ const available=[...new Set(refs)].map(ref=>catalog.get(ref)).filter(Boolean);
+ const done=available.filter(item=>item.done).length;
+ return available.length?`<p>${done} / ${available.length} leçons disponibles validées</p><progress aria-label="Leçons disponibles validées" value="${done}" max="${available.length}"></progress>`:'<p>Contenu à venir</p>';
 }
