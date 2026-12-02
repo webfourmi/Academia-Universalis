@@ -261,6 +261,7 @@ engineeringDisciplines.push(
       seminar:'Rédige le compte rendu d’une mesure non valide. Distingue observation et hypothèse.',
       seminarAnswer:'“The controller recorded an invalid reading at 30 Hz under bright ambient light.” Puis “Ambient light is a possible cause. We will repeat the test at a lower light level.”',
       glossary:[['Acceptance criterion','Critère annoncé pour juger la conformité.'],['Operating conditions','Conditions de fonctionnement couvertes par une donnée.']],
+      practice:[["TD 1 · Vocabulary","Traduire recommended operating conditions et absolute maximum ratings.","Conditions de fonctionnement recommandées ; limites absolues. Les secondes ne sont pas des consignes d’utilisation."],["TD 2 · Typical vs maximum","Table fictive : current typical 20 mA, maximum 35 mA à 25 °C. Quelle valeur utiliser pour un budget conservateur dans ces conditions ?","35 mA ; vérifier les autres conditions et transitoires. Typical ne garantit pas un maximum."],["TD 3 · Traceability","Construire une fiche de relevé pour une caractéristique électrique.","Modèle exact, révision, page, tableau, valeur, unité, conditions et statut min/typ/max. Écrire not specified si absent."],["TD 4 · AU-01","Comparer deux pilotes à partir de leurs fiches exactes, sans inventer les données manquantes.","Tableau tension recommandée, courant et durée, conditions thermiques, niveaux logiques, protections, module réel. Justifier le choix ou reporter la décision si une donnée critique manque."]],
       sources:['sensor','board']
     })]
   }
