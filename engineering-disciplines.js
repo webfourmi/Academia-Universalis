@@ -212,7 +212,7 @@ engineeringDisciplines.push(
         seminarAnswer:'Contrôler la polarité aux bornes à l’arrêt et la compatibilité des niveaux logiques. Prévoir une coupure accessible et une limitation de courant adaptée. Le premier essai moteur se fait châssis immobilisé, roues dégagées.',
         glossary:[['Pont en H','Étage de commutation qui peut inverser la polarité appliquée à une charge.'],['Découplage','Réduction locale des variations d’alimentation liées aux courants transitoires.']],
         practice:[["TD 1 · Courant de blocage","Moteur fictif R=4 Ω sous 6 V, vitesse nulle en régime établi, sans limitation. Indice : U/R.","1,5 A. Ce n’est pas le courant instantané initial avec inductance."],["TD 2 · Force contre-électromotrice","Même moteur, régime établi, force contre-électromotrice 4 V. Calculer I.","(6−4)/4=0,5 A."],["TD 3 · Bilan de puissance","Dans le cas précédent, calculer puissance électrique, pertes Joule et puissance électromagnétique convertie.","3 W ; 1 W ; 2 W. La puissance mécanique utile est moindre si pertes mécaniques."],["TD 4 · Projet","Deux moteurs sur le même rail consomment chacun 0,3 A en régime établi, 1,5 A au blocage ; électronique 0,2 A. Calculer les deux budgets.","0,8 A et 3,2 A sans limitation, sous hypothèses données. Vérifier fiches du bloc, pilote, conducteurs et protections ; ne pas choisir un fusible sur ce seul calcul."]],
-        sources:['drive','pwm']
+        sources:['drive','pwm'],lab:'moteur-cc'
       })
     ]
   },
