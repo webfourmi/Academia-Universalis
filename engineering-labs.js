@@ -386,3 +386,38 @@ Object.assign(engineeringLabs,{
  calculate({n,confidence}){const a=1-confidence/100,p=a**(1/n);return {metrics:[['Borne inférieure',100*p,'%'],['Borne supérieure du taux d’échec',100*(1-p),'%']],plot:labPlot(Array.from({length:100},(_,i)=>{const k=1+5*i;return [k,100*a**(1/k)]}),[1,0,500,100],'Borne selon le nombre de succès','Nombre de succès','Borne (%)')};}
  }
 });
+
+Object.assign(engineeringLabs,{
+ pente:{
+ title:'Adhérence sur un plan incliné',references:['friction'],
+ parameters:[['mass','Masse (kg)',.5,5,.1,2],['angle','Pente (°)',0,45,1,10],['mu','Coefficient statique',0,1,.01,.25]],
+ model:'Solide au repos, plan rigide, gravité 9,81 m/s². Le frottement statique équilibre la composante tangentielle si elle ne dépasse pas μN. Aucun mouvement après décrochage n’est simulé.',
+ task:'Prédire si le solide reste au repos à 10° puis 20° pour μ=0,25.',
+ answer:'À 10°, tan(10°)≈0,176<0,25 ; à 20°, tan(20°)≈0,364>0,25. Le second équilibre est impossible.',
+ calculate({mass,angle,mu}){const t=angle*Math.PI/180,N=mass*9.81*Math.cos(t),F=mass*9.81*Math.sin(t),limit=mu*N;return {metrics:[['Réaction normale',N,'N'],['Effort tangent',F,'N'],['Frottement maximal',limit,'N'],['Équilibre statique',F<=limit+1e-10?'Possible':'Impossible',''],['Angle limite',Math.atan(mu)*180/Math.PI,'°']]};}
+ },
+ freinage:{
+ title:'Latence et freinage idéal',references:['motion','friction'],
+ parameters:[['speed','Vitesse initiale (m/s)',0,.6,.01,.3],['delay','Délai total (s)',0,1,.05,.2],['decel','Décélération (m/s²)',.1,2,.1,.6]],
+ model:'Vitesse constante pendant le délai, puis décélération constante jusqu’à immobilité. Ne constitue pas une garantie de sécurité ; les délais, l’adhérence et les défauts réels doivent être évalués.',
+ task:'Comparer un délai nul et 0,2 s à 0,3 m/s et 0,6 m/s².',
+ answer:'Freinage 0,075 m dans les deux cas ; délai 0,2 s ajoute 0,06 m, total 0,135 m.',
+ calculate({speed,delay,decel}){const t=speed/decel,d=speed*delay+speed*speed/(2*decel),end=delay+t;return {metrics:[['Distance pendant le délai',speed*delay,'m'],['Distance de freinage',speed*speed/(2*decel),'m'],['Distance totale',d,'m'],['Durée totale',end,'s']],plot:labPlot([[0,speed],[delay,speed],[end,0]],[0,0,Math.max(.1,end),Math.max(.1,speed)],'Profil de vitesse idéal','Temps (s)','Vitesse (m/s)')};}
+ },
+ 'energie-cinetique':{
+ title:'Travail et énergie cinétique',references:['energy'],
+ parameters:[['mass','Masse (kg)',.5,5,.1,2],['initial','Vitesse initiale (m/s)',0,1,.05,0],['final','Vitesse finale (m/s)',0,1,.05,.5],['work','Travail moteur (J)',0,5,.05,.4]],
+ model:'Translation d’un solide de masse constante. Le théorème de l’énergie cinétique donne le travail net ; le travail des autres forces est déduit, non mesuré.',
+ task:'Avec les valeurs initiales, calculer le travail net et celui des autres forces.',
+ answer:'Variation d’énergie cinétique 0,25 J ; autres forces −0,15 J.',
+ calculate({mass,initial,final,work}){const delta=.5*mass*(final**2-initial**2);return {metrics:[['Énergie initiale',.5*mass*initial**2,'J'],['Énergie finale',.5*mass*final**2,'J'],['Travail net',delta,'J'],['Travail des autres forces',delta-work,'J']]};}
+ },
+ 'force-magnetique':{
+ title:'Force magnétique sur un conducteur',references:['field','magneticForce'],
+ parameters:[['B','Champ uniforme (T)',0,.5,.01,.1],['I','Courant (A)',0,3,.1,1],['L','Longueur active (m)',.01,.2,.01,.03],['angle','Angle courant-champ (°)',0,180,1,90]],
+ model:'Conducteur rectiligne dans un champ uniforme. Norme F=BIL sin θ ; direction donnée par le produit vectoriel. Ne modélise ni un moteur complet ni son échauffement.',
+ task:'Comparer les angles 0°, 30° et 90° avec les autres valeurs initiales.',
+ answer:'0 N, 0,0015 N et 0,003 N. La force est maximale à 90°.',
+ calculate({B,I,L,angle}){const F=B*I*L*Math.sin(angle*Math.PI/180);return {metrics:[['Force magnétique',F,'N'],['Force magnétique',1000*F,'mN']],plot:labPlot(Array.from({length:181},(_,i)=>[i,1000*B*I*L*Math.sin(i*Math.PI/180)]),[0,0,180,Math.max(.001,1000*B*I*L)],'Force selon l’angle','Angle (°)','Force (mN)')};}
+ }
+});
