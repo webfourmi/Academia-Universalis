@@ -46,3 +46,7 @@ Exécution locale sur Node et Chromium 158, avec serveur HTTP de test. Les onze 
 | Appareils physiques | Téléphone, tablette, installation native et robot AU-01 | Non exécutés. |
 
 La première exécution de la nouvelle suite a échoué sur un sélecteur qui recherchait les TD dans le panneau Atelier avant ouverture du groupe. Le test ouvre maintenant la rubrique « La naissance des civilisations » et contrôle les entrées visibles. Le scénario complet est passé sur les deux tailles. Les contrôles de référence externe sont documentés séparément dans le registre scientifique.
+
+## Phase 10 · Réception finale et reprise du cycle II
+
+Suite history-cycle réussie après rédaction. Contrôle des renvois locaux du dossier de réception et des comptes : 16 identifiants distincts, 20 séquences prévues, 100 heures annuelles et 205 minutes de TD du cycle I. Aucun changement de code durant cette phase.

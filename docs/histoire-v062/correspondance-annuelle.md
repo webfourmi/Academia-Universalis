@@ -4,7 +4,7 @@ La maquette suit l’audit V0.61 et préserve les identifiants. Elle compte six 
 
 ## Charge de travail et prérequis
 
-Les 100 h sont des heures de travail indicatives, réparties par type d’activité. Les 12 h d’évaluation comprennent l’épreuve de cycle (1 h 30), les examens semestriels prévus (2 h chacun), l’évaluation annuelle (4 h) et 2 h 30 de réception et remédiation. Les autres travaux de cycle se préparent dans les volumes de TD et de projet.
+Les 100 h sont des heures de travail indicatives, réparties par type d’activité. Les 12 h d’évaluation comprennent l’épreuve de cycle (1 h 30), les examens semestriels prévus (2 h chacun), l’évaluation annuelle (4 h) et 2 h 30 de réception et remédiation. Les autres travaux de cycle se préparent dans les volumes de TD et de projet. Dans le cycle I, les six TD occupent 3 h 25 sur les 4 h prévues pour les activités longues.
 
 | Cycle | Lecture h | Exercices h | Révision h | Projets, TD et séminaires h | Évaluation h | Total h | Prérequis | Preuve |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -18,9 +18,11 @@ Les 100 h sont des heures de travail indicatives, réparties par type d’activi
 
 ## Correspondance des séquences
 
+Les codes R01 à R04 renvoient aux entrées du [référentiel universitaire V0.61](../audit-pedagogique-v061/02-referentiel-universitaire.md). Les dossiers internes des cycles II à VI sont à constituer avant publication.
+
 **Compétences finales**. Situer des sociétés dans leur chronologie, critiquer une trace, comparer des explications et défendre une thèse documentée. 36 leçons ou séquences, dont 20 à créer.
 
-**Épreuves**. S1 · Critique de deux traces du Néolithique et comparaison entre régions, 2 h. S2 · Comparer deux politiques impériales sur un dossier inédit, 2 h. Année · Dossier comparatif annoté et défense orale de la portée de trois preuves, 4 h.
+**Épreuves**. S1 · Relier une contrainte chronologique à une trace urbaine, puis comparer deux usages de documents administratifs ou politiques issus des cycles II et III, 2 h. S2 · Comparer deux politiques impériales à partir de dossiers inédits de régions différentes et discuter leur contexte de circulation, 2 h. Année · Dossier comparatif annoté et défense orale de la portée de trois preuves, 4 h.
 
 ### Semestre 1 · Cycle 1 · Origines et méthodes
 
