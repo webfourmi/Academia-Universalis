@@ -15,6 +15,8 @@ Les dimensions du pack sont celles du [fabricant Tenergy](https://www.tenergy.co
 
 ## Préparer le coupon et le montage à blanc
 
+Le [STL nominal du coupon](../models/au01-coupon-supports.stl) est prêt à importer. La [fiche d’atelier](au-01-fiche-coupon.md) contient les cotes attendues et les relevés. Reproduire le STL depuis le dépôt avec `PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 tests/au01-supports.py --regenerer-coupon` sous FreeCAD 1.0.
+
 1. Ouvrir la macro dans FreeCAD et l’exécuter. Les trois supports sont placés dans le même repère que le plateau. Le coupon est masqué dans la vue d’assemblage. Le rendre visible dans l’arborescence pour l’exporter seul.
 2. Ajuster les paramètres de la feuille à partir des mesures. Relancer `build()` dans le contexte de la macro. Reporter la même épaisseur du plateau dans les deux feuilles. Enregistrer un nouveau FCStd si nécessaire. Vérifier la validité des pièces et exporter les pièces une à une.
 3. Importer le coupon dans le trancheur de l’Ender-3 V3 Plus en millimètres. Poser sa plus grande face sur le plateau. Garder la même matière, la même buse et les mêmes réglages d’impression pour le support final. Après refroidissement, noter les cotes, le jeu, les écarts et l’effort ressenti au clipsage et au serrage. Trancher et comparer les supports après correction, y compris les ponts ou zones nécessitant un support.

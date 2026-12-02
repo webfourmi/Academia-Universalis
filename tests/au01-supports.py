@@ -1,10 +1,12 @@
 """Audite l'assemblage nominal et l'export maillage dans FreeCAD."""
+from argparse import ArgumentParser
 from itertools import combinations
-from math import isclose
+from math import hypot, isclose
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import FreeCAD
 import Mesh
+import MeshPart
 import Part
 from FreeCAD import Vector
 
@@ -70,6 +72,33 @@ with TemporaryDirectory() as output:
         mesh = Mesh.Mesh(str(target))
         assert mesh.CountFacets > 0 and mesh.isSolid(), piece.Name
 
+# Le fichier d'atelier reproduit le coupon nominal et repose à z = 0.
+parser = ArgumentParser(description=__doc__)
+parser.add_argument("--regenerer-coupon", action="store_true", help="réécrire le STL nominal")
+options = parser.parse_args()
+coupon_stl = root / "models/au01-coupon-supports.stl"
+if options.regenerer_coupon:
+    MeshPart.meshFromShape(Shape=coupon.Shape, LinearDeflection=0.015,
+                           AngularDeflection=0.1, Relative=False).write(str(coupon_stl))
+published = Mesh.Mesh(str(coupon_stl))
+assert published.isSolid() and published.countComponents() == 1
+bounds = published.BoundBox
+for actual, target in [(bounds.XLength, 52), (bounds.YLength, 48),
+                       (bounds.ZLength, 8), (bounds.ZMin, 0)]:
+    assert isclose(actual, target, abs_tol=0.01)
+assert isclose(published.Volume, coupon.Shape.Volume, rel_tol=0.001)
+
+vertices = [point.Vector for point in published.Points]
+for x in (-18.7, 18.7):
+    for y in (-5.7, 15.7):
+        for z in (0, 2):
+            assert any((v - Vector(x, y, z)).Length < 0.01 for v in vertices), (x, y, z)
+for x, radius in [(-10, 0.8), (0, 1.7), (10, 0.9)]:
+    for z in (0, 8):
+        ring = [v for v in vertices if abs(v.z - z) < 0.01
+                and abs(hypot(v.x - x, v.y + 18) - radius) < 0.01]
+        assert len(ring) >= 8, (x, z, radius)
+
 dimensions = supports["dimensions"]
 dimensions.set("B4", "47")
 supports["doc"].recompute()
@@ -79,4 +108,4 @@ except ValueError as error:
     assert "Découpe" in str(error)
 else:
     raise AssertionError("Découpe hors enveloppe acceptée.")
-print("FreeCAD : assemblage, dix perçages d'appui et de montage, coupon et quatre STL vérifiés.")
+print("FreeCAD : assemblage, dix perçages d'appui et de montage, coupon et quatre STL vérifiés. STL d’atelier conforme aux cotes nominales.")
