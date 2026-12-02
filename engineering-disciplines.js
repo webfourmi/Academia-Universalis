@@ -126,6 +126,8 @@ void loop() {
         goal:'Relier les propriétés recherchées aux efforts et proposer un essai comparatif reproductible.',
         prerequisite:'Forces, masses et emploi du trancheur.',
         sections:[
+    ["Structure et choix du matériau","Les polymères sont constitués de macromolécules ; leur organisation et leur mobilité influencent leur comportement. Les propriétés d’une pièce imprimée dépendent aussi du procédé, de la porosité et de l’orientation. Comparer les fiches du filament exact et les éprouvettes, sans attribuer une valeur universelle au PLA ou au PETG."],
+    ["Fluage et fatigue","Le fluage est une déformation qui évolue sous charge maintenue ; la fatigue correspond à une dégradation sous sollicitations répétées. Un support peut réussir un essai statique et échouer en service. Prévoir des essais de maintien et de cycles à charge et température documentées."],
           ['Du besoin au matériau','Une pièce qui reprend une charge doit satisfaire une limite de déformation, une masse et un encombrement. Les catégories « métal » et « polymère » ne suffisent pas à prédire les performances d’une pièce.'],
           ['Deux filaments','PLA et PETG sont des familles de filaments thermoplastiques. Les températures recommandées et l’adhérence dépendent de la formulation et du fabricant [1]. Lire la fiche spécifique et consigner le profil utilisé.'],
           ['Orientation et fabrication','Comparer les filaments avec la même géométrie, le même critère et des réglages adaptés documentés. Les couches, périmètres et défauts d’adhésion influencent la rupture. Ne transpose pas directement un résultat à une autre orientation.'],
@@ -144,6 +146,7 @@ void loop() {
         goal:'Estimer l’autonomie à partir de la capacité et d’un budget de puissance, avec une marge explicite.',
         prerequisite:'Conversions, puissance électrique et moyenne.',
         sections:[
+    ["Énergie disponible et bilan","L’énergie délivrée vaut l’intégrale de U(t)I(t) dt. Une batterie hypothétique de 7,4 V et 2 Ah représente environ 14,8 Wh nominaux. Si seulement 80 % sont utilisables et le rendement global vaut 85 %, l’énergie utile estimée est 10,064 Wh, soit environ 2,0 h à 5 W utiles constants. Ces hypothèses ne constituent pas une consigne de décharge ; respecter les limites et protections du fabricant."],
           ['De la chimie au courant','Une batterie convertit de l’énergie chimique en énergie électrique. Les batteries rechargeables sont conçues pour permettre la réaction inverse sous conditions de charge contrôlées [1].'],
           ['Capacité et énergie','La capacité nominale Q en Ah décrit une quantité de charge. Pour une tension nominale U en V, E≈UQ donne une approximation en Wh. La tension varie en fonctionnement.'],
           ['Consommation du robot','Additionner les puissances moyennes des sous-systèmes en tenant compte des phases d’arrêt et de mouvement. Estimer t≈E_utilisable/P_moyenne, en heures. Évaluer séparément les pointes de courant.'],
