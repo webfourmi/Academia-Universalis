@@ -237,6 +237,7 @@ engineeringDisciplines.push(
       seminar:'Compare une réduction 2:1 et une 4:1 pour le même moteur au régime fixé. Propose un test si le robot peine à démarrer.',
       seminarAnswer:'À rendement égal, 4:1 donne la moitié de la vitesse et le double du couple de 2:1. Vérifier aussi frottements, courant disponible, accouplement et tension sous charge.',
       glossary:[['Réduction','Rapport entre la vitesse d’entrée et la vitesse de sortie en valeur absolue.'],['Liaison pivot','Liaison idéale autorisant une rotation relative autour d’un axe.']],
+      practice:[["TD 1 · Réduction","Pignon 15 dents, roue 45 dents, entrée 900 tr/min. Indice : rapport des dents.","i=3 ; sortie 300 tr/min en sens opposé."],["TD 2 · Couple utile","i=5, rendement 0,8, couple entrée 0,03 N·m.","Couple sortie 0,12 N·m. La réduction ne multiplie pas la puissance."],["TD 3 · Deux étages","Rapports 3 et 5, rendements 0,9 et 0,8, entrée 1500 tr/min et 0,02 N·m.","i=15, rendement 0,72, sortie 100 tr/min et 0,216 N·m ; puissance entrée 3,142 W, sortie 2,262 W."],["TD 4 · Projet","Roue rayon 40 mm, vitesse cible 0,2 m/s, moteur au point de service 100 rad/s. Trouver la réduction idéale.","ω roue=5 rad/s ; i=20. Vérifier ensuite couple, rendement, encombrement et courbe constructeur."]],
       sources:['mechanicalPower','design'],lab:'transmissions'
     })]
   },
