@@ -36,6 +36,8 @@ addEngineeringYearOne('electronique',engineeringLesson('composants-rc','Diodes, 
   goal:'Distinguer résistance, diode et condensateur, puis estimer le temps de charge d’un RC.',
   prerequisite:'Loi d’Ohm, circuits série et réponse exponentielle du premier ordre.',
   sections:[
+    ["Démonstration et condition initiale","La maille donne U=Ri+uC et i=C duC/dt. Donc RC duC/dt+uC=U. Pour une tension initiale u0, la solution est uC(t)=U+(u0−U)exp(−t/RC). En décharge vers zéro, uC=u0 exp(−t/RC). Référence consultée : OpenStax, University Physics 2, §10.5, https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits."],
+    ["Exercice corrigé : délai de seuil","Avec τ=0,10 s, une charge initialement nulle atteint 90 % de sa valeur finale après −τ ln(0,10)=0,2303 s. Un filtre RC peut donc retarder une détection ; vérifier ce délai dans le budget temporel global."],
     ['Choisir le modèle de chaque composant','Une résistance idéale donne U=RI. Dans le modèle simplifié, une diode conduit dans un sens au-delà d’une tension qui dépend du courant et de la température. Lire sa fiche. Un condensateur idéal vérifie q=CU, avec q en coulombs et C en farads. Sa tension ne change pas instantanément sous un courant fini.'],
     ['Charge à tension constante','Pour une source idéale U, une résistance R et un condensateur initialement déchargé, uC=U(1−e^(−t/RC)) [1]. R en Ω et C en F donnent τ=RC en s. Le courant vaut (U−uC)/R et décroît vers zéro.'],
     ['Interprétation et ordres de grandeur','Avec R=10 kΩ et C=10 µF, τ=0,10 s. Sous 5 V, après 0,10 s, uC≈3,16 V. Ce délai peut lisser une variation rapide, mais retarde aussi un changement réel. Un lissage matériel ne remplace pas l’arrêt sur données périmées.'],
@@ -57,6 +59,7 @@ addEngineeringYearOne('electronique',engineeringLesson('instrumentation-basse-te
   goal:'Choisir la position d’un instrument, calculer son effet et établir un diagnostic de chute de tension.',
   prerequisite:'Loi d’Ohm, puissance en W et règles de nœuds.',
   sections:[
+    ["Exercice corrigé : charge de mesure","Deux résistances de 100 kΩ forment un diviseur sous 5 V. Avec un voltmètre de 10 MΩ, la branche basse équivaut à 99,01 kΩ et la lecture est 2,4876 V. L’écart par rapport à 2,5 V vaut −0,0124 V, soit environ −0,50 %. Ce calcul isole l’effet de charge, sans inclure la précision propre du voltmètre."],
     ['Le montage réel','Un voltmètre se branche en parallèle des points mesurés. Un ampèremètre s’insère en série, avec configuration et protection adaptées [1]. Pour un premier essai, travailler sur une source basse tension protégée, vérifier les bornes du multimètre hors alimentation et éviter tout contact direct en mode ampèremètre entre les deux pôles.'],
     ['Mesure indirecte du courant','Une résistance connue de faible valeur en série permet d’estimer I=U/R par une mesure de tension. La chute qu’elle ajoute modifie le circuit et elle dissipe I²R. Choisis une puissance nominale adaptée et commence dans le simulateur.'],
     ['Charge introduite par le voltmètre','Sur un diviseur équilibré de deux résistances de 100 kΩ sous 5 V, on attend 2,50 V à vide. Un voltmètre d’entrée 1 MΩ en parallèle avec la résistance du bas donne une branche équivalente d’environ 90,9 kΩ. La lecture devient 5×90,9/190,9≈2,38 V.'],
