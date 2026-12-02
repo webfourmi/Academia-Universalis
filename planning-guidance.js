@@ -9,7 +9,12 @@ function planningPrerequisites(item, byCourseReference) {
 }
 
 function planningPracticalItems(items) {
-  if(curriculumMode()==='libre')return [];
+  if(curriculumMode()==='libre')return items.flatMap(item=>{
+    const work=historyDirectedWork(item.course,item.lesson);
+    const copyKey=item.course.key+':'+item.lesson.id+':td:0';
+    if (!work || !studyItemComplete(item) || S.notes[copyKey]?.trim()) return [];
+    return [{kind:'td',courseKey:item.course.key,lessonId:item.lesson.id,title:work.title,minMinutes:work.minutes}];
+  });
   const reports=S.engineeringLabReports||{};
   const labs=new Map();
   for(const item of items){
@@ -33,7 +38,8 @@ function planningProjectStep(items) {
 }
 
 function openPlanningActivity(slot) {
-  if(slot.kind==='pratique')showEngineeringLab(slot.id);
+  if(slot.kind==='td')spaceLesson(slot.courseKey,slot.lessonId,'lesson-history-td');
+  else if(slot.kind==='pratique')showEngineeringLab(slot.id);
   else if(slot.kind==='projet'){
     showSpace('Hangar robotique');
     const mission=v.querySelector('[data-mission="'+slot.id+'"]')?.closest('details');
@@ -45,4 +51,4 @@ function openPlanningActivity(slot) {
   }else if(slot.item)showStudySession(slot.item.key,slot.minutes);
 }
 
-const planningLabels={revision:'Réviser',cours:'Étudier',pratique:'Travaux pratiques',projet:'Projet'};
+const planningLabels={td:'Travaux dirigés',revision:'Réviser',cours:'Étudier',pratique:'Travaux pratiques',projet:'Projet'};

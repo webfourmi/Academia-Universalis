@@ -1,6 +1,7 @@
 const civilisations = [
 {
   "id": "evolution-humaine",
+  "revision": 2,
   "questionMetadata": [
     {
       "kind": "quiz",
@@ -58,11 +59,11 @@ const civilisations = [
   ],
   "title": "L’évolution humaine : un arbre, non une échelle",
   "goal": "Expliquer divergence, coexistence et évolution en mosaïque ; interpréter deux datations.",
-  "prerequisite": "Aucun. Durée indicative : 2 heures, hors séminaire.",
+  "prerequisite": "Point de départ du cycle. Lire une frise de gauche à droite et distinguer un spécimen de l’espèce à laquelle il est attribué. Rappel : ka signifie millier d’années. Compter environ 2 heures hors TD et séminaire.",
   "sections": [
     [
       "Parentés",
-      "Humains, chimpanzés et bonobos partagent un ancêtre commun. Les humains ne descendent pas des chimpanzés actuels. L’évolution est ramifiée, non une marche vers la perfection. [1] Imaginez une bifurcation : deux populations issues d’une même population ancestrale suivent des trajectoires différentes. Chaque branche peut à son tour se diviser, se maintenir ou disparaître. Les espèces actuelles se situent aux extrémités des branches survivantes. On peut donc représenter un proche parent à côté d’une lignée, sans le placer sur le chemin qui mène à cette lignée."
+      "Humains, chimpanzés et bonobos partagent un ancêtre commun. Les humains ne descendent pas des chimpanzés actuels. L’évolution est ramifiée, non une marche vers la perfection. [7] Imaginez une bifurcation : deux populations issues d’une même population ancestrale suivent des trajectoires différentes. Chaque branche peut à son tour se diviser, se maintenir ou disparaître. Les espèces actuelles se situent aux extrémités des branches survivantes. On peut donc représenter un proche parent à côté d’une lignée, sans le placer sur le chemin qui mène à cette lignée."
     ],
     [
       "Les preuves",
@@ -74,11 +75,11 @@ const civilisations = [
     ],
     [
       "Jebel Irhoud : anatomie",
-      "Les fossiles marocains associent une face relativement moderne et une boîte crânienne plus allongée. Cette évolution en mosaïque soutient une attribution à une phase ancienne de Sapiens. [3] La morphologie du visage et celle de la boîte crânienne sont deux séries de caractères. Leur combinaison à Irhoud montre que des caractères associés aux humains actuels ont pu apparaître à des rythmes différents. L’étude d’Hublin et de ses collègues porte sur cette attribution anatomique. Elle répond à une autre question que celle du laboratoire chargé de la datation. [3]"
+      "Les fossiles marocains associent une face relativement moderne et une boîte crânienne plus allongée. Cette évolution en mosaïque soutient une attribution à une phase ancienne de Sapiens. [3] La morphologie du visage et celle de la boîte crânienne sont deux séries de caractères. Leur combinaison à Irhoud montre que des caractères associés aux humains actuels ont pu apparaître à des rythmes différents. Hublin et ses collègues discutent cette attribution à partir de comparaisons anatomiques. Leur correctif de 2018 rectifie notamment les pourcentages des axes de la figure 3a et l’identification de spécimens comparatifs de Qafzeh. Ce correctif concerne les comparaisons morphologiques ; les estimations d’âge relèvent de l’étude de Richter. [3, 4, 8]"
     ],
     [
       "Jebel Irhoud : datation",
-      "La thermoluminescence des silex chauffés mesure le temps depuis leur dernière chauffe : 315 000 ± 34 000 ans. La résonance de spin électronique couplée aux séries de l’uranium sur une dent donne 286 000 ± 32 000 ans. Le contexte stratigraphique relie les silex aux fossiles. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Ce recouvrement descriptif ne constitue pas un test statistique d’accord : il faut connaître la définition des incertitudes, leurs éventuelles corrélations et les biais des méthodes. Le lien entre les événements dépend aussi de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
+      "Pour les silex chauffés de la couche 7, Richter et al. (2017) donnent une moyenne pondérée de 315 000 ± 34 000 ans (incertitude totale à un écart-type, d’après les méthodes et le tableau 1). Cette méthode estime le temps écoulé depuis une chauffe suffisante pour réinitialiser le signal. Une estimation recalculée combinant séries de l’uranium et résonance de spin électronique sur une dent de la mandibule Irhoud 3 donne 286 000 ± 32 000 ans. Ces deux résultats ne datent pas directement la naissance de notre espèce. Les silex et les nouveaux restes sont associés par leur contexte, dans un sédiment hétérogène. Pour la mandibule fouillée anciennement, la position exacte d’Irhoud 3 est inconnue. L’âge de 286 ± 32 ka correspond à un modèle de captation rapide de l’uranium suivi d’un système fermé ; l’article présente aussi un modèle de captation continue. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Ce recouvrement descriptif ne constitue pas un test statistique d’accord : il faut connaître la définition des incertitudes, leurs éventuelles corrélations et les biais des méthodes. Le lien entre les événements dépend aussi de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
     ],
     [
       "Populations et échanges",
@@ -184,16 +185,18 @@ const civilisations = [
       "https://humanorigins.si.edu/evidence/human-family-tree",
       "Chronologie indicative",
       "anglais"
-    ]
+    ],
+    ["Hublin et al.", "Author Correction · New fossils from Jebel Irhoud", "2018", "https://doi.org/10.1038/s41586-018-0166-3", "Rectifications morphométriques et précisions sur les spécimens de comparaison", "anglais"]
   ],
   "overview": "<p><strong>Introduction.</strong> Les fossiles ne livrent que des fragments de populations dispersées dans le temps et l’espace. Comment passer de ces fragments à une histoire des parentés humaines ? On examinera d’abord les indices de parenté et de coexistence, puis on dissociera, à Jebel Irhoud, l’identification des fossiles de la mesure de leur âge.</p><p><strong>Passerelle facultative et approfondissement :</strong> Génétique et physique : comparer fossiles, génomes et datations.</p>"
 },
 {
   "id": "migrations-humaines",
+  "revision": 2,
     "revisionQuestions": [{"kind":"recall","prompt":"Convertissez 1,85–1,78 Ma en ka et expliquez ce que cette datation établit.","answer":"1. 1 Ma=1000 ka.\n2. 1,85×1000=1850 ka ; 1,78×1000=1780 ka.\n3. La borne 1850 ka est la plus ancienne.\n4. Les outils attestent une occupation locale dans les couches concernées, non la date du premier départ d’Afrique ni un itinéraire précis.","notionIds":["Datation et dispersion"],"difficulty":"application","remediation":"Dmanisi : premiers Homo en Eurasie"}],
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
-  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Rappel : une trace date un lieu et un événement précis. 1 Ma = 1 000 ka. Pour comparer des âges, convertissez d’abord les unités.",
   "sections": [
     [
       "Une histoire de populations",
@@ -201,7 +204,7 @@ const civilisations = [
     ],
     [
       "Dmanisi : premiers Homo en Eurasie",
-      "En Géorgie, les outils des couches anciennes ont été datés en 2011 entre 1,85 et 1,78 million d'années ; les fossiles de couches ultérieures avoisinent 1,77 million d'années. Une étude de 2022 situe les occupations vers 1,80–1,76 Ma. Les estimations évoluent avec les méthodes. [1, 2] Pour comparer des dates, utilisez une unité commune : 1 Ma vaut 1 000 ka. Exemple résolu : 1,75 Ma × 1 000 = 1 750 ka. Dans le dossier de Dmanisi, distinguez les outils des niveaux les plus anciens et les fossiles provenant de niveaux ultérieurs. La présence d’un site à une date donnée fournit une borne pour la présence locale. La date du premier départ d’Afrique reste une autre question. [1, 2]"
+      "En Géorgie, les outils des couches anciennes ont été datés en 2011 entre 1,85 et 1,78 million d'années ; les fossiles de couches ultérieures avoisinent 1,77 million d'années. Ce cadre reste une estimation de la séquence de dépôts et de l’occupation locale. Les études de formation du site examinent aussi comment les niveaux fossilifères et les traces d’occupation ont été constitués. [1, 2] Pour comparer des dates, utilisez une unité commune : 1 Ma vaut 1 000 ka. Exemple résolu : 1,75 Ma × 1 000 = 1 750 ka. Dans le dossier de Dmanisi, distinguez les outils des niveaux les plus anciens et les fossiles provenant de niveaux ultérieurs. La présence d’un site à une date donnée fournit une borne pour la présence locale. La date du premier départ d’Afrique reste une autre question. [1, 2]"
     ],
     [
       "Le crâne D4500",
@@ -209,11 +212,11 @@ const civilisations = [
     ],
     [
       "Sapiens au Levant",
-      "Une étude de 2018 propose 177–194 milliers d'années pour le maxillaire Misliya-1. Sharp et Paces contestent l'interprétation de certaines mesures uranium-thorium. Une date de présence ne suffit pas à démontrer une filiation avec les populations actuelles. [4, 5] Placez la plage 177–194 ka sur une droite des âges : 194 ka représente la borne la plus ancienne. Comparez ensuite avec une seconde plage, dans la même unité, avant de parler d’antériorité. La discussion sur Misliya porte aussi sur les matériaux et événements datés. La chronologie et l’identification du fossile doivent donc être examinées ensemble, avec leurs incertitudes respectives. [4, 5]"
+      "Une étude de 2018 propose 177–194 milliers d'années pour le maxillaire Misliya-1. Sharp et Paces contestent l'interprétation de certaines mesures uranium-thorium. Leur réanalyse concerne les croûtes calcitiques : ils proposent un âge minimal de 60–70 ka, ce qui ne constitue pas une datation du décès de l’individu. Dans leur réponse de 2018, Hershkovitz et ses collègues maintiennent une estimation proche de 185 ka en s’appuyant notamment sur les silex chauffés et les autres éléments du dossier. [9] Le débat porte sur le poids des différentes preuves, pas seulement sur deux nombres opposés. Une date de présence ne suffit pas à démontrer une filiation avec les populations actuelles. [4, 5] Placez la plage 177–194 ka sur une droite des âges : 194 ka représente la borne la plus ancienne. Comparez ensuite avec une seconde plage, dans la même unité, avant de parler d’antériorité. La discussion sur Misliya porte aussi sur les matériaux et événements datés. La chronologie et l’identification du fossile doivent donc être examinées ensemble, avec leurs incertitudes respectives. [4, 5]"
     ],
     [
       "Sahul",
-      "Lorsque les mers étaient plus basses, Australie et Nouvelle-Guinée formaient le Sahul. Des traversées maritimes restaient nécessaires. À Madjedbebe, des outils et des sédiments datés par luminescence ont conduit les chercheurs à proposer une occupation vers 65 000 ans ; cette ancienneté demeure discutée. [6] Sur la carte, distinguez l’étendue du Sahul aux basses mers, l’emplacement du site et un itinéraire hypothétique. Le contexte maritime rend les franchissements plausibles et nécessaires pour atteindre le Sahul, mais la position du site ne permet pas de choisir un point de départ, une traversée précise ou un type d’embarcation. [6]"
+      "Lorsque les mers étaient plus basses, Australie et Nouvelle-Guinée formaient le Sahul. Des traversées maritimes restaient nécessaires. À Madjedbebe, Clarkson et ses collègues associent des objets d’une bande stratigraphique à une chronologie OSL sur le sédiment et proposent un début d’occupation vers 65 ka. Cette date dépend de l’association des objets au sable daté. Les auteurs mobilisent des remontages et la stratigraphie pour défendre l’intégrité du contexte ; une discussion publiée porte sur le déplacement possible d’objets dans les dépôts. [6, 10] Sur la carte, distinguez l’étendue du Sahul aux basses mers, l’emplacement du site et un itinéraire hypothétique. Le contexte maritime rend les franchissements plausibles et nécessaires pour atteindre le Sahul, mais la position du site ne permet pas de choisir un point de départ, une traversée précise ou un type d’embarcation. [6]"
     ],
     [
       "Amériques",
@@ -341,16 +344,19 @@ const civilisations = [
       "https://doi.org/10.5066/P9E36U4B",
       "Données CC0 ; consultation 27/11/2026",
       "anglais"
-    ]
+    ],
+    ["Hershkovitz et al.", "Response to Comment on The earliest modern humans outside Africa", "2018", "https://openresearch-repository.anu.edu.au/items/268d20bb-998e-45e7-8e46-16661e113ddd", "Réponse scientifique ; résumé ANU consulté le 02/12/2026, texte intégral restreint dans ce dépôt", "anglais"],
+    ["O’Connell et al.", "When did Homo sapiens first reach Southeast Asia and Sahul?", "2018", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744/", "Discussion du contexte et de l’association des artefacts à Madjedbebe", "anglais"]
   ],
   "overview": "<p><strong>Introduction.</strong> Des outils en Géorgie, une mâchoire au Levant, des sédiments dans le Sahul et des empreintes au Nouveau-Mexique offrent quatre façons d’attester une présence. Comment comparer des traces aussi différentes pour discuter d’une dispersion ? Pour chaque site, relevez le matériau daté, l’événement auquel il est relié et la portée de la conclusion.</p><p><strong>Passerelle facultative et approfondissement :</strong> Géographie : comparer les preuves de présence et les itinéraires hypothétiques.</p>"
 },
   {
   "id": "mobilites",
+  "revision": 2,
   "revisionQuestions": [{"kind":"recall","prompt":"Dix dents sont étudiées, quatre attribuées à l’automne. Calculez la proportion et discutez la résidence.","answer":"1. Diviser 4 par 10 : 0,4.\n2. Multiplier par 100 : 40 % des dents.\n3. Plusieurs dents peuvent appartenir au même animal ; ce n’est pas nécessairement 40 % des animaux.\n4. Des visites automnales répétées peuvent produire le même dépôt. Examiner les unités stratigraphiques et des indices saisonniers indépendants.","notionIds":["Mobilité saisonnière"],"difficulty":"analysis","remediation":"Comparer les preuves"}],
   "title": "Chasseurs-cueilleurs et mobilités",
   "goal": "Distinguer mobilité résidentielle et logistique, interpréter trois indices archéologiques et défendre une hypothèse réfutable.",
-  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines ; distinguer observation et interprétation.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines. Rappel : observer une réfection de mur et inférer la durée de résidence sont deux opérations distinctes.",
   "overview": "<p><strong>Introduction.</strong> Des foyers, des outils et des dents d’animaux révèlent des activités accomplies en des lieux et à des moments différents. Comment reconstituer la durée d’un séjour et distinguer un camp occupé longtemps d’un site revisité ? La leçon combine les échelles de mobilité de Binford et une étude archéologique de la saison de chasse à Hayonim.</p><p>Pourquoi se déplacer, pourquoi revenir, pourquoi rester ? Étude essentielle : 40 min ; parcours universitaire : 2 h ; recherche : 4 h.</p><p><strong>Passerelle facultative et approfondissement :</strong> Anthropologie et écologie : tester les hypothèses de mobilité saisonnière.</p>",
   "sections": [
     [
@@ -371,7 +377,7 @@ const civilisations = [
     ],
     [
       "Étude originale : Hayonim",
-      "Lieberman (1991) analyse les couches de cément des dents de gazelles de Hayonim pour estimer leur saison de mort. L’étude propose une fréquentation sur plusieurs saisons. Elle repose sur la relation entre croissance dentaire et cycle annuel, ainsi que sur la qualité de conservation et du contexte. Une accumulation de visites distinctes reste à examiner. [2] Dans l’étude, la dent sert à estimer la saison de mort de la gazelle, à partir de la relation entre croissance du cément et cycle annuel. Présentez d’abord cette observation biologique. Pour en faire un indice de résidence, il faut ensuite relier la chasse, l’apport de la carcasse et le dépôt à une même séquence. Plusieurs saisons représentées sont compatibles avec plusieurs modalités d’occupation. [2]"
+      "Lieberman (1991) analyse les couches de cément des dents de gazelles de Hayonim pour estimer leur saison de mort. L’auteur présente les résultats comme un argument en faveur d’une occupation annuelle de Hayonim. Dans son introduction (p. 47), il définit toutefois la sédentarité au sens large, par une occupation relativement longue sur plusieurs saisons et une modification anthropique du milieu. [2] Il faut distinguer cette définition de la résidence ininterrompue d’un même groupe. Elle repose sur la relation entre croissance dentaire et cycle annuel, ainsi que sur la qualité de conservation et du contexte. Une accumulation de visites distinctes reste à examiner. [2] Dans l’étude, la dent sert à estimer la saison de mort de la gazelle, à partir de la relation entre croissance du cément et cycle annuel. Présentez d’abord cette observation biologique. Pour en faire un indice de résidence, il faut ensuite relier la chasse, l’apport de la carcasse et le dépôt à une même séquence. Plusieurs saisons représentées sont compatibles avec plusieurs modalités d’occupation. [2]"
     ],
     [
       "Comparer les preuves",
@@ -558,10 +564,11 @@ const civilisations = [
 },
   {
   "id": "neolithiques",
+  "revision": 2,
   "revisionQuestions": [{"kind":"recall","prompt":"À Tianluoshan, un caractère passe de 27 % à 39 %. Calculez l’écart en points et la hausse relative.","answer":"1. Soustraire : 39−27=12 points de pourcentage.\n2. Rapporter l’écart à la valeur initiale : 12÷27≈0,4444.\n3. Multiplier par 100 : hausse relative d’environ 44,4 %.\n4. Il s’agit de la fréquence du caractère dans les restes étudiés, pas de la part calorique du riz ni de la date initiale de domestication.","notionIds":["Indicateurs de domestication"],"difficulty":"analysis","remediation":"Chine : Tianluoshan"}],
   "title": "Néolithiques et domestications",
   "goal": "Distinguer collecte, culture, domestication et agriculture ; comparer quatre régions ; interpréter une série archéobotanique quantitative.",
-  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités. Pour calculer une proportion, divisez l’effectif considéré par le total de son groupe, puis multipliez par 100.",
   "overview": "<p><strong>Introduction.</strong> En passant du Proche-Orient au bas Yangzi, au Mexique et à la Nouvelle-Guinée, on change de plantes, de paysages et d’archives. Comment reconnaître une transformation des pratiques et une domestication lorsque les témoins diffèrent d’un site à l’autre ? La leçon établit des critères comparables et montre leurs limites.</p><p>Comment les pratiques humaines modifient-elles les populations vivantes ? Essentiel : 40 min ; universitaire : 2 h ; recherche : 4 h.</p><p><strong>Passerelle facultative et approfondissement :</strong> Biologie évolutive et statistiques : comparer les indicateurs de domestication.</p>",
   "sections": [
     [
@@ -590,7 +597,7 @@ const civilisations = [
     ],
     [
       "Afrique occidentale et Nouvelle-Guinée",
-      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils interprètent des aménagements en buttes vers 6 950–6 440 ans calendaires BP comme des indices de culture. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
+      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Dans la vallée du Tilemsi, au Mali, des restes archéobotaniques documentent du mil perlé identifié comme domestiqué vers 2500–2000 avant notre ère. Ce repère local ne date pas la première culture ou domestication du mil dans l’ensemble du Sahara. [8] Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils distinguent trois étapes : exploitation végétale et certaines pratiques culturales vers 10 220–9 910 cal BP, culture sur buttes vers 6 950–6 440 cal BP, puis réseaux de fossés de culture vers 4 350–3 980 cal BP. [6] Denham, Golson et Hughes (2004) s’accordent sur l’exploitation végétale ancienne mais divergent sur le seuil à partir duquel parler d’agriculture : environ 10 000 cal BP pour Golson et Hughes, au moins 6 950–6 440 cal BP pour Denham. [7] Ces dates décrivent des aménagements et leurs interprétations, pas l’apparition d’un caractère domestique précis. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
     ],
     [
       "Domestication animale",
@@ -639,8 +646,8 @@ const civilisations = [
       ],
       [
         "Nouvelle-Guinée",
-        "Dossier à approfondir",
-        "Cultures végétatives [1]"
+        "6 950–6 440 cal BP",
+        "Culture sur buttes à Kuk [6, 7]"
       ]
     ]
   ],
@@ -819,16 +826,18 @@ const civilisations = [
       "Origins of agriculture at Kuk Swamp in the Highlands of New Guinea",
       "2003",
       "https://researchportalplus.anu.edu.au/en/publications/origins-of-agriculture-at-kuk-swamp-in-the-highlands-of-new-guine/",
-      "Correspondance entre aménagements du marais, microrestes et datations.",
+      "Résumé ANU et PubMed, extraits du texte et tableau 1 consultés le 02/12/2026 ; DOI 10.1126/science.1085255.",
       "anglais"
-    ]
+    ],
+    ["Denham, Golson et Hughes", "Reading Early Agriculture at Kuk Swamp, Wahgi Valley, Papua New Guinea: the Archaeological Features (Phases 1–3)", "2004", "https://doi.org/10.1017/S0079497X00001195", "Résumé Cambridge consulté le 02/12/2026 ; divergence des interprétations.", "anglais"],
+    ["Manning et al.", "4500-Year old domesticated pearl millet from the Tilemsi Valley, Mali", "2011", "https://www.sciencedirect.com/science/article/pii/S0305440310003171", "Dossier archéobotanique du mil perlé, complété par la synthèse de Winchell et al.", "anglais"]
   ]
 },
   {
   "id": "villages-neolithiques",
   "revisionQuestions": [{"kind":"recall","prompt":"Pourquoi 13 hectares de tell ne suffisent-ils pas à estimer la population simultanée de Çatalhöyük ?","answer":"1. La surface totale cumule des occupations successives.\n2. Isoler les maisons contemporaines d’une phase.\n3. Multiplier leur nombre par une hypothèse explicite d’occupants par maison, en proposant une plage plausible.\n4. Discuter les bâtiments non résidentiels, les lacunes de fouille et les reconstructions. Sans ces données, aucun effectif précis n’est justifié.","notionIds":["Démographie archéologique"],"difficulty":"analysis","remediation":"Çatalhöyük"}],
   "title": "Villages et premières sociétés agricoles",
-  "revision": 1,
+  "revision": 2,
   "goal": "Comparer deux habitats, interpréter les indices de santé et discuter les modèles d'organisation sociale.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.",
   "overview": "<p><strong>Introduction.</strong> Jéricho conserve des ouvrages collectifs et Çatalhöyük une longue succession de maisons et de sépultures. Que permettent ces vestiges de comprendre de l’habitat, de la santé et de l’organisation sociale ? On partira des traces de résidence, avant d’examiner les interprétations politiques et démographiques qu’elles peuvent soutenir.</p><p>Problématique : vivre ensemble transforme-t-il nécessairement la société ? 40 minutes / 2 heures / 4 heures.</p><p><strong>Passerelle facultative et approfondissement :</strong> Bioarchéologie et démographie : examiner les limites des estimations de population.</p>",
@@ -847,7 +856,7 @@ const civilisations = [
     ],
     [
       "Maison et société",
-      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2]"
+      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2] En 2025, Yüncü et al. ont combiné 131 paléogénomes et des données archéologiques : les personnes inhumées ensemble étaient souvent proches parentes aux premières phases, mais fréquemment sans parenté génétique proche aux phases tardives. Parmi les liens dont la direction pouvait être reconstruite, les connexions par les lignées maternelles étaient plus nombreuses. Leur correctif du 3 juillet 2025 porte sur les dates de l’introduction du résumé structuré et la visibilité de tracés sur la figure 3. Ces résultats éclairent les pratiques funéraires et la parenté ; ils ne démontrent ni un matriarcat ni une règle universelle de résidence. [3]"
     ],
     [
       "Santé et démographie",
@@ -867,7 +876,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Les bâtiments documentent des investissements et des usages. Les sépultures documentent un échantillon de pratiques funéraires et renseignent indirectement la population. Les rapprochements entre architecture, démographie et politique exigent des phases bien définies et des preuves distinctes."
+      "Les bâtiments documentent des investissements et des usages. Les sépultures documentent un échantillon de pratiques funéraires et renseignent indirectement la population. Les rapprochements entre architecture, démographie et politique exigent des phases bien définies et des preuves distinctes. Pour vérifier votre comparaison, nommez le même critère dans les deux sites et précisez, pour chacun, une observation qui changerait votre interprétation."
     ]
   ],
   "diagram": [
@@ -1003,11 +1012,13 @@ const civilisations = [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC6601267/",
       "PNAS, données et tableau 1.",
       "anglais"
-    ]
+    ],
+    ["E. Yüncü et al.", "Female lineages and changing kinship patterns in Neolithic Çatalhöyük", "2025", "https://pubmed.ncbi.nlm.nih.gov/40570118/", "Science 388, eadr2915 ; DOI 10.1126/science.adr2915 ; résumé consulté le 02/12/2026, extraits du PDF corrigé signalés par les dépôts universitaires ; lecture intégrale à poursuivre.", "anglais"]
   ]
 },
 {
   "id": "methodes-archeologiques",
+  "revision": 2,
   "revisionQuestions": [{"kind":"recall","prompt":"Une fosse coupe deux sols superposés et contient un charbon ancien. Reconstituez l’ordre des événements.","answer":"1. Le sol inférieur précède le supérieur si la succession est intacte.\n2. Le creusement de la fosse est postérieur aux deux sols qu’il coupe.\n3. Le comblement est postérieur au creusement.\n4. Le charbon peut être résiduel : sa date renseigne le matériau, pas automatiquement le creusement. Contrôler son association et rechercher un échantillon pertinent.","notionIds":["Stratigraphie et résidualité"],"difficulty":"analysis","remediation":"Stratigraphie et Taphonomie"}],
   "title": "Méthodes archéologiques : de la trace à la preuve",
   "goal": "Construire une chronologie relative, interpréter une datation et distinguer observation, hypothèse et conclusion.",
@@ -1020,7 +1031,7 @@ const civilisations = [
     ],
     [
       "Stratigraphie",
-      "Dans une succession non perturbée, les dépôts supérieurs sont postérieurs aux dépôts inférieurs. Une fosse coupe des couches préexistantes ; son remplissage lui est postérieur. Enregistrer les relations plutôt que supposer que la profondeur seule suffit. Exemple fictif : une fosse recoupe deux sols superposés. Le sol inférieur précède le sol supérieur, puis vient le creusement, puis le comblement. Si la fosse contient un objet plus ancien que les deux sols, l’ordre des unités ne change pas. L’objet peut avoir été déplacé lors du comblement. Construisez d’abord l’ordre des événements, puis discutez la place des objets."
+      "Dans une succession non perturbée, les dépôts supérieurs sont postérieurs aux dépôts inférieurs. Une fosse coupe des couches préexistantes ; son remplissage lui est postérieur. Enregistrer les relations plutôt que supposer que la profondeur seule suffit. Exemple fictif : une fosse recoupe deux sols superposés. Le sol inférieur précède le sol supérieur, puis vient le creusement, puis le comblement. Si la fosse contient un objet plus ancien que les deux sols, l’ordre des unités ne change pas. L’objet peut avoir été déplacé lors du comblement. Construisez d’abord l’ordre des événements, puis discutez la place des objets. La matrice de Harris représente les relations chronologiques directes entre unités : les plus anciennes en bas, les plus récentes en haut. Dans cet exemple, A puis B puis C puis D forment une chaîne ; on ne trace pas de lien redondant entre A et D. Deux unités sans relation établie ne sont pas nécessairement contemporaines. La matrice ne donne pas de durée ni de date absolue. [3]"
     ],
     [
       "Fouille et documentation",
@@ -1028,7 +1039,7 @@ const civilisations = [
     ],
     [
       "Taphonomie",
-      "Les processus naturels et humains modifient les assemblages entre dépôt et découverte. Les matériaux organiques disparaissent plus facilement dans certains milieux ; une absence observée ne prouve pas l'absence passée. Un matériau résiduel a été produit ou déposé une première fois avant d’être redéposé dans une unité plus récente. Un élément intrusif est entré dans un contexte déjà formé. Un vieux charbon résiduel peut fournir une borne d’ancienneté, sous réserve d’une association démontrée, tandis qu’une racine intrusive peut rajeunir artificiellement l’image du dépôt."
+      "Les processus naturels et humains modifient les assemblages entre dépôt et découverte. Les matériaux organiques disparaissent plus facilement dans certains milieux ; une absence observée ne prouve pas l'absence passée. Un matériau résiduel a été produit ou déposé une première fois avant d’être redéposé dans une unité plus récente. Un élément intrusif est entré dans un contexte déjà formé. Un charbon résiduel peut fournir un terminus post quem pour son redépôt si son association est sûre : le dépôt ne peut précéder la formation du carbone daté, mais peut lui être très postérieur. Cette borne demeure soumise aux incertitudes de datation. Une racine intrusive ne fournit pas une telle borne pour la formation initiale du dépôt. [4]"
     ],
     [
       "Radiocarbone",
@@ -1044,7 +1055,7 @@ const civilisations = [
     ],
     [
       "Lire une date",
-      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2] Les intervalles non arrondis sont 749–685, 666–638 et 567–385 cal BC. Le protocole arrondit ici vers l’extérieur à la décennie : 749 devient 750 et 685 devient 680, par exemple. On conserve les poids de probabilité indiqués pour les plages d’origine ; l’arrondi ne constitue pas un nouveau calcul de probabilité. [2]"
+      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Pour lire le résultat, recopiez chaque plage et sa masse de probabilité, puis vérifiez que les plages sont disjointes avant d’additionner les poids. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2] Les intervalles non arrondis sont 749–685, 666–638 et 567–385 cal BC. Le protocole arrondit ici vers l’extérieur à la décennie : 749 devient 750 et 685 devient 680, par exemple. On conserve les poids de probabilité indiqués pour les plages d’origine ; l’arrondi ne constitue pas un nouveau calcul de probabilité. [2]"
     ],
     [
       "Datations complémentaires",
@@ -1238,7 +1249,9 @@ const civilisations = [
       "https://historicengland.org.uk/images-books/publications/radiocarbon-dating-chronological-modelling/radiocarbon-dating/",
       "Section 1.5, calibration et exemple GrA-24663.",
       "anglais"
-    ]
+    ],
+    ["Historic England", "Excavation Recording Manual, module 2", "2018", "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018/#page=29", "Section 2.3 consultée le 02/12/2026 : relations directes et matrice.", "anglais"],
+    ["CIfA", "Dating & Periodisation", "s. d.", "https://www.archaeologists.net/work/toolkits/ag2gp/dating-overview", "Consulté le 02/12/2026 : datations, provenance et résidualité.", "anglais"]
   ]
 },
   {

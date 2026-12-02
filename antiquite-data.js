@@ -1,6 +1,6 @@
 const antiquite = {
   title: 'Grèce et Rome · Cités, républiques et empires',
-  introduction: 'Deuxième cycle d’histoire. Suivre la participation politique et la construction des empires en confrontant les institutions aux sources anciennes.',
+  introduction: 'Parcours sur la Grèce et Rome. Suivre la participation politique et la construction des empires en confrontant les institutions aux sources anciennes.',
   key: 'antiquite',
   lessons: [
     {

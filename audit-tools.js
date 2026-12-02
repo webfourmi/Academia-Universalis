@@ -112,7 +112,7 @@ function adaptiveSchedule(plan, items, today = new Date()) {
       if(!activity)continue;
       nextKind=(index+1)%choices.length;
       if(activity.item)used.add(activity.item.key);
-      if(activity.kind==='pratique')labs.splice(labs.indexOf(activity),1);
+      if(activity.kind==='pratique'||activity.kind==='td')labs.splice(labs.indexOf(activity),1);
       if(activity.kind==='projet')projectScheduled=true;
       return {day,minutes,...activity};
     }
@@ -3297,7 +3297,7 @@ function tutorPanel(course,lesson) {
   const draw=()=>{
     const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
     const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
-    const resources=localTutorAnswers(lesson,select.value);
+    const resources=[...historyTutorEvidence(course,lesson,select.value),...localTutorAnswers(lesson,select.value)];
     const guidance=specialization?.[select.value];
     if(guidance)resources.unshift(guidance.slice(0,2),...engineeringTutorEvidence(lesson,select.value));
     for(const [q,a] of resources){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}

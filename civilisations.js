@@ -72,6 +72,7 @@ function showCourse(course) {
       </details>
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
+    ${key==='histoire'?'<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>':''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
@@ -165,7 +166,7 @@ function bindMigrationFlashcards(v,course,lesson){
 
 function migrationMap(lesson){
  if(lesson.id!=='migrations-humaines')return '';
- const sites=[['Dmanisi',41.33,44.34,1800,'1,80–1,76 Ma','Outils et fossiles',1],['Misliya',32.74,34.97,194,'194–177 ka, discuté','Maxillaire',4],['Madjedbebe',-12.5,132.9,65,'65 ka, discuté','Outils et sédiments',6],['White Sands',32.8,-106.2,23,'23–21 ka','Empreintes et datations indépendantes',7]];
+ const sites=[['Dmanisi',41.33,44.34,1850,'1,85–1,78 Ma','Outils des niveaux anciens',1],['Misliya',32.74,34.97,194,'194–177 ka, discuté','Maxillaire',4],['Madjedbebe',-12.5,132.9,65,'65 ka, discuté','Outils et sédiments',6],['White Sands',32.8,-106.2,23,'23–21 ka','Empreintes et datations indépendantes',7]];
  const xy=(lat,lon)=>[180+lon,90-lat];
  const land=['M12 30 L32 19 65 15 85 25 100 48 82 62 65 59 58 76 48 72 35 55 18 48Z','M78 77 L104 81 119 100 111 127 96 148 85 133 78 110Z','M151 38 L174 24 207 25 225 15 270 19 313 27 345 45 325 65 299 69 282 85 263 72 250 91 233 73 216 65 199 58 184 58 171 51Z','M165 65 L195 63 213 82 204 110 190 125 178 112 169 91 155 79Z','M286 111 L307 103 330 115 335 132 312 139 291 130Z','M265 93 L285 98 300 102 295 106 273 102Z','M110 8 L145 6 140 23 125 32 112 23Z'];
  return '<section class="card" id="migration-map"><h3>Atlas interactif : quatre sites, quatre preuves</h3><p>Fond schématique des continents actuels, non paléogéographique. Positions approximatives. Aucun itinéraire démontré.</p><label for="migration-time">Filtrer selon la borne ancienne indicative</label><select id="migration-time"><option value="0">Tous les sites</option><option value="1000">Au moins 1 Ma</option><option value="100">Au moins 100 ka</option><option value="50">Au moins 50 ka</option><option value="20">Au moins 20 ka</option></select><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Carte schématique des quatre sites"><rect width="360" height="180" fill="#dcebf4"/>'+land.map(d=>'<path d="'+d+'" fill="#d6d3ad" stroke="#64745b" stroke-width=".7"/>').join('')+sites.map(([name,lat,lon,age],i)=>{const [x,y]=xy(lat,lon);return '<g data-migration-pin="'+i+'" data-age="'+age+'"><circle cx="'+x+'" cy="'+y+'" r="4" fill="#8b3028" stroke="white"/><text x="'+(x+(i===1?-6:6))+'" y="'+(y+(i===1?10:-5))+'" text-anchor="'+(i===1?'end':'start')+'" font-size="7" fill="#172c3c">'+(i+1)+'</text></g>'}).join('')+'</svg><div>'+sites.map(([name,lat,lon,age,date,proof,source],i)=>'<details data-migration-site="'+i+'" data-age="'+age+'"><summary>'+(i+1)+'. '+e(name)+' · '+e(date)+'</summary><p>'+e(proof)+'. <a href="'+e(historyReferenceUrl(lesson.sources[source-1][3]))+'" target="_blank" rel="noopener">Publication ['+source+']</a></p></details>').join('')+'</div><p role="status" id="migration-status">4 sites affichés.</p></section>';
@@ -180,8 +181,8 @@ function bindMigrationMap(v){
 function archaeologyInteractive(lesson){
  if(lesson.id==='methodes-archeologiques')return '<section class="card"><h3>Laboratoire : lire une coupe fictive</h3><svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Sol A sous remblai B, fosse C recoupant A et B, remplissage D"><rect x="10" y="25" width="300" height="65" fill="#c6a579"/><rect x="10" y="90" width="300" height="75" fill="#8f694c"/><path d="M125 25 L145 145 Q160 165 175 145 L195 25Z" fill="#d9cdb5" stroke="#48392e" stroke-dasharray="5 3" stroke-width="2"/><g fill="#241b15" font-size="15"><text x="35" y="65">B</text><text x="35" y="130">A</text><text x="155" y="70">D</text><text x="200" y="115">C</text></g></svg><p>C désigne le creusement, D son remplissage. Choisissez les événements du plus ancien au plus récent.</p>'+[1,2,3,4].map(n=>'<label>Événement '+n+' <select data-strata><option value="">Choisir</option>'+['A','B','C','D'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button type="button" onclick="checkStrata(this.closest(\'section\'))">Vérifier</button><p role="status" data-strata-result></p><details><summary>Un charbon ancien dans D date-t-il la fosse ?</summary><p>Non : il peut être résiduel et antérieur au remplissage.</p></details></section>';
  if(lesson.id!=='neolithiques')return '';
- const cases=[['Proche-Orient',38,35,'Vers 11 500 cal BP : gestion de populations, non date de domestication.',5],['Tianluoshan',121,30,'6 900–6 600 ans : bases d’épillets de riz.',2],['Balsas',-100,18,'Vers 8 700 cal BP : microrestes de maïs.',3],['Kuk',144,-6,'6 950–6 440 cal BP : aménagements interprétés comme indices de culture.',6]];
- return '<section class="card"><h3>Atlas comparatif des indices de domestication</h3><p>Repères géographiques approximatifs sur une grille latitude-longitude, sans frontières ni itinéraires. Les dates concernent des preuves différentes.</p><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Positions approximatives des quatre dossiers">'+[-60,-30,0,30,60].map(lat=>'<path d="M0 '+(90-lat)+' H360" stroke="currentColor" opacity=".2"/>').join('')+[-120,-60,0,60,120].map(lon=>'<path d="M'+(180+lon)+' 0 V180" stroke="currentColor" opacity=".2"/>').join('')+cases.map(([name,lon,lat],i)=>'<circle cx="'+(180+lon)+'" cy="'+(90-lat)+'" r="5" fill="#39766a"/><text x="'+(180+lon)+'" y="'+(80-lat)+'" font-size="10" text-anchor="middle" fill="currentColor">'+(i+1)+'</text>').join('')+'</svg>'+cases.map(([name,lon,lat,desc,ref],i)=>'<details><summary>'+(i+1)+'. '+e(name)+'</summary><p>'+e(desc)+' <a href="'+e(historyReferenceUrl(lesson.sources[ref-1][3]))+'" target="_blank" rel="noopener">Source ['+ref+']</a></p></details>').join('')+'</section>';
+ const cases=[['Proche-Orient',38,35,'Vers 11 500 cal BP : gestion de populations, non date de domestication.',5],['Tianluoshan',121,30,'6 900–6 600 ans : bases d’épillets de riz.',2],['Balsas',-100,18,'Vers 8 700 cal BP : microrestes de maïs.',3],['Tilemsi',0.5,17,'Vers 2500–2000 av. n. è. : mil perlé domestiqué, repère local.',8],['Kuk',144,-6,'6 950–6 440 cal BP : aménagements interprétés comme indices de culture.',6]];
+ return '<section class="card"><h3>Atlas comparatif des indices de domestication</h3><p>Repères géographiques approximatifs sur une grille latitude-longitude, sans frontières ni itinéraires. Les dates concernent des preuves différentes.</p><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Positions approximatives des cinq dossiers">'+[-60,-30,0,30,60].map(lat=>'<path d="M0 '+(90-lat)+' H360" stroke="currentColor" opacity=".2"/>').join('')+[-120,-60,0,60,120].map(lon=>'<path d="M'+(180+lon)+' 0 V180" stroke="currentColor" opacity=".2"/>').join('')+cases.map(([name,lon,lat],i)=>'<circle cx="'+(180+lon)+'" cy="'+(90-lat)+'" r="5" fill="#39766a"/><text x="'+(180+lon)+'" y="'+(80-lat)+'" font-size="10" text-anchor="middle" fill="currentColor">'+(i+1)+'</text>').join('')+'</svg>'+cases.map(([name,lon,lat,desc,ref],i)=>'<details><summary>'+(i+1)+'. '+e(name)+'</summary><p>'+e(desc)+' <a href="'+e(historyReferenceUrl(lesson.sources[ref-1][3]))+'" target="_blank" rel="noopener">Source ['+ref+']</a></p></details>').join('')+'</section>';
 }
 function checkStrata(root){
  const order=Array.from(root.querySelectorAll('[data-strata]'),el=>el.value);
@@ -329,10 +330,10 @@ function seminarGradeDelta(grades){
  return 'Écart après révision : '+(delta>0?'+':'')+Number(delta.toFixed(2)).toLocaleString('fr-FR')+' points sur 20.';
 }
 
-function seminarGradeForm(key, max) {
+function seminarGradeForm(key, max, label = 'du séminaire') {
   const grades = S.seminarGrades?.[key];
   return `<form class="seminar-grades" data-seminar-grades="${e(key)}" data-max="${max}">
-    <fieldset><legend>Notes du séminaire sur ${max}</legend>
+    <fieldset><legend>Notes ${label} sur ${max}</legend>
       <label>Premier rendu <input type="number" name="first" min="0" max="${max}" step="any" value="${e(grades?.first)}"></label>
       <label>Après correction et révision <input type="number" name="revised" min="0" max="${max}" step="any" value="${e(grades?.revised)}"></label>
       <p data-grade-delta aria-live="polite">${seminarGradeDelta(grades)}</p>
@@ -601,12 +602,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const engineeringGlossary = lesson.glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${lesson.glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const lessonPlan = lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
+  const directedWork = historyDirectedWork(course,lesson);
   v.innerHTML = `
     ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
     <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button><button type="button" data-jump="lesson-exercise">Exercice</button><button type="button" data-jump="history-quiz">Quiz</button><button type="button" data-jump="history-notes">Notes</button>
+      ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
     </nav>
     <article class="card lesson" id="lesson-reading" tabindex="-1">
       <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>
@@ -623,6 +626,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
+      ${key==='histoire'?historyCycleEvidence(lesson):''}
       ${cycleOneVisual(lesson)}
       ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
       ${key==='litterature'?literatureExperiment(lesson):''}
@@ -639,6 +643,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <h3 class="au-activity-heading au-workshop-heading" id="lesson-exercise" tabindex="-1">Exercice</h3><p>${lesson.activity}</p>
       ${historySectionLinks(lesson, assessmentGuide?.exercise, 'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>
+      ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
+        ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       <details class="card"><summary>Quiz</summary><form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
@@ -695,6 +701,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelectorAll('[data-evo-answer]').forEach(button=>button.onclick=()=>{const field=button.closest('fieldset');const selected=field.querySelector('input:checked');field.querySelector('[role=status]').textContent=selected?((selected.value===button.dataset.evoAnswer?'Correct. ':'À revoir. ')+button.dataset.evoWhy):'Choisissez une réponse.';});
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
+  bindHistoryWork(v);
   bindHistoryMastery(v,noteKey);
   bindHistoryBridges(v);
   bindMigrationMap(v);
