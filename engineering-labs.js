@@ -448,3 +448,38 @@ Object.assign(engineeringLabs,{
  calculate({U,R,fraction}){const E=U*fraction/100,I=(U-E)/R;return {metrics:[['Courant',I,'A'],['Courant théorique de blocage',U/R,'A'],['Puissance électrique',U*I,'W'],['Pertes Joule',R*I*I,'W'],['Puissance convertie',E*I,'W']],plot:labPlot([[0,U/R],[100,0]],[0,0,100,U/R],'Courant selon la force contre-électromotrice','E/U (%)','Courant (A)')};}
  }
 });
+
+Object.assign(engineeringLabs,{
+ 'train-engrenages':{
+ title:'Transmission à deux étages',references:['mechanicalPower','design'],
+ parameters:[['i1','Rapport étage 1',1,10,.5,3],['i2','Rapport étage 2',1,10,.5,4],['eta1','Rendement 1 (%)',50,100,1,90],['eta2','Rendement 2 (%)',50,100,1,85],['rpm','Régime moteur (tr/min)',0,3000,10,1200],['torque','Couple moteur (N·m)',0,.5,.01,.02]],
+ model:'Deux étages en série, régime établi, rendements constants. Les rapports et rendements se multiplient. Inertie, jeu et résistance des dents non évalués.',
+ task:'Prédire le régime et le couple de sortie avec les valeurs initiales. Comparer les puissances.',
+ answer:'Rapport 12, rendement 76,5 %, 100 tr/min, 0,1836 N·m ; puissances 2,513 W et 1,923 W.',
+ calculate({i1,i2,eta1,eta2,rpm,torque}){const i=i1*i2,eta=eta1*eta2/10000,P=torque*rpm*2*Math.PI/60;return {metrics:[['Rapport total',i,''],['Rendement total',100*eta,'%'],['Régime de sortie',rpm/i,'tr/min'],['Couple de sortie',torque*i*eta,'N·m'],['Puissance entrée',P,'W'],['Puissance sortie',P*eta,'W']]};}
+ },
+ 'reactions-appuis':{
+ title:'Réactions aux appuis et charge décentrée',references:['machineElements','torque'],
+ parameters:[['L','Distance entre appuis (mm)',20,100,1,60],['position','Position de la charge (% de L)',0,150,1,33],['F','Charge verticale (N)',0,40,1,18]],
+ model:'Poutre de poids négligé, charge ponctuelle verticale, deux appuis idéaux. Une réaction négative exige un maintien capable de reprendre cet effort ; un appui unilatéral peut se décoller.',
+ task:'Pour L=60 mm et F=18 N, comparer une charge à 50 % et à 125 % de L.',
+ answer:'Au centre : 9 N et 9 N. À 125 % : −4,5 N et 22,5 N. Un appui simple ne peut pas reprendre une réaction négative.',
+ calculate({L,position,F}){const x=L*position/100,B=F*x/L,A=F-B;return {metrics:[['Position',x,'mm'],['Réaction A',A,'N'],['Réaction B',B,'N'],['Bilan vertical',A+B-F,'N'],['Appuis unilatéraux',A<0?'Équilibre supposé impossible':'Réactions non négatives','']],plot:labPlot([[0,F],[1.5,-.5*F]],[0,Math.min(-1,-.5*F),1.5,Math.max(1,F)],'Réaction A selon la position relative','x/L','Réaction (N)')};}
+ },
+ 'rigidite-axe':{
+ title:'Rigidité en flexion d’un axe circulaire',references:['elasticity','machineElements'],
+ parameters:[['d','Diamètre (mm)',2,12,.5,4],['L','Portée (mm)',20,150,5,60],['E','Module de Young (GPa)',10,220,10,200],['F','Charge centrale (N)',0,40,1,18]],
+ model:'Poutre circulaire pleine simplement appuyée, charge centrale, élasticité linéaire et petites déformations. I=πd⁴/64 ; flèche FL³/(48EI). Ne valide pas fatigue, contraintes locales ni roulements.',
+ task:'Comparer les diamètres 4 et 6 mm à charge et portée constantes.',
+ answer:'Le moment quadratique est multiplié par (6/4)^4=5,0625 ; la flèche est divisée par ce facteur.',
+ calculate({d,L,E,F}){const I=Math.PI*d**4/64,def=F*L**3/(48*E*1000*I),stress=(F*L/4)*(d/2)/I;return {metrics:[['Moment quadratique',I,'mm⁴'],['Flèche centrale',def,'mm'],['Contrainte de flexion maximale',stress,'MPa'],['Flèche / portée',100*def/L,'%']]};}
+ },
+ 'dimensionnement-traction':{
+ title:'Dimensionnement de la traction du robot',references:['motion','mechanicalPower','machineElements'],
+ parameters:[['m','Masse (kg)',.5,5,.1,2],['a','Accélération (m/s²)',0,1,.1,.2],['angle','Pente montante (°)',0,20,1,5],['loss','Résistance au roulement supposée (N)',0,3,.1,.5],['r','Rayon de roue (m)',.02,.1,.005,.04],['v','Vitesse (m/s)',0,.6,.01,.2],['ratio','Rapport de réduction',1,50,1,10],['eta','Rendement transmission (%)',50,100,1,75]],
+ model:'Deux roues motrices partageant également la traction, roulement sans glissement, inerties de rotation négligées. F=ma+mg sin θ+résistance. Calcul instantané, sans validation thermique ni adhérence.',
+ task:'Avec les valeurs initiales, estimer le couple par roue et la puissance totale avant transmission.',
+ answer:'F≈2,61 N ; couple par roue≈0,0522 N·m ; puissance mécanique aux roues≈0,522 W ; puissance mécanique totale côté moteurs≈0,696 W.',
+ calculate({m,a,angle,loss,r,v,ratio,eta}){const F=m*a+m*9.81*Math.sin(angle*Math.PI/180)+loss,T=F*r/2,P=F*v;return {metrics:[['Traction totale',F,'N'],['Couple par roue',T,'N·m'],['Régime roue',v/r*60/(2*Math.PI),'tr/min'],['Couple par moteur',T/(ratio*eta/100),'N·m'],['Régime moteur',ratio*v/r*60/(2*Math.PI),'tr/min'],['Puissance aux roues',P,'W'],['Puissance mécanique côté moteurs',P/(eta/100),'W']]};}
+ }
+});
