@@ -1,16 +1,30 @@
 let restoringCampusRoute = false;
 
+function focusCampusContent(scroll) {
+  const active=document.activeElement;
+  if(active!==v&&v.contains(active))return;
+  const heading=v.querySelector('h2')||v;
+  heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true});
+  if(scroll)heading.scrollIntoView({block:'start'});
+}
+
 function rememberCampusRoute(kind, fields = {}) {
   if (restoringCampusRoute) return;
-  const route = {kind, tab, ...fields};
+  const route = {kind, tab, curriculum:curriculumMode(), ...fields};
   const previous = history.state?.academia;
   if (JSON.stringify(previous?.route) === JSON.stringify(route)) return;
   if (previous) {
-    history.replaceState({academia:{route:previous.route, scroll:scrollY}},'');
+    const search=previous.route?.kind==='tab'&&previous.route.tab===11&&v.querySelector('#campus-space-search');
+    const directory=search?{query:search.value,space:v.contains(document.activeElement)?document.activeElement.dataset.space:undefined}:previous.directory;
+    history.replaceState({academia:{route:previous.route,scroll:scrollY,directory}},'');
     history.pushState({academia:{route,scroll:0}},'');
   } else {
     history.replaceState({academia:{route,scroll:0}},'');
   }
+  if(kind!=='tools')queueMicrotask(()=>{
+    if(JSON.stringify(history.state?.academia?.route)===JSON.stringify(route))focusCampusContent(true);
+  });
 }
 
 function restoreCampusRoute(entry) {
@@ -21,8 +35,14 @@ function restoreCampusRoute(entry) {
     saveReading();
     toggleInstallation(false);
     tab = route.tab;
+    if (validCurriculum(route.curriculum) && route.curriculum && curriculumMode()!==route.curriculum) {
+      auditSave({curriculum:route.curriculum});
+    }
     render();
     switch (route.kind) {
+      case 'curriculum':
+        if (curriculumMode()!=='libre') showCurriculum(route.yearIndex);
+        break;
       case 'tools': toggleInstallation(true); break;
       case 'course': {
         const item = allStudyCourses().find(course=>course.key===route.key);
@@ -42,7 +62,9 @@ function restoreCampusRoute(entry) {
       case 'subject': course(route.year,route.index,route.archives); break;
       case 'session': showStudySession(route.key,route.minutes); break;
       case 'mathematiques': showMath(route.space); break;
-      case 'space': showSpace(route.name); break;
+      case 'engineering-exam': showEngineeringExam(route.id); break;
+      case 'engineering-lab': showEngineeringLab(route.id); break;
+      case 'space': showSpace(route.name,route.projectId); break;
       case 'projects': showWrittenProjects(); break;
       case 'assessment':
       case 'assessment-result': {
@@ -52,6 +74,14 @@ function restoreCampusRoute(entry) {
         break;
       }
     }
+    if(route.kind==='tab'&&route.tab===11&&entry.directory){
+      const search=v.querySelector('#campus-space-search');
+      search.value=entry.directory.query;
+      search.dispatchEvent(new Event('input'));
+      const space=[...v.querySelectorAll('[data-space]')].find(button=>button.dataset.space===entry.directory.space&&!button.closest('[hidden]'));
+      space?.focus({preventScroll:true});
+    }
+    if(route.kind!=='tools')focusCampusContent(false);
     window.scrollTo({top:entry.scroll||0,behavior:'instant'});
   } finally {
     restoringCampusRoute = false;
@@ -60,7 +90,7 @@ function restoreCampusRoute(entry) {
 
 function initializeCampusHistory() {
   if ('scrollRestoration' in history) history.scrollRestoration='manual';
-  history.replaceState({academia:{route:{kind:'tab',tab},scroll:0}},'');
+  history.replaceState({academia:{route:{kind:'tab',tab,curriculum:curriculumMode()},scroll:0}},'');
   render();
   window.addEventListener('popstate',event=>restoreCampusRoute(event.state?.academia));
 }

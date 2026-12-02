@@ -56,7 +56,10 @@ function showProgress() {
   const completed=catalog.reduce((sum,course)=>sum+course.lessons.filter(lesson=>S.history?.[lessonProgressKey(course.key,lesson.id)]).length,0);
   v.innerHTML=`<h2>Progression et évaluations</h2>
     <div class="au-progress-summary"><article class="card"><h3>Leçons du catalogue</h3><strong>${completed} / ${total}</strong></article><article class="card"><h3>Révisions à échéance</h3><strong>${due.length}</strong></article><article class="card"><h3>Évolution des séminaires</h3><strong>${gain===null?'Non évaluée':(gain>0?'+':'')+format.format(Math.round(gain*100)/100)+' / 20'}</strong><p>${paired.length} séminaire(s) avec deux notes · écart moyen normalisé sur 20</p></article></div>
+    ${curriculumProgressCards()}
+    ${curriculumMode()!=='libre'||S.engineeringProjects||hasEngineeringExamGrades()?engineeringProjectSummary()+engineeringExamSummary():''}
     <p>Retrouve tes leçons terminées, tes scores et les révisions en attente.</p>
+    <button type="button" onclick="showSpace('Portfolio')">Mon portfolio</button>
     <button type="button" id="jump-to-assessment">Aller aux évaluations</button>
     <section class="card"><h3>Résultats des quiz</h3><p>${studied.length ? `${correct} / ${studied.length} bonnes réponses au dernier essai de chaque quiz travaillé.` : 'Les résultats apparaîtront après ton premier quiz.'}</p></section>
     <section class="card"><h3>Examen écrit · Histoire cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:histoire-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:histoire-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>

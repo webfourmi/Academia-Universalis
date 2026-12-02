@@ -57,7 +57,7 @@ function showCourse(course) {
   const entryResource = courseIntroductions[key];
   const complete = lessons.filter(lesson => S.history?.[lessonProgressKey(key, lesson.id)]).length;
   v.innerHTML = `
-    <h2>${title}</h2>
+    <h2>${curriculumBadge(key)}${title}</h2>
     <p>Année ${course.year || 1}${course.year ? (lessons.length > 1 ? ' · Cycle en développement' : ' · Leçon d’ouverture') : ''}</p>
     ${course.year ? `<p><button onclick="go(${course.year})">Retour aux matières</button></p>` : ''}
     <article class="card">
@@ -76,7 +76,7 @@ function showCourse(course) {
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
-      <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
+      <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour au premier cycle d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
@@ -597,12 +597,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     return refs.map(number => `<a class="citation-ref" id="citation-${++citationIndex}" href="#source-${number}" aria-label="Voir la référence ${number}">[${number}]</a>`).join(' ');
   });
   const overview = lesson.overview ? cite(lesson.overview) : '';
+  const engineeringCode = lesson.code ? `<details class="card"><summary>Programme commenté</summary><pre><code>${e(lesson.code)}</code></pre></details>` : '';
+  const engineeringGlossary = lesson.glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${lesson.glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const lessonPlan = lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
   v.innerHTML = `
     ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
     <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
-    <h2 class="reading-title" tabindex="-1">${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
+    <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button><button type="button" data-jump="lesson-exercise">Exercice</button><button type="button" data-jump="history-quiz">Quiz</button><button type="button" data-jump="history-notes">Notes</button>
     </nav>
@@ -615,6 +617,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
+      ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
+      ${engineeringCode}
+      ${engineeringGlossary}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
@@ -630,7 +635,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       </div>` : ''}
     </article>
     <article class="card lesson">
-      <details class="card"><summary>Dossier commenté</summary><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p></details>
+      <details class="card"><summary>Dossier commenté</summary><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>${lesson.practice?.length?'<p>La bibliographie externe est facultative et s’ouvre avec une connexion.</p>':''}</details>
       <h3 class="au-activity-heading au-workshop-heading" id="lesson-exercise" tabindex="-1">Exercice</h3><p>${lesson.activity}</p>
       ${historySectionLinks(lesson, assessmentGuide?.exercise, 'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>
@@ -667,9 +672,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     </article>` : ''}
     <article class="card lesson">
       <h3>Bibliographie</h3>
-      <ol>${lesson.sources.map(([author, title, year, url, evidence, language], sourceIndex) => `
+      <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+(course.year ? '27/11/2026' : '26/11/2026')}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
+        <br><small>${evidence} · ${language || 'anglais'}${historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
     </article>
     <nav aria-label="Navigation des leçons">
       ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}
@@ -704,6 +709,18 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='chinois')bindCourseChoiceLab(v,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
   if(course.key==='methode')bindCourseChoiceLab(v,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
+  if(lesson.lab)exercise.before(inlineEngineeringLab(lesson.lab));
+  if(lesson.practice?.length){
+    const practice=document.createElement('section');
+    practice.className='card engineering-practice';
+    practice.innerHTML=`<h3>Travaux dirigés</h3>${lesson.practice.map(([title,prompt,answer],n)=>
+      `<article><h4>${e(title)}</h4><p>${e(prompt)}</p><label for="engineering-td-${n}">Mon raisonnement</label>
+      <textarea id="engineering-td-${n}" maxlength="16000">${e(S.notes[noteKey+':td:'+n])}</textarea>
+      <details><summary>Corrigé commenté</summary><p>${e(answer)}</p></details></article>`
+    ).join('')}`;
+    exercise.after(practice);
+    lesson.practice.forEach((_,n)=>installSavedAnswer(practice.querySelector('#engineering-td-'+n),noteKey+':td:'+n));
+  }
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
   v.append(tutorPanel(course,lesson));
@@ -791,18 +808,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
 }
 
 function guidedJourney() {
-  const plan = campusCatalog().flatMap(course =>
-    course.lessons.map((lesson, index) => ({course, lesson, index}))
-  );
-  const remaining = plan.filter(({course, lesson}) =>
-    !S.history?.[lessonProgressKey(course.key, lesson.id)]
-  );
+  const plan = curriculumMode()==='libre' ? campusCatalog().flatMap(course =>
+    course.lessons.map((lesson,index)=>({course,lesson,index,key:lessonProgressKey(course.key,lesson.id)}))
+  ) : curriculumStudyItems();
+  const remaining = plan.filter(item=>!studyItemComplete(item));
   return {next: remaining[0], total: plan.length, completed: plan.length - remaining.length};
 }
 
 function openGuidedLesson() {
   const {next} = guidedJourney();
-  if (next) showLesson(next.course, next.index);
+  if (next) openStudyItem(next);
 }
 
 function jumpToStudySection(id) {
@@ -835,7 +850,7 @@ function quizReadingTarget(lesson) {
 function guidedJourneyCard() {
   const record = readingPosition();
   const bookmark = record && locateLesson(record.courseKey,record.lessonId);
-  const resume = bookmark && !S.history?.[lessonProgressKey(bookmark.course.key,bookmark.lesson.id)];
+  const resume = bookmark && curriculumAllows(bookmark.course.key,bookmark.lesson.id) && !S.history?.[lessonProgressKey(bookmark.course.key,bookmark.lesson.id)];
   const journey = guidedJourney();
   const target = resume ? bookmark : journey.next;
   return `<article class="card next-session">

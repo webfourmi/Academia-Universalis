@@ -11,12 +11,14 @@ const campusSpaces = {
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',
   'Qualité scientifique': 'Consulter les contrôles structurels des leçons et les vérifications restant à effectuer.',
   'Projets universitaires': 'Conduire un projet personnel, documenter ses étapes et conserver un dossier de travail.',
+  'Portfolio': 'Consulter les acquis, les preuves et les résultats enregistrés.',
   'Planning': 'Planifier les séances et les révisions selon tes disponibilités.',
   'Compétences et erreurs': 'Revoir les questions difficiles et suivre la consolidation.',
   'Vie du campus': 'Découvrir une conférence, une lecture, un séminaire et une recherche.',
   'Amphithéâtre': 'Suivre une conférence ou une lecture de cours.',
   'Séminaires': 'Préparer une argumentation ou un devoir comparatif.',
   'Laboratoire': 'Formuler une hypothèse et la tester.',
+  'Banc d’essai': 'Comparer les modèles des circuits, du mouvement et des capteurs.',
   'Atelier': 'Appliquer une méthode et produire une réponse.',
   'Musée': 'Analyser un objet et son contexte.',
   'Observatoire': 'Observer un phénomène et noter les conditions de l’observation.',
@@ -30,7 +32,7 @@ const studyLevels = [
 ];
 
 function campusCatalog() {
-  return [histoire, antiquite, ...Object.values(firstYearCourses), studyMethods];
+  return [histoire, antiquite, ...Object.values(firstYearCourses), studyMethods, appliedMathCourse, ...engineeringDisciplines];
 }
 
 function studyLevel() {
@@ -64,10 +66,47 @@ function recordReview(course,lesson,correct){
  S.reviews[key]=nextMemoryReview(S.reviews[key],correct,localStudyDate());save();
 }
 
+const campusGroups=[
+  ['Étudier', ['Planning','Amphithéâtre','Séminaires','Mathématiques','Salon de lecture']],
+  ['Expérimenter', ['Laboratoire','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
+  ['Approfondir', ['Portfolio','Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
+];
+
 function showCampus() {
-  const accents={'Amphithéâtre':'lecture','Séminaires':'seminar','Laboratoire':'lab','Atelier':'workshop','Musée':'museum'};
-  v.innerHTML='<h2>Le campus universitaire</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+Object.entries(campusSpaces)
-    .map(([name,purpose])=>'<article class="card au-campus-space" data-accent="'+(accents[name]||'default')+'"><h3><button type="button" class="title-action" data-space="'+e(name)+'">'+e(name)+'</button></h3><p>'+e(purpose)+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
+  const engineering=curriculumMode()!=='libre';
+  const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):new Set();
+  const spaces={...campusSpaces,...engineeringWorkspaces};
+  const heading=engineering?'Campus · Sciences de l’ingénieur':'Le campus universitaire';
+  v.innerHTML=`<header class="campus-directory-heading">
+      <h2>${heading}</h2>
+      <label for="campus-space-search">Rechercher un espace</label>
+      <input id="campus-space-search" type="search" autocomplete="off">
+      <p role="status" id="campus-space-count"></p>
+    </header>
+    ${campusGroups.map(([group,names],index)=>`<section class="campus-directory-group" aria-labelledby="campus-group-${index}">
+      <h3 id="campus-group-${index}">${e(group)}</h3>
+      <div class="grid au-campus-grid">${names.filter(name=>!unavailable.has(name)).map(name=>`
+        <article class="card au-campus-space" data-campus-group="${index}">
+          <h4><button type="button" class="title-action" data-space="${e(name)}">${e(name)}</button></h4>
+          <p>${e(spaces[name])}</p>
+        </article>`).join('')}</div>
+    </section>`).join('')}
+    <nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>`;
+  const search=v.querySelector('#campus-space-search');
+  const groups=[...v.querySelectorAll('.campus-directory-group')];
+  const cards=[...v.querySelectorAll('.au-campus-space')].map(card=>({card,text:searchableText(card.textContent)}));
+  const refresh=()=>{
+    const query=searchableText(search.value.trim());
+    let count=0;
+    for(const {card,text} of cards){
+      card.hidden=!text.includes(query);
+      if(!card.hidden)count++;
+    }
+    for(const group of groups)group.hidden=!group.querySelector('.au-campus-space:not([hidden])');
+    v.querySelector('#campus-space-count').textContent=count?count+' espace'+(count===1?'':'s'):'Aucun espace ne correspond à la recherche.';
+  };
+  search.addEventListener('input',refresh);
+  refresh();
   v.querySelectorAll('[data-space]').forEach(button=>button.onclick=()=>showSpace(button.dataset.space));
 }
 
@@ -148,7 +187,7 @@ function courseCampusActivities(course, name) {
 function campusCourseActivityPanel(name) {
   const mathActivities=mathCampusSpaces[name]||[];
   const groups=allStudyCourses().map(course=>({
-    course, entries:courseCampusActivities(course,name)
+    course, entries:courseCampusActivities(course,name).filter(({lessonId})=>curriculumAllows(course.key,lessonId))
   })).filter(({entries})=>entries.length);
   const panel=document.createElement('section');
   panel.className='card au-campus-activities';
@@ -157,7 +196,7 @@ function campusCourseActivityPanel(name) {
     const button=document.createElement('button');
     button.type='button';
     button.className='title-action';
-    button.textContent=mathSpaces[mathSpace]+' · Mathématiques, année 1';
+    button.innerHTML=curriculumBadge('math')+e(mathSpaces[mathSpace])+' · Mathématiques, année 1';
     button.onclick=()=>showMath(mathSpace);
     const row=document.createElement('p');
     row.append(button);
@@ -166,14 +205,14 @@ function campusCourseActivityPanel(name) {
   for(const {course,entries} of groups) {
     const group=document.createElement('details');
     const heading=document.createElement('summary');
-    heading.textContent=course.title+' · Année '+(course.year||1)+' ('+entries.length+')';
+    heading.innerHTML=curriculumBadge(course.key)+e(course.title)+' · Année '+(course.year||1)+' ('+entries.length+')';
     const list=document.createElement('ul');
     for(const {lessonId,title,section} of entries) {
       const row=document.createElement('li');
       const button=document.createElement('button');
       button.type='button';
       button.className='title-action';
-      button.textContent=title;
+      button.innerHTML=curriculumBadge(course.key,lessonId)+e(title);
       button.onclick=()=>spaceLesson(course.key,lessonId,section);
       row.append(button);
       list.append(row);
@@ -199,21 +238,33 @@ function historyDocumentCampusPanel(name){
  return panel;
 }
 
-function showSpace(name) {
+function showSpace(name,projectId) {
   if(name==='Mathématiques'){showMath();return;}
   if(name==='Carnet littéraire'){openSubjectNotebook('Littérature');return;}
+  if(Object.hasOwn(engineeringWorkspaces,name)){
+    rememberCampusRoute('space',{name,projectId});
+    showEngineeringWorkspace(name,projectId);
+    return;
+  }
+  if(!Object.hasOwn(campusSpaces,name))return;
   rememberCampusRoute('space',{name});
+  if(name==='Portfolio'){showPortfolio();return;}
+  if(name==='Banc d’essai'){
+    v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>Banc d’essai</h2>';
+    v.append(engineeringLabCatalog());return;
+  }
   if(name==='Salon de lecture'){literaryPanel(name);return;}
   if(name==='Projets universitaires'){showPractice(name);return;}
   if(name==='Compétences et erreurs'){showCompetencies();return;}
   if(name==='Vie du campus'){showCampusLife();return;}
   if(name==='Qualité scientifique'){showEditorialQuality();return;}
-  const catalog=campusCatalog();
+  const engineering=curriculumMode()!=='libre';
+  const catalog=engineering?allStudyCourses():campusCatalog();
   const due=allStudyCourses().flatMap(course=>course.lessons.filter(lesson=>{
     const review=S.reviews?.[lessonProgressKey(course.key,lesson.id)];
-    return review && reviewDue(review);
+    return curriculumAllows(course.key,lesson.id) && review && reviewDue(review);
   }).map(lesson=>spaceButton(course.key,lesson.id,'Réviser · '+lesson.title)));
-  const lessons=catalog.flatMap(course=>course.lessons.map(lesson=>({course,lesson})));
+  const lessons=catalog.flatMap(course=>course.lessons.filter(lesson=>curriculumAllows(course.key,lesson.id)).map(lesson=>({course,lesson})));
   const weeklyPlan=Array.from({length:40}, (_, index)=>{
     const first=Math.floor(index*lessons.length/40);
     const last=Math.floor((index+1)*lessons.length/40);
@@ -231,13 +282,16 @@ function showSpace(name) {
     Observatoire:'<h3>Observer le ciel et documenter une mesure</h3><p>Dans la représentation de la NASA, compare deux planètes en lisant les unités avant d’estimer un rapport de distances. Indique si la vue est à l’échelle ou schématique et garde une trace de la date de consultation.</p><p><a target="_blank" rel="noopener" href="https://science.nasa.gov/solar-system/">NASA · Solar System Exploration (anglais, en ligne)</a></p>',
     'Cabinet de recherche':'<h3>Construire une enquête</h3><ol><li>Formule une question et une hypothèse réfutable.</li><li>Repère une publication primaire et une synthèse. Note auteur, titre, date, accès, droits et proposition soutenue.</li><li>Distingue ce que la source observe de ce qu’elle extrapole et cherche un contre-exemple.</li><li>Si tu utilises une IA, conserve une trace de son rôle et remonte aux documents originaux avant de citer.</li></ol><p><a href="docs/controle-editorial.html">Contrôle éditorial et grille de relecture</a></p>'
   };
-  v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>'+name+'</h2><article class="card">'+activities[name]+'</article>';
+  const showDescription=!engineering || name==='Planning';
+  v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>'+name+'</h2>'+
+    (showDescription?'<article class="card">'+activities[name]+'</article>':'');
   v.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.course,button.dataset.lessonId));
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
+  if(name==='Laboratoire')v.append(engineeringLabCatalog());
   if(['Séminaires','Laboratoire','Atelier','Cabinet de recherche'].includes(name))v.append(practicePanel(name));
   if(name==='Planning')v.querySelector('article').before(planningPanel());
-  if(['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));
-  addDisciplineWorkshops(name);
+  if(!engineering && ['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));
+  if(!engineering)addDisciplineWorkshops(name);
   const hours=v.querySelector('#campus-hours');
   if(hours) hours.onchange=()=>{S.hours=Number(hours.value);save();showSpace(name);};
 }
@@ -278,9 +332,9 @@ function libraryCatalog(){
   const course=courses.find(x=>x.key===resource.courseKey),lesson=course?.lessons.find(x=>x.id===resource.lessonId);
   add({...resource,theme:libraryTheme(resource)},lesson?{courseKey:course.key,lessonId:lesson.id,title:lesson.title,discipline:course.title,year:course.year||1}:null);
  }
- for(const course of courses)for(const lesson of course.lessons)for(const [author,title,year,url,evidence,language] of lesson.sources||[]){
+ for(const course of courses)for(const lesson of course.lessons)for(const [author,title,year,url,evidence,language,consulted] of lesson.sources||[]){
   const reference = historyReference(url);
-  add({author,title,year,url,evidence,language:language||'Non renseignée',region:'Non renseignée',level:'Non renseigné',access:'Accès à vérifier',rights:'Droits à vérifier',theme:libraryTheme({courseKey:course.key})},{courseKey:course.key,lessonId:lesson.id,title:lesson.title,discipline:course.title,year:course.year||1});
+  add({author,title,year,url,evidence,language:language||'Non renseignée',region:'Non renseignée',level:'Non renseigné',access:consulted?'Consultation du '+consulted:'Accès à vérifier',rights:consulted?'Lien vers la ressource originale':'Droits à vérifier',theme:libraryTheme({courseKey:course.key})},{courseKey:course.key,lessonId:lesson.id,title:lesson.title,discipline:course.title,year:course.year||1});
   if(reference && records.has(url)) Object.assign(records.get(url),reference);
  }
  return [...records.values()].map(item=>({...item,type:item.type||(/programme|descriptif/i.test(item.access)?'Programme':/simulation/i.test(item.access)?'Simulation':/vidéo|conférence/i.test(item.access)?'Conférence':'Non classé')})).sort((a,b)=>a.title.localeCompare(b.title,'fr'));
@@ -364,7 +418,7 @@ function studentDesk() {
   const log=validStudyMinutes(S.studyMinutes)?(S.studyMinutes||{}):{};
   const minutes=week.filter(day=>day<=today).reduce((sum,day)=>sum+(log[day]||0),0);
   const target=S.hours*60;
-  const due=allStudyCourses().flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index,review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]}))).filter(item=>item.review&&reviewDue(item.review));
+  const due=allStudyCourses().flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index,review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]}))).filter(item=>curriculumAllows(item.course.key,item.lesson.id)&&item.review&&reviewDue(item.review));
   due.sort((a,b)=>Number(a.review.correct)-Number(b.review.correct)||a.review.date.localeCompare(b.review.date));
   v.innerHTML=`<div class="au-desk"><div class="au-desk-heading"><h2>Mon bureau étudiant</h2><p class="session-label">${e(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><div class="au-desk-grid"><div class="au-desk-main">
   ${studentSessionCard()}

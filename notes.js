@@ -67,7 +67,7 @@ async function restore(input) {
   const records = (value,type) => value && typeof value === 'object' &&
     !Array.isArray(value) && Object.values(value).every(entry=>typeof entry === type);
   try {
-    if (!validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
+    if (!validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
         !records(data?.done,'boolean') || !records(data.notes,'string') ||
         (data.history !== undefined && !records(data.history,'boolean')) ||
         (data.lessonRevisions !== undefined && (!records(data.lessonRevisions,'number') ||
@@ -192,6 +192,7 @@ function showNotebook() {
       ${['',...subjects].map((subject,index)=>`<button type="button" data-notebook-tab="${index}" aria-pressed="${subject===notebookSubject}">${e(subject||'Toutes')}</button>`).join('')}
     </nav>
     <div class="notebook-page">
+    <button type="button" onclick="showSpace('Portfolio')">Mon portfolio</button>
     <div id="notebook-math" hidden></div><div id="notebook-literature" hidden></div>
     <div class="library-filters"><label for="note-year">Année
       <select id="note-year"><option value="">Toutes</option>

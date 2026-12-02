@@ -1,0 +1,121 @@
+const assert = require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+const fs=require('node:fs');
+const http=require('node:http');
+const os=require('node:os');
+const path=require('node:path');
+const {chromium,devices}=require('playwright');
+
+const releaseBaselines=[
+  ['b5475421d5ef51e0d8dd1a6b74554a18fe152fd9','V0.54.0','academia-v0540'],
+  ['c7f09f7bba91c21a17f289ec393ec98beae548f0','V0.60.0','academia-v0600'],
+  ['6b62502a8cb9289f3d1be8a67470bd01693b62bd','V0.60.0','academia-v0600-r2'],
+  ['49313e12325aac9f03b2cd5c86c69d5e252e40a7','V0.60.0','academia-v0600-r3'],
+  ['21dc51c79d028cc480726f4f403750fc7cd04daa','V0.60.1','academia-v0601'],
+  ['31fab3d9177deadafb275b6f433cf3c2e5c3bb70','V0.60.2','academia-v0602'],
+  ['269c65b8076004ad6de2c9dea95bfa8816af5c19','V0.60.3','academia-v0603']
+];
+const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
+  '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
+
+async function verifyUpgrade(base,version,oldCache){
+  const current=process.cwd();
+  const baseline=fs.mkdtempSync(path.join(os.tmpdir(),'academia-v054-'));
+  const original={done:{'math-fondements-2':true},history:{'physique:forces':true},
+    notes:{'physique:forces':'Note avant migration'},hours:6};
+  if(oldCache!=='academia-v0540'){
+    original.curriculum='mecatronique';
+    original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
+  }
+  let directory=baseline, server, browser;
+  try{
+    const archive=execFileSync('git',['archive',base],{maxBuffer:40*1024*1024});
+    execFileSync('tar',['-xf','-','-C',baseline],{input:archive});
+    server=http.createServer((request,response)=>{
+      const pathname=new URL(request.url,'http://localhost').pathname;
+      const relative=pathname==='/'?'index.html':pathname.slice(1);
+      const file=path.resolve(directory,relative);
+      if(!file.startsWith(directory+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
+        response.writeHead(404).end();
+        return;
+      }
+      response.writeHead(200,{
+        'Content-Type':types[path.extname(file)]||'application/octet-stream',
+        'Cache-Control':'no-store'
+      });
+      fs.createReadStream(file).pipe(response);
+    });
+    await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));
+    browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+    const context=await browser.newContext(devices['Pixel 7']);
+    const page=await context.newPage();
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto('http://127.0.0.1:'+server.address().port+'/');
+    await page.waitForFunction(()=>navigator.serviceWorker.controller);
+    assert.ok((await page.locator('#pwa strong').textContent()).includes(version));
+    await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
+    assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
+
+    directory=current;
+    await page.locator('#campus-installation').click();
+    await page.locator('#updates summary').click();
+    await page.locator('#check').click();
+    await page.locator('#update').waitFor({timeout:15000});
+    const navigation=page.waitForEvent('load');
+    await page.locator('#update').click();
+    await navigation;
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.4/);
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0604']);
+
+    const session=await context.newCDPSession(page);
+    const manifest=await session.send('Page.getAppManifest');
+    assert.equal(manifest.errors.filter(error=>error.critical).length,0);
+    const {installabilityErrors}=await session.send('Page.getInstallabilityErrors');
+    assert.deepEqual(installabilityErrors,[]);
+    const parsed=JSON.parse(manifest.data);
+    assert.equal(parsed.display,'standalone');
+    assert.ok(parsed.icons.some(icon=>icon.sizes==='192x192'));
+    assert.ok(parsed.icons.some(icon=>icon.sizes==='512x512'));
+
+    await context.setOffline(true);
+    await page.reload();
+    const mode=page.getByLabel('Mode d’étude');
+    if(await mode.inputValue()==='mecatronique')await page.evaluate(()=>go(12));
+    else await mode.selectOption('mecatronique');
+    await page.getByRole('heading',{name:'Faculté des sciences de l’ingénieur'}).waitFor();
+    assert.equal(await page.evaluate(()=>S.notes['physique:forces']),'Note avant migration');
+    const oldMission=await page.evaluate(()=>engineeringProject().missions?.[1]?.evidence);
+    assert.equal(oldMission,original.engineeringProjects?.['au-01'].missions[1].evidence);
+    await page.evaluate(()=>showSpace('Bureau d’études'));
+    const dossier=await page.getByRole('link',{name:'Dossier directeur et blocages'}).getAttribute('href');
+    const body=await page.evaluate(async path=>{
+      const response=await fetch(path);
+      if(!response.ok)throw new Error('Dossier hors connexion indisponible');
+      return response.text();
+    },dossier);
+    assert.match(body,/Dossier directeur/);
+    for(const [label,file] of [
+      ['Télécharger le schéma KiCad du diagnostic','au-01-interfaces-diagnostic.kicad_sch'],
+      ['Télécharger le schéma KiCad de puissance','au-01-puissance.kicad_sch'],
+      ['Télécharger la macro FreeCAD des supports','au-01-supports.FCMacro']
+    ]){
+      const downloading=page.waitForEvent('download');
+      await page.getByRole('link',{name:label}).click();
+      const download=await downloading;
+      assert.equal(download.suggestedFilename(),file);
+      assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
+    }
+    assert.deepEqual(errors,[]);
+    console.log('Migration depuis '+oldCache+' vers la V0.60.4, manifeste, données et reprise hors connexion vérifiés.');
+  }finally{
+    await browser?.close();
+    if(server)await new Promise(resolve=>server.close(resolve));
+    fs.rmSync(baseline,{recursive:true,force:true});
+  }
+}
+
+(async()=>{
+  for(const baseline of releaseBaselines)await verifyUpgrade(...baseline);
+})().catch(error=>{console.error(error);process.exitCode=1;});

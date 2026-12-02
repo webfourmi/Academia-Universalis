@@ -76,23 +76,55 @@ function adaptiveSchedule(plan, items, today = new Date()) {
   }).filter(({day,weekday})=>plannedMinutes(plan,weekday)>0&&!(plan.from&&day>=plan.from&&day<=plan.to));
   const used = new Set();
   const ordered = [...items].sort((a,b)=>Number(b.course.key===plan.priority)-Number(a.course.key===plan.priority));
+  const previous = new Map(), lastByCourse = new Map();
+  for (const item of items) {
+    previous.set(item.key,lastByCourse.get(item.course.key));
+    lastByCourse.set(item.course.key,item);
+  }
+  const byRef=new Map(items.map(item=>[item.course.key+':'+item.lesson.id,item]));
+  const engineering=curriculumMode()!=='libre';
+  const prerequisites=new Map(ordered.map(item=>[item.key,engineering?planningPrerequisites(item,byRef):[]]));
+  const labs=planningPracticalItems(ordered);
+  const project=planningProjectStep(items);
+  let projectScheduled=false;
+  let nextKind=0;
   return dates.map(({day,weekday})=>{
-    const review = ordered.find(item=>{
-      const entry=S.reviews?.[item.key];
+    const minutes=plannedMinutes(plan,weekday);
+    const review=ordered.find(item=>{
+      const entry=S.reviews?.[item.key+(item.legacyMath?'-rappel':'')];
       return !used.has(item.key)&&entry&&reviewDate(entry)<=day;
     });
-    // The preceding lesson in each course supplies the progression dependency.
-    const next = ordered.find(item=>!S.history?.[item.key]&&!used.has(item.key)&&
-      (item.index===0||S.history?.[lessonProgressKey(item.course.key,item.course.lessons[item.index-1].id)]));
-    const item = review||next;
-    if(item) used.add(item.key);
-    return {day,minutes:plannedMinutes(plan,weekday),item,review:Boolean(review)};
+    if(review){
+      used.add(review.key);
+      return {day,minutes,kind:'revision',item:review,title:review.lesson.title};
+    }
+    const available=ordered.filter(item=>!studyItemComplete(item)&&!used.has(item.key));
+    const sequential=available.filter(item=>!previous.get(item.key)||studyItemComplete(previous.get(item.key)));
+    const ready=sequential.find(item=>!prerequisites.get(item.key).length);
+    const tentative=ready||(engineering?sequential[0]||available[0]:sequential[0]);
+    const choices=[
+      tentative&&{kind:'cours',item:tentative,title:tentative.lesson.title,prerequisites:prerequisites.get(tentative.key)},
+      labs.find(lab=>lab.minMinutes<=minutes),
+      !projectScheduled&&project&&project.minMinutes<=minutes?project:null
+    ];
+    for(let offset=0;offset<choices.length;offset++){
+      const index=(nextKind+offset)%choices.length, activity=choices[index];
+      if(!activity)continue;
+      nextKind=(index+1)%choices.length;
+      if(activity.item)used.add(activity.item.key);
+      if(activity.kind==='pratique')labs.splice(labs.indexOf(activity),1);
+      if(activity.kind==='projet')projectScheduled=true;
+      return {day,minutes,...activity};
+    }
+    return {day,minutes};
   });
 }
 
 function planningPanel(message='') {
   const plan=S.studyPlan||{days:[0,2,4],minutes:S.hours*20,priority:'',from:'',to:''};
-  const schedule=adaptiveSchedule(plan,studyItems());
+  const items=curriculumStudyItems();
+  const courses=[...new Map(items.map(item=>[item.course.key,item.course])).values()];
+  const schedule=adaptiveSchedule(plan,items);
   const durations=studyDays.map((_,i)=>plannedMinutes(plan,i));
   const total=durations.reduce((sum,minutes)=>sum+minutes,0);
   const panel=document.createElement('section');
@@ -102,19 +134,22 @@ function planningPanel(message='') {
     <form>
       <fieldset><legend>Durée par jour</legend><p id="planning-hint">Laisse 0 pour un jour sans séance. Les séances durent de 5 à 240 min.</p>
       <div class="planning-days">${studyDays.map((day,i)=>`<label><span>${day}</span><input type="number" name="day-${i}" min="0" max="240" step="1" required aria-label="${day}, minutes" aria-describedby="planning-hint" value="${durations[i]}"><span aria-hidden="true">min</span></label>`).join('')}</div></fieldset>
-      <label class="planning-priority">Matière prioritaire <select name="priority"><option value="">Toutes les matières</option>${allStudyCourses().map(c=>`<option value="${e(c.key)}" ${c.key===plan.priority?'selected':''}>${e(c.title)} · année ${c.year||1}</option>`).join('')}</select></label>
+      <label class="planning-priority">Matière prioritaire <select name="priority"><option value="">Toutes les matières</option>${courses.map(c=>`<option value="${e(c.key)}" ${c.key===plan.priority?'selected':''}>${e(c.title)} · année ${c.year||1}</option>`).join('')}</select></label>
       <details class="planning-break" ${plan.from?'open':''}><summary>Vacances</summary><div>
         <label>Du <input type="date" name="from" value="${e(plan.from)}"></label>
         <label>Au <input type="date" name="to" value="${e(plan.to)}"></label></div></details>
       <button class="active">Enregistrer le planning</button><p role="status">${e(message)}</p>
     </form>
-    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,item,review},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${item?`<button class="title-action" data-slot="${i}">${review?'Réviser':'Étudier'} · ${e(item.lesson.title)}</button>`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
+    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
   const form=panel.querySelector('form');
   form.onsubmit=event=>{
     event.preventDefault();
     const fields=new FormData(form);
     const dailyMinutes=studyDays.map((_,i)=>Number(fields.get('day-'+i)));
-    const next={dailyMinutes,priority:fields.get('priority'),from:fields.get('from'),to:fields.get('to')};
+    const chosenPriority=fields.get('priority');
+    const priority=!chosenPriority&&plan.priority&&!courses.some(course=>course.key===plan.priority)
+      ? plan.priority : chosenPriority;
+    const next={dailyMinutes,priority,from:fields.get('from'),to:fields.get('to')};
     const status=panel.querySelector('[role=status]');
     if(dailyMinutes.some(minutes=>minutes!==0&&!validDailyMinutes(minutes))){
       status.textContent='Indique 0 pour un jour sans séance, ou de 5 à 240 minutes.';
@@ -132,7 +167,7 @@ function planningPanel(message='') {
   };
   panel.querySelectorAll('[data-slot]').forEach(button=>button.onclick=()=>{
     const slot=schedule[Number(button.dataset.slot)];
-    showStudySession(slot.item.key,slot.minutes);
+    openPlanningActivity(slot);
   });
   return panel;
 }
@@ -142,13 +177,14 @@ function sessionElapsed(session) {
 }
 
 function studentSessionCard() {
-  const items=studyItems();
-  const item=items.find(i=>i.key===S.studySession?.key);
+  const items=curriculumStudyItems();
+  const allItems=curriculumMode()==='libre' ? [...items,...curriculumMathItems()] : [...studyItems(),...curriculumMathItems()];
+  const item=allItems.find(i=>i.key===S.studySession?.key);
   const next=adaptiveSchedule(S.studyPlan||{days:[0,1,2,3,4,5,6],priority:''},items).find(slot=>slot.item);
   const key=item?.key||next?.item.key;
   const journal=(S.studyJournal||[]).slice(-7).reverse();
-  const titles=new Map(items.map(i=>[i.key,i.lesson.title]));
-  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${S.studySession?.minutes??next?.minutes??45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button onclick="showSpace('Planning')">Planning personnalisé</button> <button onclick="showSpace('Compétences et erreurs')">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
+  const titles=new Map(allItems.map(i=>[i.key,i.lesson.title]));
+  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${(item&&S.studySession?.minutes)||next?.minutes||45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button onclick="showSpace('Planning')">Planning personnalisé</button> <button onclick="showSpace('Compétences et erreurs')">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
 }
 
 function showStudySession(key,planned) {
@@ -158,7 +194,7 @@ function showStudySession(key,planned) {
     key=session.key;
   }
   key ||= session?.key;
-  const item=studyItems().find(i=>i.key===key);
+  const item=[...studyItems(),...curriculumMathItems()].find(i=>i.key===key);
   const weekday=(new Date().getDay()+6)%7;
   const minutes=session?.minutes||(session?S.studyPlan?.minutes:planned)||(S.studyPlan?plannedMinutes(S.studyPlan,weekday):0)||45;
   rememberCampusRoute('session',{key,minutes});
@@ -193,8 +229,7 @@ function showStudySession(key,planned) {
   }
   v.querySelector('#session-open').onclick=()=>{
     if(!S.studySession&&!auditSave({studySession:{...state,started:Date.now()}}))return;
-    showLesson(item.course,item.index);
-    jumpToStudySection(section);
+    openStudyItem(item,section);
   };
   v.querySelector('#session-finish').onsubmit=event=>{
     event.preventDefault();
@@ -3252,6 +3287,7 @@ function localTutorAnswers(lesson,mode){
  return result;
 }
 function tutorPanel(course,lesson) {
+  const specialization=curriculumContains(course.key,lesson.id)?engineeringTutor:null;
   const panel=document.createElement('details');
   panel.className='card';
   panel.innerHTML=`<summary>Tuteur universitaire</summary><label>Mode <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
@@ -3261,9 +3297,12 @@ function tutorPanel(course,lesson) {
   const draw=()=>{
     const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
     const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
-    for(const [q,a] of localTutorAnswers(lesson,select.value)){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
+    const resources=localTutorAnswers(lesson,select.value);
+    const guidance=specialization?.[select.value];
+    if(guidance)resources.unshift(guidance.slice(0,2),...engineeringTutorEvidence(lesson,select.value));
+    for(const [q,a] of resources){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
-    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
+    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
   };
   draw();
   select.onchange=draw;

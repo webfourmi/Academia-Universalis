@@ -11,10 +11,16 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.cjs
+      - run: node tests/engineering.cjs
+      - run: node tests/engineering-code.cjs
+      - run: node tests/engineering-project-state.cjs
+      - run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test
   browser-checks:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -26,3 +32,5 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 10 --retry-connrefused --fail --silent http://localhost:8765/ -o /dev/null
           node tests/browser.cjs
+          node tests/curriculum-browser.cjs
+          node tests/pwa-upgrade.cjs

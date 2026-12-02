@@ -505,3 +505,74 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 /* Planning mobile : une ligne lisible par jour. */
 .planning-days label { grid-template-columns:minmax(0,1fr) minmax(3.5rem,5rem) auto; overflow-wrap:normal; word-break:normal; }
 @media(max-width:600px){ .planning-days { grid-template-columns:minmax(0,1fr); } }
+
+.curriculum-switch{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.1rem 0 .6rem}
+.curriculum-switch label{font-size:.875rem;font-weight:650}
+.curriculum-switch select{max-inline-size:100%;min-block-size:44px;padding:.42rem .55rem;font:inherit;font-size:.875rem}
+.curriculum-switch select:focus-visible{outline:2px solid #287367;outline-offset:2px}
+.curriculum-switch [role="status"]:empty{display:none}
+.curriculum-switch [role="status"]{flex-basis:100%}
+.curriculum-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.55em;height:1.55em;vertical-align:middle;margin-inline-end:.4em;border-radius:50%;background:#dfede6;color:#184d40}
+.curriculum-badge svg{width:1.06em;height:1.06em}
+.lesson-title .curriculum-badge{margin:0}
+.curriculum-intro{font-weight:600}
+.curriculum-year h3 button,.curriculum-semester h4,.curriculum-unit .title-action{white-space:normal;overflow-wrap:anywhere}
+.curriculum-unit ul{padding-inline-start:1.1rem}
+.curriculum-unit li+li{margin-block-start:.45rem}
+.curriculum-state{font-size:.875rem;font-weight:650}
+.engineering-lab-inline{margin-block:1rem}
+.engineering-lab form fieldset{margin-block-end:.8rem}
+.engineering-parameters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
+.engineering-parameters label{display:grid;gap:.2rem;font-size:.95rem}
+.engineering-parameters :is(input,select){min-width:0;width:100%;box-sizing:border-box}
+.engineering-lab dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;border-bottom:1px solid #d5e0dc;padding:.3rem}
+.engineering-lab dd{margin:0;font-variant-numeric:tabular-nums}
+.engineering-plot{display:block;width:min(100%,28rem);margin-inline:auto}
+.subject-heading .curriculum-badge::before{content:none}
+.engineering-mission,.engineering-trial{margin-block:.65rem}
+.engineering-field{display:block;margin-block:.6rem 1rem}
+.engineering-field small{display:block}
+.engineering-field textarea{display:block;margin-block-start:.25rem}
+.engineering-grade fieldset{margin-block:1rem}
+.engineering-criterion{display:grid;grid-template-columns:1fr minmax(3.4rem,4.6rem);gap:.5rem;align-items:center;margin-block:.55rem}
+.engineering-criterion input{min-width:0;width:100%;box-sizing:border-box}
+
+.campus-directory-heading {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-block-end: 1.4rem;
+  color: #233b36;
+  background: #e7efeb;
+  border: 1px solid #c6d9d1;
+  border-radius: 1rem;
+}
+.campus-directory-heading label { display: block; margin-block: .6rem .25rem; font-weight: 650; }
+.campus-directory-heading input { box-sizing: border-box; inline-size: min(100%, 28rem); }
+.campus-directory-heading [role="status"] { margin-block: .45rem 0; }
+.campus-directory-group { margin-block: 1.35rem; }
+.campus-directory-group .au-campus-space { border-inline-start: .22rem solid #659284; }
+.campus-directory-group .au-campus-space h4 { margin: 0; }
+.campus-directory-group .au-campus-space p { margin-block: .4rem 0; }
+
+html {
+  scroll-padding-block-start: calc(3.75rem + env(safe-area-inset-top));
+  scroll-padding-block-end: calc(4.5rem + env(safe-area-inset-bottom));
+}
+#view :is(button,a,input,select,textarea,summary,h2,h3,h4), #view [id] { scroll-margin-block: .4rem; }
+#view > h2:focus-visible { outline: 2px solid #17665b; outline-offset: .25rem; }
+.campus-directory-heading input, .campus-directory-group button,
+.personal-planning button, .engineering-lab button,
+.engineering-project-fields button, .engineering-validation button { min-block-size: 44px; }
+
+@media (max-width: 430px) {
+  .campus-directory-heading h2 { overflow-wrap: anywhere; }
+  .campus-directory-group h4 button { white-space: normal; text-align: start; }
+  #view :is(.engineering-project-fields,.engineering-validation,.engineering-lab,.personal-planning) fieldset { min-inline-size: 0; }
+  #view :is(.engineering-project-fields,.engineering-validation,.engineering-lab,.personal-planning) :is(input,textarea,select) {
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  #view .planning-agenda button { white-space: normal; text-align: start; overflow-wrap: anywhere; }
+  #campus-tools { scroll-padding-inline: .5rem; }
+}
+.portfolio-entry dd{margin:0 0 .7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.portfolio-entry dt{font-weight:650}

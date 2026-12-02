@@ -6,6 +6,7 @@ const physique = [
     "goal": "Formuler une hypothèse testable et distinguer modèle, observation et prédiction.",
     "prerequisite": "Rappel facultatif : Aucun.",
     "sections": [
+      ["Origine du modèle du pendule","Le moment du poids autour du pivot vaut −mgL sin θ. Pour une masse ponctuelle, I=mL² ; ainsi θ″+(g/L)sin θ=0. À faible amplitude, sin θ≈θ (angle en radians), donnant une oscillation harmonique de pulsation √(g/L). La période est donc 2π√(L/g)."],
       [
         "Introduction",
         "Parcours essentiel 30–45 min ; universitaire 1 h 30–2 h ; recherche 3–5 h avec approfondissement. Formuler une hypothèse testable et distinguer modèle, observation et prédiction."
@@ -158,6 +159,7 @@ const physique = [
     "goal": "Convertir les unités, calculer une moyenne et distinguer dispersion et biais.",
     "prerequisite": "Rappel facultatif : Calcul élémentaire.",
     "sections": [
+      ["Analyse dimensionnelle appliquée","Si une durée dépend seulement de L et g, écrire T=C Lᵃgᵇ. Les dimensions donnent a+b=0 et −2b=1, donc b=−1/2 et a=1/2. On retrouve T=C√(L/g), mais l’analyse dimensionnelle ne détermine pas C ni les hypothèses dynamiques."],
       [
         "Introduction",
         "Parcours essentiel 30–45 min ; universitaire 1 h 30–2 h ; recherche 3–5 h avec approfondissement. Convertir les unités, calculer une moyenne et distinguer dispersion et biais."
@@ -350,6 +352,7 @@ const physique = [
     "goal": "Utiliser proportions, puissances, vecteurs et pente.",
     "prerequisite": "Rappel facultatif : Leçon 2.",
     "sections": [
+      ["Projection et produit scalaire","Dans un repère orthonormé, A·B=AₓBₓ+AᵧBᵧ=||A||||B||cos θ. Une force de 10 N inclinée de 60° par rapport à un déplacement de 2 m fournit un travail de 10 J. La projection perpendiculaire ne contribue pas au travail."],
       [
         "Introduction",
         "Parcours essentiel 30–45 min ; universitaire 1 h 30–2 h ; recherche 3–5 h avec approfondissement. Utiliser proportions, puissances, vecteurs et pente."
@@ -510,6 +513,7 @@ const physique = [
     "goal": "Définir un référentiel et transformer une position en translation uniforme.",
     "prerequisite": "Rappel facultatif : Leçon 3.",
     "sections": [
+      ["Composition galiléenne","Pour deux repères de même orientation en translation uniforme, x′=x−Ut, v′=v−U et a′=a. Si U varie, les accélérations diffèrent. Les lois de Newton sous leur forme usuelle supposent un référentiel inertiel ; un repère lié à un robot accéléré ne l’est généralement pas."],
       [
         "Introduction",
         "Parcours essentiel 30–45 min ; universitaire 1 h 30–2 h ; recherche 3–5 h avec approfondissement. Définir un référentiel et transformer une position en translation uniforme."
@@ -662,6 +666,7 @@ const physique = [
     "goal": "Calculer et interpréter vitesse et accélération signées.",
     "prerequisite": "Rappel facultatif : Leçon 4.",
     "sections": [
+      ["Accélération en virage","Même si la norme de la vitesse est constante, sa direction peut varier. Sur un cercle de rayon R à vitesse v constante, l’accélération est dirigée vers le centre et vaut v²/R. À 0,40 m/s sur un rayon de 0,20 m, elle vaut 0,80 m/s²."],
       [
         "Introduction",
         "Parcours essentiel 30–45 min ; universitaire 1 h 30–2 h ; recherche 3–5 h avec approfondissement. Calculer et interpréter vitesse et accélération signées."
@@ -834,6 +839,7 @@ const physique = [
     "goal": "Ajuster un modèle de mouvement et tester une prédiction.",
     "prerequisite": "Rappel facultatif : Leçon 5.",
     "sections": [
+      ["Intégrer les conditions initiales","Si a est constante, intégrer dv/dt=a donne v=v₀+at. Intégrer ensuite dx/dt=v donne x=x₀+v₀t+at²/2. Ces expressions ne sont pas générales lorsque a dépend du temps ou de la vitesse ; les conditions initiales fixent les constantes."],
       [
         "Introduction",
         "Parcours essentiel 30–45 min ; universitaire 1 h 30–2 h ; recherche 3–5 h avec approfondissement. Ajuster un modèle de mouvement et tester une prédiction."
@@ -1006,6 +1012,7 @@ const physique = [
     "goal": "Tracer un bilan de forces et en déduire une accélération signée en une dimension.",
     "prerequisite": "Rappel facultatif : Connaître les unités et savoir additionner des nombres signés.",
     "sections": [
+      ["Diagramme des forces et adhérence","Isoler le système avant de sommer les forces extérieures. Sur un sol horizontal sans accélération verticale, N=mg si aucune autre force verticale n’agit. Le frottement statique vérifie |Fₜ|≤μₛN dans le modèle de Coulomb ; il ne vaut pas toujours μₛN. Une roue motrice peut perdre son adhérence si la traction demandée dépasse cette limite."],
       [
         "Isoler le système",
         "Une caisse est poussée sur un sol horizontal. Prenez la caisse comme système. Le poids et la réaction normale agissent verticalement, tandis que la poussée et le frottement ont ici une composante horizontale. Une action exercée par la caisse sur le sol appartient au bilan du sol. [1]"
@@ -1071,6 +1078,7 @@ const physique = [
     "goal": "Calculer une variation d’énergie cinétique et expliquer le rôle d’un travail négatif.",
     "prerequisite": "Rappel facultatif : Leçon Forces et calcul d’un carré.",
     "sections": [
+      ["Théorème de l’énergie cinétique","Pour une masse constante en translation, F résultante=m dv/dt. Le produit scalaire par v donne F·v=d(mv²/2)/dt. En intégrant dans le temps, le travail de la résultante égale la variation d’énergie cinétique. Pour un robot complet, ajouter les énergies de rotation pertinentes et distinguer énergie mécanique, énergie électrique et pertes."],
       [
         "Comparer deux états",
         "Pour un objet de masse constante, l’énergie cinétique de translation est K = ½mv². Doubler la norme de la vitesse multiplie K par quatre. Cette quantité décrit l’état du mouvement dans le référentiel choisi. [1]"
@@ -1746,3 +1754,10 @@ psychologie.find(lesson => lesson.id === 'intro-psychologie').sources.push(
 psychologie.find(lesson => lesson.id === 'attention').sources.push(
  ['H. Pashler','Dual-task interference in simple tasks: data and theory','1994','https://pubmed.ncbi.nlm.nih.gov/7972591/','Résumé de revue. Les tâches simples expérimentales illustrent plusieurs formes d’interférence.']
 );
+
+
+// V0.60.1 : TD de physique, données pédagogiques fictives.
+for (const [id, title, prompt, answer] of [["intro-physique","Pendule et modèle","Pour L=0,25 m et g=9,81 m/s², prévoir la période puis proposer un contrôle. Indice : T=2π√(L/g).","T≈1,003 s ; chronométrer plusieurs oscillations à faible amplitude, comparer la moyenne par oscillation à la prédiction. Ne pas présenter la prédiction comme une mesure."],["mesures","Unités et biais","Une référence de 50 mm donne 51, 52, 53 mm. Convertir la moyenne en mètres et calculer le biais estimé. Indice : moyenne moins référence.","Moyenne 52 mm=0,052 m ; biais +2 mm. Écart-type échantillonnal 1 mm. Ne pas confondre biais et dispersion."],["maths-physicien","Travail et produit scalaire","Une force constante de 10 N fait un angle de 60° avec un déplacement de 2 m. Indice : projeter la force.","W=10×2×cos 60°=10 J. La composante perpendiculaire ne travaille pas."],["referentiels","Composition des vitesses","Un chariot avance à 0,4 m/s par rapport au sol. Un objet avance à 0,1 m/s dans le même sens par rapport au chariot. Indice : addition vectorielle galiléenne.","0,5 m/s par rapport au sol. Si le mouvement relatif est opposé, 0,3 m/s."],["vitesse-acceleration","Accélération centripète","Une roue de rayon 0,04 m tourne à 5 rad/s. Calculer vitesse périphérique et accélération centripète. Indice : v=rω.","v=0,20 m/s ; a=v²/r=1 m/s² vers le centre. La norme de la vitesse constante n’implique pas une accélération nulle."],["prevoir-mouvement","Freinage idéal","Un mobile à 0,3 m/s ralentit à accélération constante −0,6 m/s². Calculer durée et distance jusqu’à immobilité. Indice : résoudre v=0.","t=0,5 s ; d=0,3×0,5−0,6×0,5²/2=0,075 m. Exclut latence et variations d’adhérence ; ne garantit pas un arrêt réel."],["forces","Adhérence et pente","Un bloc de 2 kg repose sur une pente de 10°, μs=0,25, g=9,81 m/s². Peut-il rester immobile ? Indice : comparer mg sin θ et μs mg cos θ.","Effort tangent ≈3,41 N ; normale ≈19,32 N ; limite statique ≈4,83 N. Équilibre possible dans ce modèle ; frottement effectif 3,41 N et non 4,83 N."],["energie","Bilan énergétique","Un mobile de 2 kg passe de 0 à 0,5 m/s. Le travail moteur vaut 0,40 J. Calculer la variation d’énergie cinétique de translation et le travail des autres forces dans un modèle ponctuel. Indice : théorème de l’énergie cinétique.","ΔEc=0,25 J ; autres travaux −0,15 J. Le modèle néglige l’énergie de rotation ; ne pas assimiler le travail moteur à l’énergie électrique."]]) {
+ const l=physique.find(x=>x.id===id);
+ if(l) l.revisionQuestions=[...(l.revisionQuestions||[]),{kind:'recall',prompt:'TD · '+title+' : '+prompt,answer,notionIds:[title],difficulty:'application',remediation:'Reprendre les hypothèses, les unités et le corrigé.'}];
+}

@@ -7,6 +7,7 @@ Université personnelle indépendante et cosmopolite, sans diplôme officiel. PW
 ## Version et accès
 
 - Dernière version fusionnée dans `main` : **V0.54.0**. Les premiers cycles de psychologie, d’économie, de logique, de chinois et de méthodologie sont intégrés.
+- La branche `v0.60.0-mecatronique` prépare la Faculté des sciences de l’ingénieur. [Journal et point de reprise](docs/v0.60.0-mecatronique-avancement.md) · [Sources](docs/v0.60.0-sources-mecatronique.md).
 - [Campus](https://webfourmi.github.io/Academia-Universalis/)
 - [Charte fondatrice](docs/Academia_Universalis_charte.pdf)
 - [Contrôle éditorial](docs/controle-editorial.html)

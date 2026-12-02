@@ -334,7 +334,7 @@ function upperYearCourse(year, index) {
       activity:task, correction:answer, quiz, sources:[source],
       seminar:'Présente ton raisonnement et défends une limite de ta réponse à partir du cours et de la lecture.',
       review:'À J+2, refais l’exercice sans le corrigé. À J+7, change une hypothèse et vérifie ce qui se modifie dans ta réponse.'
-    }, ...(continuation ? [continuation] : [])]
+    }, ...(continuation ? [continuation] : []), ...(key==='robotique'?engineeringRobotics:[])]
   };
 }
 

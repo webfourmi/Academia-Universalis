@@ -90,7 +90,7 @@ function showMath(space = 'accueil') {
   const names=Object.entries({'cycle-1':'Cycle I · Fondements',...mathSpaces});
   const title=lesson?.title || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
   v.innerHTML = `<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
-    <h2 tabindex="-1">${title}</h2>
+    <h2 tabindex="-1">${curriculumBadge("math",lesson?.id)}${title}</h2>
     <p data-math-progress role="status">${mathProgress()}</p>
     <nav class="lesson-jumps" aria-label="Espaces mathématiques">${names.map(([id,name])=>`<button type="button" data-math-space="${id}" ${id===space?'aria-current="page"':''}>${name}</button>`).join('')}</nav>
     <section data-math-content></section>`;
@@ -103,6 +103,18 @@ function showMath(space = 'accueil') {
   else if (space === 'demonstration' || space === 'problemes') showMathExercises(content,space);
   else if (space === 'formulaire') showMathFormulas(content);
   else content.innerHTML = '<p>Explore les sécantes, construis une preuve, résous un problème puis consigne ton raisonnement dans le carnet. Les activités couvrent la récurrence, le second degré, la dérivation et les probabilités binomiales.</p><p>Le cycle I est disponible. Les cycles II à VI sont en préparation.</p>';
+  if (lesson?.engineeringExtension) content.append(tutorPanel({key:'math',title:'Mathématiques'},{
+    ...lesson,goal:lesson.objective,activity:lesson.prompt,correction:lesson.solution,seminar:lesson.transfer,
+    sources:[lesson.engineeringExtension[2]]
+  }));
+  if (space==='accueil'||space==='cycle-1') {
+    const link=document.createElement('button');
+    link.type='button';
+    link.className='title-action';
+    link.innerHTML=curriculumBadge('mathematiques-appliquees')+'Modèles pour l’ingénieur';
+    link.onclick=()=>showCourse(appliedMathCourse);
+    content.append(link);
+  }
   v.querySelector('h2').focus();
 }
 

@@ -11,6 +11,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"Démontrez que la somme de deux entiers impairs est paire.","answer":"1. Prendre deux entiers impairs quelconques a = 2k + 1 et b = 2m + 1, avec k et m entiers.\n2. Additionner : a + b = 2k + 1 + 2m + 1 = 2k + 2m + 2.\n3. Factoriser : a + b = 2(k + m + 1).\n4. k + m + 1 est entier, donc la somme est paire par définition. Des exemples numériques seuls ne prouvent pas le résultat pour tous les entiers.","notionIds":["Démonstration et parité"],"difficulty":"application","remediation":"Relire Observer puis démontrer ; Exo7, Logique et raisonnements."}], title: 'Qu’est-ce que les mathématiques ?', source: 'logique', prerequisite: 'Rappel facultatif : Savoir reconnaître un nombre entier pair.',
     objective: 'Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.',
     sections: [
+      ["Modèle et preuve","Une preuve établit une conséquence des hypothèses ; elle ne démontre pas que ces hypothèses décrivent le monde. Par exemple, une trajectoire calculée sans glissement doit encore être comparée à des mesures."],
       ['Définir et poser les règles', 'Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes.'],
       ['Observer puis démontrer', 'Une conjecture est un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration. Les exemples 2 + 4 et 6 + 8 suggèrent que deux entiers pairs ont une somme paire. Pour le prouver, prends deux entiers pairs quelconques a = 2k et b = 2m. Alors a + b = 2(k + m), et k + m est entier.'],
       ['Contrôler la portée', 'La même démonstration couvre les nombres pairs négatifs. Elle ne suffit pas pour établir un résultat sur des nombres impairs. Une preuve doit préciser les objets auxquels s’appliquent ses hypothèses. Dans la lecture Exo7, repère comment le choix des mots « tout » et « il existe » change la portée d’une phrase.']
@@ -27,6 +28,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"Prouvez que la somme de deux rationnels est rationnelle.","answer":"1. Écrire x=a/b et y=c/d avec a,b,c,d entiers et b,d non nuls.\n2. Mettre au même dénominateur : x+y=(ad+bc)/(bd).\n3. ad+bc et bd sont entiers et bd est non nul.\n4. Par définition, x+y est rationnel.","notionIds":["Stabilité de ℚ"],"difficulty":"application","remediation":"Stabilité d’une opération"}], title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Rappel facultatif : Savoir comparer et simplifier des fractions.',
     objective: 'Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.',
     sections: [
+      ["Irrationalité et approximation","Si √2=a/b avec a,b premiers entre eux, a²=2b² impose a pair, puis b pair, contradiction. √2 est donc irrationnel. Une approximation décimale reste rationnelle ; préciser son erreur plutôt que la confondre avec la valeur exacte."],
       ['Des ensembles emboîtés', 'On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2.'],
       ['Stabilité d’une opération', 'Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul.'],
       ['Propriétés de calcul', 'La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ.']
@@ -43,6 +45,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?","answer":"1. Chaque élément de départ possède exactement une image : c’est une application.\n2. Les éléments 1 et 2 ont la même image 2 : elle n’est pas injective.\n3. L’élément 3 de l’arrivée n’a aucun antécédent : elle n’est pas surjective.\n4. Elle n’est donc pas bijective. Remplacer 2↦2 par 2↦3 rend les trois images distinctes et couvre l’arrivée.","notionIds":["Injectivité et surjectivité"],"difficulty":"application","remediation":"Comparer les images"}], title: 'Ensembles, relations et applications', source: 'ensembles', prerequisite: 'Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.',
     objective: 'Calculer une union et une intersection, puis déterminer si une relation est une application.',
     sections: [
+      ["Composition et inverse","Pour f:A→B et g:B→C, (g∘f)(x)=g(f(x)). Si f est bijective, son inverse associe à chaque y son unique antécédent. Une mesure saturée peut associer plusieurs distances à la même indication : elle ne permet alors pas une inversion unique."],
       ['Appartenance et inclusion', 'La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}.'],
       ['Des couples aux applications', 'Une relation entre A et B est un sous-ensemble de A × B, l’ensemble des couples (a, b). Elle représente une application A → B si chaque a de A possède exactement une image dans B. Sur A = {0, 1}, les couples (0, 2) et (1, 2) définissent une application vers {2, 3}. L’image vaut {2}, alors que l’ensemble d’arrivée vaut {2, 3}.'],
       ['Comparer les images', 'Une application est injective si des éléments distincts ont des images distinctes. Elle est surjective si chaque élément d’arrivée est atteint, et bijective si les deux conditions sont réunies. Une relation peut aussi servir à regrouper des éléments. Sur ℤ, avoir la même parité forme deux classes, celle des pairs et celle des impairs. Dans Exo7, compare les diagrammes des applications injectives et surjectives.']
@@ -59,6 +62,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"Niez : pour tout entier n, il existe un entier m tel que m>n.","answer":"1. Conserver les domaines et l’ordre des variables.\n2. Remplacer le premier quantificateur universel par un existentiel.\n3. Remplacer le second existentiel par un universel.\n4. Nier m>n : m≤n.\nConclusion : il existe un entier n tel que pour tout entier m, m≤n. Cette négation est fausse : m=n+1 la contredit pour chaque n.","notionIds":["Négation des quantificateurs"],"difficulty":"application","remediation":"Nier sans changer le domaine"}], title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Rappel facultatif : Savoir lire les symboles ∈ et ⊆.',
     objective: 'Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.',
     sections: [
+      ["Conditions nécessaires et suffisantes","Dans P⇒Q, P est suffisante pour Q et Q nécessaire pour P. Par exemple, être divisible par 6 suffit pour être divisible par 3, mais ne lui est pas nécessaire. Une équivalence exige les deux implications."],
       ['Quantifier', '∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte.'],
       ['Nier sans changer le domaine', 'La négation de ∀x P(x) est ∃x ¬P(x), et celle de ∃x P(x) est ∀x ¬P(x). On inverse chaque quantificateur dans le même ordre et on nie le prédicat final. Par exemple, la négation de « tous les x de A sont positifs ou nuls » est « au moins un x de A est strictement négatif ».'],
       ['Relier deux propositions', 'P ⇒ Q est fausse exactement lorsque P est vraie et Q fausse. Sa réciproque est Q ⇒ P. Sa contraposée est ¬Q ⇒ ¬P et elle a toujours la même valeur de vérité que l’implication. Relis dans Exo7 la table de vérité et explique pourquoi un cas où P est fausse ne réfute pas l’implication.']
@@ -75,6 +79,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"Prouvez par contraposée que si ab est impair, a et b sont impairs.","answer":"1. Nier la conclusion : a ou b est pair.\n2. Si a=2k, alors ab=2(kb), pair puisque kb est entier.\n3. Si b=2k, alors ab=2(ak), également pair.\n4. La contraposée est établie : si un facteur est pair, le produit est pair. L’implication initiale est donc vraie.","notionIds":["Contraposée"],"difficulty":"application","remediation":"Contraposée et absurde"}], title: 'Démonstrations et contre-exemples', source: 'logique', prerequisite: 'Rappel facultatif : Manier l’implication et sa contraposée.',
     objective: 'Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.',
     sections: [
+      ["Démontrer une inégalité","Pour tout réel x, x²≥0. En appliquant cette propriété à x=a−b, on obtient a²+b²≥2ab. L’égalité a lieu exactement lorsque a=b. Cette méthode permet de construire une borne sans tester une liste de valeurs."],
       ['Preuve directe', 'Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition.'],
       ['Contraposée et absurde', 'Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair.'],
       ['Réfuter un énoncé universel', 'Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée.']
@@ -91,6 +96,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1.","answer":"1. Initialisation : pour n=1, U₁=1=1².\n2. Hypothèse : pour un entier n≥1 arbitraire, Uₙ=n².\n3. Ajouter le prochain impair, 2n+1 : Uₙ₊₁=n²+2n+1=(n+1)².\n4. L’hérédité est démontrée. Par récurrence, la formule vaut pour tout entier n≥1.","notionIds":["Récurrence"],"difficulty":"application","remediation":"Reprendre l’initialisation et l’hérédité du cours"}], title: 'Récurrence, conjectures et résolution de problèmes', source: 'logique', prerequisite: 'Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.',
     objective: 'Établir une conjecture par récurrence et expliquer le rôle du premier rang.',
     sections: [
+      ["Invariant et algorithme","Une boucle qui additionne les entiers de 1 à n conserve l’invariant suivant : après k additions, la somme vaut k(k+1)/2. Initialiser à k=0, démontrer la conservation lors de chaque addition, puis utiliser la terminaison à k=n. La preuve de l’invariant seule ne garantit pas la terminaison."],
       ['Explorer un motif', 'Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1.'],
       ['Initialiser et transmettre', 'Au rang 1, S₁ = 1 = 1 × 2/2. Pour un n ≥ 1 arbitraire, suppose Sₙ = n(n + 1)/2. Alors Sₙ₊₁ = Sₙ + n + 1 = (n + 1)(n + 2)/2. Le principe de récurrence conclut pour tous les rangs à partir de 1.'],
       ['Repérer une chaîne sans départ', 'L’implication P(n) ⇒ P(n + 1) peut être vraie alors même que P(1) est fausse. Pour P(n) : « n ≥ 10 », l’implication est vraie dès n ≥ 1, mais le premier rang où P devient vraie est 10. Dans Exo7 et au MIT, repère à quel rang commence chaque preuve et à quelles valeurs elle s’applique.']
@@ -121,10 +127,12 @@ function mathFoundationSource(key) {
 
 function showMathFoundationIndex(content) {
   const done = mathFoundationLessons.filter(({id})=>S.done['math-'+id]).length;
-  const lessons=mathFoundationLessons.map(({id,title})=>{
+  const lessons=mathFoundationLessons.map(({id,title,revision})=>{
     const review=S.reviews?.['math-'+id+'-rappel'];
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
-    return `<li><button type="button" class="title-action" data-math-open="${id}">${title}${S.done['math-'+id]?' ✓':''}</button>${reminder}</li>`;
+    const updated=S.done['math-'+id]&&(revision??1)>(S.lessonRevisions?.['math-'+id]??1);
+    const status=updated?' <small class="lesson-updated">NEW</small>':S.done['math-'+id]?' ✓':'';
+    return `<li><button type="button" class="title-action" data-math-open="${id}">${curriculumBadge("math",id)}${title}${status}</button>${reminder}</li>`;
   }).join('');
   content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
     <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>
@@ -221,6 +229,8 @@ function showMathFoundationLesson(content,lesson) {
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
     <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
+    ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
+      <p>${e(lesson.engineeringExtension[1])}</p><p><a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
     ${mathVisualLab(lesson)}
     ${mathExplorationPanel(lesson)}
     ${mathModelQuizMarkup(quiz)}
@@ -290,7 +300,10 @@ function showMathFoundationLesson(content,lesson) {
     status.textContent='Tentative enregistrée. Le corrigé est disponible ci-dessous.';
   };
   assessed.onchange=()=>{
-    const saved=storeMathRecord('done',key,assessed.checked);
+    const revisions={...S.lessonRevisions};
+    if (assessed.checked) revisions[key]=lesson.revision??1;
+    else delete revisions[key];
+    const saved=auditSave({done:{...S.done,[key]:assessed.checked},lessonRevisions:revisions});
     if(!saved) assessed.checked=Boolean(S.done[key]);
     content.querySelector('[data-math-assessment-status]').textContent=saved?'Autoévaluation enregistrée.':'Enregistrement impossible.';
   };

@@ -1,0 +1,62 @@
+# AU-01 revision B - FreeCAD macro, dimensions in mm.
+# Prototype interface plate, not a released printable assembly.
+import FreeCAD as App
+import Part
+from FreeCAD import Vector
+doc = App.newDocument("AU01_Chassis")
+p = doc.addObject("Spreadsheet::Sheet", "Dimensions")
+values = [("length",190),("width",140),("thickness",4),("rear",70),("track",180),("wheelDiameter",65),("holeDiameter",3.4),("pitch",10),("slotLength",18),("casterX",95),("wheelWidth",30)]
+for i,(key,value) in enumerate(values,1):
+    p.set("A"+str(i),key)
+    p.set("B"+str(i),str(value))
+    p.setAlias("B"+str(i),key)
+doc.recompute()
+# Edit spreadsheet, then rerun the build block manually to regenerate.
+def build():
+    L,W,T,R,D,P,S,C = [float(p.get(k)) for k in ("B1","B2","B3","B4","B7","B8","B9","B10")]
+    if not (180<=L<=230 and 130<=W<=160 and 3<=T<=8 and 65<=R<=80 and 3<=D<=4 and 8<=P<=12 and 12<=S<=20 and 85<=C<=100):
+        raise ValueError("Dimensions outside prototype design envelope")
+    track, wheel_diameter, wheel_width = [float(p.get(k)) for k in ("B5","B6","B11")]
+    if not (160 <= track <= 190 and 50 <= wheel_diameter <= 85 and 14 <= wheel_width <= 35):
+        raise ValueError("Enveloppe de roue hors domaine du prototype")
+    if track + wheel_width > 220 or (track-wheel_width-W)/2 < 5:
+        raise ValueError("Prévoir 5 mm de dégagement nominal par côté et respecter la largeur hors tout")
+    xmin,xmax=-R,L-R
+    plate=Part.makeBox(L,W,T,Vector(xmin,-W/2,0))
+    def cut(shape):
+        nonlocal plate
+        plate=plate.cut(shape)
+    def hole(x,y):
+        if not (xmin+D/2+3<=x<=xmax-D/2-3 and abs(y)<=W/2-D/2-3):
+            raise ValueError("Hole too close to edge")
+        cut(Part.makeCylinder(D/2,T+2,Vector(x,y,-1)))
+    for x in range(-40,81,10):
+        for y in (-40,-20,20,40):
+            hole(x*P/10,y)
+    # Motor adapter slots along x; generic interface, not motor mounting holes.
+    for y in (-W/2+10,W/2-10):
+        for x in (-20,20):
+            a,b=x-S/2+D/2,x+S/2-D/2
+            cut(Part.makeBox(b-a,D,T+2,Vector(a,y-D/2,-1)).fuse(Part.makeCylinder(D/2,T+2,Vector(a,y,-1))).fuse(Part.makeCylinder(D/2,T+2,Vector(b,y,-1))))
+    for y in (-10,10):
+        hole(C,y)
+    for y in (-20,20):
+        hole(xmax-10,y)
+    if not plate.isValid() or len(plate.Solids)!=1:
+        raise ValueError("Invalid plate")
+    obj=doc.getObject("Plate") or doc.addObject("Part::Feature","Plate")
+    obj.Shape=plate
+    obj.Label="AU01 - plateau d’interface"
+    # Enveloppes conservatrices destinées au contrôle, distinctes du solide à exporter.
+    for name,y in (("RoueGauche", (track-wheel_width)/2), ("RoueDroite", -(track+wheel_width)/2)):
+        envelope=doc.getObject(name) or doc.addObject("Part::Feature",name)
+        envelope.Shape=Part.makeBox(wheel_diameter,wheel_width,T,Vector(-wheel_diameter/2,y,0))
+        if App.GuiUp:
+            envelope.ViewObject.Transparency=80
+    doc.recompute()
+build()
+if App.GuiUp:
+    import FreeCADGui as Gui
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+# No automatic export or overwrite. Save FCStd manually.
