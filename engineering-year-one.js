@@ -44,7 +44,7 @@ addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('equations-ca
   seminar:'Conçois un troisième essai permettant de réfuter le calibrage ci-dessus et fixe sa règle de décision.',
   seminarAnswer:'À 180 mm, l’indication prédite est 186,6 mm. Choisir la tolérance avant l’essai, répéter dans le même montage et comparer l’écart au seuil en tenant compte de la répétabilité et de la résolution.',
   glossary:[['Gain','Variation de l’indication par unité de variation de la référence.'],['Offset','Indication prévue à référence nulle dans le modèle choisi.'],['Résidu','Différence entre observation et prédiction.']],
-  sources:['systems'],
+  sources:['systems'],lab:'calibrage',
   practice:[["TD 1 · Application — gain et offset","Références 20 et 120 mm, indications 25 et 130 mm. Déterminer le modèle. Indice 1 : soustraire les équations. Indice 2 : isoler le gain.","a=105/100=1,05 ; b=25−21=4 mm. Vérification : 1,05×120+4=130. Erreur fréquente : inverser référence et indication. Compétence : résoudre un système affine."],["TD 2 · Projet — contrôle indépendant","Avec ce modèle, une référence de 80 mm donne 91 mm. Le seuil de résidu est ±2 mm. Indice : calculer la prédiction avant le résidu.","Prédiction 88 mm ; résidu +3 mm. Critère non satisfait. Ne pas recalibrer sur ce point puis le présenter comme indépendant. Compétence : valider un modèle."],['Le point de contrôle','À 200 mm, un autre relevé donne 205 mm. Calcule le résidu du modèle de l’exercice.', 'Le modèle prédit 1,02×200+3=207 mm. Le résidu mesuré moins prévu vaut −2 mm. Compare sa valeur absolue à la tolérance définie pour la méthode.']],
   recall:['Comment contrôler une calibration affine ?','Estimer gain et offset sur des références distinctes, puis prédire et vérifier au moins un point indépendant dans la plage contrôlée.']
 }));
@@ -67,7 +67,7 @@ addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('derivees-opt
   seminar:'Exprime le choix si le même intervalle de calcul est tronqué de 0 à 1 s.',
   seminarAnswer:'La dérivée est positive de 0 à 1 s. Le maximum est à la borne t=1 s, où la vitesse vaut 0,60 m/s.',
   glossary:[['Point critique','Point intérieur où la dérivée est nulle ou n’existe pas.'],['Différence centrée','Estimation locale par une sécante utilisant deux points de part et d’autre.']],
-  sources:['derivative'],
+  sources:['derivative'],lab:'optimisation',
   practice:[["TD 1 · Application — extremum","Pour v(t)=0,2+0,6t−0,15t² en m/s, t en secondes, sur [0,3], déterminer le maximum. Indice : comparer point critique et bornes.","v′=0,6−0,3t ; t=2 s. v(0)=0,2, v(2)=0,8, v(3)=0,65 m/s. Maximum 0,8 m/s. Erreur : résoudre v=0. Compétence : optimisation."],["TD 3 · Raisonnement — contrainte","Même modèle, mais durée limitée à 1 s. Indice : examiner le signe de v′.","v′>0 sur [0,1] ; maximum à 1 s, 0,65 m/s. Le maximum non contraint est inaccessible. Compétence : optimiser sous contrainte."],['Vitesse au milieu','À t=0,9 et 1,1 s, on relève x=0,204 et 0,284 m. Estime x′(1).','La sécante centrée vaut (0,284−0,204)/(1,1−0,9)=0,40 m/s. De part et d’autre du milieu, l’estimation moyenne la fenêtre de 0,2 s.']],
   recall:['Quels candidats comparer pour un maximum sur un intervalle fermé ?','Comparer les deux bornes et les points critiques intérieurs où la dérivée est nulle ou absente.']
 }));
@@ -113,7 +113,7 @@ addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('complexes-ro
   seminar:'Fais deux rotations successives de 60° puis 240°. Explique les écritures 300° et −60°.',
   seminarAnswer:'L’angle s’additionne et vaut 300°, congru à −60° modulo un tour. La rotation représente le même état final, même si les descriptions peuvent raconter des trajets distincts.',
   glossary:[['Conjugué','Nombre obtenu en inversant le signe de la partie imaginaire.'],['Argument','Angle de direction d’un nombre complexe non nul.'],['Module','Distance entre l’origine et le point du plan complexe.']],
-  sources:['complex','polar'],
+  sources:['complex','polar'],lab:'rotations',
   practice:[["TD 1 · Rotation","Tourner le vecteur (3,4) de 90° dans le sens trigonométrique. Indice : multiplier 3+4i par i.","−4+3i, soit (−4,3). Norme 5 conservée. Erreur : changer seulement le signe de y. Compétence : rotation plane."],["TD 3 · Composition","Appliquer deux rotations de 30° et 60° au vecteur (2,0). Indice : additionner les arguments.","Rotation totale 90°, résultat (0,2). La rotation inverse ramène (2,0). Compétence : composer et inverser."],['Comparer des directions','Pour z=−1+j, trouve le module et l’argument.','Le module vaut √2 et, puisque le point est dans le deuxième quadrant, l’argument principal vaut 3π/4 rad. arctan(−1) seul donnerait un quadrant incorrect.']],
   recall:['Comment la multiplication agit-elle sur les modules et arguments ?','Elle multiplie les modules et additionne les arguments modulo 2π.']
 }));
