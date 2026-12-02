@@ -307,8 +307,28 @@ const engineeringCompetencies = [
     ]
   ]
 ];
+const engineeringMasteryLabels=['Non évaluée','Découverte','Application','Autonomie','Transfert','Maîtrise pratique'];
+const engineeringProofTypes=['explication','td','examen','simulation','projet','realisation'];
+function validEngineeringMastery(value){
+ if(value===undefined)return true;
+ return Boolean(value&&typeof value==='object'&&!Array.isArray(value)&&Object.entries(value).length<=engineeringCompetencies.length&&Object.entries(value).every(([id,rows])=>engineeringCompetencies.some(c=>c[0]===id)&&Array.isArray(rows)&&rows.length>0&&rows.length<=20&&rows.every(row=>row&&Number.isInteger(row.level)&&row.level>=1&&row.level<=5&&engineeringProofTypes.includes(row.type)&&(row.level!==5||row.type==='realisation')&&auditDate(row.date)&&typeof row.proof==='string'&&row.proof.trim().length>0&&row.proof.length<=2000)));
+}
+function engineeringMasteryRows(id){
+ const records=S.engineeringMastery;
+ return validEngineeringMastery(records)?records?.[id]||[]:[];
+}
+function engineeringMasteryLevel(id){return engineeringMasteryRows(id).at(-1)?.level||0;}
 function engineeringCompetencyPanel(){
  const byId=new Map(engineeringCompetencies.map(c=>[c[0],c]));
- return `<section class="card" id="engineering-competencies"><h3>Arbre des compétences</h3><p>Les prérequis sont des recommandations, jamais des blocages. La validation des leçons ne prouve pas la maîtrise.</p>${engineeringCompetencies.map(([id,title,parents,refs])=>{const available=refs.map(ref=>[ref,curriculumLesson(ref)]).filter(([,item])=>item);const done=available.filter(([,item])=>item.done).length;return `<details><summary>${e(title)} · ${done}/${available.length} leçons validées</summary><p>Prérequis conseillés : ${parents.length?parents.map(p=>e(byId.get(p)[1])).join(' ; '):'aucun dans cet arbre'}</p><p>Maîtrise : non évaluée par cet indicateur.</p><ul>${available.map(([ref,item])=>`<li><button type="button" class="title-action" data-competency-ref="${e(ref)}">${e(item.lesson.title)}${item.done?' ✓':''}</button></li>`).join('')}</ul></details>`}).join('')}</section>`;
+ return `<section class="card" id="engineering-competencies"><h3>Arbre des compétences</h3><p>Prérequis conseillés, jamais bloquants. Les niveaux sont des autoévaluations documentées, non des certifications.</p>${engineeringCompetencies.map(([id,title,parents,refs])=>{const available=refs.map(ref=>[ref,curriculumLesson(ref)]).filter(([,item])=>item);const done=available.filter(([,item])=>item.done).length;const rows=engineeringMasteryRows(id);const level=engineeringMasteryLevel(id);const review=parents.filter(p=>engineeringMasteryLevel(p)<2);return `<details data-competency-id="${id}"><summary>${e(title)} · ${done}/${available.length} leçons · ${e(engineeringMasteryLabels[level])}</summary><p>Prérequis conseillés : ${parents.length?parents.map(p=>e(byId.get(p)[1])).join(' ; '):'aucun dans cet arbre'}</p><p>${review.length?'À consolider ou documenter : '+review.map(p=>e(byId.get(p)[1])).join(' ; '):'Aucun prérequis signalé par cet indicateur.'}</p><ul>${available.map(([ref,item])=>`<li><button type="button" class="title-action" data-competency-ref="${e(ref)}">${e(item.lesson.title)}${item.done?' ✓':''}</button></li>`).join('')}</ul><form data-mastery-form="${id}"><label>Niveau autoévalué <select name="level" required>${engineeringMasteryLabels.slice(1).map((label,i)=>`<option value="${i+1}" ${level===i+1?'selected':''}>${e(label)}</option>`).join('')}</select></label><label>Type de preuve <select name="type">${engineeringProofTypes.map(t=>`<option value="${t}">${e(t)}</option>`).join('')}</select></label><label>Référence et résultat de la preuve <textarea name="proof" required maxlength="2000" rows="3"></textarea></label><p>Le niveau 5 exige une réalisation physique documentée.</p><button>Enregistrer mon autoévaluation</button><p role="status"></p></form><details><summary>Historique (${rows.length})</summary><ul>${rows.slice().reverse().map(row=>`<li>${e(row.date)} · ${e(engineeringMasteryLabels[row.level])} · ${e(row.type)} : ${e(row.proof)}</li>`).join('')}</ul></details></details>`}).join('')}</section>`;
 }
-function bindEngineeringCompetencies(){v.querySelectorAll('[data-competency-ref]').forEach(button=>button.onclick=()=>curriculumLesson(button.dataset.competencyRef)?.open());}
+function bindEngineeringCompetencies(){
+ v.querySelectorAll('[data-competency-ref]').forEach(button=>button.onclick=()=>curriculumLesson(button.dataset.competencyRef)?.open());
+ v.querySelectorAll('[data-mastery-form]').forEach(form=>form.onsubmit=event=>{
+ event.preventDefault();const id=form.dataset.masteryForm;const fields=new FormData(form);const row={level:Number(fields.get('level')),type:fields.get('type'),proof:String(fields.get('proof')||'').trim(),date:localStudyDate()};const status=form.querySelector('[role=status]');
+ if(!validEngineeringMastery(S.engineeringMastery)){status.textContent='Historique invalide : exporter les données avant correction.';return;}
+ const next={...S.engineeringMastery,[id]:[...engineeringMasteryRows(id),row].slice(-20)};
+ if(!validEngineeringMastery(next)){status.textContent='Indique une preuve valide ; le niveau 5 exige une réalisation.';return;}
+ if(auditSave({engineeringMastery:next})){const panel=v.querySelector('#engineering-competencies');const opened=[...panel.querySelectorAll('[data-competency-id][open]')].map(el=>el.dataset.competencyId);panel.outerHTML=engineeringCompetencyPanel();bindEngineeringCompetencies();v.querySelectorAll('[data-competency-id]').forEach(el=>{el.open=opened.includes(el.dataset.competencyId)});const updated=v.querySelector('[data-mastery-form="'+id+'"] [role=status]');updated.textContent='Autoévaluation enregistrée.';}
+ });
+}
