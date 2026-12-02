@@ -27,3 +27,7 @@ Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commu
 ## Phase 7 · Cohérence des cursus et des 615 heures
 
 14 unités comptées, 52 références A1 uniques toutes résolues, 63 références communes tous niveaux. Les enveloppes totalisent 315 h S1 et 300 h S2, dont 35 h AU-01. Suites engineering et engineering-project-state réexécutées et réussies.
+
+## Phase 8 · Audit des outils pédagogiques
+
+Extraction des 8 rôles, 865 questions (140 indexées par notion et remédiation), 238 notices de bibliothèque (22 avec région), 37 laboratoires ingénieur, 14 compétences et 16 épreuves écrites ou synthèses dans les deux banques. Suites adaptive et refonte-smoke réussies. Décompte opérationnel après initialisation de l’application sans navigateur.
