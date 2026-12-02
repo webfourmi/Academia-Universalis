@@ -20,3 +20,7 @@ Smoke et refonte-smoke réussis. Échelles des axes et données de bornes revues
 ## Phase 5 · Révisions et tutorat
 
 Adaptive et smoke réussis. Comparaison des banques avant et après ajout : 18 nouveaux items, six compétences distinctes, clés anciennes retrouvées. Les huit rôles disposent chacun d’une activité d’histoire pour les six leçons.
+
+## Phase 6 · Évaluation universitaire de 90 minutes
+
+Smoke et refonte-smoke réussis. Vérification du barème 8 + 6 + 4 + 2, des fréquences 25 et 30 %, des masses de calibration et du scénario inédit. L’ancien sujet et ses clés restent disponibles indépendamment.

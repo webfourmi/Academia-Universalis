@@ -255,3 +255,35 @@ function historyTutorEvidence(course,lesson,role) {
   };
   return evidence[role]?[evidence[role]]:[];
 }
+
+const historyCycleOneExamKey = 'synthese:histoire-cycle1-origines';
+const historyCycleOneExam = {
+  title: 'Histoire · Origines et méthodes · Évaluation du cycle I',
+  minutes: 90,
+  corpusLabel: 'Dossier inédit d’un abri lacustre fictif. Site, mesures, assemblages et contextes sont inventés pour l’épreuve. Les plages calendaires sont fournies, sans recalibration à effectuer.',
+  documents: [
+    ['A · Coupe et âge', 'Le niveau inférieur U contient un dépôt de rive et un galet équarri. Un niveau V scelle U et contient deux sols séparés par un sédiment fin. Un creusement W traverse les deux sols de V. Les graines d’une plante aquatique du dépôt U donnent 8 420–8 190 cal BP. Un lot de graines terrestres à vie courte d’un foyer sur le sol supérieur de V donne deux plages à 95 % au total : 7 980–7 810 cal BP (70 %) et 7 740–7 690 cal BP (25 %).'],
+    ['B · Mobilités et plantes', 'Dans V, trois dents renseignent l’hiver, six le printemps et trois l’été. Tous les restes ont été regroupés au tri, sans distinction entre les deux sols. Deux trous de poteaux ont été repris. Un lot contient 15 épillets à caractère non déhiscent sur 60 et un second 27 sur 90. Le second lot a été prélevé avec une maille différente.'],
+    ['C · Interprétations à examiner', 'L’équipe 1 propose des retours saisonniers avec gestion de plantes. L’équipe 2 envisage une occupation longue, suivie d’une transformation du lieu. Un communiqué préliminaire attribue le galet à un groupe d’origine précise, et qualifie l’abri de village agricole permanent dès U. Aucun reste humain diagnostique ne provient de U.']
+  ],
+  task: 'En 90 minutes, rédigez un rapport structuré. (30 min) Établissez l’ordre de U, V, W, calculez les deux fréquences d’épillets, et distinguez trace, culture et domestication. (25 min) Comparez les mesures A et leur relation aux niveaux, sans fusionner les plages. (25 min) Confrontez les deux scénarios de C aux indices A et B. Discutez l’attribution du galet et indiquez une mesure qui pourrait vous faire réviser votre thèse. (10 min) Relisez et citez les documents, les unités et les limites.',
+  rubric: [
+    ['Maîtrise disciplinaire · chronologie relative, fréquences et concepts',8],
+    ['Méthodes et preuves · matériaux, contexte et masses calibrées',6],
+    ['Interprétation et limites · scénarios, biais et transfert',4],
+    ['Traçabilité et clarté · mentions A–C, unités et conclusion',2]
+  ],
+  correction: [
+    'Maîtrise (8). U se dépose avant V et W recoupe V. Les deux sols restent distincts. Les fréquences sont 15/60 = 25 % et 27/90 = 30 %, soit +5 points et +20 % en relatif. La différence de maille invite à vérifier l’échantillonnage. Un caractère contribue au dossier de domestication, à distinguer d’un indice de culture ou de gestion.',
+    'Méthodes (6). Le carbone des plantes aquatiques de U peut vieillir l’âge apparent par effet réservoir. Le carbone de graines à vie courte dans un contexte primaire de V renseigne mieux l’usage du foyer. Les deux plages du foyer cumulent 70 + 25 = 95 % et doivent rester distinctes. Ni le rapport stratigraphique ni les estimations ne fixent la durée exacte des séjours.',
+    'Interprétation (4). Un raisonnement recevable retient des retours si les saisons ont pu s’accumuler sur deux surfaces. Un autre retient une résidence longue comme hypothèse plausible si certains diagnostics sont contemporains. Pour trancher, demander répartitions par sol, hiatus, comparaison de prélèvements ou chronologie indépendante. Le galet renseigne une activité ou un contexte, pas l’espèce ni l’ascendance du fabricant. L’état de production alimentaire et de résidence n’est pas établi pour U.',
+    'Traçabilité (2). Associer les nombres à leur document, inclure cal BP, donner les dénominateurs et distinguer l’hypothèse adoptée de celle que les données ne permettent pas d’écarter.'
+  ],
+  errors: 'Fusionner deux plages disjointes, attribuer la différence de proportions à la domestication en ignorant le prélèvement, ou faire d’un galet la preuve d’une filiation.',
+  revised: 'Après retour sur le barème, écrivez un second rapport. Imaginez que toutes les dents d’hiver appartiennent au premier sol et celles de printemps et d’été au second. Expliquez quels arguments changent, quel test vous ferait encore réviser votre conclusion et sur quels critères vous avez progressé.'
+};
+
+function openHistoryCycleOneExam() {
+  showWrittenProjects();
+  jumpToStudySection('history-cycle-one-assessment');
+}

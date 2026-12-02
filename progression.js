@@ -26,6 +26,8 @@ function gradedSeminars(catalog) {
       jumpToStudySection('math-seminar');
     }});
   }
+  const historyExamGrades=S.seminarGrades?.[historyCycleOneExamKey];
+  if(historyExamGrades)seminars.push({title:historyCycleOneExam.title,course:histoire.title,grades:historyExamGrades,max:20,open:openHistoryCycleOneExam});
   return seminars;
 }
 
