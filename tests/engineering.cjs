@@ -74,3 +74,18 @@ const modelChecks=evaluate(`Object.entries(engineeringLabs).flatMap(([id,lab])=>
   return invalid.length?[[id,invalid[0]]]:[];
 })`);
 assert.equal(JSON.stringify(modelChecks),'[]','Sorties non finies : '+JSON.stringify(modelChecks));
+
+assert.equal(evaluate(`(()=>{
+  const before=S;
+  S={...S,curriculum:'mecatronique',history:{'methode:protocole-robotique':true,'physique:moments':true},engineeringProjects:{}};
+  try{
+    const plan={dailyMinutes:Array(7).fill(60),priority:'',from:'',to:''};
+    const items=curriculumStudyItems();
+    const schedule=adaptiveSchedule(plan,items,new Date(2026,11,2,12));
+    return ['cours','projet','pratique'].every(kind=>schedule.some(slot=>slot.kind===kind))
+      && schedule.filter(slot=>slot.kind==='projet').length===1
+      && schedule.some(slot=>slot.kind==='pratique'&&slot.id==='moments')
+      && adaptiveSchedule({...plan,dailyMinutes:Array(7).fill(20)},items,new Date(2026,11,2,12))
+        .every(slot=>slot.kind!=='pratique'&&slot.kind!=='projet');
+  }finally{S=before;}
+})()`),true);

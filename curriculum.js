@@ -357,16 +357,17 @@ function universityDashboard(){
   const items=curriculumStudyItems();
   const unique=[...new Map(items.map(item=>[item.key,item])).values()];
   const done=unique.filter(studyItemComplete).length;
-  const next=unique.find(item=>!studyItemComplete(item));
+  const plan=S.studyPlan||{days:[0,2,4],minutes:S.hours*20,priority:'',from:'',to:''};
+  const next=adaptiveSchedule(plan,unique).find(slot=>slot.kind);
   const panel=document.createElement('section');
   panel.className='card university-dashboard';
   panel.innerHTML=`<h2>Mon parcours</h2><p>${curriculumMode()==='libre'?'Apprentissage libre':'Cursus mécatronique'}</p>
     <p><strong>${done} / ${unique.length}</strong> leçons disponibles validées dans le périmètre suivi</p>
     ${unique.length?`<progress aria-label="Progression des leçons disponibles" value="${done}" max="${unique.length}"></progress>`:''}
     <p>La validation d’une leçon ne constitue pas une preuve de maîtrise.</p>
-    ${next?`<h3>Prochaine leçon proposée</h3><p>${e(next.course.title)}</p><button type="button" class="title-action" data-dashboard-next>${e(next.lesson.title)}</button><p><small>Première leçon non validée dans l’ordre du catalogue ; prérequis et planning à consulter.</small></p>`:'<p>Aucune leçon non validée dans ce périmètre.</p>'}
+    ${next?`<h3>Prochaine activité proposée</h3><button type="button" class="title-action" data-dashboard-next>${planningLabels[next.kind]} · ${e(next.title)}</button>`:'<p>Aucune activité proposée dans les créneaux actuels.</p>'}
     <p><button type="button" data-dashboard-courses>Cours</button> <button type="button" data-dashboard-progress>Progression</button> <button type="button" data-dashboard-campus>Campus</button></p>`;
-  if(next)panel.querySelector('[data-dashboard-next]').onclick=()=>openStudyItem(next);
+  if(next)panel.querySelector('[data-dashboard-next]').onclick=()=>openPlanningActivity(next);
   panel.querySelector('[data-dashboard-courses]').onclick=()=>go(12);
   panel.querySelector('[data-dashboard-progress]').onclick=()=>go(13);
   panel.querySelector('[data-dashboard-campus]').onclick=()=>go(11);

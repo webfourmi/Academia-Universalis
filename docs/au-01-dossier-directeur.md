@@ -9,7 +9,7 @@ Statut : étude préliminaire, fabrication et réception non autorisées. Aucun 
 | 6.3 | [Composants](au-01-composants.md) | Présélection non vérifiée intégralement |
 | 6.4 | [CAO](au-01-chassis.md), [macro](au-01-chassis.FCMacro) | Plateau et dégagement nominal vérifiés dans FreeCAD |
 | 6.5 | [Électricité](au-01-electrique.md) | Schéma fonctionnel, pas de KiCad validé |
-| 6.6 | [Firmware](au01/README.md), [automate](au01/Controller.h), [sketch](au01/au01.ino), [tests](au01/test_controller.cpp) | Diagnostic uniquement, tests hôte exécutés |
+| 6.6 | [Firmware](au01/README.md), [automate](au01/Controller.h), [sketch](au01/au01.ino), [tests](au01/test_controller.cpp) | Diagnostic, tests hôte réussis et compilation Arduino Uno confirmée |
 | 6.7 | [Atelier](au-01-fabrication.md) | Guide conditionnel |
 | 6.8 | [Essais](au-01-essais.md) | Protocoles, aucune réception |
 | 6.9 | Présent document | Consolidation |

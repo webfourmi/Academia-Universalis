@@ -8,4 +8,6 @@ Depuis la racine du dépôt :
 - Hôte : `g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test`.
 - Cible Uno : `arduino-cli compile --fqbn arduino:avr:uno --warnings all docs/au01`, avec le cœur Arduino AVR installé. La macro ARDUINO exclut le main des tests hôte du build cible.
 
+Recette exécutée avec Arduino CLI 1.6.0 et Arduino AVR 1.8.6 : 2 136 octets de programme et 204 octets de RAM. Les tests hôte ont aussi réussi.
+
 Restent l’acquisition capteur avec statut et délai borné, les encodeurs, la régulation, l’anti-rebond, le contrôle du pilote et des états au reset, ainsi que l’intégration physique. La [fiche Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3/), la [fiche porte-capteur Pololu](https://www.pololu.com/product/2490) et la [fiche TI du DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf) ont été consultées. Aucun téléversement sur carte ni essai moteur réalisé.

@@ -81,20 +81,42 @@ function adaptiveSchedule(plan, items, today = new Date()) {
     previous.set(item.key,lastByCourse.get(item.course.key));
     lastByCourse.set(item.course.key,item);
   }
+  const byRef=new Map(items.map(item=>[item.course.key+':'+item.lesson.id,item]));
+  const engineering=curriculumMode()!=='libre';
+  const prerequisites=new Map(ordered.map(item=>[item.key,engineering?planningPrerequisites(item,byRef):[]]));
+  const labs=planningPracticalItems(ordered);
+  const project=planningProjectStep(items);
+  let projectScheduled=false;
+  let nextKind=0;
   return dates.map(({day,weekday})=>{
-    const review = ordered.find(item=>{
+    const minutes=plannedMinutes(plan,weekday);
+    const review=ordered.find(item=>{
       const entry=S.reviews?.[item.key+(item.legacyMath?'-rappel':'')];
       return !used.has(item.key)&&entry&&reviewDate(entry)<=day;
     });
-    // The preceding lesson in each course supplies the progression dependency.
-    const next = ordered.find(item=>{
-      const prerequisite = previous.get(item.key);
-      return !studyItemComplete(item)&&!used.has(item.key)&&
-        (!prerequisite||studyItemComplete(prerequisite));
-    });
-    const item = review||next;
-    if(item) used.add(item.key);
-    return {day,minutes:plannedMinutes(plan,weekday),item,review:Boolean(review)};
+    if(review){
+      used.add(review.key);
+      return {day,minutes,kind:'revision',item:review,title:review.lesson.title};
+    }
+    const available=ordered.filter(item=>!studyItemComplete(item)&&!used.has(item.key));
+    const sequential=available.filter(item=>!previous.get(item.key)||studyItemComplete(previous.get(item.key)));
+    const ready=sequential.find(item=>!prerequisites.get(item.key).length);
+    const tentative=ready||(engineering?sequential[0]||available[0]:sequential[0]);
+    const choices=[
+      tentative&&{kind:'cours',item:tentative,title:tentative.lesson.title,prerequisites:prerequisites.get(tentative.key)},
+      labs.find(lab=>lab.minMinutes<=minutes),
+      !projectScheduled&&project&&project.minMinutes<=minutes?project:null
+    ];
+    for(let offset=0;offset<choices.length;offset++){
+      const index=(nextKind+offset)%choices.length, activity=choices[index];
+      if(!activity)continue;
+      nextKind=(index+1)%choices.length;
+      if(activity.item)used.add(activity.item.key);
+      if(activity.kind==='pratique')labs.splice(labs.indexOf(activity),1);
+      if(activity.kind==='projet')projectScheduled=true;
+      return {day,minutes,...activity};
+    }
+    return {day,minutes};
   });
 }
 
@@ -118,7 +140,7 @@ function planningPanel(message='') {
         <label>Au <input type="date" name="to" value="${e(plan.to)}"></label></div></details>
       <button class="active">Enregistrer le planning</button><p role="status">${e(message)}</p>
     </form>
-    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,item,review},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${item?`<button class="title-action" data-slot="${i}">${review?'Réviser':'Étudier'} · ${e(item.lesson.title)}</button>`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
+    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
   const form=panel.querySelector('form');
   form.onsubmit=event=>{
     event.preventDefault();
@@ -145,7 +167,7 @@ function planningPanel(message='') {
   };
   panel.querySelectorAll('[data-slot]').forEach(button=>button.onclick=()=>{
     const slot=schedule[Number(button.dataset.slot)];
-    showStudySession(slot.item.key,slot.minutes);
+    openPlanningActivity(slot);
   });
   return panel;
 }
