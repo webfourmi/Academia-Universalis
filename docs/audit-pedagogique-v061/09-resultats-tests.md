@@ -7,3 +7,7 @@ Extraction Node réussie. Comparaison JSON/CSV avec Python réussie. 154 leçons
 ## Phase 2 · Référentiel universitaire international
 
 41 ressources tracées avec URL, établissement, date commune et niveau d’accès. Contrôle du registre et distinction entre notices indexées, pages sans contenu et lectures partielles. Les sept fichiers PDF de référence ont livré du texte.
+
+## Phase 3 · Audit scientifique
+
+Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commun et calculs de référence reproduits. 23 fiches de constats ciblés pour 35 leçons. Le CSV distingue le reste du corpus contrôlé structurellement. La relecture scientifique intégrale reste ouverte.
