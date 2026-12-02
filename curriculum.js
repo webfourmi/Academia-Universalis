@@ -276,6 +276,35 @@ const engineeringCompetencies = [
     [
       "automatique:pid"
     ]
+  ],
+  [
+    "analysis",
+    "Calculer et analyser les modèles",
+    [
+      "models"
+    ],
+    [
+      "mathematiques-appliquees:equations-calibrage",
+      "mathematiques-appliquees:derivees-optimisation",
+      "mathematiques-appliquees:integration-matrices",
+      "mathematiques-appliquees:integration-numerique",
+      "mathematiques-appliquees:complexes-rotation",
+      "mathematiques-appliquees:equations-differentielles",
+      "mathematiques-appliquees:statistiques-essais"
+    ]
+  ],
+  [
+    "physics-electro",
+    "Expliquer les phénomènes électromagnétiques",
+    [
+      "units",
+      "models"
+    ],
+    [
+      "physique:puissance",
+      "physique:induction-rotation",
+      "physique:champs-et-courant"
+    ]
   ]
 ];
 function engineeringCompetencyPanel(){
