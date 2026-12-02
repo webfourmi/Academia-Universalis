@@ -140,6 +140,7 @@ void loop() {
         seminar:'Conçois un plan d’essai séparant l’effet du filament et celui de l’orientation.',
         seminarAnswer:'Réaliser quatre groupes filament × orientation, avec répétitions, géométrie et mesure communes. Comparer les groupes et documenter les réglages qui diffèrent.',
         glossary:[['Raideur','Rapport entre effort et déplacement dans un cadre défini.'],['Thermoplastique','Polymère ramollissant lorsqu’il est chauffé dans sa plage de transformation.']],
+        practice:[["TD 1 · Raideur apparente","Deux coupons fléchissent de 0,5 et 0,8 mm sous 4 N. Indice : F/δ.","8 et 5 N/mm. Le premier est plus raide dans ce montage, sans conclusion sur la rupture."],["TD 2 · Fluage","Sous charge constante, la flèche passe de 0,4 à 0,7 mm en une heure. Calculer l’augmentation relative.","(0,7−0,4)/0,4=75 %. Vérifier température et stabilité du montage ; ne pas confondre avec fatigue."],["TD 3 · Plan factoriel","Comparer deux filaments et deux orientations avec trois coupons par combinaison. Combien de coupons ?","2×2×3=12. Documenter les profils adaptés, randomiser l’ordre si possible et comparer les répétitions."],["TD 4 · Projet","Proposer des critères de choix pour un support imprimé AU-01.","Fixer masse, flèche admissible, durée sous charge et conditions thermiques avant essais. Comparer les pièces représentatives ; ne pas déduire une résistance universelle du nom PLA ou PETG."]],
         sources:['polymer','design']
       }),
       engineeringLesson('energie-stockee','Batteries : capacité, énergie et autonomie',{
@@ -159,6 +160,7 @@ void loop() {
         seminar:'Compare l’autonomie théorique à 3 W et 4,5 W. Choisis un protocole pour estimer la puissance moyenne.',
         seminarAnswer:'Avec 9 Wh utiles, 3 h contre 2 h. Enregistrer courant et tension pendant plusieurs cycles représentatifs, calculer la puissance instantanée puis sa moyenne temporelle.',
         glossary:[['Capacité','Charge nominale fournie dans des conditions données.'],['Wattheure','Énergie équivalente à une puissance de 1 W pendant 1 h.']],
+        practice:[["TD 1 · Énergie","Bloc fictif 6 V, 1,5 Ah. Convertir en Wh et J.","9 Wh≈32400 J, estimation nominale. 1 Wh=3600 J."],["TD 2 · Cycle de service","Puissance utile 6 W pendant 40 % du temps et 2 W sinon. Calculer la moyenne.","0,4×6+0,6×2=3,6 W. Ne pas prendre la moyenne arithmétique simple."],["TD 3 · Rendement","Énergie nominale 12 Wh, fraction utilisable supposée 0,75, rendement 0,8, charge utile 3 W.","12×0,75×0,8=7,2 Wh utiles ; autonomie 2,4 h. Ne pas appliquer deux fois le rendement."],["TD 4 · Projet","Avec 7,2 Wh utiles et une mission de 2 h à 3 W, calculer la réserve théorique.","6 Wh consommés, 1,2 Wh restants dans le modèle. Vérifier séparément pointes, compatibilité et protections du bloc constructeur ; aucune modification de cellules."]],
         sources:['battery','drive'],lab:'energie'
       })
     ]
