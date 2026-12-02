@@ -1023,7 +1023,7 @@ const civilisations = [
     ],
     [
       "Stratigraphie",
-      "Dans une succession non perturbée, les dépôts supérieurs sont postérieurs aux dépôts inférieurs. Une fosse coupe des couches préexistantes ; son remplissage lui est postérieur. Enregistrer les relations plutôt que supposer que la profondeur seule suffit. Exemple fictif : une fosse recoupe deux sols superposés. Le sol inférieur précède le sol supérieur, puis vient le creusement, puis le comblement. Si la fosse contient un objet plus ancien que les deux sols, l’ordre des unités ne change pas. L’objet peut avoir été déplacé lors du comblement. Construisez d’abord l’ordre des événements, puis discutez la place des objets."
+      "Dans une succession non perturbée, les dépôts supérieurs sont postérieurs aux dépôts inférieurs. Une fosse coupe des couches préexistantes ; son remplissage lui est postérieur. Enregistrer les relations plutôt que supposer que la profondeur seule suffit. Exemple fictif : une fosse recoupe deux sols superposés. Le sol inférieur précède le sol supérieur, puis vient le creusement, puis le comblement. Si la fosse contient un objet plus ancien que les deux sols, l’ordre des unités ne change pas. L’objet peut avoir été déplacé lors du comblement. Construisez d’abord l’ordre des événements, puis discutez la place des objets. La matrice de Harris représente les relations chronologiques directes entre unités : les plus anciennes en bas, les plus récentes en haut. Dans cet exemple, A puis B puis C puis D forment une chaîne ; on ne trace pas de lien redondant entre A et D. Deux unités sans relation établie ne sont pas nécessairement contemporaines. La matrice ne donne pas de durée ni de date absolue. [3]"
     ],
     [
       "Fouille et documentation",
@@ -1031,7 +1031,7 @@ const civilisations = [
     ],
     [
       "Taphonomie",
-      "Les processus naturels et humains modifient les assemblages entre dépôt et découverte. Les matériaux organiques disparaissent plus facilement dans certains milieux ; une absence observée ne prouve pas l'absence passée. Un matériau résiduel a été produit ou déposé une première fois avant d’être redéposé dans une unité plus récente. Un élément intrusif est entré dans un contexte déjà formé. Un vieux charbon résiduel peut fournir une borne d’ancienneté, sous réserve d’une association démontrée, tandis qu’une racine intrusive peut rajeunir artificiellement l’image du dépôt."
+      "Les processus naturels et humains modifient les assemblages entre dépôt et découverte. Les matériaux organiques disparaissent plus facilement dans certains milieux ; une absence observée ne prouve pas l'absence passée. Un matériau résiduel a été produit ou déposé une première fois avant d’être redéposé dans une unité plus récente. Un élément intrusif est entré dans un contexte déjà formé. Un charbon résiduel peut fournir un terminus post quem pour son redépôt si son association est sûre : le dépôt ne peut précéder la formation du carbone daté, mais peut lui être très postérieur. Cette borne demeure soumise aux incertitudes de datation. Une racine intrusive ne fournit pas une telle borne pour la formation initiale du dépôt. [4]"
     ],
     [
       "Radiocarbone",
@@ -1241,7 +1241,9 @@ const civilisations = [
       "https://historicengland.org.uk/images-books/publications/radiocarbon-dating-chronological-modelling/radiocarbon-dating/",
       "Section 1.5, calibration et exemple GrA-24663.",
       "anglais"
-    ]
+    ],
+    ["Historic England", "Excavation Recording Manual, module 2", "2018", "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018/#page=29", "Section 2.3 consultée le 02/12/2026 : relations directes et matrice.", "anglais"],
+    ["CIfA", "Dating & Periodisation", "s. d.", "https://www.archaeologists.net/work/toolkits/ag2gp/dating-overview", "Consulté le 02/12/2026 : datations, provenance et résidualité.", "anglais"]
   ]
 },
   {
