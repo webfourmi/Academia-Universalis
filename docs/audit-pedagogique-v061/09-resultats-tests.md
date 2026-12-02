@@ -31,3 +31,7 @@ Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commu
 ## Phase 8 · Audit des outils pédagogiques
 
 Extraction des 8 rôles, 865 questions (140 indexées par notion et remédiation), 238 notices de bibliothèque (22 avec région), 37 laboratoires ingénieur, 14 compétences et 16 épreuves écrites ou synthèses dans les deux banques. Suites adaptive et refonte-smoke réussies. Décompte opérationnel après initialisation de l’application sans navigateur.
+
+## Phase 9 · Feuille de route versions 0.62 à 0.71
+
+Dix versions contrôlées dans l’ordre, livrables et critères de réception définis. Les changements proposés portent sur les dépendances et la priorité de correctifs ciblés. Le premier lot V0.62.0 est identifié.
