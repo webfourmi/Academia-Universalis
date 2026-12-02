@@ -849,7 +849,7 @@ const civilisations = [
     ],
     [
       "Maison et société",
-      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2]"
+      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2] En 2025, Yüncü et al. ont combiné 131 paléogénomes et des données archéologiques : les personnes inhumées ensemble étaient souvent proches parentes aux premières phases, mais fréquemment sans parenté génétique proche aux phases tardives. Les liens génétiques au sein des bâtiments passaient davantage par les lignées maternelles que paternelles. Ces résultats éclairent les pratiques funéraires et la parenté ; ils ne démontrent ni un matriarcat ni une règle universelle de résidence. [3]"
     ],
     [
       "Santé et démographie",
@@ -1005,7 +1005,8 @@ const civilisations = [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC6601267/",
       "PNAS, données et tableau 1.",
       "anglais"
-    ]
+    ],
+    ["E. Yüncü et al.", "Female lineages and changing kinship patterns in Neolithic Çatalhöyük", "2025", "https://pubmed.ncbi.nlm.nih.gov/40570118/", "Science 388, eadr2915 ; DOI 10.1126/science.adr2915 ; résumé consulté le 02/12/2026, extraits du PDF corrigé signalés par les dépôts universitaires ; lecture intégrale à poursuivre.", "anglais"]
   ]
 },
 {
