@@ -27,7 +27,7 @@ addEngineeringYearOne('physique',engineeringLesson('champs-et-courant','Champ ma
   seminar:'Propose comment distinguer un décalage d’orientation d’une perturbation liée à la commande moteur.',
   seminarAnswer:'Immobiliser le capteur et répéter plusieurs valeurs de commande, puis répéter l’essai à une autre orientation. Une variation avec la commande à orientation fixe oriente vers une perturbation locale.',
   glossary:[['Tesla','Unité SI d’induction magnétique.'],['Produit vectoriel','Opération dont la direction suit la règle de la main droite et dont la norme comporte le sinus de l’angle.']],
-  sources:['field','magneticForce'],
+  sources:['field','magneticForce'],lab:'force-magnetique',
   practice:[['Changer le courant','À géométrie inchangée, le courant double puis change de signe. Quel effet ?','Le modèle est linéaire en I. La force double en norme et sa direction s’inverse. La prédiction suppose que le champ imposé garde sa valeur.']],
   recall:['Quelle hypothèse géométrique utilise BIL sin θ ?','Un segment rectiligne portant un courant et soumis à un champ uniforme sur ce segment.']
 }));
