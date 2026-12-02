@@ -262,9 +262,9 @@ function engineeringTechnicalDossier(office) {
   const panel=document.createElement('section');
   panel.className='card';
   panel.innerHTML=`<h3>Dossier technique AU-01 · Révision A</h3>
-    <p>Étude préliminaire : références commerciales, CAO, protections et firmware restent à valider. Aucun essai motorisé autorisé avec le firmware actuel.</p>
+    <p>Le plateau et son dégagement nominal sont vérifiés dans FreeCAD. Le firmware de diagnostic a été compilé pour Arduino Uno. La réception mécanique, électrique et logicielle du robot reste à effectuer.</p>
     <ul>${docs.map(([label,path])=>`<li><a href="docs/${path}" target="_blank" rel="noopener">${e(label)}</a></li>`).join('')}</ul>
-    <p>Les documents nécessitent une connexion s’ils ne sont pas déjà disponibles dans le navigateur. Les preuves consignées ne constituent pas une réception physique.</p>
+    <p>Après la mise en cache de l’application, les documents intégrés sont accessibles hors connexion. Les essais physiques sont renseignés dans le hangar.</p>
     <p><strong>Travail attendu :</strong> ${office?'justifier les hypothèses, comparer les composants, contrôler les interfaces et consigner les décisions dans le dossier de conception.':'suivre les portes de validation du guide, conserver les résultats négatifs et distinguer simulation et mesures physiques dans les missions et le journal.'}</p>`;
   return panel;
 }

@@ -166,6 +166,32 @@ async function verifyEngineering(page) {
   assert.match(await tutor.getByRole('textbox').inputValue(),/tests de frontière/);
 }
 
+async function verifyPlanningAndMastery(page) {
+  for(const [course,id] of [['physique','moments'],['robotique','mobile-differentiel']]){
+    await page.evaluate(([course,id])=>spaceLesson(course,id),[course,id]);
+    await page.locator('#history-done').check();
+  }
+  await page.evaluate(()=>showSpace('Planning'));
+  const planning=page.locator('.personal-planning');
+  for(const input of await planning.locator('[name^=day-]').all())await input.fill('60');
+  await planning.getByRole('button',{name:'Enregistrer le planning'}).click();
+  const project=planning.getByRole('button',{name:'Projet · AU-01 · Dimensionnement'});
+  const lab=planning.getByRole('button',{name:/Travaux pratiques · /}).first();
+  await lab.click();
+  await page.getByRole('heading',{name:'Laboratoire de mécatronique'}).waitFor();
+  await page.goBack();
+  await project.click();
+  assert.equal(await page.locator('[data-mission="2"]').locator('..').getAttribute('open'),'');
+  await page.evaluate(()=>go(12));
+  const competency=page.locator('[data-competency-id]').first();
+  await competency.locator('summary').first().click();
+  const form=competency.locator('[data-mastery-form]');
+  await form.locator('[name=level]').selectOption('2');
+  await form.locator('[name=proof]').fill('Je vérifie le signe du moment et son unité.');
+  await form.getByRole('button',{name:'Enregistrer mon autoévaluation'}).click();
+  await form.getByRole('status').filter({hasText:'Autoévaluation enregistrée.'}).waitFor();
+}
+
 async function verifyPortfolio(page,selector) {
   await page.evaluate(()=>showSpace('Portfolio'));
   await page.getByRole('heading',{name:'Mon portfolio'}).waitFor();
@@ -177,6 +203,7 @@ async function verifyPortfolio(page,selector) {
   await page.getByRole('button',{name:'Exporter mon portfolio'}).click();
   const data=JSON.parse(await readFile(await (await downloading).path(),'utf8'));
   assert.equal(data.format,'academia-portfolio');
+  assert.equal(data.mastery[0].records[0].level,2);
   assert.equal(data.engineeringProjects['au-01'].trials.obstacle.physical.outcome,'pending');
   assert.equal(data.labs.find(lab=>lab.id==='circuits').reports[0].observations,'La simulation donne 20 mA.');
   assert.ok(data.seminars.some(seminar=>seminar.grades.revised===16));
@@ -244,6 +271,7 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>S.lessonRevisions['physique:forces']>=1),true);
 
     await verifyEngineering(page);
+    await verifyPlanningAndMastery(page);
     await verifyPortfolio(page,selector);
     await page.evaluate(()=>go(15));
     const downloading=page.waitForEvent('download');
@@ -262,6 +290,7 @@ async function verify(browser, options) {
 
     assert.equal(await page.evaluate(()=>S.engineeringLabReports.circuits[0].observations),'La simulation donne 20 mA.');
     assert.equal(await page.evaluate(()=>S.assessments['mecatronique-bilan-semestre2'].best),6);
+    assert.equal(await page.evaluate(()=>engineeringMasteryLevel(engineeringCompetencies[0][0])),2);
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await context.setOffline(true);
     await page.reload();

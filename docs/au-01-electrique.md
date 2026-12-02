@@ -29,4 +29,4 @@ Arduino Uno R3 caractéristiques : https://store.arduino.cc/products/arduino-uno
 PWM : https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino
 Brochage : https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf
 Pololu 2490 connexions : https://www.pololu.com/product/2490
-Pololu 2130 : copie PDF fabricant datée 2025-03-06, pages 2 et 5 https://atta.szlcsc.com/upload/public/pdf/source/20250306/E73BE3CBD51928140F75162CB71EEF26.pdf ; original https://www.pololu.com/product/2130 à revérifier.
+Pololu 2130 : [description et schéma officiels](https://www.pololu.com/product/2130/) consultés le 2 décembre 2026. Le courant de sortie annoncé dépend des conditions thermiques et de la configuration du module.

@@ -9,7 +9,8 @@ const {chromium,devices}=require('playwright');
 const releaseBaselines=[
   ['b5475421d5ef51e0d8dd1a6b74554a18fe152fd9','V0.54.0','academia-v0540'],
   ['c7f09f7bba91c21a17f289ec393ec98beae548f0','V0.60.0','academia-v0600'],
-  ['6b62502a8cb9289f3d1be8a67470bd01693b62bd','V0.60.0','academia-v0600-r2']
+  ['6b62502a8cb9289f3d1be8a67470bd01693b62bd','V0.60.0','academia-v0600-r2'],
+  ['49313e12325aac9f03b2cd5c86c69d5e252e40a7','V0.60.0','academia-v0600-r3']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -61,13 +62,15 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.locator('#update').click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.0/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.1/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0600-r3']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0601']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
     assert.equal(manifest.errors.filter(error=>error.critical).length,0);
+    const {installabilityErrors}=await session.send('Page.getInstallabilityErrors');
+    assert.deepEqual(installabilityErrors,[]);
     const parsed=JSON.parse(manifest.data);
     assert.equal(parsed.display,'standalone');
     assert.ok(parsed.icons.some(icon=>icon.sizes==='192x192'));
@@ -80,8 +83,18 @@ async function verifyUpgrade(base,version,oldCache){
     else await mode.selectOption('mecatronique');
     await page.getByRole('heading',{name:'Faculté des sciences de l’ingénieur'}).waitFor();
     assert.equal(await page.evaluate(()=>S.notes['physique:forces']),'Note avant migration');
+    const oldMission=await page.evaluate(()=>engineeringProject().missions?.[1]?.evidence);
+    assert.equal(oldMission,original.engineeringProjects?.['au-01'].missions[1].evidence);
+    await page.evaluate(()=>showSpace('Bureau d’études'));
+    const dossier=await page.getByRole('link',{name:'Dossier directeur et blocages'}).getAttribute('href');
+    const body=await page.evaluate(async path=>{
+      const response=await fetch(path);
+      if(!response.ok)throw new Error('Dossier hors connexion indisponible');
+      return response.text();
+    },dossier);
+    assert.match(body,/Dossier directeur/);
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.60.0, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.60.1, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));
