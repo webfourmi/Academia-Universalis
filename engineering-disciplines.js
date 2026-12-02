@@ -243,6 +243,7 @@ engineeringDisciplines.push(
       goal:'Extraire une valeur avec son unité et sa condition, puis écrire une conclusion d’essai en anglais.',
       prerequisite:'Lecture de nombres et d’unités SI.',
       sections:[
+    ["Lecture critique des limites","Distinguer absolute maximum ratings, recommended operating conditions et electrical characteristics. Une limite absolue n’est pas une condition normale de fonctionnement. Pour chaque valeur, noter la page, la révision, la température et les conditions du tableau. Si une donnée manque, écrire not specified plutôt que l’inventer."],
         ['Structure','Une datasheet décrit le composant, ses limites, ses conditions et parfois un montage de référence. Commence par identifier le modèle et la révision [1].'],
         ['Lire les colonnes','Minimum, typical et maximum qualifient des valeurs différentes. Associe chaque nombre à l’unité et aux conditions. La colonne typical correspond à un comportement typique dans le cadre annoncé.'],
         ['Écrire une observation','Les rubriques setup, test procedure, result et limitation séparent le montage, la procédure, la mesure et le domaine de validité. Ex. “Under indoor lighting, the sensor reported 298 mm for a target placed at 300 mm.”'],
