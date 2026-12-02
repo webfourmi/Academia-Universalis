@@ -19,3 +19,7 @@ Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commu
 ## Phase 5 · Audits disciplinaires A1
 
 17 dossiers générés avec décisions sur les 117 leçons A1, neuf observations notées par discipline et références recommandées. Contrôles des identifiants et des bornes. L’inventaire a intégré six simulations économiques, les barèmes des leçons ingénieur et la clé historique des leçons d’histoire.
+
+## Phase 6 · Programmes annuels A1
+
+17 programmes. Contrôle du rattachement unique des 117 identifiants A1, des renvois Rxx et du nombre de cycles. Les heures de chaque discipline distinguent lecture, exercices, révisions, projets et évaluations.
