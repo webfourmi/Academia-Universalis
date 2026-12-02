@@ -141,7 +141,7 @@ void loop() {
         seminarAnswer:'Réaliser quatre groupes filament × orientation, avec répétitions, géométrie et mesure communes. Comparer les groupes et documenter les réglages qui diffèrent.',
         glossary:[['Raideur','Rapport entre effort et déplacement dans un cadre défini.'],['Thermoplastique','Polymère ramollissant lorsqu’il est chauffé dans sa plage de transformation.']],
         practice:[["TD 1 · Raideur apparente","Deux coupons fléchissent de 0,5 et 0,8 mm sous 4 N. Indice : F/δ.","8 et 5 N/mm. Le premier est plus raide dans ce montage, sans conclusion sur la rupture."],["TD 2 · Fluage","Sous charge constante, la flèche passe de 0,4 à 0,7 mm en une heure. Calculer l’augmentation relative.","(0,7−0,4)/0,4=75 %. Vérifier température et stabilité du montage ; ne pas confondre avec fatigue."],["TD 3 · Plan factoriel","Comparer deux filaments et deux orientations avec trois coupons par combinaison. Combien de coupons ?","2×2×3=12. Documenter les profils adaptés, randomiser l’ordre si possible et comparer les répétitions."],["TD 4 · Projet","Proposer des critères de choix pour un support imprimé AU-01.","Fixer masse, flèche admissible, durée sous charge et conditions thermiques avant essais. Comparer les pièces représentatives ; ne pas déduire une résistance universelle du nom PLA ou PETG."]],
-        sources:['polymer','design']
+        sources:['polymer','design'],lab:'fluage'
       }),
       engineeringLesson('energie-stockee','Batteries : capacité, énergie et autonomie',{
         goal:'Estimer l’autonomie à partir de la capacité et d’un budget de puissance, avec une marge explicite.',
