@@ -218,6 +218,20 @@ function gridLabPlot(seen,path) {
   </svg>`;
 }
 
+function validEngineeringLabReports(value) {
+  if(value===undefined)return true;
+  return !!value && typeof value==='object' && !Array.isArray(value) &&
+    Object.entries(value).every(([id,rows])=>Object.hasOwn(engineeringLabs,id)&&Array.isArray(rows)&&rows.length<=10&&rows.every(row=>row&&typeof row==='object'&&auditDate(row.date)&&['hypothesis','prediction','observations','conclusion'].every(k=>typeof row[k]==='string'&&row[k].trim().length>0&&row[k].length<=3000)&&typeof row.snapshot==='string'&&row.snapshot.length<=12000));
+}
+function engineeringLabReport(panel,id,form,lab){
+  const section=document.createElement('section');
+  section.innerHTML='<h4>Carnet expérimental</h4><p>Formule une hypothèse et une prédiction avant de modifier les paramètres. Compare ensuite les résultats et précise les limites du modèle.</p><form data-report>'+[['hypothesis','Hypothèse'],['prediction','Prédiction chiffrée'],['observations','Observations et écarts'],['conclusion','Conclusion et limites']].map(([k,label])=>'<label>'+label+'<textarea name="'+k+'" required maxlength="3000" rows="3"></textarea></label>').join('')+'<button type="submit">Enregistrer le compte rendu</button></form><p role="status" data-report-status></p><div data-report-history></div>';
+  const report=section.querySelector('form'),status=section.querySelector('[data-report-status]'),history=section.querySelector('[data-report-history]');
+  const render=()=>{const rows=validEngineeringLabReports(S.engineeringLabReports)?S.engineeringLabReports?.[id]||[]:[];history.innerHTML=rows.slice().reverse().map(row=>'<details><summary>'+e(row.date)+' · Compte rendu</summary>'+[['hypothesis','Hypothèse'],['prediction','Prédiction'],['observations','Observations'],['conclusion','Conclusion'],['snapshot','Paramètres et résultats simulés']].map(([k,label])=>'<h5>'+label+'</h5><p style="white-space:pre-wrap">'+e(row[k])+'</p>').join('')+'</details>').join('');};
+  report.onsubmit=event=>{event.preventDefault();if(!form.checkValidity()){status.textContent='Corrige les paramètres du modèle.';return;}const fields=Object.fromEntries(new FormData(report));if(Object.values(fields).some(v=>!v.trim())){status.textContent='Complète les quatre étapes.';return;}const params=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));const result=lab.calculate(params);const snapshot=JSON.stringify({parameters:params,metrics:result.metrics,series:result.series||''},null,2);const old=S.engineeringLabReports||{};if(!validEngineeringLabReports(old)){status.textContent='Historique invalide : sauvegarde non modifiée.';return;}const next={...old,[id]:[...(old[id]||[]),{...fields,date:localStudyDate(),snapshot}].slice(-10)};if(!validEngineeringLabReports(next)){status.textContent='Compte rendu hors limites.';return;}if(auditSave({engineeringLabReports:next})){status.textContent='Compte rendu enregistré (10 derniers par laboratoire).';report.reset();render();}};
+  render();panel.append(section);
+}
+
 function engineeringLabPanel(id) {
   const lab=engineeringLabs[id];
   const panel=document.createElement('section');
@@ -251,6 +265,7 @@ function engineeringLabPanel(id) {
   form.onsubmit=event=>{event.preventDefault();draw();};
   form.onreset=()=>setTimeout(draw,0);
   draw();
+  engineeringLabReport(panel,id,form,lab);
   return panel;
 }
 
