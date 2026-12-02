@@ -250,6 +250,8 @@ function engineeringTechnicalDossier(office) {
     ['Plateau CAO','au-01-chassis.md'],
     ['Macro FreeCAD du plateau','au-01-chassis.FCMacro'],
     ['Architecture électrique','au-01-electrique.md'],
+    ['Alimentation, coupure et protections','au-01-puissance.md'],
+    ['Télécharger le schéma KiCad de puissance','au-01-puissance.kicad_sch',true],
     ['Télécharger le schéma KiCad du diagnostic','au-01-interfaces-diagnostic.kicad_sch',true]
   ]:[
     ['Dossier directeur et blocages','au-01-dossier-directeur.md'],
@@ -262,7 +264,7 @@ function engineeringTechnicalDossier(office) {
   ];
   const panel=document.createElement('section');
   panel.className='card';
-  panel.innerHTML=`<h3>Dossier technique AU-01 · Révision A</h3>
+  panel.innerHTML=`<h3>Dossier technique AU-01 · Révision C</h3>
     <p>Le plateau et son dégagement nominal sont vérifiés dans FreeCAD. Le firmware de diagnostic a été compilé pour Arduino Uno. La réception mécanique, électrique et logicielle du robot reste à effectuer.</p>
     <ul>${docs.map(([label,path,download])=>`<li><a href="docs/${path}" ${download?'download':'target="_blank" rel="noopener"'}>${e(label)}</a></li>`).join('')}</ul>
     <p>Après la mise en cache de l’application, les documents intégrés sont accessibles hors connexion. Les essais physiques sont renseignés dans le hangar.</p>
