@@ -44,6 +44,29 @@ const engineeringProofs = [
 ];
 const engineeringFieldLimit=16000;
 
+const engineeringProjectCatalog = Object.freeze([
+  {id:'au-01',year:1,title:'Robot mobile explorateur',status:'prototype',goal:'Concevoir un robot différentiel et documenter sa réception.'},
+  {id:'au-02',year:2,title:'Bras robotisé',status:'planned',goal:'Étudier cinématique, actionnement et commande.'},
+  {id:'au-03',year:3,title:'Robot explorateur autonome',status:'planned',goal:'Intégrer perception, localisation et navigation.'},
+  {id:'au-04',year:4,title:'Quadrupède ou manipulateur avancé',status:'planned',goal:'Étudier commande multiaxe et intégration avancée.'},
+  {id:'au-05',year:5,title:'Robot personnel original',status:'planned',goal:'Conduire un projet original avec validation argumentée.'}
+].map(Object.freeze));
+
+function engineeringProjectDefinition(id) {
+  const entry=engineeringProjectCatalog.find(project=>project.id===id);
+  if(!entry||entry.status!=='prototype')return null;
+  return {...entry,missions:engineeringMissions,fields:engineeringProjectFields,trials:engineeringTrials,rubric:engineeringProjectRubric,proofs:engineeringProofs};
+}
+
+function engineeringProjectCatalogPanel() {
+  const panel=document.createElement('section');
+  panel.className='card';
+  panel.innerHTML=`<h3>Projets du cursus mécatronique</h3><p>Les projets annoncés ne sont pas encore des dossiers de fabrication disponibles.</p>
+    ${engineeringProjectCatalog.map(project=>`<details><summary>${e(project.id.toUpperCase())} · Année ${project.year} · ${e(project.title)}</summary><p>${e(project.goal)}</p><p>${project.status==='prototype'?'Dossier préliminaire accessible ci-dessous ; réception non effectuée.':'Projet prévu · missions et ressources à élaborer.'}</p></details>`).join('')}`;
+  return panel;
+}
+
+
 function validEngineeringProjects(value) {
   const validMap=(map,test)=>map===undefined||Boolean(map&&typeof map==='object'&&!Array.isArray(map)
     &&Object.entries(map).every(([key,entry])=>test(key,entry)));
@@ -250,7 +273,7 @@ function showEngineeringWorkspace(name) {
     <p>Trois ouvertures de 10,15 mm, 10,25 mm et 10,35 mm pour comparer les jeux avec une patte de 10 mm. Dans FreeCAD, crée ou ouvre la macro, exécute-la puis enregistre le document en FCStd. Les cellules de la feuille Dimensions pilotent le modèle.</p>
     <p><a href="models/au01-coupon.FCMacro" download>Télécharger la macro FreeCAD du coupon</a></p>
     <p>Vérifie le profil choisi dans le trancheur et mesure le coupon refroidi avant de reporter les jeux au châssis.</p></section>`);
-  v.append(engineeringTechnicalDossier(office),engineeringProjectFieldsPanel(name));
+  v.append(engineeringProjectCatalogPanel(),engineeringTechnicalDossier(office),engineeringProjectFieldsPanel(name));
   if(!office){
     v.append(engineeringMissionsPanel(),engineeringValidationPanel(),engineeringProjectEvaluation());
     v.insertAdjacentHTML('beforeend',engineeringExamSummary());
