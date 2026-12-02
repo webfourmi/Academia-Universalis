@@ -50,7 +50,7 @@ addEngineeringYearOne('electronique',engineeringLesson('composants-rc','Diodes, 
   seminar:'Choisis deux moyens de vérifier le modèle indépendamment de la lecture de la valeur nominale.',
   seminarAnswer:'Mesurer R hors tension et déterminer τ sur un relevé de charge à 63,2 % de la tension finale. Évaluer la résolution, puis comparer τ/R à la valeur de C attendue.',
   glossary:[['Condensateur','Composant qui stocke une charge selon sa capacité et sa tension dans le modèle idéal.'],['Constante RC','Produit R×C donnant l’échelle de temps du circuit.']],
-  sources:['rc','meter'],
+  sources:['rc','meter'],lab:'rc-charge',
   practice:[["TD 1 · Constante de temps","R=2,2 kΩ et C=100 µF. Indice : convertir en SI.","τ=0,22 s."],["TD 2 · Charge","Sous 5 V, condensateur initialement déchargé, τ=0,22 s. Calculer uC après 0,44 s.","5(1−e⁻²)≈4,323 V."],["TD 3 · Décharge","u0=5 V, τ=0,22 s. Quand uC atteint-elle 1 V ?","t=τ ln(5)≈0,354 s."],["TD 4 · Projet","Un filtre RC idéal doit atteindre 90 % d’un échelon en 50 ms au plus. Déduire τ maximale.","τ≤0,05/ln(10)≈21,7 ms. Vérifier tolérances, autres délais et réponse réelle ; ne pas assimiler filtre à sécurité."],['Décharge','Un condensateur à 4 V se décharge à travers un RC de constante 0,5 s. Prédis la tension à 1 s.','uC=4e⁻²≈0,54 V. La décharge tend vers 0 V sans changer la polarité dans le modèle.']],
   recall:['Comment se distinguent la tension et le courant pendant la charge ?','La tension du condensateur monte vers U et le courant décroît depuis U/R vers zéro.']
 }));
