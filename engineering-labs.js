@@ -514,11 +514,11 @@ Object.assign(engineeringLabs,{
 Object.assign(engineeringLabs,{
  'automate-robot':{
  title:'Automate de commande et injection de défauts',references:['boolean','arduinoExamples'],
- parameters:[['obstacle','Obstacle à partir du pas',1,20,1,8],['fault','Défaut capteur à partir du pas',1,21,1,21],['reset','Demande de réarmement au pas',1,21,1,21]],
- model:'Simulation discrète de 20 pas. Défaut persistant prioritaire, arrêt mémorisé, réarmement accepté seulement sans défaut ni obstacle. Le pas 21 désactive un événement. Aucun mouvement physique ni garantie de sécurité.',
+ parameters:[['obstacle','Obstacle au pas (21 = absent)',1,21,1,8],['fault','Défaut capteur à partir du pas',1,21,1,21],['reset','Demande de réarmement au pas',1,21,1,21]],
+ model:'Simulation discrète de 20 pas. Obstacle présent pendant un seul pas, défaut persistant prioritaire, arrêt mémorisé, réarmement accepté seulement sans défaut ni obstacle. Le pas 21 désactive un événement. Aucun mouvement physique ni garantie de sécurité.',
  task:'Injecter un défaut au pas 5, puis demander un réarmement au pas 10. Vérifier la priorité du défaut.',
  answer:'La commande reste arrêtée dès le pas 5. Le défaut persistant interdit le réarmement. Un arrêt logique ne garantit pas un arrêt physique.',
- calculate({obstacle,fault,reset}){let state=1;const rows=[];for(let i=1;i<=20;i++){const bad=i>=fault,blocked=i>=obstacle;if(bad)state=0;else if(blocked)state=0;else if(i===reset)state=1;rows.push([i,state]);}return {metrics:[['Pas avec marche autorisée',rows.filter(r=>r[1]).length,'/ 20'],['Commande finale',state?'Marche':'Arrêt','']],series:rows.map(([i,s])=>i+': '+(s?'marche':'arrêt')).join(' · '),plot:labPlot(rows.flatMap(([i,s],j)=>j?[[i,rows[j-1][1]],[i,s]]:[[i,s]]),[1,0,20,1.1],'Commande logique','Pas','Marche = 1')};}
+ calculate({obstacle,fault,reset}){let state=1;const rows=[];for(let i=1;i<=20;i++){const bad=i>=fault,blocked=i===obstacle;if(bad)state=0;else if(blocked)state=0;else if(i===reset)state=1;rows.push([i,state]);}return {metrics:[['Pas avec marche autorisée',rows.filter(r=>r[1]).length,'/ 20'],['Commande finale',state?'Marche':'Arrêt','']],series:rows.map(([i,s])=>i+': '+(s?'marche':'arrêt')).join(' · '),plot:labPlot(rows.flatMap(([i,s],j)=>j?[[i,rows[j-1][1]],[i,s]]:[[i,s]]),[1,0,20,1.1],'Commande logique','Pas','Marche = 1')};}
  },
  'temporisation-boucle':{
  title:'Boucle périodique et échéances',references:['arduinoExamples','testing'],
