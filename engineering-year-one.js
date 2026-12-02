@@ -74,7 +74,7 @@ addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('integration-
   sections:[
     ['Du modèle à la table','Le déplacement est l’intégrale signée de la vitesse ; la distance totale est l’intégrale de |v|. Lorsque v change de signe, les contributions au déplacement se compensent [1]. Une valeur en m/s multipliée par un pas en s donne des m.'],
     ['Trapèzes sur pas variables','Tracer une interpolation linéaire entre deux points et en intégrer l’aire : Δxᵢ≈(tᵢ₊₁−tᵢ)(vᵢ+vᵢ₊₁)/2. Utiliser chaque durée réelle. Pour la distance, couper le segment interpolé lorsqu’il traverse zéro, puis sommer les aires positives.'],
-    ['Exemple exact et erreur','Pour v=t² en m/s de 0 à 2 s, échantillonnée chaque seconde, la somme vaut (0+1)/2+(1+4)/2=3 m, alors que l’intégrale vaut 8/3 m. Les cordes d’une fonction convexe sont au-dessus de la courbe. Resserre le pas pour étudier un biais de discrétisation.'],
+    ['Exemple exact et erreur','Pour v(t)=(1 m/s³)·t² de 0 à 2 s, échantillonnée chaque seconde, la somme vaut (0+1)/2+(1+4)/2=3 m, alors que l’intégrale vaut 8/3 m. Les cordes d’une fonction convexe sont au-dessus de la courbe. Resserre le pas pour étudier un biais de discrétisation.'],
     ['Synchronisation et données manquantes','Trier les temps et rejeter les temps dupliqués pour l’estimation d’une pente. Une longue interruption impose de signaler la zone interpolée. La réduction du pas améliore la discrétisation d’une fonction régulière, mais le biais du capteur et les décalages d’horloge peuvent demeurer.']
   ],
   dossier:'Dans [1], compare somme signée, choix du découpage et limite. Explique pourquoi le trapèze est exact sur un segment de droite.',
