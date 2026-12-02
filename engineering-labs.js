@@ -510,3 +510,30 @@ Object.assign(engineeringLabs,{
  calculate({orientations,settings,repeats,minutes,grams}){const n=orientations*settings*repeats;return {metrics:[['Combinaisons',orientations*settings,''],['Pièces distinctes',n,''],['Temps estimé',n*minutes/60,'h'],['Matière estimée',n*grams,'g']]};}
  }
 });
+
+Object.assign(engineeringLabs,{
+ 'automate-robot':{
+ title:'Automate de commande et injection de défauts',references:['boolean','arduinoExamples'],
+ parameters:[['obstacle','Obstacle à partir du pas',1,20,1,8],['fault','Défaut capteur à partir du pas',1,21,1,21],['reset','Demande de réarmement au pas',1,21,1,21]],
+ model:'Simulation discrète de 20 pas. Défaut persistant prioritaire, arrêt mémorisé, réarmement accepté seulement sans défaut ni obstacle. Le pas 21 désactive un événement. Aucun mouvement physique ni garantie de sécurité.',
+ task:'Injecter un défaut au pas 5, puis demander un réarmement au pas 10. Vérifier la priorité du défaut.',
+ answer:'La commande reste arrêtée dès le pas 5. Le défaut persistant interdit le réarmement. Un arrêt logique ne garantit pas un arrêt physique.',
+ calculate({obstacle,fault,reset}){let state=1;const rows=[];for(let i=1;i<=20;i++){const bad=i>=fault,blocked=i>=obstacle;if(bad)state=0;else if(blocked)state=0;else if(i===reset)state=1;rows.push([i,state]);}return {metrics:[['Pas avec marche autorisée',rows.filter(r=>r[1]).length,'/ 20'],['Commande finale',state?'Marche':'Arrêt','']],series:rows.map(([i,s])=>i+': '+(s?'marche':'arrêt')).join(' · '),plot:labPlot(rows.flatMap(([i,s],j)=>j?[[i,rows[j-1][1]],[i,s]]:[[i,s]]),[1,0,20,1.1],'Commande logique','Pas','Marche = 1')};}
+ },
+ 'temporisation-boucle':{
+ title:'Boucle périodique et échéances',references:['arduinoExamples','testing'],
+ parameters:[['period','Période souhaitée (ms)',10,200,10,50],['compute','Durée de traitement (ms)',1,250,1,20],['count','Nombre de tâches',2,20,1,10]],
+ model:'Tâches périodiques sur un processeur unique, durée constante, exécution séquentielle sans préemption. Les tâches en retard attendent ; échéance à la prochaine période.',
+ task:'Comparer un traitement de 20 ms puis 70 ms pour une période de 50 ms.',
+ answer:'20 ms : aucune échéance manquée. 70 ms : toutes les tâches dépassent leur échéance, retard croissant.',
+ calculate({period,compute,count}){let end=0,miss=0,max=0;const rows=[];for(let i=0;i<count;i++){const release=i*period,start=Math.max(release,end);end=start+compute;const late=Math.max(0,end-release-period);if(late>0)miss++;max=Math.max(max,late);rows.push([i+1,late]);}return {metrics:[['Charge théorique',100*compute/period,'%'],['Échéances manquées',miss,''],['Retard maximal',max,'ms']],plot:labPlot(rows,[1,0,count,Math.max(1,max)],'Retard par tâche','Tâche','Retard (ms)')};}
+ },
+ 'compteur-modulaire':{
+ title:'Compteur non signé et débordement',references:['integerTypes','arduinoExamples'],
+ parameters:[['bits','Largeur du compteur (bits)',4,16,1,8],['before','Lecture initiale (% du maximum)',0,100,1,95],['elapsed','Temps écoulé (ticks)',0,100000,1,40]],
+ model:'Compteur modulo 2^bits. La différence modulaire retrouve la durée seulement si elle est strictement inférieure à un tour complet. Modèle entier exact dans les bornes proposées.',
+ task:'Avec 8 bits et 40 ticks, observer le passage par zéro. Puis essayer 296 ticks.',
+ answer:'Les deux durées donnent la même différence modulaire de 40 ticks. Le nombre de tours complets est perdu.',
+ calculate({bits,before,elapsed}){const M=2**bits,a=Math.floor((M-1)*before/100),b=(a+elapsed)%M,d=(b-a+M)%M;return {metrics:[['Module',M,'ticks'],['Lecture initiale',a,''],['Lecture finale',b,''],['Différence modulaire',d,'ticks'],['Durée reconstructible sous hypothèse < un tour',elapsed<M?'Oui':'Non','']]};}
+ }
+});
