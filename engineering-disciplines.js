@@ -190,6 +190,7 @@ engineeringDisciplines.push(
         seminar:'Refais le calcul en série. Explique la variation de consommation et le résultat d’un branchement accidentel en parallèle.',
         seminarAnswer:'En série, R=300 Ω, I=20 mA et P=0,12 W. Les deux branches parallèles demandent 90 mA au total. La topologie modifie la résistance vue par la source.',
         glossary:[['Nœud','Ensemble de points attenant au même potentiel dans le modèle de circuit.'],['Maille','Chemin fermé dans un réseau électrique.']],
+        practice:[["TD 1 · Série","Source idéale 9 V, résistances 100 et 200 Ω en série. Calculer I et les tensions. Indice : additionner R.","I=30 mA ; 3 et 6 V. La somme vaut 9 V."],["TD 2 · Parallèle","Sous 6 V, branches 120 et 240 Ω. Calculer courants et puissance totale.","50 et 25 mA ; total 75 mA ; P=0,45 W. Les branches dissipent 0,30 et 0,15 W."],["TD 3 · Analyse nodale","Un nœud V relié à 6 V par 100 Ω, à 3 V par 200 Ω et à 0 V par 100 Ω. Écrire le bilan des courants sortants.","(V−6)/100+(V−3)/200+V/100=0 ; V=3 V. Courants sortants −30,0,+30 mA. Contrôler leur somme."],["TD 4 · Projet","Une alimentation idéale 5 V fournit 0,4 A sur une charge équivalente. Calculer puissance et résistance équivalente.","P=2 W, R=12,5 Ω au point étudié. Un moteur n’est pas une résistance constante."]],
         sources:['ohm','kirchhoff'],lab:'circuits'
       }),
       engineeringLesson('commande-et-protection','Transistors, pont en H et protections du banc',{
@@ -210,6 +211,7 @@ engineeringDisciplines.push(
         seminar:'Propose deux vérifications électriques et deux protections avant le premier essai des roues.',
         seminarAnswer:'Contrôler la polarité aux bornes à l’arrêt et la compatibilité des niveaux logiques. Prévoir une coupure accessible et une limitation de courant adaptée. Le premier essai moteur se fait châssis immobilisé, roues dégagées.',
         glossary:[['Pont en H','Étage de commutation qui peut inverser la polarité appliquée à une charge.'],['Découplage','Réduction locale des variations d’alimentation liées aux courants transitoires.']],
+        practice:[["TD 1 · Courant de blocage","Moteur fictif R=4 Ω sous 6 V, vitesse nulle en régime établi, sans limitation. Indice : U/R.","1,5 A. Ce n’est pas le courant instantané initial avec inductance."],["TD 2 · Force contre-électromotrice","Même moteur, régime établi, force contre-électromotrice 4 V. Calculer I.","(6−4)/4=0,5 A."],["TD 3 · Bilan de puissance","Dans le cas précédent, calculer puissance électrique, pertes Joule et puissance électromagnétique convertie.","3 W ; 1 W ; 2 W. La puissance mécanique utile est moindre si pertes mécaniques."],["TD 4 · Projet","Deux moteurs sur le même rail consomment chacun 0,3 A en régime établi, 1,5 A au blocage ; électronique 0,2 A. Calculer les deux budgets.","0,8 A et 3,2 A sans limitation, sous hypothèses données. Vérifier fiches du bloc, pilote, conducteurs et protections ; ne pas choisir un fusible sur ce seul calcul."]],
         sources:['drive','pwm']
       })
     ]
