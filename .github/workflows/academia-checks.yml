@@ -11,6 +11,9 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.cjs
+      - run: node tests/adaptive.cjs
+      - run: node tests/refonte-smoke.cjs
+      - run: node tests/history-cycle.cjs
       - run: node tests/engineering.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
@@ -33,4 +36,5 @@ jobs:
           curl --retry 10 --retry-connrefused --fail --silent http://localhost:8765/ -o /dev/null
           node tests/browser.cjs
           node tests/curriculum-browser.cjs
+          node tests/history-cycle-browser.cjs
           node tests/pwa-upgrade.cjs

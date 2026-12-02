@@ -32,3 +32,17 @@ Matrice de 36 séquences contrôlée contre les 16 identifiants actifs des catal
 ## Phase 8 · Intégration au campus, carnet, planning et PWA
 
 Smoke, refonte-smoke et engineering réussis. Vérification des raccourcis TD et du cache versionné 0.62.0. Les TD éligibles entrent dans le planning libre et le code garde les mêmes références d’activités en mode ingénieur.
+
+## Phase 9 · Tests et non-régression
+
+Exécution locale sur Node et Chromium 158, avec serveur HTTP de test. Les onze scripts `tests/*.cjs` ont terminé avec le code 0.
+
+| Type | Suites | Résultat observé |
+|---|---|---|
+| Node, logique et structure | smoke, refonte-smoke, adaptive, history-cycle, engineering, engineering-code, engineering-project-state | 7/7. Intégrité du programme, des barèmes et des corrigés chiffrés, six compétences de révision, huit rôles et conservation des clés existantes. |
+| Chromium, écrans simulés | browser, curriculum-browser, history-cycle-browser, pwa-upgrade | 4/4. Les six TD apparaissent une fois dans l’Atelier. Deux productions et deux notes, dont 0/20, sont conservées sur chacune des sept activités. Liens vers les sources en nouvel onglet. Accès depuis le carnet, insertion d’un TD dans le planning, sauvegarde JSON et restauration, lecture du cycle hors connexion sur des écrans de 390 et 1 366 px. |
+| Chromium, mises à jour | pwa-upgrade, huit caches de départ | 8/8. V0.54.0, les trois variantes V0.60.0, V0.60.1, V0.60.2, V0.60.3 et V0.60.4. La sauvegarde témoin V0.60.4 inclut validation d’une leçon, annotation, historique de révision, copie et notes 0 puis 14 de l’ancien examen. Les données sont retrouvées après réouverture hors ligne. |
+| AU-01, compilation et contrôles sur fichiers | test_controller.cpp, test_ranging.cpp, au01-schematic.py, au01-puissance.py, au01-cad.py, au01-supports.py | 6/6. Calculs et tests C++, réseaux KiCad, géométrie FreeCAD et quatre STL. |
+| Appareils physiques | Téléphone, tablette, installation native et robot AU-01 | Non exécutés. |
+
+La première exécution de la nouvelle suite a échoué sur un sélecteur qui recherchait les TD dans le panneau Atelier avant ouverture du groupe. Le test ouvre maintenant la rubrique « La naissance des civilisations » et contrôle les entrées visibles. Le scénario complet est passé sur les deux tailles. Les contrôles de référence externe sont documentés séparément dans le registre scientifique.
