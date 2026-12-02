@@ -10,7 +10,7 @@ const engineeringExamItems=[
     'v = (0,06+0,18)/2 = 0,12 m/s. ω = (0,18−0,06)/0,24 = 0,50 rad/s. Le cap augmente de 1 rad. R = v/ω = 0,24 m. Les calculs supposent des vitesses constantes au sol et un roulement sans glissement latéral.',
     'Vitesse 1, vitesse de rotation 1, cap 1, rayon et sens du virage 1.'],
   ['Programmation','Écris une fonction ou un pseudocode d’autorisation de marche. Elle reçoit une distance en mm, son âge en ms, un seuil de 0,15 m et une limite de fraîcheur de 150 ms. Choisis quatre tests dont deux aux frontières.',
-    'Vérifier que la distance est finie et positive et l’âge non négatif. Permettre l’avance si distance_mm/1000 > 0,15 et age_ms ≤ 150. Tester 150 mm à 100 ms (arrêt), 151 mm à 150 ms (autorisation), 151 mm à 151 ms (arrêt) et lecture absente (arrêt).',
+    'Vérifier que la distance est finie et positive et l’âge non négatif. Permettre l’avance si distance_mm/1000 > 0,15 et age_ms ≤ 150. Cette logique pédagogique ne constitue pas une fonction de sécurité certifiée : prévoir une coupure indépendante et des essais en zone dégagée. Tester 150 mm à 100 ms (arrêt), 151 mm à 150 ms (autorisation), 151 mm à 151 ms (arrêt) et lecture absente (arrêt).',
     'Conversion 1, invalidité et fraîcheur 1, comparaison au seuil 1, tests avec sorties attendues 1.'],
   ['Validation expérimentale','À une référence de 200 mm, un capteur renvoie 203, 202 et 204 mm. Le cahier des charges exige une erreur absolue maximale de 4 mm. Interprète le résultat et donne deux étapes pour étendre l’essai.',
     'Les erreurs signées sont +3, +2 et +4 mm. La moyenne est 203 mm et le décalage moyen +3 mm. Les trois valeurs observées sont dans la tolérance brute, dont une à la limite. Sans marge d’incertitude définie, cette série ne suffit pas à valider le capteur. Répéter à plusieurs distances et avec des cibles et éclairages documentés.',
@@ -58,8 +58,8 @@ const engineeringSemesterExams = {
         'De 0xfffffff0 à zéro il s’écoule 16 ms, puis 24 ms, soit 40 ms. Avec âge≤40 exactement, la fraîcheur tient. À maintenant=25, l’âge est 41 ms : arrêt. Une lecture invalide impose aussi l’arrêt. Tester avec une distance admissible et une demande de marche active. Un tampon série saturé peut allonger le cycle, d’où une cadence de journal distincte.',
         'Calcul modulo 1, limite exacte 1, deux cas d’arrêt 1, journal 1.','informatique:cpp-boucle-embarquee'],
       ['Validation robotique et statistiques','La référence est à 150 mm. On mesure 148, 151 et 154 mm. Trouve moyenne et biais estimé. Une mesure invalide apparaît lors de trois arrêts sur sol. Décris une décision prudente et une étape supplémentaire.',
-        'La moyenne vaut (148+151+154)/3=151 mm et le biais estimé +1 mm. Les résidus vont de −2 à +4 mm. Traiter la mesure invalide comme un cas d’arrêt et conserver l’anomalie. Répéter à plusieurs distances et éclairages, puis vérifier un seuil et une marge prédéfinis. Une moyenne ne couvre ni les valeurs extrêmes ni les lectures absentes.',
-        'Moyenne et biais 1, résidus 1, décision de sécurité 1, protocole complémentaire 1.','mathematiques-appliquees:statistiques-essais']
+        'La moyenne vaut (148+151+154)/3=151 mm et le biais estimé +1 mm. Les erreurs par rapport à la référence vont de −2 à +4 mm ; les écarts à la moyenne valent −3, 0 et +3 mm. Traiter la mesure invalide comme un cas d’arrêt et conserver l’anomalie. Répéter à plusieurs distances et éclairages, puis vérifier un seuil et une marge prédéfinis. Une moyenne ne couvre ni les valeurs extrêmes ni les lectures absentes.',
+        'Moyenne et biais 1, erreurs par rapport à la référence 1, décision de sécurité 1, protocole complémentaire 1.','mathematiques-appliquees:statistiques-essais']
     ]
   }
 };
