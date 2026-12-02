@@ -281,7 +281,7 @@ function showEngineeringWorkspace(name,projectId=engineeringProjectKey) {
       <p>Pour l’Ender-3 V3 Plus, imprime d’abord un coupon. Évite les pièces chaudes et mobiles, laisse refroidir les pièces avant manipulation et suis la notice de la machine.</p>
       <p><a href="${e(engineeringSources.drive[3])}" target="_blank" rel="noopener">Documentation d’un pilote de moteur</a> · <a href="${e(engineeringSources.printer[3])}" target="_blank" rel="noopener">Documentation Creality</a></p>
     </details><p><button type="button" id="engineering-other-space">${e(other)}</button> <button type="button" onclick="showSpace('Banc d’essai')">Banc d’essai</button></p>`;
-  v.querySelector('#engineering-other-space').onclick=()=>showEngineeringWorkspace(other,projectId);
+  v.querySelector('#engineering-other-space').onclick=()=>showSpace(other,projectId);
   if(office&&projectId===engineeringProjectKey)v.insertAdjacentHTML('beforeend',`<section class="card"><h3>Coupon paramétrique AU-01</h3>
     <p>Trois ouvertures de 10,15 mm, 10,25 mm et 10,35 mm pour comparer les jeux avec une patte de 10 mm. Dans FreeCAD, crée ou ouvre la macro, exécute-la puis enregistre le document en FCStd. Les cellules de la feuille Dimensions pilotent le modèle.</p>
     <p><a href="models/au01-coupon.FCMacro" download>Télécharger la macro FreeCAD du coupon</a></p>

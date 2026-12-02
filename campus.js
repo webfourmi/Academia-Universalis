@@ -65,14 +65,47 @@ function recordReview(course,lesson,correct){
  S.reviews[key]=nextMemoryReview(S.reviews[key],correct,localStudyDate());save();
 }
 
+const campusGroups=[
+  ['Étudier', ['Planning','Amphithéâtre','Séminaires','Mathématiques','Salon de lecture']],
+  ['Expérimenter', ['Laboratoire','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
+  ['Approfondir', ['Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
+];
+
 function showCampus() {
-  const accents={'Amphithéâtre':'lecture','Séminaires':'seminar','Laboratoire':'lab','Atelier':'workshop','Musée':'museum'};
   const engineering=curriculumMode()!=='libre';
-  const entries=Object.entries({...campusSpaces,...engineeringWorkspaces}).filter(([name])=>!engineering||
-    !['Salon de lecture','Vie du campus','Musée','Observatoire'].includes(name));
+  const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):new Set();
+  const spaces={...campusSpaces,...engineeringWorkspaces};
   const heading=engineering?'Campus · Sciences de l’ingénieur':'Le campus universitaire';
-  v.innerHTML='<h2>'+heading+'</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+entries
-    .map(([name,purpose])=>'<article class="card au-campus-space" data-accent="'+(accents[name]||'default')+'"><h3><button type="button" class="title-action" data-space="'+e(name)+'">'+e(name)+'</button></h3><p>'+e(purpose)+'</p></article>').join('')+'</div><nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>';
+  v.innerHTML=`<header class="campus-directory-heading">
+      <h2>${heading}</h2>
+      <label for="campus-space-search">Rechercher un espace</label>
+      <input id="campus-space-search" type="search" autocomplete="off">
+      <p role="status" id="campus-space-count"></p>
+    </header>
+    ${campusGroups.map(([group,names],index)=>`<section class="campus-directory-group" aria-labelledby="campus-group-${index}">
+      <h3 id="campus-group-${index}">${e(group)}</h3>
+      <div class="grid au-campus-grid">${names.filter(name=>!unavailable.has(name)).map(name=>`
+        <article class="card au-campus-space" data-campus-group="${index}">
+          <h4><button type="button" class="title-action" data-space="${e(name)}">${e(name)}</button></h4>
+          <p>${e(spaces[name])}</p>
+        </article>`).join('')}</div>
+    </section>`).join('')}
+    <nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>`;
+  const search=v.querySelector('#campus-space-search');
+  const groups=[...v.querySelectorAll('.campus-directory-group')];
+  const cards=[...v.querySelectorAll('.au-campus-space')].map(card=>({card,text:searchableText(card.textContent)}));
+  const refresh=()=>{
+    const query=searchableText(search.value.trim());
+    let count=0;
+    for(const {card,text} of cards){
+      card.hidden=!text.includes(query);
+      if(!card.hidden)count++;
+    }
+    for(const group of groups)group.hidden=!group.querySelector('.au-campus-space:not([hidden])');
+    v.querySelector('#campus-space-count').textContent=count?count+' espace'+(count===1?'':'s'):'Aucun espace ne correspond à la recherche.';
+  };
+  search.addEventListener('input',refresh);
+  refresh();
   v.querySelectorAll('[data-space]').forEach(button=>button.onclick=()=>showSpace(button.dataset.space));
 }
 
@@ -204,11 +237,16 @@ function historyDocumentCampusPanel(name){
  return panel;
 }
 
-function showSpace(name) {
+function showSpace(name,projectId) {
   if(name==='Mathématiques'){showMath();return;}
   if(name==='Carnet littéraire'){openSubjectNotebook('Littérature');return;}
+  if(Object.hasOwn(engineeringWorkspaces,name)){
+    rememberCampusRoute('space',{name,projectId});
+    showEngineeringWorkspace(name,projectId);
+    return;
+  }
+  if(!Object.hasOwn(campusSpaces,name))return;
   rememberCampusRoute('space',{name});
-  if(Object.hasOwn(engineeringWorkspaces,name)){showEngineeringWorkspace(name);return;}
   if(name==='Banc d’essai'){
     v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>Banc d’essai</h2>';
     v.append(engineeringLabCatalog());return;

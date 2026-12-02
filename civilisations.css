@@ -536,3 +536,19 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 .engineering-grade fieldset{margin-block:1rem}
 .engineering-criterion{display:grid;grid-template-columns:1fr minmax(3.4rem,4.6rem);gap:.5rem;align-items:center;margin-block:.55rem}
 .engineering-criterion input{min-width:0;width:100%;box-sizing:border-box}
+
+.campus-directory-heading {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-block-end: 1.4rem;
+  color: #233b36;
+  background: #e7efeb;
+  border: 1px solid #c6d9d1;
+  border-radius: 1rem;
+}
+.campus-directory-heading label { display: block; margin-block: .6rem .25rem; font-weight: 650; }
+.campus-directory-heading input { box-sizing: border-box; inline-size: min(100%, 28rem); }
+.campus-directory-heading [role="status"] { margin-block: .45rem 0; }
+.campus-directory-group { margin-block: 1.35rem; }
+.campus-directory-group .au-campus-space { border-inline-start: .22rem solid #659284; }
+.campus-directory-group .au-campus-space h4 { margin: 0; }
+.campus-directory-group .au-campus-space p { margin-block: .4rem 0; }

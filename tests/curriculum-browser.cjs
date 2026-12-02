@@ -30,6 +30,12 @@ async function verifyEngineering(page) {
   assert.equal(await page.evaluate(()=>S.notes['mathematiques-appliquees:equations-calibrage:td:0']),'Résidu de −2 mm.');
   assert.equal(await page.evaluate(()=>lessonForNote('mathematiques-appliquees:equations-calibrage:td:0').lesson.id),'equations-calibrage');
   await page.evaluate(()=>go(11));
+  const spaceSearch=page.getByRole('searchbox',{name:'Rechercher un espace'});
+  await spaceSearch.fill('banc d’essai');
+  assert.equal(await page.locator('.au-campus-space:visible').count(),1);
+  await spaceSearch.fill('espace absent');
+  assert.equal(await page.locator('.au-campus-space:visible').count(),0);
+  await spaceSearch.fill('');
   await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
   const labIds=await page.locator('[data-engineering-lab]').evaluateAll(buttons=>buttons.map(button=>button.dataset.engineeringLab));
   assert.equal(labIds.length,37);

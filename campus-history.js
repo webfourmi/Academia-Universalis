@@ -50,7 +50,7 @@ function restoreCampusRoute(entry) {
       case 'mathematiques': showMath(route.space); break;
       case 'engineering-exam': showEngineeringExam(route.id); break;
       case 'engineering-lab': showEngineeringLab(route.id); break;
-      case 'space': showSpace(route.name); break;
+      case 'space': showSpace(route.name,route.projectId); break;
       case 'projects': showWrittenProjects(); break;
       case 'assessment':
       case 'assessment-result': {
