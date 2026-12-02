@@ -95,7 +95,7 @@ addEngineeringYearOne('genie-mecanique',engineeringLesson('axes-roulements','Gui
   seminar:'Décris deux observations au banc qui feraient suspecter un défaut de guidage.',
   seminarAnswer:'Vérifier hors alimentation la liberté de rotation, le jeu radial et l’alignement. Comparer ensuite, dans un montage immobilisé, courant à vide et bruit pour des configurations autrement identiques.',
   glossary:[['Porte-à-faux','Partie d’un élément située au-delà de son dernier appui.'],['Charge axiale','Effort appliqué suivant l’axe du guidage.']],
-  sources:['machineElements','torque'],
+  sources:['machineElements','torque'],lab:'reactions-appuis',
   practice:[["TD 1 · Charge centrée","Deux appuis distants de 60 mm, charge centrale 18 N. Indice : symétrie.","9 N par appui, poids propre négligé."],["TD 2 · Charge décentrée","Même axe, charge 18 N à 20 mm de A.","RB=6 N ; RA=12 N. Vérifier moments et forces."],["TD 3 · Porte-à-faux","Appuis à 0 et 60 mm, charge 18 N à 80 mm.","RB=24 N ; RA=−6 N. Le montage doit pouvoir reprendre la réaction négative."],["TD 4 · Projet","Comparer deux axes pleins de diamètre 4 et 6 mm, même matériau et longueur. Indice : I proportionnel à d⁴.","Rapport EI= (6/4)^4=5,0625. La rigidité de flexion augmente, mais vérifier torsion, fatigue, montage et charges admissibles."],['Réduire le porte-à-faux','Pour l’exemple de 10 N, rapproche la charge de 0,060 à 0,050 m.','R_B=10×0,050/0,040=12,5 N et R_A=−2,5 N. Les deux efforts d’appui sont moins sévères en valeur absolue.']],
   recall:['Quel contrôle simple vérifie le bilan d’un axe ?','Vérifier que la somme des efforts et la somme des moments sont nulles pour les signes et les distances annoncés.']
 }));
@@ -118,7 +118,7 @@ addEngineeringYearOne('genie-mecanique',engineeringLesson('moteurs-et-point-de-s
   seminar:'Explique ce que tu compares entre un essai à vide et un essai sur sol.',
   seminarAnswer:'Mesurer vitesse et courant avec le même réglage, la même alimentation et une durée comparable. L’écart révèle une charge accrue ou des pertes, à isoler ensuite par des essais de roulement, d’alignement et d’adhérence.',
   glossary:[['Point de service','Couple et vitesse nécessaires dans une condition de fonctionnement donnée.'],['Couple de blocage','Couple à vitesse nulle pour la condition d’alimentation spécifiée.']],
-  sources:['machineElements','drive'],
+  sources:['machineElements','drive'],lab:'dimensionnement-traction',
   practice:[["TD 1 · Roulement","Rayon 50 mm, vitesse 0,25 m/s.","ω=5 rad/s, soit environ 47,75 tr/min, sans glissement."],["TD 2 · Traction","Deux roues partagent 4 N, rayon 50 mm.","Couple par roue 0,10 N·m ; puissance totale à 0,25 m/s=1 W."],["TD 3 · Point moteur","Pour le cas précédent i=10, rendement 0,8.","Chaque moteur : 50 rad/s, 0,0125 N·m, 0,625 W mécaniques. Total 1,25 W."],["TD 4 · Projet en pente","Robot fictif 2 kg, pente 5°, accélération 0,1 m/s², pertes 0,4 N, deux roues de rayon 0,04 m. Calculer effort et couple par roue.","F=2×0,1+2×9,81 sin(5°)+0,4≈2,31 N ; couple par roue ≈0,0462 N·m. Vérifier adhérence, courbe moteur et marge thermique avant choix."],['Effet du rayon','Sans changer v ou F, que fait une roue de rayon double ?', 'Le couple requis double tandis que la vitesse angulaire est divisée par deux. La puissance mécanique idéale Fv reste constante.']],
   recall:['Quelle relation vérifie sommairement ton calcul de transmission ?','La puissance de sortie τω doit être inférieure ou égale à la puissance d’entrée dans un système passif.']
 }));
