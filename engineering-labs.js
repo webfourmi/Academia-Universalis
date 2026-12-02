@@ -483,3 +483,30 @@ Object.assign(engineeringLabs,{
  calculate({m,a,angle,loss,r,v,ratio,eta}){const F=m*a+m*9.81*Math.sin(angle*Math.PI/180)+loss,T=F*r/2,P=F*v;return {metrics:[['Traction totale',F,'N'],['Couple par roue',T,'N·m'],['Régime roue',v/r*60/(2*Math.PI),'tr/min'],['Couple par moteur',T/(ratio*eta/100),'N·m'],['Régime moteur',ratio*v/r*60/(2*Math.PI),'tr/min'],['Puissance aux roues',P,'W'],['Puissance mécanique côté moteurs',P/(eta/100),'W']]};}
  }
 });
+
+Object.assign(engineeringLabs,{
+ traction:{
+ title:'Traction et élasticité linéaire',references:['elasticity','solids'],
+ parameters:[['F','Force (N)',0,200,5,60],['A','Section (mm²)',5,100,1,20],['L','Longueur utile (mm)',20,150,5,100],['E','Module supposé (GPa)',1,210,1,3]],
+ model:'Barre homogène, traction axiale, petites déformations, élasticité linéaire. Module choisi par l’étudiant, non garanti pour une pièce imprimée.',
+ task:'Comparer E=3 GPa et E=70 GPa sous 60 N, section 20 mm² et longueur 100 mm.',
+ answer:'Contrainte 3 MPa dans les deux cas ; allongements 0,1 mm et environ 0,00429 mm.',
+ calculate({F,A,L,E}){const stress=F/A,strain=stress/(1000*E);return {metrics:[['Contrainte',stress,'MPa'],['Déformation',100*strain,'%'],['Allongement',strain*L,'mm'],['Raideur axiale',1000*E*A/L,'N/mm']],plot:labPlot([[0,0],[200*L/(1000*E*A),200]],[0,0,200*L/(1000*E*A),200],'Force selon allongement','Allongement (mm)','Force (N)')};}
+ },
+ fluage:{
+ title:'Fluage : modèle viscoélastique illustratif',references:['polymer','elasticity'],
+ parameters:[['F','Charge constante (N)',0,20,1,4],['k','Raideur instantanée (N/mm)',1,20,1,10],['extra','Amplitude retardée (% de la déformation initiale)',0,200,5,75],['tau','Temps caractéristique (h)',.5,24,.5,4],['t','Durée (h)',0,48,1,8]],
+ model:'Modèle phénoménologique fictif : δ(t)=F/k × [1+α(1−exp(−t/τ))]. Paramètres non mesurés, pas de prédiction de durée de vie ni de loi universelle des polymères.',
+ task:'Comparer t=0 et t=8 h avec les valeurs initiales. Expliquer pourquoi un essai court ne suffit pas.',
+ answer:'0,4 mm initialement ; environ 0,659 mm à 8 h. La déformation retardée tend ici vers 0,3 mm supplémentaires.',
+ calculate({F,k,extra,tau,t}){const d=F/k,f=x=>d*(1+extra/100*(1-Math.exp(-x/tau))),end=Math.max(t,5*tau);return {metrics:[['Déformation initiale',d,'mm'],['Déformation à la durée choisie',f(t),'mm'],['Déformation asymptotique',d*(1+extra/100),'mm']],plot:labPlot(Array.from({length:101},(_,i)=>[end*i/100,f(end*i/100)]),[0,0,end,Math.max(.01,d*(1+extra/100))],'Fluage illustratif','Temps (h)','Déplacement (mm)')};}
+ },
+ 'coupon-plan':{
+ title:'Plan expérimental de coupons imprimés',references:['printer','printSafe','polymer'],
+ parameters:[['orientations','Orientations comparées',1,3,1,2],['settings','Réglages comparés',1,4,1,2],['repeats','Pièces indépendantes par combinaison',1,10,1,3],['minutes','Temps estimé par pièce (min)',5,90,5,20],['grams','Masse estimée par pièce (g)',1,30,1,5]],
+ model:'Plan factoriel complet équilibré, estimations de temps et matière hors préparation et déchets. Aucun lien prédictif entre réglages et résistance.',
+ task:'Prévoir deux orientations, deux réglages et trois pièces distinctes par combinaison. Proposer un ordre aléatoire et conserver les autres paramètres.',
+ answer:'12 pièces, 240 min et 60 g aux estimations initiales. Identifier chaque pièce, noter les conditions et mesurer séparément les résultats.',
+ calculate({orientations,settings,repeats,minutes,grams}){const n=orientations*settings*repeats;return {metrics:[['Combinaisons',orientations*settings,''],['Pièces distinctes',n,''],['Temps estimé',n*minutes/60,'h'],['Matière estimée',n*grams,'g']]};}
+ }
+});
