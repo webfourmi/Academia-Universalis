@@ -574,3 +574,5 @@ html {
   #view .planning-agenda button { white-space: normal; text-align: start; overflow-wrap: anywhere; }
   #campus-tools { scroll-padding-inline: .5rem; }
 }
+.portfolio-entry dd{margin:0 0 .7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.portfolio-entry dt{font-weight:650}

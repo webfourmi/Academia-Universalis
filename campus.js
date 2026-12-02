@@ -11,6 +11,7 @@ const campusSpaces = {
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',
   'Qualité scientifique': 'Consulter les contrôles structurels des leçons et les vérifications restant à effectuer.',
   'Projets universitaires': 'Conduire un projet personnel, documenter ses étapes et conserver un dossier de travail.',
+  'Portfolio': 'Consulter les acquis, les preuves et les résultats enregistrés.',
   'Planning': 'Planifier les séances et les révisions selon tes disponibilités.',
   'Compétences et erreurs': 'Revoir les questions difficiles et suivre la consolidation.',
   'Vie du campus': 'Découvrir une conférence, une lecture, un séminaire et une recherche.',
@@ -68,7 +69,7 @@ function recordReview(course,lesson,correct){
 const campusGroups=[
   ['Étudier', ['Planning','Amphithéâtre','Séminaires','Mathématiques','Salon de lecture']],
   ['Expérimenter', ['Laboratoire','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
-  ['Approfondir', ['Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
+  ['Approfondir', ['Portfolio','Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
 ];
 
 function showCampus() {
@@ -247,6 +248,7 @@ function showSpace(name,projectId) {
   }
   if(!Object.hasOwn(campusSpaces,name))return;
   rememberCampusRoute('space',{name});
+  if(name==='Portfolio'){showPortfolio();return;}
   if(name==='Banc d’essai'){
     v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>Banc d’essai</h2>';
     v.append(engineeringLabCatalog());return;

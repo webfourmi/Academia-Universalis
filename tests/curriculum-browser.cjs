@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const {readFile}=require('node:fs/promises');
 const {chromium,devices} = require('playwright');
 
 const mode = 'mecatronique';
@@ -52,6 +53,13 @@ async function verifyEngineering(page) {
       assert.match(await lab.locator('[data-lab-status]').textContent(),/hors limites/);
       await lab.getByRole('button',{name:'Rétablir les paramètres'}).click();
       await lab.getByText('Résultats calculés.').waitFor();
+      const report=lab.locator('form[data-report]');
+      await report.locator('[name=hypothesis]').fill('La résistance limite le courant.');
+      await report.locator('[name=prediction]').fill('Courant nominal de 20 mA.');
+      await report.locator('[name=observations]').fill('La simulation donne 20 mA.');
+      await report.locator('[name=conclusion]').fill('Résultat cohérent pour un composant idéal.');
+      await report.getByRole('button').click();
+      await lab.locator('[data-report-status]').filter({hasText:'Compte rendu enregistré'}).waitFor();
     }
     await page.goBack();
   }
@@ -134,6 +142,28 @@ async function verifyEngineering(page) {
   assert.match(await tutor.getByRole('textbox').inputValue(),/tests de frontière/);
 }
 
+async function verifyPortfolio(page,selector) {
+  await page.evaluate(()=>showSpace('Portfolio'));
+  await page.getByRole('heading',{name:'Mon portfolio'}).waitFor();
+  await page.locator('#portfolio-filter').selectOption('projects');
+  assert.equal(await page.locator('[data-portfolio-section]:visible').count(),1);
+  await page.locator('[data-portfolio-project="au-01"]').locator('..').locator('summary').click();
+  assert.match(await page.getByRole('heading',{name:'Essais physiques'}).locator('+ ul').textContent(),/Détection et freinage · À faire/);
+  const downloading=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Exporter mon portfolio'}).click();
+  const data=JSON.parse(await readFile(await (await downloading).path(),'utf8'));
+  assert.equal(data.format,'academia-portfolio');
+  assert.equal(data.engineeringProjects['au-01'].trials.obstacle.physical.outcome,'pending');
+  assert.equal(data.labs.find(lab=>lab.id==='circuits').reports[0].observations,'La simulation donne 20 mA.');
+  assert.ok(data.seminars.some(seminar=>seminar.grades.revised===16));
+  await selector.selectOption('libre');
+  await page.evaluate(()=>go(6));
+  await page.getByRole('button',{name:'Mon portfolio'}).click();
+  await page.locator('#portfolio-filter').selectOption('labs');
+  assert.equal(await page.locator('[data-portfolio-lab="circuits"]').count(),1);
+  await selector.selectOption(mode);
+}
+
 async function verify(browser, options) {
   const context = await browser.newContext(options);
   try {
@@ -189,6 +219,7 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>S.lessonRevisions['physique:forces']>=1),true);
 
     await verifyEngineering(page);
+    await verifyPortfolio(page,selector);
     await page.evaluate(()=>go(15));
     const downloading=page.waitForEvent('download');
     await page.getByRole('button',{name:'Exporter ma sauvegarde',exact:true}).click();
@@ -204,6 +235,7 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>engineeringProject().trials.obstacle.simulation.evidence),'Banc modèle 1, résultat 95 mm.');
     assert.equal(await page.evaluate(()=>S.notes['mathematiques-appliquees:equations-calibrage:td:0']),'Résidu de −2 mm.');
 
+    assert.equal(await page.evaluate(()=>S.engineeringLabReports.circuits[0].observations),'La simulation donne 20 mA.');
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await context.setOffline(true);
     await page.reload();

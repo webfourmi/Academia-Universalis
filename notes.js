@@ -192,6 +192,7 @@ function showNotebook() {
       ${['',...subjects].map((subject,index)=>`<button type="button" data-notebook-tab="${index}" aria-pressed="${subject===notebookSubject}">${e(subject||'Toutes')}</button>`).join('')}
     </nav>
     <div class="notebook-page">
+    <button type="button" onclick="showSpace('Portfolio')">Mon portfolio</button>
     <div id="notebook-math" hidden></div><div id="notebook-literature" hidden></div>
     <div class="library-filters"><label for="note-year">Année
       <select id="note-year"><option value="">Toutes</option>
