@@ -285,6 +285,7 @@ const engineeringRobotics = [
     seminar:'Inverse les vitesses gauche et droite. Explique le changement géométrique et propose trois observations mesurables.',
     seminarAnswer:'v reste 0,15 m/s. ω passe à −0,50 rad/s et R à −0,30 m. Observer l’angle, la distance parcourue sur l’arc et le sens du virage.',
     glossary:[['Voie','Distance entre les traces des roues gauche et droite.'],['Odométrie','Estimation du mouvement à partir des déplacements mesurés.']],
+    practice:[["TD 1 · Translation","vG=vD=0,12 m/s pendant 5 s. Indice : moyenne et différence.","v=0,12 m/s, ω=0, déplacement 0,60 m."],["TD 2 · Rotation","b=0,24 m, vG=−0,06 et vD=0,06 m/s.","v=0, ω=0,5 rad/s ; demi-tour en 2π s."],["TD 3 · Arc","b=0,20 m, vG=0,10, vD=0,20 m/s, pose initiale nulle, durée 2 s.","v=0,15, ω=0,5, R=0,30 m ; x=0,30 sin(1)≈0,252 m, y=0,30(1−cos(1))≈0,138 m, θ=1 rad."],["TD 4 · Projet","Imposer v=0,12 m/s et ω=−0,5 rad/s avec b=0,24 m. Indice : inverser les équations.","vG=v−bω/2=0,18 m/s ; vD=v+bω/2=0,06 m/s. Vérifier les limites des roues et le glissement."]],
     sources:['mobile','odometry'],lab:'mobile'
   }),
   engineeringLesson('capteurs-obstacles','Détecter un obstacle et maîtriser l’arrêt',{
@@ -304,6 +305,7 @@ const engineeringRobotics = [
     seminar:'Propose deux cas d’arrêt à la frontière et un essai qui révèle un angle mort.',
     seminarAnswer:'Comparer une mesure juste au-dessous et juste au-dessus du seuil, puis simuler une mesure périmée. Déplacer la cible de côté sur banc et relever les angles pour lesquels elle sort du champ.',
     glossary:[['Latence','Temps entre l’événement observé et la réaction effective.'],['Angle mort','Zone que le dispositif n’observe pas dans la configuration étudiée.']],
+    practice:[["TD 1 · Latence","v=0,15 m/s, délai total 0,2 s. Calculer le déplacement avant freinage.","0,03 m."],["TD 2 · Freinage","v=0,15 m/s, décélération constante 0,5 m/s².","Distance 0,0225 m ; durée 0,3 s."],["TD 3 · Budget","Ajouter une marge de 0,04 m aux deux distances précédentes.","0,0925 m. Ce seuil est théorique et suppose une détection effective."],["TD 4 · Projet","D=0,08 m après marge, T=0,2 s, a=0,5 m/s². Calculer la borne de vitesse du modèle.","−0,1+√(0,01+0,08)=0,20 m/s. Ce n’est pas une vitesse certifiée sûre ; vérifier les hypothèses, les angles morts et les délais réels."]],
     sources:['sensor','motion'],lab:'incertitudes'
   })
 ];
@@ -335,6 +337,7 @@ engineeringDisciplines.push({
     seminar:'Décris un essai d’échelon qui pourrait différencier un gain trop agressif d’une saturation.',
     seminarAnswer:'Tracer simultanément consigne, mesure, commande interne et commande appliquée. En saturation, les deux commandes divergent avec un plateau sur la commande appliquée. Comparer à un essai sans saturation et mesurer les oscillations.',
     glossary:[['Échelon','Variation brusque et maintenue de la consigne.'],['Saturation','Limitation de la commande à la plage réalisable.']],
+    practice:[["TD 1 · Proportionnel","r=0,3 m/s, y=0,2 m/s, Kp=2 s/m.","e=0,1 m/s, P=0,2."],["TD 2 · Intégrale","I précédent=0,04 m, h=0,1 s, e=0,2 m/s, Ki=2 m⁻¹.","I=0,06 m, contribution 0,12."],["TD 3 · Dérivée et saturation","Mesure passant de 0,1 à 0,15 m/s en 0,1 s, Kd=0,2 s²/m. P=0,8, contribution I=0,4.","D sur mesure=−0,1 ; commande brute 1,1, appliquée 1. Suspendre l’intégration qui accentue la saturation selon la règle choisie."],["TD 4 · Modèle de boucle","K=0,5 m/s, Kp=2 s/m, τ=0,6 s, consigne 0,2 m/s, sans saturation.","Gain statique fermé 1/2, sortie finale 0,1 m/s, constante de temps 0,3 s. Vérifier les hypothèses ; la stabilité réelle n’est pas démontrée."]],
     sources:['pid'],lab:'pid'
   })]
 });
