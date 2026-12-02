@@ -100,8 +100,9 @@ function saveEngineeringProject(update,id=engineeringProjectKey) {
   return validEngineeringProjects(engineeringProjects)&&auditSave({engineeringProjects});
 }
 
-function engineeringGradeTotal(grade) {
-  return grade ? engineeringProjectRubric.reduce((sum,[key])=>sum+grade[key],0) : undefined;
+function engineeringGradeTotal(grade,projectId=engineeringProjectKey) {
+  const def=engineeringProjectDefinition(projectId);
+  return grade&&def ? def.rubric.reduce((sum,[key])=>sum+grade[key],0) : undefined;
 }
 
 function engineeringProjectSummary() {
@@ -203,38 +204,40 @@ function engineeringValidationPanel(projectId=engineeringProjectKey) {
   return panel;
 }
 
-function engineeringProjectEvaluation() {
-  const panel=document.createElement('section'), record=engineeringProject();
+function engineeringProjectEvaluation(projectId=engineeringProjectKey) {
+  const def=engineeringProjectDefinition(projectId);
+  const panel=document.createElement('section'), record=engineeringProject(projectId);
+  const maximum=def.rubric.reduce((sum,[,,max])=>sum+max,0);
   panel.className='card';
   panel.innerHTML=`<h3>Preuves et évaluation du projet</h3><form id="engineering-proofs">
-      ${engineeringProofs.map(([key,label,help])=>`<label class="engineering-field">${e(label)}<small>${e(help)}</small>
+      ${def.proofs.map(([key,label,help])=>`<label class="engineering-field">${e(label)}<small>${e(help)}</small>
         <textarea name="${key}" maxlength="${engineeringFieldLimit}" rows="3">${e(record.proofs?.[key])}</textarea></label>`).join('')}
       <button>Enregistrer les preuves</button><p role="status"></p></form>
     <div class="grid">${[['initial','Première évaluation'],['revised','Après correction et révision']].map(([stage,label])=>`<form class="engineering-grade" data-stage="${stage}">
-      <fieldset><legend>${label}</legend>${engineeringProjectRubric.map(([key,criterion,max])=>`<label class="engineering-criterion"><span>${e(criterion)} / ${max}</span>
+      <fieldset><legend>${label}</legend>${def.rubric.map(([key,criterion,max])=>`<label class="engineering-criterion"><span>${e(criterion)} / ${max}</span>
         <input type="number" step="0.25" min="0" max="${max}" name="${key}" required value="${e(record.grades?.[stage]?.[key])}"></label>`).join('')}
-      <p>Total sur 20 · <output>${e(engineeringGradeTotal(record.grades?.[stage]) ?? '—')}</output></p>
+      <p>Total sur ${maximum} · <output>${e(engineeringGradeTotal(record.grades?.[stage],projectId) ?? '—')}</output></p>
       <button>Enregistrer l’évaluation</button><p role="status"></p></fieldset></form>`).join('')}</div>
-    <button type="button" id="engineering-export-project">Exporter le portfolio AU-01</button>`;
+    <button type="button" id="engineering-export-project">Exporter le portfolio ${e(projectId.toUpperCase())}</button>`;
   panel.querySelector('#engineering-proofs').onsubmit=event=>{
     event.preventDefault();
     const form=event.currentTarget;
     const proofs=Object.fromEntries([...new FormData(form)].map(([key,text])=>[key,text.trim()]));
-    engineeringProjectStatus(form,'Preuves enregistrées.',saveEngineeringProject({proofs}));
+    engineeringProjectStatus(form,'Preuves enregistrées.',saveEngineeringProject({proofs},projectId));
   };
   panel.querySelectorAll('.engineering-grade').forEach(form=>form.onsubmit=event=>{
     event.preventDefault();
     const stage=form.dataset.stage;
     const grade=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,Number(value)]));
-    if(saveEngineeringProject({grades:{...engineeringProject().grades,[stage]:grade}})){
-      form.querySelector('output').value=labNumber(engineeringGradeTotal(grade),2);
+    if(saveEngineeringProject({grades:{...engineeringProject(projectId).grades,[stage]:grade}},projectId)){
+      form.querySelector('output').value=labNumber(engineeringGradeTotal(grade,projectId),2);
       engineeringProjectStatus(form,'Évaluation enregistrée.',true);
     }else engineeringProjectStatus(form,'',false);
   });
   panel.querySelector('#engineering-export-project').onclick=()=>downloadBackup({
-    projet:'AU-01', titre:'Robot mobile explorateur', export:localStudyDate(),
-    ...engineeringProject(), grille:engineeringProjectRubric
-  },'academia-portfolio-AU-01-'+localStudyDate()+'.json');
+    projet:projectId.toUpperCase(), titre:def.title, export:localStudyDate(),
+    ...engineeringProject(projectId), grille:def.rubric
+  },'academia-portfolio-'+projectId.toUpperCase()+'-'+localStudyDate()+'.json');
   return panel;
 }
 
@@ -288,7 +291,7 @@ function showEngineeringWorkspace(name,projectId=engineeringProjectKey) {
   v.append(engineeringProjectFieldsPanel(name,projectId));
   if(!office){
     v.append(engineeringMissionsPanel(projectId),engineeringValidationPanel(projectId));
-    if(projectId===engineeringProjectKey)v.append(engineeringProjectEvaluation());
+    v.append(engineeringProjectEvaluation(projectId));
     v.insertAdjacentHTML('beforeend',engineeringExamSummary());
   }
 }
