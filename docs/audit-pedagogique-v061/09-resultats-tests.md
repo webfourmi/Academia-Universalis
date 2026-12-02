@@ -15,3 +15,7 @@ Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commu
 ## Phase 4 · Grille d’évaluation
 
 17 lignes bornées et recalculées. Barème de 100 contrôlé, y compris les neuf critères du sous-total sur 85. Aucun total sur 100 calculé faute d’éléments probants sur l’exactitude scientifique du corpus complet.
+
+## Phase 5 · Audits disciplinaires A1
+
+17 dossiers générés avec décisions sur les 117 leçons A1, neuf observations notées par discipline et références recommandées. Contrôles des identifiants et des bornes. L’inventaire a intégré six simulations économiques, les barèmes des leçons ingénieur et la clé historique des leçons d’histoire.

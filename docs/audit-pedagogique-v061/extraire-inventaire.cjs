@@ -22,6 +22,7 @@ const data = run(`({
   historySeminars, guides:historyAssessmentGuidance, writtenProjects,
   physicsLabs:physicsLabSpecs, psychologyLabs:psychologyLabSpecs, philosophyWorkshops:philosophyWorkshopItems,
   literatureWorkshops:literatureWorkshopItems, psychologyWorkshops:psychologyWorkshopItems,
+  economicsWorkshops:economicsWorkshopItems,
   mandarinLabs:mandarinCycleLabs, methodologyLabs:methodologyCycleLabs,
   assessments:assessmentOptions().map(a=>({id:a.key,title:a.title,size:a.items.length,lessons:a.items.map(i=>i.course.key+':'+i.course.lessons[i.index].id)})),
   visuals:Object.fromEntries(allStudyCourses().flatMap(c=>c.lessons.map(l=>[c.key+':'+l.id,
@@ -72,16 +73,19 @@ function add(course, lesson, math = false) {
     course.key==='philosophie'&&marked(data.philosophyWorkshops,lesson.id)&&'Atelier de philosophie',
     course.key==='litterature'&&marked(data.literatureWorkshops,lesson.id)&&'Atelier littéraire',
     course.key==='psychologie'&&marked(data.psychologyWorkshops,lesson.id)&&'Atelier de psychologie',
+    course.key==='economie'&&marked(data.economicsWorkshops,lesson.id)&&'Simulation économique',
     course.key==='chinois'&&marked(data.mandarinLabs,lesson.id)&&'Activité à choix de mandarin',
     course.key==='methode'&&marked(data.methodologyLabs,lesson.id)&&'Activité à choix de méthodologie',
     ...visuals.slice(2).map((exists,i)=>exists&&['Carte des migrations','Atelier archéologique'][i])]);
   const lessonYear=course.key==='robotique'&&slots.some(u=>u.year===1)?1:(course.year||1);
+  const durationMatch=lesson.prerequisite?.match(/Durée indicative : (\d+) heures?/i);
+  const practice=lesson.practice||[];
   catalogue.push({
     type:'leçon',id,courseId:course.key,title:lesson.title,matiere:names[course.key]||course.subject||course.title.split(' · ')[0],
     year:lessonYear,catalogueYear:course.year||1,cycle:math?'I · Fondements':course.key==='histoire'?'Naissance des civilisations':course.key==='antiquite'?'Grèce et Rome':null,
     semester:unique(slots.filter(u=>u.year===lessonYear).map(u=>u.semester)).length===1?slots.find(u=>u.year===lessonYear).semester:null,
     slots:slots.map(u=>u.id),modes:slots.length?['libre','mecatronique']:['libre'],
-    status:lesson.id==='ouverture'?'ouverture rédigée':wordCount?'leçon rédigée':'maquette',
+    status:lesson.id==='ouverture'?'ouverture rédigée':/^intro(?:duction)?-/.test(lesson.id)?'introduction rédigée':wordCount?'leçon rédigée':'maquette',
     provenance:location(course.key,lesson),mainWords:wordCount,objectifs:model?data.mathObjectives:alternatives?alternatives.objectives:[lesson.goal||lesson.objective],
     prerequis:lesson.prerequisite||null,theorie:sections.map(([title])=>title),
     visuels:unique([lesson.diagram?.[0],math&&(model?'Construction d’Euclide':'Tableau pédagogique original'),...visuals.map((v,i)=>v&&['Graphique de cycle','Compléments évolution','Carte des migrations','Atelier archéologique'][i])]),
@@ -89,17 +93,17 @@ function add(course, lesson, math = false) {
     conferences:[],sources:sourceRows.map(([author,title,year,url,evidence,language,declaredDate])=>({author,title,year,url,evidence,language:language||null,declaredDate:declaredDate||null})),
     exercices: [[lesson.activity||lesson.prompt,lesson.correction||lesson.solution],...(math?[[lesson.transfer,lesson.transferSolution]]:[])].filter(([question])=>question)
       .map(([question,correction])=>({question,correction:correction||null})),
-    td:course.key==='methode'&&['verification','lecture','synthese-documentee'].includes(lesson.id)?[lesson.activity]:[],
-    tp:lesson.practice||[],labs,seminaires:unique([lesson.seminar,specialized?.task,alternatives?.seminar?.[0],model&&'Justifier une démonstration']),
+    td:[...practice.filter(([title])=>/^TD\b/i.test(title)),...(course.key==='methode'&&['verification','lecture','synthese-documentee'].includes(lesson.id)?[lesson.activity]:[])],
+    tp:practice.filter(([title])=>!/^TD\b/i.test(title)).concat(lesson.activity?.match(/Travail pratique/i)?[lesson.activity.split(/\n\n(?=Travail pratique)/i).at(-1)]:[]),labs,seminaires:unique([lesson.seminar,specialized?.task,alternatives?.seminar?.[0],model&&'Justifier une démonstration']),
     correctionsSeminaire:unique([lesson.seminarCorrection,specialized?.answer,alternatives?.seminar?.[1],data.guides[lesson.id]?.answer]),
     glossaire:lesson.glossary||alternatives?.terms||data.guides[lesson.id]?.terms||[],
     revisions:[...(lesson.revisionQuestions||[]),...(lesson.flashcards||[]),...(lesson.recall?[lesson.recall]:[])],
     consigneRevision:lesson.review||null,quiz:math?(model?data.mathQuiz:alternatives?.quiz):[lesson.quiz,...(lesson.practiceQuiz?[lesson.practiceQuiz]:[])],
-    evaluations:assessments,baremes:unique([specialized?.rubric,math&&(model?'Barème du séminaire dans mathModelSeminar':'Séminaire /6'),lesson.seminar?.match(/barème[^.]+/i)?.[0]]),
+    evaluations:assessments,baremes:unique([specialized?.rubric,math&&(model?'Barème du séminaire dans mathModelSeminar':'Séminaire /6'),lesson.assessmentGuide?.rubric,lesson.seminar?.match(/barème[^.]+/i)?.[0]]),
     tutorat:math?'Fiches de raisonnement et révision, intégration huit rôles à confirmer':
       lesson.glossary?.length&&lesson.practice?.length?'Huit rôles locaux ingénierie, application au contenu selon le rôle':'Interface hybride générique ou fiches propres selon la leçon',
-    duree:{niveauEssentiel:[30,45],niveauUniversitaire:[90,120],recherche:[180,300],type:'repère générique, minutes, sans mesure par leçon'},
-    progressKey:math?'done:math-'+lesson.id:'history:'+id,
+    duree:{dureeExpliciteMinutes:durationMatch?60*Number(durationMatch[1]):null,niveauEssentiel:[30,45],niveauUniversitaire:[90,120],recherche:[180,300],type:'repère générique, minutes, sans mesure par leçon'},
+    progressKey:math?'done:math-'+lesson.id:'history:'+(course.key==='histoire'?lesson.id:id),
     fingerprint:wordCount?crypto.createHash('sha256').update(sections.map(([,body])=>plain(body).toLowerCase().replace(/\s+/g,' ').trim()).join('\n')).digest('hex'):null
   });
 }

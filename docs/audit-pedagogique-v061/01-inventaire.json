@@ -730,6 +730,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": 120,
         "niveauEssentiel": [
           30,
           45
@@ -744,7 +745,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:evolution-humaine",
+      "progressKey": "history:evolution-humaine",
       "fingerprint": "ca3a90d981c997f946c641041b3732db3e1d0ecb46e0ef0a52c7dd23612fea9d"
     },
     {
@@ -923,6 +924,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -937,7 +939,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:migrations-humaines",
+      "progressKey": "history:migrations-humaines",
       "fingerprint": "9a92ac0316aa28227d850bec933d38e5eaaff7c788065d00dec5d3f06ebb80d3"
     },
     {
@@ -1171,6 +1173,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -1185,7 +1188,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:mobilites",
+      "progressKey": "history:mobilites",
       "fingerprint": "ae6eb1b8a7009ced64d0db6ba91759baf0ca740113df097b3f37eaecc72b16f4"
     },
     {
@@ -1469,6 +1472,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -1483,7 +1487,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:neolithiques",
+      "progressKey": "history:neolithiques",
       "fingerprint": "51d82fff749d5c5de5ba9a1ba90b078645381630b0af00de96997e64029383ce"
     },
     {
@@ -1686,6 +1690,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -1700,7 +1705,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:villages-neolithiques",
+      "progressKey": "history:villages-neolithiques",
       "fingerprint": "f9b1d26b49cdb8e895581acac3d5e314cc11b6485c1e1393206275bd7d974714"
     },
     {
@@ -1940,6 +1945,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -1954,7 +1960,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:methodes-archeologiques",
+      "progressKey": "history:methodes-archeologiques",
       "fingerprint": "71a16bdb07fd34c38dfd76c7a7d0775e60476600b9fcc1aa61a05eba235fe944"
     },
     {
@@ -2072,6 +2078,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2086,7 +2093,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:uruk",
+      "progressKey": "history:uruk",
       "fingerprint": "8192e1af638a0e0f67bf066e74a723931f5df597f77bd4ab63cefefe6679ec62"
     },
     {
@@ -2222,6 +2229,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2236,7 +2244,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:nil",
+      "progressKey": "history:nil",
       "fingerprint": "54ecbfd007b62d3a491a2268e1ad025f2f2d1fe0e2f954927ff9788f168c2893"
     },
     {
@@ -2345,6 +2353,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2359,7 +2368,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:indus",
+      "progressKey": "history:indus",
       "fingerprint": "89cb87e1a8c694f1483c32c00c8de386ae6a5559941357bc087bf1b1b47c8884"
     },
     {
@@ -2486,6 +2495,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2500,7 +2510,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:chine",
+      "progressKey": "history:chine",
       "fingerprint": "5783d905278c5b1b40d03c2c083929be516fa200d9a13df674ec6761a6f0d4d3"
     },
     {
@@ -2618,6 +2628,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2632,7 +2643,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:ameriques",
+      "progressKey": "history:ameriques",
       "fingerprint": "df4a5bc5b35fe97f379073aaf138284df520ee82ba4093cc8a6c5ef9611b6cd2"
     },
     {
@@ -2742,6 +2753,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2756,7 +2768,7 @@
         ],
         "type": "repère générique, minutes, sans mesure par leçon"
       },
-      "progressKey": "history:histoire:comparaison",
+      "progressKey": "history:comparaison",
       "fingerprint": "621fcac8f3856680fad32b6f613bf0e908c025a9790bf507795c4591cf78dede"
     },
     {
@@ -2856,6 +2868,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -2970,6 +2983,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -3084,6 +3098,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -3221,6 +3236,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -3252,7 +3268,7 @@
       "modes": [
         "libre"
       ],
-      "status": "leçon rédigée",
+      "status": "introduction rédigée",
       "provenance": [
         "humanites-data.js:3"
       ],
@@ -3526,6 +3542,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -3786,6 +3803,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -4009,6 +4027,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -4255,6 +4274,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -4478,6 +4498,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -4718,6 +4739,7 @@
       ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -4817,6 +4839,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -4916,6 +4939,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -5015,6 +5039,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -5114,6 +5139,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -5145,7 +5171,7 @@
       "modes": [
         "libre"
       ],
-      "status": "leçon rédigée",
+      "status": "introduction rédigée",
       "provenance": [
         "humanites-data.js:1465"
       ],
@@ -5313,9 +5339,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -5513,9 +5547,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -5752,9 +5794,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -5963,9 +6013,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -6180,9 +6238,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -6399,9 +6465,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -6528,9 +6602,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "6 points · Appuyer l’analyse sur des indices précis du dossier.",
+          "6 points · Expliquer l’effet des choix de forme ou de narration.",
+          "5 points · Justifier la comparaison et en expliciter une limite.",
+          "3 points · Organiser la réponse et identifier les supports utilisés."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -6632,6 +6714,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -6733,6 +6816,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -6764,7 +6848,7 @@
       "modes": [
         "libre"
       ],
-      "status": "leçon rédigée",
+      "status": "introduction rédigée",
       "provenance": [
         "sciences-data.js:3"
       ],
@@ -6822,7 +6906,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Calculer les périodes pour L=0,25 et 1,00 m, avec g=9,81 m/s². Comparer leur rapport. Proposer un protocole de mesure de dix oscillations à faible amplitude."
+      ],
       "labs": [
         "Simulation de physique"
       ],
@@ -6958,9 +7044,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -7101,7 +7195,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : 10,0 ; 10,2 ; 10,4 cm. Calculer moyenne, écart-type expérimental et incertitude-type de la moyenne. Ajouter ensuite 0,3 cm à chaque lecture."
+      ],
       "labs": [
         "Simulation de physique"
       ],
@@ -7242,9 +7338,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -7343,7 +7447,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : x=2, 5, 8 m aux instants 0, 1, 2 s. Déterminer pente, ordonnée à l’origine et position à 4 s. Vérifier les dimensions."
+      ],
       "labs": [
         "Simulation de physique"
       ],
@@ -7468,9 +7574,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -7573,7 +7687,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Un objet se déplace à 5 m/s dans A. B se déplace à 3 m/s dans le même sens, origines confondues à t=0. L’objet part de x=2 m. Calculer les positions à 4 s."
+      ],
       "labs": [
         "Simulation de physique"
       ],
@@ -7698,9 +7814,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -7813,7 +7937,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Un mobile suit x=2+3t−t² (SI). Calculer v et a, déterminer l’instant du changement de sens et le déplacement entre 0 et 3 s."
+      ],
       "labs": [
         "Simulation de physique"
       ],
@@ -7946,9 +8072,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8052,7 +8186,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : x=0,2,8 m à t=0,1,2 s. Comparer x=4t et x=2t². Tester la prédiction à 3 s avec une observation indépendante de 17,7 m et une tolérance de 0,5 m."
+      ],
       "labs": [
         "Simulation de physique"
       ],
@@ -8185,9 +8321,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8319,9 +8463,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8458,9 +8610,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8578,9 +8738,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8696,9 +8864,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8814,9 +8990,17 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Identifier le système, les données et les hypothèses utiles.",
+          "6 points · Justifier les étapes de la démarche et indiquer les unités pertinentes.",
+          "6 points · Interpréter le résultat et répondre à la comparaison demandée.",
+          "3 points · Préciser les limites du modèle ou du test."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -8951,9 +9135,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9081,9 +9272,16 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9229,9 +9427,16 @@
           "size": 14
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9263,7 +9468,7 @@
       "modes": [
         "libre"
       ],
-      "status": "leçon rédigée",
+      "status": "introduction rédigée",
       "provenance": [
         "sciences-data.js:1448",
         "sciences-data.js:1671"
@@ -9315,7 +9520,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Deux tâches de concentration donnent des scores différents. Proposer deux explications et un contrôle."
+      ],
       "labs": [
         "Simulation de psychologie"
       ],
@@ -9390,6 +9597,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9478,7 +9686,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : 18/30 réussites en silence, 12/30 avec bruit. Calculer le contraste et proposer un protocole."
+      ],
       "labs": [
         "Simulation de psychologie",
         "Atelier de psychologie"
@@ -9573,9 +9783,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Distinguer les notions et préciser la question.",
+          "6 points · Justifier la comparaison et les mesures retenues.",
+          "5 points · Interpréter les résultats ou préciser une prédiction.",
+          "4 points · Discuter une explication concurrente ou une limite."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9651,7 +9869,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : 24/30 lectures comme lettre en contexte alphabétique, 9/30 en contexte numérique. Calculer et interpréter."
+      ],
       "labs": [
         "Simulation de psychologie",
         "Atelier de psychologie"
@@ -9741,9 +9961,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Distinguer les notions et préciser la question.",
+          "6 points · Justifier la comparaison et les mesures retenues.",
+          "5 points · Interpréter les résultats ou préciser une prédiction.",
+          "4 points · Discuter une explication concurrente ou une limite."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9849,6 +10077,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -9945,7 +10174,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : 18/20 cibles détectées seul et 14/20 en double tâche. Proposer un contrôle supplémentaire."
+      ],
       "labs": [
         "Simulation de psychologie"
       ],
@@ -10020,6 +10251,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10095,7 +10327,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Données fictives : 9/15 mots rappelés après récupération active et 6/15 après relecture. Calculer le contraste."
+      ],
       "labs": [
         "Simulation de psychologie",
         "Atelier de psychologie"
@@ -10185,9 +10419,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Distinguer les notions et préciser la question.",
+          "6 points · Justifier la comparaison et les mesures retenues.",
+          "5 points · Interpréter les résultats ou préciser une prédiction.",
+          "4 points · Discuter une explication concurrente ou une limite."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10267,7 +10509,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique complémentaire : Comparer quatre séances de dix minutes réparties sur une semaine à une séance de quarante minutes."
+      ],
       "labs": [
         "Simulation de psychologie"
       ],
@@ -10342,6 +10586,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10461,9 +10706,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Distinguer les notions et préciser la question.",
+          "6 points · Justifier la comparaison et les mesures retenues.",
+          "5 points · Interpréter les résultats ou préciser une prédiction.",
+          "4 points · Discuter une explication concurrente ou une limite."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10583,9 +10836,17 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "5 points · Distinguer les notions et préciser la question.",
+          "6 points · Justifier la comparaison et les mesures retenues.",
+          "5 points · Interpréter les résultats ou préciser une prédiction.",
+          "4 points · Discuter une explication concurrente ou une limite."
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10671,8 +10932,12 @@
         }
       ],
       "td": [],
-      "tp": [],
-      "labs": [],
+      "tp": [
+        "Travail pratique complémentaire : Deux créneaux incompatibles : tutorat à 24 € avec 7 € de trajet, traduction à 19 € sans frais. Que choisir et quel est le coût d’opportunité de ce choix ?"
+      ],
+      "labs": [
+        "Simulation économique"
+      ],
       "seminaires": [
         "Une ville peut ouvrir une salle de révision ou un espace associatif pendant les mêmes heures. Construire une comparaison et distinguer coûts, bénéfices et effets distributifs."
       ],
@@ -10723,9 +10988,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          " contrainte et options (5)",
+          "comparaison marginale (7)",
+          "bénéficiaires et limites (8)"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10798,8 +11070,12 @@
         }
       ],
       "td": [],
-      "tp": [],
-      "labs": [],
+      "tp": [
+        "Travail pratique complémentaire : Avec Qd = 28 − 2P et Qs = 2P, calculez l’équilibre, puis recommencez si la constante de demande passe à 32."
+      ],
+      "labs": [
+        "Simulation économique"
+      ],
       "seminaires": [
         "Deux déplacements de courbes font monter le prix et baisser la quantité. Quelles hypothèses peut-on écarter dans le modèle du cours ?"
       ],
@@ -10854,9 +11130,16 @@
           "size": 9
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          " hypothèses (6)",
+          "raisonnement (8)",
+          "données et limites (6)"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -10938,8 +11221,12 @@
         }
       ],
       "td": [],
-      "tp": [],
-      "labs": [],
+      "tp": [
+        "Travail pratique complémentaire : Dans le modèle Qd = 20 − 2P et Qs = 2P, comparez les effets des plafonds à 3 et 6. Que faut-il savoir pour juger l’accès ?"
+      ],
+      "labs": [
+        "Simulation économique"
+      ],
       "seminaires": [
         "Comparer un prix plafond et une aide ciblée pour améliorer l’accès à une ressource rare. Proposer des indicateurs de résultat et des groupes à comparer."
       ],
@@ -10991,9 +11278,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          " mécanismes (7)",
+          "indicateurs (7)",
+          "limites (6)"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11076,8 +11370,12 @@
         }
       ],
       "td": [],
-      "tp": [],
-      "labs": [],
+      "tp": [
+        "Travail pratique complémentaire : Une banque accorde un prêt de 200 € et crédite le dépôt de son client. Indiquez les deux écritures pour la banque. Que devient le nombre de paniers achetables avec 200 € si le panier passe de 40 € à 50 € ?"
+      ],
+      "labs": [
+        "Simulation économique"
+      ],
       "seminaires": [
         "Deux ménages reçoivent la même hausse de revenu nominal, mais composent des paniers différents. Comment comparer l’évolution de leur pouvoir d’achat ?"
       ],
@@ -11117,9 +11415,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          " définition (5)",
+          "procédure (8)",
+          "limites (7)"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11199,8 +11504,12 @@
         }
       ],
       "td": [],
-      "tp": [],
-      "labs": [],
+      "tp": [
+        "Travail pratique complémentaire : Une banque fictive a 15 en caisse et 95 de prêts. Ses engagements valent 90 et elle reçoit 30 de demandes de remboursement. Calculez le besoin de liquidité et l’effet d’une décote de 25 sur les prêts."
+      ],
+      "labs": [
+        "Simulation économique"
+      ],
       "seminaires": [
         "Comment un soutien de liquidité et une garantie des dépôts peuvent-ils agir sur les retraits ? Distinguer une difficulté temporaire et une perte persistante de valeur."
       ],
@@ -11240,9 +11549,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          " diagnostic (7)",
+          "mécanismes (7)",
+          "limites (6)"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11322,8 +11638,12 @@
         }
       ],
       "td": [],
-      "tp": [],
-      "labs": [],
+      "tp": [
+        "Travail pratique complémentaire : Le prix passe de 8 à 12 et la quantité de 120 à 80. Calculez l’élasticité-prix de la demande par le point milieu et comparez les recettes."
+      ],
+      "labs": [
+        "Simulation économique"
+      ],
       "seminaires": [
         "Une entreprise relève son prix et voit ses recettes augmenter. Peut-on déduire une hausse du bénéfice ou estimer l’élasticité à partir de ces deux observations ?"
       ],
@@ -11363,9 +11683,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          " données et calcul (7)",
+          "identification (7)",
+          "portée (6)"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11460,7 +11787,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : « Aucun manuscrit non daté n’entre dans la sélection. Ce fragment est non daté, il n’entre donc pas dans la sélection. » Identifier les prémisses et la conclusion. Tester le raisonnement si la première phrase devient « Certains manuscrits non datés n’entrent pas dans la sélection »."
+      ],
       "labs": [],
       "seminaires": [
         "Reconstruire deux arguments qui aboutissent à la même conclusion, l’un valide et l’autre invalide. Indiquer comment vérifier la vérité d’une de leurs prémisses."
@@ -11514,6 +11843,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11608,7 +11938,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Comparer P → Q, P, donc Q, et P → Q, Q, donc P. Construire une valuation qui réfute l’une des deux formes."
+      ],
       "labs": [],
       "seminaires": [
         "Comparer « si la date est vérifiée, une mention figure au catalogue » et « une mention figure au catalogue seulement si la date est vérifiée ». Écrire les deux implications et donner un scénario qui les distingue."
@@ -11667,6 +11999,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11739,7 +12072,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Une bibliothèque a reçu 90 réponses positives sur 100 parmi les personnes inscrites à son bulletin. Peut-on conclure que 90 % de tous ses visiteurs sont satisfaits ?"
+      ],
       "labs": [],
       "seminaires": [
         "Deux sondages donnent des résultats divergents. Le premier sollicite les habitués. Le second interroge des visiteurs sur plusieurs créneaux, mais exclut le week-end. Comparer les conclusions admissibles et proposer une amélioration."
@@ -11793,6 +12128,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11911,9 +12247,16 @@
           "size": 5
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -11998,8 +12341,7 @@
           "correction": "1. Au démarrage, la sortie reste arrêtée et le robot attend une mesure valide. 2. Obstacle en Marche : arrêter et passer au statut qui impose un nouvel ordre. 3. Réinitialiser sans zone libre laisse l’autorisation inactive. 4. Une fois la zone libre et la lecture valide, passer par Prêt puis exiger un ordre nouveau. Justifie explicitement la priorité donnée à l’interdiction."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Table de vérité",
           "Pour U=M∧V∧L∧¬A∧¬D, combien de lignes contient la table complète ? Combien autorisent U ? Indice : cinq variables binaires indépendantes.",
@@ -12039,7 +12381,9 @@
           "TD 4 · Projet — sûreté et vivacité",
           "Un programme impose U=0 en permanence. Respecte-t-il l’invariant U⇒V ? Remplit-il la mission de déplacement ? Indice : distinguer implication et existence d’une progression.",
           "L’implication est vraie puisque U est toujours fausse, mais la mission n’est pas remplie. Tester aussi qu’un nouvel ordre valide en Prêt, sans interdiction, permet Marche dans le modèle. Compétence : distinguer sûreté logique et vivacité."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Contre-exemple",
           "Que se passe-t-il si le test réarmement est traité avant le test de faute ?",
@@ -12103,9 +12447,16 @@
           "size": 5
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12178,7 +12529,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Associer mā, má, mǎ et mà aux tons 1 à 4. Dans nǐ hǎo, distinguer la notation usuelle et la réalisation du premier ton dans la séquence."
+      ],
       "labs": [
         "Activité à choix de mandarin"
       ],
@@ -12239,6 +12592,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12311,7 +12665,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Produire un dialogue comportant une salutation, une présentation avec 我叫 et une question sur le nom. Ajouter le pinyin et la traduction."
+      ],
       "labs": [
         "Activité à choix de mandarin"
       ],
@@ -12357,6 +12713,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12438,7 +12795,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Une notice fictive signale un objet portant une inscription administrative datée des Qin. Formuler une observation, une hypothèse et une vérification."
+      ],
       "labs": [
         "Activité à choix de mandarin"
       ],
@@ -12484,6 +12843,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12566,7 +12926,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Un objet est trouvé dans une tombe d’élite Han. Quelles informations sont nécessaires pour décider s’il était utilisé de la même façon hors de la tombe ?"
+      ],
       "labs": [
         "Activité à choix de mandarin"
       ],
@@ -12612,6 +12974,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12682,7 +13045,9 @@
         }
       ],
       "td": [],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Comparer 妈 mā, 马 mǎ et 吗 ma. Dire quelle forme se répète, puis préciser ce qui doit être contrôlé dans le lexique."
+      ],
       "labs": [
         "Activité à choix de mandarin"
       ],
@@ -12728,6 +13093,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12824,7 +13190,9 @@
       "td": [
         "Un article présente une maison durable comme une preuve d’occupation annuelle. Écrivez une formulation plus prudente et nommez une donnée qui permettrait de tester la durée.\n\nTravail pratique : Une infographie fictive affirme que « le rappel actif double la réussite ». Concevez une vérification qui identifie la source primaire et compare ce qu’elle mesure au message diffusé."
       ],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Une infographie fictive affirme que « le rappel actif double la réussite ». Concevez une vérification qui identifie la source primaire et compare ce qu’elle mesure au message diffusé."
+      ],
       "labs": [
         "Activité à choix de méthodologie"
       ],
@@ -12870,6 +13238,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -12953,7 +13322,9 @@
       "td": [
         "Rédigez une fiche de 200 mots indiquant l’aire étudiée, le type de preuves et une raison de ne pas généraliser à une autre région.\n\nTravail pratique : Une étude fictive rapporte 60 % de réussite dans un groupe volontaire contre 50 % dans un autre. Construire une fiche qui sépare résultats, explications concurrentes et vérifications à faire."
       ],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Une étude fictive rapporte 60 % de réussite dans un groupe volontaire contre 50 % dans un autre. Construire une fiche qui sépare résultats, explications concurrentes et vérifications à faire."
+      ],
       "labs": [
         "Activité à choix de méthodologie"
       ],
@@ -12999,6 +13370,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13095,7 +13467,9 @@
       "td": [
         "Rédigez 350 à 500 mots sur une question du cours d’histoire. Utilisez deux sources et une objection. Barème sur 20 : question (4), vérification des références (6), argument et objection (8), clarté (2).\n\nTravail pratique : Deux études fictives comparent des méthodes de révision. La première mesure la reconnaissance après un jour, la seconde le rappel libre après six semaines. Rédiger une synthèse justifiant les rapprochements possibles."
       ],
-      "tp": [],
+      "tp": [
+        "Travail pratique : Deux études fictives comparent des méthodes de révision. La première mesure la reconnaissance après un jour, la seconde le rappel libre après six semaines. Rédiger une synthèse justifiant les rapprochements possibles."
+      ],
       "labs": [
         "Activité à choix de méthodologie"
       ],
@@ -13141,6 +13515,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13270,9 +13645,16 @@
           "size": 5
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13355,8 +13737,7 @@
           "correction": "1. Prendre le maximum 117 mm. 2. Ajouter la marge 4 mm, ce qui donne 121 mm. 3. La règle n’est pas satisfaite. Vérifier la vitesse et la précision de la mesure de départ, puis réduire la vitesse ou revoir le seuil de détection. Rejouer la série après modification. Une moyenne de 111 mm masquerait le résultat près de la limite."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Critère",
           "Limite haute 120 mm, maximum observé 115 mm, marge 4 mm.",
@@ -13376,7 +13757,9 @@
           "TD 4 · AU-01",
           "Construire une matrice pour trois exigences fictives : vitesse, distance d’arrêt et autonomie.",
           "Pour chaque exigence : identifiant, seuil défini avant essai, conditions, instrument, répétitions, règle de décision, données brutes, version et statut. Distinguer simulation et preuve physique."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Donnée manquante",
           "Un essai n’a donné aucune lecture à cause d’une perte de liaison. Le retirer du calcul suffit-il ?",
@@ -13443,9 +13826,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13573,9 +13963,16 @@
           "size": 8
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13703,9 +14100,16 @@
           "size": 8
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13780,8 +14184,7 @@
           "correction": "1. La différence des références vaut 200 mm et celle des indications 204 mm : a=1,02. 2. b=54−1,02×50=3 mm. 3. x=(156−3)/1,02=150 mm. 4. Vérifie par substitution : 1,02×150+3=156 mm. La valeur est interpolée. Diviser 156 par 1,02 avant de soustraire l’offset confond l’unité d’entrée avec celle de sortie."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Application — gain et offset",
           "Références 20 et 120 mm, indications 25 et 130 mm. Déterminer le modèle. Indice 1 : soustraire les équations. Indice 2 : isoler le gain.",
@@ -13791,7 +14194,9 @@
           "TD 2 · Projet — contrôle indépendant",
           "Avec ce modèle, une référence de 80 mm donne 91 mm. Le seuil de résidu est ±2 mm. Indice : calculer la prédiction avant le résidu.",
           "Prédiction 88 mm ; résidu +3 mm. Critère non satisfait. Ne pas recalibrer sur ce point puis le présenter comme indépendant. Compétence : valider un modèle."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Le point de contrôle",
           "À 200 mm, un autre relevé donne 205 mm. Calcule le résidu du modèle de l’exercice.",
@@ -13868,9 +14273,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -13944,8 +14356,7 @@
           "correction": "1. v′=0,40−0,20t m/s², donc a(0)=0,40 m/s². 2. L’unique point critique est t=2 s. 3. v(0)=v(4)=0,30 m/s, v(2)=0,70 m/s : c’est le maximum. Résoudre v(t)=0 aurait répondu à une question différente. Les coefficients représentent ici un modèle, à confronter à une série de mesures."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Application — extremum",
           "Pour v(t)=0,2+0,6t−0,15t² en m/s, t en secondes, sur [0,3], déterminer le maximum. Indice : comparer point critique et bornes.",
@@ -13955,7 +14366,9 @@
           "TD 3 · Raisonnement — contrainte",
           "Même modèle, mais durée limitée à 1 s. Indice : examiner le signe de v′.",
           "v′>0 sur [0,1] ; maximum à 1 s, 0,65 m/s. Le maximum non contraint est inaccessible. Compétence : optimiser sous contrainte."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Vitesse au milieu",
           "À t=0,9 et 1,1 s, on relève x=0,204 et 0,284 m. Estime x′(1).",
@@ -14019,9 +14432,16 @@
           "size": 8
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -14104,8 +14524,7 @@
           "correction": "1. Les durées sont 0,5 et 1,0 s. 2. La première aire vaut 0,5×0,10=0,05 m. La seconde vaut 1,0×0,30=0,30 m. 3. On obtient 0,35 m. Comme les vitesses interpolées ne sont pas négatives, cette estimation est aussi celle de la distance. Diviser le temps total par deux supposerait à tort un pas uniforme."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 2 · Données discrètes",
           "Aux temps 0,1,2 s, vitesses 0,2 ; 0,4 ; 0,2 m/s. Estimer le déplacement par trapèzes. Indice : moyenne des deux extrémités de chaque intervalle.",
@@ -14115,7 +14534,9 @@
           "TD 3 · Distance et déplacement",
           "v(t)=t−1 en m/s sur [0,2] s, coefficients exprimés en unités SI. Calculer déplacement et distance. Indice : séparer à t=1.",
           "Intégrale signée nulle ; distance = 0,5+0,5=1 m. Compétence : interpréter une intégrale signée."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Énergie par échantillons",
           "Une puissance passe de 2 à 6 W en 3 s. Quelle énergie donne le trapèze ?",
@@ -14179,9 +14600,16 @@
           "size": 8
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -14264,8 +14692,7 @@
           "correction": "1. Développer : 2−2j+j−j²=3−j. 2. Le module vaut √10. Son argument principal est −arctan(1/3)≈−0,322 rad. 3. Les modules initiaux sont √5 et √2, et leur produit confirme √10. La partie imaginaire négative place 3−j dans le quatrième quadrant."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Rotation",
           "Tourner le vecteur (3,4) de 90° dans le sens trigonométrique. Indice : multiplier 3+4i par i.",
@@ -14275,7 +14702,9 @@
           "TD 3 · Composition",
           "Appliquer deux rotations de 30° et 60° au vecteur (2,0). Indice : additionner les arguments.",
           "Rotation totale 90°, résultat (0,2). La rotation inverse ramène (2,0). Compétence : composer et inverser."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Comparer des directions",
           "Pour z=−1+j, trouve le module et l’argument.",
@@ -14347,9 +14776,16 @@
           "size": 8
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -14424,8 +14860,7 @@
           "correction": "1. L’équilibre vaut 0,60×0,50=0,30 m/s. 2. À τ, y=0,30(1−e⁻¹)≈0,190 m/s. 3. À 3τ, y=0,30(1−e⁻³)≈0,285 m/s. 4. Les deux vitesses sont comprises entre 0 et l’équilibre. Oublier la condition initiale donnerait une réponse constante égale à 0,30 m/s."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 2 · Réponse transitoire",
           "τ=0,5 s, K=0,8 m/s par unité de commande, u=0,5, y(0)=0. Calculer y(1 s). Indice : y∞=Ku.",
@@ -14435,7 +14870,9 @@
           "TD 4 · Projet — délai",
           "Même modèle : délai pour atteindre 95 % de la valeur finale. Indice : isoler l’exponentielle.",
           "t=−0,5 ln(0,05)≈1,498 s. Ce délai modélisé ne garantit pas la réponse physique. Compétence : dimensionner un délai."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Pas de calcul",
           "Pour τ=0,4 s, compare Euler avec Δt=0,1 s et 0,9 s.",
@@ -14507,9 +14944,16 @@
           "size": 8
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -14620,8 +15064,7 @@
           "correction": "1. x̄=100 mm, biais observé +1 mm. 2. Les écarts à la moyenne sont −2, 0, +2 mm. La variance d’échantillon vaut (4+0+4)/2=4 mm², donc s=2 mm. 3. s/√3≈1,15 mm si les répétitions sont indépendantes. Le biais ne se soustrait pas de cette incertitude et son estimation nécessite une référence traçable."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 2 · Dispersion",
           "Mesures indépendantes 98,100,102 mm, référence 100 mm. Calculer moyenne, biais estimé et écart-type échantillonnal. Indice : diviser la somme des carrés par n−1.",
@@ -14631,7 +15074,9 @@
           "TD 4 · Projet — succès répétés",
           "20 essais indépendants de même probabilité de succès, tous réussis. Calculer la borne inférieure exacte unilatérale à 95 %. Indice : résoudre p²⁰=0,05.",
           "p=0,05^(1/20)≈0,861. Vingt succès ne démontrent pas une fiabilité de 99 %. Compétence : interpréter la portée statistique."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Au moins un échec",
           "Sous p=0,95 et indépendance, calcule la probabilité d’au moins un échec sur cinq essais.",
@@ -14708,9 +15153,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -14829,9 +15281,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -14964,9 +15423,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -15103,9 +15569,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -15188,8 +15661,7 @@
           "correction": "La valeur 125 devient 0,125 m et 230 devient 0,230 m. L’absence et la mesure hors domaine sont rejetées. La liste de résultat contient [0,125 ; 0,230] m. Pour diagnostiquer, ajouter un compteur par motif plutôt que de convertir l’absence en zéro, qui pourrait être une vraie lecture."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Filtrage",
           "Prédire distances_en_metres pour 0, 4000, 4001, True et NaN. Indice : vérifier type, finitude et bornes.",
@@ -15209,7 +15681,9 @@
           "TD 4 · Projet — journal des rejets",
           "Pour 100, −1, valeur absente et 4001 mm, proposer une sortie diagnostique. Indice : conserver index et motif.",
           "Une mesure valide 0,1 m ; rejets aux indices 1 (négatif), 2 (absent), 3 (hors domaine). Conserver le journal brut. Ne pas remplacer les rejets par zéro. Compétence : traçabilité."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Changer le domaine",
           "Comment passer de 4000 mm à une borne configurable sans changer les tests de base ?",
@@ -15271,9 +15745,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -15356,8 +15837,7 @@
           "correction": "La somme vaut 313 et la moyenne 104,333. La formule ajoute 1 puis effectue 314/3 en division entière, soit 104. Le code 1024 dépasse 1023 : la fonction retourne 0 avant d’écrire le résultat. Il faut donc vérifier la valeur de retour avant d’utiliser une ancienne lecture."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Accumulateur",
           "64 codes uint16_t peuvent valoir 65535 chacun. Calculer la somme maximale. Indice : multiplier les bornes.",
@@ -15377,7 +15857,9 @@
           "TD 4 · Projet — conversion ADC",
           "Avec la convention 3300×code/1023 mV, convertir le code 512 par division entière. Indice : élargir avant multiplication.",
           "((uint32_t)512*3300)/1023=1651 mV par troncature. Le produit 1689600 dépasse uint16_t. Compétence : conversion et prévention du débordement."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Vérifier la borne",
           "Si 32 valeurs égales à 1023 sont acceptées, quelle somme et quelle sortie obtient-on ?",
@@ -15449,9 +15931,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -15543,8 +16032,7 @@
           "correction": "1. À 1100 ms, l’âge vaut 100 ms et la condition age≤100 tient. La distance est dans l’intervalle ]180 ; 1200] mm, donc avance possible. 2. À 1101 ms, l’âge vaut 101 ms : la fonction refuse l’avance. Compare ces cas aux tests d’égalité pour distinguer une erreur de frontière d’une erreur de conversion."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Débordement temporel",
           "instant=0xfffffff0, maintenant=24, compteur uint32_t en ms. Indice : soustraction modulo 2³².",
@@ -15564,7 +16052,9 @@
           "TD 4 · Projet — séparation décision/action",
           "Proposer des tests de avance_autorisee sans moteur pour absence de commande, mesure invalide et âge expiré. Indice : appeler la fonction pure.",
           "assert(!avance_autorisee({200,0,true},false,10)); assert(!avance_autorisee({200,0,false},true,10)); assert(!avance_autorisee({200,0,true},true,101)); Ces tests ne valident ni réarmement ni arrêt physique. Compétence : tests unitaires."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Passage de compteur",
           "instant=0xfffffff0, maintenant=16 sur 32 bits. Calcule l’âge.",
@@ -15641,9 +16131,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -15780,9 +16277,16 @@
           "size": 3
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -15875,8 +16379,7 @@
           "correction": "1. Choisir le coin inférieur gauche comme origine, x suivant la longueur et y suivant la largeur. 2. Le centre initial est (10,15) mm et devient (10,17) mm. 3. La surface supérieure est à z=3 mm et le trou doit traverser les 3 mm. 4. Contrôler le diamètre dans l’esquisse et la position sur une vue de dessus. Si y reste 15 mm, remplacer la cote fixe par une symétrie ou une relation largeur/2."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Contraintes",
           "Un cercle libre possède un centre (x,y) et un rayon r. Fixer le diamètre puis imposer x=10 mm. Combien de degrés de liberté restent ? Indice : compter les paramètres indépendants.",
@@ -15896,7 +16399,9 @@
           "TD 4 · Projet — interface moteur",
           "Créer dans FreeCAD une plaque pédagogique L=60, W=30, épaisseur 3 mm, deux trous Ø4 espacés de 40 mm sur l’axe médian. Modifier L à 70 et W à 34 mm. Indice : exprimer les centres par L/2±20 et W/2.",
           "Centres initiaux (10,15),(50,15), finaux (15,17),(55,17) mm. Contrôler esquisse, solide, trous traversants et plan après recompute. Livrer FCStd et plan versionné. Dimensions fictives : relever le moteur réel avant fabrication. Compétence : dossier CAO."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Plan relu",
           "Pourquoi relever de nouveau la cote après un changement de géométrie ?",
@@ -15966,9 +16471,16 @@
           "size": 3
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -16052,8 +16564,7 @@
           "correction": "1. Sans marge, le jeu varie de 10,15−10,04=0,11 à 10,25−9,92=0,33 mm. 2. Deux cotes ajoutent jusqu’à 0,04 mm au bilan conservateur : intervalle [0,07 ; 0,37] mm. 3. La borne basse passe sous 0,10 mm ; le coupon ne prouve donc pas l’exigence selon cette règle. Ajuster le logement ou réduire l’incertitude avant validation."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Jeu nominal",
           "Patte 12,00 mm, logement 12,30 mm. Calculer le jeu total et le jeu par côté si la patte est centrée. Indice : différence des largeurs.",
@@ -16073,7 +16584,9 @@
           "TD 4 · Projet — coupon comparatif",
           "Préparer trois logements nominaux 12,20, 12,30, 12,40 mm pour une patte de 12 mm. Décrire le protocole sur Ender-3 V3 Plus. Indice : garder les autres facteurs constants.",
           "Jeux nominaux 0,20, 0,30, 0,40 mm. Conserver filament, orientation, buse et profil compatibles identiques ; vérifier aperçu, suivre les consignes constructeur, mesurer après refroidissement et répéter si possible. Consigner cotes, marge et résultat d’assemblage. Choisir selon les résultats, pas selon le seul nominal. Compétence : validation de fabrication."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Rétablir la marge basse",
           "Avec l’écart de l’exercice, quel accroissement nominal du logement donne au moins 0,10 mm dans le modèle ?",
@@ -16150,9 +16663,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -16235,8 +16755,7 @@
           "correction": "À 5 N et dans ce montage, le premier coupon se déforme moins. La raideur apparente vaut F/δ, soit environ 7,1 N/mm et 4,5 N/mm. On ne déduit ni charge de rupture, ni comportement à température élevée, ni supériorité générale de la famille de matériau."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Raideur apparente",
           "Deux coupons fléchissent de 0,5 et 0,8 mm sous 4 N. Indice : F/δ.",
@@ -16258,6 +16777,7 @@
           "Fixer masse, flèche admissible, durée sous charge et conditions thermiques avant essais. Comparer les pièces représentatives ; ne pas déduire une résistance universelle du nom PLA ou PETG."
         ]
       ],
+      "tp": [],
       "labs": [
         "fluage"
       ],
@@ -16305,9 +16825,16 @@
           "size": 3
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -16389,8 +16916,7 @@
           "correction": "E_nom≈6 × 2 = 12 Wh. E_utile≈0,75 × 12 = 9 Wh. t≈9/3 = 3 h. Si la consommation augmente durant la traction, cette estimation baisse. Comparer le courant de pointe aux limites de l’alimentation."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Énergie",
           "Bloc fictif 6 V, 1,5 Ah. Convertir en Wh et J.",
@@ -16412,6 +16938,7 @@
           "6 Wh consommés, 1,2 Wh restants dans le modèle. Vérifier séparément pointes, compatibilité et protections du bloc constructeur ; aucune modification de cellules."
         ]
       ],
+      "tp": [],
       "labs": [
         "energie"
       ],
@@ -16459,9 +16986,16 @@
           "size": 3
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -16544,8 +17078,7 @@
           "correction": "1. A=10×10⁻⁶ m² et L=0,10 m. 2. σ=15/(10⁻⁵)=1,5×10⁶ Pa, soit 1,5 MPa. 3. ε=1,5×10⁶/(3×10⁹)=0,0005. 4. ΔL=0,10×0,0005=0,00005 m, soit 0,05 mm. L’essai réel doit avoir une résolution permettant de distinguer cet ordre de grandeur."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Contrainte",
           "F=60 N, A=20 mm². Indice : 1 N/mm²=1 MPa.",
@@ -16565,7 +17098,9 @@
           "TD 4 · Projet — section",
           "Avec L=100 mm, F=60 N, E=3000 MPa et allongement maximal 0,05 mm, calculer la section minimale idéale.",
           "A≥FL/(EΔL)=40 mm². Vérifier ensuite contraintes locales, fluage et géométrie réelle ; ce calcul ne valide pas un support percé."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Sensibilité géométrique",
           "Dans l’exercice, double la section en conservant F, L et E.",
@@ -16634,9 +17169,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -16719,8 +17261,7 @@
           "correction": "1. Chaque branche reçoit 6 V. 2. I₁=6/100=0,060 A et I₂=6/200=0,030 A. 3. I_total=0,090 A. 4. P_total=6×0,090=0,54 W, dont 0,36 W dissipé par 100 Ω. Vérifie la puissance admissible avant un montage physique."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Série",
           "Source idéale 9 V, résistances 100 et 200 Ω en série. Calculer I et les tensions. Indice : additionner R.",
@@ -16742,6 +17283,7 @@
           "P=2 W, R=12,5 Ω au point étudié. Un moteur n’est pas une résistance constante."
         ]
       ],
+      "tp": [],
       "labs": [
         "circuits"
       ],
@@ -16789,9 +17331,16 @@
           "size": 4
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -16874,8 +17423,7 @@
           "correction": "1. Au démarrage, la vitesse initiale est nulle et la force contre-électromotrice faible. 2. Le courant peut être nettement supérieur au courant nominal et se rapprocher de la valeur au blocage. 3. Vérifier la tension, les limites de crête et leur durée, la limite thermique et les protections. Les valeurs d’un pilote nu ne garantissent pas celles du module monté."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Courant de blocage",
           "Moteur fictif R=4 Ω sous 6 V, vitesse nulle en régime établi, sans limitation. Indice : U/R.",
@@ -16897,6 +17445,7 @@
           "0,8 A et 3,2 A sans limitation, sous hypothèses données. Vérifier fiches du bloc, pilote, conducteurs et protections ; ne pas choisir un fusible sur ce seul calcul."
         ]
       ],
+      "tp": [],
       "labs": [
         "moteur-cc"
       ],
@@ -16944,9 +17493,16 @@
           "size": 4
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -17029,8 +17585,7 @@
           "correction": "1. Convertir : R=4700 Ω, C=47×10⁻⁶ F, donc τ=0,2209 s. 2. uC(τ)=5(1−e⁻¹)≈3,16 V. 3. i(0)=5/4700≈1,06 mA. Le courant est maximal au départ, quand le condensateur est déchargé. Vérifie les préfixes k et µ si le temps est irréaliste."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Constante de temps",
           "R=2,2 kΩ et C=100 µF. Indice : convertir en SI.",
@@ -17050,7 +17605,9 @@
           "TD 4 · Projet",
           "Un filtre RC idéal doit atteindre 90 % d’un échelon en 50 ms au plus. Déduire τ maximale.",
           "τ≤0,05/ln(10)≈21,7 ms. Vérifier tolérances, autres délais et réponse réelle ; ne pas assimiler filtre à sécurité."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Décharge",
           "Un condensateur à 4 V se décharge à travers un RC de constante 0,5 s. Prédis la tension à 1 s.",
@@ -17119,9 +17676,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -17203,8 +17767,7 @@
           "correction": "1. I=0,12/0,20=0,60 A. 2. P=UI=0,12×0,60=0,072 W. 3. La chute totale vaut 0,40 V ; hors shunt, 0,28 V. Ces faits ne localisent pas à eux seuls le défaut. Pour trancher, mesure les chutes élément par élément sous la même charge."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Shunt",
           "R=0,1 Ω, tension 80 mV. Calculer I et P.",
@@ -17224,7 +17787,9 @@
           "TD 4 · Projet",
           "Un journal lent ne montre aucune chute au démarrage. Peut-on exclure les transitoires ?",
           "Non. Définir cadence et bande passante adaptées, comparer mesures source et charge dans les mêmes conditions. Commencer en simulation ou banc basse tension protégé."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Contrôle d’unité",
           "Avec le même shunt la lecture est de 45 mV. Convertis puis estime le courant.",
@@ -17288,9 +17853,16 @@
           "size": 4
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -17373,8 +17945,7 @@
           "correction": "1. i=48/12=4. 2. n_sortie=800/4=200 tr/min, de sens opposé. 3. Le couple utile vaut 0,80×4×0,04=0,128 N·m. 4. Vérifier la puissance avec la même unité de vitesse après conversion en rad/s. Le modèle ne valide ni le jeu ni la tenue de l’axe."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Réduction",
           "Pignon 15 dents, roue 45 dents, entrée 900 tr/min. Indice : rapport des dents.",
@@ -17396,6 +17967,7 @@
           "ω roue=5 rad/s ; i=20. Vérifier ensuite couple, rendement, encombrement et courbe constructeur."
         ]
       ],
+      "tp": [],
       "labs": [
         "transmissions"
       ],
@@ -17443,9 +18015,16 @@
           "size": 3
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -17528,8 +18107,7 @@
           "correction": "1. L=0,050 m et x=0,020 m. 2. Le moment autour de A donne R_B=12×0,020/0,050=4,8 N. 3. R_A=7,2 N. 4. Vérifie la somme et le sens des deux réactions. La charge proche de A produit la plus grande réaction à A."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Charge centrée",
           "Deux appuis distants de 60 mm, charge centrale 18 N. Indice : symétrie.",
@@ -17549,7 +18127,9 @@
           "TD 4 · Projet",
           "Comparer deux axes pleins de diamètre 4 et 6 mm, même matériau et longueur. Indice : I proportionnel à d⁴.",
           "Rapport EI= (6/4)^4=5,0625. La rigidité de flexion augmente, mais vérifier torsion, fatigue, montage et charges admissibles."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Réduire le porte-à-faux",
           "Pour l’exemple de 10 N, rapproche la charge de 0,060 à 0,050 m.",
@@ -17613,9 +18193,16 @@
           "size": 3
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -17698,8 +18285,7 @@
           "correction": "1. Une roue reprend 1,5 N. Son couple vaut 1,5×0,04=0,060 N·m. 2. ω_r=0,20/0,04=5 rad/s. 3. ω_m=100 rad/s, soit environ 955 tr/min, et τ_m=0,060/(20×0,75)=0,0040 N·m. 4. Ce point est requis en régime modélisé et doit être comparé à la courbe constructeur et aux pertes réelles."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Roulement",
           "Rayon 50 mm, vitesse 0,25 m/s.",
@@ -17719,7 +18305,9 @@
           "TD 4 · Projet en pente",
           "Robot fictif 2 kg, pente 5°, accélération 0,1 m/s², pertes 0,4 N, deux roues de rayon 0,04 m. Calculer effort et couple par roue.",
           "F=2×0,1+2×9,81 sin(5°)+0,4≈2,31 N ; couple par roue ≈0,0462 N·m. Vérifier adhérence, courbe moteur et marge thermique avant choix."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Effet du rayon",
           "Sans changer v ou F, que fait une roue de rayon double ?",
@@ -17788,9 +18376,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -17872,8 +18467,7 @@
           "correction": "“The target was placed 200 mm from the sensor under indoor lighting.” “The mean reading was 202 mm, a deviation of +2 mm.” “The mean deviation met the ±4 mm criterion under these conditions.” La moyenne n’établit pas à elle seule que chaque lecture est admissible."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Vocabulary",
           "Traduire recommended operating conditions et absolute maximum ratings.",
@@ -17895,6 +18489,7 @@
           "Tableau tension recommandée, courant et durée, conditions thermiques, niveaux logiques, protections, module réel. Justifier le choix ou reporter la décision si une donnée critique manque."
         ]
       ],
+      "tp": [],
       "labs": [],
       "seminaires": [
         "Rédige le compte rendu d’une mesure non valide. Distingue observation et hypothèse."
@@ -17940,9 +18535,16 @@
           "size": 2
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18015,8 +18617,7 @@
           "correction": "“The target speed was 0.25 m/s. On the rough surface, the measured speed was 0.19 m/s. The measured speed was 0.06 m/s below the target. We will repeat the test on a smooth surface under the same electrical and load conditions.” La comparaison future ne permet pas encore d’attribuer l’écart à la surface."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Units",
           "Écrire en anglais une vitesse cible de 0,25 m/s.",
@@ -18036,7 +18637,9 @@
           "TD 4 · AU-01",
           "Rédiger un résumé de recette à partir de trois essais fictifs 105, 110, 117 mm, limite 120 mm et marge 4 mm.",
           "The maximum observed stopping distance was 117 mm. With the stated 4 mm margin, the decision value was 121 mm. The acceptance criterion was not met under this rule. Further testing is required. Préciser version, montage et conditions dans le rapport."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Éviter une généralisation",
           "Réécris “The robot is reliable” pour 3 essais conformes sur une seule surface.",
@@ -18111,9 +18714,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18187,8 +18797,7 @@
           "correction": "1. P=0,30, I=0,16 et D=−0,01. 2. u₀=0,45, une commande normalisée sans unité. 3. La borne [0,1] ne change pas cette valeur. Le terme dérivé négatif traduit ici une erreur qui diminue."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Proportionnel",
           "r=0,3 m/s, y=0,2 m/s, Kp=2 s/m.",
@@ -18210,6 +18819,7 @@
           "Gain statique fermé 1/2, sortie finale 0,1 m/s, constante de temps 0,3 s. Vérifier les hypothèses ; la stabilité réelle n’est pas démontrée."
         ]
       ],
+      "tp": [],
       "labs": [
         "pid"
       ],
@@ -18257,9 +18867,16 @@
           "size": 1
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18353,6 +18970,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18446,6 +19064,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18539,6 +19158,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18632,6 +19252,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18725,6 +19346,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18818,6 +19440,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -18911,6 +19534,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19004,6 +19628,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19097,6 +19722,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19190,6 +19816,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19283,6 +19910,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19376,6 +20004,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19472,6 +20101,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19568,6 +20198,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19664,6 +20295,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19760,6 +20392,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19842,8 +20475,7 @@
           "correction": "1. v=(0,20+0,10)/2=0,15 m/s. 2. ω=0,10/0,20=0,50 rad/s. 3. R=0,15/0,50=0,30 m. 4. Δθ=1 rad après 2 s, à vitesses constantes. La roue droite est à l’extérieur du virage gauche."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Translation",
           "vG=vD=0,12 m/s pendant 5 s. Indice : moyenne et différence.",
@@ -19865,6 +20497,7 @@
           "vG=v−bω/2=0,18 m/s ; vD=v+bω/2=0,06 m/s. Vérifier les limites des roues et le glissement."
         ]
       ],
+      "tp": [],
       "labs": [
         "odometrie-erreur"
       ],
@@ -19912,9 +20545,16 @@
           "size": 6
         }
       ],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -19996,8 +20636,7 @@
           "correction": "1. Avant freinage, 0,20×0,15=0,030 m. 2. Au freinage, 0,20²/(2×0,50)=0,040 m. 3. Ajouter 0,040 m de marge : 0,110 m, soit 11 cm. 4. Le seuil suppose un freinage constant et une cible effectivement perçue. Il ne garantit pas la sécurité : inclure les délais de traitement et d’actionnement dans le délai total, et contrôler les conditions défavorables de freinage. Vérifie-le expérimentalement à l’allure choisie."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Latence",
           "v=0,15 m/s, délai total 0,2 s. Calculer le déplacement avant freinage.",
@@ -20019,6 +20658,7 @@
           "−0,1+√(0,01+0,08)=0,20 m/s. Ce n’est pas une vitesse certifiée sûre ; vérifier les hypothèses, les angles morts et les délais réels."
         ]
       ],
+      "tp": [],
       "labs": [
         "capteur-bruit"
       ],
@@ -20060,9 +20700,16 @@
         ]
       ],
       "evaluations": [],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20144,8 +20791,7 @@
           "correction": "1. La moyenne prévue est 0,13 m/s. 2. ω=(0,16−0,10)/0,20=+0,30 rad/s : rotation vers la gauche dans la convention du cours. 3. L’essai roues levées indique déjà un déséquilibre. Vérifier le sens, la conversion des encodeurs et le frottement mécanique puis répéter au sol. Une roue libre ne fournit pas à elle seule une vitesse au sol."
         }
       ],
-      "td": [],
-      "tp": [
+      "td": [
         [
           "TD 1 · Interfaces",
           "Identifier les unités d’une lecture de distance et de son horodatage.",
@@ -20165,7 +20811,9 @@
           "TD 4 · Projet — recette",
           "Définir une séquence de validation de la chaîne complète.",
           "Simulation, banc immobilisé sans moteur, contrôle de compatibilité et coupure, roues levées, puis essai lent en zone dégagée avec obstacle inerte. Documenter critères, résultats et anomalies ; ne pas exposer une personne à la trajectoire."
-        ],
+        ]
+      ],
+      "tp": [
         [
           "Cause et preuve",
           "Un arrêt réussi sans cible noire peut-il servir à valider un scénario avec cible noire ?",
@@ -20221,9 +20869,16 @@
         ]
       ],
       "evaluations": [],
-      "baremes": [],
+      "baremes": [
+        [
+          "Modélisation et hypothèses · 6 points",
+          "Raisonnement, calculs ou protocole justifiés · 8 points",
+          "Interprétation et limites · 6 points"
+        ]
+      ],
       "tutorat": "Huit rôles locaux ingénierie, application au contenu selon le rôle",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20317,6 +20972,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20410,6 +21066,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20503,6 +21160,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20596,6 +21254,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20689,6 +21348,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20782,6 +21442,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20875,6 +21536,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -20971,6 +21633,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21064,6 +21727,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21157,6 +21821,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21250,6 +21915,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21343,6 +22009,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21436,6 +22103,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21529,6 +22197,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21622,6 +22291,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21715,6 +22385,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21808,6 +22479,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21901,6 +22573,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -21994,6 +22667,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -22090,6 +22764,7 @@
       "baremes": [],
       "tutorat": "Interface hybride générique ou fiches propres selon la leçon",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -22271,6 +22946,7 @@
       ],
       "tutorat": "Fiches de raisonnement et révision, intégration huit rôles à confirmer",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -22449,6 +23125,7 @@
       ],
       "tutorat": "Fiches de raisonnement et révision, intégration huit rôles à confirmer",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -22627,6 +23304,7 @@
       ],
       "tutorat": "Fiches de raisonnement et révision, intégration huit rôles à confirmer",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -22793,6 +23471,7 @@
       ],
       "tutorat": "Fiches de raisonnement et révision, intégration huit rôles à confirmer",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -22959,6 +23638,7 @@
       ],
       "tutorat": "Fiches de raisonnement et révision, intégration huit rôles à confirmer",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
@@ -23134,6 +23814,7 @@
       ],
       "tutorat": "Fiches de raisonnement et révision, intégration huit rôles à confirmer",
       "duree": {
+        "dureeExpliciteMinutes": null,
         "niveauEssentiel": [
           30,
           45
