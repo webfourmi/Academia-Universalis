@@ -265,6 +265,8 @@ const engineeringRobotics = [
     goal:'Passer des vitesses des roues au mouvement du châssis et vérifier un scénario de déplacement.',
     prerequisite:'Vecteurs, radians et rotation.',
     sections:[
+    ["Pose et contrainte cinématique","Dans un repère fixe, la pose est (x,y,θ). Sans glissement latéral, x′=v cos θ, y′=v sin θ, θ′=ω. Le robot ne peut pas imposer indépendamment trois composantes de vitesse. Voir Lynch et Park, Modern Robotics §13.1, transcription consultée : https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-1-wheeled-mobile-robots/."],
+    ["Intégration exacte et odométrie","Pour v et ω constants et ω non nul, Δx=(v/ω)[sin(θ+ωΔt)−sin θ], Δy=(v/ω)[cos θ−cos(θ+ωΔt)]. Pour ω=0, utiliser Δx=vΔt cos θ et Δy=vΔt sin θ. Exemple : θ=0, v=0,15 m/s, ω=0,5 rad/s, Δt=2 s donnent Δx≈0,252 m et Δy≈0,138 m. Une estimation par encodeurs accumule les erreurs de rayon et de glissement."],
       ['Géométrie','Deux roues motrices sont séparées par une voie b en mètres, et leurs vitesses tangentielle gauche vG et droite vD sont signées en m/s. Avec des roues de rayon r et une rotation Ω, la vitesse périphérique vaut rΩ.'],
       ['Modèle différentiel','Sur le plan sans glissement latéral, v=(vD+vG)/2 et ω=(vD−vG)/b [1]. Les unités sont m/s et rad/s. Le cap augmente dans le sens inverse des aiguilles d’une montre.'],
       ['Trois cas','À vitesses égales, ω=0 et la trajectoire est une droite. À vitesses opposées, v=0 et le robot tourne sur place. Sinon, le rayon signé du centre du châssis est R=v/ω.'],
@@ -283,6 +285,7 @@ const engineeringRobotics = [
     goal:'Construire une règle d’arrêt à partir de mesures, latence, distance d’arrêt et marge.',
     prerequisite:'Conditions logiques, mouvement à accélération constante et unités.',
     sections:[
+    ["Inverser le budget de distance","Dans le modèle de freinage constant, si la distance disponible après marge vaut D≥0, résoudre vT+v²/(2a)≤D donne v≤−aT+√((aT)²+2aD), pour a>0. Cette borne théorique ne constitue pas une vitesse sûre ; elle dépend notamment de la détection et d’une décélération effectivement garantie dans les conditions étudiées."],
       ['Mesure et validité','Une distance ponctuelle décrit ce que le capteur perçoit dans un champ et sous des conditions données [1]. Consigner la portée, la couleur ou réflectance de la cible, la lumière et la fréquence de lecture.'],
       ['Latence et freinage','Pour une vitesse v en m/s, un délai T en secondes et une décélération constante de norme a en m/s², d=vT+v²/(2a). Le premier terme couvre le déplacement avant freinage, le second la distance freinée [2].'],
       ['Marge et décision','Augmenter ce calcul d’une marge qui tient compte des erreurs et de la géométrie du capteur. Traiter les mesures invalides ou périmées comme des motifs d’arrêt. Un capteur frontal seul ne couvre pas forcément les angles.'],
@@ -312,6 +315,8 @@ engineeringDisciplines.push({
     goal:'Calculer les contributions P, I et D puis observer la réponse d’un système du premier ordre.',
     prerequisite:'Fonctions, intégration et dérivation, ordre des unités.',
     sections:[
+    ["Boucle proportionnelle : démonstration","Sans saturation, avec u=Kp(r−y) et une consigne constante, τy′+(1+KKp)y=KKp r. Pour τ>0 et 1+KKp>0, la constante de temps vaut τ/(1+KKp) et la sortie finale KKp r/(1+KKp). Pour K=0,5 m/s, Kp=2 s/m, τ=0,7 s et r=0,3 m/s, on obtient 0,15 m/s et 0,35 s. La commande initiale vaut 0,6 si y=0, donc reste dans les bornes du modèle."],
+    ["Discrétisation et dérivée","À pas h constant, une approximation rectangulaire donne Iₖ=Iₖ₋₁+h eₖ. Pour limiter le saut dérivé lors d’un changement de consigne, on peut dériver la mesure avec signe opposé : Dₖ=−Kd(yₖ−yₖ₋₁)/h. Cela diffère de la dérivée de l’erreur lorsque la consigne varie. Documenter le pas, le filtrage, la saturation et la règle anti-accumulation."],
       ['Erreur et modèle','Pour une consigne r et une sortie y, e=r−y. Un modèle simple de vitesse est τy′ + y = Ku, où τ est en secondes, y en m/s, u est normalisé entre 0 et 1, et K s’exprime en m/s pour une commande unité.'],
       ['Calcul du régulateur','On calcule u₀=Kp e + Ki ∫e dt + Kd de/dt [1], puis on limite u₀ aux valeurs réalisables. Les unités des gains compensent celles de leurs termes. Une dérivation amplifie les variations rapides, dont le bruit.'],
       ['Saturation','Si u est au maximum et e positif, continuer à intégrer augmente la commande interne sans effet sur la sortie. Suspendre cette intégration pendant la saturation dans le même sens aide à limiter l’accumulation.'],
