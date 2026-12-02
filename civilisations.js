@@ -329,10 +329,10 @@ function seminarGradeDelta(grades){
  return 'Écart après révision : '+(delta>0?'+':'')+Number(delta.toFixed(2)).toLocaleString('fr-FR')+' points sur 20.';
 }
 
-function seminarGradeForm(key, max) {
+function seminarGradeForm(key, max, label = 'du séminaire') {
   const grades = S.seminarGrades?.[key];
   return `<form class="seminar-grades" data-seminar-grades="${e(key)}" data-max="${max}">
-    <fieldset><legend>Notes du séminaire sur ${max}</legend>
+    <fieldset><legend>Notes ${label} sur ${max}</legend>
       <label>Premier rendu <input type="number" name="first" min="0" max="${max}" step="any" value="${e(grades?.first)}"></label>
       <label>Après correction et révision <input type="number" name="revised" min="0" max="${max}" step="any" value="${e(grades?.revised)}"></label>
       <p data-grade-delta aria-live="polite">${seminarGradeDelta(grades)}</p>
@@ -601,12 +601,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const engineeringGlossary = lesson.glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${lesson.glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const lessonPlan = lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
+  const directedWork = historyDirectedWork(course,lesson);
   v.innerHTML = `
     ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
     <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button><button type="button" data-jump="lesson-exercise">Exercice</button><button type="button" data-jump="history-quiz">Quiz</button><button type="button" data-jump="history-notes">Notes</button>
+      ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
     </nav>
     <article class="card lesson" id="lesson-reading" tabindex="-1">
       <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>
@@ -639,6 +641,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <h3 class="au-activity-heading au-workshop-heading" id="lesson-exercise" tabindex="-1">Exercice</h3><p>${lesson.activity}</p>
       ${historySectionLinks(lesson, assessmentGuide?.exercise, 'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>
+      ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
+        ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       <details class="card"><summary>Quiz</summary><form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
@@ -695,6 +699,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelectorAll('[data-evo-answer]').forEach(button=>button.onclick=()=>{const field=button.closest('fieldset');const selected=field.querySelector('input:checked');field.querySelector('[role=status]').textContent=selected?((selected.value===button.dataset.evoAnswer?'Correct. ':'À revoir. ')+button.dataset.evoWhy):'Choisissez une réponse.';});
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
+  bindHistoryWork(v);
   bindHistoryMastery(v,noteKey);
   bindHistoryBridges(v);
   bindMigrationMap(v);

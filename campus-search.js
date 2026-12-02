@@ -19,7 +19,10 @@ function locateLesson(courseKey,lessonId) {
 
 function lessonForNote(key) {
   const [courseKey,lessonId,kind,...rest] = key.split(':');
-  if(kind==='td'&&rest.length===1&&/^\d+$/.test(rest[0]))return locateLesson(courseKey,lessonId);
+  if (kind==='td' && /^\d+$/.test(rest[0]) &&
+      (rest.length===1 || (courseKey==='histoire' && rest.length===2 && rest[1]==='revision'))) {
+    return locateLesson(courseKey,lessonId);
+  }
   if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi')) {
     return locateLesson(courseKey,lessonId);
   }

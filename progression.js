@@ -10,6 +10,8 @@ function gradedSeminars(catalog) {
           jumpToStudySection(section);
         }});
       };
+      const directedWork=historyDirectedWork(course,lesson);
+      if (directedWork) add(':td:0',directedWork.title,'lesson-history-td');
       if (lesson.seminar) add(':seminaire', lesson.title, 'lesson-seminar');
       const advanced = course.key === 'histoire' && historySeminars[lesson.id];
       if (advanced && lesson.sources?.[advanced.source]) {

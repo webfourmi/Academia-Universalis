@@ -8,3 +8,7 @@ Le premier contrôle a repéré une notice insérée au mauvais endroit et trois
 ## Phase 2 · Excellence pédagogique
 
 Smoke et refonte-smoke réussis. Vérification des objectifs, rappels, plans, études de cas, glossaires et synthèses pour six leçons. Les index des sections et les questions historiques sont conservés.
+
+## Phase 3 · Six travaux dirigés avec double production
+
+Syntaxe, smoke, refonte-smoke et engineering réussis. Le double de test du catalogue a été complété pour charger le nouveau fichier. Six corpus et barèmes totalisant chacun 20, intersection de 10 ka et écart de 40 points contrôlés.

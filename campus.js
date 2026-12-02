@@ -164,6 +164,8 @@ function courseCampusActivities(course, name) {
       &&!spaces.includes('Cabinet de recherche')) {
       add(lesson.title,'lesson-exercise');
     }
+    const directedWork=historyDirectedWork(course,lesson);
+    if(name==='Atelier'&&directedWork) add(directedWork.title,'lesson-history-td');
     if(name==='Séminaires') {
       if(lesson.seminar) add(lesson.title,'lesson-seminar');
       const seminar=course.key==='histoire'&&historySeminars[lesson.id];

@@ -177,6 +177,7 @@ const campusActivityFixture = {
   physicsLabSpecs: { forces: [] }
 };
 vm.createContext(campusActivityFixture);
+vm.runInContext(fs.readFileSync('histoire-cycle1.js','utf8'),campusActivityFixture);
 vm.runInContext(fs.readFileSync('campus.js','utf8'),campusActivityFixture);
 const listCampusActivities = (course,name) =>
   Array.from(vm.runInContext('courseCampusActivities',campusActivityFixture)(course,name),item=>item.section);
