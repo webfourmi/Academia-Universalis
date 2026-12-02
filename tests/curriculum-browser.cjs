@@ -16,7 +16,7 @@ async function verifyEngineering(page) {
     course.lessons.filter(lesson=>lesson.glossary?.length&&lesson.assessmentGuide)
       .map(lesson=>[course.key,lesson.id])
   ));
-  assert.ok(lessonRefs.length>=24);
+  assert.equal(lessonRefs.length,40);
   for(const [course,lesson] of lessonRefs){
     await page.evaluate(([course,lesson])=>spaceLesson(course,lesson),[course,lesson]);
     assert.equal(await page.getByText('Plan du cours',{exact:true}).count(),1);
@@ -25,8 +25,8 @@ async function verifyEngineering(page) {
   }
   await page.evaluate(()=>go(11));
   await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
-  assert.equal(await page.locator('[data-engineering-lab]').count(),11);
-  for(const id of ['circuits','moments','transmissions','cinematique','pid','incertitudes','mobile','navigation','energie','integration','premier-ordre']){
+  assert.equal(await page.locator('[data-engineering-lab]').count(),13);
+  for(const id of ['circuits','moments','transmissions','cinematique','pid','incertitudes','mobile','navigation','energie','integration','premier-ordre','instrumentation','tolerances']){
     await page.locator(`[data-engineering-lab="${id}"]`).click();
     const lab=page.locator('#engineering-lab-'+id);
     assert.ok(await lab.locator('[data-engineering-results] dd').count());

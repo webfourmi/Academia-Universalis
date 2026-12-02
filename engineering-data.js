@@ -49,6 +49,7 @@ function engineeringLesson(id,title,{goal,prerequisite,sections,dossier,activity
     },
     flashcards:glossary,
     glossary,code,lab,practice,
+    learningSummary:recall?.[1],
     revisionQuestions:recall?[{kind:'recall',prompt:recall[0],answer:recall[1],notionIds:[glossary[0][0]],difficulty:'application',remediation:sections[1][0]}]:[],
     sources:sources.map(key=>engineeringSources[key]),
     campusSpaces:['Amphithéâtre'],

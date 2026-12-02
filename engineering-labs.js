@@ -324,3 +324,30 @@ Object.assign(engineeringLabs, {
     }
   }
 });
+
+Object.assign(engineeringLabs,{
+  instrumentation:{
+    title:'Circuit de mesure et effet du voltmètre', references:['meter','ohm'],
+    parameters:[['source','Source (V)',1,12,0.1,5],['upper','Résistance haute (kΩ)',1,500,1,100],['lower','Résistance basse (kΩ)',1,500,1,100],['meter','Impédance du voltmètre (kΩ)',10,10000,10,1000]],
+    model:'Source idéale, deux résistances et voltmètre d’impédance résistive modélisé en parallèle de la branche basse. Régime continu, sans chaleur ni erreur d’étalonnage.',
+    task:'Avec deux résistances de 100 kΩ et une source de 5 V, compare une entrée de 1 MΩ et une de 10 kΩ.',
+    answer:'Sans mesure, la sortie vaut 2,50 V. À 1 MΩ, la branche basse devient 90,91 kΩ, lecture ≈2,381 V. À 10 kΩ, elle devient 9,09 kΩ, lecture ≈0,417 V. Réduire l’impédance d’entrée charge davantage le diviseur.',
+    calculate({source,upper,lower,meter}){
+      const combined=1/(1/lower+1/meter), open=source*lower/(upper+lower), measured=source*combined/(upper+combined);
+      return {metrics:[['Tension sans mesure',open,'V'],['Branche basse avec voltmètre',combined,'kΩ'],['Indication du voltmètre',measured,'V'],['Erreur de charge',measured-open,'V']]};
+    }
+  },
+  tolerances:{
+    title:'Tolérances, jeu et coupon imprimé', references:['techdraw','printer'],
+    parameters:[['part','Largeur de patte (mm)',2,20,0.01,10],['slot','Largeur de logement (mm)',2,22,0.01,10.2],['partTol','Écart absolu de patte (mm)',0,0.5,0.01,0.05],['slotTol','Écart absolu de logement (mm)',0,0.5,0.01,0.05],['margin','Marge de mesure par cote (mm)',0,0.2,0.01,0.02]],
+    model:'Deux intervalles symétriques sur les cotes et une marge conservatrice par cote. Les effets de l’orientation, du fluage et des erreurs corrélées ne figurent pas dans le modèle.',
+    task:'Évalue un jeu de 0,10 à 0,40 mm avec les valeurs initiales. Essaie un logement de 10,30 mm et compare.',
+    answer:'Le jeu nominal de 0,20 mm varie dans la plage 0,06 à 0,34 mm après tolérances et marge. À 10,30 mm, il varie entre 0,16 et 0,44 mm. Un logement de 10,25 mm donne 0,11 à 0,39 mm dans le modèle, à vérifier sur coupon.',
+    calculate({part,slot,partTol,slotTol,margin}){
+      const nominal=slot-part, spread=partTol+slotTol+2*margin;
+      const low=nominal-spread, high=nominal+spread;
+      return {metrics:[['Jeu nominal',nominal,'mm'],['Jeu minimal',low,'mm'],['Jeu maximal',high,'mm'],
+        ['Plage cible de 0,10 à 0,40 mm',low>=.1-1e-10&&high<=.4+1e-10?'Critère du modèle satisfait':'Critère du modèle à revoir','']]};
+    }
+  }
+});

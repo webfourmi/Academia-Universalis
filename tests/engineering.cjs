@@ -23,7 +23,7 @@ assert.equal(evaluate("[...curriculumReferences.get('mecatronique')].every(ref=>
 assert.equal(evaluate('engineeringMissions.every(([, , , reference])=>curriculumLesson(reference))'),true);
 const holes=evaluate('allStudyCourses().flatMap(c=>c.lessons).filter(l=>l.glossary?.length&&l.assessmentGuide).filter(l=>editorialStatus(l)!=="Structure complète").map(l=>l.title).join(",")');
 assert.equal(holes,'');
-assert.equal(evaluate('Object.keys(engineeringLabs).length'),11);
+assert.equal(evaluate('Object.keys(engineeringLabs).length'),13);
 assert.equal(evaluate('Object.keys(engineeringTutor).length'),8);
 assert.equal(evaluate('engineeringProjectRubric.reduce((sum,[,,value])=>sum+value,0)'),20);
 assert.equal(evaluate('engineeringMissions.length'),12);

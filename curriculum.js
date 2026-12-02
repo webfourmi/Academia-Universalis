@@ -24,6 +24,7 @@ function curriculumLesson(reference) {
 function curriculumYearStatus(year, catalog) {
   const groups = year.semesters.flat(1);
   const count = groups.reduce((sum,[, , refs = []])=>sum+refs.filter(ref=>catalog.has(ref)).length,0);
+  if (year.coverage && groups.every(([, , refs = []])=>refs.length&&refs.every(ref=>catalog.has(ref)))) return year.coverage;
   return count ? 'En développement' : 'À venir';
 }
 
@@ -49,17 +50,19 @@ function showCurriculum(yearIndex) {
   v.innerHTML = `<button type="button" id="curriculum-back">Toutes les années du parcours</button>
     <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
+    ${year.workload?'<p>Les durées incluent les lectures, travaux dirigés, révisions et essais personnels.</p>':''}
     ${yearIndex===0?`<p><button type="button" onclick="showSpace('Hangar robotique')">${curriculumBadge()}Ouvrir AU-01</button>
     <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
       <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>
-      <div class="grid">${groups.map(([name,topics,references = []])=>{
+      ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
+      <div class="grid">${groups.map(([name,topics,references = []],unitIndex)=>{
         const ready = references.filter(reference=>catalog.has(reference));
-        return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4><p>${e(topics)}</p>
+        return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4><p>${e(topics)}${year.workload?.[index]?' · '+year.workload[index].units[unitIndex]+' h indicatives':''}</p>
           ${ready.length?`<ul>${ready.map(reference=>{
             const {lesson,done}=catalog.get(reference);
             return `<li><button type="button" class="title-action" data-curriculum-lesson="${e(reference)}">${curriculumBadge()}${e(lesson.title)}${done?' ✓':''}</button></li>`;
-          }).join('')}</ul><p class="curriculum-state">Leçons disponibles · module en développement</p>`:'<p class="curriculum-state">À venir</p>'}
+          }).join('')}</ul><p class="curriculum-state">Leçons disponibles${year.coverage?'':' · module en développement'}</p>`:'<p class="curriculum-state">À venir</p>'}
         </article>`;
       }).join('')}</div></section>`).join('')}`;
   v.querySelector('#curriculum-back').onclick=()=>go(12);

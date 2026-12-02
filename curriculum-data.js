@@ -5,25 +5,30 @@ const curricula = {
     years: [
       {
         title: 'Fondements scientifiques et techniques', hours: 615,
+        coverage: 'Socle des deux semestres disponible',
+        workload: [
+          {units:[60,55,30,50,45,30,30],project:15},
+          {units:[55,40,30,42,38,33,42],project:20}
+        ],
         project: 'AU-01 · Robot mobile explorateur',
         semesters: [
           [
             ['Mathématiques', 'Nombres, fonctions, trigonométrie, vecteurs, dérivation et équations.', ['math:fondements-2', 'math:fondements-3', 'mathematiques-appliquees:fonctions-vecteurs', 'mathematiques-appliquees:equations-calibrage', 'mathematiques-appliquees:derivees-optimisation']],
             ['Physique', 'Mesures, cinématique, lois de Newton, frottements, énergie et moments.', ['physique:mesures', 'physique:referentiels', 'physique:vitesse-acceleration', 'physique:prevoir-mouvement', 'physique:forces', 'physique:energie', 'physique:moments']],
-            ['Logique', 'Propositions, tables de vérité, algèbre de Boole et algorithmique.', ['logique:premisses', 'logique:validite', 'logique:boole']],
-            ['Informatique', 'Python, structures de données, décomposition et tests.', ['informatique:python', 'informatique:tests']],
-            ['Conception et fabrication numérique', 'Dessin technique, cotation, FreeCAD, tolérances et impression 3D.', ['conception-numerique:chassis']],
-            ['Méthodologie', 'Recherche documentaire, cahier des charges, expérimentation et incertitudes.', ['methode:verification', 'methode:synthese-documentee', 'methode:protocole-robotique']],
-            ['Anglais scientifique et technique', 'Lire une fiche technique et rédiger un résultat d’essai.', ['anglais-technique:datasheet']]
+            ['Logique', 'Propositions, tables de vérité, algèbre de Boole et algorithmique.', ['logique:premisses', 'logique:validite', 'logique:boole', 'logique:algorithmes-etats']],
+            ['Informatique', 'Python, structures de données, décomposition et tests.', ['informatique:python', 'informatique:tests', 'informatique:python-journal']],
+            ['Conception et fabrication numérique', 'Dessin technique, cotation, FreeCAD, tolérances et impression 3D.', ['conception-numerique:chassis', 'conception-numerique:cao-cotation', 'conception-numerique:fabrication-coupon']],
+            ['Méthodologie', 'Recherche documentaire, cahier des charges, expérimentation et incertitudes.', ['methode:verification', 'methode:synthese-documentee', 'methode:protocole-robotique', 'methode:validation-experimentale']],
+            ['Anglais scientifique et technique', 'Lire une fiche technique et rédiger un résultat d’essai.', ['anglais-technique:datasheet', 'anglais-technique:rapport-laboratoire']]
           ],
           [
             ['Mathématiques', 'Intégration, matrices, complexes, équations différentielles et statistiques.', ['mathematiques-appliquees:integration-matrices', 'mathematiques-appliquees:integration-numerique', 'mathematiques-appliquees:complexes-rotation', 'mathematiques-appliquees:equations-differentielles', 'mathematiques-appliquees:statistiques-essais']],
-            ['Physique', 'Électricité, magnétisme, induction, rotation et puissance.', ['physique:puissance', 'physique:induction-rotation']],
-            ['Chimie et sciences des matériaux', 'Métaux, polymères, PLA, PETG, propriétés mécaniques et batteries.', ['materiaux:polymeres-structure', 'materiaux:energie-stockee']],
-            ['Génie électrique et électronique', 'Composants, circuits, transistors, instrumentation et protections.', ['electronique:circuits', 'electronique:commande-et-protection']],
-            ['Informatique embarquée', 'Microcontrôleurs, C/C++, entrées-sorties, PWM et communication série.', ['informatique:embarque']],
-            ['Génie mécanique', 'Liaisons, axes, roulements, engrenages, moteurs et châssis.', ['genie-mecanique:transmissions']],
-            ['Mécatronique et robotique', 'Capteurs, moteurs, déplacement différentiel, évitement et tests.', ['robotique:mobile-differentiel', 'robotique:capteurs-obstacles']]
+            ['Physique', 'Électricité, magnétisme, induction, rotation et puissance.', ['physique:puissance', 'physique:induction-rotation', 'physique:champs-et-courant']],
+            ['Chimie et sciences des matériaux', 'Métaux, polymères, PLA, PETG, propriétés mécaniques et batteries.', ['materiaux:polymeres-structure', 'materiaux:energie-stockee', 'materiaux:metaux-rigidite']],
+            ['Génie électrique et électronique', 'Composants, circuits, transistors, instrumentation et protections.', ['electronique:circuits', 'electronique:commande-et-protection', 'electronique:composants-rc', 'electronique:instrumentation-basse-tension']],
+            ['Informatique embarquée', 'Microcontrôleurs, C/C++, entrées-sorties, PWM et communication série.', ['informatique:embarque', 'informatique:c-types-echantillons', 'informatique:cpp-boucle-embarquee']],
+            ['Génie mécanique', 'Liaisons, axes, roulements, engrenages, moteurs et châssis.', ['genie-mecanique:transmissions', 'genie-mecanique:axes-roulements', 'genie-mecanique:moteurs-et-point-de-service']],
+            ['Mécatronique et robotique', 'Capteurs, moteurs, déplacement différentiel, évitement et tests.', ['robotique:mobile-differentiel', 'robotique:capteurs-obstacles', 'robotique:actionneurs-integration']]
           ]
         ]
       },

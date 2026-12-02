@@ -294,7 +294,7 @@ engineeringSources.pid = engineeringText(
   'Franz S. Hover et Michael S. Triantafyllou · Engineering LibreTexts',
   'System Design for Uncertainty, 11.6 · PID Controllers','s. d.',
   'https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/System_Design_for_Uncertainty_(Hover_and_Triantafyllou)/11%3A_Control_Fundamentals/11.06%3A_PID_Controllers',
-  'Rôles proportionnel, intégral et dérivé en boucle fermée. Texte indexé consulté.'
+  'Rôles proportionnel, intégral et dérivé en boucle fermée. Texte de la section consulté directement.'
 );
 engineeringDisciplines.push({
   key:'automatique',year:2,subject:'Automatique',title:'Automatique · Commander en boucle fermée',
