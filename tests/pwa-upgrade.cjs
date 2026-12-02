@@ -12,7 +12,8 @@ const releaseBaselines=[
   ['6b62502a8cb9289f3d1be8a67470bd01693b62bd','V0.60.0','academia-v0600-r2'],
   ['49313e12325aac9f03b2cd5c86c69d5e252e40a7','V0.60.0','academia-v0600-r3'],
   ['21dc51c79d028cc480726f4f403750fc7cd04daa','V0.60.1','academia-v0601'],
-  ['31fab3d9177deadafb275b6f433cf3c2e5c3bb70','V0.60.2','academia-v0602']
+  ['31fab3d9177deadafb275b6f433cf3c2e5c3bb70','V0.60.2','academia-v0602'],
+  ['269c65b8076004ad6de2c9dea95bfa8816af5c19','V0.60.3','academia-v0603']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -64,9 +65,9 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.locator('#update').click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.3/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.4/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0603']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0604']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -97,7 +98,8 @@ async function verifyUpgrade(base,version,oldCache){
     assert.match(body,/Dossier directeur/);
     for(const [label,file] of [
       ['Télécharger le schéma KiCad du diagnostic','au-01-interfaces-diagnostic.kicad_sch'],
-      ['Télécharger le schéma KiCad de puissance','au-01-puissance.kicad_sch']
+      ['Télécharger le schéma KiCad de puissance','au-01-puissance.kicad_sch'],
+      ['Télécharger la macro FreeCAD des supports','au-01-supports.FCMacro']
     ]){
       const downloading=page.waitForEvent('download');
       await page.getByRole('link',{name:label}).click();
@@ -106,7 +108,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.60.3, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.60.4, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

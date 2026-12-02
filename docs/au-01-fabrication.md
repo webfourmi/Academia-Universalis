@@ -20,7 +20,7 @@ Mesurer les composants réels, concevoir supports démontables et vérifier entr
 Alimentation et USB débranchés : inspection, continuité et polarité selon schéma approuvé ; ne jamais mesurer résistance sur circuit alimenté. Vérifier protection et coupure CC, isolation des cartes, absence de court-circuit et chemins de réalimentation. Ne pas raccorder batterie candidate directement à VIN. Aucun câblage définitif sur la base du schéma fonctionnel actuel.
 
 ## 7. Diagnostic logique seul
-Après validation de l'alimentation logique, énergie motrice physiquement déconnectée : compiler et exécuter tests hôte, puis compiler le sketch Arduino séparément du test hôte. Vérifier messages STOP, sorties inactives, reset. Le sketch actuel ne lit pas le capteur et n'autorise aucun mouvement. Aucun essai motorisé avant firmware complet et réception électrique.
+Après validation de l'alimentation logique, énergie motrice physiquement déconnectée : compiler et exécuter tests hôte, puis compiler le sketch Arduino séparément du test hôte. Vérifier messages STOP, sorties inactives, reset. Le [diagnostic USB](au01/README.md#fiche-de-réception-sur-banc-usb) lit le capteur avec le pack et le faisceau du pilote débranchés. Le sketch garde les sorties moteur à LOW. Les essais motorisés requièrent un firmware de commande et la réception électrique.
 
 ## 8. Réception progressive (future)
 Roues levées sur support stable, zone dégagée, coupure accessible, essais sous surveillance ; puis sol plan à vitesse réduite après validation des étapes précédentes. Arrêter sur bruit, échauffement anormal, câble mobile, défaut ou mouvement imprévu. Protocole détaillé phase 6.8. Ne pas tester un blocage prolongé.

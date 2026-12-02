@@ -249,6 +249,8 @@ function engineeringTechnicalDossier(office) {
     ['Composants et budget provisoire','au-01-composants.md'],
     ['Plateau CAO','au-01-chassis.md'],
     ['Macro FreeCAD du plateau','au-01-chassis.FCMacro'],
+    ['Supports et coupon de montage','au-01-supports.md'],
+    ['Télécharger la macro FreeCAD des supports','au-01-supports.FCMacro',true],
     ['Architecture électrique','au-01-electrique.md'],
     ['Alimentation, coupure et protections','au-01-puissance.md'],
     ['Télécharger le schéma KiCad de puissance','au-01-puissance.kicad_sch',true],
@@ -258,14 +260,17 @@ function engineeringTechnicalDossier(office) {
     ['Guide de fabrication','au-01-fabrication.md'],
     ['Firmware de diagnostic','au01/README.md'],
     ['Automate C++','au01/Controller.h'],
+    ['Contrôle de la mesure de distance','au01/RangeSampler.h'],
+    ['Transport I²C du capteur','au01/Vl53l0xShot.h'],
     ['Sketch Arduino inactif','au01/au01.ino'],
-    ['Tests hôte','au01/test_controller.cpp'],
+    ['Tests hôte de l’automate','au01/test_controller.cpp'],
+    ['Tests hôte du diagnostic de distance','au01/test_ranging.cpp'],
     ['Protocoles F01–F12 et dépannage','au-01-essais.md']
   ];
   const panel=document.createElement('section');
   panel.className='card';
-  panel.innerHTML=`<h3>Dossier technique AU-01 · Révision C</h3>
-    <p>Le plateau et son dégagement nominal sont vérifiés dans FreeCAD. Le firmware de diagnostic a été compilé pour Arduino Uno. La réception mécanique, électrique et logicielle du robot reste à effectuer.</p>
+  panel.innerHTML=`<h3>Dossier technique AU-01 · Révision D</h3>
+    <p>Le plateau, les supports et leur dégagement nominal sont vérifiés dans FreeCAD. Le diagnostic du capteur a été compilé pour Arduino Uno avec des sorties moteur maintenues à LOW. La réception mécanique, électrique et logicielle du robot reste à effectuer.</p>
     <ul>${docs.map(([label,path,download])=>`<li><a href="docs/${path}" ${download?'download':'target="_blank" rel="noopener"'}>${e(label)}</a></li>`).join('')}</ul>
     <p>Après la mise en cache de l’application, les documents intégrés sont accessibles hors connexion. Les essais physiques sont renseignés dans le hangar.</p>
     <p><strong>Travail attendu :</strong> ${office?'justifier les hypothèses, comparer les composants, contrôler les interfaces et consigner les décisions dans le dossier de conception.':'suivre les portes de validation du guide, conserver les résultats négatifs et distinguer simulation et mesures physiques dans les missions et le journal.'}</p>`;
