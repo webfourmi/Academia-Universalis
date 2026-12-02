@@ -223,11 +223,40 @@ async function verify(browser, options) {
   }
 }
 
+async function verifyNarrowKeyboard(browser) {
+  const context=await browser.newContext({viewport:{width:320,height:680},hasTouch:true,isMobile:true});
+  try {
+    const page=await context.newPage();
+    await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
+    const campus=page.locator('#campus-tools [data-tab="11"]');
+    await campus.focus();
+    await page.keyboard.press('Enter');
+    const heading=page.getByRole('heading',{name:'Le campus universitaire',exact:true});
+    await heading.waitFor();
+    assert.equal(await heading.evaluate(node=>document.activeElement===node),true);
+    await page.keyboard.press('Tab');
+    const search=page.getByRole('searchbox',{name:'Rechercher un espace'});
+    assert.equal(await search.evaluate(node=>document.activeElement===node),true);
+    await search.fill('hangar');
+    await page.keyboard.press('Tab');
+    const hangar=page.getByRole('button',{name:'Hangar robotique',exact:true});
+    assert.equal(await hangar.evaluate(node=>document.activeElement===node),true);
+    assert.ok((await hangar.boundingBox()).height>=44);
+    await page.keyboard.press('Enter');
+    await page.getByRole('heading',{name:'Hangar robotique',exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    await page.goBack();
+    await heading.waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+  }finally{await context.close();}
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try {
     await verify(browser,{viewport:{width:1280,height:800}});
     await verify(browser,devices['Pixel 7']);
+    await verifyNarrowKeyboard(browser);
     console.log('Cursus : navigation, badges, sauvegardes, laboratoires, AU-01, tutorat, examen et accès hors connexion vérifiés.');
   } finally {
     await browser.close();

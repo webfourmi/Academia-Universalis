@@ -1,5 +1,14 @@
 let restoringCampusRoute = false;
 
+function focusCampusContent(scroll) {
+  const active=document.activeElement;
+  if(active!==v&&v.contains(active))return;
+  const heading=v.querySelector('h2')||v;
+  heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true});
+  if(scroll)heading.scrollIntoView({block:'start'});
+}
+
 function rememberCampusRoute(kind, fields = {}) {
   if (restoringCampusRoute) return;
   const route = {kind, tab, curriculum:curriculumMode(), ...fields};
@@ -11,6 +20,9 @@ function rememberCampusRoute(kind, fields = {}) {
   } else {
     history.replaceState({academia:{route,scroll:0}},'');
   }
+  if(kind!=='tools')queueMicrotask(()=>{
+    if(JSON.stringify(history.state?.academia?.route)===JSON.stringify(route))focusCampusContent(true);
+  });
 }
 
 function restoreCampusRoute(entry) {
@@ -60,6 +72,7 @@ function restoreCampusRoute(entry) {
         break;
       }
     }
+    if(route.kind!=='tools')focusCampusContent(false);
     window.scrollTo({top:entry.scroll||0,behavior:'instant'});
   } finally {
     restoringCampusRoute = false;
