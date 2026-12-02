@@ -1,6 +1,7 @@
 const civilisations = [
 {
   "id": "evolution-humaine",
+  "revision": 2,
   "questionMetadata": [
     {
       "kind": "quiz",
@@ -58,7 +59,7 @@ const civilisations = [
   ],
   "title": "L’évolution humaine : un arbre, non une échelle",
   "goal": "Expliquer divergence, coexistence et évolution en mosaïque ; interpréter deux datations.",
-  "prerequisite": "Aucun. Durée indicative : 2 heures, hors séminaire.",
+  "prerequisite": "Point de départ du cycle. Lire une frise de gauche à droite et distinguer un spécimen de l’espèce à laquelle il est attribué. Rappel : ka signifie millier d’années. Compter environ 2 heures hors TD et séminaire.",
   "sections": [
     [
       "Parentés",
@@ -191,10 +192,11 @@ const civilisations = [
 },
 {
   "id": "migrations-humaines",
+  "revision": 2,
     "revisionQuestions": [{"kind":"recall","prompt":"Convertissez 1,85–1,78 Ma en ka et expliquez ce que cette datation établit.","answer":"1. 1 Ma=1000 ka.\n2. 1,85×1000=1850 ka ; 1,78×1000=1780 ka.\n3. La borne 1850 ka est la plus ancienne.\n4. Les outils attestent une occupation locale dans les couches concernées, non la date du premier départ d’Afrique ni un itinéraire précis.","notionIds":["Datation et dispersion"],"difficulty":"application","remediation":"Dmanisi : premiers Homo en Eurasie"}],
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
-  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Parcours essentiel 40 min ; universitaire 2 h ; recherche 3–5 h.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Leçon 1. Rappel : une trace date un lieu et un événement précis. 1 Ma = 1 000 ka. Pour comparer des âges, convertissez d’abord les unités.",
   "sections": [
     [
       "Une histoire de populations",
@@ -350,10 +352,11 @@ const civilisations = [
 },
   {
   "id": "mobilites",
+  "revision": 2,
   "revisionQuestions": [{"kind":"recall","prompt":"Dix dents sont étudiées, quatre attribuées à l’automne. Calculez la proportion et discutez la résidence.","answer":"1. Diviser 4 par 10 : 0,4.\n2. Multiplier par 100 : 40 % des dents.\n3. Plusieurs dents peuvent appartenir au même animal ; ce n’est pas nécessairement 40 % des animaux.\n4. Des visites automnales répétées peuvent produire le même dépôt. Examiner les unités stratigraphiques et des indices saisonniers indépendants.","notionIds":["Mobilité saisonnière"],"difficulty":"analysis","remediation":"Comparer les preuves"}],
   "title": "Chasseurs-cueilleurs et mobilités",
   "goal": "Distinguer mobilité résidentielle et logistique, interpréter trois indices archéologiques et défendre une hypothèse réfutable.",
-  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines ; distinguer observation et interprétation.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Les premières migrations humaines. Rappel : observer une réfection de mur et inférer la durée de résidence sont deux opérations distinctes.",
   "overview": "<p><strong>Introduction.</strong> Des foyers, des outils et des dents d’animaux révèlent des activités accomplies en des lieux et à des moments différents. Comment reconstituer la durée d’un séjour et distinguer un camp occupé longtemps d’un site revisité ? La leçon combine les échelles de mobilité de Binford et une étude archéologique de la saison de chasse à Hayonim.</p><p>Pourquoi se déplacer, pourquoi revenir, pourquoi rester ? Étude essentielle : 40 min ; parcours universitaire : 2 h ; recherche : 4 h.</p><p><strong>Passerelle facultative et approfondissement :</strong> Anthropologie et écologie : tester les hypothèses de mobilité saisonnière.</p>",
   "sections": [
     [
@@ -561,10 +564,11 @@ const civilisations = [
 },
   {
   "id": "neolithiques",
+  "revision": 2,
   "revisionQuestions": [{"kind":"recall","prompt":"À Tianluoshan, un caractère passe de 27 % à 39 %. Calculez l’écart en points et la hausse relative.","answer":"1. Soustraire : 39−27=12 points de pourcentage.\n2. Rapporter l’écart à la valeur initiale : 12÷27≈0,4444.\n3. Multiplier par 100 : hausse relative d’environ 44,4 %.\n4. Il s’agit de la fréquence du caractère dans les restes étudiés, pas de la part calorique du riz ni de la date initiale de domestication.","notionIds":["Indicateurs de domestication"],"difficulty":"analysis","remediation":"Chine : Tianluoshan"}],
   "title": "Néolithiques et domestications",
   "goal": "Distinguer collecte, culture, domestication et agriculture ; comparer quatre régions ; interpréter une série archéobotanique quantitative.",
-  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités ; savoir calculer un pourcentage.",
+  "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Chasseurs-cueilleurs et mobilités. Pour calculer une proportion, divisez l’effectif considéré par le total de son groupe, puis multipliez par 100.",
   "overview": "<p><strong>Introduction.</strong> En passant du Proche-Orient au bas Yangzi, au Mexique et à la Nouvelle-Guinée, on change de plantes, de paysages et d’archives. Comment reconnaître une transformation des pratiques et une domestication lorsque les témoins diffèrent d’un site à l’autre ? La leçon établit des critères comparables et montre leurs limites.</p><p>Comment les pratiques humaines modifient-elles les populations vivantes ? Essentiel : 40 min ; universitaire : 2 h ; recherche : 4 h.</p><p><strong>Passerelle facultative et approfondissement :</strong> Biologie évolutive et statistiques : comparer les indicateurs de domestication.</p>",
   "sections": [
     [
@@ -833,7 +837,7 @@ const civilisations = [
   "id": "villages-neolithiques",
   "revisionQuestions": [{"kind":"recall","prompt":"Pourquoi 13 hectares de tell ne suffisent-ils pas à estimer la population simultanée de Çatalhöyük ?","answer":"1. La surface totale cumule des occupations successives.\n2. Isoler les maisons contemporaines d’une phase.\n3. Multiplier leur nombre par une hypothèse explicite d’occupants par maison, en proposant une plage plausible.\n4. Discuter les bâtiments non résidentiels, les lacunes de fouille et les reconstructions. Sans ces données, aucun effectif précis n’est justifié.","notionIds":["Démographie archéologique"],"difficulty":"analysis","remediation":"Çatalhöyük"}],
   "title": "Villages et premières sociétés agricoles",
-  "revision": 1,
+  "revision": 2,
   "goal": "Comparer deux habitats, interpréter les indices de santé et discuter les modèles d'organisation sociale.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.",
   "overview": "<p><strong>Introduction.</strong> Jéricho conserve des ouvrages collectifs et Çatalhöyük une longue succession de maisons et de sépultures. Que permettent ces vestiges de comprendre de l’habitat, de la santé et de l’organisation sociale ? On partira des traces de résidence, avant d’examiner les interprétations politiques et démographiques qu’elles peuvent soutenir.</p><p>Problématique : vivre ensemble transforme-t-il nécessairement la société ? 40 minutes / 2 heures / 4 heures.</p><p><strong>Passerelle facultative et approfondissement :</strong> Bioarchéologie et démographie : examiner les limites des estimations de population.</p>",
@@ -872,7 +876,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Les bâtiments documentent des investissements et des usages. Les sépultures documentent un échantillon de pratiques funéraires et renseignent indirectement la population. Les rapprochements entre architecture, démographie et politique exigent des phases bien définies et des preuves distinctes."
+      "Les bâtiments documentent des investissements et des usages. Les sépultures documentent un échantillon de pratiques funéraires et renseignent indirectement la population. Les rapprochements entre architecture, démographie et politique exigent des phases bien définies et des preuves distinctes. Pour vérifier votre comparaison, nommez le même critère dans les deux sites et précisez, pour chacun, une observation qui changerait votre interprétation."
     ]
   ],
   "diagram": [
@@ -1014,6 +1018,7 @@ const civilisations = [
 },
 {
   "id": "methodes-archeologiques",
+  "revision": 2,
   "revisionQuestions": [{"kind":"recall","prompt":"Une fosse coupe deux sols superposés et contient un charbon ancien. Reconstituez l’ordre des événements.","answer":"1. Le sol inférieur précède le supérieur si la succession est intacte.\n2. Le creusement de la fosse est postérieur aux deux sols qu’il coupe.\n3. Le comblement est postérieur au creusement.\n4. Le charbon peut être résiduel : sa date renseigne le matériau, pas automatiquement le creusement. Contrôler son association et rechercher un échantillon pertinent.","notionIds":["Stratigraphie et résidualité"],"difficulty":"analysis","remediation":"Stratigraphie et Taphonomie"}],
   "title": "Méthodes archéologiques : de la trace à la preuve",
   "goal": "Construire une chronologie relative, interpréter une datation et distinguer observation, hypothèse et conclusion.",
@@ -1050,7 +1055,7 @@ const civilisations = [
     ],
     [
       "Lire une date",
-      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2] Les intervalles non arrondis sont 749–685, 666–638 et 567–385 cal BC. Le protocole arrondit ici vers l’extérieur à la décennie : 749 devient 750 et 685 devient 680, par exemple. On conserve les poids de probabilité indiqués pour les plages d’origine ; l’arrondi ne constitue pas un nouveau calcul de probabilité. [2]"
+      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Pour lire le résultat, recopiez chaque plage et sa masse de probabilité, puis vérifiez que les plages sont disjointes avant d’additionner les poids. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2] Les intervalles non arrondis sont 749–685, 666–638 et 567–385 cal BC. Le protocole arrondit ici vers l’extérieur à la décennie : 749 devient 750 et 685 devient 680, par exemple. On conserve les poids de probabilité indiqués pour les plages d’origine ; l’arrondi ne constitue pas un nouveau calcul de probabilité. [2]"
     ],
     [
       "Datations complémentaires",
