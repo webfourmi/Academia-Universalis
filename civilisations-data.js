@@ -591,7 +591,7 @@ const civilisations = [
     ],
     [
       "Afrique occidentale et Nouvelle-Guinée",
-      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils interprètent des aménagements en buttes vers 6 950–6 440 ans calendaires BP comme des indices de culture. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
+      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils distinguent trois étapes : exploitation végétale et certaines pratiques culturales vers 10 220–9 910 cal BP, culture sur buttes vers 6 950–6 440 cal BP, puis réseaux de fossés de culture vers 4 350–3 980 cal BP. [6] Denham, Golson et Hughes (2004) s’accordent sur l’exploitation végétale ancienne mais divergent sur le seuil à partir duquel parler d’agriculture : environ 10 000 cal BP pour Golson et Hughes, au moins 6 950–6 440 cal BP pour Denham. [7] Ces dates décrivent des aménagements et leurs interprétations, pas l’apparition d’un caractère domestique précis. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
     ],
     [
       "Domestication animale",
@@ -640,8 +640,8 @@ const civilisations = [
       ],
       [
         "Nouvelle-Guinée",
-        "Dossier à approfondir",
-        "Cultures végétatives [1]"
+        "6 950–6 440 cal BP",
+        "Culture sur buttes à Kuk [6, 7]"
       ]
     ]
   ],
@@ -820,9 +820,10 @@ const civilisations = [
       "Origins of agriculture at Kuk Swamp in the Highlands of New Guinea",
       "2003",
       "https://researchportalplus.anu.edu.au/en/publications/origins-of-agriculture-at-kuk-swamp-in-the-highlands-of-new-guine/",
-      "Correspondance entre aménagements du marais, microrestes et datations.",
+      "Résumé ANU et PubMed, extraits du texte et tableau 1 consultés le 02/12/2026 ; DOI 10.1126/science.1085255.",
       "anglais"
-    ]
+    ],
+    ["Denham, Golson et Hughes", "Reading Early Agriculture at Kuk Swamp, Wahgi Valley, Papua New Guinea: the Archaeological Features (Phases 1–3)", "2004", "https://doi.org/10.1017/S0079497X00001195", "Résumé Cambridge consulté le 02/12/2026 ; divergence des interprétations.", "anglais"]
   ]
 },
   {
