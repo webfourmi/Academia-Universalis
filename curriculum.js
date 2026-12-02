@@ -43,7 +43,8 @@ function showCurriculum(yearIndex) {
         <h3><button type="button" class="title-action" data-curriculum-year="${index}">Année ${index+1} · ${e(item.title)}</button></h3>
         <p>Semestres ${index*2+1} et ${index*2+2} · ${item.hours} h</p>
         <p>${e(item.project)}</p><p class="curriculum-state">${curriculumYearStatus(item,catalog)}</p>
-      </article>`).join('')}</div>`;
+      </article>`).join('')}</div>${engineeringCompetencyPanel()}`;
+    bindEngineeringCompetencies();
     v.querySelectorAll('[data-curriculum-year]').forEach(button=>button.onclick=()=>showCurriculum(Number(button.dataset.curriculumYear)));
     return;
   }
@@ -121,3 +122,164 @@ function openStudyItem(item, section) {
   showLesson(item.course,item.index);
   if (section) jumpToStudySection(section);
 }
+
+const engineeringCompetencies = [
+  [
+    "units",
+    "Mesurer et convertir",
+    [],
+    [
+      "math:fondements-2",
+      "physique:mesures"
+    ]
+  ],
+  [
+    "models",
+    "Modéliser un mouvement",
+    [
+      "units"
+    ],
+    [
+      "math:fondements-3",
+      "mathematiques-appliquees:fonctions-vecteurs",
+      "physique:referentiels",
+      "physique:vitesse-acceleration",
+      "physique:prevoir-mouvement"
+    ]
+  ],
+  [
+    "logic",
+    "Formaliser une décision",
+    [],
+    [
+      "logique:premisses",
+      "logique:validite",
+      "logique:boole",
+      "logique:algorithmes-etats"
+    ]
+  ],
+  [
+    "code",
+    "Programmer et tester",
+    [
+      "logic"
+    ],
+    [
+      "informatique:python",
+      "informatique:tests",
+      "informatique:python-journal"
+    ]
+  ],
+  [
+    "cad",
+    "Concevoir une pièce",
+    [
+      "units"
+    ],
+    [
+      "conception-numerique:chassis",
+      "conception-numerique:cao-cotation",
+      "conception-numerique:fabrication-coupon"
+    ]
+  ],
+  [
+    "evidence",
+    "Documenter une preuve",
+    [
+      "units"
+    ],
+    [
+      "methode:verification",
+      "methode:synthese-documentee",
+      "methode:protocole-robotique",
+      "methode:validation-experimentale",
+      "anglais-technique:datasheet",
+      "anglais-technique:rapport-laboratoire"
+    ]
+  ],
+  [
+    "mechanics",
+    "Dimensionner la mécanique",
+    [
+      "models",
+      "cad"
+    ],
+    [
+      "physique:forces",
+      "physique:energie",
+      "physique:moments",
+      "genie-mecanique:transmissions",
+      "genie-mecanique:axes-roulements",
+      "genie-mecanique:moteurs-et-point-de-service"
+    ]
+  ],
+  [
+    "materials",
+    "Choisir les matériaux",
+    [
+      "units",
+      "cad"
+    ],
+    [
+      "materiaux:polymeres-structure",
+      "materiaux:energie-stockee",
+      "materiaux:metaux-rigidite"
+    ]
+  ],
+  [
+    "electrical",
+    "Analyser les circuits",
+    [
+      "units"
+    ],
+    [
+      "electronique:circuits",
+      "electronique:composants-rc",
+      "electronique:instrumentation-basse-tension",
+      "electronique:commande-et-protection"
+    ]
+  ],
+  [
+    "embedded",
+    "Programmer un système embarqué",
+    [
+      "code",
+      "electrical"
+    ],
+    [
+      "informatique:embarque",
+      "informatique:c-types-echantillons",
+      "informatique:cpp-boucle-embarquee"
+    ]
+  ],
+  [
+    "robot",
+    "Intégrer un robot mobile",
+    [
+      "mechanics",
+      "embedded",
+      "evidence",
+      "materials"
+    ],
+    [
+      "robotique:mobile-differentiel",
+      "robotique:capteurs-obstacles",
+      "robotique:actionneurs-integration"
+    ]
+  ],
+  [
+    "control",
+    "Réguler une boucle (année 2)",
+    [
+      "robot"
+    ],
+    [
+      "automatique:pid"
+    ]
+  ]
+];
+function engineeringCompetencyPanel(){
+ const byId=new Map(engineeringCompetencies.map(c=>[c[0],c]));
+ return `<section class="card" id="engineering-competencies"><h3>Arbre des compétences</h3><p>Les prérequis sont des recommandations, jamais des blocages. La validation des leçons ne prouve pas la maîtrise.</p>${engineeringCompetencies.map(([id,title,parents,refs])=>{const available=refs.map(ref=>[ref,curriculumLesson(ref)]).filter(([,item])=>item);const done=available.filter(([,item])=>item.done).length;return `<details><summary>${e(title)} · ${done}/${available.length} leçons validées</summary><p>Prérequis conseillés : ${parents.length?parents.map(p=>e(byId.get(p)[1])).join(' ; '):'aucun dans cet arbre'}</p><p>Maîtrise : non évaluée par cet indicateur.</p><ul>${available.map(([ref,item])=>`<li><button type="button" class="title-action" data-competency-ref="${e(ref)}">${e(item.lesson.title)}${item.done?' ✓':''}</button></li>`).join('')}</ul></details>`}).join('')}</section>`;
+}
+function bindEngineeringCompetencies(){v.querySelectorAll('[data-competency-ref]').forEach(button=>button.onclick=()=>curriculumLesson(button.dataset.competencyRef)?.open());}
