@@ -1,0 +1,113 @@
+"""AU-01 : supports candidats et coupon en millimètres, avec repère du plateau."""
+import FreeCAD as App
+import Part
+from FreeCAD import Vector
+
+doc = App.newDocument("AU01_Supports")
+dimensions = doc.addObject("Spreadsheet::Sheet", "Dimensions")
+parameters = [
+    ("Pack longueur", "packLength", 50),
+    ("Pack largeur", "packWidth", 29),
+    ("Jeu pack par face", "packClearance", 1),
+    ("Découpe coupure longueur", "cutLength", 37.2),
+    ("Découpe coupure largeur", "cutWidth", 21.2),
+    ("Jeu coupure total", "cutClearance", 0.2),
+    ("Paroi pour clips", "panelThickness", 2),
+    ("Hauteur libre sous panneau", "panelHeight", 32),
+    ("Hauteur de l’adaptateur", "casterHeight", 28),
+    ("Entraxe appui", "casterPitch", 13.46),
+    ("Avant-trou appui", "casterPilot", 1.6),
+    ("Épaisseur du plateau", "plateThickness", 4),
+]
+for row, (title, alias, value) in enumerate(parameters, 1):
+    dimensions.set("A" + str(row), title)
+    dimensions.set("B" + str(row), str(value))
+    dimensions.setAlias("B" + str(row), alias)
+dimensions.setColumnWidth("A", 220)
+doc.recompute()
+
+def box(length, width, height, x, y, z):
+    return Part.makeBox(length, width, height, Vector(x, y, z))
+
+def hole(diameter, height, x, y, z):
+    return Part.makeCylinder(diameter / 2, height, Vector(x, y, z))
+
+def part(name, label, shape):
+    if not shape.isValid() or len(shape.Solids) != 1:
+        raise ValueError(label + " doit être un solide valide.")
+    feature = doc.getObject(name) or doc.addObject("Part::Feature", name)
+    feature.Label = label
+    feature.Shape = shape.removeSplitter()
+    return feature
+
+def build():
+    values = [float(dimensions.get("B" + str(i))) for i in range(1, len(parameters) + 1)]
+    pack_l, pack_w, pack_gap, cut_l, cut_w, cut_gap, panel, height, caster_h, pitch, pilot, plate_thickness = values
+    pocket_l, pocket_w = pack_l + 2 * pack_gap, pack_w + 2 * pack_gap
+    opening_l, opening_w = cut_l + cut_gap, cut_w + cut_gap
+    if not (48 <= pocket_l <= 54 and 27 <= pocket_w <= 33 and 0.4 <= pack_gap <= 1.5):
+        raise ValueError("Poche du pack hors domaine du support.")
+    if not (36 <= opening_l <= 40 and 20 <= opening_w <= 23
+            and 0 <= cut_gap <= 0.8 and 1.6 <= panel <= 3.2 and 26 <= height <= 37):
+        raise ValueError("Découpe ou épaisseur du panneau hors domaine.")
+    if not (24 <= caster_h <= 34 and 12 <= pitch <= 14 and 1.4 <= pilot <= 2.2):
+        raise ValueError("Dimensions de l’appui hors domaine de l’adaptateur.")
+
+    if not 3 <= plate_thickness <= 8:
+        raise ValueError("Épaisseur du plateau hors domaine.")
+
+    # Bac centré en x=10. Ses M3 correspondent à x=-10/+30 et y=-20/+20.
+    tray = box(58, 52, 4, -19, -26, 0)
+    wall = box(pocket_l + 4, pocket_w + 4, 6, 8 - pocket_l / 2, -2 - pocket_w / 2, 4)
+    wall = wall.cut(box(pocket_l, pocket_w, 8, 10 - pocket_l / 2, -pocket_w / 2, 3))
+    wall = wall.cut(box(6, 16, 8, 9 + pocket_l / 2, -8, 3))
+    tray = tray.fuse(wall)
+    # Gorge de sangle sous le bac. Passer la sangle avant de visser.
+    tray = tray.cut(box(12, 54, 2.2, 4, -27, -0.1))
+    for y in (-20, 20):
+        tray = tray.cut(box(12, 3.5, 6, 4, y - 1.75, -1))
+        for x in (-10, 30):
+            tray = tray.cut(hole(3.4, 6, x, y, -1))
+
+    # Pont de commande au-dessus du plateau. Les cosses disposent d'une zone libre.
+    panel_shape = box(52, 32, panel, 24, 24, height)
+    panel_shape = panel_shape.cut(box(opening_l, opening_w, panel + 2,
+                                      50 - opening_l / 2, 40 - opening_w / 2, height - 1))
+    left = box(4, 26, height, 24, 27, 0).fuse(box(14, 18, 3.5, 15, 31, 0))
+    right = box(4, 26, height, 72, 27, 0).fuse(box(14, 18, 3.5, 71, 31, 0))
+    bridge = panel_shape.fuse(left).fuse(right)
+    for x in (20, 80):
+        bridge = bridge.cut(hole(3.4, 5, x, 40, -1))
+
+    # L'appui est sous le plateau. L'entraxe 13,46 est tourné à 90° face aux M3.
+    caster = box(24, 12, caster_h, 83, -6, -caster_h).fuse(box(26, 32, 4, 82, -16, -4))
+    for y in (-10, 10):
+        caster = caster.cut(hole(3.4, 6, 95, y, -5))
+    for x in (95 - pitch / 2, 95 + pitch / 2):
+        caster = caster.cut(hole(pilot, 8.5, x, 0, -caster_h - 0.5))
+
+    # Coupon hors assemblage. Même paroi clipsée et mêmes dimensions d'avant-trous.
+    coupon = box(52, 48, panel, -26, -24, 0)
+    coupon = coupon.cut(box(opening_l, opening_w, panel + 2, -opening_l / 2,
+                            5 - opening_w / 2, -1))
+    coupon = coupon.fuse(box(31, 10, 8, -15.5, -23, 0))
+    for x, diameter in [(-10, pilot), (0, 3.4), (10, min(pilot + 0.2, 2.4))]:
+        coupon = coupon.cut(hole(diameter, 10, x, -18, -1))
+
+    for mounted in (tray, bridge):
+        mounted.translate(Vector(0, 0, plate_thickness))
+    models = [
+        part("BacPack", "AU-01 · bac et passage de sangle", tray),
+        part("PontCoupure", "AU-01 · pont de coupure", bridge),
+        part("AdaptateurAppui", "AU-01 · adaptateur d’appui", caster),
+        part("CouponSupports", "AU-01 · coupon interrupteur et perçages", coupon),
+    ]
+    doc.recompute()
+    return models
+
+models = build()
+if App.GuiUp:
+    import FreeCADGui as Gui
+    doc.CouponSupports.ViewObject.Visibility = False
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
