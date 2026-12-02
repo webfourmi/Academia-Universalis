@@ -35,3 +35,35 @@ Extraction des 8 rôles, 865 questions (140 indexées par notion et remédiation
 ## Phase 9 · Feuille de route versions 0.62 à 0.71
 
 Dix versions contrôlées dans l’ordre, livrables et critères de réception définis. Les changements proposés portent sur les dépendances et la priorité de correctifs ciblés. Le premier lot V0.62.0 est identifié.
+
+## Phase 10 · Livrables et réception documentaire
+
+Inventaire reproduit octet pour octet, concordance de 190 lignes CSV, liens relatifs valides, 17 sous-totaux vérifiés, 117 clés A1 rattachées, 341 séquences et 615 h recalculées. PDF A4 de 8 pages extrait et vérifié visuellement.
+
+### Détail des suites de réception
+
+Résultats au 2 décembre 2026. Node 24.22.3, Playwright 1.62.1, Chromium 158.0.8127.0. Les contrôles portent sur l’application de référence et sur les livrables d’audit.
+
+| Commande ou suite | Résultat observé |
+|---|---|
+| `node tests/smoke.cjs` | Réussie. Structure, mathématiques, sauvegardes, préférences et espace campus. |
+| `node tests/refonte-smoke.cjs` | Réussie. Syntaxe, manifeste, ressources hors ligne et blason. |
+| `node tests/adaptive.cjs` | Réussie. Révisions, métadonnées, remédiation et alternance. |
+| `node tests/engineering.cjs` | Réussie. Catalogue, références, planning, modèles paramétrés, bilans et barèmes. |
+| `node tests/engineering-code.cjs` | Réussie. Exemples Python exécutés, C/C++ compilés et exécutés sur hôte, diagnostic logique AU-01. |
+| `node tests/engineering-project-state.cjs` | Réussie. 13 cas, dont anciens formats, rejets et persistance. |
+| `node tests/browser.cjs` | Réussie, 390 × 844 et 1366 × 768. Navigation, 16 plans d’histoire, cinq espaces mathématiques, réponses, restauration et hors connexion. |
+| `node tests/curriculum-browser.cjs` | Réussie. Badge, navigation, sauvegardes, AU-01, tutorat, laboratoires, examens et hors connexion. |
+| `node tests/pwa-upgrade.cjs` | Réussie pour les sept caches de référence : 0.54.0, 0.60.0, 0.60.0-r2, 0.60.0-r3, 0.60.1, 0.60.2, 0.60.3. Manifeste, sauvegardes, installation Chromium et reprise hors connexion. |
+| `g++ -std=c++11 -Wall -Wextra -Werror -pedantic`, puis exécution de `test_controller.cpp` et `test_ranging.cpp` | Deux réussites sur ordinateur. Contrôleur et lecture de distance. |
+| `python3 tests/au01-schematic.py` | Réussie. Onze réseaux KiCad de diagnostic et brochage contrôlés. |
+| `python3 tests/au01-puissance.py` | Réussie. Dix réseaux KiCad de puissance et cohérence des estimations. |
+| `PYTHONPATH=/usr/lib/freecad-python3/lib /usr/bin/python3 tests/au01-cad.py` | Réussie. FreeCAD 1.0.0, gardes nominales et variante à zéro correctement rejetée. |
+| `PYTHONPATH=/usr/lib/freecad-python3/lib /usr/bin/python3 tests/au01-supports.py` | Réussie. Assemblage, dix perçages, coupon et quatre STL. |
+| `python3 docs/audit-pedagogique-v061/verifier-livrables.py` | Réussie. Reproductibilité et cohérence des inventaires, structures, liens relatifs, notes, unités, volumes et vérifications ciblées. |
+| `pdfinfo`, `pdftotext -layout`, rendu des 8 pages | Réussis. PDF A4, pagination, titres, tableaux et accents contrôlés sur le rendu. |
+| `git diff --check` et comparaison au commit de base | Réussies. Les fichiers modifiés appartiennent tous au dossier d’audit. |
+
+Le premier lancement navigateur échouait car le binaire du Chromium système était absent et le téléchargement Playwright refusé. Les trois suites ont été rejouées avec le Chromium embarqué du paquet public gratuit, et les résultats du second lancement figurent ci-dessus. La navigation mobile a été testée sur un viewport simulé. Le matériel Arduino, les essais physiques d’AU-01, l’installation sur un téléphone réel et TalkBack restent hors de ce périmètre.
+
+La vérification des liens relatifs est exhaustive dans le dossier. Pour les sources externes, les statuts de [consultation](02-referentiel-universitaire.md) et les contrôles ciblés du [registre scientifique](03-audit-scientifique.md) font foi. Les autres URL de bibliographie restent déclaratives. Les tests informatiques ne modifient pas l’état de validation scientifique.
