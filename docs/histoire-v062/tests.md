@@ -24,3 +24,7 @@ Adaptive et smoke réussis. Comparaison des banques avant et après ajout : 18 n
 ## Phase 6 · Évaluation universitaire de 90 minutes
 
 Smoke et refonte-smoke réussis. Vérification du barème 8 + 6 + 4 + 2, des fréquences 25 et 30 %, des masses de calibration et du scénario inédit. L’ancien sujet et ses clés restent disponibles indépendamment.
+
+## Phase 7 · Architecture annuelle et correspondance
+
+Matrice de 36 séquences contrôlée contre les 16 identifiants actifs des catalogues histoire et antiquité. Six cycles, 20 séquences à rédiger et 100 heures recalculées selon les cinq catégories V0.61.
