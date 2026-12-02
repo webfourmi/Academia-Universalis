@@ -129,3 +129,72 @@ function historyWorkMarkup(work, key) {
 function bindHistoryWork(view) {
   view.querySelectorAll('[data-history-copy]').forEach(field=>installSavedAnswer(field,field.dataset.historyCopy));
 }
+
+function historyEvidenceFigure(title, description, body, height, caption) {
+  return `<figure class="history-overview" data-history-evidence>
+    <svg viewBox="0 0 360 ${height}" width="100%" role="img" aria-label="${e(title+'. '+description)}">${body}</svg>
+    <figcaption><strong>${e(title)}</strong> · ${e(caption)}</figcaption>
+  </figure>`;
+}
+
+function historyRangeFigure(title, rows, {min,max,ticks,unit,oldestFirst=false,caption}) {
+  const x = value => 125+210*(oldestFirst?(max-value):(value-min))/(max-min);
+  const height = 45+rows.length*29;
+  const labels = ticks.map(value=>`<text x="${x(value)}" y="17" text-anchor="middle">${value}</text>
+    <path d="M${x(value)} 24V${height-16}" stroke="currentColor" opacity=".22"/>`).join('');
+  const marks = rows.map(([name,from,to],i)=>{
+    const y=43+i*29;
+    return `<text x="4" y="${y+4}">${e(name)}</text>
+      <path d="M${x(from)} ${y}H${x(to)}" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`;
+  }).join('');
+  const description=rows.map(([name,from,to])=>name+' '+from+' à '+to+' '+unit).join('. ');
+  return historyEvidenceFigure(title,description,
+    `<g font-size="12" fill="currentColor">${labels}${marks}<text x="334" y="${height-2}" text-anchor="end">${e(unit)}</text></g>`,
+    height,caption);
+}
+
+function historyCycleEvidence(lesson) {
+  if (lesson.id==='evolution-humaine') {
+    return historyRangeFigure('Deux matériaux, deux estimations',
+      [['Silex · TL',281,349],['Dent · U/ESR',254,318]],
+      {min:250,max:350,ticks:[250,275,300,325,350],unit:'ka',oldestFirst:true,
+        caption:'Schéma original à échelle linéaire, d’après Richter et al., tableau 1 et estimation de la dent [4]. Recouvrement descriptif de 281 à 318 ka. Les deux méthodes ne datent pas le même événement.'});
+  }
+  if (lesson.id==='migrations-humaines') {
+    return historyRangeFigure('Repères synchronisés du Pléistocène récent',
+      [['Misliya',177,194],['Madjedbebe',65,65],['White Sands',21,23]],
+      {min:0,max:200,ticks:[0,50,100,150,200],unit:'ka',oldestFirst:true,
+        caption:'Échelle linéaire. Les repères ne sont pas de même nature : plage proposée, point indicatif OSL discuté et plage des empreintes. Dmanisi, en Ma, est hors de cette fenêtre. Sources [1, 4, 6, 7].'});
+  }
+  if (lesson.id==='neolithiques') {
+    return historyRangeFigure('Tianluoshan · deux proportions',
+      [['Bases non déhiscentes',27,39],['Riz parmi les restes',8,24]],
+      {min:0,max:50,ticks:[0,10,20,30,40,50],unit:'%',caption:'Schéma original. Chaque trait relie uniquement les deux valeurs publiées par Fuller et al. [2], aux extrémités de la séquence étudiée. Les deux indicateurs ont des dénominateurs différents. Le trait ne décrit pas l’évolution entre les observations.'});
+  }
+  if (lesson.id==='villages-neolithiques') {
+    return historyEvidenceFigure('Maison reconstruite, deux états',
+      'Coupe schématique : un sol ancien avec une fosse sous un sol plus récent. La limite du bâtiment change entre les deux états.',
+      `<g fill="none" stroke="currentColor" stroke-width="2">
+         <path d="M20 45H122 Q140 84 160 45H340 M30 45V23H110V45 M205 45V23H320V45"/>
+         <path d="M20 100H115 Q137 145 159 100H340 M60 100V82H95V100 M212 100V82H294V100"/>
+       </g><g fill="currentColor" font-size="12"><text x="173" y="73">Sol et fosse · état récent</text>
+       <text x="173" y="132">Sol et fosse · état ancien</text></g>`,156,
+      'Coupe pédagogique fictive, sans échelle et sans attribution à un bâtiment précis. Vérifier la contemporanéité des maisons avant une estimation démographique.');
+  }
+  if (lesson.id==='methodes-archeologiques') {
+    return historyEvidenceFigure('Une matrice de Harris élémentaire',
+      'Quatre unités reliées dans l’ordre D, C, B, A de haut en bas. Le remplissage D suit le creusement C, lui-même postérieur au dépôt B et au sol A.',
+      `<path d="M91 23V146" stroke="currentColor" fill="none" stroke-width="2"/>
+      <g fill="#e2ece9" stroke="#31594f">
+        <rect x="70" y="11" width="42" height="24"/><rect x="70" y="51" width="42" height="24"/>
+        <rect x="70" y="91" width="42" height="24"/><rect x="70" y="131" width="42" height="24"/>
+      </g><g fill="#17342e" text-anchor="middle" font-size="13">
+        <text x="91" y="28">D</text><text x="91" y="68">C</text>
+        <text x="91" y="108">B</text><text x="91" y="148">A</text>
+      </g><g fill="currentColor" font-size="13">
+        <text x="129" y="28">Remplissage le plus récent</text><text x="129" y="68">Creusement</text>
+        <text x="129" y="108">Dépôt supérieur</text><text x="129" y="148">Sol le plus ancien</text>
+      </g>`,166,'Schéma original du laboratoire fictif du cours, distinct de la matrice à deux fosses du TD. Les lignes représentent des relations directes, sans échelle temporelle.');
+  }
+  return '';
+}

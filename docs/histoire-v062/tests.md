@@ -12,3 +12,7 @@ Smoke et refonte-smoke réussis. Vérification des objectifs, rappels, plans, é
 ## Phase 3 · Six travaux dirigés avec double production
 
 Syntaxe, smoke, refonte-smoke et engineering réussis. Le double de test du catalogue a été complété pour charger le nouveau fichier. Six corpus et barèmes totalisant chacun 20, intersection de 10 ka et écart de 40 points contrôlés.
+
+## Phase 4 · Atlas et figures pédagogiques
+
+Smoke et refonte-smoke réussis. Échelles des axes et données de bornes revues. Ajouts SVG et limites de provenance enregistrés. La vérification visuelle sur les deux tailles d’écran est programmée en phase 9.
