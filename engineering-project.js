@@ -117,9 +117,10 @@ function engineeringProjectStatus(form,text,successful) {
   form.querySelector('[role=status]').textContent=successful?text:'Enregistrement impossible sur cet appareil.';
 }
 
-function engineeringProjectFieldsPanel(workspace) {
-  const fields=engineeringProject().fields||{};
-  const selected=workspace==='Bureau d’études'?engineeringProjectFields.slice(0,5):engineeringProjectFields.slice(5);
+function engineeringProjectFieldsPanel(workspace, projectId=engineeringProjectKey) {
+  const def=engineeringProjectDefinition(projectId);
+  const fields=engineeringProject(projectId).fields||{};
+  const selected=workspace==='Bureau d’études'?def.fields.slice(0,5):def.fields.slice(5);
   const panel=document.createElement('section');
   panel.className='card engineering-project-fields';
   panel.innerHTML=`<h3>${workspace==='Bureau d’études'?'Dossier de conception':'Journal et portfolio'}</h3>
@@ -128,17 +129,18 @@ function engineeringProjectFieldsPanel(workspace) {
   panel.querySelector('form').onsubmit=event=>{
     event.preventDefault();
     const form=event.currentTarget;
-    const updated={...engineeringProject().fields,...Object.fromEntries(new FormData(form))};
-    engineeringProjectStatus(form,'Dossier enregistré.',saveEngineeringProject({fields:updated}));
+    const updated={...engineeringProject(projectId).fields,...Object.fromEntries(new FormData(form))};
+    engineeringProjectStatus(form,'Dossier enregistré.',saveEngineeringProject({fields:updated},projectId));
   };
   return panel;
 }
 
-function engineeringMissionsPanel() {
+function engineeringMissionsPanel(projectId=engineeringProjectKey) {
+  const def=engineeringProjectDefinition(projectId);
   const panel=document.createElement('section');
-  const records=engineeringProject().missions||{};
+  const records=engineeringProject(projectId).missions||{};
   panel.className='card';
-  panel.innerHTML=`<h3>Les douze missions</h3>${engineeringMissions.map(([name,task,evidence],index)=>{
+  panel.innerHTML=`<h3>Missions (${def.missions.length})</h3>${def.missions.map(([name,task,evidence],index)=>{
     const record=records[index+1];
     return `<details class="engineering-mission"><summary>${index+1}. ${e(name)}${record?.completed?' ✓':''}</summary>
       <p>${e(task)}</p><p><strong>Pièce attendue</strong> · ${e(evidence)}</p><button type="button" data-mission-lesson="${index}">Ouvrir la leçon associée</button>
@@ -147,7 +149,7 @@ function engineeringMissionsPanel() {
         <p><button>Enregistrer la mission</button></p><p role="status"></p></form></details>`;
   }).join('')}`;
   panel.querySelectorAll('[data-mission-lesson]').forEach(button=>button.onclick=()=>{
-    curriculumLesson(engineeringMissions[Number(button.dataset.missionLesson)][3])?.open();
+    curriculumLesson(def.missions[Number(button.dataset.missionLesson)][3])?.open();
   });
   panel.querySelectorAll('form').forEach(form=>form.onsubmit=event=>{
     event.preventDefault();
@@ -157,21 +159,22 @@ function engineeringMissionsPanel() {
       return;
     }
     const key=form.dataset.mission;
-    const missions={...engineeringProject().missions,[key]:{evidence,completed}};
-    const saved=saveEngineeringProject({missions});
-    if(saved)form.closest('details').querySelector('summary').textContent=key+'. '+engineeringMissions[Number(key)-1][0]+(completed?' ✓':'');
+    const missions={...engineeringProject(projectId).missions,[key]:{evidence,completed}};
+    const saved=saveEngineeringProject({missions},projectId);
+    if(saved)form.closest('details').querySelector('summary').textContent=key+'. '+def.missions[Number(key)-1][0]+(completed?' ✓':'');
     engineeringProjectStatus(form,'Mission enregistrée.',saved);
   });
   return panel;
 }
 
-function engineeringValidationPanel() {
+function engineeringValidationPanel(projectId=engineeringProjectKey) {
+  const def=engineeringProjectDefinition(projectId);
   const panel=document.createElement('section');
   panel.className='card engineering-validation';
-  const recorded=engineeringProject().trials||{};
-  panel.innerHTML=`<h3>Plan de validation AU-01</h3>
+  const recorded=engineeringProject(projectId).trials||{};
+  panel.innerHTML=`<h3>Plan de validation ${e(projectId.toUpperCase())}</h3>
     <p>Fixe le seuil et les conditions avant l’essai. Consigne la configuration, les résultats et le lien vers les preuves. Les résultats d’un modèle et ceux du robot sont des traces distinctes.</p>
-    ${engineeringTrials.map(([id,label,description])=>`<details class="engineering-trial">
+    ${def.trials.map(([id,label,description])=>`<details class="engineering-trial">
       <summary>${e(label)}</summary><p>${e(description)}</p>
       ${[['simulation','Simulation'],['physical','Robot ou pièce physique']].map(([mode,modeLabel])=>{
         const prior=recorded[id]?.[mode];
@@ -193,9 +196,9 @@ function engineeringValidationPanel() {
       status.textContent='Renseigne le critère et un résultat observable avant de conclure.';
       return;
     }
-    const before=engineeringProject().trials;
+    const before=engineeringProject(projectId).trials;
     const trials={...before,[id]:{...before?.[id],[mode]:trial}};
-    engineeringProjectStatus(form,'Essai enregistré.',saveEngineeringProject({trials}));
+    engineeringProjectStatus(form,'Essai enregistré.',saveEngineeringProject({trials},projectId));
   });
   return panel;
 }
@@ -263,24 +266,29 @@ function engineeringTechnicalDossier(office) {
   return panel;
 }
 
-function showEngineeringWorkspace(name) {
+function showEngineeringWorkspace(name,projectId=engineeringProjectKey) {
+  const def=engineeringProjectDefinition(projectId);
+  if(!def)return;
   const office=name==='Bureau d’études';
   const other=office?'Hangar robotique':'Bureau d’études';
   v.innerHTML=`<button type="button" onclick="go(11)">Retour aux espaces</button><h2>${curriculumBadge()}${e(name)}</h2>
-    <p>AU-01 · Robot mobile explorateur</p>
+    <p>${e(def.id.toUpperCase())} · ${e(def.title)}</p>
     <details class="card"><summary>Consignes du banc et de l’atelier</summary>
       <p>Commence en simulation. Pour un essai physique, utilise une source basse tension protégée, une coupure accessible et une zone sans tiers. Coupe l’alimentation avant une modification et immobilise le châssis pour le premier essai avec les roues dégagées.</p>
       <p>Pour l’Ender-3 V3 Plus, imprime d’abord un coupon. Évite les pièces chaudes et mobiles, laisse refroidir les pièces avant manipulation et suis la notice de la machine.</p>
       <p><a href="${e(engineeringSources.drive[3])}" target="_blank" rel="noopener">Documentation d’un pilote de moteur</a> · <a href="${e(engineeringSources.printer[3])}" target="_blank" rel="noopener">Documentation Creality</a></p>
     </details><p><button type="button" id="engineering-other-space">${e(other)}</button> <button type="button" onclick="showSpace('Banc d’essai')">Banc d’essai</button></p>`;
-  v.querySelector('#engineering-other-space').onclick=()=>showSpace(other);
-  if(office)v.insertAdjacentHTML('beforeend',`<section class="card"><h3>Coupon paramétrique AU-01</h3>
+  v.querySelector('#engineering-other-space').onclick=()=>showEngineeringWorkspace(other,projectId);
+  if(office&&projectId===engineeringProjectKey)v.insertAdjacentHTML('beforeend',`<section class="card"><h3>Coupon paramétrique AU-01</h3>
     <p>Trois ouvertures de 10,15 mm, 10,25 mm et 10,35 mm pour comparer les jeux avec une patte de 10 mm. Dans FreeCAD, crée ou ouvre la macro, exécute-la puis enregistre le document en FCStd. Les cellules de la feuille Dimensions pilotent le modèle.</p>
     <p><a href="models/au01-coupon.FCMacro" download>Télécharger la macro FreeCAD du coupon</a></p>
     <p>Vérifie le profil choisi dans le trancheur et mesure le coupon refroidi avant de reporter les jeux au châssis.</p></section>`);
-  v.append(engineeringProjectCatalogPanel(),engineeringTechnicalDossier(office),engineeringProjectFieldsPanel(name));
+  v.append(engineeringProjectCatalogPanel());
+  if(projectId===engineeringProjectKey)v.append(engineeringTechnicalDossier(office));
+  v.append(engineeringProjectFieldsPanel(name,projectId));
   if(!office){
-    v.append(engineeringMissionsPanel(),engineeringValidationPanel(),engineeringProjectEvaluation());
+    v.append(engineeringMissionsPanel(projectId),engineeringValidationPanel(projectId));
+    if(projectId===engineeringProjectKey)v.append(engineeringProjectEvaluation());
     v.insertAdjacentHTML('beforeend',engineeringExamSummary());
   }
 }
