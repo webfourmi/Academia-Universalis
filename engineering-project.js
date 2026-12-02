@@ -71,27 +71,32 @@ function validEngineeringProjects(value) {
   const validMap=(map,test)=>map===undefined||Boolean(map&&typeof map==='object'&&!Array.isArray(map)
     &&Object.entries(map).every(([key,entry])=>test(key,entry)));
   const validText=text=>typeof text==='string'&&text.length<=engineeringFieldLimit;
-  return validMap(value,(id,record)=>id===engineeringProjectKey&&record&&typeof record==='object'&&!Array.isArray(record)
+  return validMap(value,(id,record)=>{
+    const def=engineeringProjectDefinition(id);
+    return Boolean(def&&record&&typeof record==='object'&&!Array.isArray(record)
     &&Object.keys(record).every(key=>['fields','missions','proofs','grades','trials'].includes(key))
-    &&validMap(record.fields,(key,text)=>engineeringProjectFields.some(([known])=>known===key)&&validText(text))
-    &&validMap(record.missions,(key,row)=>/^([1-9]|1[0-2])$/.test(key)&&row&&validText(row.evidence)&&typeof row.completed==='boolean'&&(!row.completed||Boolean(row.evidence.trim())))
-    &&validMap(record.proofs,(key,text)=>engineeringProofs.some(([known])=>known===key)&&validText(text))
-    &&validMap(record.trials,(key,modes)=>engineeringTrials.some(([id])=>id===key)
+    &&validMap(record.fields,(key,text)=>def.fields.some(([known])=>known===key)&&validText(text))
+    &&validMap(record.missions,(key,row)=>/^[1-9][0-9]*$/.test(key)&&Number(key)<=def.missions.length&&row&&validText(row.evidence)&&typeof row.completed==='boolean'&&(!row.completed||Boolean(row.evidence.trim())))
+    &&validMap(record.proofs,(key,text)=>def.proofs.some(([known])=>known===key)&&validText(text))
+    &&validMap(record.trials,(key,modes)=>def.trials.some(([known])=>known===key)
       &&validMap(modes,(mode,trial)=>['simulation','physical'].includes(mode)&&trial
         &&Object.hasOwn(engineeringTrialOutcomes,trial.outcome)
         &&validText(trial.criterion)&&validText(trial.evidence)
         &&(trial.outcome==='pending'||Boolean(trial.criterion.trim()&&trial.evidence.trim()))))
     &&validMap(record.grades,(key,grade)=>['initial','revised'].includes(key)&&grade&&typeof grade==='object'&&!Array.isArray(grade)
-      &&Object.keys(grade).length===engineeringProjectRubric.length
-      &&engineeringProjectRubric.every(([criterion,,max])=>Number.isFinite(grade[criterion])&&grade[criterion]>=0&&grade[criterion]<=max)));
+      &&Object.keys(grade).length===def.rubric.length
+      &&def.rubric.every(([criterion,,max])=>Number.isFinite(grade[criterion])&&grade[criterion]>=0&&grade[criterion]<=max)));
+  });
 }
 
-function engineeringProject() {
-  return S.engineeringProjects?.[engineeringProjectKey]||{};
+function engineeringProject(id=engineeringProjectKey) {
+  if(!engineeringProjectDefinition(id))return {};
+  return S.engineeringProjects?.[id]||{};
 }
 
-function saveEngineeringProject(update) {
-  const engineeringProjects={...S.engineeringProjects,[engineeringProjectKey]:{...engineeringProject(),...update}};
+function saveEngineeringProject(update,id=engineeringProjectKey) {
+  if(!engineeringProjectDefinition(id)||!update||typeof update!=='object'||Array.isArray(update))return false;
+  const engineeringProjects={...S.engineeringProjects,[id]:{...engineeringProject(id),...update}};
   return validEngineeringProjects(engineeringProjects)&&auditSave({engineeringProjects});
 }
 
