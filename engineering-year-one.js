@@ -1,4 +1,6 @@
 Object.assign(engineeringSources, {
+  combinedUncertainty:engineeringText('NIST','TN 1297, section 5 · Combined Standard Uncertainty','1994','https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty','Combinaison des composantes et covariances.'),
+  expandedUncertainty:engineeringText('NIST','TN 1297, section 6 · Expanded Uncertainty','1994','https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty','Facteur de couverture et conditions de validité.'),
   systems:engineeringOpenStax('precalculus-2e','9-1-systems-of-linear-equations-two-variables','Systems of Linear Equations: Two Variables','Substitution, élimination, compatibilité et unicité.'),
   complex:engineeringOpenStax('precalculus-2e','3-1-complex-numbers','Complex Numbers','Forme cartésienne, conjugaison et arithmétique.'),
   polar:engineeringOpenStax('precalculus-2e','8-5-polar-form-of-complex-numbers','Polar Form of Complex Numbers','Module, argument, produit et quotient en forme polaire.'),
@@ -135,7 +137,8 @@ addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('statistiques
   prerequisite:'Sommes et probabilités élémentaires.',
   sections:[
     ['Mesures descriptives','La moyenne x̄ est la somme divisée par n. L’écart type expérimental s vaut √[Σ(xᵢ−x̄)²/(n−1)] pour n≥2 [1]. Ils ont l’unité des mesures, tandis que la variance a l’unité au carré. La médiane résiste davantage à une valeur éloignée.'],
-    ['Incertitude de la moyenne','Pour des répétitions indépendantes dans les mêmes conditions, s/√n estime la composante d’incertitude de la moyenne [2]. Le biais est la différence avec une référence. Répéter une mesure biaisée peut resserrer sa dispersion moyenne sans améliorer sa justesse.'],
+    ['Incertitude de la moyenne','Pour des répétitions indépendantes dans les mêmes conditions, s/√n estime la composante d’incertitude de la moyenne [2]. Le biais estimé est la différence entre la moyenne et la référence ; une erreur individuelle compare une lecture à la référence, tandis qu’un résidu compare une observation à la prédiction du modèle. Répéter une mesure biaisée peut resserrer sa dispersion moyenne sans améliorer sa justesse.'],
+    ['Combiner et élargir les incertitudes','Le type A repose sur une analyse statistique ; le type B exploite notamment les certificats et spécifications. Pour des composantes indépendantes déjà exprimées dans la même unité, u_c=√(u_A²+u_B²) [4]. Avec u_A=0,30 mm et u_B=0,40 mm, u_c=0,50 mm. Pour k=2, U=1,00 mm [5]. Une couverture proche de 95 % suppose notamment une distribution approximativement normale et une estimation suffisamment fiable de u_c. Une corrélation impose de prendre en compte les covariances.'],
     ['Succès et échecs','Si n essais sont indépendants, de même probabilité p et à deux issues, la probabilité de k succès est C(n,k)pᵏ(1−p)ⁿ⁻ᵏ [3]. Avec p=0,9, trois succès ont une probabilité 0,9³=0,729. Le modèle repose sur p spécifié et ne fournit pas une garantie à partir d’une seule série.'],
     ['Protocole exploitable','Conserve les valeurs brutes, les conditions, la chronologie et les répétitions. Si la batterie se vide ou si les essais suivent une même panne, les hypothèses d’indépendance et de probabilité constante peuvent être fausses. Présente les essais par scénario plutôt que de tout moyenner.']
   ],
@@ -146,7 +149,7 @@ addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('statistiques
   seminar:'Interprète dix arrêts réussis dans dix essais réalisés sur un même sol.',
   seminarAnswer:'Le taux observé est 100 % dans ces conditions. Un échantillon fini ne prouve pas une probabilité de succès égale à 1. Renouveler les conditions selon le cahier des charges et documenter les dépendances éventuelles.',
   glossary:[['Biais observé','Écart entre une moyenne mesurée et une valeur de référence.'],['Écart type','Mesure de dispersion des observations autour de leur moyenne.'],['Bernoulli','Essai à deux résultats avec probabilité p du succès.']],
-  sources:['statistics','typeA','binomial'],lab:'incertitudes',
+  sources:['statistics','typeA','binomial','combinedUncertainty','expandedUncertainty'],lab:'incertitudes',
   practice:[['Au moins un échec','Sous p=0,95 et indépendance, calcule la probabilité d’au moins un échec sur cinq essais.', 'Prendre le complément de cinq succès : 1−0,95⁵≈0,226, soit 22,6 %. Cela suppose le même p à chaque essai.']],
   recall:['Quelle différence entre s et s/√n ?','s résume les écarts des observations ; s/√n estime la dispersion de la moyenne dans un modèle de répétitions indépendantes.']
 }));
