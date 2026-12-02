@@ -209,7 +209,7 @@ const civilisations = [
     ],
     [
       "Sapiens au Levant",
-      "Une étude de 2018 propose 177–194 milliers d'années pour le maxillaire Misliya-1. Sharp et Paces contestent l'interprétation de certaines mesures uranium-thorium. Une date de présence ne suffit pas à démontrer une filiation avec les populations actuelles. [4, 5] Placez la plage 177–194 ka sur une droite des âges : 194 ka représente la borne la plus ancienne. Comparez ensuite avec une seconde plage, dans la même unité, avant de parler d’antériorité. La discussion sur Misliya porte aussi sur les matériaux et événements datés. La chronologie et l’identification du fossile doivent donc être examinées ensemble, avec leurs incertitudes respectives. [4, 5]"
+      "Une étude de 2018 propose 177–194 milliers d'années pour le maxillaire Misliya-1. Sharp et Paces contestent l'interprétation de certaines mesures uranium-thorium. Leur réanalyse concerne les croûtes calcitiques : ils proposent un âge minimal de 60–70 ka, ce qui ne constitue pas une datation du décès de l’individu. Dans leur réponse de 2018, Hershkovitz et ses collègues maintiennent une estimation proche de 185 ka en s’appuyant notamment sur les silex chauffés et les autres éléments du dossier. [9] Le débat porte sur le poids des différentes preuves, pas seulement sur deux nombres opposés. Une date de présence ne suffit pas à démontrer une filiation avec les populations actuelles. [4, 5] Placez la plage 177–194 ka sur une droite des âges : 194 ka représente la borne la plus ancienne. Comparez ensuite avec une seconde plage, dans la même unité, avant de parler d’antériorité. La discussion sur Misliya porte aussi sur les matériaux et événements datés. La chronologie et l’identification du fossile doivent donc être examinées ensemble, avec leurs incertitudes respectives. [4, 5]"
     ],
     [
       "Sahul",
@@ -341,7 +341,8 @@ const civilisations = [
       "https://doi.org/10.5066/P9E36U4B",
       "Données CC0 ; consultation 27/11/2026",
       "anglais"
-    ]
+    ],
+    ["Hershkovitz et al.", "Response to Comment on The earliest modern humans outside Africa", "2018", "https://openresearch-repository.anu.edu.au/items/268d20bb-998e-45e7-8e46-16661e113ddd", "Réponse scientifique ; résumé ANU consulté le 02/12/2026, texte intégral restreint dans ce dépôt", "anglais"]
   ],
   "overview": "<p><strong>Introduction.</strong> Des outils en Géorgie, une mâchoire au Levant, des sédiments dans le Sahul et des empreintes au Nouveau-Mexique offrent quatre façons d’attester une présence. Comment comparer des traces aussi différentes pour discuter d’une dispersion ? Pour chaque site, relevez le matériau daté, l’événement auquel il est relié et la portée de la conclusion.</p><p><strong>Passerelle facultative et approfondissement :</strong> Géographie : comparer les preuves de présence et les itinéraires hypothétiques.</p>"
 },
