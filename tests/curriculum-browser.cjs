@@ -323,8 +323,13 @@ async function verifyNarrowKeyboard(browser) {
     assert.equal(await heading.evaluate(node=>document.activeElement===node),true);
     await page.keyboard.press('Tab');
     const search=page.getByRole('searchbox',{name:'Rechercher un espace'});
+    const directory=page.locator('#view');
+    assert.match(await directory.ariaSnapshot(),/searchbox "Rechercher un espace"/);
     assert.equal(await search.evaluate(node=>document.activeElement===node),true);
     await search.fill('hangar');
+    const filteredTree=await directory.ariaSnapshot();
+    assert.match(filteredTree,/status: 1 espace/);
+    assert.doesNotMatch(filteredTree,/Bureau d’études/);
     await page.keyboard.press('Tab');
     const hangar=page.getByRole('button',{name:'Hangar robotique',exact:true});
     assert.equal(await hangar.evaluate(node=>document.activeElement===node),true);
@@ -334,6 +339,10 @@ async function verifyNarrowKeyboard(browser) {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
     await page.goBack();
     await heading.waitFor();
+    assert.equal(await search.inputValue(),'hangar');
+    assert.equal(await hangar.evaluate(node=>document.activeElement===node),true);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await search.evaluate(node=>document.activeElement===node),true);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
   }finally{await context.close();}
 }

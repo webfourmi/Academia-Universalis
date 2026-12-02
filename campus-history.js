@@ -15,7 +15,9 @@ function rememberCampusRoute(kind, fields = {}) {
   const previous = history.state?.academia;
   if (JSON.stringify(previous?.route) === JSON.stringify(route)) return;
   if (previous) {
-    history.replaceState({academia:{route:previous.route, scroll:scrollY}},'');
+    const search=previous.route?.kind==='tab'&&previous.route.tab===11&&v.querySelector('#campus-space-search');
+    const directory=search?{query:search.value,space:v.contains(document.activeElement)?document.activeElement.dataset.space:undefined}:previous.directory;
+    history.replaceState({academia:{route:previous.route,scroll:scrollY,directory}},'');
     history.pushState({academia:{route,scroll:0}},'');
   } else {
     history.replaceState({academia:{route,scroll:0}},'');
@@ -71,6 +73,13 @@ function restoreCampusRoute(entry) {
         if (assessment && route.kind==='assessment-result') showAssessmentResult(assessment,route.selections);
         break;
       }
+    }
+    if(route.kind==='tab'&&route.tab===11&&entry.directory){
+      const search=v.querySelector('#campus-space-search');
+      search.value=entry.directory.query;
+      search.dispatchEvent(new Event('input'));
+      const space=[...v.querySelectorAll('[data-space]')].find(button=>button.dataset.space===entry.directory.space&&!button.closest('[hidden]'));
+      space?.focus({preventScroll:true});
     }
     if(route.kind!=='tools')focusCampusContent(false);
     window.scrollTo({top:entry.scroll||0,behavior:'instant'});
