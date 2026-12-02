@@ -17,7 +17,7 @@ def build():
     if not (180<=L<=230 and 130<=W<=160 and 3<=T<=8 and 65<=R<=80 and 3<=D<=4 and 8<=P<=12 and 12<=S<=20 and 85<=C<=100):
         raise ValueError("Dimensions outside prototype design envelope")
     track, wheel_diameter, wheel_width = [float(p.get(k)) for k in ("B5","B6","B11")]
-    if not (160 <= track <= 190 and 50 <= wheel_diameter <= 85 and 15 <= wheel_width <= 35):
+    if not (160 <= track <= 190 and 50 <= wheel_diameter <= 85 and 14 <= wheel_width <= 35):
         raise ValueError("Enveloppe de roue hors domaine du prototype")
     if track + wheel_width > 220 or (track-wheel_width-W)/2 < 5:
         raise ValueError("Prévoir 5 mm de dégagement nominal par côté et respecter la largeur hors tout")

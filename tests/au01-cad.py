@@ -26,4 +26,15 @@ dimensions.set("B2", "138")
 doc.recompute()
 rebuild()
 assert isclose(doc.Plate.Shape.distToShape(doc.RoueGauche.Shape)[0], 6, abs_tol=1e-8)
-print("FreeCAD", ".".join(FreeCAD.Version()[:3]), "plateau valide, garde nominale 5 mm, variante à zéro rejetée")
+# La fiche 1420 cote 8 mm au bandage et 11 mm au moyeu.
+# L’enveloppe de 14 mm reste centrée sur le plan médian du bandage.
+dimensions.set("B2", "140")
+dimensions.set("B6", "60")
+dimensions.set("B11", "14")
+doc.recompute()
+rebuild()
+for wheel in (doc.RoueGauche.Shape, doc.RoueDroite.Shape):
+    assert not doc.Plate.Shape.common(wheel).Solids
+    assert isclose(doc.Plate.Shape.distToShape(wheel)[0], 13, abs_tol=1e-8)
+assert isclose(doc.RoueGauche.Shape.BoundBox.YMax-doc.RoueDroite.Shape.BoundBox.YMin, 194, abs_tol=1e-8)
+print("FreeCAD", ".".join(FreeCAD.Version()[:3]), "gardes nominales 5 et 13 mm, variante à zéro rejetée")

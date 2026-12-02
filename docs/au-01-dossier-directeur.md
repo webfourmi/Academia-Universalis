@@ -30,9 +30,11 @@ Prix catalogue américains des trois références candidates relevés directemen
 | Filament, supports, visserie | 1 ensemble | inconnu | À quantifier |
 Sous-total partiel 90,80 USD, hors taxes et livraison. Aucun total EUR établi. F11 (100 EUR hors outils, imprimante et livraison) non démontrée. Comparer variante économique et variante documentée avec devis TTC datés ; aucune hausse du budget sans accord. Les éléments inconnus ne valent pas zéro.
 
+Le [relevé européen](au-01-composants.md#relevé-européen-du-2-décembre-2026) établit un sous-total économique de 101,78 € pour les éléments chiffrés. La variante Pololu 5146 atteint au moins 133,88 € au même périmètre. F11 est en écart pour ces variantes neuves. Les prix de l’énergie auxiliaire, de la sécurité électrique et des fixations restent à consolider.
+
 ## Registre des blocages
-B1 : caractéristiques principales des trois références candidates et prix catalogue vérifiés. Sélectionner les supports, les roues, l’alimentation et les protections, puis vérifier les interfaces et le budget TTC.
-B2 : le plateau révisé à 140 mm laisse 5 mm de dégagement théorique par côté pour la voie de 180 mm et la largeur de roue de 30 mm. FreeCAD confirme la garde. Restent les roues et supports réels, la rigidité, les tolérances, les câbles et le montage à blanc.
+B1 : deux variantes chiffrées en partie, chacune au-dessus de F11. Inventorier le matériel réutilisable et terminer la vérification des supports, des références d’alimentation et de protection.
+B2 : le plateau révisé à 140 mm laisse 5 mm de dégagement théorique par côté pour la voie de 180 mm et la largeur de roue de 30 mm. FreeCAD confirme la garde. Avec le gabarit conservateur de 14 mm pour les roues Pololu 1420, la garde atteint 13 mm. Restent les roues et supports réels, la rigidité, les tolérances, les câbles et le montage à blanc.
 B3 : produire schéma KiCad et nomenclature électrique, vérifier reset, coupure et réalimentation.
 B4 : tests hôte exécutés et départ séparé du réarmement. L’adaptateur capteur, les encodeurs, la régulation, l’anti-rebond et la validation électrique du reset restent à développer et tester.
 B5 : coupon, montage à blanc, essais progressifs et réception F01–F12.
