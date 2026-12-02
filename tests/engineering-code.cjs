@@ -23,7 +23,12 @@ try{
     execFileSync(compiler,['-std='+standard,'-Wall','-Wextra','-Werror',source,'-o',binary],{stdio:'pipe'});
     execFileSync(binary,[],{stdio:'pipe'});
   }
+  const ranging=path.join(directory,'au01-ranging');
+  execFileSync('g++',['-std=c++11','-Wall','-Wextra','-Werror','-pedantic',
+    'docs/au01/test_ranging.cpp','-o',ranging],{stdio:'pipe'});
+  execFileSync(ranging,[],{stdio:'pipe'});
 }finally{
   fs.rmSync(directory,{recursive:true,force:true});
 }
 console.log('Exemples Python exécutés et exemples C/C++ compilés et exécutés sur ordinateur.');
+console.log('Diagnostic AU-01 : protocole I²C, fenêtres de mesure et transitions testés sur ordinateur.');

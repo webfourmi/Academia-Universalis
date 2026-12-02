@@ -1514,7 +1514,7 @@
 		)
 		(uuid "c1124108-e9b9-461e-89bb-80147f32fcc7")
 	)
-	(text "L’acquisition du capteur et la commande motrice restent inactives dans le sketch de diagnostic."
+	(text "Banc USB de diagnostic VL53L0X. Le sketch conserve les sorties moteur à LOW."
 		(exclude_from_sim no)
 		(at 27.94 154.94 0)
 		(effects
