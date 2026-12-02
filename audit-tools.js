@@ -3277,7 +3277,7 @@ function tutorPanel(course,lesson) {
     const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
     const resources=localTutorAnswers(lesson,select.value);
     const guidance=specialization?.[select.value];
-    if(guidance)resources.unshift(guidance.slice(0,2));
+    if(guidance)resources.unshift(guidance.slice(0,2),...engineeringTutorEvidence(lesson,select.value));
     for(const [q,a] of resources){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
     prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;

@@ -12,6 +12,7 @@ jobs:
           node-version: '22'
       - run: node tests/smoke.cjs
       - run: node tests/engineering.cjs
+      - run: node tests/engineering-code.cjs
   browser-checks:
     runs-on: ubuntu-24.04
     steps:

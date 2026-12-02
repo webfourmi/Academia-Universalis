@@ -23,6 +23,12 @@ async function verifyEngineering(page) {
     assert.equal(await page.getByText('Glossaire',{exact:true}).count(),1);
     assert.equal(await page.getByText('Barème et pistes de réponse',{exact:true}).count(),1);
   }
+  await page.evaluate(()=>spaceLesson('mathematiques-appliquees','equations-calibrage'));
+  const td=page.locator('#engineering-td-0');
+  await td.fill('Résidu de −2 mm.');
+  await page.locator('#engineering-td-0 + div + button').click();
+  assert.equal(await page.evaluate(()=>S.notes['mathematiques-appliquees:equations-calibrage:td:0']),'Résidu de −2 mm.');
+  assert.equal(await page.evaluate(()=>lessonForNote('mathematiques-appliquees:equations-calibrage:td:0').lesson.id),'equations-calibrage');
   await page.evaluate(()=>go(11));
   await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
   assert.equal(await page.locator('[data-engineering-lab]').count(),13);
@@ -44,6 +50,10 @@ async function verifyEngineering(page) {
   }
   await page.evaluate(()=>go(11));
   await page.getByRole('button',{name:'Bureau d’études',exact:true}).click();
+  const macro=page.waitForEvent('download');
+  await page.getByRole('link',{name:'Télécharger la macro FreeCAD du coupon'}).click();
+  assert.equal((await macro).suggestedFilename(),'au01-coupon.FCMacro');
+
   await page.getByLabel('Cahier des charges',{exact:true}).fill('Masse ≤ 1 kg, parcours sans contact.');
   await page.getByRole('button',{name:'Enregistrer le dossier',exact:true}).click();
   await page.getByText('Dossier enregistré.').waitFor();
@@ -58,6 +68,21 @@ async function verifyEngineering(page) {
   await mission.getByLabel('Preuve ou observation').fill('Pesée : 910 g avec batterie.');
   await mission.getByRole('button',{name:'Enregistrer la mission'}).click();
   await mission.getByText('Mission enregistrée.').waitFor();
+  const trials=page.locator('.engineering-validation');
+  await trials.getByText('Détection et freinage',{exact:true}).click();
+  const simulation=trials.locator('[data-engineering-trial="obstacle"][data-trial-mode="simulation"]');
+  const physical=trials.locator('[data-engineering-trial="obstacle"][data-trial-mode="physical"]');
+  await simulation.getByLabel('Conclusion').selectOption('conforme');
+  await simulation.getByRole('button').click();
+  assert.match(await simulation.getByRole('status').textContent(),/Renseigne le critère/);
+  await simulation.getByLabel('Critère et conditions d’essai').fill('Distance ≤ 120 mm en simulation.');
+  await simulation.getByLabel('Mesures, date et configuration').fill('Banc modèle 1, résultat 95 mm.');
+  await simulation.getByRole('button').click();
+  await simulation.getByText('Essai enregistré.').waitFor();
+  await physical.getByLabel('Critère et conditions d’essai').fill('Robot sur sol A, cible fixe.');
+  await physical.getByRole('button').click();
+  await physical.getByText('Essai enregistré.').waitFor();
+  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(engineeringProject().trials.obstacle).map(([mode,value])=>[mode,value.outcome]))),{simulation:'conforme',physical:'pending'});
   const proofs=page.locator('#engineering-proofs');
   await proofs.locator('[name=theory]').fill('Bilan statique corrigé.');
   await proofs.locator('[name=simulation]').fill('Banc différentiel, trajectoire simulée.');
@@ -84,6 +109,15 @@ async function verifyEngineering(page) {
   await firstExam.fill('Calcul du bilan.');
   await page.locator('#engineering-exam-0 + div + button').click();
   assert.equal(await page.evaluate(()=>S.notes[engineeringExamKey+':0']),'Calcul du bilan.');
+  await page.goBack();
+  for(const [id,title] of [['semestre1','Semestre 1'],['semestre2','Semestre 2']]){
+    await page.getByRole('button',{name:'Examen · '+title,exact:true}).click();
+    assert.equal(await page.getByText('Corrigé et barème',{exact:true}).count(),5);
+    assert.equal(await page.locator('[data-exam-reference]').count(),5);
+    const results=page.locator('.seminar-grades');
+    assert.equal(await results.getAttribute('data-seminar-grades'),'engineering:au-01:exam:'+id);
+    await page.goBack();
+  }
   await page.evaluate(()=>spaceLesson('informatique','tests'));
   const tutor=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
   await tutor.locator('summary').first().click();
@@ -160,6 +194,8 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>S.notes['physique:forces']),'Même note dans les deux modes');
     assert.equal(await page.evaluate(()=>engineeringProject().missions[1].evidence),'Pesée : 910 g avec batterie.');
     assert.equal(await page.evaluate(()=>engineeringGradeTotal(engineeringProject().grades.revised)),20);
+    assert.equal(await page.evaluate(()=>engineeringProject().trials.obstacle.simulation.evidence),'Banc modèle 1, résultat 95 mm.');
+    assert.equal(await page.evaluate(()=>S.notes['mathematiques-appliquees:equations-calibrage:td:0']),'Résidu de −2 mm.');
 
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await context.setOffline(true);

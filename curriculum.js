@@ -55,6 +55,7 @@ function showCurriculum(yearIndex) {
     <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
       <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>
+      ${yearIndex===0?`<p><button type="button" onclick="showEngineeringExam('semestre${index+1}')">Examen du semestre ${index+1}</button></p>`:''}
       ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
       <div class="grid">${groups.map(([name,topics,references = []],unitIndex)=>{
         const ready = references.filter(reference=>catalog.has(reference));

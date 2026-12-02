@@ -6,15 +6,23 @@ const os=require('node:os');
 const path=require('node:path');
 const {chromium,devices}=require('playwright');
 
-const base='b5475421d5ef51e0d8dd1a6b74554a18fe152fd9';
+const releaseBaselines=[
+  ['b5475421d5ef51e0d8dd1a6b74554a18fe152fd9','V0.54.0','academia-v0540'],
+  ['c7f09f7bba91c21a17f289ec393ec98beae548f0','V0.60.0','academia-v0600'],
+  ['6b62502a8cb9289f3d1be8a67470bd01693b62bd','V0.60.0','academia-v0600-r2']
+];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
 
-(async()=>{
+async function verifyUpgrade(base,version,oldCache){
   const current=process.cwd();
   const baseline=fs.mkdtempSync(path.join(os.tmpdir(),'academia-v054-'));
   const original={done:{'math-fondements-2':true},history:{'physique:forces':true},
     notes:{'physique:forces':'Note avant migration'},hours:6};
+  if(oldCache!=='academia-v0540'){
+    original.curriculum='mecatronique';
+    original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
+  }
   let directory=baseline, server, browser;
   try{
     const archive=execFileSync('git',['archive',base],{maxBuffer:40*1024*1024});
@@ -41,9 +49,9 @@ const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;cha
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto('http://127.0.0.1:'+server.address().port+'/');
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.54\.0/);
+    assert.ok((await page.locator('#pwa strong').textContent()).includes(version));
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
-    assert.ok(await page.evaluate(async()=> (await caches.keys()).includes('academia-v0540')));
+    assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
 
     directory=current;
     await page.locator('#campus-installation').click();
@@ -55,7 +63,7 @@ const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;cha
     await navigation;
     assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.0/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0600-r2']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0600-r3']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -67,14 +75,20 @@ const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;cha
 
     await context.setOffline(true);
     await page.reload();
-    await page.getByLabel('Mode d’étude').selectOption('mecatronique');
+    const mode=page.getByLabel('Mode d’étude');
+    if(await mode.inputValue()==='mecatronique')await page.evaluate(()=>go(12));
+    else await mode.selectOption('mecatronique');
     await page.getByRole('heading',{name:'Faculté des sciences de l’ingénieur'}).waitFor();
     assert.equal(await page.evaluate(()=>S.notes['physique:forces']),'Note avant migration');
     assert.deepEqual(errors,[]);
-    console.log('Mise à jour V0.54.0 → V0.60.0, manifeste, retrait de l’ancien cache et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.60.0, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));
     fs.rmSync(baseline,{recursive:true,force:true});
   }
+}
+
+(async()=>{
+  for(const baseline of releaseBaselines)await verifyUpgrade(...baseline);
 })().catch(error=>{console.error(error);process.exitCode=1;});

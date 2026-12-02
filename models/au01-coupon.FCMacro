@@ -1,0 +1,54 @@
+"""Coupon AU-01. Exécuter dans FreeCAD, puis enregistrer le document en FCStd."""
+import FreeCAD as App
+import Part
+
+document = App.newDocument("AU01Coupon")
+parameters = document.addObject("Spreadsheet::Sheet", "Dimensions")
+parameters.Label = "Dimensions du coupon (mm)"
+specifications = [
+    ("Longueur totale", "Longueur", 60),
+    ("Largeur totale", "Largeur", 28),
+    ("Épaisseur", "Epaisseur", 3),
+    ("Largeur nominale de la patte", "Patte", 10),
+    ("Profondeur commune des ouvertures", "Profondeur", 8),
+    ("Jeu A", "JeuA", 0.15),
+    ("Jeu B", "JeuB", 0.25),
+    ("Jeu C", "JeuC", 0.35),
+]
+for row, (title, alias, value) in enumerate(specifications, start=1):
+    parameters.set("A" + str(row), title)
+    parameters.set("B" + str(row), f"{value} mm")
+    parameters.setAlias("B" + str(row), alias)
+document.recompute()
+
+plate = document.addObject("Part::Box", "PlaqueBrute")
+plate.setExpression("Length", "Dimensions.Longueur")
+plate.setExpression("Width", "Dimensions.Largeur")
+plate.setExpression("Height", "Dimensions.Epaisseur")
+previous = plate
+
+for opening, fraction in zip(("A", "B", "C"), ("1/5", "1/2", "4/5")):
+    cavity = document.addObject("Part::Box", "Ouverture" + opening)
+    cavity.setExpression("Length", "Dimensions.Patte + Dimensions.Jeu" + opening)
+    cavity.setExpression("Width", "Dimensions.Profondeur")
+    cavity.setExpression("Height", "Dimensions.Epaisseur + 2 mm")
+    cavity.setExpression("Placement.Base.x", f"Dimensions.Longueur * ({fraction}) - Length / 2")
+    cavity.setExpression("Placement.Base.y", "(Dimensions.Largeur - Width) / 2")
+    cavity.Placement.Base = App.Vector(0, 0, -1)
+
+    next_cut = document.addObject("Part::Cut", "Decoupe" + opening)
+    next_cut.Base = previous
+    next_cut.Tool = cavity
+    next_cut.Refine = True
+    if App.GuiUp:
+        previous.ViewObject.Visibility = False
+        cavity.ViewObject.Visibility = False
+    previous = next_cut
+
+previous.Label = "Coupon AU-01"
+document.recompute()
+if App.GuiUp:
+    previous.ViewObject.Visibility = True
+    import FreeCADGui as Gui
+    Gui.activeDocument().activeView().viewTop()
+    Gui.activeDocument().activeView().fitAll()

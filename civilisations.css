@@ -529,7 +529,7 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 .engineering-lab dd{margin:0;font-variant-numeric:tabular-nums}
 .engineering-plot{display:block;width:min(100%,28rem);margin-inline:auto}
 .subject-heading .curriculum-badge::before{content:none}
-.engineering-mission{margin-block:.65rem}
+.engineering-mission,.engineering-trial{margin-block:.65rem}
 .engineering-field{display:block;margin-block:.6rem 1rem}
 .engineering-field small{display:block}
 .engineering-field textarea{display:block;margin-block-start:.25rem}

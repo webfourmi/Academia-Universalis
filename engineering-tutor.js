@@ -40,3 +40,16 @@ const engineeringTutor = {
     'Aide-moi à choisir le prochain essai sûr et réalisable, à consigner une observation utile et à mettre à jour le portefeuille de preuves.'
   ]
 };
+
+function engineeringTutorEvidence(lesson,role) {
+  if (role==='Correcteur' && lesson.practice?.length) {
+    return lesson.practice.map(([title,prompt,answer])=>['Correction du TD · '+title,prompt+' '+answer]);
+  }
+  if (role==='Examinateur' && lesson.practice?.length) {
+    return lesson.practice.map(([title,prompt])=>['Question de transfert · '+title,prompt]);
+  }
+  if (role==='Socrate' && lesson.revisionQuestions?.length) {
+    return lesson.revisionQuestions.map(({prompt,remediation})=>[prompt,'Repars de la section « '+remediation+' ». Identifie la grandeur ou l’hypothèse qui permet de poursuivre.']);
+  }
+  return [];
+}

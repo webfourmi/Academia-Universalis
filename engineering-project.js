@@ -7,15 +7,15 @@ const engineeringMissions = [
   ['Cahier des charges','Quantifie l’encombrement, la masse cible, l’autonomie et la condition d’arrêt. Décris le terrain et les personnes présentes.','Un tableau besoin → exigence → méthode → seuil.', 'methode:protocole-robotique'],
   ['Dimensionnement','Choisis les dimensions de roue, la voie et la vitesse maximale. Prédis la vitesse de rotation et estime la puissance.','Un calcul coté et ses hypothèses, avec marge.', 'robotique:mobile-differentiel'],
   ['Forces et frottements','Établis un bilan des efforts et une borne d’adhérence pour les roues motrices. Fournis un scénario défavorable.','Un schéma des forces et la plage de terrain prévue.', 'physique:forces'],
-  ['Modélisation du châssis','Construis une esquisse FreeCAD avec des paramètres d’interface séparés. Réserve l’accès à l’alimentation et le passage des câbles.','Le plan coté ou sa référence, et deux essais de dimensions.', 'conception-numerique:chassis'],
-  ['Fabrication du châssis','Prépare un coupon avec l’Ender-3 V3 Plus, vérifie l’échelle et les jeux, puis imprime le châssis si le coupon est conforme.','Profil du trancheur, orientation, cotes du coupon et anomalies.', 'materiaux:polymeres-structure'],
-  ['Choix des moteurs','Vérifie régime après réduction, couple utile et courant au démarrage sous la tension disponible.','Une comparaison chiffrée des options accessibles.', 'genie-mecanique:transmissions'],
+  ['Modélisation du châssis','Construis une esquisse FreeCAD avec des paramètres d’interface séparés. Réserve l’accès à l’alimentation et le passage des câbles.','Le plan coté ou sa référence, et deux essais de dimensions.', 'conception-numerique:cao-cotation'],
+  ['Fabrication du châssis','Prépare un coupon avec l’Ender-3 V3 Plus, vérifie l’échelle et les jeux, puis imprime le châssis si le coupon est conforme.','Profil du trancheur, orientation, cotes du coupon et anomalies.', 'conception-numerique:fabrication-coupon'],
+  ['Choix des moteurs','Vérifie régime après réduction, couple utile et courant au démarrage sous la tension disponible.','Une comparaison chiffrée des options accessibles.', 'genie-mecanique:moteurs-et-point-de-service'],
   ['Circuit électrique','Dessine l’alimentation basse tension, la coupure, le pilote et le retour commun lorsque nécessaire. Vérifie la documentation avant le montage.','Schéma avec tensions, courants et limites. Relevés de continuité et polarité hors mouvement.', 'electronique:commande-et-protection'],
-  ['Programmation du microcontrôleur','Teste la boucle lecture, validité, décision, commande et journal. Pour le premier essai, remplace la commande des moteurs par un message série.','Code commenté, référence de version et tests de branchement.', 'informatique:embarque'],
+  ['Programmation du microcontrôleur','Teste la boucle lecture, validité, décision, commande et journal. Pour le premier essai, remplace la commande des moteurs par un message série.','Code commenté, référence de version et tests de branchement.', 'informatique:cpp-boucle-embarquee'],
   ['Installation et étalonnage des capteurs','Aligne le capteur et compare plusieurs lectures à des distances de référence. Identifie les cibles et éclairages difficiles.','Tableau des lectures, unité, correction du biais éventuel et dispersion.', 'methode:protocole-robotique'],
   ['Programmation des déplacements','Simule ligne droite, rotation sur place et arc. Vérifie les signes gauche et droite avant un essai roues levées.','Prévisions, code et comparaison avec mesures indépendantes au sol.', 'robotique:mobile-differentiel'],
   ['Évitement des obstacles','Teste une lecture normale, une lecture périmée et un obstacle proche. Arrête sur lecture invalide. Vérifie le seuil d’arrêt en zone dégagée.','Seuil calculé, cas limites et relevés de freinage.', 'robotique:capteurs-obstacles'],
-  ['Tests et documentation','Rejoue le plan de validation. Classe les anomalies et justifie chaque écart. Rassemble des preuves de calcul, simulation et essai réel.','Résultats liés aux exigences et portfolio final.', 'methode:synthese-documentee']
+  ['Tests et documentation','Rejoue le plan de validation. Classe les anomalies et justifie chaque écart. Rassemble des preuves de calcul, simulation et essai réel.','Résultats liés aux exigences et portfolio final.', 'methode:validation-experimentale']
 ];
 const engineeringProjectFields = [
   ['requirements','Cahier des charges'],['drawings','Plans et fichiers de conception'],
@@ -23,6 +23,15 @@ const engineeringProjectFields = [
   ['code','Code source ou référence de version'],['journal','Journal expérimental'],
   ['results','Résultats et mesures'],['issues','Anomalies et remédiation'],['portfolio','Portfolio et liens vers les preuves']
 ];
+const engineeringTrials = [
+  ['gabarit','Gabarit du châssis','Cotes, masse et dégagement des roues. Indique les instruments et une marge par cote.'],
+  ['demarrage','Mise sous tension et arrêt','Roues levées, délai de coupure et comportement à réception d’une lecture invalide.'],
+  ['ligne-droite','Trajectoire rectiligne','Distance commandée, distance mesurée, écart latéral et conditions du sol.'],
+  ['obstacle','Détection et freinage','Type de cible, vitesse initiale, délai et distance maximale jusqu’à immobilité.'],
+  ['endurance','Autonomie sur un scénario','Profil de charge, tension relevée, durée utilisable, éventuelles chutes ou anomalies.']
+];
+const engineeringTrialOutcomes = {pending:'À faire',conforme:'Conforme au critère',ecart:'Écart à examiner'};
+
 const engineeringProjectRubric = [
   ['science','Compréhension scientifique',4],['design','Conception et dimensionnement',4],
   ['program','Programmation et intégration',3],['build','Réalisation technique',3],
@@ -40,10 +49,15 @@ function validEngineeringProjects(value) {
     &&Object.entries(map).every(([key,entry])=>test(key,entry)));
   const validText=text=>typeof text==='string'&&text.length<=engineeringFieldLimit;
   return validMap(value,(id,record)=>id===engineeringProjectKey&&record&&typeof record==='object'&&!Array.isArray(record)
-    &&Object.keys(record).every(key=>['fields','missions','proofs','grades'].includes(key))
+    &&Object.keys(record).every(key=>['fields','missions','proofs','grades','trials'].includes(key))
     &&validMap(record.fields,(key,text)=>engineeringProjectFields.some(([known])=>known===key)&&validText(text))
     &&validMap(record.missions,(key,row)=>/^([1-9]|1[0-2])$/.test(key)&&row&&validText(row.evidence)&&typeof row.completed==='boolean'&&(!row.completed||Boolean(row.evidence.trim())))
     &&validMap(record.proofs,(key,text)=>engineeringProofs.some(([known])=>known===key)&&validText(text))
+    &&validMap(record.trials,(key,modes)=>engineeringTrials.some(([id])=>id===key)
+      &&validMap(modes,(mode,trial)=>['simulation','physical'].includes(mode)&&trial
+        &&Object.hasOwn(engineeringTrialOutcomes,trial.outcome)
+        &&validText(trial.criterion)&&validText(trial.evidence)
+        &&(trial.outcome==='pending'||Boolean(trial.criterion.trim()&&trial.evidence.trim()))))
     &&validMap(record.grades,(key,grade)=>['initial','revised'].includes(key)&&grade&&typeof grade==='object'&&!Array.isArray(grade)
       &&Object.keys(grade).length===engineeringProjectRubric.length
       &&engineeringProjectRubric.every(([criterion,,max])=>Number.isFinite(grade[criterion])&&grade[criterion]>=0&&grade[criterion]<=max)));
@@ -123,6 +137,41 @@ function engineeringMissionsPanel() {
   return panel;
 }
 
+function engineeringValidationPanel() {
+  const panel=document.createElement('section');
+  panel.className='card engineering-validation';
+  const recorded=engineeringProject().trials||{};
+  panel.innerHTML=`<h3>Plan de validation AU-01</h3>
+    <p>Fixe le seuil et les conditions avant l’essai. Consigne la configuration, les résultats et le lien vers les preuves. Les résultats d’un modèle et ceux du robot sont des traces distinctes.</p>
+    ${engineeringTrials.map(([id,label,description])=>`<details class="engineering-trial">
+      <summary>${e(label)}</summary><p>${e(description)}</p>
+      ${[['simulation','Simulation'],['physical','Robot ou pièce physique']].map(([mode,modeLabel])=>{
+        const prior=recorded[id]?.[mode];
+        return `<form data-engineering-trial="${id}" data-trial-mode="${mode}">
+          <fieldset><legend>${modeLabel}</legend>
+            <label class="engineering-field">Critère et conditions d’essai<textarea name="criterion" maxlength="${engineeringFieldLimit}" rows="3">${e(prior?.criterion)}</textarea></label>
+            <label class="engineering-field">Mesures, date et configuration<textarea name="evidence" maxlength="${engineeringFieldLimit}" rows="3">${e(prior?.evidence)}</textarea></label>
+            <p><label>Conclusion <select name="outcome">${Object.entries(engineeringTrialOutcomes).map(([outcome,text])=>
+              `<option value="${outcome}" ${prior?.outcome===outcome?'selected':''}>${text}</option>`).join('')}</select></label></p>
+            <button>Enregistrer l’essai</button><p role="status"></p></fieldset>
+        </form>`;
+      }).join('')}</details>`).join('')}`;
+  panel.querySelectorAll('form').forEach(form=>form.onsubmit=event=>{
+    event.preventDefault();
+    const {engineeringTrial:id,trialMode:mode}=form.dataset;
+    const trial=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
+    const status=form.querySelector('[role=status]');
+    if (trial.outcome!=='pending'&&(!trial.criterion||!trial.evidence)) {
+      status.textContent='Renseigne le critère et un résultat observable avant de conclure.';
+      return;
+    }
+    const before=engineeringProject().trials;
+    const trials={...before,[id]:{...before?.[id],[mode]:trial}};
+    engineeringProjectStatus(form,'Essai enregistré.',saveEngineeringProject({trials}));
+  });
+  return panel;
+}
+
 function engineeringProjectEvaluation() {
   const panel=document.createElement('section'), record=engineeringProject();
   panel.className='card';
@@ -169,9 +218,13 @@ function showEngineeringWorkspace(name) {
       <p><a href="${e(engineeringSources.drive[3])}" target="_blank" rel="noopener">Documentation d’un pilote de moteur</a> · <a href="${e(engineeringSources.printer[3])}" target="_blank" rel="noopener">Documentation Creality</a></p>
     </details><p><button type="button" id="engineering-other-space">${e(other)}</button> <button type="button" onclick="showSpace('Banc d’essai')">Banc d’essai</button></p>`;
   v.querySelector('#engineering-other-space').onclick=()=>showSpace(other);
+  if(office)v.insertAdjacentHTML('beforeend',`<section class="card"><h3>Coupon paramétrique AU-01</h3>
+    <p>Trois ouvertures de 10,15 mm, 10,25 mm et 10,35 mm pour comparer les jeux avec une patte de 10 mm. Dans FreeCAD, crée ou ouvre la macro, exécute-la puis enregistre le document en FCStd. Les cellules de la feuille Dimensions pilotent le modèle.</p>
+    <p><a href="models/au01-coupon.FCMacro" download>Télécharger la macro FreeCAD du coupon</a></p>
+    <p>Vérifie le profil choisi dans le trancheur et mesure le coupon refroidi avant de reporter les jeux au châssis.</p></section>`);
   v.append(engineeringProjectFieldsPanel(name));
   if(!office){
-    v.append(engineeringMissionsPanel(),engineeringProjectEvaluation());
+    v.append(engineeringMissionsPanel(),engineeringValidationPanel(),engineeringProjectEvaluation());
     v.insertAdjacentHTML('beforeend',engineeringExamSummary());
   }
 }
