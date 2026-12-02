@@ -198,3 +198,60 @@ function historyCycleEvidence(lesson) {
   }
   return '';
 }
+
+const historyCycleReviews = {
+  'evolution-humaine': [
+    ['mosaïque','recall','Mémorisation','Définissez l’évolution en mosaïque en une phrase.','Des caractères différents peuvent changer à des rythmes et à des moments différents.','Glossaire'],
+    ['échantillon','application','Application','Dans un autre site, une chauffe est datée à 180 ± 20 ka et une dent à 214 ± 10 ka. Les plages se croisent-elles ?','[160, 200] et [204, 224] ka ne se croisent pas. Il reste à examiner les incertitudes, les modèles et le contexte avant d’en tirer une conclusion.','Jebel Irhoud : datation'],
+    ['ancestral','transfer','Transfert','Une empreinte récente ressemble à celle d’un taxon plus ancien. Quelle preuve vous manquerait pour proposer une filiation directe ?','Il faudrait une attribution et des liens de population mieux étayés, par exemple par une série de caractères et des contextes intermédiaires. La ressemblance peut avoir plusieurs causes.','Les preuves']
+  ],
+  'migrations-humaines': [
+    ['route','understanding','Compréhension','Pourquoi quatre points datés sur une carte ne déterminent-ils pas une route de dispersion ?','Chaque point renseigne une présence locale. Une route exige des occupations intermédiaires reliées chronologiquement et une confrontation avec des routes concurrentes.','Une histoire de populations'],
+    ['croûte','analysis','Analyse documentaire','Comparez une croûte déposée sur une dent et un silex chauffé du même niveau. Quel lien avec la dent doit être établi pour chacune ?','La croûte donne une borne minimale si elle s’est formée sur la dent. Le silex date une chauffe. Sa relation avec la dent exige un contexte d’association établi.','Sapiens au Levant'],
+    ['convergence','argumentation','Argumentation','Un lecteur écarte White Sands à cause des graines aquatiques. Donnez une objection documentée et une limite.','Le pollen terrestre et la luminescence des sédiments testent la chronologie par d’autres biais. Même une présence locale bien datée ne révèle pas l’itinéraire.','Amériques']
+  ],
+  mobilites: [
+    ['échelles','recall','Mémorisation','Définissez les mobilités résidentielle et logistique.','La première déplace le lieu de vie. La seconde organise des sorties depuis une base de résidence.','Deux échelles de mobilité'],
+    ['saison','analysis','Analyse documentaire','Des dents indiquent deux saisons et proviennent d’un dépôt mélangé. Qu’est-ce qui a été réellement mesuré et qu’est-ce qui reste ouvert ?','La dent renseigne un indice de saison de mort. Le moment du dépôt, l’association entre les dents et la résidence continue restent à discuter.','Étude originale : Hayonim'],
+    ['transport','transfer','Transfert','Dans un site côtier, des coquilles d’hiver sont déposées auprès d’un foyer daté d’été. Proposez deux explications à tester.','Un transport ou stockage pourrait dissocier collecte et dépôt. Un remaniement pourrait joindre des restes de deux épisodes. Vérifier la formation et la fermeture du niveau.','Calendriers et stockage']
+  ],
+  neolithiques: [
+    ['culture','understanding','Compréhension','Pourquoi une structure de culture ne date-t-elle pas forcément une domestication ?','La structure atteste une intervention sur le milieu selon son interprétation. La domestication exige de documenter une transformation héréditaire de la population exploitée.','Quatre concepts'],
+    ['dénominateur','application','Application','Dans un lot fictif, 18 épillets sur 60 présentent le caractère recherché, puis 28 sur 70. Comparez les fréquences.','18/60 = 30 %, 28/70 = 40 %. Plus 10 points, soit un tiers de hausse relative. La comparaison suppose des modalités de prélèvement comparables.','Chine : Tianluoshan'],
+    ['seuil','argumentation','Argumentation','Défendez un seuil d’agriculture avec deux arguments tirés de Kuk, et indiquez une interprétation concurrente.','Les buttes et leur contexte appuient un seuil fondé sur l’aménagement de la production. Une définition plus large peut retenir les pratiques de la marge du marais. Il faut nommer le seuil et ses limites.','Afrique occidentale et Nouvelle-Guinée']
+  ],
+  'villages-neolithiques': [
+    ['tell','recall','Mémorisation','Définissez un tell et nommez la grandeur que sa superficie cumulée ne donne pas directement.','Un tell est une accumulation de dépôts d’occupation. Sa surface ne donne pas la surface habitée simultanément à une phase.','Glossaire'],
+    ['parenté','analysis','Analyse documentaire','Deux inhumations sous une même maison sont génétiquement proches. Classez parenté, résidence et pouvoir selon la présomption que le corpus autorise.','La parenté des deux individus est appuyée. Une résidence commune reste une hypothèse. La relation d’autorité n’est pas inférée par ces seules traces.','Maison et société'],
+    ['population','application','Application','Dans un site fictif, 18 maisons contemporaines sont estimées, avec 3 à 5 habitants chacune. Calculez la plage et nommez sa dépendance.','54–90 habitants si les maisons étaient habitées en même temps et les tailles de groupes retenues sont plausibles. La densité d’un tell cumulé n’apporte pas ces hypothèses.','Çatalhöyük']
+  ],
+  'methodes-archeologiques': [
+    ['calibration','understanding','Compréhension','Pourquoi une mesure radiocarbone peut-elle donner plusieurs plages calendaires ?','La courbe de calibration comporte des fluctuations. Des dates différentes peuvent avoir des mesures conventionnelles compatibles, en tenant compte des incertitudes.','Lire une date'],
+    ['intrusion','argumentation','Argumentation','Un collègue date un sol à partir d’une graine découverte dans un terrier. Opposez-lui une objection et proposez un contrôle précis.','La graine peut s’être introduite après la formation du sol. Relever les limites du terrier puis chercher un échantillon à vie courte, en place dans une unité scellée.','Taphonomie'],
+    ['branches','transfer','Transfert','Deux fosses coupent le même dépôt. Une monnaie du comblement de la première est retrouvée dans la seconde. Quelle nouvelle observation vous permettrait d’ordonner les fosses ?','Observer que la seconde fosse recoupe le premier comblement ordonnerait les événements. Des objets de même date peuvent circuler ou être redéposés et ne suffisent pas à les ordonner.','Stratigraphie']
+  ]
+};
+
+function historySupplementaryQuestions(course,lesson) {
+  if (course.key!=='histoire') return [];
+  return (historyCycleReviews[lesson.id]||[]).map(([id,difficulty,label,prompt,answer,section])=>({
+    id:'v062-'+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
+    notionIds:[section],remediation:'Reprendre « '+section+' », puis refaire la tâche en distinguant trace, interprétation et limite.'
+  }));
+}
+
+function historyTutorEvidence(course,lesson,role) {
+  const work=historyDirectedWork(course,lesson);
+  if (!work) return [];
+  const evidence={
+    Professeur: ['Expliciter la méthode',lesson.goal+' Commencez par identifier le matériau ou la trace du corpus A.'],
+    Socrate: ['Chercher l’indice manquant','Quelle autre cause pourrait expliquer le premier document ? Quel indice la distinguerait de votre interprétation ?'],
+    Examinateur: ['Travailler sur une variante',work.revised],
+    'Directeur de mémoire': ['Formuler une question vérifiable','Définissez le site, la période, le matériau et la limite de la comparaison. Formulez ensuite une question dont une observation pourrait changer la réponse.'],
+    Correcteur: ['Contrôler le barème et une erreur fréquente',work.rubric.map(([criterion,points])=>criterion+' '+points+' points.').join(' ')+' '+work.errors],
+    Chercheur: ['Contrôler la provenance',work.corpusLabel+' Séparez publication originale, résumé et donnée fictive. Notez le passage que vous avez réellement consulté.'],
+    Contradicteur: ['Mettre une conclusion à l’épreuve',work.errors+' Formulez une objection en citant le document qui la motive.'],
+    Mentor: ['Organiser une reprise','Planifiez '+work.minutes+' minutes pour un premier travail. Comparez ensuite aux critères, choisissez un point à reprendre et conservez les deux productions.']
+  };
+  return evidence[role]?[evidence[role]]:[];
+}

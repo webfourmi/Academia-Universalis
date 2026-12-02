@@ -16,3 +16,7 @@ Syntaxe, smoke, refonte-smoke et engineering réussis. Le double de test du cata
 ## Phase 4 · Atlas et figures pédagogiques
 
 Smoke et refonte-smoke réussis. Échelles des axes et données de bornes revues. Ajouts SVG et limites de provenance enregistrés. La vérification visuelle sur les deux tailles d’écran est programmée en phase 9.
+
+## Phase 5 · Révisions et tutorat
+
+Adaptive et smoke réussis. Comparaison des banques avant et après ajout : 18 nouveaux items, six compétences distinctes, clés anciennes retrouvées. Les huit rôles disposent chacun d’une activité d’histoire pour les six leçons.
