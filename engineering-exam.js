@@ -81,11 +81,13 @@ function showEngineeringExam(id='synthese') {
   if (!Object.hasOwn(engineeringExams,id)) return;
   const {title,minutes,items}=engineeringExams[id];
   const storage=engineeringExamStorage(id);
+  const diagnostic=engineeringAssessments().find(entry=>entry.key==='mecatronique-bilan-'+id);
   rememberCampusRoute('engineering-exam',{id});
   v.innerHTML=`<button type="button" onclick="showSpace('Hangar robotique')">Retour au hangar</button>
     <h2>${curriculumBadge()}Examen universitaire · ${e(title)}</h2>
     <p>${minutes} min conseillées · 20 points · Calculatrice et formulaire permis. Indique les hypothèses, les unités et au moins un contrôle par exercice.</p>
     <p>Rédige tes réponses avant de consulter les corrigés. Les preuves pratiques du robot sont consignées dans le hangar.</p>
+    ${diagnostic?`<p><button type="button" id="engineering-diagnostic">${e(diagnostic.title)}</button></p>`:''}
     ${items.map(([name,prompt,answer,rubric,reference],index)=>`<section class="card"><h3>${e(name)} · 4 points</h3><p>${e(prompt)}</p>
       <label for="engineering-exam-${index}">Ma réponse</label><textarea id="engineering-exam-${index}" maxlength="16000">${e(S.notes[storage+':'+index])}</textarea>
       <details><summary>Corrigé et barème</summary><p>${e(answer)}</p><p>${e(rubric)}</p>
@@ -95,6 +97,7 @@ function showEngineeringExam(id='synthese') {
   items.forEach((_,index)=>installSavedAnswer(v.querySelector('#engineering-exam-'+index),storage+':'+index));
   v.querySelectorAll('[data-exam-reference]').forEach(button=>button.onclick=()=>curriculumLesson(button.dataset.examReference)?.open());
   bindSeminarGrades(v);
+  if(diagnostic)v.querySelector('#engineering-diagnostic').onclick=()=>showAssessment(diagnostic);
 }
 
 function engineeringExamSummary() {

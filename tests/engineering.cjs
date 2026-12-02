@@ -89,3 +89,6 @@ assert.equal(evaluate(`(()=>{
         .every(slot=>slot.kind!=='pratique'&&slot.kind!=='projet');
   }finally{S=before;}
 })()`),true);
+
+assert.equal(evaluate('engineeringAssessments().every(assessment=>assessment.items.length===6&&assessment.items.every(({lesson,quiz})=>lesson&&quiz[1][quiz[2]]&&quiz[3]))'),true);
+assert.equal(evaluate('new Set(assessmentOptions().map(assessment=>assessment.key)).size===assessmentOptions().length'),true);

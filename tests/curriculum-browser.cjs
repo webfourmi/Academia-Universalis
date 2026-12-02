@@ -131,7 +131,31 @@ async function verifyEngineering(page) {
     assert.equal(await page.locator('[data-exam-reference]').count(),5);
     const results=page.locator('.seminar-grades');
     assert.equal(await results.getAttribute('data-seminar-grades'),'engineering:au-01:exam:'+id);
+    await page.locator('#engineering-diagnostic').click();
+    const correct=await page.evaluate(id=>engineeringAssessments().find(entry=>entry.key.endsWith(id)).items.map(item=>item.quiz[2]),id);
+    async function answer(firstOffset){
+      for(let index=0;index<correct.length;index++){
+        const value=(correct[index]+(index===0?firstOffset:0))%3;
+        await page.locator(`[name="question-${index}"][value="${value}"]`).check();
+      }
+      await page.getByRole('button',{name:'Corriger mon bilan'}).click();
+      await page.getByRole('heading',{name:'Résultat · Bilan de maîtrise · '+title}).waitFor();
+    }
+    await answer(1);
+    assert.match(await page.locator('#assessment-title, h2 + [role=status]').textContent(),/5 sur 6/);
+    const review=await page.evaluate(id=>{
+      const {course,lesson}=engineeringAssessments().find(entry=>entry.key.endsWith(id)).items[0];
+      return S.reviews[lessonProgressKey(course.key,lesson.id)];
+    },id);
+    assert.equal(review.correct,false);
+    await page.locator('[data-assessment-item="0"]').click();
+    await page.locator('#history-notes').waitFor();
     await page.goBack();
+    await page.getByRole('button',{name:'Refaire le bilan'}).click();
+    await answer(0);
+    assert.deepEqual(await page.evaluate(id=>S.assessments['mecatronique-bilan-'+id],id),{last:6,best:6,total:6});
+    assert.equal(await page.evaluate(()=>S.engineeringMastery),undefined);
+    await page.evaluate(()=>showSpace('Hangar robotique'));
   }
   await page.evaluate(()=>spaceLesson('informatique','tests'));
   const tutor=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
@@ -156,6 +180,7 @@ async function verifyPortfolio(page,selector) {
   assert.equal(data.engineeringProjects['au-01'].trials.obstacle.physical.outcome,'pending');
   assert.equal(data.labs.find(lab=>lab.id==='circuits').reports[0].observations,'La simulation donne 20 mA.');
   assert.ok(data.seminars.some(seminar=>seminar.grades.revised===16));
+  assert.ok(data.assessments.some(row=>row.title==='Bilan de maîtrise · Semestre 2'&&row.best===6));
   await selector.selectOption('libre');
   await page.evaluate(()=>go(6));
   await page.getByRole('button',{name:'Mon portfolio'}).click();
@@ -236,6 +261,7 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>S.notes['mathematiques-appliquees:equations-calibrage:td:0']),'Résidu de −2 mm.');
 
     assert.equal(await page.evaluate(()=>S.engineeringLabReports.circuits[0].observations),'La simulation donne 20 mA.');
+    assert.equal(await page.evaluate(()=>S.assessments['mecatronique-bilan-semestre2'].best),6);
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await context.setOffline(true);
     await page.reload();
