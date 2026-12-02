@@ -207,6 +207,34 @@ function engineeringProjectEvaluation() {
   return panel;
 }
 
+function engineeringTechnicalDossier(office) {
+  const docs=office?[
+    ['Dossier directeur et blocages','au-01-dossier-directeur.md'],
+    ['Cahier des charges F01–F12','au-01-cahier-des-charges.md'],
+    ['Architecture','au-01-architecture.md'],
+    ['Composants et budget provisoire','au-01-composants.md'],
+    ['Plateau CAO','au-01-chassis.md'],
+    ['Macro FreeCAD du plateau','au-01-chassis.FCMacro'],
+    ['Architecture électrique','au-01-electrique.md']
+  ]:[
+    ['Dossier directeur et blocages','au-01-dossier-directeur.md'],
+    ['Guide de fabrication','au-01-fabrication.md'],
+    ['Firmware de diagnostic','au01/README.md'],
+    ['Automate C++','au01/Controller.h'],
+    ['Sketch Arduino inactif','au01/au01.ino'],
+    ['Tests hôte','au01/test_controller.cpp'],
+    ['Protocoles F01–F12 et dépannage','au-01-essais.md']
+  ];
+  const panel=document.createElement('section');
+  panel.className='card';
+  panel.innerHTML=`<h3>Dossier technique AU-01 · Révision A</h3>
+    <p>Étude préliminaire : références commerciales, CAO, protections et firmware restent à valider. Aucun essai motorisé autorisé avec le firmware actuel.</p>
+    <ul>${docs.map(([label,path])=>`<li><a href="docs/${path}" target="_blank" rel="noopener">${e(label)}</a></li>`).join('')}</ul>
+    <p>Les documents nécessitent une connexion s’ils ne sont pas déjà disponibles dans le navigateur. Les preuves consignées ne constituent pas une réception physique.</p>
+    <p><strong>Travail attendu :</strong> ${office?'justifier les hypothèses, comparer les composants, contrôler les interfaces et consigner les décisions dans le dossier de conception.':'suivre les portes de validation du guide, conserver les résultats négatifs et distinguer simulation et mesures physiques dans les missions et le journal.'}</p>`;
+  return panel;
+}
+
 function showEngineeringWorkspace(name) {
   const office=name==='Bureau d’études';
   const other=office?'Hangar robotique':'Bureau d’études';
@@ -222,7 +250,7 @@ function showEngineeringWorkspace(name) {
     <p>Trois ouvertures de 10,15 mm, 10,25 mm et 10,35 mm pour comparer les jeux avec une patte de 10 mm. Dans FreeCAD, crée ou ouvre la macro, exécute-la puis enregistre le document en FCStd. Les cellules de la feuille Dimensions pilotent le modèle.</p>
     <p><a href="models/au01-coupon.FCMacro" download>Télécharger la macro FreeCAD du coupon</a></p>
     <p>Vérifie le profil choisi dans le trancheur et mesure le coupon refroidi avant de reporter les jeux au châssis.</p></section>`);
-  v.append(engineeringProjectFieldsPanel(name));
+  v.append(engineeringTechnicalDossier(office),engineeringProjectFieldsPanel(name));
   if(!office){
     v.append(engineeringMissionsPanel(),engineeringValidationPanel(),engineeringProjectEvaluation());
     v.insertAdjacentHTML('beforeend',engineeringExamSummary());
