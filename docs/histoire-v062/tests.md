@@ -28,3 +28,7 @@ Smoke et refonte-smoke réussis. Vérification du barème 8 + 6 + 4 + 2, des fr�
 ## Phase 7 · Architecture annuelle et correspondance
 
 Matrice de 36 séquences contrôlée contre les 16 identifiants actifs des catalogues histoire et antiquité. Six cycles, 20 séquences à rédiger et 100 heures recalculées selon les cinq catégories V0.61.
+
+## Phase 8 · Intégration au campus, carnet, planning et PWA
+
+Smoke, refonte-smoke et engineering réussis. Vérification des raccourcis TD et du cache versionné 0.62.0. Les TD éligibles entrent dans le planning libre et le code garde les mêmes références d’activités en mode ingénieur.

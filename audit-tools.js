@@ -112,7 +112,7 @@ function adaptiveSchedule(plan, items, today = new Date()) {
       if(!activity)continue;
       nextKind=(index+1)%choices.length;
       if(activity.item)used.add(activity.item.key);
-      if(activity.kind==='pratique')labs.splice(labs.indexOf(activity),1);
+      if(activity.kind==='pratique'||activity.kind==='td')labs.splice(labs.indexOf(activity),1);
       if(activity.kind==='projet')projectScheduled=true;
       return {day,minutes,...activity};
     }
