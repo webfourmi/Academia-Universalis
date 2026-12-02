@@ -23,3 +23,7 @@ Contrôle des 154 structures de quiz, des 639 groupes de renvois du format commu
 ## Phase 6 · Programmes annuels A1
 
 17 programmes. Contrôle du rattachement unique des 117 identifiants A1, des renvois Rxx et du nombre de cycles. Les heures de chaque discipline distinguent lecture, exercices, révisions, projets et évaluations.
+
+## Phase 7 · Cohérence des cursus et des 615 heures
+
+14 unités comptées, 52 références A1 uniques toutes résolues, 63 références communes tous niveaux. Les enveloppes totalisent 315 h S1 et 300 h S2, dont 35 h AU-01. Suites engineering et engineering-project-state réexécutées et réussies.
