@@ -287,7 +287,7 @@ const engineeringRobotics = [
     seminarAnswer:'v reste 0,15 m/s. ω passe à −0,50 rad/s et R à −0,30 m. Observer l’angle, la distance parcourue sur l’arc et le sens du virage.',
     glossary:[['Voie','Distance entre les traces des roues gauche et droite.'],['Odométrie','Estimation du mouvement à partir des déplacements mesurés.']],
     practice:[["TD 1 · Translation","vG=vD=0,12 m/s pendant 5 s. Indice : moyenne et différence.","v=0,12 m/s, ω=0, déplacement 0,60 m."],["TD 2 · Rotation","b=0,24 m, vG=−0,06 et vD=0,06 m/s.","v=0, ω=0,5 rad/s ; demi-tour en 2π s."],["TD 3 · Arc","b=0,20 m, vG=0,10, vD=0,20 m/s, pose initiale nulle, durée 2 s.","v=0,15, ω=0,5, R=0,30 m ; x=0,30 sin(1)≈0,252 m, y=0,30(1−cos(1))≈0,138 m, θ=1 rad."],["TD 4 · Projet","Imposer v=0,12 m/s et ω=−0,5 rad/s avec b=0,24 m. Indice : inverser les équations.","vG=v−bω/2=0,18 m/s ; vD=v+bω/2=0,06 m/s. Vérifier les limites des roues et le glissement."]],
-    sources:['mobile','odometry'],lab:'mobile'
+    sources:['mobile','odometry'],lab:'odometrie-erreur'
   }),
   engineeringLesson('capteurs-obstacles','Détecter un obstacle et maîtriser l’arrêt',{
     goal:'Construire une règle d’arrêt à partir de mesures, latence, distance d’arrêt et marge.',
@@ -307,7 +307,7 @@ const engineeringRobotics = [
     seminarAnswer:'Comparer une mesure juste au-dessous et juste au-dessus du seuil, puis simuler une mesure périmée. Déplacer la cible de côté sur banc et relever les angles pour lesquels elle sort du champ.',
     glossary:[['Latence','Temps entre l’événement observé et la réaction effective.'],['Angle mort','Zone que le dispositif n’observe pas dans la configuration étudiée.']],
     practice:[["TD 1 · Latence","v=0,15 m/s, délai total 0,2 s. Calculer le déplacement avant freinage.","0,03 m."],["TD 2 · Freinage","v=0,15 m/s, décélération constante 0,5 m/s².","Distance 0,0225 m ; durée 0,3 s."],["TD 3 · Budget","Ajouter une marge de 0,04 m aux deux distances précédentes.","0,0925 m. Ce seuil est théorique et suppose une détection effective."],["TD 4 · Projet","D=0,08 m après marge, T=0,2 s, a=0,5 m/s². Calculer la borne de vitesse du modèle.","−0,1+√(0,01+0,08)=0,20 m/s. Ce n’est pas une vitesse certifiée sûre ; vérifier les hypothèses, les angles morts et les délais réels."]],
-    sources:['sensor','motion'],lab:'incertitudes'
+    sources:['sensor','motion'],lab:'capteur-bruit'
   })
 ];
 
