@@ -278,3 +278,49 @@ function inlineEngineeringLab(id) {
   wrap.append(heading,engineeringLabPanel(id));
   return wrap;
 }
+
+function integrateTrapezoids(samples) {
+  return samples.slice(1).reduce((sum,[time,value],index)=>{
+    const [previousTime,previousValue]=samples[index];
+    return sum+(time-previousTime)*(value+previousValue)/2;
+  },0);
+}
+
+function firstOrderStep(initial,target,tau,dt,steps) {
+  let euler=initial;
+  return Array.from({length:steps+1},(_,n)=>{
+    const time=n*dt;
+    const point={time,exact:target+(initial-target)*Math.exp(-time/tau),euler};
+    euler+=dt/tau*(target-euler);
+    return point;
+  });
+}
+
+Object.assign(engineeringLabs, {
+  integration:{
+    title:'Intégration de mesures par trapèzes', references:['riemann','integral'],
+    parameters:[['samples','Nombre d’intervalles',1,30,1,2],['duration','Durée (s)',0.5,4,0.5,2]],
+    model:'Vitesse idéale v(t)=t² avec coefficient 1 m/s³ et t en s. Échantillonnage uniforme. Les trapèzes intègrent l’interpolant linéaire et le résultat exact vaut T³/3.',
+    task:'Avec T=2 s, compare n=2 et n=4. Vérifie le signe et la réduction de l’erreur.',
+    answer:'Les trapèzes donnent 3 m, puis 2,75 m, pour 2,6667 m exacts. L’erreur positive diminue de 1/3 m à 1/12 m parce que la corde d’une parabole convexe est au-dessus de la courbe et que le pas est divisé par deux.',
+    calculate({samples,duration}){
+      const readings=Array.from({length:samples+1},(_,index)=>{const t=duration*index/samples;return [t,t*t];});
+      const estimate=integrateTrapezoids(readings),exact=duration**3/3;
+      return {metrics:[['Trapèzes',estimate,'m'],['Exact',exact,'m'],['Erreur signée',estimate-exact,'m']],
+        plot:labPlot(readings,[0,0,duration,duration**2],'Échantillons reliés par segments','temps (s)','vitesse (m/s)')};
+    }
+  },
+  'premier-ordre':{
+    title:'Réponse du premier ordre et pas de calcul', references:['ode'],
+    parameters:[['tau','Constante de temps (s)',0.2,1.2,0.05,0.4],['dt','Pas d’Euler (s)',0.05,1,0.05,0.1],['target','Équilibre (m/s)',0.1,1,0.05,0.3]],
+    model:'Démarrage à zéro et commande constante. Deux solutions sont tracées : l’exponentielle exacte en pointillé et Euler explicite en trait plein. Seize pas, sans bruit ni saturation. Une divergence numérique ne traduit pas forcément une instabilité physique.',
+    task:'À τ=0,4 s, comparer des pas de 0,1 s et 0,9 s. Inspecte le signe du facteur multiplicatif.',
+    answer:'Avec 0,1 s, le facteur vaut 0,75 et Euler converge sans alternance. Avec 0,9 s, le facteur vaut −1,25, l’erreur alterne et croît. La réponse exacte converge toujours pour τ>0.',
+    calculate({tau,dt,target}){
+      const points=firstOrderStep(0,target,tau,dt,16),last=points.at(-1),factor=1-dt/tau;
+      const lo=Math.min(0,...points.map(point=>point.euler)), hi=Math.max(target,...points.map(point=>point.euler));
+      return {metrics:[['Facteur d’erreur',factor,''],['Vitesse exacte',last.exact,'m/s'],['Vitesse Euler',last.euler,'m/s'],['Temps final',last.time,'s']],
+        plot:labPlot(points.map(p=>[p.time,p.euler]),[0,lo,last.time,hi],'Comparaison intégration exacte et Euler','temps (s)','vitesse (m/s)',points.map(p=>[p.time,p.exact]))};
+    }
+  }
+});

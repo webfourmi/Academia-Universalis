@@ -1,0 +1,152 @@
+Object.assign(engineeringSources, {
+  systems:engineeringOpenStax('precalculus-2e','9-1-systems-of-linear-equations-two-variables','Systems of Linear Equations: Two Variables','Substitution, élimination, compatibilité et unicité.'),
+  complex:engineeringOpenStax('precalculus-2e','3-1-complex-numbers','Complex Numbers','Forme cartésienne, conjugaison et arithmétique.'),
+  polar:engineeringOpenStax('precalculus-2e','8-5-polar-form-of-complex-numbers','Polar Form of Complex Numbers','Module, argument, produit et quotient en forme polaire.'),
+  riemann:engineeringOpenStax('calculus-volume-1','5-2-the-definite-integral','The Definite Integral','Sommes de Riemann, signe et propriétés de l’intégrale.'),
+  ode:engineeringText('MIT OpenCourseWare','18.03SC · First Order Response to Exponential Input','2011','https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/f53b0774d29ae27ae2092e3c97a573fe_MIT18_03SCF11_s9_1text.pdf','Équations linéaires du premier ordre, exponentielle transitoire et solution particulière.'),
+  statistics:engineeringText('Barbara Illowsky et Susan Dean · OpenStax','Introductory Statistics 2e · Measures of the Spread of the Data','2023','https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data','Variance, écart type et dispersion d’un échantillon.'),
+  binomial:engineeringText('Barbara Illowsky et Susan Dean · OpenStax','Introductory Statistics 2e · Binomial Distribution','2023','https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution','Hypothèses de Bernoulli, effectif et probabilité binomiale.'),
+  field:engineeringOpenStax('university-physics-volume-2','11-2-magnetic-fields-and-lines','Magnetic Fields and Lines','Direction du champ et représentation de son intensité.'),
+  rc:engineeringOpenStax('university-physics-volume-2','10-5-rc-circuits','RC Circuits','Charge et décharge d’un condensateur, constante RC.'),
+  meter:engineeringOpenStax('university-physics-volume-2','10-4-electrical-measuring-instruments','Electrical Measuring Instruments','Branchement et perturbation introduite par le voltmètre et l’ampèremètre.'),
+  elasticity:engineeringOpenStax('university-physics-volume-1','12-3-stress-strain-and-elastic-modulus','Stress, Strain, and Elastic Modulus','Contrainte, déformation et domaine d’élasticité linéaire.'),
+  solids:engineeringOpenStax('chemistry-2e','10-5-the-solid-state-of-matter','The Solid State of Matter','Liaisons métalliques et distinction des structures solides.'),
+  arduinoExamples:engineeringText('Arduino','Built-in Examples','s. d.','https://docs.arduino.cc/built-in-examples','Minuterie sans attente bloquante, rebond de bouton et échanges série.'),
+  integerTypes:engineeringText('cppreference','Standard library header cstdint (C++11)','s. d.','https://en.cppreference.com/cpp/header/cstdint','Types entiers de largeur définie, disponibles lorsque la cible les prend en charge.'),
+  typeA:engineeringText('NIST','Technical Note 1297, 3 · Type A Evaluation of Standard Uncertainty','1994','https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-3-type-evaluation-standard-uncertainty','Écart-type estimé de la moyenne et observations indépendantes.'),
+  machineDesign:engineeringText('MIT OpenCourseWare','2.007 Design and Manufacturing I · Lecture Notes','2009','https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/lecture-notes/','Supports de dimensionnement, conception de mécanismes et choix de composants.')
+});
+
+const engineeringYearOneLessons = {};
+
+function addEngineeringYearOne(course,lesson) {
+  (engineeringYearOneLessons[course]??=[]).push(lesson);
+}
+
+addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('equations-calibrage','Équations, systèmes et calibrage affine',{
+  goal:'Écrire les équations d’un capteur affine, sélectionner une solution admissible et contrôler une prédiction indépendante.',
+  prerequisite:'Fractions, fonctions affines et unités.',
+  sections:[
+    ['Progression des modèles','Une relation comme x = at+b associe une demande à un résultat seulement dans le domaine où des observations la soutiennent. Pour un capteur, on écrit y = ax+b, où x et y sont exprimés en mm. La pente a est alors sans dimension et b en mm. x est la référence, y l’indication.'],
+    ['Élimination et unicité','Deux points distincts en abscisse fournissent deux équations indépendantes. Soustraire les lignes élimine b : a=(y₂−y₁)/(x₂−x₁). Puis b=y₁−ax₁ [1]. Si les abscisses sont égales, deux indications incompatibles donnent des droites parallèles et aucune solution exacte. Deux répétitions identiques ne donnent qu’une équation.'],
+    ['Exemple avec vérification','Les références 100 et 300 mm donnent 108 et 312 mm. On obtient a=204/200=1,02 et b=6 mm. Pour y=210 mm, x=(210−6)/1,02=200 mm. Un point indépendant à x=250 mm serait attendu à y=261 mm. La calibration demande de noter l’écart entre cette prévision et la lecture réelle.'],
+    ['Choisir le domaine et les contraintes','Pour une consigne maximale 260 mm et a>0, résoudre y≤260 en isolant x et en conservant le sens de l’inégalité. Si a<0, la division inverse ce sens. En présence de bruit, deux points fixent une droite sans estimer la dispersion. Évite d’extrapoler hors de la plage de référence.'],
+    ['Transfert au robot','Un gain se traite avant l’offset dans le calcul direct. Pour inverser le modèle, soustrais l’offset puis divise par le gain. Définis la réaction si une lecture donne une distance hors domaine plutôt que de tronquer silencieusement le résultat.']
+  ],
+  dossier:'Dans [1], étudie le cas d’un système compatible à solution unique et celui de deux équations dépendantes. Associe chaque cas à des observations de capteur.',
+  activity:'Un capteur indique 54 mm à 50 mm et 258 mm à 250 mm. Calcule a et b, puis inverse la calibration pour une lecture de 156 mm.',
+  correction:'1. La différence des références vaut 200 mm et celle des indications 204 mm : a=1,02. 2. b=54−1,02×50=3 mm. 3. x=(156−3)/1,02=150 mm. 4. Vérifie par substitution : 1,02×150+3=156 mm. La valeur est interpolée. Diviser 156 par 1,02 avant de soustraire l’offset confond l’unité d’entrée avec celle de sortie.',
+  quiz:['Quand le gain d’un modèle affine est-il identifiable avec deux couples ?',['Lorsque les abscisses diffèrent','Lorsque les indications sont identiques et les abscisses égales','Lorsqu’on répète exactement un seul point'],0,'Le dénominateur x₂−x₁ doit être non nul.'],
+  seminar:'Conçois un troisième essai permettant de réfuter le calibrage ci-dessus et fixe sa règle de décision.',
+  seminarAnswer:'À 180 mm, l’indication prédite est 186,6 mm. Choisir la tolérance avant l’essai, répéter dans le même montage et comparer l’écart au seuil en tenant compte de la répétabilité et de la résolution.',
+  glossary:[['Gain','Variation de l’indication par unité de variation de la référence.'],['Offset','Indication prévue à référence nulle dans le modèle choisi.'],['Résidu','Différence entre observation et prédiction.']],
+  sources:['systems'],
+  practice:[['Le point de contrôle','À 200 mm, un autre relevé donne 205 mm. Calcule le résidu du modèle de l’exercice.', 'Le modèle prédit 1,02×200+3=207 mm. Le résidu mesuré moins prévu vaut −2 mm. Compare sa valeur absolue à la tolérance définie pour la méthode.']],
+  recall:['Comment contrôler une calibration affine ?','Estimer gain et offset sur des références distinctes, puis prédire et vérifier au moins un point indépendant dans la plage contrôlée.']
+}));
+
+addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('derivees-optimisation','Dériver, résoudre un extremum et vérifier les bornes',{
+  goal:'Prédire la vitesse d’une rampe et déterminer un maximum admissible avec la dérivée et les bornes.',
+  prerequisite:'Fonctions, domaine, taux de variation et équations du premier degré.',
+  sections:[
+    ['Dériver une variation','La dérivée d’une grandeur décrit sa variation instantanée [1]. Si x est en m et t en s, x′ est en m/s et x″ en m/s². En un point anguleux, comparer les pentes latérales avant de parler de dérivée.'],
+    ['Polynômes et composition','Pour p(t)=a+bt+ct², p′=b+2ct. Si y=f(kt), y′=k f′(kt). Le facteur k change l’échelle de temps et donc la vitesse. Contrôle les unités des coefficients : c est en m/s² pour une position quadratique.'],
+    ['Extremum sur un intervalle','Pour q(t)=0,40t−0,10t² en m sur l’intervalle de 0 à 3 s, q′=0,40−0,20t. La dérivée s’annule à t=2 s. q(0)=0 m, q(2)=0,40 m, q(3)=0,30 m. Le maximum est 0,40 m, car les points intérieurs critiques et les bornes ont tous été comparés.'],
+    ['Données discrètes','Sur des échantillons, le quotient centré [x(t+h)−x(t−h)]/(2h) estime v(t). Avec un écart de l’ordre du millimètre sur chaque position, diminuer h peut augmenter l’erreur estimée. Compare plusieurs pas et indique le lissage éventuel.']
+  ],
+  dossier:'Dans [1], reconstitue la pente d’une tangente comme limite. Vérifie que le signe de la pente concorde avec la croissance locale.',
+  activity:'Entre 0 et 4 s, un modèle donne v(t)=0,30+0,40t−0,10t² m/s. Trouve la vitesse maximale et l’accélération initiale.',
+  correction:'1. v′=0,40−0,20t m/s², donc a(0)=0,40 m/s². 2. L’unique point critique est t=2 s. 3. v(0)=v(4)=0,30 m/s, v(2)=0,70 m/s : c’est le maximum. Résoudre v(t)=0 aurait répondu à une question différente. Les coefficients représentent ici un modèle, à confronter à une série de mesures.',
+  quiz:['Quelle unité a la dérivée temporelle de la vitesse ?',['m','m/s','m/s²'],2,'Diviser une variation en m/s par une durée en s donne des m/s².'],
+  seminar:'Exprime le choix si le même intervalle de calcul est tronqué de 0 à 1 s.',
+  seminarAnswer:'La dérivée est positive de 0 à 1 s. Le maximum est à la borne t=1 s, où la vitesse vaut 0,60 m/s.',
+  glossary:[['Point critique','Point intérieur où la dérivée est nulle ou n’existe pas.'],['Différence centrée','Estimation locale par une sécante utilisant deux points de part et d’autre.']],
+  sources:['derivative'],
+  practice:[['Vitesse au milieu','À t=0,9 et 1,1 s, on relève x=0,204 et 0,284 m. Estime x′(1).','La sécante centrée vaut (0,284−0,204)/(1,1−0,9)=0,40 m/s. De part et d’autre du milieu, l’estimation moyenne la fenêtre de 0,2 s.']],
+  recall:['Quels candidats comparer pour un maximum sur un intervalle fermé ?','Comparer les deux bornes et les points critiques intérieurs où la dérivée est nulle ou absente.']
+}));
+
+addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('integration-numerique','Intégrer des données mesurées et contrôler l’erreur',{
+  goal:'Approximer une intégrale par trapèzes et distinguer déplacement, distance et incertitude de mesure.',
+  prerequisite:'Primitives et sommes de Riemann.',
+  sections:[
+    ['Du modèle à la table','Le déplacement est l’intégrale signée de la vitesse ; la distance totale est l’intégrale de |v|. Lorsque v change de signe, les contributions au déplacement se compensent [1]. Une valeur en m/s multipliée par un pas en s donne des m.'],
+    ['Trapèzes sur pas variables','Tracer une interpolation linéaire entre deux points et en intégrer l’aire : Δxᵢ≈(tᵢ₊₁−tᵢ)(vᵢ+vᵢ₊₁)/2. Utiliser chaque durée réelle. Pour la distance, couper le segment interpolé lorsqu’il traverse zéro, puis sommer les aires positives.'],
+    ['Exemple exact et erreur','Pour v=t² en m/s de 0 à 2 s, échantillonnée chaque seconde, la somme vaut (0+1)/2+(1+4)/2=3 m, alors que l’intégrale vaut 8/3 m. Les cordes d’une fonction convexe sont au-dessus de la courbe. Resserre le pas pour étudier un biais de discrétisation.'],
+    ['Synchronisation et données manquantes','Trier les temps et rejeter les temps dupliqués pour l’estimation d’une pente. Une longue interruption impose de signaler la zone interpolée. La réduction du pas améliore la discrétisation d’une fonction régulière, mais le biais du capteur et les décalages d’horloge peuvent demeurer.']
+  ],
+  dossier:'Dans [1], compare somme signée, choix du découpage et limite. Explique pourquoi le trapèze est exact sur un segment de droite.',
+  activity:'Les temps en secondes valent 0, 0,5 et 1,5, et les vitesses 0, 0,20 et 0,40 m/s. Estime le déplacement par trapèzes.',
+  correction:'1. Les durées sont 0,5 et 1,0 s. 2. La première aire vaut 0,5×0,10=0,05 m. La seconde vaut 1,0×0,30=0,30 m. 3. On obtient 0,35 m. Comme les vitesses interpolées ne sont pas négatives, cette estimation est aussi celle de la distance. Diviser le temps total par deux supposerait à tort un pas uniforme.',
+  quiz:['Quand le déplacement et la distance peuvent-ils différer ?',['Lorsque la vitesse change de signe','Seulement avec un pas uniforme','Uniquement si la première mesure est nulle'],0,'La distance additionne les longueurs tandis que le déplacement additionne les incréments signés.'],
+  seminar:'Une vitesse va de +0,20 à −0,20 m/s en 1 s suivant un segment. Compare déplacement et distance.',
+  seminarAnswer:'Le trapèze signé donne 0 m. Le zéro se trouve à 0,5 s. Deux triangles de base 0,5 s et de hauteur 0,20 m/s donnent 0,10 m au total.',
+  glossary:[['Quadrature','Approximation numérique d’une intégrale.'],['Interpolant','Fonction construite entre des échantillons selon une règle choisie.']],
+  sources:['riemann','integral'],lab:'integration',
+  practice:[['Énergie par échantillons','Une puissance passe de 2 à 6 W en 3 s. Quelle énergie donne le trapèze ?', 'La puissance moyenne de l’interpolation vaut 4 W, donc l’énergie vaut 12 J. Une courbe réelle non linéaire peut donner une autre valeur.']],
+  recall:['Comment calculer le trapèze avec un pas variable ?','Prendre la moyenne des deux vitesses de bord et multiplier par la durée réelle du segment.']
+}));
+
+addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('complexes-rotation','Nombres complexes, phases et rotations planes',{
+  goal:'Passer d’une représentation cartésienne à une représentation polaire et composer deux rotations.',
+  prerequisite:'Trigonométrie du cercle unité et vecteurs dans le plan.',
+  sections:[
+    ['Forme algébrique','Écris z=a+jb avec j²=−1. En électrotechnique, j évite la confusion avec le symbole du courant. Le conjugué est a−jb, et z conj(z)=a²+b². Cette identité explique la division par un nombre complexe non nul en multipliant par son conjugué [1].'],
+    ['Module et argument','Le module vaut √(a²+b²) et l’argument se déduit de atan2(b,a). Il est défini modulo 2π et n’est pas défini pour z=0. Si z représente un déplacement, son module a l’unité du déplacement ; l’argument est exprimé en radians [2].'],
+    ['Le produit comme rotation','Multiplier par cos θ+j sin θ tourne le vecteur de θ et conserve le module. Multiplier deux nombres polaires revient à multiplier les modules et additionner les arguments [2]. Pour un point (0,30 ; 0,10) m tourné de +90°, la multiplication par j donne (−0,10 ; 0,30) m.'],
+    ['Faisceau et limite','On peut représenter un trajet dans le plan complexe, mais additionner des orientations suppose de préciser la convention du repère. Dans les futurs filtres, une phase compare deux oscillations de même fréquence en régime sinusoïdal. Une multiplication complexe ne représente pas une translation.']
+  ],
+  dossier:'Dans [1], vérifier le rôle du conjugué. Dans [2], comparer l’argument issu d’un simple quotient b/a aux quadrants du plan.',
+  activity:'Calcule (2+j)(1−j), son module et son argument principal. Vérifie ce module à partir du produit des modules.',
+  correction:'1. Développer : 2−2j+j−j²=3−j. 2. Le module vaut √10. Son argument principal est −arctan(1/3)≈−0,322 rad. 3. Les modules initiaux sont √5 et √2, et leur produit confirme √10. La partie imaginaire négative place 3−j dans le quatrième quadrant.',
+  quiz:['Que fait la multiplication par −j dans le plan ?',['Rotation de +90°','Rotation de −90°','Translation de −1 m'],1,'−j a un module de 1 et un argument principal de −π/2.'],
+  seminar:'Fais deux rotations successives de 60° puis 240°. Explique les écritures 300° et −60°.',
+  seminarAnswer:'L’angle s’additionne et vaut 300°, congru à −60° modulo un tour. La rotation représente le même état final, même si les descriptions peuvent raconter des trajets distincts.',
+  glossary:[['Conjugué','Nombre obtenu en inversant le signe de la partie imaginaire.'],['Argument','Angle de direction d’un nombre complexe non nul.'],['Module','Distance entre l’origine et le point du plan complexe.']],
+  sources:['complex','polar'],
+  practice:[['Comparer des directions','Pour z=−1+j, trouve le module et l’argument.','Le module vaut √2 et, puisque le point est dans le deuxième quadrant, l’argument principal vaut 3π/4 rad. arctan(−1) seul donnerait un quadrant incorrect.']],
+  recall:['Comment la multiplication agit-elle sur les modules et arguments ?','Elle multiplie les modules et additionne les arguments modulo 2π.']
+}));
+
+addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('equations-differentielles','Équations différentielles : démarrage, arrêt et constante de temps',{
+  goal:'Résoudre une équation linéaire du premier ordre à consigne constante et confronter le modèle à une mesure.',
+  prerequisite:'Dérivées, intégrales, exponentielle et manipulation d’équations.',
+  sections:[
+    ['Écrire l’état et ses unités','Pour une vitesse y en m/s, une constante τ>0 en s et une commande u sans dimension, τy′+y=Ku. Les deux termes de gauche sont en m/s. Un changement de commande déplace l’équilibre, tandis que τ fixe l’allure du retour vers cet équilibre [1].'],
+    ['Résoudre par écart à l’équilibre','Pour u constant, y∞=Ku. Pose z=y−y∞. Alors z′=−z/τ et z(t)=z(0)e^(−t/τ). On obtient y(t)=y∞+[y(0)−y∞]e^(−t/τ). Vérifie en t=0, en limite et par substitution de y′.'],
+    ['Estimer un paramètre','À t=τ, l’écart restant vaut e⁻¹≈0,368 fois l’écart initial. Un démarrage depuis zéro atteint environ 63,2 % de sa valeur finale en τ. Si une zone morte ou un délai est visible, ne le confonds pas avec la constante de temps ; indique une origine de temps justifiée.'],
+    ['Comparer exact et discret','Euler explicite donne yₙ₊₁=yₙ+(Δt/τ)(Ku−yₙ). Le facteur d’erreur est 1−Δt/τ. Pour ce modèle, la suite converge si 0<Δt<2τ, mais un pas supérieur à τ produit une alternance artificielle autour de la consigne. Préfère un pas bien plus petit que τ lorsque ce schéma est utilisé.'],
+    ['Application à la commande','La réponse à une entrée fixe identifie une première approximation de la dynamique. Teste le montage en charge et plusieurs amplitudes avant de réutiliser K et τ. Le modèle ignore la saturation de courant, la friction sèche et les délais du logiciel.']
+  ],
+  dossier:'Dans [1], sépare la solution particulière et la solution homogène, puis transpose l’idée à un ordre de marche maintenu.',
+  activity:'Un moteur modélisé démarre à 0 avec K=0,60 m/s, u=0,50 et τ=0,40 s. Calcule y(0,40 s) et y(1,20 s).',
+  correction:'1. L’équilibre vaut 0,60×0,50=0,30 m/s. 2. À τ, y=0,30(1−e⁻¹)≈0,190 m/s. 3. À 3τ, y=0,30(1−e⁻³)≈0,285 m/s. 4. Les deux vitesses sont comprises entre 0 et l’équilibre. Oublier la condition initiale donnerait une réponse constante égale à 0,30 m/s.',
+  quiz:['Que vaut l’écart restant à l’équilibre après une constante de temps ?',['Environ 36,8 % de l’écart initial','50 % exactement','Environ 63,2 % de l’écart initial'],0,'Le facteur transitoire est e⁻¹ ; 63,2 % correspond à la part du changement déjà effectuée.'],
+  seminar:'À partir de 0,30 m/s, commande zéro. Calcule le temps pour descendre à 0,03 m/s.',
+  seminarAnswer:'0,03/0,30=0,1=e^(−t/τ), donc t=τ ln(10)≈0,921 s. Cette estimation n’est valable que pour le modèle utilisé.',
+  glossary:[['État','Grandeur nécessaire pour calculer l’évolution future à partir d’une entrée donnée.'],['Constante de temps','Durée qui divise l’écart transitoire par e.'],['Régime permanent','Limite de la sortie pour une commande constante stable.']],
+  sources:['ode'],lab:'premier-ordre',
+  practice:[['Pas de calcul','Pour τ=0,4 s, compare Euler avec Δt=0,1 s et 0,9 s.', 'Les facteurs 0,75 et −1,25 donnent respectivement une convergence monotone et une divergence alternée. Le modèle continu reste stable, d’où une erreur liée au schéma.']],
+  recall:['Pourquoi soustraire l’équilibre ?','Le changement de variable z=y−Ku élimine le second membre constant et donne z′=−z/τ.']
+}));
+
+addEngineeringYearOne('mathematiques-appliquees',engineeringLesson('statistiques-essais','Statistiques de mesures et fiabilité d’une série d’essais',{
+  goal:'Calculer moyenne, dispersion et incertitude de répétabilité, puis interpréter une série de succès.',
+  prerequisite:'Sommes et probabilités élémentaires.',
+  sections:[
+    ['Mesures descriptives','La moyenne x̄ est la somme divisée par n. L’écart type expérimental s vaut √[Σ(xᵢ−x̄)²/(n−1)] pour n≥2 [1]. Ils ont l’unité des mesures, tandis que la variance a l’unité au carré. La médiane résiste davantage à une valeur éloignée.'],
+    ['Incertitude de la moyenne','Pour des répétitions indépendantes dans les mêmes conditions, s/√n estime la composante d’incertitude de la moyenne [2]. Le biais est la différence avec une référence. Répéter une mesure biaisée peut resserrer sa dispersion moyenne sans améliorer sa justesse.'],
+    ['Succès et échecs','Si n essais sont indépendants, de même probabilité p et à deux issues, la probabilité de k succès est C(n,k)pᵏ(1−p)ⁿ⁻ᵏ [3]. Avec p=0,9, trois succès ont une probabilité 0,9³=0,729. Le modèle repose sur p spécifié et ne fournit pas une garantie à partir d’une seule série.'],
+    ['Protocole exploitable','Conserve les valeurs brutes, les conditions, la chronologie et les répétitions. Si la batterie se vide ou si les essais suivent une même panne, les hypothèses d’indépendance et de probabilité constante peuvent être fausses. Présente les essais par scénario plutôt que de tout moyenner.']
+  ],
+  dossier:'Dans [1] et [2], compare la dispersion des observations et celle de la moyenne. Compare avec les hypothèses du modèle binomial dans [3].',
+  activity:'Trois distances sont 98, 100 et 102 mm à une référence de 99 mm. Calcule moyenne, biais observé, écart type et incertitude de répétabilité.',
+  correction:'1. x̄=100 mm, biais observé +1 mm. 2. Les écarts à la moyenne sont −2, 0, +2 mm. La variance d’échantillon vaut (4+0+4)/2=4 mm², donc s=2 mm. 3. s/√3≈1,15 mm si les répétitions sont indépendantes. Le biais ne se soustrait pas de cette incertitude et son estimation nécessite une référence traçable.',
+  quiz:['Quel effet a n multiplié par 4 sur s/√n à s fixé ?',['Le divise par 2','Le multiplie par 2','Le supprime'],0,'La racine carrée de 4 vaut 2. Les biais ne suivent pas cette loi.'],
+  seminar:'Interprète dix arrêts réussis dans dix essais réalisés sur un même sol.',
+  seminarAnswer:'Le taux observé est 100 % dans ces conditions. Un échantillon fini ne prouve pas une probabilité de succès égale à 1. Renouveler les conditions selon le cahier des charges et documenter les dépendances éventuelles.',
+  glossary:[['Biais observé','Écart entre une moyenne mesurée et une valeur de référence.'],['Écart type','Mesure de dispersion des observations autour de leur moyenne.'],['Bernoulli','Essai à deux résultats avec probabilité p du succès.']],
+  sources:['statistics','typeA','binomial'],lab:'incertitudes',
+  practice:[['Au moins un échec','Sous p=0,95 et indépendance, calcule la probabilité d’au moins un échec sur cinq essais.', 'Prendre le complément de cinq succès : 1−0,95⁵≈0,226, soit 22,6 %. Cela suppose le même p à chaque essai.']],
+  recall:['Quelle différence entre s et s/√n ?','s résume les écarts des observations ; s/√n estime la dispersion de la moyenne dans un modèle de répétitions indépendantes.']
+}));

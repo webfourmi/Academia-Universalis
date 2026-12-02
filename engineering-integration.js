@@ -27,6 +27,9 @@ function installEngineeringCurriculum() {
   physics.lessons.push(...engineeringPhysics);
   logic.lessons.push(engineeringLogic);
   studyMethods.lessons.push(engineeringMethod);
+  const yearOneCourses=[appliedMathCourse,physics,logic,studyMethods,...engineeringDisciplines];
+  for (const {key,lessons} of yearOneCourses) lessons.push(...(engineeringYearOneLessons[key]||[]));
+  engineeringRobotics.push(...(engineeringYearOneLessons.robotique||[]));
 
   const sections = [
     [physics,'mesures','Mesurer une roue avant de calculer','La circonférence calculée pour un diamètre de 64 mm est π × 0,064 m, environ 0,201 m. Convertir d’abord en mètres. Comparer à trois distances relevées par tour sur le sol d’essai, sous la masse du robot. Une différence persistante met en cause la géométrie effective ou la mesure.',engineeringSources.units],

@@ -709,6 +709,17 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='methode')bindCourseChoiceLab(v,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
   if(lesson.lab)exercise.before(inlineEngineeringLab(lesson.lab));
+  if(lesson.practice?.length){
+    const practice=document.createElement('section');
+    practice.className='card engineering-practice';
+    practice.innerHTML=`<h3>Travaux dirigés</h3>${lesson.practice.map(([title,prompt,answer],n)=>
+      `<article><h4>${e(title)}</h4><p>${e(prompt)}</p><label for="engineering-td-${n}">Mon raisonnement</label>
+      <textarea id="engineering-td-${n}" maxlength="16000">${e(S.notes[noteKey+':td:'+n])}</textarea>
+      <details><summary>Corrigé commenté</summary><p>${e(answer)}</p></details></article>`
+    ).join('')}`;
+    exercise.after(practice);
+    lesson.practice.forEach((_,n)=>installSavedAnswer(practice.querySelector('#engineering-td-'+n),noteKey+':td:'+n));
+  }
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
   v.append(tutorPanel(course,lesson));

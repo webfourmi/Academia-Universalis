@@ -39,7 +39,7 @@ const engineeringSources = {
   odometry:engineeringText('Kevin M. Lynch et Frank C. Park · Northwestern University','Modern Robotics, 13.4 · Odometry','2017','https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/','Estimation du mouvement du châssis à partir du mouvement des roues.')
 };
 
-function engineeringLesson(id,title,{goal,prerequisite,sections,dossier,activity,correction,quiz,seminar,seminarAnswer,glossary,sources,code,lab}) {
+function engineeringLesson(id,title,{goal,prerequisite,sections,dossier,activity,correction,quiz,seminar,seminarAnswer,glossary,sources,code,lab,practice,recall}) {
   return {
     id,title,goal,prerequisite,sections,dossier,activity,correction,quiz,seminar,
     assessmentGuide:{
@@ -48,7 +48,8 @@ function engineeringLesson(id,title,{goal,prerequisite,sections,dossier,activity
       answer:seminarAnswer
     },
     flashcards:glossary,
-    glossary,code,lab,
+    glossary,code,lab,practice,
+    revisionQuestions:recall?[{kind:'recall',prompt:recall[0],answer:recall[1],notionIds:[glossary[0][0]],difficulty:'application',remediation:sections[1][0]}]:[],
     sources:sources.map(key=>engineeringSources[key]),
     campusSpaces:['Amphithéâtre'],
     plan:[[0,'Principes et modèle'],[2,'Application et limites']],

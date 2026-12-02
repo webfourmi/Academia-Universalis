@@ -55,7 +55,7 @@ const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;cha
     await navigation;
     assert.match(await page.locator('#pwa strong').textContent(),/V0\.60\.0/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0600']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0600-r2']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
