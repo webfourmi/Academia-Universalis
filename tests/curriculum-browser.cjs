@@ -11,6 +11,88 @@ const oldBackup = {
   readingTools:{theme:'light',size:100,marks:{}}
 };
 
+async function verifyEngineering(page) {
+  const lessonRefs = await page.evaluate(()=>allStudyCourses().flatMap(course=>
+    course.lessons.filter(lesson=>lesson.glossary?.length&&lesson.assessmentGuide)
+      .map(lesson=>[course.key,lesson.id])
+  ));
+  assert.equal(lessonRefs.length,19);
+  for(const [course,lesson] of lessonRefs){
+    await page.evaluate(([course,lesson])=>spaceLesson(course,lesson),[course,lesson]);
+    assert.equal(await page.getByText('Plan du cours',{exact:true}).count(),1);
+    assert.equal(await page.getByText('Glossaire',{exact:true}).count(),1);
+    assert.equal(await page.getByText('Barème et pistes de réponse',{exact:true}).count(),1);
+  }
+  await page.evaluate(()=>go(11));
+  await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
+  assert.equal(await page.locator('[data-engineering-lab]').count(),9);
+  for(const id of ['circuits','moments','transmissions','cinematique','pid','incertitudes','mobile','navigation','energie']){
+    await page.locator(`[data-engineering-lab="${id}"]`).click();
+    const lab=page.locator('#engineering-lab-'+id);
+    assert.ok(await lab.locator('[data-engineering-results] dd').count());
+    assert.match(await lab.locator('[data-lab-status]').textContent(),/Résultats calculés/);
+    if(id==='circuits'){
+      assert.match(await lab.locator('[data-engineering-results]').textContent(),/20 mA/);
+      await lab.getByLabel('Montage').selectOption('1');
+      assert.match(await lab.locator('[data-engineering-results]').textContent(),/90 mA/);
+      await lab.getByLabel('Tension (V)').fill('13');
+      assert.match(await lab.locator('[data-lab-status]').textContent(),/hors limites/);
+      await lab.getByRole('button',{name:'Rétablir les paramètres'}).click();
+      await lab.getByText('Résultats calculés.').waitFor();
+    }
+    await page.goBack();
+  }
+  await page.evaluate(()=>go(11));
+  await page.getByRole('button',{name:'Bureau d’études',exact:true}).click();
+  await page.getByLabel('Cahier des charges',{exact:true}).fill('Masse ≤ 1 kg, parcours sans contact.');
+  await page.getByRole('button',{name:'Enregistrer le dossier',exact:true}).click();
+  await page.getByText('Dossier enregistré.').waitFor();
+  await page.getByRole('button',{name:'Hangar robotique',exact:true}).click();
+  const missions=page.locator('.engineering-mission');
+  assert.equal(await missions.count(),12);
+  await missions.first().locator('summary').click();
+  const mission=missions.first().locator('form');
+  await mission.getByLabel('Mission documentée').check();
+  await mission.getByRole('button',{name:'Enregistrer la mission'}).click();
+  await mission.getByText(/Ajoute une preuve/).waitFor();
+  await mission.getByLabel('Preuve ou observation').fill('Pesée : 910 g avec batterie.');
+  await mission.getByRole('button',{name:'Enregistrer la mission'}).click();
+  await mission.getByText('Mission enregistrée.').waitFor();
+  const proofs=page.locator('#engineering-proofs');
+  await proofs.locator('[name=theory]').fill('Bilan statique corrigé.');
+  await proofs.locator('[name=simulation]').fill('Banc différentiel, trajectoire simulée.');
+  await proofs.getByRole('button').click();
+  await proofs.getByText('Preuves enregistrées.').waitFor();
+  assert.equal(await page.evaluate(()=>engineeringProject().proofs.physical),'');
+  for(const stage of ['initial','revised']){
+    const grade=page.locator(`form[data-stage="${stage}"]`);
+    for(const input of await grade.getByRole('spinbutton').all()){
+      const max=Number(await input.getAttribute('max'));
+      await input.fill(String(stage==='initial'?max-1:max));
+    }
+    await grade.getByRole('button').click();
+    await grade.getByText('Évaluation enregistrée.').waitFor();
+  }
+  assert.equal(await page.evaluate(()=>engineeringGradeTotal(engineeringProject().grades.initial)),14);
+  assert.equal(await page.evaluate(()=>engineeringGradeTotal(engineeringProject().grades.revised)),20);
+  const portfolioPromise=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Exporter le portfolio AU-01'}).click();
+  assert.match((await portfolioPromise).suggestedFilename(),/academia-portfolio-AU-01/);
+  await page.getByRole('button',{name:'Examen · Fondements du robot mobile'}).click();
+  assert.equal(await page.getByText('Corrigé et barème',{exact:true}).count(),5);
+  const firstExam=page.locator('#engineering-exam-0');
+  await firstExam.fill('Calcul du bilan.');
+  await page.locator('#engineering-exam-0 + div + button').click();
+  assert.equal(await page.evaluate(()=>S.notes[engineeringExamKey+':0']),'Calcul du bilan.');
+  await page.evaluate(()=>spaceLesson('informatique','tests'));
+  const tutor=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
+  await tutor.locator('summary').first().click();
+  assert.equal(await tutor.getByRole('option').count(),8);
+  await tutor.getByRole('combobox').selectOption('Correcteur');
+  await tutor.getByText('Revue du raisonnement ou du code').waitFor();
+  assert.match(await tutor.getByRole('textbox').inputValue(),/tests de frontière/);
+}
+
 async function verify(browser, options) {
   const context = await browser.newContext(options);
   try {
@@ -65,6 +147,7 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>S.seminarGrades['physique:forces:seminaire'].revised),16);
     assert.equal(await page.evaluate(()=>S.lessonRevisions['physique:forces']>=1),true);
 
+    await verifyEngineering(page);
     await page.evaluate(()=>go(15));
     const downloading=page.waitForEvent('download');
     await page.getByRole('button',{name:'Exporter ma sauvegarde',exact:true}).click();
@@ -75,6 +158,8 @@ async function verify(browser, options) {
     await page.getByText('Sauvegarde restaurée.').waitFor();
     assert.equal(await selector.inputValue(),mode);
     assert.equal(await page.evaluate(()=>S.notes['physique:forces']),'Même note dans les deux modes');
+    assert.equal(await page.evaluate(()=>engineeringProject().missions[1].evidence),'Pesée : 910 g avec batterie.');
+    assert.equal(await page.evaluate(()=>engineeringGradeTotal(engineeringProject().grades.revised)),20);
 
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await context.setOffline(true);
@@ -84,6 +169,10 @@ async function verify(browser, options) {
     await page.locator('[data-curriculum-year="0"]').click();
     await math.click();
     assert.equal(await page.locator('[data-math-assessed]').isChecked(),true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    await page.evaluate(()=>showSpace('Hangar robotique'));
+    await page.getByRole('heading',{name:'Hangar robotique',exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>engineeringProject().fields.requirements),'Masse ≤ 1 kg, parcours sans contact.');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
     assert.deepEqual(errors,[]);
   } finally {
@@ -96,7 +185,7 @@ async function verify(browser, options) {
   try {
     await verify(browser,{viewport:{width:1280,height:800}});
     await verify(browser,devices['Pixel 7']);
-    console.log('Cursus : navigation, badges, données communes, sauvegardes et accès hors connexion vérifiés.');
+    console.log('Cursus : navigation, badges, sauvegardes, neuf laboratoires, AU-01, tutorat, examen et accès hors connexion vérifiés.');
   } finally {
     await browser.close();
   }

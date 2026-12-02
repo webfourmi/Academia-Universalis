@@ -49,6 +49,8 @@ function showCurriculum(yearIndex) {
   v.innerHTML = `<button type="button" id="curriculum-back">Toutes les années du parcours</button>
     <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
+    ${yearIndex===0?`<p><button type="button" onclick="showSpace('Hangar robotique')">${curriculumBadge()}Ouvrir AU-01</button>
+    <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
       <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>
       <div class="grid">${groups.map(([name,topics,references = []])=>{

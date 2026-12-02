@@ -3265,6 +3265,7 @@ function localTutorAnswers(lesson,mode){
  return result;
 }
 function tutorPanel(course,lesson) {
+  const specialization=curriculumContains(course.key,lesson.id)?engineeringTutor:null;
   const panel=document.createElement('details');
   panel.className='card';
   panel.innerHTML=`<summary>Tuteur universitaire</summary><label>Mode <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
@@ -3274,9 +3275,12 @@ function tutorPanel(course,lesson) {
   const draw=()=>{
     const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
     const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
-    for(const [q,a] of localTutorAnswers(lesson,select.value)){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
+    const resources=localTutorAnswers(lesson,select.value);
+    const guidance=specialization?.[select.value];
+    if(guidance)resources.unshift(guidance.slice(0,2));
+    for(const [q,a] of resources){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
-    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
+    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
   };
   draw();
   select.onchange=draw;

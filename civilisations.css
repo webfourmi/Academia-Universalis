@@ -520,3 +520,19 @@ h1,h2,h3,h4 { font-family: var(--au-serif); }
 .curriculum-unit ul{padding-inline-start:1.1rem}
 .curriculum-unit li+li{margin-block-start:.45rem}
 .curriculum-state{font-size:.875rem;font-weight:650}
+.engineering-lab-inline{margin-block:1rem}
+.engineering-lab form fieldset{margin-block-end:.8rem}
+.engineering-parameters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
+.engineering-parameters label{display:grid;gap:.2rem;font-size:.95rem}
+.engineering-parameters :is(input,select){min-width:0;width:100%;box-sizing:border-box}
+.engineering-lab dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;border-bottom:1px solid #d5e0dc;padding:.3rem}
+.engineering-lab dd{margin:0;font-variant-numeric:tabular-nums}
+.engineering-plot{display:block;width:min(100%,28rem);margin-inline:auto}
+.subject-heading .curriculum-badge::before{content:none}
+.engineering-mission{margin-block:.65rem}
+.engineering-field{display:block;margin-block:.6rem 1rem}
+.engineering-field small{display:block}
+.engineering-field textarea{display:block;margin-block-start:.25rem}
+.engineering-grade fieldset{margin-block:1rem}
+.engineering-criterion{display:grid;grid-template-columns:1fr minmax(3.4rem,4.6rem);gap:.5rem;align-items:center;margin-block:.55rem}
+.engineering-criterion input{min-width:0;width:100%;box-sizing:border-box}

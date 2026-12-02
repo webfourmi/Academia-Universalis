@@ -1,0 +1,280 @@
+const labNumber = (value, digits = 3)=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:digits}).format(value);
+
+function robotPose(left,right,track,time) {
+  const v=(right+left)/2;
+  const omega=(right-left)/track;
+  const angle=omega*time;
+  // Forme au demi-angle pour éviter la division par une vitesse angulaire proche de zéro.
+  const half=angle/2;
+  const distance=v*time*(Math.abs(half)<1e-8 ? 1 : Math.sin(half)/half);
+  return {x:distance*Math.cos(half),y:distance*Math.sin(half),angle,v,omega};
+}
+
+function projectArm(first,second,shoulder,elbow) {
+  const angle=shoulder+elbow;
+  const joint=[first*Math.cos(shoulder),first*Math.sin(shoulder)];
+  return {joint,tip:[joint[0]+second*Math.cos(angle),joint[1]+second*Math.sin(angle)]};
+}
+
+function simulatePid({kp,ki,kd,target}) {
+  const dt=0.05, tau=0.7, gain=0.5;
+  let measured=0, previous=0, integral=0, saturated=0;
+  const points=[{t:0,y:0,u:0}];
+  for (let step=1;step<=120;step++) {
+    const error=target-measured;
+    const derivative=-(measured-previous)/dt;
+    const trialIntegral=integral+error*dt;
+    const trial=kp*error+ki*trialIntegral+kd*derivative;
+    if (!((trial>1&&error>0)||(trial<0&&error<0))) integral=trialIntegral;
+    const command=kp*error+ki*integral+kd*derivative;
+    const applied=Math.max(0,Math.min(1,command));
+    if (command!==applied) saturated++;
+    previous=measured;
+    measured=gain*applied+(measured-gain*applied)*Math.exp(-dt/tau);
+    points.push({t:step*dt,y:measured,u:applied});
+  }
+  return {points,saturated};
+}
+
+function sensorStatistics(readings,target,resolution) {
+  const n=readings.length;
+  const mean=readings.reduce((sum,value)=>sum+value,0)/n;
+  const variance=readings.reduce((sum,value)=>sum+(value-mean)**2,0)/(n-1);
+  return {mean,bias:mean-target,sd:Math.sqrt(variance),uncertainty:Math.sqrt(variance/n+resolution**2/12)};
+}
+
+const gridSize=6;
+const gridObstacles=new Set(['2,1','2,2','2,3','3,3','4,3']);
+const gridDirections=[[1,0],[0,1],[-1,0],[0,-1]];
+const gridKey=([x,y])=>x+','+y;
+const gridInside=([x,y])=>x>=0&&y>=0&&x<gridSize&&y<gridSize;
+
+function mapLabGrid(range,scan) {
+  const poses=[[0,0],[0,2],[0,4],[2,4],[4,4],[5,4],[5,5]];
+  const seen=new Map([[gridKey(poses[0]),'libre']]);
+  for (const [x,y] of poses.slice(0,scan)) {
+    seen.set(gridKey([x,y]),'libre');
+    for (const [dx,dy] of gridDirections) {
+      for (let step=1;step<=range;step++) {
+        const cell=[x+step*dx,y+step*dy], key=gridKey(cell);
+        if (!gridInside(cell)) break;
+        if (gridObstacles.has(key)) {
+          seen.set(key,'occupée');
+          break;
+        }
+        seen.set(key,'libre');
+      }
+    }
+  }
+  const start=[0,0], goal=[5,5], queue=[[start]];
+  const visited=new Set([gridKey(start)]);
+  let path=[];
+  while (queue.length) {
+    const route=queue.shift(), [x,y]=route.at(-1);
+    if (x===goal[0]&&y===goal[1]) {path=route;break;}
+    for (const [dx,dy] of gridDirections) {
+      const cell=[x+dx,y+dy],key=gridKey(cell);
+      if (visited.has(key)||seen.get(key)!=='libre') continue;
+      visited.add(key);
+      queue.push([...route,cell]);
+    }
+  }
+  return {seen,path};
+}
+
+const engineeringLabs = {
+  circuits:{
+    title:'Circuits électriques', references:['ohm','kirchhoff'],
+    parameters:[['volts','Tension (V)',0,12,0.1,6],['first','Résistance 1 (Ω)',10,2000,10,100],['second','Résistance 2 (Ω)',10,2000,10,200],['parallel','Montage',[['0','Série'],['1','Parallèle']],0]],
+    model:'Source idéale de tension continue et deux résistances ohmiques. U=RI et P=UI. Le modèle ignore la chaleur et les limites électriques de la source.',
+    task:'Sous 6 V, comparer 100 Ω et 200 Ω en série puis en parallèle. Prédire le courant total avant de changer le montage.',
+    answer:'En série, somme des résistances : R=300 Ω, I=20 mA. En parallèle, la tension est commune : 60 mA + 30 mA = 90 mA. La puissance fournie est respectivement 0,12 W et 0,54 W. Contrôler chaque puissance admissible avant de reproduire le montage.',
+    calculate({volts,first,second,parallel}){
+      const R=parallel?1/(1/first+1/second):first+second, I=volts/R;
+      const i1=parallel?volts/first:I, i2=parallel?volts/second:I;
+      return {metrics:[['Résistance équivalente',R,'Ω'],['Courant total',1000*I,'mA'],['Courant 1',1000*i1,'mA'],['Courant 2',1000*i2,'mA'],['Puissance totale',volts*I,'W']]};
+    }
+  },
+  moments:{
+    title:'Forces et moments',references:['torque'],
+    parameters:[['force','Force (N)',0,40,0.1,12],['arm','Distance au pivot (m)',0,0.5,0.01,0.05],['angle','Angle signé entre bras et force (°)',-180,180,1,-90]],
+    model:'Moment signé τ=rF sin θ autour du pivot. Une force dans le plan est appliquée à un solide rigide. Le modèle ne calcule pas la déformation.',
+    task:'Comparer un poids de 12 N à 5 cm du pivot pour θ = −90°, puis −30°.',
+    answer:'À −90°, τ=0,05×12×(−1)=−0,60 N·m. À −30°, τ=−0,30 N·m. Le signe indique un moment horaire. À 0° ou 180°, la ligne d’action passe par le pivot.',
+    calculate({force,arm,angle}){
+      return {metrics:[['Moment',arm*force*Math.sin(angle*Math.PI/180),'N·m']]};
+    }
+  },
+  transmissions:{
+    title:'Engrenages et transmissions',references:['mechanicalPower','design'],
+    parameters:[['input','Dents du pignon',8,60,1,12],['output','Dents de la roue',8,120,1,48],['rpm','Régime d’entrée (tr/min)',0,2000,10,800],['torque','Couple d’entrée (N·m)',0,2,0.01,0.04],['efficiency','Rendement (%)',10,100,1,80]],
+    model:'Une paire d’engrenages extérieurs en régime établi, i=z₂/z₁. Le sens de la sortie est opposé. Rendement constant choisi par l’étudiant, jeu et inertie négligés.',
+    task:'Passer du rapport 4 au rapport 2 puis expliquer l’effet sur le couple et la vitesse à rendement constant.',
+    answer:'Avec 12/48 dents, 800 tr/min, 0,04 N·m et 80 %, la sortie vaut 200 tr/min et 0,128 N·m. Avec 12/24 dents, elle vaut 400 tr/min et 0,064 N·m. Les deux configurations transmettent environ 2,68 W.',
+    calculate({input,output,rpm,torque,efficiency}){
+      const ratio=output/input, eta=efficiency/100;
+      return {metrics:[['Rapport',ratio,''],['Vitesse de sortie',rpm/ratio,'tr/min'],['Couple de sortie',eta*ratio*torque,'N·m'],['Puissance de sortie',eta*torque*rpm*2*Math.PI/60,'W']]};
+    }
+  },
+  cinematique:{
+    title:'Cinématique d’un bras plan',references:['arm','trig'],
+    parameters:[['first','Segment 1 (m)',0.05,0.35,0.01,0.2],['second','Segment 2 (m)',0.05,0.35,0.01,0.15],['shoulder','Angle de l’épaule (°)',-180,180,1,0],['elbow','Angle relatif du coude (°)',-180,180,1,90]],
+    model:'Bras idéal à deux articulations de rotation dans un plan. Le second angle est relatif au premier segment. Pas de butée, élasticité ou collision.',
+    task:'Avec les deux segments à 0,20 m et 0,15 m, choisir θ₁=0° et θ₂=90°, puis inverser θ₂.',
+    answer:'À +90°, le premier segment contribue (0,20,0) m et le second (0,0,15) m. La pointe vaut (0,20 ; 0,15) m. Avec −90°, seule la coordonnée verticale change de signe.',
+    calculate({first,second,shoulder,elbow}){
+      const {joint,tip}=projectArm(first,second,shoulder*Math.PI/180,elbow*Math.PI/180);
+      return {metrics:[['Position x',tip[0],'m'],['Position y',tip[1],'m']], plot:labPlot([[0,0],joint,tip],[-.75,-.75,.75,.75],'Position des deux segments dans le plan','x (m)','y (m)')};
+    }
+  },
+  pid:{
+    title:'Régulation PID',references:['pid'],
+    parameters:[['kp','Gain P (s/m)',0,10,0.1,2],['ki','Gain I (1/m)',0,8,0.1,3],['kd','Gain D (s²/m)',0,1.5,0.01,0.04],['target','Consigne (m/s)',0.05,0.7,0.01,0.3]],
+    model:'Moteur idéal : τy′+y=Ku, τ=0,70 s, K=0,50 m/s. Pas 0,05 s, commande tenue entre échantillons, saturation [0,1]. Dérivée sur la mesure et intégrale conditionnelle. Bruit, délais et quantification exclus.',
+    task:'Tester une consigne de 0,60 m/s. Pourquoi un gain I plus élevé ne permet-il pas d’atteindre la consigne ?',
+    answer:'Même à commande 1, l’équilibre donne y=K=0,50 m/s. La consigne de 0,60 m/s dépasse la limite du modèle. La saturation bloque la commande, et l’intégration conditionnelle évite de continuer à l’accumuler dans ce sens.',
+    calculate(parameters){
+      const {points,saturated}=simulatePid(parameters), final=points.at(-1).y;
+      const peak=Math.max(...points.map(point=>point.y));
+      return {metrics:[['Vitesse à 6 s',final,'m/s'],['Erreur à 6 s',parameters.target-final,'m/s'],['Vitesse maximale',peak,'m/s'],['Durée en limitation',saturated*0.05,'s']],
+        plot:labPlot(points.map(({t,y})=>[t,y]),[0,0,6,.75],'Vitesse du modèle et consigne','temps (s)','vitesse (m/s)',[[0,parameters.target],[6,parameters.target]])};
+    }
+  },
+  incertitudes:{
+    title:'Capteurs et incertitudes',references:['uncertainty','sensor'],
+    parameters:[['target','Distance de référence (mm)',50,500,1,200],['bias','Décalage simulé (mm)',-15,15,0.5,2],['spread','Échelle de dispersion (mm)',0,15,0.5,1.5],['resolution','Résolution affichée (mm)',0.1,5,0.1,1]],
+    model:'Série synthétique de cinq valeurs, arrondies à la résolution spécifiée. Incertitude-type illustrative √(s²/n + q²/12), avec s l’écart-type expérimental et q le pas d’une hypothèse d’arrondi rectangulaire indépendante. Un dispositif réel peut nécessiter d’autres composantes et une analyse de dépendance.',
+    task:'Comparer le résultat pour un décalage de 0 mm et de 2 mm. Que change le calcul de l’incertitude si la dispersion reste identique ?',
+    answer:'Le décalage déplace les lectures et la moyenne, parfois par pas discrets à cause de l’arrondi. À dispersion et résolution fixes, la composante d’incertitude ne corrige pas un biais. La validation doit examiner le biais par rapport à une référence.',
+    calculate({target,bias,spread,resolution}){
+      const samples=[-1.6,-0.5,0,0.7,1.4].map(factor=>Math.round((target+bias+factor*spread)/resolution)*resolution);
+      const stats=sensorStatistics(samples,target,resolution);
+      return {metrics:[['Moyenne',stats.mean,'mm'],['Écart moyen à la référence',stats.bias,'mm'],['Écart-type des mesures',stats.sd,'mm'],['Incertitude-type illustrative',stats.uncertainty,'mm']], series:samples.map(n=>labNumber(n)).join(' ; ')+' mm'};
+    }
+  },
+  mobile:{
+    title:'Déplacement d’un robot mobile',references:['mobile','odometry'],
+    parameters:[['left','Roue gauche (m/s)',-0.4,0.4,0.01,0.1],['right','Roue droite (m/s)',-0.4,0.4,0.01,0.2],['track','Voie entre roues (m)',0.08,0.4,0.01,0.2],['time','Durée (s)',0,6,0.1,2]],
+    model:'Deux roues, sol plan, roulement idéal et vitesses constantes. v=(vD+vG)/2, ω=(vD−vG)/b. L’intégration donne un arc de cercle ou une droite. Le cap initial est zéro vers +x.',
+    task:'Simuler vG=0,10 m/s et vD=0,20 m/s pendant 2 s avec b=0,20 m. Inverser les roues et comparer la trajectoire.',
+    answer:'On trouve v=0,15 m/s, ω=+0,50 rad/s, θ=+1 rad et R=0,30 m. Inverser les vitesses conserve v, inverse le cap et reflète la trajectoire par rapport à x.',
+    calculate({left,right,track,time}){
+      const result=robotPose(left,right,track,time);
+      const points=Array.from({length:41},(_,i)=>{const pose=robotPose(left,right,track,time*i/40);return [pose.x,pose.y];});
+      const limit=Math.max(.35,...points.flatMap(pair=>pair.map(Math.abs)))*1.1;
+      return {metrics:[['x final',result.x,'m'],['y final',result.y,'m'],['Cap final',result.angle,'rad'],['Vitesse',result.v,'m/s'],['Vitesse de rotation',result.omega,'rad/s']],
+        plot:labPlot(points,[-limit,-limit,limit,limit],'Trajectoire du centre du robot','x (m)','y (m)')};
+    }
+  },
+  navigation:{
+    title:'Navigation et cartographie',references:['mobile','odometry'],
+    parameters:[['range','Portée de balayage (cases)',1,5,1,3],['scan','Positions visitées',1,7,1,4]],
+    model:'Grille 6×6, poses exactes connues, quatre rayons orthogonaux sans bruit et déplacements limités à quatre voisins. Chaque case libre traversée coûte une étape. La recherche en largeur emprunte seulement les cases observées libres. Le modèle isole une carte d’occupation simplifiée.',
+    task:'Compare une seule pose et sept poses. Explique pourquoi augmenter la portée ne permet pas de voir à travers un obstacle.',
+    answer:'Une pose initiale n’observe que sa ligne et sa colonne, insuffisantes pour joindre la case d’arrivée. Plusieurs poses libèrent des branches du trajet. Un rayon cesse à la première case occupée, donc les cellules derrière restent inconnues tant qu’un autre point de vue ne les observe pas.',
+    calculate({range,scan}){
+      const {seen,path}=mapLabGrid(range,scan);
+      return {metrics:[['Cases observées',seen.size,'/ 36'],['Longueur du trajet',path.length?path.length-1:'Indisponible',path.length?'déplacements':'']], plot:gridLabPlot(seen,path)};
+    }
+  },
+  energie:{
+    title:'Consommation énergétique',references:['battery','mechanicalPower'],
+    parameters:[['volts','Tension nominale (V)',1,12,0.1,6],['ah','Capacité nominale (Ah)',0.1,6,0.1,2],['usable','Énergie utilisable (%)',10,100,1,75],['idle','Puissance à l’arrêt (W)',0,12,0.1,1],['driving','Puissance en mouvement (W)',0,20,0.1,5],['share','Temps en mouvement (%)',0,100,1,50]],
+    model:'E ≈ UQ, P moyenne pondérée par le temps, t ≈ E utile/P moyenne. Tensions et capacités nominales, charges par paliers. Température, résistance interne et pointes de courant ne sont pas simulées.',
+    task:'Pour 6 V et 2 Ah utilisables à 75 %, compare 50 % et 100 % du temps en mouvement avec 1 W à l’arrêt et 5 W en mouvement.',
+    answer:'E utile=9 Wh ; à mi-temps la puissance moyenne vaut 3 W, soit 3 h estimées. À plein temps on atteint 5 W, soit 1,8 h. Comparer à un enregistrement de courant et de tension sur un scénario réel.',
+    calculate({volts,ah,usable,idle,driving,share}){
+      const available=volts*ah*usable/100;
+      const power=idle*(1-share/100)+driving*share/100;
+      return {metrics:[['Énergie utile',available,'Wh'],['Puissance moyenne',power,'W'],['Autonomie estimée',power>0?available/power:'Indéterminée pour une charge nulle',power>0?'h':'']]};
+    }
+  }
+};
+
+function labPlot(points,[xmin,ymin,xmax,ymax],label,xLabel,yLabel,comparison=[]) {
+  const x = value=>62+176*(value-xmin)/(xmax-xmin);
+  const y = value=>208-176*(value-ymin)/(ymax-ymin);
+  const path = series=>series.map(([a,b])=>x(a).toFixed(2)+','+y(b).toFixed(2)).join(' ');
+  const xAxis=y(Math.max(ymin,Math.min(ymax,0))), yAxis=x(Math.max(xmin,Math.min(xmax,0)));
+  return `<svg class="engineering-plot" viewBox="0 0 310 255" role="img" aria-label="${e(label)}">
+    <g fill="none" stroke="currentColor" opacity=".45"><path d="M62 ${xAxis}H238 M${yAxis} 32V208"/></g>
+    <polyline points="${path(points)}" fill="none" stroke="#237666" stroke-width="3"/>
+    ${comparison.length?`<polyline points="${path(comparison)}" fill="none" stroke="#ac6b25" stroke-width="2" stroke-dasharray="6 4"/>`:''}
+    <circle cx="${x(points.at(-1)[0])}" cy="${y(points.at(-1)[1])}" r="4" fill="#237666"/>
+    <g fill="currentColor" font-size="12"><text x="62" y="228">${labNumber(xmin,2)}</text><text x="238" y="228" text-anchor="end">${labNumber(xmax,2)}</text>
+    <text x="155" y="247" text-anchor="middle">${e(xLabel)}</text><text x="42" y="19">${e(yLabel)} · ${labNumber(ymin,2)} à ${labNumber(ymax,2)}</text></g></svg>`;
+}
+
+function gridLabPlot(seen,path) {
+  const size=36;
+  const cells=Array.from({length:gridSize**2},(_,i)=>{
+    const x=i%gridSize,y=Math.floor(i/gridSize), kind=seen.get(gridKey([x,y]));
+    const fill=kind==='occupée'?'#6c5344':kind==='libre'?'#dceee4':'#e2e4e6';
+    return `<rect x="${x*size+1}" y="${y*size+1}" width="34" height="34" fill="${fill}"/>`;
+  }).join('');
+  return `<svg class="engineering-plot" viewBox="0 0 216 216" role="img" aria-label="Carte à six lignes et six colonnes. Vert pâle, libre. Brun, occupé. Gris, inconnu.">
+    ${cells}${path.length?`<polyline points="${path.map(([x,y])=>[x*size+18,y*size+18].join(',')).join(' ')}" fill="none" stroke="#237666" stroke-width="4"/>`:''}
+    <g fill="#183b38" font-size="13" font-weight="bold" text-anchor="middle"><text x="18" y="23">D</text><text x="198" y="203">A</text></g>
+  </svg>`;
+}
+
+function engineeringLabPanel(id) {
+  const lab=engineeringLabs[id];
+  const panel=document.createElement('section');
+  panel.className='card engineering-lab';
+  panel.id='engineering-lab-'+id;
+  panel.innerHTML=`<h3>${curriculumBadge()}${e(lab.title)}</h3><p>${e(lab.model)}</p>
+    <form><fieldset><legend>Paramètres du modèle</legend><div class="engineering-parameters">${lab.parameters.map(parameter=>{
+      const [name,label,min,max,step,value]=parameter;
+      return Array.isArray(min)
+        ? `<label>${e(label)} <select name="${name}">${min.map(([key,text])=>`<option value="${key}" ${String(max)===key?'selected':''}>${e(text)}</option>`).join('')}</select></label>`
+        : `<label>${e(label)} <input type="number" name="${name}" min="${min}" max="${max}" step="${step}" required value="${value}"></label>`;
+    }).join('')}</div></fieldset><button type="submit">Recalculer</button> <button type="reset">Rétablir les paramètres</button></form>
+    <p role="status" data-lab-status></p><div data-engineering-results></div><div data-engineering-plot></div>
+    <h4>Exercice</h4><p>${e(lab.task)}</p><details><summary>Voir le corrigé</summary><p>${e(lab.answer)}</p></details>
+    <p>Références : ${lab.references.map(key=>{const [,title,,url]=engineeringSources[key]; return `<a href="${e(url)}" target="_blank" rel="noopener">${e(title)}</a>`;}).join(' · ')}</p>`;
+  const form=panel.querySelector('form'), status=panel.querySelector('[data-lab-status]');
+  const draw=()=>{
+    if(!form.checkValidity()){
+      status.textContent='Corrige la valeur hors limites pour actualiser les résultats.';
+      panel.querySelector('[data-engineering-results]').replaceChildren();
+      panel.querySelector('[data-engineering-plot]').replaceChildren();
+      return;
+    }
+    const result=lab.calculate(Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,Number(value)])));
+    panel.querySelector('[data-engineering-results]').innerHTML=`<dl>${result.metrics.map(([label,value,unit])=>
+      `<div><dt>${e(label)}</dt><dd>${typeof value==='number'?labNumber(value):e(value)}${unit?' '+e(unit):''}</dd></div>`).join('')}</dl>${result.series?`<p>Mesures : ${e(result.series)}</p>`:''}`;
+    panel.querySelector('[data-engineering-plot]').innerHTML=result.plot||'';
+    status.textContent='Résultats calculés.';
+  };
+  form.addEventListener('input',draw);
+  form.onsubmit=event=>{event.preventDefault();draw();};
+  form.onreset=()=>setTimeout(draw,0);
+  draw();
+  return panel;
+}
+
+function engineeringLabCatalog() {
+  const panel=document.createElement('section');
+  panel.className='card';
+  panel.innerHTML=`<h3>${curriculumBadge()}Banc d’essai numérique</h3><div class="grid">${Object.entries(engineeringLabs).map(([id,lab])=>
+    `<button class="title-action" type="button" data-engineering-lab="${id}">${e(lab.title)}</button>`).join('')}</div>`;
+  panel.querySelectorAll('[data-engineering-lab]').forEach(button=>button.onclick=()=>showEngineeringLab(button.dataset.engineeringLab));
+  return panel;
+}
+
+function showEngineeringLab(id) {
+  if (!Object.hasOwn(engineeringLabs,id)) return;
+  rememberCampusRoute('engineering-lab',{id});
+  v.innerHTML=`<button type="button" onclick="showSpace('Banc d’essai')">Retour au banc d’essai</button><h2>Laboratoire de mécatronique</h2>`;
+  v.append(engineeringLabPanel(id));
+}
+
+function inlineEngineeringLab(id) {
+  const wrap=document.createElement('details');
+  wrap.className='engineering-lab-inline';
+  const heading=document.createElement('summary');
+  heading.innerHTML=curriculumBadge()+'Ouvrir le laboratoire · '+e(engineeringLabs[id].title);
+  wrap.append(heading,engineeringLabPanel(id));
+  return wrap;
+}

@@ -708,6 +708,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='chinois')bindCourseChoiceLab(v,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
   if(course.key==='methode')bindCourseChoiceLab(v,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
+  if(lesson.lab)exercise.before(inlineEngineeringLab(lesson.lab));
   if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
   v.append(tutorPanel(course,lesson));

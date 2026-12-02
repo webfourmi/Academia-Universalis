@@ -103,6 +103,10 @@ function showMath(space = 'accueil') {
   else if (space === 'demonstration' || space === 'problemes') showMathExercises(content,space);
   else if (space === 'formulaire') showMathFormulas(content);
   else content.innerHTML = '<p>Explore les sécantes, construis une preuve, résous un problème puis consigne ton raisonnement dans le carnet. Les activités couvrent la récurrence, le second degré, la dérivation et les probabilités binomiales.</p><p>Le cycle I est disponible. Les cycles II à VI sont en préparation.</p>';
+  if (lesson?.engineeringExtension) content.append(tutorPanel({key:'math',title:'Mathématiques'},{
+    ...lesson,goal:lesson.objective,activity:lesson.prompt,correction:lesson.solution,seminar:lesson.transfer,
+    sources:[lesson.engineeringExtension[2]]
+  }));
   if (space==='accueil'||space==='cycle-1') {
     const link=document.createElement('button');
     link.type='button';

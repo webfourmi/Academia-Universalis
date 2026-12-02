@@ -17,6 +17,7 @@ const campusSpaces = {
   'Amphithéâtre': 'Suivre une conférence ou une lecture de cours.',
   'Séminaires': 'Préparer une argumentation ou un devoir comparatif.',
   'Laboratoire': 'Formuler une hypothèse et la tester.',
+  'Banc d’essai': 'Comparer les modèles des circuits, du mouvement et des capteurs.',
   'Atelier': 'Appliquer une méthode et produire une réponse.',
   'Musée': 'Analyser un objet et son contexte.',
   'Observatoire': 'Observer un phénomène et noter les conditions de l’observation.',
@@ -67,7 +68,7 @@ function recordReview(course,lesson,correct){
 function showCampus() {
   const accents={'Amphithéâtre':'lecture','Séminaires':'seminar','Laboratoire':'lab','Atelier':'workshop','Musée':'museum'};
   const engineering=curriculumMode()!=='libre';
-  const entries=Object.entries(campusSpaces).filter(([name])=>!engineering||
+  const entries=Object.entries({...campusSpaces,...engineeringWorkspaces}).filter(([name])=>!engineering||
     !['Salon de lecture','Vie du campus','Musée','Observatoire'].includes(name));
   const heading=engineering?'Campus · Sciences de l’ingénieur':'Le campus universitaire';
   v.innerHTML='<h2>'+heading+'</h2><p class="au-campus-intro">Explorer, argumenter, expérimenter et approfondir les enseignements.</p><div class="grid au-campus-grid">'+entries
@@ -207,6 +208,11 @@ function showSpace(name) {
   if(name==='Mathématiques'){showMath();return;}
   if(name==='Carnet littéraire'){openSubjectNotebook('Littérature');return;}
   rememberCampusRoute('space',{name});
+  if(Object.hasOwn(engineeringWorkspaces,name)){showEngineeringWorkspace(name);return;}
+  if(name==='Banc d’essai'){
+    v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>Banc d’essai</h2>';
+    v.append(engineeringLabCatalog());return;
+  }
   if(name==='Salon de lecture'){literaryPanel(name);return;}
   if(name==='Projets universitaires'){showPractice(name);return;}
   if(name==='Compétences et erreurs'){showCompetencies();return;}
@@ -241,6 +247,7 @@ function showSpace(name) {
     (showDescription?'<article class="card">'+activities[name]+'</article>':'');
   v.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.course,button.dataset.lessonId));
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
+  if(name==='Laboratoire')v.append(engineeringLabCatalog());
   if(['Séminaires','Laboratoire','Atelier','Cabinet de recherche'].includes(name))v.append(practicePanel(name));
   if(name==='Planning')v.querySelector('article').before(planningPanel());
   if(!engineering && ['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));

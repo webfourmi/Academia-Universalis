@@ -1,0 +1,177 @@
+const engineeringProjectKey = 'au-01';
+const engineeringWorkspaces = {
+  'Bureau d’études':'Préparer le cahier des charges, les plans et les pièces du robot.',
+  'Hangar robotique':'Suivre les missions, documenter les essais et constituer le portfolio.'
+};
+const engineeringMissions = [
+  ['Cahier des charges','Quantifie l’encombrement, la masse cible, l’autonomie et la condition d’arrêt. Décris le terrain et les personnes présentes.','Un tableau besoin → exigence → méthode → seuil.', 'methode:protocole-robotique'],
+  ['Dimensionnement','Choisis les dimensions de roue, la voie et la vitesse maximale. Prédis la vitesse de rotation et estime la puissance.','Un calcul coté et ses hypothèses, avec marge.', 'robotique:mobile-differentiel'],
+  ['Forces et frottements','Établis un bilan des efforts et une borne d’adhérence pour les roues motrices. Fournis un scénario défavorable.','Un schéma des forces et la plage de terrain prévue.', 'physique:forces'],
+  ['Modélisation du châssis','Construis une esquisse FreeCAD avec des paramètres d’interface séparés. Réserve l’accès à l’alimentation et le passage des câbles.','Le plan coté ou sa référence, et deux essais de dimensions.', 'conception-numerique:chassis'],
+  ['Fabrication du châssis','Prépare un coupon avec l’Ender-3 V3 Plus, vérifie l’échelle et les jeux, puis imprime le châssis si le coupon est conforme.','Profil du trancheur, orientation, cotes du coupon et anomalies.', 'materiaux:polymeres-structure'],
+  ['Choix des moteurs','Vérifie régime après réduction, couple utile et courant au démarrage sous la tension disponible.','Une comparaison chiffrée des options accessibles.', 'genie-mecanique:transmissions'],
+  ['Circuit électrique','Dessine l’alimentation basse tension, la coupure, le pilote et le retour commun lorsque nécessaire. Vérifie la documentation avant le montage.','Schéma avec tensions, courants et limites. Relevés de continuité et polarité hors mouvement.', 'electronique:commande-et-protection'],
+  ['Programmation du microcontrôleur','Teste la boucle lecture, validité, décision, commande et journal. Pour le premier essai, remplace la commande des moteurs par un message série.','Code commenté, référence de version et tests de branchement.', 'informatique:embarque'],
+  ['Installation et étalonnage des capteurs','Aligne le capteur et compare plusieurs lectures à des distances de référence. Identifie les cibles et éclairages difficiles.','Tableau des lectures, unité, correction du biais éventuel et dispersion.', 'methode:protocole-robotique'],
+  ['Programmation des déplacements','Simule ligne droite, rotation sur place et arc. Vérifie les signes gauche et droite avant un essai roues levées.','Prévisions, code et comparaison avec mesures indépendantes au sol.', 'robotique:mobile-differentiel'],
+  ['Évitement des obstacles','Teste une lecture normale, une lecture périmée et un obstacle proche. Arrête sur lecture invalide. Vérifie le seuil d’arrêt en zone dégagée.','Seuil calculé, cas limites et relevés de freinage.', 'robotique:capteurs-obstacles'],
+  ['Tests et documentation','Rejoue le plan de validation. Classe les anomalies et justifie chaque écart. Rassemble des preuves de calcul, simulation et essai réel.','Résultats liés aux exigences et portfolio final.', 'methode:synthese-documentee']
+];
+const engineeringProjectFields = [
+  ['requirements','Cahier des charges'],['drawings','Plans et fichiers de conception'],
+  ['parts','Nomenclature des composants'],['budget','Budget prévisionnel'],
+  ['code','Code source ou référence de version'],['journal','Journal expérimental'],
+  ['results','Résultats et mesures'],['issues','Anomalies et remédiation'],['portfolio','Portfolio et liens vers les preuves']
+];
+const engineeringProjectRubric = [
+  ['science','Compréhension scientifique',4],['design','Conception et dimensionnement',4],
+  ['program','Programmation et intégration',3],['build','Réalisation technique',3],
+  ['test','Tests, sécurité et fiabilité',4],['document','Documentation et argumentation',2]
+];
+const engineeringProofs = [
+  ['theory','Validation théorique','Calcul vérifié, hypothèses et référence.'],
+  ['simulation','Simulation réussie','Modèle et réglages, résultat attendu et observé.'],
+  ['physical','Réalisation physique testée','Date, configuration, conditions, mesures et critère respecté.']
+];
+const engineeringFieldLimit=16000;
+
+function validEngineeringProjects(value) {
+  const validMap=(map,test)=>map===undefined||Boolean(map&&typeof map==='object'&&!Array.isArray(map)
+    &&Object.entries(map).every(([key,entry])=>test(key,entry)));
+  const validText=text=>typeof text==='string'&&text.length<=engineeringFieldLimit;
+  return validMap(value,(id,record)=>id===engineeringProjectKey&&record&&typeof record==='object'&&!Array.isArray(record)
+    &&Object.keys(record).every(key=>['fields','missions','proofs','grades'].includes(key))
+    &&validMap(record.fields,(key,text)=>engineeringProjectFields.some(([known])=>known===key)&&validText(text))
+    &&validMap(record.missions,(key,row)=>/^([1-9]|1[0-2])$/.test(key)&&row&&validText(row.evidence)&&typeof row.completed==='boolean'&&(!row.completed||Boolean(row.evidence.trim())))
+    &&validMap(record.proofs,(key,text)=>engineeringProofs.some(([known])=>known===key)&&validText(text))
+    &&validMap(record.grades,(key,grade)=>['initial','revised'].includes(key)&&grade&&typeof grade==='object'&&!Array.isArray(grade)
+      &&Object.keys(grade).length===engineeringProjectRubric.length
+      &&engineeringProjectRubric.every(([criterion,,max])=>Number.isFinite(grade[criterion])&&grade[criterion]>=0&&grade[criterion]<=max)));
+}
+
+function engineeringProject() {
+  return S.engineeringProjects?.[engineeringProjectKey]||{};
+}
+
+function saveEngineeringProject(update) {
+  const engineeringProjects={...S.engineeringProjects,[engineeringProjectKey]:{...engineeringProject(),...update}};
+  return validEngineeringProjects(engineeringProjects)&&auditSave({engineeringProjects});
+}
+
+function engineeringGradeTotal(grade) {
+  return grade ? engineeringProjectRubric.reduce((sum,[key])=>sum+grade[key],0) : undefined;
+}
+
+function engineeringProjectSummary() {
+  const record=engineeringProject();
+  const total=Object.values(record.missions||{}).filter(mission=>mission.completed).length;
+  return `<section class="card engineering-project-summary"><h3>${curriculumBadge()}<button class="title-action" type="button" onclick="showSpace('Hangar robotique')">AU-01 · Robot mobile explorateur</button></h3>
+    <p>${total} / ${engineeringMissions.length} missions documentées</p>
+    <ul>${engineeringProofs.map(([key,label])=>`<li>${e(label)} · ${record.proofs?.[key]?.trim()?'preuve consignée':'à documenter'}</li>`).join('')}</ul>
+    <p>Note initiale : ${record.grades?.initial?labNumber(engineeringGradeTotal(record.grades.initial),2)+' / 20':'à renseigner'} · Après révision : ${record.grades?.revised?labNumber(engineeringGradeTotal(record.grades.revised),2)+' / 20':'à renseigner'}</p></section>`;
+}
+
+function engineeringProjectStatus(form,text,successful) {
+  form.querySelector('[role=status]').textContent=successful?text:'Enregistrement impossible sur cet appareil.';
+}
+
+function engineeringProjectFieldsPanel(workspace) {
+  const fields=engineeringProject().fields||{};
+  const selected=workspace==='Bureau d’études'?engineeringProjectFields.slice(0,5):engineeringProjectFields.slice(5);
+  const panel=document.createElement('section');
+  panel.className='card engineering-project-fields';
+  panel.innerHTML=`<h3>${workspace==='Bureau d’études'?'Dossier de conception':'Journal et portfolio'}</h3>
+    <form>${selected.map(([key,label])=>`<label class="engineering-field">${e(label)}<textarea name="${key}" maxlength="${engineeringFieldLimit}" rows="4">${e(fields[key])}</textarea></label>`).join('')}
+    <button>Enregistrer le dossier</button><p role="status"></p></form>`;
+  panel.querySelector('form').onsubmit=event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const updated={...engineeringProject().fields,...Object.fromEntries(new FormData(form))};
+    engineeringProjectStatus(form,'Dossier enregistré.',saveEngineeringProject({fields:updated}));
+  };
+  return panel;
+}
+
+function engineeringMissionsPanel() {
+  const panel=document.createElement('section');
+  const records=engineeringProject().missions||{};
+  panel.className='card';
+  panel.innerHTML=`<h3>Les douze missions</h3>${engineeringMissions.map(([name,task,evidence],index)=>{
+    const record=records[index+1];
+    return `<details class="engineering-mission"><summary>${index+1}. ${e(name)}${record?.completed?' ✓':''}</summary>
+      <p>${e(task)}</p><p><strong>Pièce attendue</strong> · ${e(evidence)}</p><button type="button" data-mission-lesson="${index}">Ouvrir la leçon associée</button>
+      <form data-mission="${index+1}"><label class="engineering-field">Preuve ou observation<textarea name="evidence" maxlength="${engineeringFieldLimit}" rows="3">${e(record?.evidence)}</textarea></label>
+        <label><input name="completed" type="checkbox" ${record?.completed?'checked':''}> Mission documentée</label>
+        <p><button>Enregistrer la mission</button></p><p role="status"></p></form></details>`;
+  }).join('')}`;
+  panel.querySelectorAll('[data-mission-lesson]').forEach(button=>button.onclick=()=>{
+    curriculumLesson(engineeringMissions[Number(button.dataset.missionLesson)][3])?.open();
+  });
+  panel.querySelectorAll('form').forEach(form=>form.onsubmit=event=>{
+    event.preventDefault();
+    const fields=new FormData(form), evidence=fields.get('evidence').trim(), completed=fields.has('completed');
+    if(completed&&!evidence){
+      form.querySelector('[role=status]').textContent='Ajoute une preuve ou une observation pour marquer la mission documentée.';
+      return;
+    }
+    const key=form.dataset.mission;
+    const missions={...engineeringProject().missions,[key]:{evidence,completed}};
+    const saved=saveEngineeringProject({missions});
+    if(saved)form.closest('details').querySelector('summary').textContent=key+'. '+engineeringMissions[Number(key)-1][0]+(completed?' ✓':'');
+    engineeringProjectStatus(form,'Mission enregistrée.',saved);
+  });
+  return panel;
+}
+
+function engineeringProjectEvaluation() {
+  const panel=document.createElement('section'), record=engineeringProject();
+  panel.className='card';
+  panel.innerHTML=`<h3>Preuves et évaluation du projet</h3><form id="engineering-proofs">
+      ${engineeringProofs.map(([key,label,help])=>`<label class="engineering-field">${e(label)}<small>${e(help)}</small>
+        <textarea name="${key}" maxlength="${engineeringFieldLimit}" rows="3">${e(record.proofs?.[key])}</textarea></label>`).join('')}
+      <button>Enregistrer les preuves</button><p role="status"></p></form>
+    <div class="grid">${[['initial','Première évaluation'],['revised','Après correction et révision']].map(([stage,label])=>`<form class="engineering-grade" data-stage="${stage}">
+      <fieldset><legend>${label}</legend>${engineeringProjectRubric.map(([key,criterion,max])=>`<label class="engineering-criterion"><span>${e(criterion)} / ${max}</span>
+        <input type="number" step="0.25" min="0" max="${max}" name="${key}" required value="${e(record.grades?.[stage]?.[key])}"></label>`).join('')}
+      <p>Total sur 20 · <output>${e(engineeringGradeTotal(record.grades?.[stage]) ?? '—')}</output></p>
+      <button>Enregistrer l’évaluation</button><p role="status"></p></fieldset></form>`).join('')}</div>
+    <button type="button" id="engineering-export-project">Exporter le portfolio AU-01</button>`;
+  panel.querySelector('#engineering-proofs').onsubmit=event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const proofs=Object.fromEntries([...new FormData(form)].map(([key,text])=>[key,text.trim()]));
+    engineeringProjectStatus(form,'Preuves enregistrées.',saveEngineeringProject({proofs}));
+  };
+  panel.querySelectorAll('.engineering-grade').forEach(form=>form.onsubmit=event=>{
+    event.preventDefault();
+    const stage=form.dataset.stage;
+    const grade=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,Number(value)]));
+    if(saveEngineeringProject({grades:{...engineeringProject().grades,[stage]:grade}})){
+      form.querySelector('output').value=labNumber(engineeringGradeTotal(grade),2);
+      engineeringProjectStatus(form,'Évaluation enregistrée.',true);
+    }else engineeringProjectStatus(form,'',false);
+  });
+  panel.querySelector('#engineering-export-project').onclick=()=>downloadBackup({
+    projet:'AU-01', titre:'Robot mobile explorateur', export:localStudyDate(),
+    ...engineeringProject(), grille:engineeringProjectRubric
+  },'academia-portfolio-AU-01-'+localStudyDate()+'.json');
+  return panel;
+}
+
+function showEngineeringWorkspace(name) {
+  const office=name==='Bureau d’études';
+  const other=office?'Hangar robotique':'Bureau d’études';
+  v.innerHTML=`<button type="button" onclick="go(11)">Retour aux espaces</button><h2>${curriculumBadge()}${e(name)}</h2>
+    <p>AU-01 · Robot mobile explorateur</p>
+    <details class="card"><summary>Consignes du banc et de l’atelier</summary>
+      <p>Commence en simulation. Pour un essai physique, utilise une source basse tension protégée, une coupure accessible et une zone sans tiers. Coupe l’alimentation avant une modification et immobilise le châssis pour le premier essai avec les roues dégagées.</p>
+      <p>Pour l’Ender-3 V3 Plus, imprime d’abord un coupon. Évite les pièces chaudes et mobiles, laisse refroidir les pièces avant manipulation et suis la notice de la machine.</p>
+      <p><a href="${e(engineeringSources.drive[3])}" target="_blank" rel="noopener">Documentation d’un pilote de moteur</a> · <a href="${e(engineeringSources.printer[3])}" target="_blank" rel="noopener">Documentation Creality</a></p>
+    </details><p><button type="button" id="engineering-other-space">${e(other)}</button> <button type="button" onclick="showSpace('Banc d’essai')">Banc d’essai</button></p>`;
+  v.querySelector('#engineering-other-space').onclick=()=>showSpace(other);
+  v.append(engineeringProjectFieldsPanel(name));
+  if(!office){
+    v.append(engineeringMissionsPanel(),engineeringProjectEvaluation());
+    v.insertAdjacentHTML('beforeend',engineeringExamSummary());
+  }
+}

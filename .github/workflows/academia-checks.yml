@@ -11,10 +11,13 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.cjs
+      - run: node tests/engineering.cjs
   browser-checks:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,3 +30,4 @@ jobs:
           curl --retry 10 --retry-connrefused --fail --silent http://localhost:8765/ -o /dev/null
           node tests/browser.cjs
           node tests/curriculum-browser.cjs
+          node tests/pwa-upgrade.cjs

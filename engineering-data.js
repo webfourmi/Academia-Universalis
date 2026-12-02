@@ -34,6 +34,7 @@ const engineeringSources = {
   polymer:engineeringText('Prusa Research','PETG · Knowledge Base','s. d.','https://help.prusa3d.com/article/petg_2059','Conseils de fabrication et comparaison qualitative. Source fabricant, sans généralisation à toutes les formulations.'),
   drive:engineeringText('Texas Instruments','DRV8833 Dual H-Bridge Motor Driver, rév. E','2015','https://www.ti.com/lit/ds/symlink/drv8833.pdf','Pont en H, logique de commande, limite de courant et protections.'),
   sensor:engineeringText('STMicroelectronics','VL53L0X · Time-of-Flight ranging sensor','s. d.','https://www.st.com/resource/en/datasheet/vl53l0x.pdf','Caractéristiques dans des conditions documentées de cible et d’éclairage.'),
+  arm:engineeringText('Kevin M. Lynch et Frank C. Park · Northwestern University','Modern Robotics, 4.1.1 · Product of Exponentials Formula in the Space Frame','2017','https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/','Repère de base et cinématique directe d’une chaîne ouverte.'),
   mobile:engineeringText('Kevin M. Lynch et Frank C. Park · Northwestern University','Modern Robotics, 13.1 · Wheeled Mobile Robots','2017','https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-1-wheeled-mobile-robots/','Modélisation cinématique et contraintes des robots à roues.'),
   odometry:engineeringText('Kevin M. Lynch et Frank C. Park · Northwestern University','Modern Robotics, 13.4 · Odometry','2017','https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/','Estimation du mouvement du châssis à partir du mouvement des roues.')
 };
@@ -50,7 +51,7 @@ function engineeringLesson(id,title,{goal,prerequisite,sections,dossier,activity
     glossary,code,lab,
     sources:sources.map(key=>engineeringSources[key]),
     campusSpaces:['Amphithéâtre'],
-    plan:true,
+    plan:[[0,'Principes et modèle'],[2,'Application et limites']],
     review:'À J+2, explique de mémoire la formule ou la procédure avec ses hypothèses. À J+7, refais le calcul avec les données du séminaire. À J+30, applique la méthode à un résultat du projet et compare avec la prédiction.'
   };
 }
