@@ -421,3 +421,30 @@ Object.assign(engineeringLabs,{
  calculate({B,I,L,angle}){const F=B*I*L*Math.sin(angle*Math.PI/180);return {metrics:[['Force magnétique',F,'N'],['Force magnétique',1000*F,'mN']],plot:labPlot(Array.from({length:181},(_,i)=>[i,1000*B*I*L*Math.sin(i*Math.PI/180)]),[0,0,180,Math.max(.001,1000*B*I*L)],'Force selon l’angle','Angle (°)','Force (mN)')};}
  }
 });
+
+Object.assign(engineeringLabs,{
+ 'rc-charge':{
+ title:'Charge et décharge RC',references:['rc','ohm'],
+ parameters:[['R','Résistance (kΩ)',1,100,1,10],['C','Capacité (µF)',1,100,1,10],['U','Tension finale (V)',0,12,.1,5],['initial','Tension initiale (V)',0,12,.1,0],['t','Temps observé (s)',0,5,.01,.1]],
+ model:'Circuit RC idéal : τ=RC, u(t)=U+(u0−U)exp(−t/τ). Pas de fuite ni résistance interne du condensateur.',
+ task:'Prédire la tension à une constante de temps pour une charge de 0 à 5 V, puis une décharge de 5 à 0 V.',
+ answer:'3,161 V puis 1,839 V. À 5τ, il reste environ 0,674 % de l’écart initial.',
+ calculate({R,C,U,initial,t}){const tau=R*C/1000,f=x=>U+(initial-U)*Math.exp(-x/tau),end=Math.max(t,5*tau);return {metrics:[['Constante de temps',tau,'s'],['Tension observée',f(t),'V'],['Courant signé',(U-f(t))/R,'mA'],['Énergie stockée',.5*C*1e-6*f(t)**2,'J']],plot:labPlot(Array.from({length:121},(_,i)=>[end*i/120,f(end*i/120)]),[0,0,end,Math.max(1,U,initial)],'Tension du condensateur','Temps (s)','Tension (V)')};}
+ },
+ 'pont-charge':{
+ title:'Pont diviseur et charge du voltmètre',references:['meter','ohm'],
+ parameters:[['U','Source (V)',0,12,.1,5],['R1','Résistance haute (kΩ)',1,200,1,100],['R2','Résistance basse (kΩ)',1,200,1,100],['Rm','Résistance du voltmètre (kΩ)',10,10000,10,10000]],
+ model:'Voltmètre modélisé par une résistance parallèle à R2. Source idéale.',
+ task:'Comparer un voltmètre de 10 MΩ et de 100 kΩ sur un pont de deux résistances de 100 kΩ.',
+ answer:'Sans charge 2,5 V ; avec 10 MΩ environ 2,488 V ; avec 100 kΩ environ 1,667 V.',
+ calculate({U,R1,R2,Rm}){const q=R2*Rm/(R2+Rm),ideal=U*R2/(R1+R2),actual=U*q/(R1+q);return {metrics:[['Tension idéale',ideal,'V'],['Tension mesurée',actual,'V'],['Écart',actual-ideal,'V'],['Écart relatif',ideal?100*(actual/ideal-1):'Indéfini',ideal?'%':'']]};}
+ },
+ 'moteur-cc':{
+ title:'Moteur CC : courant et puissance',references:['drive','mechanicalPower','ohm'],
+ parameters:[['U','Tension (V)',1,12,.1,6],['R','Résistance (Ω)',1,20,.1,4],['fraction','Force contre-électromotrice (% de U)',0,100,1,67]],
+ model:'Régime permanent moteur idéal : E=fraction×U, I=(U−E)/R. Puissance convertie EI avant pertes mécaniques. Le courant de blocage théorique U/R ne dimensionne pas seul les protections.',
+ task:'Comparer le blocage et E=4 V pour U=6 V et R=4 Ω.',
+ answer:'Blocage 1,5 A, 9 W Joule ; à E=4 V, 0,5 A, 1 W Joule et 2 W convertis.',
+ calculate({U,R,fraction}){const E=U*fraction/100,I=(U-E)/R;return {metrics:[['Courant',I,'A'],['Courant théorique de blocage',U/R,'A'],['Puissance électrique',U*I,'W'],['Pertes Joule',R*I*I,'W'],['Puissance convertie',E*I,'W']],plot:labPlot([[0,U/R],[100,0]],[0,0,100,U/R],'Courant selon la force contre-électromotrice','E/U (%)','Courant (A)')};}
+ }
+});
