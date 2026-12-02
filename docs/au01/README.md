@@ -1,4 +1,11 @@
-# AU-01 firmware diagnostic A
-Prototype sans activation des moteurs. Controller.h : automate pur, horodatage modulo 32 bits, arrêt mémorisé et réarmement sur front après relâchement. Seuil 150 mm fictif pour tests uniquement, à remplacer après mesure du freinage. Le réarmement déclenche une demande de marche : prévoir commande de départ séparée et anti-rebond avant activation réelle. au01.ino maintient les quatre sorties à zéro, capteur volontairement invalide. Ne pas connecter l'énergie motrice. Aucun freinage physique garanti. 
-Tests hôte : g++ -std=c++11 -Wall -Wextra -pedantic test_controller.cpp -o test_controller && ./test_controller. Pour Arduino IDE ouvrir au01.ino dans le dossier au01 ; déplacer le fichier de test hors du dossier de compilation Arduino (main hôte incompatible). 
-Restent : acquisition VL53L0X avec statut et délai borné, encodeurs, régulation vitesse, anti-rebond, séparation réarmement/départ, vérification pilote et états reset, intégration et essais. Sources de référence à consulter avant intégration : https://docs.arduino.cc/language-reference/en/functions/time/millis/ ; https://www.pololu.com/product/2490 ; https://www.ti.com/lit/ds/symlink/drv8833.pdf . Aucun essai physique ni compilation Arduino effectué.
+# AU-01 firmware diagnostic B
+
+Prototype de diagnostic. Le sketch écrit toujours LOW sur les sorties et maintient une lecture volontairement invalide. L’automate mémorise un défaut, accepte un réarmement sur front si la lecture est de nouveau valide et exige ensuite un front de départ distinct. Le seuil de 150 mm est une valeur de test. La distance d’arrêt et la sûreté du montage restent à mesurer.
+
+## Recette
+Depuis la racine du dépôt :
+
+- Hôte : `g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test`.
+- Cible Uno : `arduino-cli compile --fqbn arduino:avr:uno --warnings all docs/au01`, avec le cœur Arduino AVR installé. La macro ARDUINO exclut le main des tests hôte du build cible.
+
+Restent l’acquisition capteur avec statut et délai borné, les encodeurs, la régulation, l’anti-rebond, le contrôle du pilote et des états au reset, ainsi que l’intégration physique. La [fiche Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3/), la [fiche porte-capteur Pololu](https://www.pololu.com/product/2490) et la [fiche TI du DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf) ont été consultées. Aucun téléversement sur carte ni essai moteur réalisé.

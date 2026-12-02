@@ -31,8 +31,9 @@ async function verifyEngineering(page) {
   assert.equal(await page.evaluate(()=>lessonForNote('mathematiques-appliquees:equations-calibrage:td:0').lesson.id),'equations-calibrage');
   await page.evaluate(()=>go(11));
   await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
-  assert.equal(await page.locator('[data-engineering-lab]').count(),13);
-  for(const id of ['circuits','moments','transmissions','cinematique','pid','incertitudes','mobile','navigation','energie','integration','premier-ordre','instrumentation','tolerances']){
+  const labIds=await page.locator('[data-engineering-lab]').evaluateAll(buttons=>buttons.map(button=>button.dataset.engineeringLab));
+  assert.equal(labIds.length,37);
+  for(const id of labIds){
     await page.locator(`[data-engineering-lab="${id}"]`).click();
     const lab=page.locator('#engineering-lab-'+id);
     assert.ok(await lab.locator('[data-engineering-results] dd').count());

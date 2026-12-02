@@ -13,6 +13,8 @@ jobs:
       - run: node tests/smoke.cjs
       - run: node tests/engineering.cjs
       - run: node tests/engineering-code.cjs
+      - run: node tests/engineering-project-state.cjs
+      - run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test
   browser-checks:
     runs-on: ubuntu-24.04
     steps:

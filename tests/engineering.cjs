@@ -23,7 +23,7 @@ assert.equal(evaluate("[...curriculumReferences.get('mecatronique')].every(ref=>
 assert.equal(evaluate('engineeringMissions.every(([, , , reference])=>curriculumLesson(reference))'),true);
 const holes=evaluate('allStudyCourses().flatMap(c=>c.lessons).filter(l=>l.glossary?.length&&l.assessmentGuide).filter(l=>editorialStatus(l)!=="Structure complète").map(l=>l.title).join(",")');
 assert.equal(holes,'');
-assert.equal(evaluate('Object.keys(engineeringLabs).length'),13);
+assert.equal(evaluate('Object.keys(engineeringLabs).length'),37);
 assert.equal(evaluate('Object.keys(engineeringTutor).length'),8);
 assert.equal(evaluate('engineeringProjectRubric.reduce((sum,[,,value])=>sum+value,0)'),20);
 assert.equal(evaluate('engineeringMissions.length'),12);
@@ -60,3 +60,17 @@ close(evaluate('firstOrderStep(0,.3,.4,.4,1)[1].exact'),.3*(1-Math.exp(-1)));
 close(evaluate('engineeringLabs.instrumentation.calculate({source:5,upper:100,lower:100,meter:1000}).metrics[2][1]'),50/21);
 close(evaluate('engineeringLabs.tolerances.calculate({part:10,slot:10.25,partTol:.05,slotTol:.05,margin:.02}).metrics[1][1]'),.11);
 console.log('Catalogue, références, barème et modèles mécatroniques vérifiés.');
+
+const modelChecks=evaluate(`Object.entries(engineeringLabs).flatMap(([id,lab])=>{
+  const variants=lab.parameters.reduce((rows,[name,,min,max,,initial])=>{
+    const values=Array.isArray(min)?min.map(([value])=>Number(value)):[...new Set([min,initial,max])];
+    return rows.flatMap(row=>values.map(value=>({...row,[name]:value})));
+  },[{}]);
+  const invalid=variants.filter(params=>{
+    const result=lab.calculate(params);
+    return !result.metrics?.length||result.metrics.some(([,value])=>typeof value==='number'&&!Number.isFinite(value))
+      || /NaN|Infinity/.test(result.plot||'');
+  });
+  return invalid.length?[[id,invalid[0]]]:[];
+})`);
+assert.equal(JSON.stringify(modelChecks),'[]','Sorties non finies : '+JSON.stringify(modelChecks));
