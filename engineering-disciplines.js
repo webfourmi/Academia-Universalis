@@ -174,6 +174,8 @@ engineeringDisciplines.push(
         goal:'Calculer les courants, les tensions et la puissance dissipée dans un circuit résistif.',
         prerequisite:'Unités de tension, courant et résistance, et équations du premier degré.',
         sections:[
+    ["Analyse nodale et conservation","Dans un réseau résistif idéal, fixer le potentiel de référence à 0 V. Un nœud V relié à 6 V par 100 Ω et à la masse par 200 Ω vérifie (V−6)/100+V/200=0. On obtient V=4 V et I=20 mA. Le signe négatif d’un courant calculé signifie que son sens réel est opposé au sens choisi. Référence consultée : OpenStax, University Physics 2, §10.3, https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules."],
+    ["Bilan de puissance","Dans cet exemple, la source fournit 0,12 W. Les résistances dissipent 0,04 W et 0,08 W ; le bilan est cohérent. Ce contrôle indépendant permet de détecter certaines erreurs de signe ou d’unité."],
           ['Trois grandeurs','La tension est une différence de potentiel en volts, le courant un débit de charge en ampères et la résistance s’exprime en ohms. Pour une résistance ohmique, U=RI [1].'],
           ['Série et parallèle','En série, le courant est commun aux éléments. En parallèle, la tension est commune aux branches. La loi des nœuds impose un bilan des courants et la loi des mailles un bilan des tensions [2].'],
           ['Mesure et puissance','Mesurer la tension en parallèle et le courant avec une méthode adaptée qui ne court-circuite pas la source. Pour une résistance, P=UI=I²R, en watts. Comparer à la puissance admissible du composant.'],
@@ -192,6 +194,8 @@ engineeringDisciplines.push(
         goal:'Expliquer l’emploi d’un étage de puissance et choisir les vérifications minimales avant de commander un moteur.',
         prerequisite:'Courant continu, lois de Kirchhoff et PWM.',
         sections:[
+    ["Modèle électrique du moteur","Pour un moteur continu à aimants permanents, le modèle simplifié est U=Ri+L di/dt+keω. En régime établi à vitesse nulle, i=U/R si aucune limitation n’intervient. Le courant de démarrage évolue avec l’inductance et la vitesse : ne pas confondre courant instantané initial et courant de blocage établi."],
+    ["Budget et protections","Deux moteurs hypothétiques de 0,25 A chacun et une électronique de 0,15 A sur le même rail demandent 0,65 A en régime établi. Deux courants de blocage de 1,4 A conduiraient à 2,95 A au total sans limitation. Ce calcul ne prescrit pas un calibre de fusible : vérifier transitoires, conducteurs, source, pilote et coordination des protections à partir des fiches exactes."],
           ['Commande et puissance','La sortie du microcontrôleur demande un état à un pilote. Dans un modèle de commutation, le transistor coupe ou établit un trajet de courant. Son échauffement dépend notamment du courant traversant et de la résistance à l’état passant.'],
           ['Pont en H','Un pont en H permet d’inverser la polarité appliquée à un moteur. Les modes repos, frein ou roue libre dépendent du pilote et de ses commandes. Utilise sa table de vérité [1].'],
           ['Défaillances','Vérifie tension admissible, courant de démarrage, limites thermiques et découplage. L’inductance empêche une variation instantanée du courant. Le montage doit proposer les chemins de recirculation prévus dans sa documentation [1].'],
