@@ -219,6 +219,8 @@ engineeringDisciplines.push(
       goal:'Choisir une liaison de roue, calculer vitesse et couple après réduction et identifier les pertes.',
       prerequisite:'Moments, vitesse angulaire et équilibre.',
       sections:[
+    ["Transmission à plusieurs étages","Pour deux étages de réduction i₁=3 et i₂=4, le rapport total est 12. Avec des rendements de 0,90 et 0,85, le rendement total est 0,765. À 1200 tr/min et 0,02 N·m en entrée, la sortie tourne à 100 tr/min et fournit environ 0,184 N·m. La puissance de sortie est environ 1,92 W contre 2,51 W en entrée."],
+    ["Démonstration énergétique","Pour une rotation autour d’un axe fixe, dW=τ dθ, donc P=τ dθ/dt=τω. La relation explique le compromis couple-vitesse d’une transmission. Référence contrôlée : OpenStax University Physics 1 §10.8, équation 10.31, https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion."],
         ['Liaison et guidage','Une rotation guidée permet un mouvement relatif autour d’un axe. Le montage de roue prévoit l’axe, le guidage, le maintien axial et un support assez rigide. Documenter les efforts radiaux et axiaux, qui dépendent de la géométrie.'],
         ['Rapports','Pour deux roues dentées externes de même module, le rapport de réduction i=z_sortie/z_entrée. Hors glissement, la norme de la vitesse de sortie vaut ω_entrée/i et son sens est opposé.'],
         ['Couple et rendement','En régime établi, P_sortie=ηP_entrée avec 0<η≤1. Puisque P=τω [1], la norme du couple utile est ηiτ_entrée. Les unités sont rad/s et N·m. La réduction ne crée pas de puissance.'],
