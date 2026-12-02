@@ -62,7 +62,7 @@ const civilisations = [
   "sections": [
     [
       "Parentés",
-      "Humains, chimpanzés et bonobos partagent un ancêtre commun. Les humains ne descendent pas des chimpanzés actuels. L’évolution est ramifiée, non une marche vers la perfection. [1] Imaginez une bifurcation : deux populations issues d’une même population ancestrale suivent des trajectoires différentes. Chaque branche peut à son tour se diviser, se maintenir ou disparaître. Les espèces actuelles se situent aux extrémités des branches survivantes. On peut donc représenter un proche parent à côté d’une lignée, sans le placer sur le chemin qui mène à cette lignée."
+      "Humains, chimpanzés et bonobos partagent un ancêtre commun. Les humains ne descendent pas des chimpanzés actuels. L’évolution est ramifiée, non une marche vers la perfection. [7] Imaginez une bifurcation : deux populations issues d’une même population ancestrale suivent des trajectoires différentes. Chaque branche peut à son tour se diviser, se maintenir ou disparaître. Les espèces actuelles se situent aux extrémités des branches survivantes. On peut donc représenter un proche parent à côté d’une lignée, sans le placer sur le chemin qui mène à cette lignée."
     ],
     [
       "Les preuves",
@@ -74,11 +74,11 @@ const civilisations = [
     ],
     [
       "Jebel Irhoud : anatomie",
-      "Les fossiles marocains associent une face relativement moderne et une boîte crânienne plus allongée. Cette évolution en mosaïque soutient une attribution à une phase ancienne de Sapiens. [3] La morphologie du visage et celle de la boîte crânienne sont deux séries de caractères. Leur combinaison à Irhoud montre que des caractères associés aux humains actuels ont pu apparaître à des rythmes différents. L’étude d’Hublin et de ses collègues porte sur cette attribution anatomique. Elle répond à une autre question que celle du laboratoire chargé de la datation. [3]"
+      "Les fossiles marocains associent une face relativement moderne et une boîte crânienne plus allongée. Cette évolution en mosaïque soutient une attribution à une phase ancienne de Sapiens. [3] La morphologie du visage et celle de la boîte crânienne sont deux séries de caractères. Leur combinaison à Irhoud montre que des caractères associés aux humains actuels ont pu apparaître à des rythmes différents. Hublin et ses collègues discutent cette attribution à partir de comparaisons anatomiques. Leur correctif de 2018 rectifie notamment les pourcentages des axes de la figure 3a et l’identification de spécimens comparatifs de Qafzeh. Ce correctif concerne les comparaisons morphologiques ; les estimations d’âge relèvent de l’étude de Richter. [3, 4, 8]"
     ],
     [
       "Jebel Irhoud : datation",
-      "Richter et al. (2017) publient une moyenne pondérée des datations par thermoluminescence de silex chauffés : 315 000 ± 34 000 ans. Cette méthode estime le temps écoulé depuis une chauffe suffisante pour réinitialiser le signal. Une estimation recalculée combinant séries de l’uranium et résonance de spin électronique sur une dent de la mandibule Irhoud 3 donne 286 000 ± 32 000 ans. Ces deux résultats ne datent pas directement la naissance de notre espèce. Le contexte stratigraphique relie les silex aux fossiles. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Ce recouvrement descriptif ne constitue pas un test statistique d’accord : il faut connaître la définition des incertitudes, leurs éventuelles corrélations et les biais des méthodes. Le lien entre les événements dépend aussi de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
+      "Pour les silex chauffés de la couche 7, Richter et al. (2017) donnent une moyenne pondérée de 315 000 ± 34 000 ans (incertitude totale à un écart-type, d’après les méthodes et le tableau 1). Cette méthode estime le temps écoulé depuis une chauffe suffisante pour réinitialiser le signal. Une estimation recalculée combinant séries de l’uranium et résonance de spin électronique sur une dent de la mandibule Irhoud 3 donne 286 000 ± 32 000 ans. Ces deux résultats ne datent pas directement la naissance de notre espèce. Les silex et les nouveaux restes sont associés par leur contexte, dans un sédiment hétérogène. Pour la mandibule fouillée anciennement, la position exacte d’Irhoud 3 est inconnue. L’âge de 286 ± 32 ka correspond à un modèle de captation rapide de l’uranium suivi d’un système fermé ; l’article présente aussi un modèle de captation continue. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Ce recouvrement descriptif ne constitue pas un test statistique d’accord : il faut connaître la définition des incertitudes, leurs éventuelles corrélations et les biais des méthodes. Le lien entre les événements dépend aussi de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
     ],
     [
       "Populations et échanges",
@@ -184,7 +184,8 @@ const civilisations = [
       "https://humanorigins.si.edu/evidence/human-family-tree",
       "Chronologie indicative",
       "anglais"
-    ]
+    ],
+    ["Hublin et al.", "Author Correction · New fossils from Jebel Irhoud", "2018", "https://doi.org/10.1038/s41586-018-0166-3", "Rectifications morphométriques et précisions sur les spécimens de comparaison", "anglais"]
   ],
   "overview": "<p><strong>Introduction.</strong> Les fossiles ne livrent que des fragments de populations dispersées dans le temps et l’espace. Comment passer de ces fragments à une histoire des parentés humaines ? On examinera d’abord les indices de parenté et de coexistence, puis on dissociera, à Jebel Irhoud, l’identification des fossiles de la mesure de leur âge.</p><p><strong>Passerelle facultative et approfondissement :</strong> Génétique et physique : comparer fossiles, génomes et datations.</p>"
 },
@@ -201,7 +202,7 @@ const civilisations = [
     ],
     [
       "Dmanisi : premiers Homo en Eurasie",
-      "En Géorgie, les outils des couches anciennes ont été datés en 2011 entre 1,85 et 1,78 million d'années ; les fossiles de couches ultérieures avoisinent 1,77 million d'années. Une étude de 2022 situe les occupations vers 1,80–1,76 Ma. Les estimations évoluent avec les méthodes. [1, 2] Pour comparer des dates, utilisez une unité commune : 1 Ma vaut 1 000 ka. Exemple résolu : 1,75 Ma × 1 000 = 1 750 ka. Dans le dossier de Dmanisi, distinguez les outils des niveaux les plus anciens et les fossiles provenant de niveaux ultérieurs. La présence d’un site à une date donnée fournit une borne pour la présence locale. La date du premier départ d’Afrique reste une autre question. [1, 2]"
+      "En Géorgie, les outils des couches anciennes ont été datés en 2011 entre 1,85 et 1,78 million d'années ; les fossiles de couches ultérieures avoisinent 1,77 million d'années. Ce cadre reste une estimation de la séquence de dépôts et de l’occupation locale. Les études de formation du site examinent aussi comment les niveaux fossilifères et les traces d’occupation ont été constitués. [1, 2] Pour comparer des dates, utilisez une unité commune : 1 Ma vaut 1 000 ka. Exemple résolu : 1,75 Ma × 1 000 = 1 750 ka. Dans le dossier de Dmanisi, distinguez les outils des niveaux les plus anciens et les fossiles provenant de niveaux ultérieurs. La présence d’un site à une date donnée fournit une borne pour la présence locale. La date du premier départ d’Afrique reste une autre question. [1, 2]"
     ],
     [
       "Le crâne D4500",
@@ -213,7 +214,7 @@ const civilisations = [
     ],
     [
       "Sahul",
-      "Lorsque les mers étaient plus basses, Australie et Nouvelle-Guinée formaient le Sahul. Des traversées maritimes restaient nécessaires. À Madjedbebe, des outils et des sédiments datés par luminescence ont conduit les chercheurs à proposer une occupation vers 65 000 ans ; cette ancienneté demeure discutée. [6] Sur la carte, distinguez l’étendue du Sahul aux basses mers, l’emplacement du site et un itinéraire hypothétique. Le contexte maritime rend les franchissements plausibles et nécessaires pour atteindre le Sahul, mais la position du site ne permet pas de choisir un point de départ, une traversée précise ou un type d’embarcation. [6]"
+      "Lorsque les mers étaient plus basses, Australie et Nouvelle-Guinée formaient le Sahul. Des traversées maritimes restaient nécessaires. À Madjedbebe, Clarkson et ses collègues associent des objets d’une bande stratigraphique à une chronologie OSL sur le sédiment et proposent un début d’occupation vers 65 ka. Cette date dépend de l’association des objets au sable daté. Les auteurs mobilisent des remontages et la stratigraphie pour défendre l’intégrité du contexte ; une discussion publiée porte sur le déplacement possible d’objets dans les dépôts. [6, 10] Sur la carte, distinguez l’étendue du Sahul aux basses mers, l’emplacement du site et un itinéraire hypothétique. Le contexte maritime rend les franchissements plausibles et nécessaires pour atteindre le Sahul, mais la position du site ne permet pas de choisir un point de départ, une traversée précise ou un type d’embarcation. [6]"
     ],
     [
       "Amériques",
@@ -342,7 +343,8 @@ const civilisations = [
       "Données CC0 ; consultation 27/11/2026",
       "anglais"
     ],
-    ["Hershkovitz et al.", "Response to Comment on The earliest modern humans outside Africa", "2018", "https://openresearch-repository.anu.edu.au/items/268d20bb-998e-45e7-8e46-16661e113ddd", "Réponse scientifique ; résumé ANU consulté le 02/12/2026, texte intégral restreint dans ce dépôt", "anglais"]
+    ["Hershkovitz et al.", "Response to Comment on The earliest modern humans outside Africa", "2018", "https://openresearch-repository.anu.edu.au/items/268d20bb-998e-45e7-8e46-16661e113ddd", "Réponse scientifique ; résumé ANU consulté le 02/12/2026, texte intégral restreint dans ce dépôt", "anglais"],
+    ["O’Connell et al.", "When did Homo sapiens first reach Southeast Asia and Sahul?", "2018", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744/", "Discussion du contexte et de l’association des artefacts à Madjedbebe", "anglais"]
   ],
   "overview": "<p><strong>Introduction.</strong> Des outils en Géorgie, une mâchoire au Levant, des sédiments dans le Sahul et des empreintes au Nouveau-Mexique offrent quatre façons d’attester une présence. Comment comparer des traces aussi différentes pour discuter d’une dispersion ? Pour chaque site, relevez le matériau daté, l’événement auquel il est relié et la portée de la conclusion.</p><p><strong>Passerelle facultative et approfondissement :</strong> Géographie : comparer les preuves de présence et les itinéraires hypothétiques.</p>"
 },
@@ -591,7 +593,7 @@ const civilisations = [
     ],
     [
       "Afrique occidentale et Nouvelle-Guinée",
-      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils distinguent trois étapes : exploitation végétale et certaines pratiques culturales vers 10 220–9 910 cal BP, culture sur buttes vers 6 950–6 440 cal BP, puis réseaux de fossés de culture vers 4 350–3 980 cal BP. [6] Denham, Golson et Hughes (2004) s’accordent sur l’exploitation végétale ancienne mais divergent sur le seuil à partir duquel parler d’agriculture : environ 10 000 cal BP pour Golson et Hughes, au moins 6 950–6 440 cal BP pour Denham. [7] Ces dates décrivent des aménagements et leurs interprétations, pas l’apparition d’un caractère domestique précis. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
+      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Dans la vallée du Tilemsi, au Mali, des restes archéobotaniques documentent du mil perlé identifié comme domestiqué vers 2500–2000 avant notre ère. Ce repère local ne date pas la première culture ou domestication du mil dans l’ensemble du Sahara. [8] Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils distinguent trois étapes : exploitation végétale et certaines pratiques culturales vers 10 220–9 910 cal BP, culture sur buttes vers 6 950–6 440 cal BP, puis réseaux de fossés de culture vers 4 350–3 980 cal BP. [6] Denham, Golson et Hughes (2004) s’accordent sur l’exploitation végétale ancienne mais divergent sur le seuil à partir duquel parler d’agriculture : environ 10 000 cal BP pour Golson et Hughes, au moins 6 950–6 440 cal BP pour Denham. [7] Ces dates décrivent des aménagements et leurs interprétations, pas l’apparition d’un caractère domestique précis. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
     ],
     [
       "Domestication animale",
@@ -823,7 +825,8 @@ const civilisations = [
       "Résumé ANU et PubMed, extraits du texte et tableau 1 consultés le 02/12/2026 ; DOI 10.1126/science.1085255.",
       "anglais"
     ],
-    ["Denham, Golson et Hughes", "Reading Early Agriculture at Kuk Swamp, Wahgi Valley, Papua New Guinea: the Archaeological Features (Phases 1–3)", "2004", "https://doi.org/10.1017/S0079497X00001195", "Résumé Cambridge consulté le 02/12/2026 ; divergence des interprétations.", "anglais"]
+    ["Denham, Golson et Hughes", "Reading Early Agriculture at Kuk Swamp, Wahgi Valley, Papua New Guinea: the Archaeological Features (Phases 1–3)", "2004", "https://doi.org/10.1017/S0079497X00001195", "Résumé Cambridge consulté le 02/12/2026 ; divergence des interprétations.", "anglais"],
+    ["Manning et al.", "4500-Year old domesticated pearl millet from the Tilemsi Valley, Mali", "2011", "https://www.sciencedirect.com/science/article/pii/S0305440310003171", "Dossier archéobotanique du mil perlé, complété par la synthèse de Winchell et al.", "anglais"]
   ]
 },
   {
@@ -849,7 +852,7 @@ const civilisations = [
     ],
     [
       "Maison et société",
-      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2] En 2025, Yüncü et al. ont combiné 131 paléogénomes et des données archéologiques : les personnes inhumées ensemble étaient souvent proches parentes aux premières phases, mais fréquemment sans parenté génétique proche aux phases tardives. Les liens génétiques au sein des bâtiments passaient davantage par les lignées maternelles que paternelles. Ces résultats éclairent les pratiques funéraires et la parenté ; ils ne démontrent ni un matriarcat ni une règle universelle de résidence. [3]"
+      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2] En 2025, Yüncü et al. ont combiné 131 paléogénomes et des données archéologiques : les personnes inhumées ensemble étaient souvent proches parentes aux premières phases, mais fréquemment sans parenté génétique proche aux phases tardives. Parmi les liens dont la direction pouvait être reconstruite, les connexions par les lignées maternelles étaient plus nombreuses. Leur correctif du 3 juillet 2025 porte sur les dates de l’introduction du résumé structuré et la visibilité de tracés sur la figure 3. Ces résultats éclairent les pratiques funéraires et la parenté ; ils ne démontrent ni un matriarcat ni une règle universelle de résidence. [3]"
     ],
     [
       "Santé et démographie",
