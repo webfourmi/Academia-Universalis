@@ -8,7 +8,7 @@ Statut : étude préliminaire, fabrication et réception non autorisées. Aucun 
 | 6.2 | [Architecture](au-01-architecture.md) | Hypothèses |
 | 6.3 | [Composants](au-01-composants.md) | Trois références candidates documentées. Interfaces et budget à valider. |
 | 6.4 | [CAO](au-01-chassis.md), [macro](au-01-chassis.FCMacro) | Plateau et dégagement nominal vérifiés dans FreeCAD |
-| 6.5 | [Électricité](au-01-electrique.md) | Schéma fonctionnel, pas de KiCad validé |
+| 6.5 | [Électricité](au-01-electrique.md) | Schéma KiCad des interfaces de diagnostic vérifié par ERC. Schéma de puissance à produire. |
 | 6.6 | [Firmware](au01/README.md), [automate](au01/Controller.h), [sketch](au01/au01.ino), [tests](au01/test_controller.cpp) | Diagnostic, tests hôte réussis et compilation Arduino Uno confirmée |
 | 6.7 | [Atelier](au-01-fabrication.md) | Guide conditionnel |
 | 6.8 | [Essais](au-01-essais.md) | Protocoles, aucune réception |
@@ -35,7 +35,7 @@ Le [relevé européen](au-01-composants.md#relevé-européen-du-2-décembre-2026
 ## Registre des blocages
 B1 : deux variantes chiffrées en partie, chacune au-dessus de F11. Inventorier le matériel réutilisable et terminer la vérification des supports, des références d’alimentation et de protection.
 B2 : le plateau révisé à 140 mm laisse 5 mm de dégagement théorique par côté pour la voie de 180 mm et la largeur de roue de 30 mm. FreeCAD confirme la garde. Avec le gabarit conservateur de 14 mm pour les roues Pololu 1420, la garde atteint 13 mm. Restent les roues et supports réels, la rigidité, les tolérances, les câbles et le montage à blanc.
-B3 : produire schéma KiCad et nomenclature électrique, vérifier reset, coupure et réalimentation.
+B3 : interfaces de diagnostic définies. Produire le schéma de puissance et sa nomenclature, puis vérifier reset, coupure et réalimentation.
 B4 : tests hôte exécutés et départ séparé du réarmement. L’adaptateur capteur, les encodeurs, la régulation, l’anti-rebond et la validation électrique du reset restent à développer et tester.
 B5 : coupon, montage à blanc, essais progressifs et réception F01–F12.
 B6 : liens et preuves intégrés au campus. Navigation, sauvegarde et dossier hors connexion testés sous Chromium. Installation et retour système sur appareil Android à vérifier.

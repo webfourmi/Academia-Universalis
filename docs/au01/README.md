@@ -1,6 +1,6 @@
 # AU-01 firmware diagnostic B
 
-Prototype de diagnostic. Le sketch écrit toujours LOW sur les sorties et maintient une lecture volontairement invalide. L’automate mémorise un défaut, accepte un réarmement sur front si la lecture est de nouveau valide et exige ensuite un front de départ distinct. Le seuil de 150 mm est une valeur de test. La distance d’arrêt et la sûreté du montage restent à mesurer.
+Prototype de diagnostic. D11 sert au départ, D12 au réarmement et D8 à la lecture de défaut. D4 reste réservé au canal B de l’encodeur gauche. Voir le [schéma des interfaces](../au-01-electrique.md#schéma-kicad-des-interfaces-de-diagnostic). Le sketch écrit toujours LOW sur les sorties et maintient une lecture volontairement invalide. L’automate mémorise un défaut, accepte un réarmement sur front si la lecture est de nouveau valide et exige ensuite un front de départ distinct. Le seuil de 150 mm est une valeur de test. La distance d’arrêt et la sûreté du montage restent à mesurer.
 
 ## Recette
 Depuis la racine du dépôt :
