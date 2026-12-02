@@ -18,12 +18,10 @@ Arduino Uno R3 / DRV8833 Pololu 2130 / VL53L0X Pololu 2490.
 Capteur VIN 5 V régulé ; VDD, XSHUT et GPIO1 non connectés. Ne pas appliquer 5 V à XSHUT. Encodeurs : alimentation, brochage et niveaux électriques à confirmer avant connexion. AOUT1/AOUT2 et BOUT1/BOUT2 alimentent chacun un moteur isolé de la masse ; sens à vérifier roues levées. nSLEEP laissé dans son état par défaut sur cette carte, entrées tirées bas ; aucune fonction de sécurité certifiée. Ne pas confondre VMM et VIN. Mode freinage à confirmer par table logique TI et essais.
 
 ## Alimentation et protection
-Quatre NiMH envisagés mais non retenus définitivement : 4,8 V nominal ne reproduit pas les performances à 6 V. Mesurer tension sous charge et déterminer la vitesse/couple disponibles. L'Uno recommande 7–12 V via VIN : ne pas raccorder directement ce pack à VIN. Envisager convertisseur 5 V avec sortie USB dédiée, courant et transitoires vérifiés, usage exclusif avec USB PC (pas de double source). Architecture à valider avant câblage : pack → protection près du pack → interrupteur général dimensionné CC → branches moteur et logique. Retour commun. Vérifier absence de réalimentation par USB, signaux ou encodeurs lorsque la branche motrice est coupée ; si nécessaire isolation/interface appropriée. Protection et interrupteur non sélectionnés ; vérifier courant de court-circuit, pouvoir de coupure, conducteurs, transitoires régénératifs et limites du pilote. Pas de recharge improvisée.
-
-Bilan indicatif à 6 V : deux courants de blocage extrapolés 0,67 A chacun = 1,34 A. Allocation logique 5 V / 250 mA (hypothèse à mesurer, capteur jusqu'à 40 mA inclus). Avec rendement convertisseur supposé 80 % et entrée 4,8 V, courant logique d'entrée 0,326 A. En scénario purement dimensionnant combinant 1,34 A moteurs et cette logique : 1,67 A. Ce chiffre n'est ni un courant réel mesuré à 4,8 V ni un calibre de fusible ; ne pas provoquer de blocage prolongé.
+La [révision C de l’alimentation](au-01-puissance.md) retient pour l’étude un pack NiMH 4,8 V et les moteurs Pololu 5146. Elle détaille la coupure commune, le fusible, le découplage du pilote et le régulateur USB. La carte ne doit pas recevoir le pack sur VIN. Le mode service exige de retirer le pack et de débrancher le faisceau du pilote avant de connecter l’USB du PC.
 
 ## Vérification
-Contrôler polarité et continuité hors tension ; tester logique seule ; vérifier états au reset, perte de capteur, défaut pilote et absence de redémarrage ; tester coupure indépendamment du logiciel puis roues levées sous surveillance ; mesurer courant et tension, température, délais, distance de freinage. Aucun montage ni essai effectué. Le schéma de puissance et la nomenclature électrique définitive restent à produire après sélection de l’alimentation et des connecteurs.
+Contrôler polarité et continuité hors tension ; tester logique seule ; vérifier états au reset, perte de capteur, défaut pilote et absence de redémarrage ; tester coupure indépendamment du logiciel puis roues levées sous surveillance ; mesurer courant et tension, température, délais, distance de freinage. Aucun montage ni essai effectué. Le schéma de puissance C fixe le câblage de référence à vérifier. Les interfaces physiques et les protections attendent les mesures de banc.
 
 ## Schéma KiCad des interfaces de diagnostic
 
@@ -35,7 +33,7 @@ Recette locale avec les bibliothèques de symboles KiCad installées :
 - `kicad-cli sch erc --severity-all --exit-code-violations --output /tmp/au01-erc.rpt docs/au-01-interfaces-diagnostic.kicad_sch`.
 - `python3 tests/au01-schematic.py` exporte la netlist et vérifie les signaux, les boutons et l’absence de connexion de puissance ou d’encodeur sur cette feuille.
 
-Cette feuille ne couvre pas F05. Le schéma de puissance doit intégrer le courant de démarrage et le dimensionnement du coupleur, de l’interrupteur et de la protection. Les états au reset, la coupure, la décharge des condensateurs et la prévention de la réalimentation exigent une vérification sur montage réel.
+Cette feuille ne couvre pas F05. Le schéma de puissance C et sa nomenclature sont à vérifier au banc, avec un relevé du courant de démarrage et des transitoires. Les états au reset, la coupure, la décharge des condensateurs et la prévention de la réalimentation exigent une vérification sur montage réel.
 
 ## Sources consultées le 2 décembre 2026
 Arduino Uno R3 caractéristiques : https://store.arduino.cc/products/arduino-uno-rev3

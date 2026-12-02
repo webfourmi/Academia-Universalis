@@ -13,7 +13,7 @@ Base : [cahier des charges](au-01-cahier-des-charges.md), [guide atelier](au-01-
 | F08 | 5 rotations de 90°, mesurer angle indépendamment de l'odométrie | Chaque erreur absolue ≤15° |
 | F09 | 20 min, 30 s marche / 30 s arrêt, journal tension, anomalies, température selon limites fabricant | Cycle complet sans anomalie ni dépassement de limite |
 | F10 | CAO, trancheur, coupon, montage et accès | Chaque pièce ≤230 × 200 mm, accès fixations/coupure |
-| F11 | Nomenclature datée en EUR, quantités et taxes, hors outils/imprimante/livraison | ≤100 EUR |
+| F11 | Nomenclature datée en EUR, quantités et taxes, hors outils, imprimante et livraison. Indiquer aussi le total avec le chargeur externe | ≤200 € TTC |
 | F12 | Revue plans, nomenclature, schéma, code versionné et résultats | Dossier reproductible complet |
 
 ## Préparation F06

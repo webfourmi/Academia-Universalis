@@ -1,4 +1,4 @@
-# AU-01 — Cahier des charges fonctionnel, révision A
+# AU-01 — Cahier des charges fonctionnel, révision B
 
 Statut : proposition de conception, non réceptionnée. Les seuils ci-dessous sont des choix pédagogiques, pas des performances mesurées ni des normes de sécurité.
 
@@ -16,8 +16,10 @@ Mission : robot mobile différentiel à deux roues motrices et un appui passif, 
 | F08 | Souhaitable | Rotation sur place de 90°, erreur ≤15° | 5 essais, mesure indépendante |
 | F09 | Souhaitable | 20 min de fonctionnement sur cycle défini : 30 s marche / 30 s arrêt | Chronométrage, tension et anomalies ; arrêt selon limites du fabricant |
 | F10 | Obligatoire | Châssis imprimable en pièces de taille ≤230 × 200 mm, accès aux fixations et à la coupure | Contrôle CAO, coupon, assemblage |
-| F11 | Souhaitable | Budget composants ≤100 € hors imprimante, outils et livraison | Nomenclature chiffrée, prix datés, aucun achat automatique |
+| F11 | Souhaitable | Budget composants ≤200 € TTC, hors imprimante, outils et livraison | Nomenclature chiffrée, prix datés, aucun achat automatique |
 | F12 | Obligatoire | Documentation reproductible : plans, nomenclature, schéma, code versionné et résultats | Revue du dossier |
+
+Le plafond F11 a été relevé de 100 € à 200 € TTC le 2 décembre 2026 avec l’accord de l’utilisateur. Les autres critères et le périmètre de calcul de F11 sont conservés. Le chargeur externe figure à part comme outillage, avec un total complémentaire qui l’inclut.
 
 ## Contraintes et sécurité
 Alimentation protégée adaptée aux composants, pas de câblage sous tension, pas de charge de batterie improvisée. Choisir les protections après lecture des fiches techniques. Essais initiaux roues levées, puis vitesse réduite en zone sans personne sur la trajectoire. Ne pas utiliser un capteur frontal unique comme dispositif de sécurité certifié. Aucun résultat simulé ne constitue une réception physique.

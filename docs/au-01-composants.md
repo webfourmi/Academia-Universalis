@@ -17,8 +17,8 @@ Deux courants de blocage extrapolés totalisent 1,34 A à 6 V, hors logique. La 
 - Deux roues 65 mm pour arbre D 3 mm, largeur ≤30 mm, supports moteur adaptés au carter 10 × 12 mm et dégagement de l'encodeur ; appui passif, connecteurs encodeurs, câblage, fixations. Références et cotes commerciales non vérifiées.
 - Capteur : SDA/SCL adaptés à VIN sur la carte 2490 ; XSHUT non tolérant 5 V, ne pas piloter directement à 5 V. Vérifier statut de mesure et cadence réelle.
 
-## Arbitrage économique
-Sous-total des trois références, quantités comprises : 90,80 USD, avant autres pièces, fiscalité et livraison. Ce n'est pas un devis français ni un montant en euros. Objectif 100 EUR non démontré et probablement difficile avec cette configuration. Ne pas engager d'achat. Rechercher une variante économique avec fiches techniques complètes ou soumettre une hausse du budget ; conserver critères de sécurité et compatibilité. La CAO suivante devra rester paramétrique tant que la nomenclature complète n'est pas figée.
+## Ancien plafond de 100 €
+Sous-total des trois références, quantités comprises : 90,80 USD, avant autres pièces, fiscalité et livraison. Ce n'est pas un devis français ni un montant en euros. Ce relevé est antérieur à la révision du plafond F11. La CAO suivante devra rester paramétrique tant que la nomenclature complète n'est pas figée.
 
 ## Relevé européen du 2 décembre 2026
 
@@ -35,10 +35,32 @@ Prix catalogue affichés à la consultation, hors livraison. Les sous-totaux ser
 | Coupleur candidat | 1 | 2,70 € TTC | 2,70 € | [BF4XAA chez Go Tronic](https://www.gotronic.fr/art-coupleur-4-piles-lr6-aa-bf4xaa-31559.htm). Courant admissible et chute de tension à vérifier. Son interrupteur est hors du calcul de la coupure de sécurité tant que son calibre continu n’est pas établi. |
 | Accus candidats | 1 lot | 13,80 € TTC | 13,80 € | [Quatre AA NiMH chez Go Tronic](https://www.gotronic.fr/art-4-accus-nimh-1-2v-2-5ah-r6-289.htm). Tension nominale du pack 4,8 V. Valider aptitude au courant demandé et chargeur externe compatible avec les cellules retenues. |
 
-**Sous-total économique de 101,78 €**. Le calcul exclut le régulateur, le chargeur externe, la protection, la coupure, le câblage, les supports, le filament et la visserie. Ces postes restent à chiffrer. Les pièces réemployées ne peuvent être retranchées qu’après inventaire et contrôle. La variante économique dépasse déjà le seuil F11 en achat neuf aux prix affichés.
+**Sous-total économique de 101,78 €**. Le calcul exclut le régulateur, le chargeur externe, la protection, la coupure, le câblage, les supports, le filament et la visserie. Ces postes restent à chiffrer. Les pièces réemployées ne peuvent être retranchées qu’après inventaire et contrôle. La variante économique dépassait déjà l’ancien seuil de 100 € en achat neuf aux prix affichés.
 
-**Variante Pololu 5146**. Le [distributeur Eckstein](https://eckstein-shop.de/Pololu-2981-Micro-Metal-Gearmotor-MP-6V-with-12-CPR-Encoder-Back-Connector-EN) affiche 29,95 € HT, soit 59,90 € HT la paire, avant fiscalité et livraison en France. Le remplacement des deux FIT0484 porte le sous-total comparatif à **133,88 € au minimum**, en utilisant le seul prix HT des moteurs et les mêmes prix affichés pour le reste. Prévoir en plus les câbles d’encodeur. Les deux configurations dépassent F11 avant même la validation des interfaces.
+**Variante Pololu 5146**. Le [distributeur Eckstein](https://eckstein-shop.de/Pololu-2981-Micro-Metal-Gearmotor-MP-6V-with-12-CPR-Encoder-Back-Connector-EN) affiche 29,95 € HT, soit 59,90 € HT la paire, avant fiscalité et livraison en France. Le remplacement des deux FIT0484 porte le sous-total comparatif à **133,88 € au minimum**, en utilisant le seul prix HT des moteurs et les mêmes prix affichés pour le reste. Prévoir en plus les câbles d’encodeur. Les deux configurations dépassaient l’ancien seuil de 100 € avant la validation des interfaces.
 
 **Point de service du FIT0484**. Pour une roue de 60 mm, le régime maximal correspondant à 0,20 m/s est 63,7 tr/min, avec `v = π D n / 60`, `D` en mètres et `n` en tr/min. Le point fabricant de 60 tr/min à 6 V donne environ 0,188 m/s et 0,098 N·m (conversion de 1 kgf·cm). À vide, 105 tr/min donnent environ 0,330 m/s. La puissance, la vitesse chargée et la chute de tension à 4,8 V restent à mesurer. La limitation de vitesse doit être vérifiée par mesure. Le catalogue fabricant n’indique pas de courant de blocage. Les 170 mA correspondent au point nominal et ne dimensionnent pas la coupure ni le pilote.
 
 Le [plan de face et de profil DFRobot](https://github.com/Arduinolibrary/DFRobot_Micro_Metal_Gearmotor_with_Encoder/blob/bef4588007ef8f37272a2c46f1cae5c8f21c361f/Dimension.jpg), consulté via le clone primaire, montre une cote axiale de 10 mm côté sortie. Le descriptif annonce 9 mm d’axe D. Conserver cette différence dans le dossier avant de dessiner le support ou de valider l’engagement du moyeu.
+
+## Budget de conception — plafond de 200 €
+
+Configuration de référence du [schéma C](au-01-puissance.md), prix relevés le 2 décembre 2026. La variante Pololu 5146 est retenue pour l’étude parce que le fabricant publie son courant de blocage extrapolé. Les 170 mA nominaux du FIT0484 ne permettent pas cette comparaison sans autre donnée. Tous les coûts sont en euros, hors livraison. Les prix et la compatibilité des pièces physiques restent à confirmer.
+
+| Poste | Qté | Total TTC ou estimé | Source et périmètre |
+|---|---:|---:|---|
+| Moteurs 5146 | 2 | 71,88 € TTC estimés | [Eckstein, 29,95 € HT par moteur](https://eckstein-shop.de/Pololu-2981-Micro-Metal-Gearmotor-MP-6V-with-12-CPR-Encoder-Back-Connector-EN), multiplié par 1,20 pour budgéter la [TVA française au taux normal](https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien). Vérifier le prix France et la disponibilité. |
+| Câbles moteur 4763 | 2 | 7,28 € TTC | [TME, 3,64 € l’unité](https://www.tme.eu/fr/details/pololu-4763/robotique-et-accessoires-rc/pololu/6-pin-female-jst-sh-style-cable-30cm/). Vérifier stock et longueur utile routée. |
+| Pilote 2130, capteur 2490 et carte GT016 | 1 chacun | 47,25 € TTC | Prix individuels 11,40 €, 20,95 € et 14,90 € du relevé européen ci-dessus. |
+| Roues 1420 et appui 951 | 1 paire et 1 pièce | 10,23 € TTC | Prix 7,43 € et 2,80 € du relevé européen ci-dessus. Disponibilité des roues à confirmer. |
+| Pack NiMH 11002 | 1 | 19,53 € TTC | [RobotShop, Tenergy](https://eu.robotshop.com/fr/products/bloc-piles-48v-nimh-2000mah), pack assemblé avec fiche Hitec. |
+| Régulateur 2123 | 1 | 9,60 € TTC | [Go Tronic, S7V8F5](https://www.gotronic.fr/art-regulateur-5-v-s7v8f5-21748.htm). |
+| Fusible F1 et porte-fusible | 1 lot et 1 pièce | 11,49 € TTC | [RS, lot de dix 0287002.PXCN](https://fr.rs-online.com/web/p/fusibles-automobiles/7874126) à 4,48 € et [FHAC0001ZXJG](https://fr.rs-online.com/web/p/porte-fusibles/7874356) à 7,01 €. Format ATO partagé. |
+| Coupure S1 et cosses | 1 interrupteur et 2 cosses | 6,78 € TTC | [Eurolec, JH-A11102AB](https://www.eurolec.fr/interrupteur/interrupteur-a-bascule/interrupteur-marine-voiture-etanche.html) à 5,38 € et cosses isolées à 0,70 € chacune. |
+| D1, C1, R1 et plaquette | 1 de chaque | 3,00 € provisionnés | Références et caractéristiques listées dans le dossier puissance. |
+| Faisceaux, contrepartie Hitec, port USB et deux boutons | 1 lot | 4,50 € provisionnés | Cordon USB fourni avec la carte. Chiffrer les références et quantités définitives. |
+| Filament, adaptateurs et visserie | 1 lot | 4,50 € provisionnés | Poids et métrage à confirmer après export des adaptateurs et tranchage. |
+
+**Sous-total des références chiffrées : 184,04 €**, dont 71,88 € estimés au taux français pour les moteurs. **Total prévisionnel des composants : 196,04 €**, en comptant 12,00 € de provisions. Marge de **3,96 €** sur le plafond. Le total est prévisionnel. Une variation de prix ou une provision sous-estimée peut absorber la marge. F11 restera ouverte jusqu’à consolidation des devis TTC et des fournitures.
+
+**Chargeur externe à part.** Le [VPVTE500PVDE](https://breizh-modelisme.com/products/chargeur-4-10-nimh-500ma-tamiya-futaba-3-5x1-6mm-rx-tx-vpvte500pvde) est affiché 18,35 €. C’est un candidat chiffré pour quatre éléments NiMH avec prise Futaba. Confirmer le courant de charge admis par le pack, le détrompage, la polarité et l’état du chargeur avant de l’utiliser. Avec ce chargeur neuf, l’enveloppe prévisionnelle est **214,39 € hors livraison**, au-dessus de 200 €. L’inventaire d’un chargeur réutilisable reste à faire.
