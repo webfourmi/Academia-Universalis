@@ -402,6 +402,7 @@ addEngineeringYearOne('robotique',engineeringLesson('actionneurs-integration','I
   goal:'Exécuter des essais progressifs et interpréter un écart entre commande, vitesse et distance d’arrêt.',
   prerequisite:'Liaisons mécaniques, protections électriques, décision temporisée et robot différentiel.',
   sections:[
+    ["Contrat d’interface et défaut injecté","Définir pour chaque message la grandeur, l’unité, l’horodatage, la validité et le comportement à expiration. En simulation ou banc immobilisé sans mouvement, injecter une mesure expirée, une valeur hors domaine et une absence de message. Vérifier la commande d’arrêt et l’absence de redémarrage automatique. La preuve logicielle ne mesure pas la distance physique d’arrêt."],
     ['Chaîne fonctionnelle','Capteur → lecture horodatée → décision → pilote → moteur → roue → déplacement. Chaque frontière possède des unités et une information de validité. Une topologie correcte distingue les flux d’énergie des flux d’information.'],
     ['Essais séparés','Tester le capteur en situation fixe, la décision sur une table et la sortie sans moteur. Après vérification du pilote et de la coupure, tester un moteur puis les deux roues levées [1]. Vérifie les signes gauche et droite avant un essai à même vitesse au sol.'],
     ['Trajet et freinage','Pour un déplacement différentiel, comparer la distance et l’orientation prévues [2] à l’essai réel. L’arrêt doit être visible dans le journal à la détection et mesuré jusqu’à l’immobilité. Considérer la fréquence de lecture, l’état de charge et le sol.'],
