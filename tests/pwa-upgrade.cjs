@@ -108,7 +108,7 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.2/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.3/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
     assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0623']);
 
