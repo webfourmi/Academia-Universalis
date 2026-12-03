@@ -1,0 +1,36 @@
+.lesson-path-segments,.lesson-path-choices{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(.24rem,1vw,.55rem);
+}
+.lesson-path-segments{margin-block:.45rem .22rem}
+.lesson-path-choices{margin-block:0 .4rem}
+.learning-path [data-path-level="essentiel"]{--path-color:#137b62;--path-bg:#d5eee7}
+.learning-path [data-path-level="universitaire"]{--path-color:#395eaa;--path-bg:#dce7fe}
+.learning-path [data-path-level="recherche"]{--path-color:#795290;--path-bg:#ecdff6}
+[data-learning-theme="dark"] .learning-path [data-path-level="essentiel"]{--path-color:#75dbc0;--path-bg:#2c5047}
+[data-learning-theme="dark"] .learning-path [data-path-level="universitaire"]{--path-color:#9bbaff;--path-bg:#354766}
+[data-learning-theme="dark"] .learning-path [data-path-level="recherche"]{--path-color:#d3adeb;--path-bg:#513c62}
+.learning-path .lesson-path-segments progress{
+  appearance:none;border:0;border-radius:1rem;
+  display:block;inline-size:100%;max-inline-size:none;block-size:.55rem;
+  overflow:hidden;background:var(--path-bg);color:var(--path-color);
+}
+.lesson-path-segments progress::-webkit-progress-bar{background:var(--path-bg)}
+.lesson-path-segments progress::-webkit-progress-value{background:var(--path-color);border-radius:1rem}
+.lesson-path-segments progress::-moz-progress-bar{background:var(--path-color);border-radius:1rem}
+.learning-path .lesson-path-segments progress[data-path-available="false"]{
+  opacity:.7;outline:1px dashed currentColor;outline-offset:-1px;
+}
+.learning-path .lesson-path-choices button{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:.2em;min-inline-size:0;min-block-size:2.75rem;
+  margin:0;padding:.28rem .14rem;border:1px solid var(--path-color);
+  text-align:center;font-size:min(.94rem,clamp(.68rem,3.55vw,.94rem));
+  line-height:1.25;overflow-wrap:anywhere;white-space:normal;
+}
+.learning-path .lesson-path-choices button[aria-pressed="true"]{
+  background:var(--path-bg);box-shadow:inset 0 0 0 1px var(--path-color);font-weight:750;
+}
+.learning-path .lesson-path-choices button:disabled{opacity:.62;cursor:not-allowed;border-style:dashed}
+.lesson-path-validated{font-size:.77em;font-weight:700;color:var(--path-color)}

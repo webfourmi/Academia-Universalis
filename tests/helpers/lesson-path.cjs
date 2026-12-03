@@ -1,6 +1,6 @@
 async function validateEssential(page) {
   const panel=page.locator('[data-learning-path]');
-  await panel.locator('select').selectOption('0');
+  await panel.locator('[data-path-choice="0"]').click();
   if(await panel.getByText('Ce niveau est acquis.').count())return;
   for(const field of await panel.locator('input[data-path-declare]').all())await field.check();
   if(!await panel.locator('[data-path-award]').count()){

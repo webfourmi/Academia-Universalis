@@ -90,18 +90,34 @@ function bindLessonPath(view,course,lesson,mathQuiz) {
   const legacy=()=>math?S.done?.[key]:S.history?.[key];
   const state=()=>S.lessonPaths?.[key]||{};
   const update=record=>auditSave({lessonPaths:{...S.lessonPaths,[key]:record}});
-  const picker=document.createElement('label');
-  picker.innerHTML=`Parcours <select>${learningPaths.map(({label},i)=>
-    `<option value="${i}" ${i>maxLevel?'disabled':''}>${label}</option>`).join('')}</select>`;
-  const select=picker.querySelector('select');
+  const progress=document.createElement('div');
+  progress.className='lesson-path-segments';
+  progress.setAttribute('role','group');
+  progress.setAttribute('aria-label','Progression des trois parcours');
+  const picker=document.createElement('div');
+  picker.className='lesson-path-choices';
+  picker.setAttribute('role','group');
+  picker.setAttribute('aria-label','Choisir un parcours');
+  const buttons=learningPaths.map(({id,label},i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.pathChoice=String(i);
+    button.dataset.pathLevel=id;
+    button.disabled=i>maxLevel;
+    if(button.disabled)button.title='Non proposé dans cette leçon';
+    button.onclick=()=>{
+      if(i!==state().selected)update({...state(),selected:i});
+    };
+    return button;
+  });
+  picker.append(...buttons);
   const content=document.createElement('div');
-  select.value=String(Math.min(state().selected??0,maxLevel));
-  root.replaceChildren(picker,content);
+  root.replaceChildren(progress,picker,content);
   const render=()=>{
-    const chosen=Number(select.value);
     const record=state();
+    const chosen=Math.min(record.selected??0,maxLevel);
     const attained=record.level??-1;
-    const rows=requirements.filter(item=>item.level<=chosen).map(item=>{
+    const evidence=requirements.map(item=>{
       const grade=item.grade?.();
       const scored=Number.isFinite(grade?.revised)||Number.isFinite(grade?.first);
       const signal=item.status?.();
@@ -111,6 +127,21 @@ function bindLessonPath(view,course,lesson,mathQuiz) {
         (attained>=item.level?'Exigence déjà validée':done?'Réalisation déclarée':item.ready&&!ready?'Production à enregistrer':'À faire');
       return {item,ready,done,stateLabel,scored};
     });
+    progress.innerHTML=learningPaths.map(({id,label},i)=>{
+      const levelRows=evidence.filter(row=>row.item.level===i);
+      const completed=levelRows.filter(row=>row.done).length;
+      const available=i<=maxLevel;
+      const validated=available&&attained>=i;
+      const stateLabel=!available?'Non proposé':validated?'Validé':completed+' sur '+levelRows.length+' activités';
+      const max=Math.max(1,levelRows.length);
+      return `<progress data-path-level="${id}" data-path-available="${available}" value="${available?(validated?max:completed):0}" max="${max}" aria-label="${label}" aria-valuetext="${stateLabel}"></progress>`;
+    }).join('');
+    buttons.forEach((button,i)=>{
+      const validated=i<=maxLevel&&attained>=i;
+      button.setAttribute('aria-pressed',String(i===chosen));
+      button.innerHTML=`<span>${learningPaths[i].label}</span>${validated?'<span class="lesson-path-validated">✓ Validé</span>':''}`;
+    });
+    const rows=evidence.filter(row=>row.item.level<=chosen);
     const achieved=rows.filter(row=>row.done).length;
     const canValidate=achieved===rows.length&&attained<chosen;
     const revisionDue=(attained>=0||legacy())&&(lesson.revision??1)>(S.lessonRevisions?.[key]??1);
@@ -119,7 +150,6 @@ function bindLessonPath(view,course,lesson,mathQuiz) {
       ${state().level!==undefined||legacy()?'<p>'+pathBadge(key,legacy())+'</p>':''}
       ${revisionDue?'<p>La leçon a été mise à jour depuis ta validation. Tu peux conserver ton acquis et revoir les passages modifiés.</p>':''}
       <p>${achieved} sur ${rows.length} activités requises</p>
-      <progress aria-label="Activités du parcours réalisées" value="${achieved}" max="${rows.length}"></progress>
       <ul>${rows.map(({item,ready,stateLabel,scored})=>`<li><button type="button" class="title-action" data-path-anchor="${e(item.anchor)}">${e(item.label)}</button>
         <span class="path-evidence">${e(stateLabel)}</span>
         ${item.ready&&ready&&attained<item.level&&!scored?
@@ -145,7 +175,6 @@ function bindLessonPath(view,course,lesson,mathQuiz) {
       if(auditSave(fields))content.querySelector('h3')?.focus();
     };
   };
-  select.onchange=()=>{if(!update({...state(),selected:Number(select.value)}))select.value=String(state().selected??0);};
   lessonPathRefresh=()=>{if(root.isConnected)render();};
   render();
 }

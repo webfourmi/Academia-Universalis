@@ -625,3 +625,23 @@ html {
   .learning-path-badge{margin-inline:0 .25rem}
   .path-evidence{display:block;margin-inline:0}
 }
+
+/* The campus toolbar is sticky; navigation inside a lesson is part of the text. */
+#view [data-learning-section="cours"] nav {
+  position: static;
+  display: block;
+  background: var(--lesson-panel, var(--reading-panel, #f2f7f5));
+  color: inherit;
+  overflow-wrap: anywhere;
+  padding: .55rem;
+  border-radius: .5rem;
+}
+#view [data-learning-section="cours"] nav ol { padding-inline-start: 1.3em; }
+#view [data-learning-section="cours"] nav ol ol { padding-inline-start: 1.05em; }
+#view [data-learning-section="cours"] nav button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Avoid a second sticky toolbar covering the target of an in-course jump. */
+#view nav.lesson-jumps[aria-label="Espaces mathématiques"] { position: static; }
