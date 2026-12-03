@@ -218,7 +218,8 @@ const historyCycleTwoWork = {
 };
 
 function historyDirectedWork(course, lesson) {
-  return course.key === 'histoire' ? (historyCycleOneWork[lesson.id] || historyCycleTwoWork[lesson.id]) : undefined;
+  if (course.key === 'antiquite') return lesson.historyWork;
+  return course.key === 'histoire' ? (historyCycleOneWork[lesson.id] || historyCycleTwoWork[lesson.id] || lesson.historyWork) : undefined;
 }
 
 function historyWorkMarkup(work, key) {
@@ -376,9 +377,9 @@ const historyCycleReviews = {
 function historySupplementaryQuestions(course,lesson) {
   if (course.key!=='histoire') return [];
   const secondCycle=historyCycleTwoIds.includes(lesson.id);
-  const items=secondCycle?historyCityReviews[lesson.id]:historyCycleReviews[lesson.id];
+  const items=lesson.historyRecall||(secondCycle?historyCityReviews[lesson.id]:historyCycleReviews[lesson.id]);
   return (items||[]).map(([id,difficulty,label,prompt,answer,section])=>({
-    id:(secondCycle?'v0621-':'v062-')+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
+    id:(lesson.historyRecall?'v0625-':secondCycle?'v0621-':'v062-')+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
     notionIds:[section],remediation:'Reprendre « '+section+' », puis refaire la tâche en distinguant trace, interprétation et limite.'
   }));
 }

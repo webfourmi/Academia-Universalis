@@ -14,9 +14,10 @@ const oldBackup = {
 };
 
 async function verifyEngineering(page) {
-  const lessonRefs = await page.evaluate(()=>allStudyCourses().flatMap(course=>
-    course.lessons.filter(lesson=>lesson.glossary?.length&&lesson.assessmentGuide)
-      .map(lesson=>[course.key,lesson.id])
+  const lessonRefs = await page.evaluate(()=>allStudyCourses().flatMap(course=>course.lessons
+    .filter(lesson=>curriculumReferences.get('mecatronique').has(course.key+':'+lesson.id)
+      &&lesson.glossary?.length&&lesson.assessmentGuide)
+    .map(lesson=>[course.key,lesson.id])
   ));
   assert.equal(lessonRefs.length,40);
   for(const [course,lesson] of lessonRefs){

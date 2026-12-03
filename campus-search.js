@@ -21,7 +21,7 @@ function lessonForNote(key) {
   const [courseKey,lessonId,kind,...rest]=key.split(':');
   if(courseKey==='math'&&!kind&&!rest.length)return curriculumMathItems().find(item=>item.lesson.id===lessonId);
   if (kind==='td' && /^\d+$/.test(rest[0]) &&
-      (rest.length===1 || (courseKey==='histoire' && rest.length===2 && rest[1]==='revision'))) {
+      (rest.length===1 || (['histoire','antiquite'].includes(courseKey) && rest.length===2 && rest[1]==='revision'))) {
     return locateLesson(courseKey,lessonId);
   }
   if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi' || kind==='recherche' ||

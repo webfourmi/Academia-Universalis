@@ -111,3 +111,5 @@ assert.ok(accessibleCycleSources.chine.includes('https://asia.si.edu/whats-on/ex
 assert.ok(accessibleCycleSources.ameriques.includes('https://pmc.ncbi.nlm.nih.gov/articles/PMC4522775/'));
 assert.ok(!accessibleCycleSources.ameriques.some(url=>url.includes('servicios-galileo')));
 console.log('Cycle II · références documentaires directes et liens facultatifs retirés.');
+
+require('./history-cycle3.cjs');

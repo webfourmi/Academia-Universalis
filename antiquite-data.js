@@ -89,3 +89,66 @@ const antiquite = {
     }
   ]
 };
+const historyMediterraneanWork = {
+  athenes: {
+    glossary:[['Boulè','Conseil qui prépare une partie des affaires publiques.'],['Métèque','Personne libre établie dans la cité sans accès au corps civique athénien.']],
+    guide:{quiz:3,exercise:[1,2,3],seminar:[1,2,3],answer:'Comparer les règles de recrutement aux traces disponibles de participation, par instance, lieu et date. La participation des citoyens les moins aisés demande des observations distinctes de l’idéal de l’oraison.'},
+    research:'Comparez le §37 de Thucydide et une séance identifiée du cours de Yale. Relevez l’origine et la portée de deux affirmations sur la participation.',
+    work:{
+      title:'TD · Qui participe à Athènes ?',minutes:55,corpusLabel:'A résume une source ancienne. B est un cas pédagogique construit avec les institutions du cours.',
+      documents:[['A · Thucydide II, 37','Le discours attribué à Périclès valorise le grand nombre, l’égalité devant les lois et le mérite.'],['B · Cas fictif','Un citoyen vivant à distance de la Pnyx travaille le jour de la réunion. Une femme d’une famille citoyenne vit près du lieu de réunion. Un métèque fournit des ressources à la cité.']],
+      task:'Décrivez pour les trois cas le droit de participer à l’Assemblée et les obstacles possibles. Expliquez ce que A étaye et ce qu’il faudrait mesurer.',rubric:[['Institutions et statuts',8],['Analyse du discours et des cas',6],['Contrôle proposé',4],['Références',2]],
+      correction:['Le citoyen remplit la condition statutaire, avec une contrainte de disponibilité. La femme et le métèque n’accèdent pas à l’Assemblée comme citoyens hommes.','A est un éloge transmis par Thucydide. Il donne des valeurs proclamées et ne recense pas les participants.','Chercher des données de présence ou de recrutement, en précisant l’instance, la période et le groupe.'],
+      errors:'Confondre accès statutaire et présence possible.',revised:'Le lieu est rapproché du premier citoyen. Expliquez ce qui change dans les contraintes et ce qui reste déterminé par les statuts.'
+    }
+  },
+  'empire-athenien': {
+    glossary:[['Tribut','Contribution exigée dans le cadre d’une domination ou d’un engagement institutionnalisé.'],['Défection','Retrait ou rupture d’une alliance selon les sources qui le décrivent.']],
+    guide:{quiz:2,exercise:[1,2],seminar:[1,2,3],answer:'Décrire séparément le choix des obligations, la possibilité de partir, la politique extérieure et les décisions locales. La soumission de Naxos renseigne la sortie de l’alliance dans le récit de Thucydide.'},
+    research:'Comparez le récit de Naxos en I, 98 et l’explication des contributions en I, 99. Séparez épisode, interprétation et documents complémentaires nécessaires.',
+    work:{
+      title:'TD · Mesurer une marge de retrait',minutes:55,corpusLabel:'A est un résumé de Thucydide. B est fictif.',
+      documents:[['A · Naxos, Thucydide I, 98–99','Thucydide rapporte la défection, le siège et la soumission, puis propose une explication plus générale sur les contributions.'],['B · Une autre cité, cas fictif','Une cité décide de fournir de l’argent au lieu de bateaux. Elle conserve ses magistrats. Une inscription atteste ensuite une sanction pour retard.']],
+      task:'Comparez choix initial, contrainte et autonomie locale. Décrivez une mesure du droit de retrait pour B.',rubric:[['Contexte et identification',8],['Comparaison des marges de décision',6],['Trace et hypothèse',4],['Références',2]],
+      correction:['A rapporte un épisode et une interprétation générale à distinguer. B indique un choix initial, puis une contrainte d’exécution.','La sanction ne décrit pas toutes les institutions locales. La conservation des magistrats ne prouve pas une politique extérieure indépendante.','Chercher un décret, un cas de retrait ou une stipulation du pacte, et contrôler sa date.'],
+      errors:'Réduire l’autonomie à une réponse unique pour toutes les décisions.',revised:'On découvre que la sanction a été votée avec voix de la cité. Expliquez quels aspects du consentement seraient encore à étudier.'
+    }
+  },
+  'republique-romaine': {
+    glossary:[['Comices','Assemblées du peuple romain organisées selon des regroupements de vote.'],['Commandement','Autorité attribuée dans un cadre défini, dont il faut établir la durée et les compétences.']],
+    guide:{quiz:0,exercise:[0,1,2,3],seminar:[0,2,3],answer:'Distinguer mécanismes des institutions et ressources d’un commandement. Pour expliquer la compétition, identifier une attribution précise, les soutiens mobilisés et des effets qui permettent de tester le mécanisme.'},
+    research:'Comparez les sections 11 à 18 de Polybe, livre VI, avec le cours. Repérez ce que l’auteur attribue au Sénat, aux consuls et au peuple, et discutez le cadre de sa comparaison.',
+    work:{
+      title:'TD · Attribuer une décision à une institution',minutes:55,corpusLabel:'A résume Polybe, livre VI, 11–18. B est un dossier fictif pour vérifier le mécanisme.',
+      documents:[['A · Polybe, les trois composantes','Polybe décrit les consuls et leur rôle militaire, le contrôle du Sénat sur certaines ressources et le rôle du peuple dans les honneurs, charges et décisions. Il explique aussi les interdépendances.'],['B · Une campagne, dossier fictif','Un magistrat reçoit un commandement. La durée est révisée et des fonds sont demandés. Un candidat concurrent dénonce un avantage électoral.']],
+      task:'Distinguez le commandement, l’accès aux ressources et la compétition. Formulez une preuve qui appuierait un effet électoral et une autre qui le fragiliserait.',rubric:[['Institutions et contexte',8],['Mécanisme de compétition',6],['Contrôle de causalité',4],['Clarté et référence',2]],
+      correction:['La compétence de commandement relève du magistrat. Les ressources et l’attribution des honneurs mobilisent des institutions et procédures distinctes.','L’avantage allégué peut passer par la notoriété, les réseaux ou les ressources. L’accusation du candidat ne mesure pas un effet.','Comparer chronologie, soutiens et carrières analogues. Une victoire du concurrent sans changement de soutiens pourrait fragiliser une version simple de la thèse.'],
+      errors:'Attribuer toutes les décisions au magistrat ou lire Polybe comme une constitution codifiée immuable.',revised:'Les fonds sont confirmés mais le candidat n’obtient aucune charge. Reformulez votre hypothèse sur l’effet du commandement.'
+    }
+  },
+  auguste: {
+    glossary:[['Auctoritas','Autorité ou prestige reconnu, dont l’usage dans un texte dépend du contexte.'],['Potestas','Pouvoir ou compétence attachée à un statut ou une charge.']],
+    guide:{quiz:1,exercise:[0,1,2,3],seminar:[1,2,3],answer:'Le §34 distingue autorité revendiquée et pouvoir formel dans un récit autobiographique. Confronter les compétences, ressources et modes de succession aux affirmations du texte et préciser le contexte de l’inscription.'},
+    research:'Comparez les termes auctoritas et potestas dans le §34 et leur traduction. Discutez une autre interprétation avec la bibliographie de la leçon.',
+    work:{
+      title:'TD · Lire le pouvoir revendiqué par Auguste',minutes:55,corpusLabel:'A est un résumé des Res Gestae. B est un court cas fictif destiné à l’analyse.',
+      documents:[['A · Res Gestae, §34','Auguste présente le transfert des affaires publiques au Sénat et au peuple et distingue son autorité de la puissance relative de ses charges.'],['B · Notice fictive','Le titre officiel a été partagé par deux personnes, mais une seule conserve un commandement durable et des clientèles dans plusieurs provinces.']],
+      task:'Confrontez le rang et les ressources effectives. Expliquez la différence entre le récit de légitimation et une mesure des compétences.',rubric:[['Identification et vocabulaire',8],['Analyse des deux dossiers',6],['Vérification et limite',4],['Références',2]],
+      correction:['Identifier une inscription autobiographique et le contexte du règlement de 27 av. n. è.','Un titre formel ne mesure pas à lui seul les ressources et les effets durables du pouvoir. A donne la représentation proposée par Auguste.','Chercher des actes datés, des compétences et des commandements comparables. L’inscription ne démontre pas à elle seule une égalité effective.'],
+      errors:'Traduire automatiquement auctoritas et potestas par le même pouvoir, ou prêter au texte la neutralité d’un registre.',revised:'Un décret définit des pouvoirs semblables pour deux titulaires, mais leurs durées divergent. Réévaluez la comparaison.'
+    }
+  }
+};
+
+for (const lesson of antiquite.lessons) {
+  const {glossary,guide,research,work}=historyMediterraneanWork[lesson.id];
+  lesson.glossary=glossary;
+  lesson.historyWork=work;
+  lesson.research=research;
+  lesson.overview+='<p>Socle : 35 à 45 min. Parcours universitaire avec TD : 1 h 40 environ. Recherche facultative : prolonger par les éditions de sources.</p>';
+  lesson.assessmentGuide={...guide,rubric:['Contexte et vocabulaire · 6 points','Argument appuyé sur le dossier · 6 points','Limite et moyen de contrôle · 6 points','Clarté · 2 points']};
+}
+
+antiquite.lessons.find(lesson=>lesson.id==='republique-romaine').sources.push(
+  ['Polybe, traduction W. R. Paton','Histoires, VI, 11–18','IIe siècle av. n. è.','https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/6%2A.html','Constitution, consuls, Sénat et peuple. Passage du TD.','anglais','03/12/2026']
+);

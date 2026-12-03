@@ -37,7 +37,14 @@ const writtenProjects = [
 function historyCycleAssessments() {
   return [
     {key:historyCycleOneExamKey,work:historyCycleOneExam,anchor:'history-cycle-one-assessment',cycle:'I',open:openHistoryCycleOneExam},
-    {key:historyCycleTwoExamKey,work:historyCycleTwoExam,anchor:'history-cycle-two-assessment',cycle:'II',open:openHistoryCycleTwoExam}
+    {key:historyCycleTwoExamKey,work:historyCycleTwoExam,anchor:'history-cycle-two-assessment',cycle:'II',open:openHistoryCycleTwoExam},
+    {key:historyCycleThreeExamKey,work:historyCycleThreeExam,anchor:'history-cycle-three-assessment',cycle:'III',open:openHistoryCycleThreeExam},
+    {key:historyCycleFourExamKey,work:historyCycleFourExam,anchor:'history-cycle-four-assessment',cycle:'IV',open:openHistoryCycleFourExam},
+    {key:historyCycleFiveExamKey,work:historyCycleFiveExam,anchor:'history-cycle-five-assessment',cycle:'V',open:openHistoryCycleFiveExam},
+    {key:'synthese:histoire-cycle6-connexions',work:historyCycleSixExam,anchor:'history-cycle-six-assessment',cycle:'VI',open:()=>openHistoryAssessment('history-cycle-six-assessment')},
+    {key:'synthese:histoire-semestre-1',work:historySemesterOneExam,anchor:'history-semester-one-assessment',open:()=>openHistoryAssessment('history-semester-one-assessment')},
+    {key:'synthese:histoire-semestre-2',work:historySemesterTwoExam,anchor:'history-semester-two-assessment',open:()=>openHistoryAssessment('history-semester-two-assessment')},
+    {key:'synthese:histoire-annee-1',work:historyAnnualExam,anchor:'history-annual-assessment',open:()=>openHistoryAssessment('history-annual-assessment')}
   ];
 }
 
@@ -51,7 +58,7 @@ function showWrittenProjects() {
     historyCycleAssessments().map(({key,work,anchor,cycle})=>`<article class="card"><details>
       <summary>${e(work.title)} · ${work.minutes} minutes</summary>
       <h3 id="${anchor}" tabindex="-1">${e(work.title)}</h3>
-      <p>Cette épreuve clôt le cycle ${cycle}. Les évaluations semestrielle et annuelle suivent d’autres critères de périmètre.</p>
+      ${cycle?`<p>Cette épreuve clôt le cycle ${cycle}.</p>`:''}
       ${historyWorkMarkup(work,key)}
     </details></article>`).join('')+
     writtenProjects.map(project => `<article class="card"><details><summary>${project.title}</summary>
