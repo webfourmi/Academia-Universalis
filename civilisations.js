@@ -42,12 +42,15 @@ const prerequisiteReminders = {
   'fondements-6': 'Pour passer de n à n+1 dans une somme, conserver les n premiers termes et ajouter exactement le nouveau terme.'
 };
 
-function prerequisiteDetails(lesson) {
+function prerequisiteDetails(lesson,courseKey) {
   const prerequisite = lesson.prerequisite?.trim();
   if (!prerequisite || /^aucun(?:e)?[.!]?$/i.test(prerequisite)) return '';
   const reminder = prerequisiteReminders[lesson.id];
+  const references = courseKey==='robotique' ? engineeringRobotPrerequisites[lesson.id]||[] : [];
+  const links = references.map(ref=>[ref,curriculumLesson(ref)]).filter(([,target])=>target);
   return `<details class="card"><summary>Rappel des prérequis (facultatif)</summary><p>${e(prerequisite)}</p>
-    ${reminder ? `<p>${e(reminder)}</p>` : ''}</details>`;
+    ${reminder ? `<p>${e(reminder)}</p>` : ''}
+    ${links.length?`<ul>${links.map(([ref,{lesson,done}])=>`<li><button type="button" class="title-action" data-robot-prerequisite="${e(ref)}">${e(lesson.title)}${done?' ✓':''}</button></li>`).join('')}</ul>`:''}</details>`;
 }
 
 function showCourse(course) {
@@ -792,7 +795,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2>
     ${learningSection('objectifs','Objectifs, prérequis et parcours',
       `<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
-      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson)}`,{open:true})}
+      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson,key)}`,{open:true})}
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button>
       ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':''}
@@ -893,7 +896,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       jumpToStudySection(reference.id);
     };
   });
-  v.querySelector('#history-back').onclick = () => {saveReading();showCourse(course);};
+  v.querySelectorAll('[data-robot-prerequisite]').forEach(button=>{
+    button.onclick=()=>curriculumLesson(button.dataset.robotPrerequisite)?.open();
+  });
+  const fromEngineeringYearOne = key==='robotique' && curriculumMode()==='mecatronique'
+    && Object.hasOwn(engineeringRobotPrerequisites,lesson.id);
+  v.querySelector('#history-back').onclick = () => {
+    saveReading();
+    if(fromEngineeringYearOne) openCurriculumYear(0);
+    else showCourse(course);
+  };
   v.querySelector('#history-prev')?.addEventListener('click', () => openAdjacent(previous));
   v.querySelector('#history-next')?.addEventListener('click', () => openAdjacent(next));
   bindChoiceQuiz(v.querySelector('#history-quiz'),{

@@ -25,13 +25,29 @@ const holes=evaluate('allStudyCourses().flatMap(c=>c.lessons).filter(l=>l.glossa
 assert.equal(holes,'');
 assert.equal(evaluate('Object.keys(engineeringLabs).length'),37);
 assert.equal(evaluate('Object.keys(engineeringTutor).length'),8);
+assert.equal(evaluate(`(()=>{
+  const lesson=locateLesson('robotique','reperes-odometrie').lesson;
+  const items=studyItems();
+  const byRef=new Map(items.map(item=>[item.course.key+':'+item.lesson.id,item]));
+  return planningPrerequisites({course:{key:'robotique'},lesson},byRef).length;
+})()`),2);
+
 assert.equal(evaluate('engineeringProjectRubric.reduce((sum,[,,value])=>sum+value,0)'),20);
 assert.equal(evaluate('engineeringMissions.length'),12);
 assert.equal(evaluate('engineeringExamItems.length'),5);
 assert.equal(evaluate('Object.values(engineeringExams).every(exam=>exam.items.length===5&&exam.items.every(item=>!item[4]||curriculumLesson(item[4])))'),true);
 assert.equal(evaluate('curricula.mecatronique.years[0].semesters.every(groups=>groups.length===7&&groups.every(group=>group[2].length))'),true);
 assert.equal(evaluate('curricula.mecatronique.years[0].workload.reduce((total,row)=>total+row.units.reduce((subtotal,h)=>subtotal+h,row.project),0)'),615);
-assert.equal(evaluate('Object.values(engineeringYearOneLessons).flat().every(l=>l.practice?.length&&l.learningSummary&&l.revisionQuestions.length&&l.sources.every(source=>source[6]===engineeringSourceDate))'),true);
+assert.equal(evaluate('new Set(curriculumYearReferences(curricula.mecatronique.years[0])).size'),61);
+assert.equal(evaluate(`curricula.mecatronique.years[0].semesters.every((_,index)=>
+  curriculumSemesterReferences(curricula.mecatronique.years[0],index).filter(ref=>ref.startsWith('robotique:')).length===6)`),true);
+assert.equal(evaluate(`Object.keys(engineeringRobotPrerequisites).every(id=>{
+  const reference='robotique:'+id;
+  const refs=curriculumYearReferences(curricula.mecatronique.years[0]);
+  return refs.includes(reference)&&engineeringRobotPrerequisites[id].every(parent=>refs.includes(parent)&&parent!==reference);
+})`),true);
+
+assert.equal(evaluate('Object.values(engineeringYearOneLessons).flat().every(l=>l.practice?.length&&l.learningSummary&&l.revisionQuestions.length&&l.sources.every(source=>[engineeringSourceDate,roboticsYearOneSourceDate].includes(source[6])))'),true);
 assert.equal(evaluate("Object.values(engineeringYearOneLessons).flat().every(l=>!l.lab||Object.hasOwn(engineeringLabs,l.lab))"),true);
 assert.equal(evaluate("validEngineeringProjects({'au-01':{trials:{obstacle:{simulation:{criterion:'',evidence:'',outcome:'conforme'}}}}})"),false);
 assert.equal(evaluate("validEngineeringProjects({'au-01':{trials:{obstacle:{physical:{criterion:'sol A',evidence:'',outcome:'pending'},simulation:{criterion:'seuil',evidence:'mesure',outcome:'conforme'}}}}})"),true);

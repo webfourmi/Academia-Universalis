@@ -100,7 +100,10 @@ function adaptiveSchedule(plan, items, today = new Date()) {
       return {day,minutes,kind:'revision',item:review,title:review.lesson.title};
     }
     const available=ordered.filter(item=>!studyItemComplete(item)&&!used.has(item.key));
-    const sequential=available.filter(item=>!previous.get(item.key)||studyItemComplete(previous.get(item.key)));
+    const sequential=available.filter(item=>
+      (engineering&&item.course.key==='robotique'&&Object.hasOwn(engineeringRobotPrerequisites,item.lesson.id))
+      ||!previous.get(item.key)||studyItemComplete(previous.get(item.key))
+    );
     const ready=sequential.find(item=>!prerequisites.get(item.key).length);
     const tentative=ready||(engineering?sequential[0]||available[0]:sequential[0]);
     const choices=[

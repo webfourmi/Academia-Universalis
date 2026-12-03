@@ -5,12 +5,16 @@ const curricula = {
     years: [
       {
         title: 'Fondements scientifiques et techniques', hours: 615,
-        coverage: 'Socle des deux semestres disponible',
+        coverage: 'Deux semestres et douze séquences de robotique disponibles',
         workload: [
           {units:[60,55,30,50,45,30,30],project:15},
           {units:[55,40,30,42,38,33,42],project:20}
         ],
         project: 'AU-01 · Robot mobile explorateur',
+        projectLessons:[[
+          'robotique:architecture-interfaces','robotique:reperes-odometrie','robotique:cycle-validation',
+          'robotique:mobile-differentiel','robotique:capteurs-obstacles','robotique:etalonnage-transformations'
+        ],[]],
         semesters: [
           [
             ['Mathématiques', 'Nombres, fonctions, trigonométrie, vecteurs, dérivation et équations.', ['math:fondements-2', 'math:fondements-3', 'mathematiques-appliquees:fonctions-vecteurs', 'mathematiques-appliquees:equations-calibrage', 'mathematiques-appliquees:derivees-optimisation']],
@@ -28,7 +32,10 @@ const curricula = {
             ['Génie électrique et électronique', 'Composants, circuits, transistors, instrumentation et protections.', ['electronique:circuits', 'electronique:commande-et-protection', 'electronique:composants-rc', 'electronique:instrumentation-basse-tension']],
             ['Informatique embarquée', 'Microcontrôleurs, C/C++, entrées-sorties, PWM et communication série.', ['informatique:embarque', 'informatique:c-types-echantillons', 'informatique:cpp-boucle-embarquee']],
             ['Génie mécanique', 'Liaisons, axes, roulements, engrenages, moteurs et châssis.', ['genie-mecanique:transmissions', 'genie-mecanique:axes-roulements', 'genie-mecanique:moteurs-et-point-de-service']],
-            ['Mécatronique et robotique', 'Capteurs, moteurs, déplacement différentiel, évitement et tests.', ['robotique:mobile-differentiel', 'robotique:capteurs-obstacles', 'robotique:actionneurs-integration']]
+            ['Mécatronique et robotique', 'Intégration, automate, diagnostic, essais et portfolio AU-01.', [
+              'robotique:actionneurs-integration','robotique:automate-latence','robotique:modeles-essais',
+              'robotique:essais-banc-sol','robotique:diagnostic-iteration','robotique:portfolio-reception'
+            ]]
           ]
         ]
       },
@@ -89,10 +96,36 @@ const curricula = {
   }
 };
 
+function curriculumSemesterReferences(year, semesterIndex) {
+  return [
+    ...year.semesters[semesterIndex].flatMap(([, , references = []])=>references),
+    ...(year.projectLessons?.[semesterIndex]||[])
+  ];
+}
+
+function curriculumYearReferences(year) {
+  return year.semesters.flatMap((_,index)=>curriculumSemesterReferences(year,index));
+}
+
 // Les références désignent uniquement les leçons du catalogue commun.
 const curriculumReferences = new Map(Object.entries(curricula).map(([id,{years}])=>[
-  id, new Set(years.flatMap(({semesters})=>semesters.flat(1).flatMap(([, , references = []])=>references)))
+  id, new Set(years.flatMap(curriculumYearReferences))
 ]));
+
+const engineeringRobotPrerequisites = {
+  'architecture-interfaces':[],
+  'reperes-odometrie':['mathematiques-appliquees:fonctions-vecteurs','physique:referentiels'],
+  'cycle-validation':['robotique:architecture-interfaces','methode:protocole-robotique'],
+  'mobile-differentiel':['robotique:reperes-odometrie','physique:vitesse-acceleration'],
+  'capteurs-obstacles':['robotique:mobile-differentiel','physique:prevoir-mouvement','logique:boole'],
+  'etalonnage-transformations':['mathematiques-appliquees:equations-calibrage','robotique:reperes-odometrie'],
+  'actionneurs-integration':['robotique:capteurs-obstacles','electronique:commande-et-protection','informatique:embarque'],
+  'automate-latence':['robotique:actionneurs-integration','informatique:cpp-boucle-embarquee'],
+  'modeles-essais':['robotique:etalonnage-transformations','mathematiques-appliquees:statistiques-essais'],
+  'essais-banc-sol':['robotique:cycle-validation','robotique:automate-latence','robotique:modeles-essais'],
+  'diagnostic-iteration':['robotique:essais-banc-sol','methode:validation-experimentale'],
+  'portfolio-reception':['robotique:diagnostic-iteration','anglais-technique:rapport-laboratoire']
+};
 
 function curriculumMode() {
   return Object.hasOwn(curricula, S.curriculum) ? S.curriculum : 'libre';
