@@ -68,6 +68,31 @@ async function quizRecipe(page,context){
   assert.match(await result.textContent(),/Réponse correcte/);
 }
 
+async function tutorRecipe(page){
+  const expectTutor=async(id)=>{
+    const tutor=page.locator('[data-lesson-tutor]');
+    assert.equal(await tutor.count(),1);
+    assert.equal(await tutor.evaluate(node=>node.open),false);
+    await tutor.locator('#lesson-tutor').click();
+    assert.equal(await tutor.locator('select option').count(),8);
+    await tutor.locator('select').selectOption('Correcteur');
+    assert.match(await tutor.locator('textarea').inputValue(),/Rôle : Correcteur/);
+    const title=await page.locator('#view h2').first().evaluate(h=>Array.from(h.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim());
+    assert.ok((await tutor.locator('textarea').inputValue()).includes(title.trim()),id);
+    return tutor;
+  };
+  await page.evaluate(()=>spaceLesson('histoire','nubie-kerma','lesson-reading'));
+  await expectTutor('histoire');
+  await page.evaluate(()=>showMath('fondements-2'));
+  assert.ok(await page.evaluate(()=>curriculumContains('math','fondements-2')));
+  const math=await expectTutor('math');
+  assert.match(await math.locator('textarea').inputValue(),/tests de frontière/);
+  await page.evaluate(()=>spaceLesson('physique','forces','lesson-reading'));
+  await page.locator('[data-jump="lesson-tutor"]').click();
+  assert.equal(await page.locator('[data-lesson-tutor]').evaluate(node=>node.open),true);
+  assert.match(await page.locator('[data-lesson-tutor] textarea').inputValue(),/grandeur|unités/);
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
@@ -75,6 +100,8 @@ async function quizRecipe(page,context){
     const page=await context.newPage();
     page.on('dialog',dialog=>dialog.accept());
     await quizRecipe(page,context);
+    await tutorRecipe(page);
+    console.log('Tutorat : panneau unique, huit rôles et consignes de mécatronique préservées.');
     console.log('Quiz principaux, complémentaires et mathématiques : navigation, restauration, version, reprise hors ligne.');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

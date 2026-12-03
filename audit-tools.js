@@ -3297,8 +3297,9 @@ function localTutorAnswers(lesson,mode){
 function tutorPanel(course,lesson) {
   const specialization=curriculumContains(course.key,lesson.id)?engineeringTutor:null;
   const panel=document.createElement('details');
-  panel.className='card';
-  panel.innerHTML=`<summary>Tuteur universitaire</summary><label>Mode <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
+  panel.className='card lesson-tutor';
+  panel.dataset.lessonTutor='';
+  panel.innerHTML=`<summary id="lesson-tutor">Mon tuteur</summary><label>Rôle <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
     <p>Consulte les ressources préparées du cours hors connexion, ou copie le prompt pour un dialogue personnalisé dans ChatGPT ou Claude.</p><section data-local-tutor></section>
     <label>Prompt <textarea readonly rows="7"></textarea></label><button>Copier le prompt</button><p role="status"></p>`;
   const select=panel.querySelector('select'), prompt=panel.querySelector('textarea');

@@ -184,7 +184,7 @@ async function verify(browser,viewport) {
   await page.locator('#desk-session').click();
   assert.equal(await page.locator('[aria-current="step"]').innerText(),'Lecture de la leçon · 20 min');
   await page.locator('#session-open').click();
-  await page.locator('summary').filter({hasText:'Tuteur universitaire'}).click();
+  await page.locator('summary').filter({hasText:'Mon tuteur'}).click();
   assert.match(await page.locator('textarea[readonly]').first().inputValue(),/Références du cours/);
   await page.goBack();
   await page.locator('#session-finish input').fill('12');
