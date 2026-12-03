@@ -38,7 +38,8 @@ function historyCycleAssessments() {
   return [
     {key:historyCycleOneExamKey,work:historyCycleOneExam,anchor:'history-cycle-one-assessment',cycle:'I',open:openHistoryCycleOneExam},
     {key:historyCycleTwoExamKey,work:historyCycleTwoExam,anchor:'history-cycle-two-assessment',cycle:'II',open:openHistoryCycleTwoExam},
-    {key:historyCycleThreeExamKey,work:historyCycleThreeExam,anchor:'history-cycle-three-assessment',cycle:'III',open:openHistoryCycleThreeExam}
+    {key:historyCycleThreeExamKey,work:historyCycleThreeExam,anchor:'history-cycle-three-assessment',cycle:'III',open:openHistoryCycleThreeExam},
+    {key:historyCycleFourExamKey,work:historyCycleFourExam,anchor:'history-cycle-four-assessment',cycle:'IV',open:openHistoryCycleFourExam}
   ];
 }
 

@@ -24,3 +24,30 @@ function openHistoryCycleThreeExam() {
   showWrittenProjects();
   jumpToStudySection('history-cycle-three-assessment');
 }
+
+const historyCycleFourExamKey = 'synthese:histoire-cycle4-mediterranee';
+
+const historyCycleFourExam = {
+  title:'Évaluation du cycle IV · Une image, un port et une décision',minutes:90,
+  corpusLabel:'A à C sont fictifs, construits pour exercer la comparaison. Les parallèles du cours servent à formuler des questions.',
+  documents:[
+    ['A · Île A, registre de contributions','Une liste de la cité P relève pour trois années la livraison annuelle d’argent. Les premières lignes sont perdues. Une lettre de la cité I demande une réduction et fait état d’un refus. Aucun texte ne renseigne la sortie de l’accord.'],
+    ['B · Port R, remblai près d’un entrepôt','Une monnaie d’argent montre le portrait du conquérant défunt. Sa légende nomme le roi S. La couche contient des monnaies de S et d’un troisième émetteur. Aucun contexte de paiement n’est conservé.'],
+    ['C · Porte du port R, plaque de bronze','Le gouverneur affirme avoir rétabli la liberté des échanges et rendu les recettes à la cité. Le texte comporte son nom et celui d’une assemblée locale. On ne possède pas de compte complet du port.']
+  ],
+  task:'10 min : construisez une fiche par pièce. 30 min : comparez attribution de l’autorité, contrainte et circulation avec une preuve par document. 20 min : expliquez ce que A renseigne sur les marges de négociation. 20 min : proposez deux recherches précises pour vérifier la portée de B ou C. 10 min : relisez. Environ 400 mots.',
+  rubric:[['Identification, supports et contexte',8],['Analyse comparée',6],['Contrôles des limites',4],['Références et clarté',2]],
+  correction:[
+    'A est une paire de traces administratives. B est une pièce transportable provenant d’un dépôt remanié. C est une proclamation publique. Assigner un producteur, un contexte et une fonction à chaque élément.',
+    'Un refus de baisse atteste une limite de négociation dans l’affaire décrite. Il ne révèle pas toutes les institutions locales ni un droit éventuel de sortir. Le portrait et la légende de B ont des référents distincts. La plaque C construit un récit de la décision, à contrôler avec des actes qui enregistrent son effet.',
+    'Comparer les provenances et les couches non remaniées pour B. Chercher des séries fiscales ou des décisions datées de l’assemblée pour C. Pour les deux, préciser ce qu’un contre-exemple changerait.',
+    'Citer les lettres A à C et distinguer conclusion documentaire, interprétation et hypothèse.'
+  ],
+  errors:'Lire une monnaie comme preuve de la présence du personnage ou une proclamation comme registre exhaustif. Déduire une domination totale du seul refus.',
+  revised:'Un compte contemporain de C enregistre une part de recettes dans la caisse locale et une autre part transférée au gouverneur. Révisez le jugement sur la proclamation et indiquez le dénominateur nécessaire pour mesurer la part locale.'
+};
+
+function openHistoryCycleFourExam() {
+  showWrittenProjects();
+  jumpToStudySection('history-cycle-four-assessment');
+}

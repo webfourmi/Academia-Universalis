@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 const context=vm.createContext({e:value=>String(value??'')});
-for(const file of ['civilisations-data','histoire-cycle1','histoire-cycle2','histoire-evaluations','question-bank','syntheses']){
+for(const file of ['civilisations-data','histoire-cycles-suite','histoire-cycle1','histoire-cycle2','histoire-evaluations','question-bank','syntheses']){
   vm.runInContext(fs.readFileSync(file+'.js','utf8'),context,{filename:file+'.js'});
 }
 const lesson=vm.runInContext("civilisations.find(item=>item.id==='perse-achemenide')",context);
@@ -49,3 +49,12 @@ assert.equal(exam.work.minutes,90);
 assert.equal(exam.work.rubric.reduce((sum,[,points])=>sum+points,0),20);
 assert.equal(vm.runInContext('historyCycleAssessmentForNote(historyCycleThreeExamKey+":revision").cycle',context),'III');
 console.log('Cycle III · six corpus, six TD sur 20, révisions et épreuve sur 20.');
+
+const nextCycle=vm.runInContext('historyLaterLessons.filter(lesson=>lesson.historyCycle===4)',context);
+assert.deepEqual(Array.from(nextCycle,item=>item.id),['pheniciens-carthage','alexandre-royaumes-hellenistiques']);
+for(const item of nextCycle){
+  assert.ok(item.sources.length>=2,item.id);
+  assert.equal(item.historyWork.rubric.reduce((sum,[,points])=>sum+points,0),20,item.id);
+  assert.ok(item.criticalDocuments.every(([index])=>item.sources[index-1]),item.id);
+}
+assert.equal(vm.runInContext('historyCycleFourExam.rubric.reduce((sum,[,points])=>sum+points,0)',context),20);

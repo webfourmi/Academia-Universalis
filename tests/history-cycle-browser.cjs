@@ -244,6 +244,19 @@ async function checkPerse(browser) {
     await page.reload();
     await page.evaluate(()=>openHistoryCycleThreeExam());
     assert.equal(await page.locator(`[data-history-copy="${examKey}:revision"]`).inputValue(),'Révision '+examKey);
+    await page.evaluate(()=>showCivilisations());
+    await page.getByText('Explorer librement les enseignements d’histoire',{exact:true}).click();
+    const mediterranean=page.getByText('Cycle IV · Méditerranée et empires',{exact:true}).locator('+ ul');
+    assert.equal(await mediterranean.getByRole('button').count(),6);
+    await mediterranean.getByRole('button',{name:/Carthage/}).click();
+    await page.evaluate(()=>jumpToStudySection('lesson-history-td'));
+    await submitWork(page.locator('#lesson-history-td').locator('..'),'histoire:pheniciens-carthage:td:0');
+    await page.evaluate(()=>showCivilisations());
+    await page.getByText('Explorer librement les enseignements d’histoire',{exact:true}).click();
+    await mediterranean.getByRole('button',{name:/Auguste/}).click();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.au).notes['histoire:pheniciens-carthage:td:0:revision']),'Révision histoire:pheniciens-carthage:td:0');
+    await page.evaluate(()=>openHistoryCycleFourExam());
+    assert.match(await page.locator('#history-cycle-four-assessment').textContent(),/Une image, un port et une décision/);
     assert.deepEqual(errors,[]);
   } finally {await context.close();}
 }

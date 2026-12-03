@@ -19,3 +19,13 @@ Tests : neuf suites Node au rapprochement, contrôle de structure des trois cycl
 Bilan : 18 séquences des cycles I à III, quatre leçons historiques du cycle IV et la comparaison du cycle VI. Cela correspond à 23 séquences sur les 36, dont les 18 des trois premiers cycles. Les 13 manquantes se répartissent en 2 au cycle IV, 6 au cycle V et 5 au cycle VI. Les sujets semestriels et le dossier annuel restent à faire.
 
 Prochaine séquence : Phéniciens et Carthage. Associer une notice de site et une pièce de provenance connue pour séparer installation, échange et attribution d’un contrôle fondateur. Puis rédiger Alexandre et les royaumes hellénistiques, avant la réception du cycle IV avec les quatre leçons de Grèce et Rome.
+
+## Phase IV · Méditerranée et empires
+
+Deux leçons complètent le cycle : Phéniciens et Carthage, Alexandre et ses successeurs. La navigation ordonne les six entrées et préserve le parcours et les quatre clés `antiquite:*` de Grèce et Rome. Les deux nouvelles leçons ont leur TD. L’épreuve de cycle mobilise un corpus inédit. Les quatre leçons historiques conservent leurs exercices et leurs séminaires, dont la réception scientifique exhaustive reste à documenter.
+
+Sources consultées le 3 décembre : [UNESCO, Carthage](https://whc.unesco.org/fr/list/37), brève synthèse pour le décalage entre fondation et traces ; [Louvre AO 23981](https://collections.louvre.fr/ark:/53355/cl010148834), notice d’objet avec provenance précise incertaine ; University of Canterbury, notices [Ptolémée](https://www.canterbury.ac.nz/about-uc/what-we-do/uc-in-the-community/exhibitions-and-collections/alexander-the-great-exhibition/the-coins-of-alexander-the-great/ptolemy-s-divine-alexander-coin) et [Lysimaque](https://www.canterbury.ac.nz/about-uc/what-we-do/uc-in-the-community/exhibitions-and-collections/alexander-the-great-exhibition/the-coins-of-alexander-the-great/lysimachus--ammon-alexander-coin), types comparés. Résumés originaux sans reproduction.
+
+Tests : `history-cycle.cjs`, `refonte-smoke.cjs`, `git diff --check` et navigateur `history-cycle-browser.cjs` réussis. Vérification du TD Carthage, de la navigation vers Auguste via sa clé existante et du lien vers l’épreuve, en affichage mobile simulé et hors connexion. Le test général a également atteint les 25 plans d’histoire à 390 px.
+
+Prochaine phase : intégrer le cycle V dans l’ordre Koush, Aksoum, Nok, Mésoamérique, Andes et Océanie, puis son épreuve. Consigner les contextes et les sources indépendantes ; conserver Kerma et les chapitres américains du cycle II.

@@ -2,7 +2,7 @@ const histoire = {
   title: 'La naissance des civilisations',
   introduction: 'Interpréter des vestiges et des textes, comparer des trajectoires régionales et défendre une thèse sur les villes, les États et les empires.',
   key: 'histoire',
-  lessons: civilisations,
+  lessons: [...civilisations,...historyLaterLessons],
   links: [
     ['docs/chronologie.html', 'Frise des premières villes'],
     ['docs/controle-editorial.html', 'Programmes consultés et contrôle éditorial']
@@ -70,10 +70,11 @@ function showCourse(course) {
           <li>Recherche · 3 à 5 h. Comparer une deuxième source et préparer une réponse argumentée au séminaire.</li></ul>
       </details>
     </article>
-    ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
+    ${['histoire','antiquite'].includes(key) ? historyModularNavigation()+historyDepthCatalog() : ''}
     ${key==='histoire'?historyCitiesCoursePanel()+`<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>
       <p><button type="button" class="title-action" onclick="openHistoryCycleTwoExam()">Évaluation du cycle II · Premières villes et États</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleThreeExam()">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>`:''}
+      <p><button type="button" class="title-action" onclick="openHistoryCycleThreeExam()">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>
+      <p><button type="button" class="title-action" onclick="openHistoryCycleFourExam()">Évaluation du cycle IV · Méditerranée et empires</button></p>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
@@ -100,16 +101,26 @@ function historyDepthCatalog(){
  return '<details class="card"><summary>Approfondissements disponibles</summary><p>Choisissez librement un travail universitaire, sans prérequis obligatoire.</p><h4>Séminaires approfondis ('+advanced.length+')</h4>'+advanced.map(({course,lesson,index})=>button(course,index,'lesson-history-seminar',historySeminars[lesson.id].title)).join('')+'<h4>Lecture critique des sources</h4>'+available.filter(({lesson})=>historyCriticalDocumentItems(lesson).length).map(({course,lesson,index})=>button(course,index,'history-critical-documents',lesson.title)).join('')+'</details><details class="card"><summary>Horizons de spécialisation · à construire</summary><p>Thèmes proposés pour de futurs modules, non disponibles comme cours. Leur rédaction et leur validation scientifique restent nécessaires.</p><ul>'+themes.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul></details>';
 }
 
-function historyModularNavigation(key) {
+function historyModularNavigation() {
+  const historicalLessons = ids=>ids.map(id=>[histoire,id]);
+  const cycleLessons = cycle=>historicalLessons(histoire.lessons.filter(lesson=>lesson.historyCycle===cycle).map(lesson=>lesson.id));
   const groups = [
-    ['Origines humaines', histoire, [0,1,2]],
-    ['Agriculture et archéologie', histoire, [3,4,5]],
-    ['Premières villes et États', histoire, historyCycleTwoIds.map(id=>histoire.lessons.findIndex(lesson=>lesson.id===id))],
-    ['Cycle III · Royaumes et empires d’Asie', histoire, histoire.lessons.flatMap((lesson,index)=>lesson.historyCycle===3?[index]:[])],
-    ['Connexions et comparaison', histoire, [histoire.lessons.findIndex(lesson=>lesson.id==='comparaison')]],
-    ['Grèce et Rome', antiquite, [0,1,2,3]]
+    ['Origines humaines', historicalLessons(histoire.lessons.slice(0,3).map(lesson=>lesson.id))],
+    ['Agriculture et archéologie', historicalLessons(histoire.lessons.slice(3,6).map(lesson=>lesson.id))],
+    ['Premières villes et États', historicalLessons(historyCycleTwoIds)],
+    ['Cycle III · Royaumes et empires d’Asie', cycleLessons(3)],
+    ['Cycle IV · Méditerranée et empires', [
+      [histoire,'pheniciens-carthage'],[antiquite,'athenes'],[antiquite,'empire-athenien'],
+      [histoire,'alexandre-royaumes-hellenistiques'],[antiquite,'republique-romaine'],[antiquite,'auguste']
+    ]],
+    ['Connexions et comparaison', historicalLessons(['comparaison'])]
   ];
-  return '<details class="card"><summary>Explorer librement les enseignements d’histoire</summary><p>Choisissez un thème sans ordre imposé. Les parcours chronologiques restent disponibles.</p>'+groups.map(([label,course,indices])=>'<h4>'+e(label)+'</h4><ul>'+indices.map(i=>'<li><button type="button" class="title-action" onclick="showLesson('+ (course.key==='histoire'?'histoire':'antiquite') +','+i+')">'+e(course.lessons[i].title)+'</button></li>').join('')+'</ul>').join('')+'<h4>Profondeurs de travail</h4><p>Découverte : introduction et repères. Fondements : cours et exercices. Approfondissement : dossiers et séminaires disponibles. Spécialisation : parcours de recherche à construire, non encore disponible.</p></details>';
+  const entries = groups.map(([label,lessons])=>`<h4>${e(label)}</h4><ul>${lessons.map(([course,id])=>{
+    const lesson=course.lessons.find(item=>item.id===id);
+    return `<li><button type="button" class="title-action" onclick="spaceLesson('${course.key}','${id}')">${e(lesson.title)}</button></li>`;
+  }).join('')}</ul>`).join('');
+  return `<details class="card"><summary>Explorer librement les enseignements d’histoire</summary>
+    <p>Choisissez un thème sans ordre imposé. Les parcours chronologiques restent disponibles.</p>${entries}</details>`;
 }
 
 function lessonProgressKey(courseKey, lessonId) {
@@ -546,6 +557,8 @@ function historyBridges(lesson){
  'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
  uruk:[['arbitrages','Étudier les décisions économiques']],
  nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
+ 'pheniciens-carthage':[['republique-romaine','Relier Carthage à l’expansion de Rome']],
+ 'alexandre-royaumes-hellenistiques':[['perse-achemenide','Reprendre le cadre achéménide']],
  'inde-vedique':[['indus','Distinguer occupations et traditions textuelles'],['methodes-archeologiques','Revoir la lecture des couches']],
  'maurya-ashoka':[['perse-achemenide','Comparer deux publications royales en plusieurs langues']],
  'zhou-bronzes':[['chine','Relire les documents divinatoires Shang']],
