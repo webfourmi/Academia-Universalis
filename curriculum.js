@@ -124,6 +124,9 @@ function studyItemComplete(item) {
 function openStudyItem(item, section) {
   if (item.legacyMath) {
     showMath(item.lesson.id);
+    const anchor={'history-quiz':'math-main-quiz','lesson-reading':'math-section-1',
+      'lesson-exercise':'math-reasoning','history-notes':'math-lesson-note'}[section];
+    if(anchor)jumpToStudySection(anchor);
     return;
   }
   showLesson(item.course,item.index);

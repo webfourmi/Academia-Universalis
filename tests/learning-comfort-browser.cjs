@@ -39,6 +39,7 @@ async function quizRecipe(page,context){
   assert.match(await extra.locator('[role=status]').textContent(),/Réponse correcte/);
 
   await page.evaluate(()=>showMath('fondements-1'));
+  await page.evaluate(()=>jumpToStudySection('math-main-quiz'));
   const math=page.locator('[data-math-model-quiz]');
   for(const field of await math.locator('fieldset').all())await field.locator('input').first().check();
   await math.getByRole('button',{name:'Corriger le quiz'}).click();
@@ -111,6 +112,7 @@ async function pathRecipe(page){
   await exercise.getByText('Lire le corrigé et relire ma réponse',{exact:true}).click();
   for(const criterion of await exercise.locator('select[name^=criterion-]').all())await criterion.selectOption('2');
   await exercise.locator('#save-exercise-review').click();
+  await panel.locator('[data-path-anchor="lesson-history-td"]').click();
   const td=page.locator('[data-history-copy="histoire:nubie-kerma:td:0"]');
   await td.fill('Compter les fosses contemporaines.');
   await td.locator('..').getByRole('button',{name:'Enregistrer',exact:true}).click();
@@ -187,6 +189,33 @@ async function editorRecipe(page,context){
   assert.equal(await page.locator('#history-notes + div .katex').count(),4);
 }
 
+async function sectionRecipe(page){
+  await page.evaluate(()=>spaceLesson('histoire','uruk','lesson-reading'));
+  const exercises=page.locator('[data-learning-section=exercices]');
+  const application=exercises.locator('[data-learning-section=exercice-1]');
+  assert.equal(await exercises.evaluate(el=>el.open),false);
+  await page.locator('[data-jump="lesson-exercise"]').click();
+  assert.equal(await application.evaluate(el=>el.open),true);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-exercise');
+  const response=application.locator('textarea');
+  await response.fill('Un brouillon conservé pendant la fermeture.');
+  await exercises.locator(':scope > summary').click();
+  assert.equal(await response.isVisible(),false);
+  await exercises.locator(':scope > summary').click();
+  assert.equal(await response.inputValue(),'Un brouillon conservé pendant la fermeture.');
+  assert.equal(await application.getByText('Lire le corrigé et relire ma réponse',{exact:true}).locator('..').evaluate(el=>el.open),false);
+  await application.locator('#save-exercise').click();
+  assert.match(await application.locator('[data-exercise-state]').textContent(),/Réponse enregistrée/);
+  const cite=page.locator('#lesson-reading .citation-ref').first();
+  await cite.click();
+  const documents=page.locator('[data-learning-section=documents]');
+  assert.equal(await documents.evaluate(el=>el.open),true);
+  const source=await page.evaluate(()=>document.activeElement.id);
+  assert.match(source,/^source-/);
+  await documents.getByRole('button',{name:'Retour au passage'}).click();
+  assert.match(await page.evaluate(()=>document.activeElement.id),/^citation-/);
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
@@ -196,6 +225,8 @@ async function editorRecipe(page,context){
     await quizRecipe(page,context);
     await tutorRecipe(page);
     await pathRecipe(page);
+    await sectionRecipe(page);
+    console.log("Sections : ouverture directe, brouillon et retour depuis une source.");
     await editorRecipe(page,context);
     console.log("Saisie scientifique : insertion, sélection, rendu, carnet, prompt et hors ligne.");
     console.log("Parcours : validation cumulative et héritage sans niveau inventé.");

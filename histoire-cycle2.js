@@ -62,8 +62,9 @@ function historyCityStudyMarkup(lesson,key) {
   return `<section class="card" data-history-city-practice>
     <h3 id="history-city-practice" tabindex="-1">Entraînement · 50 minutes</h3>
     <p>Consacrez 15 minutes à chaque exercice, puis 5 minutes à comparer vos conclusions aux corrigés.</p>
-    <ol>${study.tasks.map(([title,prompt,answer])=>`<li><strong>${e(title)}</strong><p>${e(prompt)}</p>
-      <details><summary>Corrigé</summary><p>${e(answer)}</p></details></li>`).join('')}</ol>
+    ${study.tasks.map(([title,prompt,answer],i)=>learningSection('entrainement-'+i,
+      exerciseHeading(i+2,title,'',S.notes[noteKey]?'Travail partagé enregistré':'À faire'),
+      `<p>${e(prompt)}</p><details><summary>Corrigé</summary><p>${e(answer)}</p></details>`,{inner:true})).join('')}
     <label>Mon travail d’entraînement <textarea rows="7" maxlength="12000" data-history-copy="${e(noteKey)}">${e(S.notes[noteKey])}</textarea></label>
   </section>`;
 }

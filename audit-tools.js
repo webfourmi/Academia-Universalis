@@ -294,6 +294,8 @@ function writtenExercise(course,lesson) {
   answer.value=saved?.answer||'';
   const redraw=record=>{
     status.textContent=exercisePracticeLabel(record,lesson);
+    const heading=form.closest('.lesson-item')?.querySelector('[data-exercise-state]');
+    if(heading)heading.textContent=status.textContent;
     picks.forEach((pick,index)=>pick.value=record?.revision===revision&&record.criteria?String(record.criteria[index]):'');
   };
   redraw(saved);

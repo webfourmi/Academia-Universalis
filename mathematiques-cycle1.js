@@ -226,33 +226,34 @@ function showMathFoundationLesson(content,lesson) {
   const quiz=model ? mathModelQuiz : guide.quiz;
   const cards=mathFoundationCards(lesson);
   const initial=S.notes[key+'-tentative'] || '';
-  content.innerHTML=`<section class="card learning-path" data-learning-path aria-label="Parcours de validation"></section><article class="card">
-    ${prerequisiteDetails(lesson)}
-    <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
+  const reading=`    <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
-    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
+`;
+  const documents=`    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
     ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
       <p>${e(lesson.engineeringExtension[1])}</p><p><a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
-    ${mathVisualLab(lesson)}
-    ${mathExplorationPanel(lesson)}
-    ${mathModelQuizMarkup(quiz)}
-    <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
+`;
+  const proof=learningSection('exercice-1',exerciseHeading(1,'Exercice rédigé','',
+    S.done[key]?'Autoévalué':initial?'Réponse enregistrée':'À faire'),
+    `    <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
     <p>${model?'Objectif 2':'Objectifs 1 et 2'} · ${mathSectionLinks(model?[3]:guide.exercise)}</p>
     <form data-math-proof><label for="math-reasoning">Mon raisonnement</label><textarea id="math-reasoning" name="reasoning" required maxlength="12000">${e(S.notes[key+'-brouillon'])}</textarea>
     <button type="submit">Comparer au corrigé</button><p role="status"></p></form>
-    <section data-math-solution hidden><h4>Corrigé</h4><p>${lesson.solution}</p>
+    <details data-math-solution hidden><summary>Corrigé et autoévaluation</summary><h4>Corrigé</h4><p>${lesson.solution}</p>
     <details><summary>Retrouver ma première tentative</summary><p data-math-first style="white-space:pre-wrap"></p></details>
     <p>Relis ton raisonnement à partir de ce critère.</p>
     ${model?'<ul><li>Écritures des impairs correctes.</li><li>Factorisation justifiée.</li><li>Conclusion générale et portée des exemples expliquées.</li></ul><p><a href="#math-section-2" data-math-jump>Revoir la portée de la preuve (section 2)</a></p>':''}
     <label><input type="checkbox" data-math-assessed ${S.done[key]?'checked':''}> ${lesson.criterion}</label>
-    <p data-math-assessment-status role="status"></p></section>
-    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
+    <p data-math-assessment-status role="status"></p></details>
+`,{inner:true});
+  const transferSection=learningSection('exercice-2',exerciseHeading(2,'Problème de transfert','',
+    S.notes[key+'-transfert']?'Brouillon enregistré':'À faire'),`    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
     <label for="math-transfer">Mon essai de transfert</label><textarea id="math-transfer" data-math-transfer maxlength="12000">${e(S.notes[key+'-transfert'])}</textarea>
     <p data-math-transfer-status role="status"></p>
     <details><summary>Consulter le corrigé du transfert</summary><p>${lesson.transferSolution}</p></details>
-    ${model ? mathModelSeminar() : mathFoundationSeminar(key,guide)}
-    <h3>Révision espacée</h3>
+`,{inner:true});
+  const further=`    <h3>Révision espacée</h3>
     ${cards.map(({key:cardKey,question,answer},i)=>{
       const review=S.reviews?.[cardKey];
       return `<section data-math-card="${i}"><p>${question}</p>
@@ -264,13 +265,28 @@ function showMathFoundationLesson(content,lesson) {
     ${model||guide.research?`<details data-path-research><summary id="lesson-research">Travail de recherche</summary>
       <p data-research-prompt></p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label></details>`:''}
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
-  </article>`;
+`;
+  content.innerHTML=`
+    ${learningSection('objectifs','Objectifs, prérequis et parcours',`<p>${e(lesson.objective)}</p>
+      ${prerequisiteDetails(lesson)}<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>`,{open:true})}
+    ${learningSection('cours','Cours et connaissances',reading,{open:true})}
+    ${learningSection('documents','Documents et sources',documents)}
+    ${learningSection('exercices','Exercices d’application',proof+transferSection)}
+    ${learningSection('laboratoire','Laboratoire interactif',mathVisualLab(lesson)+mathExplorationPanel(lesson))}
+    ${learningSection('quiz','Quiz',mathModelQuizMarkup(quiz))}
+    ${learningSection('travaux','Séminaire',model?mathModelSeminar():mathFoundationSeminar(key,guide))}
+    ${learningSection('recherche','Approfondissement et recherche',further)}
+    <div data-lesson-tutor-slot></div>
+    ${learningSection('annotations','Mes annotations',`<label for="math-lesson-note">Mes notes</label>
+      <textarea id="math-lesson-note" rows="6" maxlength="12000">${e(S.notes['math:'+lesson.id])}</textarea>`)}`;
+  installSavedAnswer(content.querySelector('#math-lesson-note'),'math:'+lesson.id);
+
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
-  const mastery=document.createElement('section');mastery.innerHTML=historyMasteryPanel({goal:lesson.objective});content.querySelector('article').append(mastery);bindHistoryMastery(content,key);
+  const mastery=document.createElement('section');mastery.innerHTML=historyMasteryPanel({goal:lesson.objective});content.querySelector('[data-learning-section=recherche] .lesson-group-body').append(mastery);bindHistoryMastery(content,key);
   const source=mathFoundationSources[lesson.source];
   const sources=[[source[4],source[0],'',source[1],source[3]]];
   if(lesson.engineeringExtension?.[2])sources.push(lesson.engineeringExtension[2]);
-  content.querySelector('article').append(tutorPanel({key:'math',title:'Mathématiques'}, {
+  content.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel({key:'math',title:'Mathématiques'}, {
     ...lesson,goal:lesson.objective,activity:lesson.prompt,correction:lesson.solution,
     seminar:lesson.transfer,review:lesson.recall.join(' — '),sources
   }));
@@ -309,6 +325,8 @@ function showMathFoundationLesson(content,lesson) {
     const original=S.notes[key+'-tentative'] || attempt;
     if(!storeMathRecord('notes',key+'-tentative',original)){status.textContent='La tentative n’a pas pu être enregistrée.';return;}
     reveal(original);
+    solution.open=true;
+    form.closest('.lesson-item').querySelector('[data-exercise-state]').textContent='Réponse enregistrée';
     status.textContent='Tentative enregistrée. Le corrigé est disponible ci-dessous.';
   };
   assessed.onchange=()=>{
@@ -317,6 +335,7 @@ function showMathFoundationLesson(content,lesson) {
     else delete revisions[key];
     const saved=auditSave({done:{...S.done,[key]:assessed.checked},lessonRevisions:revisions});
     if(!saved) assessed.checked=Boolean(S.done[key]);
+    else form.closest('.lesson-item').querySelector('[data-exercise-state]').textContent=assessed.checked?'Autoévalué':'Réponse enregistrée';
     content.querySelector('[data-math-assessment-status]').textContent=saved?'Autoévaluation enregistrée.':'Enregistrement impossible.';
   };
   const transfer=content.querySelector('[data-math-transfer]');
@@ -437,8 +456,7 @@ function bindMathAssessments(content,quiz,key) {
   content.querySelectorAll('[data-math-jump]').forEach(link=>link.onclick=event=>{
     event.preventDefault();
     const heading=content.querySelector(link.getAttribute('href'));
-    heading.focus();
-    heading.scrollIntoView({block:'start'});
+    if(heading)jumpToStudySection(heading.id);
   });
   const form=content.querySelector('[data-math-model-quiz]');
   const feedback=form.querySelectorAll('[data-math-quiz-feedback]');

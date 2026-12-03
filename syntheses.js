@@ -105,7 +105,9 @@ function installSavedAnswer(input,key){
  const isExamGrade=/^synthese:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
- try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
+ try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();
+ const drills=input.closest('[data-history-city-practice]');
+ drills?.querySelectorAll('[data-exercise-state]').forEach(label=>label.textContent=input.value.trim()?'Travail partagé enregistré':'À faire');}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
  };
  render();
 }

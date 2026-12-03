@@ -588,3 +588,10 @@ html {
 .scientific-preview{max-inline-size:100%;overflow:auto;white-space:pre-wrap;padding:.35rem}
 .scientific-expression{max-inline-size:100%;display:inline-block;vertical-align:middle;overflow:auto}
 .scientific-expression .katex-display{margin:.25rem 0}
+
+.lesson-group>summary,.lesson-item>summary{cursor:pointer;line-height:1.35}
+.lesson-group>summary{font-weight:700}
+.lesson-group-body{min-inline-size:0;padding-block-start:.45rem}
+.lesson-item{padding:.5rem .3rem;border-block-end:1px solid var(--border,#d6dfd9)}
+.lesson-item [data-exercise-state]{display:inline-block;margin-inline-start:.35em;font-weight:400}
+.lesson-group pre,.lesson-item pre{max-inline-size:100%;overflow:auto}

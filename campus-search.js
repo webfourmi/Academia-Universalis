@@ -18,7 +18,8 @@ function locateLesson(courseKey,lessonId) {
 }
 
 function lessonForNote(key) {
-  const [courseKey,lessonId,kind,...rest] = key.split(':');
+  const [courseKey,lessonId,kind,...rest]=key.split(':');
+  if(courseKey==='math'&&!kind&&!rest.length)return curriculumMathItems().find(item=>item.lesson.id===lessonId);
   if (kind==='td' && /^\d+$/.test(rest[0]) &&
       (rest.length===1 || (courseKey==='histoire' && rest.length===2 && rest[1]==='revision'))) {
     return locateLesson(courseKey,lessonId);
@@ -75,10 +76,12 @@ function openNotebookLesson(key) {
   }
   const target = lessonForNote(key);
   if (!target) return;
+  if(target.legacyMath){openStudyItem(target,'history-notes');return;}
   showLesson(target.course,target.index,{fromNote:key});
   if (historyDirectedWork(target.course,target.lesson) && /:td:0(?::revision)?$/.test(key)) jumpToStudySection('lesson-history-td');
   else if (target.course.key==='histoire' && key.endsWith(':entrainement')) jumpToStudySection('history-city-practice');
   else if (key.endsWith(':recherche')) jumpToStudySection('lesson-research');
+  else if(key===target.course.key+':'+target.lesson.id)jumpToStudySection('history-notes');
 }
 
 function returnToNotebookNote(key) {

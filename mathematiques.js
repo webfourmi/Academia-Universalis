@@ -183,12 +183,14 @@ function storeMathRecord(field,key,value) {
 
 function showMathExercises(content,group) {
   const items = mathExercises.filter(item=>item.group===group);
-  content.innerHTML = items.map(item=>`<article class="card"><h3>${item.title}</h3><p>${item.level}</p>
+  content.innerHTML = items.map((item,i)=>learningSection('math-exercice-'+item.id,
+    exerciseHeading(i+1,item.title,item.level,S.done['math-'+item.id]?'Réussi':'À faire'),
+    `<article><h3>${item.title}</h3>
     <p>${item.prompt}</p><details><summary>Voir un indice</summary><p>${item.hint}</p></details>
     <form data-math-exercise="${item.id}"><fieldset style="min-inline-size:0"><legend>Ta réponse</legend>
     ${item.options.map((option,i)=>`<p><label><input required type="radio" name="choice" value="${i}"> ${option}</label></p>`).join('')}
     </fieldset><button type="submit">Vérifier ma réponse</button></form><p role="status"></p><div data-math-correction></div>
-    ${mathSource(item.ref || item.id)}</article>`).join('');
+    ${mathSource(item.ref || item.id)}</article>`,{inner:true})).join('');
   items.forEach(item=>{
     const form=content.querySelector(`[data-math-exercise="${item.id}"]`);
     const card=form.closest('article');
@@ -199,7 +201,8 @@ function showMathExercises(content,group) {
       fields:(_,score)=>score?{done:{...S.done,['math-'+item.id]:true}}:{},
       onResult:(_,score)=>{
         status.textContent=score?'Réponse correcte.':'Réponse à revoir.';
-        correction.innerHTML=`<p>${item.correction}</p><p>${item.transfer}</p>`;
+        correction.innerHTML=`<details><summary>Corrigé commenté</summary><p>${item.correction}</p><p>${item.transfer}</p></details>`;
+        card.closest('.lesson-item').querySelector('[data-exercise-state]').textContent=score?'Réussi · corrigé disponible':'À revoir · corrigé disponible';
         v.querySelector('[data-math-progress]').textContent=mathProgress();
       },
       onReset:()=>correction.replaceChildren()

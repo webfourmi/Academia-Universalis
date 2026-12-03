@@ -583,6 +583,15 @@ function cycleOneVisual(lesson){
  return '';
 }
 
+function learningSection(kind,title,body,{open=false,inner=false}={}) {
+  return `<details class="${inner?'lesson-item':'card lesson-group'}" data-learning-section="${kind}" ${open?'open':''}>
+    <summary>${title}</summary><div class="lesson-group-body">${body}</div></details>`;
+}
+
+function exerciseHeading(number,title,difficulty='',status='À faire') {
+  return `${number}. ${e(title)}${difficulty?' · '+e(difficulty):''} <small data-exercise-state>${e(status)}</small>`;
+}
+
 function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
@@ -608,19 +617,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
-  v.innerHTML = `
-    ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
-    <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
-    <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
-    <section class="card learning-path" data-learning-path aria-label="Parcours de validation"></section>
-    <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
-      <button type="button" data-jump="lesson-reading">Cours</button><button type="button" data-jump="lesson-exercise">Exercice</button><button type="button" data-jump="history-quiz">Quiz</button><button type="button" data-jump="history-notes">Notes</button><button type="button" data-jump="lesson-tutor">Tuteur</button>
-      ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
-    </nav>
-    <article class="card lesson" id="lesson-reading" tabindex="-1">
-      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>
-      ${prerequisiteDetails(lesson)}
-      ${overview}
+  const reading=`<article class="lesson" id="lesson-reading" tabindex="-1">${overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -629,28 +626,33 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${glossaryMarkup}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
-      ${archaeologyInteractive(lesson)}
       ${key==='histoire'?historyCycleEvidence(lesson)+historyCityFigure(lesson.id):''}
       ${cycleOneVisual(lesson)}
-      ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
-      ${key==='litterature'?literatureExperiment(lesson):''}
-      ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
           <thead><tr>${columns.map(column => `<th scope="col">${column}</th>`).join('')}</tr></thead>
           <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>` : ''}
-    </article>
-    <article class="card lesson">
-      <details class="card"><summary>Dossier commenté</summary><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>${lesson.practice?.length?'<p>La bibliographie externe est facultative et s’ouvre avec une connexion.</p>':''}</details>
-      <h3 class="au-activity-heading au-workshop-heading" id="lesson-exercise" tabindex="-1">Exercice</h3><p>${lesson.activity}</p>
-      ${historySectionLinks(lesson, assessmentGuide?.exercise, 'Passages pour préparer l’exercice.')}
-      <div id="written-exercise"></div>
-      ${cityStudy?historyCityStudyMarkup(lesson,noteKey):''}
-      ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
-        ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
-      <details class="card"><summary>Quiz</summary><form id="history-quiz" tabindex="-1">
+  </article>`;
+  const documents=`${lesson.dossier?`<h3 id="lesson-dossier" tabindex="-1">Dossier commenté</h3><p>${cite(lesson.dossier)}</p>`:''}
+    ${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
+      <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
+        <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
+        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
+`:''}`;
+  const application=lesson.activity?learningSection('exercice-1',
+    exerciseHeading(1,lesson.exerciseTitle||'Exercice d’application',lesson.exerciseDifficulty,
+      exercisePracticeLabel(S.exerciseEvidence?.[lessonProgressKey(key,lesson.id)],lesson)),
+    `<h3 id="lesson-exercise" class="au-activity-heading au-workshop-heading" tabindex="-1">Exercice d’application</h3>
+      <p>${lesson.activity}</p>${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
+      <div id="written-exercise"></div>`,{inner:true}):'';
+  const drill=cityStudy?historyCityStudyMarkup(lesson,noteKey):'';
+  const laboratories=`<div id="lesson-labs">
+    ${archaeologyInteractive(lesson)}
+    ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
+    ${key==='litterature'?literatureExperiment(lesson):''}</div>`;
+  const quiz=`<form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
           ${options.map((option, n) => `<label class="quiz-option"><input type="radio" name="answer" value="${n}" required> ${option}</label>`).join('')}
@@ -659,16 +661,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <p role="status" id="quiz-result"></p>
       </form>
       ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
-      ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}</details>
+      ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
+  const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
+        ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
-      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
-      <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
-      <label for="history-notes">Mes notes</label>
-      <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
-    </article>
-    ${seminar ? `<article class="card lesson">
-      <details>
+
+    <div data-engineering-practice></div>`;
+  const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
+    ${seminar ? `      <details>
         <summary>Approfondissement universitaire</summary>
         <h3 id="lesson-history-seminar" tabindex="-1">${seminar.title}</h3>
         ${historySectionLinks(lesson, assessmentGuide?.seminar, 'Passages pour préparer le séminaire.')}
@@ -679,13 +679,40 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <h3>Barème sur 20</h3><ul>${seminar.rubric.map(criterion => `<li>${criterion}</li>`).join('')}</ul>
         <details><summary>Consulter le corrigé ou le plan indicatif</summary><p>${seminar.answer}</p></details>
       </details>
-    </article>` : ''}
-    <article class="card lesson">
-      <h3>Bibliographie</h3>
-      <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
-        <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
-    </article>
+` : ''}
+    <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
+`;
+  v.innerHTML=`
+    ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
+    <button id="history-back">${key==='histoire'?'Retour au cycle d’histoire':'Retour au parcours'}</button>
+    <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2>
+    ${learningSection('objectifs','Objectifs, prérequis et parcours',
+      `<p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson)}
+      <section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>`,{open:true})}
+    <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
+      <button type="button" data-jump="lesson-reading">Cours</button>
+      ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':''}
+      ${application?'<button type="button" data-jump="lesson-exercise">Exercice</button>':''}
+      <button type="button" data-jump="history-quiz">Quiz</button>
+      ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
+      <button type="button" data-jump="lesson-tutor">Tuteur</button>
+      <button type="button" data-jump="history-notes">Notes</button>
+    </nav>
+    ${learningSection('cours','Cours et connaissances',reading,{open:true})}
+    ${documents.trim()?learningSection('documents','Documents et sources',documents):''}
+    ${application||drill?learningSection('exercices','Exercices d’application',application+drill):''}
+    ${learningSection('laboratoire','Laboratoire interactif',laboratories)}
+    ${learningSection('quiz','Quiz',quiz)}
+    ${directedWork||lesson.practice?.length||lesson.seminar?learningSection('travaux','Travaux dirigés et séminaires',work):''}
+    ${learningSection('recherche','Approfondissement et recherche',further+`<details><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary>
+      <p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p>
+      <ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?'Présent':'À vérifier'} · ${e(label)}</li>`).join('')}</ul>
+      <a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>`)}
+    <div data-lesson-tutor-slot></div>
+    ${learningSection('annotations','Mes annotations',
+      `<label for="history-notes">Mes notes</label><textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
+      <p>Pour annoter un passage, utilisez les commandes placées dans le cours.</p>`)}
     <nav aria-label="Navigation des leçons">
       ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}
       ${index < lessons.length - 1 ? '<button id="history-next">Leçon suivante</button>' : ''}
@@ -722,7 +749,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='chinois')bindCourseChoiceLab(v,course,lesson,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
   if(course.key==='methode')bindCourseChoiceLab(v,course,lesson,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
-  if(lesson.lab)exercise.before(inlineEngineeringLab(lesson.lab));
+  const labs=v.querySelector('#lesson-labs');
+  if(lesson.lab)labs.append(inlineEngineeringLab(lesson.lab));
+  if(!labs.childElementCount)labs.closest('[data-learning-section]').remove();
   if(lesson.practice?.length){
     const practice=document.createElement('section');
     practice.className='card engineering-practice';
@@ -731,12 +760,12 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <textarea id="engineering-td-${n}" maxlength="16000">${e(S.notes[noteKey+':td:'+n])}</textarea>
       <details><summary>Corrigé commenté</summary><p>${e(answer)}</p></details></article>`
     ).join('')}`;
-    exercise.after(practice);
+    v.querySelector('[data-engineering-practice]').replaceWith(practice);
     lesson.practice.forEach((_,n)=>installSavedAnswer(practice.querySelector('#engineering-td-'+n),noteKey+':td:'+n));
   }
-  if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
+  if(exercise&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   installReadingTools(course,lesson);
-  v.append(tutorPanel(course,lesson));
+  v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,lesson));
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
     const resume=document.createElement('button');
     resume.textContent='Reprendre la séance guidée';
@@ -755,13 +784,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       const back = document.createElement('button');
       back.type = 'button';
       back.textContent = 'Retour au passage';
-      back.onclick = () => {
-        link.focus({preventScroll:true});
-        link.scrollIntoView({block:'center'});
-      };
+      back.onclick = () => jumpToStudySection(link.id);
       container.replaceChildren(back);
-      reference.focus({preventScroll:true});
-      reference.scrollIntoView({block:'center'});
+      jumpToStudySection(reference.id);
     };
   });
   v.querySelector('#history-back').onclick = () => {saveReading();showCourse(course);};
@@ -816,8 +841,10 @@ function jumpToStudySection(id) {
   const section = document.getElementById(id);
   if (!section) return;
   for(let parent=section.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
-  section.focus({preventScroll:true});
-  section.scrollIntoView({block:'start'});
+  if(section.tagName==='DETAILS')section.open=true;
+  const target=section.hidden&&section.matches('textarea')?section.nextElementSibling?.nextElementSibling||section:section;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
 }
 
 function quizReadingTarget(lesson) {
@@ -1182,7 +1209,7 @@ function bindPhysicsLab(v,lesson){
  root.append(journal);
  journal.querySelectorAll('textarea').forEach(input=>{const key='physique:'+lesson.id+':laboratoire-'+input.dataset.physicsNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
  }
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const philosophyWorkshopItems={
@@ -1203,7 +1230,7 @@ function bindPhilosophyWorkshop(v,lesson){
    items:[[question,options,correct,feedback]],names:['philosophy-choice'],submit:root.querySelector('[data-philosophy-check]')});
  const reading=document.createElement('details');reading.innerHTML='<summary>Lecture critique du dossier</summary><p>Reprenez le dossier et les références du cours. Distinguez le texte primaire, sa traduction et le commentaire moderne.</p><label>Passage et référence <textarea data-reading="reference" rows="2"></textarea></label><label>Thèse et raisons <textarea data-reading="argument" rows="3"></textarea></label><label>Objection ou limite de la comparaison <textarea data-reading="limit" rows="3"></textarea></label><p data-reading-status role="status"></p>';
  reading.querySelectorAll('textarea').forEach(f=>{const k=key+':'+f.dataset.reading;f.value=S.notes[k]||'';f.oninput=()=>{reading.querySelector('[data-reading-status]').textContent=auditSave({notes:{...S.notes,[k]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});root.append(reading);
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const literatureWorkshopItems={
@@ -1220,7 +1247,7 @@ function bindLiteratureWorkshop(v,lesson){
  const item=literatureWorkshopItems[lesson.id];if(!item)return;
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-literature-workshop" tabindex="-1">Atelier de lecture et d’écriture</h3><p>'+e(item[0])+'</p><p>'+e(item[1])+'</p><label>Passage et référence <textarea data-literature="source" rows="2"></textarea></label><label>Indices et interprétation <textarea data-literature="analysis" rows="4"></textarea></label><p>'+e(item[2])+'</p><label>Contre-lecture ou réécriture <textarea data-literature="transfer" rows="4"></textarea></label><details><summary>Critères de relecture</summary><p>Référence précise, indices observables, lien explicite avec l’interprétation, distinction entre fait et hypothèse, prise en compte d’une autre lecture. Ces critères ne constituent pas une note automatique.</p></details><p role="status"></p>';
  root.querySelectorAll('textarea').forEach(f=>{const key='litterature:'+lesson.id+':atelier:'+f.dataset.literature;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[role=status]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const psychologyWorkshopItems={
@@ -1240,7 +1267,7 @@ function bindPsychologyWorkshop(v,lesson){
  const sim=document.createElement('section');sim.innerHTML='<h4>Simulation : comparer deux résultats fictifs</h4><label>Rappel actif <input data-psy-a type="range" min="0" max="12" value="7"></label><label>Relecture <input data-psy-b type="range" min="0" max="12" value="5"></label><output data-psy-result></output><p>Écart descriptif uniquement, sans inférence causale.</p>';
  const draw=()=>{const a=Number(sim.querySelector('[data-psy-a]').value),b=Number(sim.querySelector('[data-psy-b]').value);sim.querySelector('output').textContent=a+'/12 contre '+b+'/12 : '+((a-b)/12*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' points de pourcentage';};sim.oninput=draw;draw();root.append(sim);
  }
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const economicsWorkshopItems={
@@ -1256,7 +1283,7 @@ function bindEconomicsWorkshop(v,lesson){
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-economics-workshop" tabindex="-1">Laboratoire économique</h3><p>Modèle simplifié, données fictives. Les résultats ne sont pas des prévisions empiriques.</p><label>'+e(item[0])+' <input data-econ-slider type="range" min="'+item[1]+'" max="'+item[2]+'" value="'+item[3]+'"></label><output data-econ-result role="status"></output><label>Hypothèses et interprétation <textarea data-econ="analysis" rows="3"></textarea></label><label>Limites du modèle et données nécessaires <textarea data-econ="limits" rows="3"></textarea></label><p data-econ-save role="status"></p>';
  const input=root.querySelector('input'),draw=()=>{root.querySelector('output').textContent=input.value+' '+item[4]+' : '+item[5](Number(input.value));};input.oninput=draw;draw();
  root.querySelectorAll('textarea').forEach(f=>{const key='economie:'+lesson.id+':atelier:'+f.dataset.econ;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-econ-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const psychologyLabSpecs={
@@ -1275,7 +1302,7 @@ function bindPsychologyLab(v,lesson){
  const select=root.querySelector('select');select.options[1].textContent=s[2];select.options[2].textContent=s[3];
  root.querySelector('[data-compare]').onclick=()=>{root.querySelector('[data-feedback]').textContent=select.value===''?'Choisissez une démarche.':(select.value==='1'?'Démarche pertinente. ':'À revoir. ')+s[4];};
  root.querySelectorAll('textarea').forEach(input=>{const key='psychologie:'+lesson.id+':laboratoire-'+input.dataset.psychologyNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 function bindLogicLab(view, lesson) {
@@ -1303,7 +1330,7 @@ function bindLogicLab(view, lesson) {
       +' ; deuxième prémisse : '+label(premise)+' ; conclusion : '+label(conclusion)
       +'. '+(countermodel ? 'Cette ligne est un contre-modèle.' : 'Cette ligne ne fournit pas de contre-modèle.');
   };
-  view.querySelector('#lesson-reading')?.append(panel);
+  view.querySelector('#lesson-labs')?.append(panel);
 }
 
 const mandarinCycleLabs = {
@@ -1401,5 +1428,5 @@ function bindCourseChoiceLab(view, course, lesson, item, id, heading) {
     </fieldset><button type="submit">Vérifier</button><p role="status"></p></form>`;
   bindChoiceQuiz(panel.querySelector('form'),{key:lessonQuizKey(course.key,lesson.id,id),
     items:[item],names:['course-lab-choice'],onResult:(_,score,status)=>{status.textContent=(score?'Correct. ':'À revoir. ')+explanation;}});
-  view.querySelector('#lesson-reading')?.append(panel);
+  view.querySelector('#lesson-labs')?.append(panel);
 }
