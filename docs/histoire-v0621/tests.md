@@ -17,3 +17,7 @@ Syntaxe, smoke et history-cycle réussis. Vérification du nouvel identifiant nu
 ## Phase 4 · Lot 2.4 · Les villes de l’Indus
 
 Syntaxe, smoke et history-cycle réussis. Les sections et les questions historiques gardent leurs positions et clés. Le TD vérifie une proportion 1:2:4, la relation de recoupement et deux modèles de coordination. La fiche de l’objet 49.40.3 distingue attribution régionale et provenance de fouille.
+
+## Phase 5 · Lot 2.5 · Centres Shang et archives oraculaires
+
+Syntaxe, smoke et history-cycle réussis. Positions historiques et ancienne question conservées. Deux notices épigraphiques identifiées séparément et confrontées à un extrait de recherche de la CASS sur les moules. Institutions, production et répertoires documentaires remis à leurs échelles.

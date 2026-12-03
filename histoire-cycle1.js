@@ -107,6 +107,24 @@ const historyCycleOneWork = {
 const historyCycleTwoIds = ['uruk','nil','nubie-kerma','indus','chine','ameriques'];
 
 const historyCycleTwoWork = {
+  chine: {
+    title: 'Que nous apprend une inscription oraculaire Shang ?', minutes: 35,
+    corpusLabel: 'A : paraphrase de deux notices d’Academia Sinica [7]. B : synthèse archéologique [8]. C : comparaison fictive explicitement indiquée.',
+    documents: [
+      ['A · Deux plastrons', 'L’IHP conserve le plastron I-pien 0867, qui porte une paire de propositions divinatoires concernant une bonne récolte. Dans le dossier I-pien 5867+8202, la notice identifie une consultation sur la pluie, une date et le nom du devin, gravés sur deux faces. Il s’agit de deux objets distincts.'],
+      ['B · Fonderies et récipients', 'Les fouilles d’Anyang ont livré des bronzes et des restes de fonderie, dont des fragments de moules en terre. Yu Liu rapproche les vestiges d’atelier de l’étude des récipients rituels pour discuter la chaîne de production.'],
+      ['C · Terrain fictif', 'Un établissement A livre des fragments de moules mais aucun récipient intact. Une tombe B révèle deux récipients entiers dans un contexte contemporain du premier site. Le corpus ne donne ni analyse de matière ni lien direct entre A et B.']
+    ],
+    task: 'Identifiez le support et le producteur de chaque information. Distinguez question, réponse et événement. À partir de B et C, proposez une méthode pour relier production et dépôt. Terminez par une comparaison de ce que chaque type d’archive apprend de la cour et de ses relations.',
+    rubric: [['Lecture et identification du corpus',5],['Opérations de l’archive rituelle',5],['Production, contexte et contrôle',6],['Interprétation et traçabilité',4]],
+    correction: [
+      'A donne une question sur la récolte et une autre sur la pluie, sur deux objets. Une paire positive/négative renseigne la formulation. Elle ne donne ni rendement observé ni fréquence de consultation. La date et le nom gravés appartiennent à l’autre notice.',
+      'Un fragment de moule en contexte primaire appuie une activité de production. Un récipient intact en tombe renseigne le choix de dépôt. Pour relier les deux, comparer profils et motifs en négatif et positif, datations et caractéristiques techniques. Plusieurs ateliers peuvent partager des procédés.',
+      'Le corpus de cour documente des préoccupations, des gestes et des circonstances de conservation. Un quartier producteur et une tombe renseignent d’autres acteurs et temporalités. Conclure en nommant ce qu’il faudrait encore observer pour reconstruire une relation de contrôle.'
+    ],
+    errors: 'Fusionner deux numéros d’inventaire, transformer une demande rituelle en réponse enregistrée ou attribuer un récipient à un atelier par la seule contemporanéité.',
+    revised: 'Cas fictif : un troisième plastron donne une observation datée après une consultation. Précisez ce que cet ajout change pour la prévision, l’événement et la possibilité de généraliser à d’autres récoltes.'
+  },
   indus: {
     title: 'Briques, drains et sceaux : qui coordonne la ville ?', minutes: 35,
     corpusLabel: 'A : lecture de plans et de notices [3, 4, 9]. B : exemple de briques d’après Kenoyer [5] et scénario fictif explicitement signalé. C : notice [6].',

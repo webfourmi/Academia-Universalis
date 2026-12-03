@@ -498,7 +498,7 @@ function historyBridges(lesson){
  nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
  'nubie-kerma':[['nil','Comparer des représentations de souveraineté'],['villages-neolithiques','Relier habitat, contextes et échelle de comparaison']],
  indus:[['intro-physique','Tester une hypothèse explicative']],
- chine:[['qin','Prolonger vers la Chine impériale'],['confucius','Explorer la pensée chinoise']],
+ chine:[['qin','Comparer archives rituelles et administration impériale'],['confucius','Explorer la pensée chinoise']],
  ameriques:[['mesures','Interroger les datations']],
  comparaison:[['doute-argumentation','Comparer des arguments']],
  athenes:[['socrate','Découvrir le questionnement socratique']],
