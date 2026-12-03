@@ -1,0 +1,24 @@
+# Cycle II · Finalisation éditoriale V0.62.4.1
+
+Le cycle « Premières villes et États » reste composé des six leçons, six TD sur 20, dix-huit exercices, révisions et séminaires, et de son épreuve de 90 minutes. Le contenu, les identifiants, les barèmes et les clés de sauvegarde sont conservés. Les deux leçons dont le contenu a été précisé (Indus et Amériques) peuvent s’afficher « À réviser » sans effacer une validation.
+
+## Passages revérifiés le 3 décembre 2026
+
+| Dossier | Action et preuve | Limite maintenue |
+|---|---|---|
+| Uruk | Le lien Munich inaccessible est remplacé par la [fiche publique UNESCO](https://whc.unesco.org/en/list/1481/), complément de contexte. Les plans restent rattachés au [dossier d’Eanna, p. 57–59 imprimées](https://whc.unesco.org/document/169033#page=85). | Ne pas prendre la fiche générale pour une publication de fouille ni un plan pour une coupe synchrone. |
+| Égypte et Nubie | Les notices de la palette et les repères chronologiques gardent leurs conventions indiquées au [registre](sources.md). La [p. 14 imprimée du rapport de Qustul](https://isac-idb-static.uchicago.edu/multimedia/708/oine3.pdf#page=52) montre notamment les catégories de structures funéraires et les conventions de chronologie du tableau 4. | La comparaison de mobilier reste sensible au pillage et à la sélection des dépôts. Ni une scène royale ni une classification archéologique ne donnent automatiquement un événement daté. |
+| Indus | [Giosan et al., texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054/) : section « Settlement Dynamics in the Harappan Domain » et figure 3. La [notice du fragment 49.40.3](https://www.metmuseum.org/art/collection/search/324064) distingue matière, motifs et identification incertaine d’un objet représenté. | Les changements de peuplement sont régionaux et échelonnés ; l’association au régime des eaux n’impose pas une cause unique. Les planches de l’IGNCA restent un complément ; le PDF n’a pas pu être rouvert directement pendant cette passe. |
+| Shang | [Smithsonian, exposition Anyang](https://asia.si.edu/whats-on/exhibitions/anyang-chinas-ancient-city-of-kings/) : ressources sur les archives divinatoires et les techniques de fonte. [British Museum Magazine, p. 42 imprimée](https://www.britishmuseum.org/sites/default/files/2020-11/British_Museum_Magazine_Autumn2020_reducedsize.pdf#page=24) : légende d’un exemple Shang. | Le corpus d’analyse demeure celui des deux pièces Academia Sinica. Les autres ressources n’en changent ni l’identification ni la traduction. |
+| Caral | Shady Solís, Haas et Creamer, [Science 292, p. 723–726](https://citeseerx.ist.psu.edu/document?doi=243f13b865449cd85b67d60a49f6c30d76b7e3bb&repid=rep1&type=pdf#page=1), DOI 10.1126/science.1059519 : le résumé donne 1977 pour la valeur la plus récente, le corps et le tableau 1 donnent 2020 pour le point central de Beta-132593. La provenance de ce prélèvement est un remblai de construction. | L’écart est signalé, sans fabriquer un intervalle commun ni prendre les valeurs centrales pour des dates exactes de chantier. |
+| Teotihuacan | L’ancien programme PDF est remplacé par [Manzanilla, texte intégral](https://pmc.ncbi.nlm.nih.gov/articles/PMC4522775/), sections sur le centre de quartier de Teopancazco et les conclusions ; [copie institutionnelle UNAM](https://www.iia.unam.mx/sites/default/files/archivos/MANL510125/2015_Manzanilla-PNAS-112-30_publicado.pdf#page=7). | Le modèle de quartier de Manzanilla n’est pas le corpus funéraire de Clayton. Un centre de quartier ne suffit pas à démontrer l’organisation générale de toute la ville. |
+
+Les images et les textes des publications ne sont pas reproduits. Ce registre complète le [registre initial](sources.md) sans effacer les limites constatées lors de la première réception. Les liens externes ne conditionnent pas la réalisation des tâches.
+
+## Ce que cette passe ne certifie pas
+
+- La relecture scientifique reste éditoriale et interne, non une validation disciplinaire indépendante.
+- La navigation, les textes de remplacement et le rendu peuvent être vérifiés automatiquement en navigateur ; cela ne vaut pas essai avec un lecteur d’écran ni sur un appareil physique.
+- La compréhension, la charge de travail et l’accord entre corrections doivent être mesurés sur des productions réelles, utilisées avec l’accord des personnes. La note globale de la charte reste non évaluée.
+
+Pour une validation externe : faire annoter les six dossiers par une personne qualifiée en séparant erreurs, divergences d’interprétation et accès aux sources ; faire rejouer un TD et l’épreuve à l’aveugle sur des copies anonymisées avec le même barème ; contrôler la navigation au clavier et la lecture dans TalkBack ou un autre lecteur d’écran. Consigner ce qui a réellement été observé avant de modifier la [grille de réception](audit-pedagogique.md).

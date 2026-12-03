@@ -1,5 +1,7 @@
 # Réception scientifique · Premières villes et États
 
+**Suivi :** voir la [finalisation éditoriale V0.62.4.1](finalisation.md) pour les sources rouvertes ou remplacées et les validations encore indépendantes.
+
 Le cycle II d’histoire comprend six leçons. La dernière étudie séparément Caral et Teotihuacan avant leur comparaison. L’équipe éditoriale peut relire les affirmations décisives, leur provenance et leurs limites dans le [registre des passages consultés](sources.md). Les six TD et l’épreuve indépendante sont accessibles depuis le campus. Les exercices séparent les descriptions documentaires des cas fictifs.
 
 | Leçon | Décision scientifique à la réception | Conditions ou question ouverte |

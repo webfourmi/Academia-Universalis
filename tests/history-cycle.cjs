@@ -100,3 +100,14 @@ for(const [i,lesson] of cities.lessons.entries()){
 }
 assert.equal(cities.comparison.length,7);
 console.log('Cycle II · six leçons, six TD sur 20, examen inédit, dix-huit exercices, révisions et tutorat.');
+
+const accessibleCycleSources=vm.runInContext(`Object.fromEntries(historyCycleTwoIds.map(id=>[
+  id,civilisations.find(lesson=>lesson.id===id).sources.map(source=>source[3])
+]))`,context);
+assert.ok(accessibleCycleSources.uruk.includes('https://whc.unesco.org/document/169033#page=85'));
+assert.ok(!accessibleCycleSources.uruk.some(url=>url.includes('vl_novak_meso')));
+assert.ok(accessibleCycleSources.indus.includes('https://pmc.ncbi.nlm.nih.gov/articles/PMC3387054/'));
+assert.ok(accessibleCycleSources.chine.includes('https://asia.si.edu/whats-on/exhibitions/anyang-chinas-ancient-city-of-kings/'));
+assert.ok(accessibleCycleSources.ameriques.includes('https://pmc.ncbi.nlm.nih.gov/articles/PMC4522775/'));
+assert.ok(!accessibleCycleSources.ameriques.some(url=>url.includes('servicios-galileo')));
+console.log('Cycle II · références documentaires directes et liens facultatifs retirés.');
