@@ -72,7 +72,7 @@ function showCourse(course) {
       </details>
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
-    ${key==='histoire'?'<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>':''}
+    ${key==='histoire'?historyCitiesCoursePanel()+'<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>':''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
@@ -200,6 +200,7 @@ function historyCriticalDocumentItems(lesson){
  mobilites:[[2,'Saison de chasse et durée de résidence','Une saison de mort des gazelles suffit-elle à établir une résidence permanente ?','Non : distinguer événement de chasse, dépôt et durée de résidence. Chercher des indices indépendants.']],
  'villages-neolithiques':[[1,'Lire une notice patrimoniale','Que peut-on déduire des ouvrages collectifs de Jéricho ?','Ils attestent des travaux coordonnés ; leur fonction et les institutions responsables demandent des preuves complémentaires.'],[2,'Interpréter une série bioarchéologique','Quels biais faut-il examiner avant de comparer la santé des habitants ?','Composition des échantillons, âge, conservation et durée des phases ; les sépultures ne représentent pas nécessairement toute la population.']],
  'methodes-archeologiques':[[1,'Comprendre une courbe de calibration','Pourquoi un âge radiocarbone ne correspond-il pas directement à un âge calendaire ?','La concentration atmosphérique du carbone 14 a varié ; la calibration peut produire plusieurs intervalles.'],[2,'Lire un résultat calibré','Comment présenter plusieurs intervalles associés à une probabilité totale ?','Conserver les intervalles et leur niveau de probabilité, sans les remplacer par une moyenne unique.']],
+ 'nubie-kerma':[[1,'Comparer les assemblages du cimetière L','Quelles pertes modifient la comparaison entre tombes ?','Le pillage et le déplacement touchent l’inventaire. Comparer les tailles de tombes et les objets restés en place.']],
  uruk:[[3,'Décrire une tablette comptable','Distinguez le support, les signes et leur interprétation par le catalogue.','La notice permet de contextualiser une interprétation administrative ; un compte ne représente pas toutes les activités urbaines.']],
  nil:[[4,'Lire une image royale','Une scène de domination prouve-t-elle une victoire précise ?','Distinguer description iconographique, interprétation politique et identification éventuelle d’un événement.'],[5,'Comparer deux contextes royaux','Quels éléments faut-il contrôler avant de rapprocher Qustul et Narmer ?','Provenance, chronologie, fonction des objets et motifs ; une ressemblance ne suffit pas à établir un emprunt.']],
  indus:[[2,'Tester une hypothèse environnementale','Quelles données permettraient de relier les changements fluviaux aux transformations du peuplement ?','Comparer chronologies, localisations et mécanismes ; rechercher des explications concurrentes.']],
@@ -601,10 +602,13 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   });
   const overview = lesson.overview ? cite(lesson.overview) : '';
   const engineeringCode = lesson.code ? `<details class="card"><summary>Programme commenté</summary><pre><code>${e(lesson.code)}</code></pre></details>` : '';
-  const engineeringGlossary = lesson.glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${lesson.glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
+  const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
+  const glossary = lesson.glossary || cityStudy?.glossary;
+  const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const lessonPlan = lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
+  const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
   v.innerHTML = `
     ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
     <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
@@ -624,11 +628,11 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
       ${engineeringCode}
-      ${engineeringGlossary}
+      ${glossaryMarkup}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
       ${archaeologyInteractive(lesson)}
-      ${key==='histoire'?historyCycleEvidence(lesson):''}
+      ${key==='histoire'?historyCycleEvidence(lesson)+historyCityFigure(lesson.id):''}
       ${cycleOneVisual(lesson)}
       ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
       ${key==='litterature'?literatureExperiment(lesson):''}
@@ -645,6 +649,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <h3 class="au-activity-heading au-workshop-heading" id="lesson-exercise" tabindex="-1">Exercice</h3><p>${lesson.activity}</p>
       ${historySectionLinks(lesson, assessmentGuide?.exercise, 'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>
+      ${cityStudy?historyCityStudyMarkup(lesson,noteKey):''}
       ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       <details class="card"><summary>Quiz</summary><form id="history-quiz" tabindex="-1">
@@ -657,7 +662,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       </form>
       ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}</details>
-      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${lesson.seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(lesson.seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
+      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
       ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
       ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
@@ -682,7 +687,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <h3>Bibliographie</h3>
       <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
+        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
     </article>
     <nav aria-label="Navigation des leçons">
       ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}

@@ -69,6 +69,7 @@ function noteTitle(key) {
   if (target) {
     const directedWork=historyDirectedWork(target.course,target.lesson);
     if (directedWork && key.includes(':td:0')) return 'TD · '+directedWork.title+(key.endsWith(':revision')?' · Seconde production':'');
+    if (target.course.key==='histoire' && key.endsWith(':entrainement')) return 'Entraînement · '+target.lesson.title;
     if (key.endsWith(':seminaire-approfondi')) return 'Séminaire approfondi · '+target.lesson.title;
     if (key.endsWith(':seminaire')) return 'Séminaire · '+target.lesson.title;
     return target.lesson.title;

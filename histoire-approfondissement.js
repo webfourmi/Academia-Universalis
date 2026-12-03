@@ -47,6 +47,17 @@ const historySeminars = {
     answer: 'La description identifie des figures et des attributs visibles. L’interprétation présente la violence et les signes royaux comme une mise en scène du pouvoir, puis formule avec prudence tout rapprochement avec un événement précis. La note sur la Nubie explique pourquoi il faut des sources situées de part et d’autre du Nil.',
     rubric: ['Description contrôlable (6)', 'Interprétation contextualisée (8)', 'Portée et limites (6)']
   },
+  'nubie-kerma': {
+    title: 'Faire l’histoire d’une ville à partir de contextes nubiens',
+    method: [
+      'Le dossier du Soudan décrit plusieurs types d’espaces de Kerma. Distinguez l’architecture observée, ses usages proposés et les travaux qui permettraient de les étayer. [4]',
+      'Le cimetière de Qustul documente des dépôts funéraires et leurs pertes. Les occupations pré-Kerma ont leurs propres contextes domestiques. Deux types d’archives rendent visibles des acteurs et des temporalités différents. [1, 2]'
+    ],
+    source: 3,
+    task: 'En 300 mots, soutenez un modèle provisoire d’organisation des ressources à Kerma. Appuyez-vous sur deux contextes matériels. Décrivez un résultat qui fragiliserait le modèle. Le dossier intégré suffit à préparer la réponse.',
+    answer: 'Un modèle peut s’appuyer sur la concentration de réserves près d’un secteur majeur. Un autre suppose plusieurs unités responsables. Il faut établir accès, capacités, phases et contrôles avec des données comparables. L’unité archéologique reste distincte d’une institution politique.',
+    rubric: ['Contexte des observations (6)', 'Proposition et contrôle (8)', 'Limites et références (6)']
+  },
   indus: {
     title: 'Tester un scénario environnemental',
     method: [

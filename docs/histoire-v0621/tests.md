@@ -25,3 +25,7 @@ Syntaxe, smoke et history-cycle réussis. Positions historiques et ancienne ques
 ## Phase 6 · Lot 2.6 · Andes et Mésoamérique
 
 Syntaxe, smoke et history-cycle réussis. Vérification des six TD sur 20 et de leurs 210 minutes. Les apports de la revue péruvienne et de l’INAH sont distingués des interprétations sur la gouvernance. Suppression de la dépendance pratique aux ressources facultatives inaccessibles.
+
+## Phase 7 · Parcours transversal · supports, révisions et tutorat
+
+Smoke, refonte-smoke et history-cycle réussis. Vérification des exercices, six compétences et dix-huit nouveaux items adaptatifs avec préfixe distinct. Les moteurs de TD, séminaire, carnet et planning sont réutilisés. Nouveau cache academia-v0621 et libellé public V0.62.1 sur la branche. Les figures, le budget de 18 h et l’entraînement figurent au dossier.

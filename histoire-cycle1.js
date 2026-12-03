@@ -375,8 +375,10 @@ const historyCycleReviews = {
 
 function historySupplementaryQuestions(course,lesson) {
   if (course.key!=='histoire') return [];
-  return (historyCycleReviews[lesson.id]||[]).map(([id,difficulty,label,prompt,answer,section])=>({
-    id:'v062-'+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
+  const secondCycle=historyCycleTwoIds.includes(lesson.id);
+  const items=secondCycle?historyCityReviews[lesson.id]:historyCycleReviews[lesson.id];
+  return (items||[]).map(([id,difficulty,label,prompt,answer,section])=>({
+    id:(secondCycle?'v0621-':'v062-')+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
     notionIds:[section],remediation:'Reprendre « '+section+' », puis refaire la tâche en distinguant trace, interprétation et limite.'
   }));
 }
@@ -384,15 +386,16 @@ function historySupplementaryQuestions(course,lesson) {
 function historyTutorEvidence(course,lesson,role) {
   const work=historyDirectedWork(course,lesson);
   if (!work) return [];
+  const study=historyCycleTwoIds.includes(lesson.id)?historyCityStudies[lesson.id]:null;
   const evidence={
-    Professeur: ['Expliciter la méthode',lesson.goal+' Commencez par identifier le matériau ou la trace du corpus A.'],
-    Socrate: ['Chercher l’indice manquant','Quelle autre cause pourrait expliquer le premier document ? Quel indice la distinguerait de votre interprétation ?'],
+    Professeur: ['Expliciter la méthode',lesson.goal+' '+(study ? study.tasks[0][2] : 'Commencez par identifier le matériau ou la trace du corpus A.')],
+    Socrate: ['Chercher l’indice manquant',study ? study.tasks[1][1]+' Quel indice ferait changer votre réponse ?' : 'Quelle autre cause pourrait expliquer le premier document ? Quel indice la distinguerait de votre interprétation ?'],
     Examinateur: ['Travailler sur une variante',work.revised],
-    'Directeur de mémoire': ['Formuler une question vérifiable','Définissez le site, la période, le matériau et la limite de la comparaison. Formulez ensuite une question dont une observation pourrait changer la réponse.'],
+    'Directeur de mémoire': ['Formuler une question vérifiable',study ? study.tasks[2][1]+' Définissez une preuve et un résultat qui réfuterait votre hypothèse.' : 'Définissez le site, la période, le matériau et la limite de la comparaison. Formulez ensuite une question dont une observation pourrait changer la réponse.'],
     Correcteur: ['Contrôler le barème et une erreur fréquente',work.rubric.map(([criterion,points])=>criterion+' '+points+' points.').join(' ')+' '+work.errors],
-    Chercheur: ['Contrôler la provenance',work.corpusLabel+' Séparez publication originale, résumé et donnée fictive. Notez le passage que vous avez réellement consulté.'],
+    Chercheur: ['Contrôler la provenance',work.corpusLabel+' Séparez publication originale, résumé et donnée fictive. '+(study ? 'Associez un document à une phrase du dossier '+lesson.title+'. ' : '')+'Notez le passage que vous avez réellement consulté.'],
     Contradicteur: ['Mettre une conclusion à l’épreuve',work.errors+' Formulez une objection en citant le document qui la motive.'],
-    Mentor: ['Organiser une reprise','Planifiez '+work.minutes+' minutes pour un premier travail. Comparez ensuite aux critères, choisissez un point à reprendre et conservez les deux productions.']
+    Mentor: ['Organiser une reprise','Planifiez '+work.minutes+' minutes pour un premier travail. '+(study ? 'Commencez l’entraînement par « '+study.tasks[0][0]+' ». ' : '')+'Comparez ensuite aux critères, choisissez un point à reprendre et conservez les deux productions.']
   };
   return evidence[role]?[evidence[role]]:[];
 }

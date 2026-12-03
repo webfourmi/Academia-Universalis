@@ -66,6 +66,7 @@ function openNotebookLesson(key) {
   if (!target) return;
   showLesson(target.course,target.index,{fromNote:key});
   if (historyDirectedWork(target.course,target.lesson) && /:td:0(?::revision)?$/.test(key)) jumpToStudySection('lesson-history-td');
+  else if (target.course.key==='histoire' && key.endsWith(':entrainement')) jumpToStudySection('history-city-practice');
 }
 
 function returnToNotebookNote(key) {
