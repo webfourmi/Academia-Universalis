@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+
+const context=vm.createContext({e:value=>String(value??'')});
+for(const file of ['civilisations-data','histoire-cycle1','histoire-cycle2','question-bank']){
+  vm.runInContext(fs.readFileSync(file+'.js','utf8'),context,{filename:file+'.js'});
+}
+const lesson=vm.runInContext("civilisations.find(item=>item.id==='perse-achemenide')",context);
+assert.ok(lesson,'La leçon Perse achéménide doit exister.');
+const result=vm.runInContext(`(()=>{
+  const lesson=civilisations.find(item=>item.id==='perse-achemenide');
+  const course={key:'histoire',lessons:civilisations};
+  return {
+    work:historyDirectedWork(course,lesson),
+    roles:['Professeur','Socrate','Examinateur','Directeur de mémoire','Correcteur','Chercheur','Contradicteur','Mentor'].map(role=>historyTutorEvidence(course,lesson,role)),
+    questions:QuestionBank.build([course],()=>[],historySupplementaryQuestions).filter(item=>item.lessonId===lesson.id&&item.itemId?.startsWith('v0625-'))
+  };
+})()`,context);
+assert.equal(lesson.historyCycle,3);
+assert.equal(lesson.sections.at(-1)[0],'Synthèse');
+assert.ok(lesson.historyEvidence.includes('role="img"'));
+assert.ok(lesson.criticalDocuments.every(([index])=>lesson.sources[index-1]));
+assert.ok(lesson.assessmentGuide.rubric.length>=3);
+assert.equal(result.work.rubric.reduce((sum,[,points])=>sum+points,0),20);
+assert.equal(result.work.documents.length,3);
+assert.match(result.work.documents[1][1],/6 QA/);
+assert.match(result.work.correction.join(' '),/1,5 QA/);
+assert.equal(result.questions.length,3);
+assert.equal(new Set(result.questions.map(q=>q.id)).size,3);
+assert.ok(result.roles.every(list=>list.length===1));
+console.log('Cycle III · dossier de Perse, TD /20, trois révisions et huit rôles.');

@@ -18,7 +18,8 @@ const releaseBaselines=[
   ['d492c69e96f31cbfbfdee169909984a2ed7c7e8f','V0.62.0','academia-v0620'],
   ['f04743afed8f6f74694c51961c4cba18f2376bdd','V0.62.1','academia-v0621'],
   ['1fa8e6d3f99dbeb34074f13389d7942301972a6d','V0.62.2','academia-v0622'],
-  ['59f93e18a4b648c8abc304766c26a7f16cbd8236','V0.62.3','academia-v0623']
+  ['59f93e18a4b648c8abc304766c26a7f16cbd8236','V0.62.3','academia-v0623'],
+  ['13de0c985d599f6271f9edaa5bda2d359713280d','V0.62.4','academia-v0624']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -72,7 +73,7 @@ async function verifyUpgrade(base,version,oldCache){
     original.reviews['nubie-kerma']={step:0,last:'2026-12-02',correct:false,due:'2026-12-04'};
   }
   const seminarKey='histoire:evolution-humaine:seminaire';
-  if(oldCache==='academia-v0623'){
+  if(['academia-v0623','academia-v0624'].includes(oldCache)){
     original.notes[seminarKey]='Brouillon de séminaire conservé';
     original.seminarGrades={[seminarKey]:{first:11,revised:16}};
     original.seminarArchive={[seminarKey]:[{date:'2026-12-01T10:00:00.000Z',stage:'first',text:'Premier rendu archivé',feedback:'Vérifier la chronologie',grade:11}]};
@@ -115,9 +116,9 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.4/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.5/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0624']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0625']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -173,7 +174,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.evaluate(()=>Object.values(S.quizAttempts['histoire:nubie-kerma:principal'])[0].attempts.length),1);
       assert.equal(await page.locator('[data-learning-path]').getByText('Validation historique',{exact:true}).isVisible(),true);
     }
-    if(oldCache==='academia-v0623'){
+    if(['academia-v0623','academia-v0624'].includes(oldCache)){
       await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-seminar'));
       assert.equal(await page.locator('#seminar-answer').inputValue(),original.notes[seminarKey]);
       assert.deepEqual(await page.evaluate(()=>S.seminarArchive),original.seminarArchive);
@@ -207,7 +208,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.4, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.5, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

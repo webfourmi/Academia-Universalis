@@ -464,7 +464,7 @@ async function verifyHistory(browser, viewport) {
   const lessons = await page.evaluate(() => [histoire,antiquite].flatMap(course => course.lessons.map(
     (lesson,index) => ({key:course.key,index,sections:lesson.sections.length})
   )));
-  assert.equal(lessons.length,17);
+  assert.equal(lessons.length,18);
   for (const {key,index,sections} of lessons) {
     await page.evaluate(({key,index}) => showLesson(key==='histoire'?histoire:antiquite,index),{key,index});
     const plan = page.locator('.lesson-plan');
@@ -500,7 +500,7 @@ async function verifyHistory(browser, viewport) {
   assert.equal(await page.locator('.written-exercise textarea').inputValue(),'Comparaison de deux passages et du commandement provincial.');
   assert.equal(await page.locator('.lesson-plan a').count(),7);
   assert.deepEqual(errors,[]);
-  console.log(`Histoire ${viewport.width}×${viewport.height} · 17 plans, dossier, remédiation, progression, réponse et rechargement hors ligne`);
+  console.log(`Histoire ${viewport.width}×${viewport.height} · 18 plans, dossier, remédiation, progression, réponse et rechargement hors ligne`);
   await context.close();
 }
 

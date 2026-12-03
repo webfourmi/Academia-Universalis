@@ -100,3 +100,5 @@ for(const [i,lesson] of cities.lessons.entries()){
 }
 assert.equal(cities.comparison.length,7);
 console.log('Cycle II · six leçons, six TD sur 20, examen inédit, dix-huit exercices, révisions et tutorat.');
+
+require('./history-cycle3.cjs');

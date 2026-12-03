@@ -1,6 +1,6 @@
 const histoire = {
   title: 'La naissance des civilisations',
-  introduction: 'Interpréter un vestige, comparer des trajectoires régionales et défendre une thèse sur les effets de l’urbanisation.',
+  introduction: 'Interpréter des vestiges et des textes, comparer des trajectoires régionales et défendre une thèse sur les villes, les États et les empires.',
   key: 'histoire',
   lessons: civilisations,
   links: [
@@ -103,6 +103,7 @@ function historyModularNavigation(key) {
     ['Origines humaines', histoire, [0,1,2]],
     ['Agriculture et archéologie', histoire, [3,4,5]],
     ['Premières villes et États', histoire, historyCycleTwoIds.map(id=>histoire.lessons.findIndex(lesson=>lesson.id===id))],
+    ['Cycle III · Royaumes et empires d’Asie', histoire, histoire.lessons.flatMap((lesson,index)=>lesson.historyCycle===3?[index]:[])],
     ['Connexions et comparaison', histoire, [histoire.lessons.findIndex(lesson=>lesson.id==='comparaison')]],
     ['Grèce et Rome', antiquite, [0,1,2,3]]
   ];
@@ -190,6 +191,7 @@ function checkStrata(root){
 }
 
 function historyCriticalDocumentItems(lesson){
+ if(lesson.criticalDocuments)return lesson.criticalDocuments;
  const dossiers={
  'evolution-humaine':[[3,'Identifier les fossiles','Quels caractères anatomiques sont comparés ?','La morphologie permet de discuter une attribution taxonomique, mais ne mesure pas directement l’âge.'],[4,'Dater le contexte','Quel matériau est daté et comment est-il associé aux fossiles ?','La datation des silex chauffés renseigne sur leur dernière chauffe suffisante ; leur association stratigraphique est essentielle.'],[5,'Lire une preuve génétique','Que démontre le génome de cet individu ?','Une filiation individuelle entre deux populations ; pas la fréquence de ces unions.']],
  'migrations-humaines':[[1,'Lire une stratigraphie','Quels éléments relient les outils à la chronologie ?','Examiner les unités, leurs relations et les méthodes de datation ; une occupation ne démontre pas un itinéraire.'],[4,'Confronter une publication et sa critique','Quelle estimation est discutée dans la référence suivante ?','Comparer le matériau daté et les hypothèses de calcul avec la critique [5].'],[7,'Comparer des méthodes indépendantes','Pourquoi rechercher plusieurs matériaux datables ?','Des biais différents peuvent être évalués ; une convergence renforce une estimation sans supprimer toute incertitude.']],
@@ -542,6 +544,7 @@ function historyBridges(lesson){
  'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
  uruk:[['arbitrages','Étudier les décisions économiques']],
  nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
+ 'perse-achemenide':[['uruk','Revoir la lecture d’un compte'],['nil','Comparer deux représentations de souveraineté']],
  'nubie-kerma':[['nil','Comparer des représentations de souveraineté'],['villages-neolithiques','Relier habitat, contextes et échelle de comparaison']],
  indus:[['intro-physique','Tester une hypothèse explicative']],
  chine:[['qin','Comparer archives rituelles et administration impériale'],['confucius','Explorer la pensée chinoise']],
@@ -678,7 +681,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${glossaryMarkup}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
-      ${key==='histoire'?historyCycleEvidence(lesson)+historyCityFigure(lesson.id):''}
+      ${key==='histoire'?historyCycleEvidence(lesson)+historyCityFigure(lesson.id)+(lesson.historyEvidence||''):''}
       ${cycleOneVisual(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
