@@ -278,7 +278,17 @@ function showMathFoundationLesson(content,lesson) {
     ${learningSection('recherche','Approfondissement et recherche',further)}
     <div data-lesson-tutor-slot></div>
     ${learningSection('annotations','Mes annotations',`<label for="math-lesson-note">Mes notes</label>
-      <textarea id="math-lesson-note" rows="6" maxlength="12000">${e(S.notes['math:'+lesson.id])}</textarea>`)}`;
+      <textarea id="math-lesson-note" rows="6" maxlength="12000">${e(S.notes['math:'+lesson.id])}</textarea>
+      <p>Pour commenter ou surligner un passage, ouvre « Annoter ce passage » sous le paragraphe.</p>`)}`;
+  // The mathematics lessons use their own renderer, not showLesson().
+  content.querySelectorAll('h3[id^="math-section-"]').forEach(heading=>{
+    const section=heading.id.slice('math-section-'.length);
+    heading.parentElement.querySelectorAll(':scope > p').forEach((paragraph,index)=>{
+      const part=section+'-'+index;
+      const controls=installPassageAnnotation(paragraph,'math:'+lesson.id+':'+part);
+      controls.id='math-passage-'+part;
+    });
+  });
   installSavedAnswer(content.querySelector('#math-lesson-note'),'math:'+lesson.id);
 
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
