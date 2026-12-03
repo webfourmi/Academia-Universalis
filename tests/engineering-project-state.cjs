@@ -23,7 +23,26 @@ const cases=[
  ['preserve existing fields', "S={notes:{x:'note'},engineeringProjects:{'au-01':{fields:{journal:'ancien'}}}};saveEngineeringProject({proofs:{theory:'calcul'}})&&S.notes.x==='note'&&engineeringProject().fields.journal==='ancien'"],
  ['reject unknown save', "let before=JSON.stringify(S);!saveEngineeringProject({fields:{}},'au-02')&&JSON.stringify(S)===before"],
  ['failed storage', "failSave=true;!saveEngineeringProject({fields:{journal:'nouveau'}})&&JSON.stringify(S)===before"],
- ['grade total', "engineeringGradeTotal({science:4,design:4,program:3,build:3,test:4,document:2})===20"]
+ ['grade total', "engineeringGradeTotal({science:4,design:4,program:3,build:3,test:4,document:2})===20"],
+ ['F04 keeps calculation and robot evidence separate', `failSave=false;S={};
+   let sample={date:'2026-12-03',configuration:'simulation v1',evidence:'Trace horodatée',outcome:'conforme'};
+   saveEngineeringAcceptance('au-01','F04','simulation',sample)
+     &&engineeringProject().acceptance.F04.simulation.length===1
+     &&engineeringProject().acceptance.F04.physical===undefined`],
+ ['F04 preserves earlier entries', `saveEngineeringAcceptance('au-01','F04','simulation',{...sample,evidence:'Cas limite en écart',outcome:'ecart'})
+   &&engineeringProject().acceptance.F04.simulation[0].outcome==='conforme'
+   &&engineeringProject().acceptance.F04.simulation.at(-1).outcome==='ecart'`],
+ ['F11 rejects physical mode and empty proof', `!saveEngineeringAcceptance('au-01','F11','physical',sample)
+    &&!saveEngineeringAcceptance('au-01','F11','analysis',{...sample,evidence:' '})`],
+ ['acceptance rejects malformed date and outcome', `!saveEngineeringAcceptance('au-01','F11','analysis',{...sample,date:{toString:''}})
+    &&!saveEngineeringAcceptance('au-01','F11','analysis',{...sample,outcome:{toString:''}})`],
+ ['acceptance failed write is atomic', `before=JSON.stringify(S);failSave=true;
+    !saveEngineeringAcceptance('au-01','F04','physical',sample)&&JSON.stringify(S)===before`],
+ ['acceptance history stays bounded', `failSave=false;
+    Array.from({length:11},(_,i)=>saveEngineeringAcceptance('au-01','F04','simulation',{...sample,evidence:'Essai '+i})).every(Boolean)
+    &&engineeringProject().acceptance.F04.simulation.length===10
+    &&engineeringProject().acceptance.F04.simulation[0].evidence==='Essai 1'`]
+
 ];
 for(const [name,code] of cases){assert.equal(run(code),true,name);console.log('PASS',name);}
 console.log(cases.length+' tests passed');

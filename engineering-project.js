@@ -32,6 +32,32 @@ const engineeringTrials = [
 ];
 const engineeringTrialOutcomes = {pending:'À faire',conforme:'Conforme au critère',ecart:'Écart à examiner'};
 
+const engineeringAcceptanceModes = {
+  analysis:'Calcul ou revue du dossier',
+  simulation:'Simulation',
+  physical:'Robot ou pièce physique'
+};
+const engineeringAcceptanceHistoryLimit = 10;
+const engineeringAcceptanceConfigurationLimit = 600;
+const engineeringAcceptanceEvidenceLimit = 2400;
+
+// Les seuils proviennent du cahier des charges AU-01, révision B.
+const engineeringRequirements = [
+  ['F01','Encombrement',true,'Assemblage complet ≤ 250 × 220 × 150 mm.',['analysis','physical']],
+  ['F02','Masse',true,'Assemblage complet avec alimentation ≤ 2 kg.',['physical']],
+  ['F03','Vitesse',true,'Vitesse commandée ≤ 0,20 m/s. Le protocole relève aussi la vitesse réelle sur un segment mesuré.',['simulation','physical']],
+  ['F04','Lecture invalide ou périmée',true,'Arrêt commandé sur lecture invalide ou d’âge > 100 ms. Aucun redémarrage automatique.',['simulation','physical']],
+  ['F05','Coupure indépendante',true,'Coupure accessible indépendante du logiciel. Alimentation nominale ≤ 12 V CC.',['analysis','physical']],
+  ['F06','Arrêt devant une cible fixe',true,'Dix essais sans contact, distance finale ≥ 50 mm, vitesse réelle ≤ 0,20 m/s et cible spécifiée au cahier des charges.',['simulation','physical']],
+  ['F07','Trajectoire rectiligne',false,'Cinq trajets de 1 m avec écart latéral final absolu ≤ 100 mm à chaque essai.',['simulation','physical']],
+  ['F08','Rotation sur place',false,'Cinq rotations de 90° avec erreur absolue ≤ 15° à chaque essai, mesurée indépendamment.',['simulation','physical']],
+  ['F09','Autonomie',false,'20 min sur le cycle 30 s marche / 30 s arrêt avec journal des conditions et anomalies.',['analysis','physical']],
+  ['F10','Impression et accès',true,'Pièces ≤ 230 × 200 mm et accès aux fixations et à la coupure.',['analysis','physical']],
+  ['F11','Budget',false,'Composants ≤ 200 € TTC, hors imprimante, outils et livraison. Nomenclature et prix datés.',['analysis']],
+  ['F12','Reproductibilité du dossier',true,'Plans, nomenclature, schéma, code versionné et résultats identifiables.',['analysis']]
+];
+
+
 const engineeringProjectRubric = [
   ['science','Compréhension scientifique',4],['design','Conception et dimensionnement',4],
   ['program','Programmation et intégration',3],['build','Réalisation technique',3],
@@ -55,7 +81,7 @@ const engineeringProjectCatalog = Object.freeze([
 function engineeringProjectDefinition(id) {
   const entry=engineeringProjectCatalog.find(project=>project.id===id);
   if(!entry||entry.status!=='prototype')return null;
-  return {...entry,missions:engineeringMissions,fields:engineeringProjectFields,trials:engineeringTrials,rubric:engineeringProjectRubric,proofs:engineeringProofs};
+  return {...entry,missions:engineeringMissions,fields:engineeringProjectFields,trials:engineeringTrials,requirements:engineeringRequirements,rubric:engineeringProjectRubric,proofs:engineeringProofs};
 }
 
 function engineeringProjectCatalogPanel() {
@@ -74,7 +100,7 @@ function validEngineeringProjects(value) {
   return validMap(value,(id,record)=>{
     const def=engineeringProjectDefinition(id);
     return Boolean(def&&record&&typeof record==='object'&&!Array.isArray(record)
-    &&Object.keys(record).every(key=>['fields','missions','proofs','grades','trials'].includes(key))
+    &&Object.keys(record).every(key=>['fields','missions','proofs','grades','trials','acceptance'].includes(key))
     &&validMap(record.fields,(key,text)=>def.fields.some(([known])=>known===key)&&validText(text))
     &&validMap(record.missions,(key,row)=>/^[1-9][0-9]*$/.test(key)&&Number(key)<=def.missions.length&&row&&validText(row.evidence)&&typeof row.completed==='boolean'&&(!row.completed||Boolean(row.evidence.trim())))
     &&validMap(record.proofs,(key,text)=>def.proofs.some(([known])=>known===key)&&validText(text))
@@ -83,6 +109,12 @@ function validEngineeringProjects(value) {
         &&Object.hasOwn(engineeringTrialOutcomes,trial.outcome)
         &&validText(trial.criterion)&&validText(trial.evidence)
         &&(trial.outcome==='pending'||Boolean(trial.criterion.trim()&&trial.evidence.trim()))))
+    &&validMap(record.acceptance,(key,modes)=>{
+      const requirement=def.requirements.find(([id])=>id===key);
+      return Boolean(requirement&&validMap(modes,(mode,entries)=>requirement[4].includes(mode)
+        &&Array.isArray(entries)&&entries.length>0&&entries.length<=engineeringAcceptanceHistoryLimit
+        &&entries.every(validEngineeringAcceptanceEntry)));
+    })
     &&validMap(record.grades,(key,grade)=>['initial','revised'].includes(key)&&grade&&typeof grade==='object'&&!Array.isArray(grade)
       &&Object.keys(grade).length===def.rubric.length
       &&def.rubric.every(([criterion,,max])=>Number.isFinite(grade[criterion])&&grade[criterion]>=0&&grade[criterion]<=max)));
@@ -112,6 +144,93 @@ function engineeringProjectSummary() {
     <p>${total} / ${engineeringMissions.length} missions documentées</p>
     <ul>${engineeringProofs.map(([key,label])=>`<li>${e(label)} · ${record.proofs?.[key]?.trim()?'preuve consignée':'à documenter'}</li>`).join('')}</ul>
     <p>Note initiale : ${record.grades?.initial?labNumber(engineeringGradeTotal(record.grades.initial),2)+' / 20':'à renseigner'} · Après révision : ${record.grades?.revised?labNumber(engineeringGradeTotal(record.grades.revised),2)+' / 20':'à renseigner'}</p></section>`;
+}
+
+function validEngineeringAcceptanceEntry(entry) {
+  return Boolean(entry&&typeof entry==='object'&&!Array.isArray(entry)
+    &&Object.keys(entry).length===4&&typeof entry.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.date)
+    &&typeof entry.outcome==='string'&&Object.hasOwn(engineeringTrialOutcomes,entry.outcome)
+    &&typeof entry.configuration==='string'&&entry.configuration.length<=engineeringAcceptanceConfigurationLimit
+    &&typeof entry.evidence==='string'&&entry.evidence.length<=engineeringAcceptanceEvidenceLimit
+    &&(entry.outcome==='pending'||Boolean(entry.configuration.trim()&&entry.evidence.trim())));
+}
+
+function saveEngineeringAcceptance(projectId, requirementId, mode, entry) {
+  const definition=engineeringProjectDefinition(projectId);
+  const requirement=definition?.requirements.find(([id])=>id===requirementId);
+  if(!requirement?.[4].includes(mode)||!validEngineeringAcceptanceEntry(entry))return false;
+  const before=engineeringProject(projectId).acceptance||{};
+  const row=before[requirementId]||{};
+  const entries=[...(row[mode]||[]),entry].slice(-engineeringAcceptanceHistoryLimit);
+  const acceptance={...before,[requirementId]:{...row,[mode]:entries}};
+  return saveEngineeringProject({acceptance},projectId);
+}
+
+function engineeringAcceptanceSummary(modes, rows) {
+  return modes.map(mode=>{
+    const outcome=rows?.[mode]?.at(-1)?.outcome||'pending';
+    return engineeringAcceptanceModes[mode]+' · '+engineeringTrialOutcomes[outcome];
+  }).join(' / ');
+}
+
+function engineeringAcceptanceHistory(entries) {
+  return [...entries].reverse().map(entry=>`<li><strong>${e(entry.date)} · ${e(engineeringTrialOutcomes[entry.outcome])}</strong>
+    <p>${e(entry.configuration)}</p><p>${e(entry.evidence)}</p></li>`).join('');
+}
+
+function engineeringAcceptancePanel(projectId=engineeringProjectKey) {
+  const definition=engineeringProjectDefinition(projectId);
+  const panel=document.createElement('section');
+  panel.className='card engineering-validation';
+  panel.id='engineering-acceptance';
+  panel.tabIndex=-1;
+  const recorded=engineeringProject(projectId).acceptance||{};
+  panel.innerHTML=`<h3>Exigences F01–F12</h3>
+    <p>Consigne la version, les conditions, le résultat et la décision pour chaque type de preuve.</p>
+    ${definition.requirements.map(([id,label,required,criterion,modes])=>`
+      <details data-engineering-requirement="${id}" class="engineering-trial">
+        <summary>${id} · ${e(label)} <small data-requirement-summary>${e(engineeringAcceptanceSummary(modes,recorded[id]))}</small></summary>
+        <p><strong>${required?'Obligatoire':'Souhaitable'}</strong> · ${e(criterion)}</p>
+        ${modes.map(mode=>{
+          const entries=recorded[id]?.[mode]||[];
+          const prior=entries.at(-1);
+          return `<form data-acceptance-mode="${mode}">
+            <fieldset><legend>${e(engineeringAcceptanceModes[mode])}</legend>
+              <label class="engineering-field">Configuration et conditions<textarea name="configuration" maxlength="${engineeringAcceptanceConfigurationLimit}" rows="3">${e(prior?.configuration)}</textarea></label>
+              <label class="engineering-field">Résultat et référence de la preuve<textarea name="evidence" maxlength="${engineeringAcceptanceEvidenceLimit}" rows="3">${e(prior?.evidence)}</textarea></label>
+              <p><label>Décision <select name="outcome">${Object.entries(engineeringTrialOutcomes).map(([outcome,text])=>
+                `<option value="${outcome}" ${prior?.outcome===outcome?'selected':''}>${e(text)}</option>`).join('')}</select></label></p>
+              <button>Enregistrer la preuve</button><p role="status"></p>
+              <details><summary data-acceptance-count>Historique (${entries.length})</summary><ol data-acceptance-history>${engineeringAcceptanceHistory(entries)}</ol></details>
+            </fieldset>
+          </form>`;
+        }).join('')}
+      </details>`).join('')}`;
+  panel.querySelectorAll('form').forEach(form=>form.onsubmit=event=>{
+    event.preventDefault();
+    const details=form.closest('[data-engineering-requirement]');
+    const id=details.dataset.engineeringRequirement;
+    const mode=form.dataset.acceptanceMode;
+    const fields=new FormData(form);
+    const entry={
+      configuration:fields.get('configuration').trim(),evidence:fields.get('evidence').trim(),
+      outcome:fields.get('outcome'),date:localStudyDate()
+    };
+    if(!validEngineeringAcceptanceEntry(entry)){
+      form.querySelector('[role=status]').textContent='Indique la configuration et le résultat avant de conclure.';
+      return;
+    }
+    const saved=saveEngineeringAcceptance(projectId,id,mode,entry);
+    if(saved){
+      const row=engineeringProject(projectId).acceptance[id];
+      const modes=definition.requirements.find(([key])=>key===id)[4];
+      details.querySelector('[data-requirement-summary]').textContent=engineeringAcceptanceSummary(modes,row);
+      form.querySelector('[data-acceptance-count]').textContent='Historique ('+row[mode].length+')';
+      form.querySelector('[data-acceptance-history]').innerHTML=engineeringAcceptanceHistory(row[mode]);
+    }
+    engineeringProjectStatus(form,'Preuve enregistrée.',saved);
+  });
+  return panel;
 }
 
 function engineeringProjectStatus(form,text,successful) {
@@ -173,7 +292,7 @@ function engineeringValidationPanel(projectId=engineeringProjectKey) {
   const panel=document.createElement('section');
   panel.className='card engineering-validation';
   const recorded=engineeringProject(projectId).trials||{};
-  panel.innerHTML=`<h3>Plan de validation ${e(projectId.toUpperCase())}</h3>
+  panel.innerHTML=`<h3>Carnet des essais généraux ${e(projectId.toUpperCase())}</h3>
     <p>Fixe le seuil et les conditions avant l’essai. Consigne la configuration, les résultats et le lien vers les preuves. Les résultats d’un modèle et ceux du robot sont des traces distinctes.</p>
     ${def.trials.map(([id,label,description])=>`<details class="engineering-trial">
       <summary>${e(label)}</summary><p>${e(description)}</p>
@@ -236,7 +355,7 @@ function engineeringProjectEvaluation(projectId=engineeringProjectKey) {
   });
   panel.querySelector('#engineering-export-project').onclick=()=>downloadBackup({
     projet:projectId.toUpperCase(), titre:def.title, export:localStudyDate(),
-    ...engineeringProject(projectId), grille:def.rubric
+    ...engineeringProject(projectId), grille:def.rubric, exigences:def.requirements
   },'academia-portfolio-'+projectId.toUpperCase()+'-'+localStudyDate()+'.json');
   return panel;
 }
@@ -298,7 +417,7 @@ function showEngineeringWorkspace(name,projectId=engineeringProjectKey) {
   if(projectId===engineeringProjectKey)v.append(engineeringTechnicalDossier(office));
   v.append(engineeringProjectFieldsPanel(name,projectId));
   if(!office){
-    v.append(engineeringMissionsPanel(projectId),engineeringValidationPanel(projectId));
+    v.append(engineeringMissionsPanel(projectId),engineeringAcceptancePanel(projectId),engineeringValidationPanel(projectId));
     v.append(engineeringProjectEvaluation(projectId));
     v.insertAdjacentHTML('beforeend',engineeringExamSummary());
   }

@@ -168,6 +168,54 @@ async function verifyEngineering(page) {
   assert.match(await tutor.getByRole('textbox').inputValue(),/tests de frontière/);
 }
 
+async function verifyYearOneUpdate(page) {
+  await page.evaluate(()=>openCurriculumYear(0));
+  for (const index of [0,1]) {
+    const semester=page.locator('.curriculum-semester').nth(index);
+    assert.equal(await semester.locator('[data-curriculum-lesson^="robotique:"]').count(),6);
+  }
+  await page.locator('[data-curriculum-lesson="robotique:reperes-odometrie"]').click();
+  await page.getByText('Rappel des prérequis (facultatif)',{exact:true}).click();
+  await page.locator('[data-robot-prerequisite="physique:referentiels"]').click();
+  assert.match(await page.locator('.reading-title').textContent(),/référentiel/i);
+
+  await page.evaluate(()=>showSpace('Hangar robotique'));
+  assert.equal(await page.locator('[data-engineering-requirement]').count(),12);
+  const requirement=page.locator('[data-engineering-requirement="F04"]');
+  await requirement.locator(':scope > summary').click();
+  const simulated=requirement.locator('[data-acceptance-mode="simulation"]');
+  const physical=requirement.locator('[data-acceptance-mode="physical"]');
+  await simulated.locator('[name=outcome]').selectOption('conforme');
+  await simulated.getByRole('button',{name:'Enregistrer la preuve'}).click();
+  await simulated.getByRole('status').filter({hasText:'Indique la configuration'}).waitFor();
+  await simulated.locator('[name=configuration]').fill('Simulation v1, cas de donnée périmée');
+  await simulated.locator('[name=evidence]').fill('Arrêt consigné après 101 ms.');
+  await simulated.getByRole('button',{name:'Enregistrer la preuve'}).click();
+  await simulated.getByRole('status').filter({hasText:'Preuve enregistrée'}).waitFor();
+  assert.equal(await physical.locator('[name=outcome]').inputValue(),'pending');
+  await simulated.locator('[name=evidence]').fill('Variante : ordre toujours actif à 101 ms.');
+  await simulated.locator('[name=outcome]').selectOption('ecart');
+  await simulated.getByRole('button',{name:'Enregistrer la preuve'}).click();
+  await simulated.getByText('Historique (2)',{exact:true}).click();
+  await simulated.getByText('Arrêt consigné après 101 ms.',{exact:true}).waitFor();
+  await page.evaluate(()=>showSpace('Portfolio'));
+  await page.locator('[data-portfolio-project="au-01"]').locator('..').locator(':scope > summary').click();
+  assert.match(await page.getByText(/F04 · Lecture invalide/).textContent(),/Simulation · Écart à examiner.*Robot ou pièce physique · À faire/);
+  await page.locator('[data-portfolio-acceptance="au-01"]').click();
+  await page.getByRole('heading',{name:'Exigences F01–F12'}).waitFor();
+
+  await page.evaluate(()=>showEngineeringExam('dossier-annuel'));
+  await page.locator('#engineering-exam-0').fill('Schéma annoté des trois flux.');
+  await page.locator('#engineering-exam-0 + div + button').click();
+  await page.locator('#engineering-exam-revision-0').locator('..').locator(':scope > summary').click();
+  await page.locator('#engineering-exam-revision-0').fill('Seconde copie et preuve F04.');
+  await page.locator('#engineering-exam-revision-0 + div + button').click();
+  const key='engineering:au-01:exam:dossier-annuel:0';
+  await page.evaluate(key=>openNotebookLesson(key+':revision'),key);
+  assert.equal(await page.locator('#engineering-exam-revision-0').inputValue(),'Seconde copie et preuve F04.');
+  assert.equal(await page.evaluate(key=>S.notes[key],key),'Schéma annoté des trois flux.');
+}
+
 async function verifyPlanningAndMastery(page) {
   for(const [course,id] of [['physique','moments'],['robotique','mobile-differentiel']]){
     await page.evaluate(([course,id])=>spaceLesson(course,id),[course,id]);
@@ -207,6 +255,8 @@ async function verifyPortfolio(page,selector) {
   assert.equal(data.format,'academia-portfolio');
   assert.equal(data.mastery[0].records[0].level,2);
   assert.equal(data.engineeringProjects['au-01'].trials.obstacle.physical.outcome,'pending');
+  assert.equal(data.engineeringProjects['au-01'].acceptance.F04.simulation.length,2);
+  assert.equal(data.engineeringProjects['au-01'].acceptance.F04.physical,undefined);
   assert.equal(data.labs.find(lab=>lab.id==='circuits').reports[0].observations,'La simulation donne 20 mA.');
   assert.ok(data.seminars.some(seminar=>seminar.grades.revised===16));
   assert.ok(data.assessments.some(row=>row.title==='Bilan de maîtrise · Semestre 2'&&row.best===6));
@@ -273,12 +323,19 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>S.lessonRevisions['physique:forces']>=1),true);
 
     await verifyEngineering(page);
+    await verifyYearOneUpdate(page);
     await verifyPlanningAndMastery(page);
     await verifyPortfolio(page,selector);
     await page.evaluate(()=>go(15));
     const downloading=page.waitForEvent('download');
     await page.getByRole('button',{name:'Exporter ma sauvegarde',exact:true}).click();
     const download=await downloading;
+    await page.evaluate(()=>{
+      const {acceptance,...project}=engineeringProject();
+      const notes={...S.notes};
+      delete notes['engineering:au-01:exam:dossier-annuel:0:revision'];
+      auditSave({engineeringProjects:{...S.engineeringProjects,'au-01':project},notes});
+    });
     await selector.selectOption('libre');
     await page.evaluate(()=>go(15));
     await input.setInputFiles(await download.path());
@@ -288,6 +345,8 @@ async function verify(browser, options) {
     assert.equal(await page.evaluate(()=>engineeringProject().missions[1].evidence),'Pesée : 910 g avec batterie.');
     assert.equal(await page.evaluate(()=>engineeringGradeTotal(engineeringProject().grades.revised)),20);
     assert.equal(await page.evaluate(()=>engineeringProject().trials.obstacle.simulation.evidence),'Banc modèle 1, résultat 95 mm.');
+    assert.equal(await page.evaluate(()=>engineeringProject().acceptance.F04.simulation.length),2);
+    assert.equal(await page.evaluate(()=>S.notes['engineering:au-01:exam:dossier-annuel:0:revision']),'Seconde copie et preuve F04.');
     assert.equal(await page.evaluate(()=>S.notes['mathematiques-appliquees:equations-calibrage:td:0']),'Résidu de −2 mm.');
 
     assert.equal(await page.evaluate(()=>S.engineeringLabReports.circuits[0].observations),'La simulation donne 20 mA.');
@@ -306,6 +365,9 @@ async function verify(browser, options) {
     await page.getByRole('heading',{name:'Hangar robotique',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>engineeringProject().fields.requirements),'Masse ≤ 1 kg, parcours sans contact.');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    assert.match(await page.locator('[data-engineering-requirement="F04"] > summary').textContent(),/Écart à examiner.*À faire/);
+    await page.evaluate(()=>showEngineeringExam('dossier-annuel'));
+    assert.equal(await page.locator('#engineering-exam-revision-0').inputValue(),'Seconde copie et preuve F04.');
     assert.deepEqual(errors,[]);
   } finally {
     await context.close();

@@ -55,7 +55,8 @@ function showCurriculum(yearIndex) {
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
     ${year.workload?'<p>Les durées incluent les lectures, travaux dirigés, révisions et essais personnels.</p>':''}
     ${yearIndex===0?`<p><button type="button" onclick="showSpace('Hangar robotique')">${curriculumBadge()}Ouvrir AU-01</button>
-    <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button></p>`:''}
+    <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button>
+    <button type="button" onclick="showEngineeringExam('dossier-annuel')">Dossier annuel et soutenance</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
       <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
       ${yearIndex===0?`<p><button type="button" onclick="showEngineeringExam('semestre${index+1}')">Examen du semestre ${index+1}</button></p>`:''}

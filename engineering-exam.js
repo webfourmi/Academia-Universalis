@@ -64,13 +64,53 @@ const engineeringSemesterExams = {
   }
 };
 
+const engineeringAnnualPortfolio = {
+  title:'Dossier annuel · Défendre les preuves du projet AU-01',
+  summary:'Dossier annuel · Portfolio et soutenance',
+  minutes:240,
+  items:[
+    ['Architecture et exigences',
+      '25 min. Explique le besoin et annote une architecture de trois flux. Choisis au moins deux exigences et indique quel résultat permettrait de vérifier chacune.',
+      'Un schéma recevable sépare alimentation et action, données et commandes, et transmission mécanique. Par exemple F04 demande une trace décision–arrêt, tandis que F06 demande vitesse, distance finale et contact dans les conditions fixées. Attribue à chaque preuve son identifiant et l’étape observée.',
+      'Besoin 1, flux et interfaces 1, critères 1, moyens de preuve 1.','robotique:architecture-interfaces'],
+    ['Calcul et limites',
+      '35 min. Reproduis un calcul du projet et soumets-le à une variation d’hypothèse. Si tu n’as pas de calcul propre, compare le cap d’un robot pour Δs_G=0,06 m, Δs_D=0,12 m, puis b=0,18 et 0,20 m.',
+      'Dans le dossier fourni, Δs=(0,12+0,06)/2=0,09 m. Δθ=(0,12−0,06)/b donne 0,333 rad puis 0,300 rad. La variation de la voie peut changer le cap estimé sans changer le déplacement moyen. Comparer à une orientation indépendante, indiquer roulement sans glissement et conventions utilisées. Pour un autre calcul, présenter formule, unités, cas témoin et sensibilité.',
+      'Formule et hypothèses 1, valeurs et unités 1, sensibilité 1, mesure de contrôle 1.','robotique:reperes-odometrie'],
+    ['Simulation et diagnostic',
+      '45 min. Joins une trace horodatée ou utilise ce cas fictif : à 110 ms sans mise à jour, la sortie est arrêtée ; à 140 ms, après une nouvelle lecture valide, elle redémarre sans action. Analyse la décision, formule une correction du modèle et deux tests de régression.',
+      'L’arrêt à 110 ms est compatible avec la limite de fraîcheur F04. Le redémarrage à 140 ms contrevient à l’exigence d’action distincte. Modéliser un arrêt mémorisé puis un réarmement et un départ distinct. Rejouer le cas du retour de lecture et les frontières à 100 et 101 ms. La trace décrit un comportement simulé ou enregistré dans la configuration identifiée.',
+      'Trace attribuée 1, écart F04 1, correction argumentée 1, deux contrôles 1.','robotique:automate-latence'],
+    ['Décision et revue des preuves',
+      '75 min. Annote un calcul, une simulation et une preuve matérielle si disponible. Si un essai est absent, donne le statut à faire et le résultat attendu. Relie chaque trace à une exigence et rédige un verdict qui distingue les conditions réellement couvertes.',
+      'Chaque preuve cite le critère, la version, les résultats et la limite. Une cote nominale de CAO relève du modèle ; un journal synthétique décrit une simulation ; une mesure identifiée porte sur la configuration effectivement essayée. Une absence de données matérielles donne un état à faire, même avec une simulation conforme. Décrire le prochain test qui pourrait changer la décision.',
+      'Trois types de preuves ou absence documentée 1, traçabilité 1, décision limitée 1, prochain essai discriminant 1.','robotique:portfolio-reception'],
+    ['Soutenance et seconde copie',
+      '60 min. Prépare une défense de 5 à 7 minutes et présente-la à voix haute. Garde ici le plan, une objection et ta réponse. Après lecture des critères, inscris dans la seconde copie un changement proposé et l’essai ou l’observation qui le justifie.',
+      'Articuler besoin, choix, résultat et limite. Une objection recevable met en cause le domaine du modèle, la comparabilité des observations ou l’absence de preuve indépendante. Répondre par un test ou une limite explicite. La version révisée indique la modification et le critère de décision. La réponse écrite conserve la trace de l’oral.',
+      'Plan et temps maîtrisé 1, preuve citée 1, objection et réponse 1, révision justifiée 1.','robotique:diagnostic-iteration']
+  ]
+};
+
 const engineeringExams = {
   synthese:{title:'Fondements du robot mobile',summary:'Examen · Fondements du robot mobile',minutes:90,items:engineeringExamItems},
-  ...engineeringSemesterExams
+  ...engineeringSemesterExams,
+  'dossier-annuel':engineeringAnnualPortfolio
 };
 
 function engineeringExamStorage(id) {
   return id==='synthese'?engineeringExamKey:engineeringExamKey+':'+id;
+}
+
+function engineeringExamAnswer(key) {
+  if(!key.startsWith(engineeringExamKey+':'))return;
+  const parts=key.slice(engineeringExamKey.length+1).split(':');
+  const id=Object.hasOwn(engineeringExams,parts[0])?parts.shift():'synthese';
+  const [number,stage]=parts;
+  const item=/^[0-9]+$/.test(number)&&engineeringExams[id].items[Number(number)];
+  if(item&&(parts.length===1||(parts.length===2&&stage==='revision'))){
+    return {id,index:Number(number),title:engineeringExams[id].summary+' · '+item[0],revised:stage==='revision'};
+  }
 }
 
 function hasEngineeringExamGrades() {
@@ -91,10 +131,15 @@ function showEngineeringExam(id='synthese') {
     ${items.map(([name,prompt,answer,rubric,reference],index)=>`<section class="card"><h3>${e(name)} · 4 points</h3><p>${e(prompt)}</p>
       <label for="engineering-exam-${index}">Ma réponse</label><textarea id="engineering-exam-${index}" maxlength="16000">${e(S.notes[storage+':'+index])}</textarea>
       <details><summary>Corrigé et barème</summary><p>${e(answer)}</p><p>${e(rubric)}</p>
-      ${reference?`<p><button type="button" data-exam-reference="${e(reference)}">Revoir la leçon associée</button></p>`:''}</details></section>`).join('')}
+      ${reference?`<p><button type="button" data-exam-reference="${e(reference)}">Revoir la leçon associée</button></p>`:''}</details>
+      <details><summary>Seconde copie</summary><label for="engineering-exam-revision-${index}">Ma réponse après correction</label>
+        <textarea id="engineering-exam-revision-${index}" maxlength="16000">${e(S.notes[storage+':'+index+':revision'])}</textarea></details></section>`).join('')}
     <section class="card"><h3>Résultats de l’examen</h3><p>Reporte la note de la première tentative, puis la note après correction et révision.</p>
     ${seminarGradeForm(storage,20)}</section>`;
-  items.forEach((_,index)=>installSavedAnswer(v.querySelector('#engineering-exam-'+index),storage+':'+index));
+  items.forEach((_,index)=>{
+    installSavedAnswer(v.querySelector('#engineering-exam-'+index),storage+':'+index);
+    installSavedAnswer(v.querySelector('#engineering-exam-revision-'+index),storage+':'+index+':revision');
+  });
   v.querySelectorAll('[data-exam-reference]').forEach(button=>button.onclick=()=>curriculumLesson(button.dataset.examReference)?.open());
   bindSeminarGrades(v);
   if(diagnostic)v.querySelector('#engineering-diagnostic').onclick=()=>showAssessment(diagnostic);

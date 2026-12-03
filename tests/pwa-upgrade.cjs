@@ -20,7 +20,8 @@ const releaseBaselines=[
   ['1fa8e6d3f99dbeb34074f13389d7942301972a6d','V0.62.2','academia-v0622'],
   ['59f93e18a4b648c8abc304766c26a7f16cbd8236','V0.62.3','academia-v0623'],
   ['13de0c985d599f6271f9edaa5bda2d359713280d','V0.62.4','academia-v0624'],
-  ['a13fa3cb226cc34dbec7065f2515107ec4e5dae4','V0.62.4.1','academia-v0624-r2']
+  ['a13fa3cb226cc34dbec7065f2515107ec4e5dae4','V0.62.4.1','academia-v0624-r2'],
+  ['83ff246e59a1ab2779fdb3153e7f7059fc331604','V0.62.5','academia-v0625']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -79,6 +80,16 @@ async function verifyUpgrade(base,version,oldCache){
     original.seminarGrades={[seminarKey]:{first:11,revised:16}};
     original.seminarArchive={[seminarKey]:[{date:'2026-12-01T10:00:00.000Z',stage:'first',text:'Premier rendu archivé',feedback:'Vérifier la chronologie',grade:11}]};
   }
+  if(oldCache==='academia-v0625'){
+    original.history['robotique:mobile-differentiel']=true;
+    original.notes['engineering:au-01:exam:0']='Réponse antérieure de l’examen ingénieur';
+    original.notes['synthese:histoire-annee-1:revision']='Dossier d’histoire avant mise à jour';
+    original.seminarGrades={'engineering:au-01:exam':{first:11,revised:15}};
+    original.engineeringProjects['au-01'].trials={obstacle:{
+      simulation:{criterion:'50 mm',evidence:'Trace d’ancienne simulation',outcome:'conforme'},
+      physical:{criterion:'50 mm',evidence:'',outcome:'pending'}
+    }};
+  }
   let directory=baseline, server, browser;
   try{
     const archive=execFileSync('git',['archive',base],{maxBuffer:40*1024*1024});
@@ -117,9 +128,9 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.5/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.6/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0625']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0626']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -195,6 +206,24 @@ async function verifyUpgrade(base,version,oldCache){
     assert.equal(await page.evaluate(()=>S.notes['physique:forces']),'Note avant migration');
     const oldMission=await page.evaluate(()=>engineeringProject().missions?.[1]?.evidence);
     assert.equal(oldMission,original.engineeringProjects?.['au-01'].missions[1].evidence);
+    if(oldCache==='academia-v0625'){
+      await page.evaluate(()=>openCurriculumYear(0));
+      assert.equal(await page.locator('[data-curriculum-lesson^="robotique:"]').count(),12);
+      await page.evaluate(()=>showEngineeringExam());
+      assert.equal(await page.locator('#engineering-exam-0').inputValue(),original.notes['engineering:au-01:exam:0']);
+      assert.equal(await page.locator('[data-seminar-grades="engineering:au-01:exam"] [name=revised]').inputValue(),'15');
+      await page.evaluate(()=>showEngineeringExam('dossier-annuel'));
+      assert.ok(await page.getByText('Soutenance et seconde copie · 4 points').isVisible());
+      await page.evaluate(()=>showSpace('Hangar robotique'));
+      assert.equal(await page.locator('[data-engineering-requirement]').count(),12);
+      const f04=page.locator('[data-engineering-requirement="F04"]');
+      await f04.locator(':scope > summary').click();
+      assert.equal(await f04.locator('[data-acceptance-mode="physical"] [name=outcome]').inputValue(),'pending');
+      assert.deepEqual(await page.evaluate(()=>engineeringProject().trials),original.engineeringProjects['au-01'].trials);
+      await page.evaluate(()=>openHistoryAssessment('history-annual-assessment'));
+      assert.equal(await page.locator('[data-history-copy="synthese:histoire-annee-1:revision"]').inputValue(),
+        original.notes['synthese:histoire-annee-1:revision']);
+    }
     await page.evaluate(()=>showSpace('Bureau d’études'));
     const dossier=await page.getByRole('link',{name:'Dossier directeur et blocages'}).getAttribute('href');
     const body=await page.evaluate(async path=>{
@@ -215,7 +244,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.5, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.6, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

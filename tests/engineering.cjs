@@ -34,6 +34,12 @@ assert.equal(evaluate(`(()=>{
 
 assert.equal(evaluate('engineeringProjectRubric.reduce((sum,[,,value])=>sum+value,0)'),20);
 assert.equal(evaluate('engineeringMissions.length'),12);
+assert.equal(evaluate('engineeringProjectDefinition("au-01").requirements.map(([id])=>id).join(",")'),
+  'F01,F02,F03,F04,F05,F06,F07,F08,F09,F10,F11,F12');
+assert.equal(evaluate('engineeringExams["dossier-annuel"].minutes'),240);
+assert.equal(evaluate('engineeringExamAnswer("engineering:au-01:exam:0").id'),'synthese');
+assert.equal(evaluate('engineeringExamAnswer("engineering:au-01:exam:dossier-annuel:4:revision").revised'),true);
+
 assert.equal(evaluate('engineeringExamItems.length'),5);
 assert.equal(evaluate('Object.values(engineeringExams).every(exam=>exam.items.length===5&&exam.items.every(item=>!item[4]||curriculumLesson(item[4])))'),true);
 assert.equal(evaluate('curricula.mecatronique.years[0].semesters.every(groups=>groups.length===7&&groups.every(group=>group[2].length))'),true);
