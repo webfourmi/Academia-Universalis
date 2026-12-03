@@ -1,5 +1,7 @@
 # Registre scientifique · Cycle II d’histoire
 
+**Suivi :** voir la [finalisation éditoriale V0.62.4.1](finalisation.md) pour les sources rouvertes ou remplacées et les validations encore indépendantes.
+
 Consultations de réception le 3 décembre 2026. La dernière colonne borne ce que le passage peut étayer. Les paraphrases intégrées au cours et les corpus fictifs sont identifiés séparément dans l’application. Les images des publications restent dans leurs dépôts.
 
 | Leçon et affirmation | Source et nature | Passage effectivement consulté | Conditions et limites |
