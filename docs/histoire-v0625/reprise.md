@@ -47,3 +47,7 @@ Le [programme annuel](../programme-histoire-annee1.md) relie 36 leçons, 36 TD, 
 Tests de phase : neuf suites statiques, contrôle C++ de non-régression et `git diff --check` réussis. La suite générale Chromium a parcouru les 36 plans d’histoire aux formats 390 et 1 366 px. Le parcours annuel mobile vérifie la navigation Carthage–Athènes par boutons précédent/suivant, les 36 leçons annoncées, la saisie des notes, l’accès depuis le Carnet et la conservation hors connexion de la seconde production du dossier annuel.
 
 Prochain point de reprise : terminer et consigner la recette complète V0.62.5, puis vérifier la PR #67 depuis son dernier commit. Après réception technique, les contrôles d’usage externes restent le test sur téléphone Android, le lecteur d’écran, la lecture indépendante des corpus et le chronométrage sur copies réelles. Toute note globale dépend de ces résultats.
+
+## Réception technique finale
+
+Consulter le [journal des tests](tests.md) et la [PR #67](https://github.com/webfourmi/Academia-Universalis/pull/67). Le programme est intégré et la recette locale est terminée. La branche de référence pour une prochaine intervention est `v0.62.5-histoire-perse`. Reprendre par les essais sur appareil et la relecture documentaire indépendante, en commençant par un TD du cycle V et l’épreuve annuelle. Évaluer séparément le temps de réalisation, les erreurs de lecture des sources et la concordance des corrections sur le même barème.
