@@ -42,4 +42,5 @@ jobs:
           node tests/catalog-layout.cjs
           node tests/learning-comfort-browser.cjs
           node tests/backup-folder-browser.cjs
+          node tests/restore-folder-browser.cjs
           node tests/pwa-upgrade.cjs
