@@ -1,5 +1,7 @@
 # Audit pédagogique du cycle II · grille V0.61
 
+**Suivi :** voir la [finalisation éditoriale V0.62.4.1](finalisation.md) pour les sources rouvertes ou remplacées et les validations encore indépendantes.
+
 L’objectif observable est de produire une comparaison historique qui situe ses terrains, qualifie les sources, compte ou ordonne les données avec leur contexte, puis propose une inférence réfutable. Le cycle réserve 18 heures indicatives à six leçons, leurs activités et l’épreuve. Il préserve les progressions des cinq leçons existantes et ajoute la Nubie.
 
 | Critère | Maximum V0.61 | Preuve éditoriale et pédagogique | Validation restante |
