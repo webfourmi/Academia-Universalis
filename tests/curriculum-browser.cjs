@@ -174,7 +174,9 @@ async function verifyYearOneUpdate(page) {
     const semester=page.locator('.curriculum-semester').nth(index);
     assert.equal(await semester.locator('[data-curriculum-lesson^="robotique:"]').count(),6);
   }
-  await page.locator('[data-curriculum-lesson="robotique:reperes-odometrie"]').click();
+  await page.locator('[data-curriculum-lesson="robotique:architecture-interfaces"]').click();
+  await page.getByRole('button',{name:'Leçon suivante',exact:true}).click();
+  assert.match(await page.locator('.reading-title').textContent(),/Repères et odométrie/);
   await page.getByText('Rappel des prérequis (facultatif)',{exact:true}).click();
   await page.locator('[data-robot-prerequisite="physique:referentiels"]').click();
   assert.match(await page.locator('.reading-title').textContent(),/référentiel/i);

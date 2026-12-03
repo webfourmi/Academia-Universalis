@@ -48,10 +48,10 @@ const engineeringRequirements = [
   ['F03','Vitesse',true,'Vitesse commandée ≤ 0,20 m/s. Le protocole relève aussi la vitesse réelle sur un segment mesuré.',['simulation','physical']],
   ['F04','Lecture invalide ou périmée',true,'Arrêt commandé sur lecture invalide ou d’âge > 100 ms. Aucun redémarrage automatique.',['simulation','physical']],
   ['F05','Coupure indépendante',true,'Coupure accessible indépendante du logiciel. Alimentation nominale ≤ 12 V CC.',['analysis','physical']],
-  ['F06','Arrêt devant une cible fixe',true,'Dix essais sans contact, distance finale ≥ 50 mm, vitesse réelle ≤ 0,20 m/s et cible spécifiée au cahier des charges.',['simulation','physical']],
+  ['F06','Arrêt devant une cible fixe',true,'Dix essais sans contact à ≤ 0,20 m/s, avec distance finale ≥ 50 mm à chaque essai. Cible plane, opaque, fixe, largeur ≥ 200 mm et hauteur couvrant le faisceau.',['simulation','physical']],
   ['F07','Trajectoire rectiligne',false,'Cinq trajets de 1 m avec écart latéral final absolu ≤ 100 mm à chaque essai.',['simulation','physical']],
   ['F08','Rotation sur place',false,'Cinq rotations de 90° avec erreur absolue ≤ 15° à chaque essai, mesurée indépendamment.',['simulation','physical']],
-  ['F09','Autonomie',false,'20 min sur le cycle 30 s marche / 30 s arrêt avec journal des conditions et anomalies.',['analysis','physical']],
+  ['F09','Autonomie',false,'20 min sur le cycle 30 s marche / 30 s arrêt, sans anomalie ni dépassement des limites du fabricant. Consigner les conditions et le relevé.',['analysis','physical']],
   ['F10','Impression et accès',true,'Pièces ≤ 230 × 200 mm et accès aux fixations et à la coupure.',['analysis','physical']],
   ['F11','Budget',false,'Composants ≤ 200 € TTC, hors imprimante, outils et livraison. Nomenclature et prix datés.',['analysis']],
   ['F12','Reproductibilité du dossier',true,'Plans, nomenclature, schéma, code versionné et résultats identifiables.',['analysis']]

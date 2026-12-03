@@ -696,9 +696,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
   const lesson = lessons[index];
-  const sequence = ['histoire','antiquite'].includes(key)
-    ? historyProgrammeCycles().flatMap(([,entries])=>entries)
-    : lessons.map(item=>[course,item.id]);
+  const fromEngineeringYearOne = key==='robotique' && curriculumMode()==='mecatronique'
+    && Object.hasOwn(engineeringRobotPrerequisites,lesson.id);
+  let sequence = lessons.map(item=>[course,item.id]);
+  if (['histoire','antiquite'].includes(key)) {
+    sequence = historyProgrammeCycles().flatMap(([,entries])=>entries);
+  } else if (fromEngineeringYearOne) {
+    sequence = curriculumYearReferences(curricula.mecatronique.years[0])
+      .filter(reference=>reference.startsWith('robotique:'))
+      .map(reference=>[course,reference.split(':')[1]]);
+  }
   const position = sequence.findIndex(([item,id])=>item.key===key&&id===lesson.id);
   const previous = sequence[position-1];
   const next = sequence[position+1];
@@ -899,8 +906,6 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelectorAll('[data-robot-prerequisite]').forEach(button=>{
     button.onclick=()=>curriculumLesson(button.dataset.robotPrerequisite)?.open();
   });
-  const fromEngineeringYearOne = key==='robotique' && curriculumMode()==='mecatronique'
-    && Object.hasOwn(engineeringRobotPrerequisites,lesson.id);
   v.querySelector('#history-back').onclick = () => {
     saveReading();
     if(fromEngineeringYearOne) openCurriculumYear(0);
