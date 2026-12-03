@@ -1,5 +1,9 @@
 function planningPrerequisites(item, byCourseReference) {
   const reference=item.course.key+':'+item.lesson.id;
+  if(item.course.key==='robotique'&&Object.hasOwn(engineeringRobotPrerequisites,item.lesson.id)){
+    return engineeringRobotPrerequisites[item.lesson.id].map(ref=>byCourseReference.get(ref))
+      .filter(candidate=>candidate&&!studyItemComplete(candidate)).map(candidate=>candidate.lesson.title);
+  }
   const parents=new Set(engineeringCompetencies.filter(([, , ,refs])=>refs.includes(reference)).flatMap(([, ,ids])=>ids));
   return engineeringCompetencies.filter(([id,,,refs])=>{
     if(!parents.has(id)||engineeringMasteryLevel(id)>=2)return false;
@@ -22,6 +26,11 @@ function planningPracticalItems(items) {
     if(id&&Object.hasOwn(engineeringLabs,id)&&studyItemComplete(item)&&!reports[id]?.length){
       labs.set(id,{kind:'pratique',id,title:engineeringLabs[id].title,minMinutes:30});
     }
+    const reference=item.course.key+':'+item.lesson.id;
+    if(item.course.key==='robotique'&&item.lesson.practice?.length&&studyItemComplete(item)&&!S.notes[reference+':td:0']?.trim()){
+      labs.set(reference+':td',{kind:'td',courseKey:item.course.key,lessonId:item.lesson.id,
+        section:'engineering-td-0',title:item.lesson.practice[0][0]+' · '+item.lesson.title,minMinutes:30});
+    }
   }
   return [...labs.values()];
 }
@@ -38,7 +47,7 @@ function planningProjectStep(items) {
 }
 
 function openPlanningActivity(slot) {
-  if(slot.kind==='td')spaceLesson(slot.courseKey,slot.lessonId,'lesson-history-td');
+  if(slot.kind==='td')spaceLesson(slot.courseKey,slot.lessonId,slot.section||'lesson-history-td');
   else if(slot.kind==='pratique')showEngineeringLab(slot.id);
   else if(slot.kind==='projet'){
     showSpace('Hangar robotique');

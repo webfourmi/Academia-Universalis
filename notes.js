@@ -418,7 +418,7 @@ function showNotebook() {
     </label><label for="note-search">Rechercher dans les notes de cours
       <input type="search" id="note-search"></label></div><p id="note-count" role="status"></p>
     <div id="notebook-entries">${entries.map(([key,note],index)=>`
-      <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
+      <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key)||engineeringExamAnswer(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
       <p class="note-text">${e(note)}</p><button type="button" data-edit-note="${index}">Modifier</button></article>`).join('')}</div>
     </div></section>${backupControls()}`;
   refreshBackupFolder();

@@ -24,9 +24,9 @@ function curriculumLesson(reference) {
 }
 
 function curriculumYearStatus(year, catalog) {
-  const groups = year.semesters.flat(1);
-  const count = groups.reduce((sum,[, , refs = []])=>sum+refs.filter(ref=>catalog.has(ref)).length,0);
-  if (year.coverage && groups.every(([, , refs = []])=>refs.length&&refs.every(ref=>catalog.has(ref)))) return year.coverage;
+  const references = curriculumYearReferences(year);
+  const count = references.filter(reference=>catalog.has(reference)).length;
+  if (year.coverage && count===references.length) return year.coverage;
   return count ? 'En développement' : 'À venir';
 }
 
@@ -51,18 +51,23 @@ function showCurriculum(yearIndex) {
     return;
   }
   v.innerHTML = `<button type="button" id="curriculum-back">Toutes les années du parcours</button>
-    <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>${curriculumUnitProgress(year.semesters.flat().flatMap(([, , refs=[]])=>refs),catalog)}<p><label for="curriculum-filter">Afficher les leçons</label> <select id="curriculum-filter"><option value="all">Toutes</option><option value="todo">À étudier</option><option value="done">Validées</option></select></p><p role="status" id="curriculum-filter-status"></p>
+    <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>${curriculumUnitProgress(curriculumYearReferences(year),catalog)}<p><label for="curriculum-filter">Afficher les leçons</label> <select id="curriculum-filter"><option value="all">Toutes</option><option value="todo">À étudier</option><option value="done">Validées</option></select></p><p role="status" id="curriculum-filter-status"></p>
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
     ${year.workload?'<p>Les durées incluent les lectures, travaux dirigés, révisions et essais personnels.</p>':''}
     ${yearIndex===0?`<p><button type="button" onclick="showSpace('Hangar robotique')">${curriculumBadge()}Ouvrir AU-01</button>
-    <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button></p>`:''}
+    <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button>
+    <button type="button" onclick="showEngineeringExam('dossier-annuel')">Dossier annuel et soutenance</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
-      <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>${curriculumUnitProgress(groups.flatMap(([, , refs=[]])=>refs),catalog)}
+      <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
       ${yearIndex===0?`<p><button type="button" onclick="showEngineeringExam('semestre${index+1}')">Examen du semestre ${index+1}</button></p>`:''}
       ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
-      <div class="grid">${groups.map(([name,topics,references = []],unitIndex)=>{
+      <div class="grid">${[
+        ...groups,
+        ...(year.projectLessons?.[index]?.length?[['Robotique par le projet','Architecture, odométrie, validation et capteurs.',year.projectLessons[index]]]:[])
+      ].map(([name,topics,references = []],unitIndex)=>{
         const ready = references.filter(reference=>catalog.has(reference));
-        return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4>${curriculumUnitProgress(references,catalog)}<p>${e(topics)}${year.workload?.[index]?' · '+year.workload[index].units[unitIndex]+' h indicatives':''}</p>
+        const hours = year.workload?.[index]?.units[unitIndex] ?? year.workload?.[index]?.project;
+        return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4>${curriculumUnitProgress(references,catalog)}<p>${e(topics)}${hours?' · '+hours+' h indicatives':''}</p>
           ${ready.length?`<ul>${ready.map(reference=>{
             const {lesson,done,studyKey}=catalog.get(reference);
             return `<li data-curriculum-complete="${done}"><button type="button" class="title-action" data-curriculum-lesson="${e(reference)}">${curriculumBadge()}${e(lesson.title)}${pathBadge(studyKey,done)}</button></li>`;
@@ -103,7 +108,7 @@ function curriculumProgressCards() {
   return `<section class="card" id="curriculum-progress"><h3>${curriculumBadge()}Progression du parcours ingénieur</h3>
     <p>Les leçons du socle commun comptent dès leur validation. Les modules à venir ne sont pas inclus.</p>
     <div class="grid">${program.years.map((year,index)=>{
-      const items = [...new Set(year.semesters.flat(1).flatMap(([, , references = []])=>references))]
+      const items = [...new Set(curriculumYearReferences(year))]
         .map(curriculumLesson).filter(Boolean);
       const done = items.filter(item=>item.done).length;
       return `<article><h4><button type="button" class="title-action" onclick="openCurriculumYear(${index})">Année ${index+1} · ${e(year.title)}</button></h4>
@@ -263,19 +268,22 @@ const engineeringCompetencies = [
     ]
   ],
   [
+    "robot-foundations",
+    "Modéliser et observer un robot mobile",
+    ["models"],
+    curricula.mecatronique.years[0].projectLessons[0]
+  ],
+  [
     "robot",
     "Intégrer un robot mobile",
     [
       "mechanics",
       "embedded",
       "evidence",
-      "materials"
+      "materials",
+      "robot-foundations"
     ],
-    [
-      "robotique:mobile-differentiel",
-      "robotique:capteurs-obstacles",
-      "robotique:actionneurs-integration"
-    ]
+    curricula.mecatronique.years[0].semesters[1].at(-1)[2]
   ],
   [
     "control",

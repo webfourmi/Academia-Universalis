@@ -61,6 +61,9 @@ function showPortfolio() {
         return card(id.toUpperCase()+' · '+project.title,`
           <p>${Object.values(record.missions||{}).filter(mission=>mission.completed).length} / ${project.missions.length} missions documentées.</p>
           ${trials('simulation','Essais en simulation')}${trials('physical','Essais physiques')}
+          <h4>Exigences F01–F12</h4>
+          <ul>${project.requirements.map(([key,title,,,modes])=>`<li>${e(key)} · ${e(title)} · ${e(engineeringAcceptanceSummary(modes,record.acceptance?.[key]))}</li>`).join('')}</ul>
+          <button type="button" data-portfolio-acceptance="${e(id)}">Ouvrir les preuves par exigence</button>
           <p>Premier rendu ${grade(engineeringGradeTotal(record.grades?.initial,id),20)} · Après révision ${grade(engineeringGradeTotal(record.grades?.revised,id),20)}</p>
           <button type="button" data-portfolio-project="${e(id)}">Ouvrir le dossier du projet</button>`);
       }).join(''))}
@@ -77,4 +80,8 @@ function showPortfolio() {
   v.querySelector('#portfolio-export').onclick=()=>downloadBackup(data,'academia-portfolio-'+data.date+'.json');
   v.querySelectorAll('[data-portfolio-lab]').forEach(button=>button.onclick=()=>showEngineeringLab(button.dataset.portfolioLab));
   v.querySelectorAll('[data-portfolio-project]').forEach(button=>button.onclick=()=>showSpace('Hangar robotique',button.dataset.portfolioProject));
+  v.querySelectorAll('[data-portfolio-acceptance]').forEach(button=>button.onclick=()=>{
+    showSpace('Hangar robotique',button.dataset.portfolioAcceptance);
+    jumpToStudySection('engineering-acceptance');
+  });
 }
