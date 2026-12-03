@@ -71,6 +71,12 @@ async function verifyUpgrade(base,version,oldCache){
     };
     original.reviews['nubie-kerma']={step:0,last:'2026-12-02',correct:false,due:'2026-12-04'};
   }
+  const seminarKey='histoire:evolution-humaine:seminaire';
+  if(oldCache==='academia-v0623'){
+    original.notes[seminarKey]='Brouillon de séminaire conservé';
+    original.seminarGrades={[seminarKey]:{first:11,revised:16}};
+    original.seminarArchive={[seminarKey]:[{date:'2026-12-01T10:00:00.000Z',stage:'first',text:'Premier rendu archivé',feedback:'Vérifier la chronologie',grade:11}]};
+  }
   let directory=baseline, server, browser;
   try{
     const archive=execFileSync('git',['archive',base],{maxBuffer:40*1024*1024});
@@ -109,7 +115,7 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.3/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.4/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
     assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0624']);
 
@@ -166,6 +172,13 @@ async function verifyUpgrade(base,version,oldCache){
       await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
       assert.equal(await page.evaluate(()=>Object.values(S.quizAttempts['histoire:nubie-kerma:principal'])[0].attempts.length),1);
       assert.equal(await page.locator('[data-learning-path]').getByText('Validation historique',{exact:true}).isVisible(),true);
+    }
+    if(oldCache==='academia-v0623'){
+      await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-seminar'));
+      assert.equal(await page.locator('#seminar-answer').inputValue(),original.notes[seminarKey]);
+      assert.deepEqual(await page.evaluate(()=>S.seminarArchive),original.seminarArchive);
+      assert.deepEqual(await page.evaluate(()=>S.seminarGrades),original.seminarGrades);
+      assert.equal(await page.getByRole('button',{name:'Préparer une demande de correction'}).isEnabled(),true);
     }
     const mode=page.getByLabel('Mode d’étude');
     if(await mode.inputValue()==='mecatronique')await page.evaluate(()=>go(12));
