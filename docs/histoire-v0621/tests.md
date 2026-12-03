@@ -29,3 +29,7 @@ Syntaxe, smoke et history-cycle réussis. Vérification des six TD sur 20 et de 
 ## Phase 7 · Parcours transversal · supports, révisions et tutorat
 
 Smoke, refonte-smoke et history-cycle réussis. Vérification des exercices, six compétences et dix-huit nouveaux items adaptatifs avec préfixe distinct. Les moteurs de TD, séminaire, carnet et planning sont réutilisés. Nouveau cache academia-v0621 et libellé public V0.62.1 sur la branche. Les figures, le budget de 18 h et l’entraînement figurent au dossier.
+
+## Phase 8 · Épreuve sur deux quartiers urbains
+
+Syntaxe, smoke et history-cycle réussis. Vérification du total 8+6+4+2 et des opérations 36/18 = 20/10 = 2. Les deux dossiers de cycle ont des clés et ancres distinctes. Le moteur commun enregistre productions et notes. Le carnet et le portfolio ouvrent les évaluations.

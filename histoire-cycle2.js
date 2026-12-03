@@ -168,3 +168,36 @@ function historyCitiesCoursePanel() {
     <p>Comparez la garde de ressources à Uruk et dans la Nubie de Kerma. Faites ensuite changer d’échelle l’argument en prenant un quartier de l’Indus ou de Teotihuacan. Deux archives semblables peuvent recouvrir des institutions différentes.</p>
   </details>`;
 }
+
+const historyCycleTwoExamKey = 'synthese:histoire-cycle2-villes-etats';
+const historyCycleTwoExam = {
+  title:'Histoire · Premières villes et États · Évaluation du cycle II',
+  minutes:90,
+  corpusLabel:'Dossier inédit, entièrement fictif. Les deux sites et toutes les mesures ont été conçus pour l’épreuve. Les conventions historiques à mobiliser proviennent des six leçons.',
+  documents:[
+    ['A · Ville des Rives, secteur R','Un quartier de plaine est occupé dans la fenêtre 2450–2310 av. n. è. Dix-huit espaces domestiques fouillés livrent trente-six récipients calibrés. Un dépôt associé à un accès commun livre des scellés. Un canal longe plusieurs unités sur le plan, qui synthétise trois états de construction.'],
+    ['B · Ville des Plateaux, secteur P','Un quartier en terrasse est occupé entre 2280 et 2140 av. n. è. Dix espaces domestiques fouillés livrent vingt récipients calibrés. Deux réserves ont des accès séparés. Une place commune recoupe un ancien mur et scelle des remblais de construction.'],
+    ['C · Échantillon et limites','R a été fouillé en priorité autour d’un carrefour et P dans la zone la mieux conservée. Les quantités sont celles des objets conservés et comptés. À P, des fibres de remblai se situent dans la plage 2320–2250 cal av. n. è. Elles peuvent avoir été reprises ailleurs.'],
+    ['D · Deux inférences concurrentes','Le modèle 1 suppose qu’un organisme commun contrôle plusieurs flux. Le modèle 2 suppose des unités locales qui négocient entretien et accès. Les promoteurs d’un cartel annoncent que les deux quartiers relevaient du même État parce qu’ils ont des mesures semblables. Aucun document du dossier ne donne le territoire d’un État.']
+  ],
+  task:'Rédigez une note d’expertise. En 25 min, situez A et B et proposez deux indicateurs urbains. Calculez le nombre moyen de récipients par espace fouillé dans chaque secteur. En 25 min, évaluez l’échantillon, le plan et le contexte des fibres. En 30 min, comparez les deux modèles, confrontez-les au cartel et indiquez une mesure discriminante, avec un parallèle au cours. Gardez 10 min pour vérifier unités, références et limites.',
+  rubric:[
+    ['Connaissances disciplinaires · chronologies, deux indicateurs et calculs',8],
+    ['Méthode et preuves · contextes, échantillon et associations',6],
+    ['Interprétation et limites · deux modèles et limite du cartel',4],
+    ['Traçabilité et clarté · renvois A–D, unités et conclusion',2]
+  ],
+  correction:[
+    'Connaissances (8). Pour les dates (2), distinguer les fenêtres, disjointes de 30 ans entre les bornes les plus proches, et leur caractère estimatif. Pour les indicateurs (4), nommer et appliquer deux catégories, par exemple infrastructure commune, aménagement collectif, distribution du stockage ou conventions de mesure. Pour le calcul (2), R : 36/18 = 2 ; P : 20/10 = 2 récipients par espace fouillé. Cela décrit les lots et leurs dénominateurs.',
+    'Méthode (6). Pour l’échantillon (2), rappeler la sélection des secteurs et la conservation. Pour le plan (2), différencier raccord, recoupement et superposition, puis comparer des états synchrones avant de cumuler des aménagements. Pour les fibres (2), distinguer formation du matériau et dépôt. Si l’association au remblai est pertinente, l’âge fournit une contrainte conditionnelle. Un réemploi peut augmenter l’écart entre les deux événements.',
+    'Interprétation (4). Pour les modèles (2), un accès commun avec scellés permet de défendre un contrôle centralisé à R. Des accès séparés permettent de défendre une gestion distribuée à P. Une autre réponse recevable combine gouvernance partagée de l’infrastructure et usage local des stocks, ou distingue R et P. Pour le contrôle (2), proposer une observation datée des accès, des marques de fermeture, des unités de mesure ou des reprises, et expliquer pourquoi l’identité d’État n’est pas établie.',
+    'Traçabilité (2). Attribuer nombres et faits à A–D, préciser les unités et formuler une conclusion proportionnée. Un parallèle recevable compare l’échelle des plans de l’Indus, la sélection des comptes d’Uruk ou la taphonomie des remblais de Caral, en explicitant la différence avec les sites fictifs.'
+  ],
+  errors:'Généraliser une moyenne à l’ensemble de la population, confondre des fenêtres d’occupation et des dates exactes, ou identifier un État commun à partir des seuls récipients.',
+  revised:'Reprenez les critères où votre copie est la moins solide. On apprend que les scellés de R proviennent du dernier état et que le canal date du premier. Après 10 min de correction, consacrez 20 min à une seconde production. Révisez le lien entre scellés et canal, maintenez ou modifiez vos hypothèses et indiquez une preuve qui subsiste.'
+};
+
+function openHistoryCycleTwoExam() {
+  showWrittenProjects();
+  jumpToStudySection('history-cycle-two-assessment');
+}

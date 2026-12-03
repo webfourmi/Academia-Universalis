@@ -26,8 +26,10 @@ function gradedSeminars(catalog) {
       jumpToStudySection('math-seminar');
     }});
   }
-  const historyExamGrades=S.seminarGrades?.[historyCycleOneExamKey];
-  if(historyExamGrades)seminars.push({title:historyCycleOneExam.title,course:histoire.title,grades:historyExamGrades,max:20,open:openHistoryCycleOneExam});
+  for (const {key,work,open} of historyCycleAssessments()) {
+    const grades=S.seminarGrades?.[key];
+    if(grades)seminars.push({title:work.title,course:histoire.title,grades,max:20,open});
+  }
   return seminars;
 }
 

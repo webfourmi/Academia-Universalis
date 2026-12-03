@@ -62,6 +62,16 @@ function resumeReading() {
 }
 
 function openNotebookLesson(key) {
+  const exam=historyCycleAssessmentForNote(key);
+  if (exam) {
+    exam.open();
+    if (key.endsWith(':revision')) {
+      const field=v.querySelector('[data-history-copy="'+key+'"]');
+      const details=field?.closest('details');
+      if(details)details.open=true;
+    }
+    return;
+  }
   const target = lessonForNote(key);
   if (!target) return;
   showLesson(target.course,target.index,{fromNote:key});
