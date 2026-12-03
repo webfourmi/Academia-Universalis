@@ -75,8 +75,8 @@ async function tutorRecipe(page){
     assert.equal(await tutor.count(),1);
     assert.equal(await tutor.evaluate(node=>node.open),false);
     await tutor.locator('#lesson-tutor').click();
-    assert.equal(await tutor.locator('select option').count(),8);
-    await tutor.locator('select').selectOption('Correcteur');
+    assert.equal(await tutor.locator('select').first().locator('option').count(),8);
+    await tutor.locator('select').first().selectOption('Correcteur');
     assert.match(await tutor.locator('textarea').inputValue(),/Rôle : Correcteur/);
     const title=await page.locator('#view h2').first().evaluate(h=>Array.from(h.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim());
     assert.ok((await tutor.locator('textarea').inputValue()).includes(title.trim()),id);
@@ -108,8 +108,8 @@ async function pathRecipe(page){
   await exercise.locator('textarea').fill('Comparer les dépôts et leurs phases.');
   await exercise.locator('#save-exercise').click();
   assert.equal(await panel.locator('[data-path-award]').count(),0);
-  await exercise.locator('summary').click();
-  for(const criterion of await exercise.locator('select').all())await criterion.selectOption('2');
+  await exercise.getByText('Lire le corrigé et relire ma réponse',{exact:true}).click();
+  for(const criterion of await exercise.locator('select[name^=criterion-]').all())await criterion.selectOption('2');
   await exercise.locator('#save-exercise-review').click();
   const td=page.locator('[data-history-copy="histoire:nubie-kerma:td:0"]');
   await td.fill('Compter les fosses contemporaines.');
@@ -144,6 +144,49 @@ async function pathRecipe(page){
   assert.equal(await page.evaluate(()=>S.lessonPaths.ameriques?.level),undefined);
 }
 
+async function editorRecipe(page,context){
+  await page.evaluate(()=>spaceLesson('physique','forces','history-notes'));
+  const field=page.locator('#history-notes');
+  const toolbar=page.locator('.scientific-input').filter({has:page.locator('[data-formula-insert]')});
+  const editor=field.locator('xpath=preceding-sibling::details[contains(@class,"scientific-input")][1]');
+  assert.ok(await toolbar.count()>0);
+  await field.fill('Loi: x, calcul ');
+  await field.evaluate(input=>{input.focus();input.setSelectionRange(5,6);});
+  await editor.getByText('Clavier scientifique',{exact:true}).click();
+  await editor.getByText('Lettres grecques',{exact:true}).click();
+  await editor.getByRole('button',{name:'α',exact:true}).click();
+  assert.equal(await field.inputValue(),'Loi: α, calcul ');
+  await field.evaluate(input=>input.setSelectionRange(input.value.length,input.value.length));
+  await editor.getByText('Construire une formule',{exact:true}).click();
+  const builder=editor.locator('.scientific-builder');
+  await builder.getByLabel('Numérateur').fill('x+1');
+  await builder.getByLabel('Dénominateur').fill('2');
+  await builder.getByRole('button',{name:'Insérer la formule'}).click();
+  assert.match(await field.inputValue(),/\\frac\{x\+1\}\{2\}/);
+  const formula=String.raw`Loi \(\frac{x+1}{2}\) puis \(\int_{0}^{1}t^2\,\mathrm{d}t\), \(x^{n+1}\) et \(\begin{pmatrix}1&0\\0&1\end{pmatrix}\).`;
+  await field.fill(formula);
+  assert.equal(await editor.locator('[data-text-preview] .katex').count(),4);
+  await page.locator('#history-notes + div + button').click();
+  assert.equal(await page.locator('#history-notes + div .katex').count(),4);
+  await page.evaluate(()=>openSubjectNotebook('Physique'));
+  const note=page.locator('[data-note-key="physique:forces"]');
+  assert.equal(await note.locator('.note-text .katex').count(),4);
+  await page.evaluate(()=>spaceLesson('physique','forces','lesson-exercise'));
+  const writing=page.locator('.written-exercise');
+  await writing.locator('textarea').fill(formula);
+  await writing.locator('#save-exercise').click();
+  await page.locator('#lesson-tutor').click();
+  const tutor=page.locator('[data-lesson-tutor]');
+  await tutor.getByLabel('Joindre au prompt').selectOption('Exercice');
+  assert.ok((await tutor.locator('textarea').inputValue()).includes(formula));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3));
+  await context.setOffline(true);
+  await page.reload();
+  await page.evaluate(()=>spaceLesson('physique','forces','history-notes'));
+  assert.equal(await field.inputValue(),formula);
+  assert.equal(await page.locator('#history-notes + div .katex').count(),4);
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
@@ -153,6 +196,8 @@ async function pathRecipe(page){
     await quizRecipe(page,context);
     await tutorRecipe(page);
     await pathRecipe(page);
+    await editorRecipe(page,context);
+    console.log("Saisie scientifique : insertion, sélection, rendu, carnet, prompt et hors ligne.");
     console.log("Parcours : validation cumulative et héritage sans niveau inventé.");
     console.log('Tutorat : panneau unique, huit rôles et consignes de mécatronique préservées.');
     console.log('Quiz principaux, complémentaires et mathématiques : navigation, restauration, version, reprise hors ligne.');

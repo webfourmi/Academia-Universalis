@@ -1007,6 +1007,7 @@ function passageEditor(paragraph,initial,persist) {
     if(mark.rich)preview.append(...cleanAnnotation(mark.rich).childNodes);
     else preview.textContent=mark.note;
     if(editing)editor.replaceChildren(...[...preview.childNodes].map(node=>node.cloneNode(true)));
+    else renderScientificMarkup(preview);
     editorRange=null;
   }
   function renderHighlights(){

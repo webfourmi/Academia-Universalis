@@ -297,7 +297,7 @@ function showMathFoundationLesson(content,lesson) {
   const first=content.querySelector('[data-math-first]');
   const assessed=content.querySelector('[data-math-assessed]');
   function reveal(attempt) {
-    first.textContent=attempt;
+    renderScientificText(first,attempt);
     solution.hidden=false;
   }
   if(initial) reveal(initial);

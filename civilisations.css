@@ -576,3 +576,15 @@ html {
 }
 .portfolio-entry dd{margin:0 0 .7rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .portfolio-entry dt{font-weight:650}
+
+.scientific-input{margin-block:.45rem .8rem;max-inline-size:100%;font-size:.92em}
+.scientific-input>summary,.scientific-tools summary,.scientific-builder>summary{cursor:pointer}
+.scientific-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.35rem;margin-block:.6rem}
+.scientific-tools details{min-inline-size:0}
+.scientific-tools details div{display:flex;flex-wrap:wrap;gap:.2rem}
+.scientific-input button{min-block-size:2rem;margin:.13rem 0}
+.scientific-builder label{display:block;margin:.4rem 0}
+.scientific-builder input,.scientific-builder select{max-inline-size:100%;min-inline-size:0}
+.scientific-preview{max-inline-size:100%;overflow:auto;white-space:pre-wrap;padding:.35rem}
+.scientific-expression{max-inline-size:100%;display:inline-block;vertical-align:middle;overflow:auto}
+.scientific-expression .katex-display{margin:.25rem 0}

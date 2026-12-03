@@ -100,7 +100,7 @@ function installSavedAnswer(input,key){
  const status=document.createElement('p');status.setAttribute('role','status');
  input.after(preview,button,status);
  let editing=!input.value.trim();
- function render(){input.hidden=!editing;preview.hidden=editing;preview.textContent=S.notes[key]||'';button.textContent=editing?'Enregistrer':'Modifier';}
+ function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
  const isExamGrade=/^synthese:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}

@@ -3302,8 +3302,26 @@ function tutorPanel(course,lesson) {
   panel.dataset.lessonTutor='';
   panel.innerHTML=`<summary id="lesson-tutor">Mon tuteur</summary><label>Rôle <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
     <p>Consulte les ressources préparées du cours hors connexion, ou copie le prompt pour un dialogue personnalisé dans ChatGPT ou Claude.</p><section data-local-tutor></section>
+    <label data-tutor-work hidden>Joindre au prompt <select><option value="">Aucune production</option></select></label>
     <label>Prompt <textarea readonly rows="7"></textarea></label><button>Copier le prompt</button><p role="status"></p>`;
   const select=panel.querySelector('select'), prompt=panel.querySelector('textarea');
+  const workLabel=panel.querySelector('[data-tutor-work]');
+  const workSelect=workLabel.querySelector('select');
+  const math=course.key==='math';
+  const base=math?'math-'+lesson.id:course.key+':'+lesson.id;
+  const choices=()=>[
+    ['Exercice',math?S.notes[base+'-tentative']:S.exerciseEvidence?.[lessonProgressKey(course.key,lesson.id)]?.answer],
+    ['Premier TD',S.notes[base+':td:0']],
+    ['Séminaire',S.notes[base+(math?'-seminaire':':seminaire')]],
+    ['Recherche',S.notes[base+':recherche']]
+  ].filter(([,text])=>text?.trim());
+  const updateWork=()=>{
+    const chosen=workSelect.value;
+    const data=choices();
+    workSelect.replaceChildren(new Option('Aucune production',''),...data.map(([label])=>new Option(label,label)));
+    workSelect.value=data.some(([label])=>label===chosen)?chosen:'';
+    workLabel.hidden=!data.length;
+  };
   const draw=()=>{
     const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
     const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
@@ -3312,10 +3330,13 @@ function tutorPanel(course,lesson) {
     if(guidance)resources.unshift(guidance.slice(0,2),...engineeringTutorEvidence(lesson,select.value));
     for(const [q,a] of resources){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
-    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
+    const work=choices().find(([label])=>label===workSelect.value);
+    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`+(work?'\n\nMa production · '+work[0]+'\n'+work[1]:'');
   };
-  draw();
+  updateWork();draw();
   select.onchange=draw;
+  workSelect.onchange=draw;
+  panel.ontoggle=()=>{if(panel.open){updateWork();draw();}};
   panel.querySelector('button').onclick=async()=>{
     const status=panel.querySelector('[role=status]');
     try{await navigator.clipboard.writeText(prompt.value);status.textContent='Prompt copié.';}

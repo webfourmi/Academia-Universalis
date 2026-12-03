@@ -207,6 +207,7 @@ function showNotebook() {
   unifyNotebookTimeline();
   for(const card of v.querySelectorAll('.note-entry')){
     const key=card.dataset.noteKey;
+    renderScientificText(card.querySelector('.note-text'),S.notes[key]);
     const target=lessonForNote(key);
     if(!target)continue;
     const button=document.createElement('button');button.type='button';button.textContent='Créer une carte de révision';
@@ -287,7 +288,7 @@ function showNotebook() {
         const next = {...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
         localStorage.au = JSON.stringify(next);
         S = next;
-        preview.textContent = input.value;
+        renderScientificText(preview,input.value);
         closeEditor();
         showNotebook();
         v.querySelector('#notes-import-status').textContent = 'Note enregistrée.';
