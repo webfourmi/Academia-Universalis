@@ -104,7 +104,28 @@ const historyCycleOneWork = {
   }
 };
 
+const historyCycleTwoIds = ['uruk','nil','nubie-kerma','indus','chine','ameriques'];
+
 const historyCycleTwoWork = {
+  'nubie-kerma': {
+    title: 'Enquêter sur l’autorité en Nubie à partir de trois archives', minutes: 35,
+    corpusLabel: 'A et B : notices de synthèse d’après le rapport de Qustul et celui de Pré-Kerma [1, 2, 5]. C : synthèse du dossier patrimonial soudanais et de la mission [3, 4].',
+    documents: [
+      ['A · Qustul', 'La tombe L24 a livré un brûle-parfum fragmentaire dont le décor restitué comporte une embarcation et des signes rapprochés de conventions royales. Dans le cimetière L, les tombes et les équipements sont inégaux ; le pillage affecte l’inventaire.'],
+      ['B · Pré-Kerma', 'Des fosses de réserve et des céramiques sont installées avant les tombes de la nécropole orientale. D’autres séries pré-Kerma sont documentées sur des sites voisins et des îles. La continuité vers la ville plus récente reste à démontrer.'],
+      ['C · Kerma', 'La ville rassemble habitats, réserves, ateliers et monument en briques crues. Certains édifices ont été remaniés. Dans les contextes fouillés apparaissent des produits issus de plusieurs régions et des scellés.']
+    ],
+    task: 'Situez les trois contextes. Pour chaque dossier, indiquez une observation, une proposition sur l’organisation collective et sa limite. Défendez deux modèles du rôle des réserves et proposez une façon de les départager. Citez A, B et C.',
+    rubric: [['Provenance et chronologie',4],['Observations et inférences',6],['Deux modèles et contrôle',6],['Limites et traçabilité',4]],
+    correction: [
+      'A est une archive funéraire de Basse-Nubie vers la fin du IVe millénaire ; B documente des occupations plus anciennes que la ville de Kerma, en Haute-Nubie. C est une archive urbaine du IIIe et du IIe millénaires. Les contextes ne décrivent pas une dynastie continue.',
+      'A étaye une différenciation au sein des dépôts funéraires. Une élite peut partager, emprunter ou recréer un répertoire visuel. B montre une mise en réserve dans des contextes d’habitat. C étaye une coordination plus vaste et durable. La construction monumentale et les scellés ne révèlent pas seuls les règles de décision.',
+      'Comparer réserves distribuées de ménages et dispositif commun de collecte. Tester leur capacité et leur accès dans une même phase et chercher des traces de mesure et de contrôle. Les archives disponibles documentent des pratiques différentes. Indiquer pour chaque hypothèse la donnée qui pourrait l’affaiblir.'
+    ],
+    errors: 'Confondre origine d’un objet et lieu de dépôt, identifier une frontière par un motif, ou aligner trois contextes en une succession politique démontrée.',
+    revised: 'Cas fictif : des fosses apparemment voisines dans le plan appartiennent à deux phases écartées. Révisez le modèle de stockage et proposez une comparaison qui reste possible au sein d’une seule phase.'
+  },
+
   nil: {
     title: 'Narmer : image royale ou récit de bataille ?', minutes: 35,
     corpusLabel: 'A et B : descriptions originales des deux faces, d’après OpenStax, figure 3.18, source [1] du cours. C : scénario fictif.',

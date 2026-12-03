@@ -78,8 +78,8 @@ function showCourse(course) {
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
     <ol class="lesson-list">${lessons.map((lesson, index) => `
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`).join('')}</ol>
-    ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Deuxième cycle · Grèce et Rome</button></h3></article>' : ''}
-    ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour au premier cycle d’histoire</button></p>' : ''}
+    ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
+    ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
       <p><a href="${e(entryResource[1])}" target="_blank" rel="noopener">${e(entryResource[0])}</a> · Connexion requise.</p>
     </details>` : ''}
@@ -103,7 +103,8 @@ function historyModularNavigation(key) {
   const groups = [
     ['Origines humaines', histoire, [0,1,2]],
     ['Agriculture et archéologie', histoire, [3,4,5]],
-    ['Civilisations comparées', histoire, [6,7,8,9,10,11]],
+    ['Premières villes et États', histoire, historyCycleTwoIds.map(id=>histoire.lessons.findIndex(lesson=>lesson.id===id))],
+    ['Connexions et comparaison', histoire, [histoire.lessons.findIndex(lesson=>lesson.id==='comparaison')]],
     ['Grèce et Rome', antiquite, [0,1,2,3]]
   ];
   return '<details class="card"><summary>Explorer librement les enseignements d’histoire</summary><p>Choisissez un thème sans ordre imposé. Les parcours chronologiques restent disponibles.</p>'+groups.map(([label,course,indices])=>'<h4>'+e(label)+'</h4><ul>'+indices.map(i=>'<li><button type="button" class="title-action" onclick="showLesson('+ (course.key==='histoire'?'histoire':'antiquite') +','+i+')">'+e(course.lessons[i].title)+'</button></li>').join('')+'</ul>').join('')+'<h4>Profondeurs de travail</h4><p>Découverte : introduction et repères. Fondements : cours et exercices. Approfondissement : dossiers et séminaires disponibles. Spécialisation : parcours de recherche à construire, non encore disponible.</p></details>';
@@ -494,7 +495,8 @@ function historyBridges(lesson){
  'villages-neolithiques':[['mesures','Interpréter les mesures et leurs limites']],
  'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
  uruk:[['arbitrages','Étudier les décisions économiques']],
- nil:[['commentaire-litteraire','Distinguer description et interprétation']],
+ nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
+ 'nubie-kerma':[['nil','Comparer des représentations de souveraineté'],['villages-neolithiques','Relier habitat, contextes et échelle de comparaison']],
  indus:[['intro-physique','Tester une hypothèse explicative']],
  chine:[['qin','Prolonger vers la Chine impériale'],['confucius','Explorer la pensée chinoise']],
  ameriques:[['mesures','Interroger les datations']],

@@ -9,3 +9,7 @@ La base 41470d8 contient neuf commits de contenu et de suivi après V0.62.0. Onz
 ## Phase 2 · Lot 2.2b · Nil et représentations royales
 
 Syntaxe, smoke et history-cycle réussis. Chronologie comparée et schéma du Nil dessinés d’après les notices. Vérification des recouvrements, orientation amont-aval et distinction contexte de sanctuaire, contexte funéraire et interprétation du motif de Qustul. Test d’affichage prévu dans la recette du cycle II.
+
+## Phase 3 · Lot 2.3 · Nubie et Kerma
+
+Syntaxe, smoke et history-cycle réussis. Vérification du nouvel identifiant nubie-kerma et du barème sur 20. La navigation thématique organise le cycle par identifiants. Le rapport original de Qustul et le dossier soudanais distinguent assemblages locaux, dépôts et chaînes d’inférence. Test navigateur mis à jour pour les 17 leçons d’histoire.
