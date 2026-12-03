@@ -22,9 +22,10 @@ async function verifyMath(browser,viewport) {
   await proof.getByRole('button').click();
   assert.match(await proof.locator('..').getByRole('status').innerText(),/à revoir/);
   assert.match(await page.locator('[data-math-progress]').innerText(),/^0 sur 5/);
+  await proof.locator('..').getByRole('button',{name:'Refaire le quiz'}).click();
   await proof.locator('input').last().check();
   await proof.getByRole('button').click();
-  await proof.getByRole('button').click();
+  await proof.evaluate(form=>form.dispatchEvent(new Event('submit',{cancelable:true})));
   assert.match(await page.locator('[data-math-progress]').innerText(),/^1 sur 5/);
   await open('Cabinet des problèmes');
   const problem=page.locator('[data-math-exercise=binomiale]');
@@ -108,7 +109,7 @@ async function verifyMath(browser,viewport) {
     if(id==='fondements-4'){await lab.locator('[data-p]').check();assert.match(await lab.locator('[data-result]').innerText(),/P ⇒ Q : fausse/);}
     if(id==='fondements-5'){await lab.locator('[data-counter]').fill('9');assert.match(await lab.locator('[data-result]').innerText(),/contre-exemple/);}
     if(id==='fondements-6'){await lab.locator('[data-n]').fill('4');assert.equal(await lab.locator('rect').count(),25);}
-    const explore=page.locator('[data-math-exploration]');await explore.locator('input').first().check();await explore.locator('[data-explore-check]').click();assert.notEqual(await explore.getByRole('status').innerText(),'');await explore.locator('[data-explore-reset]').click();assert.equal(await explore.locator('input:checked').count(),0);
+    const explore=page.locator('[data-math-exploration]');await explore.locator('input').first().check();await explore.locator('[data-explore-check]').click();assert.notEqual(await explore.getByRole('status').innerText(),'');await explore.getByRole('button',{name:'Refaire le quiz'}).click();assert.equal(await explore.locator('input:checked').count(),0);
     const plan=page.getByRole('navigation',{name:'Plan de la leçon'});
     assert.equal(await plan.getByRole('link').count(),5);
     await plan.getByRole('link').last().click();

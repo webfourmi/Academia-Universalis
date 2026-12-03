@@ -69,8 +69,9 @@ function restoreCampusRoute(entry) {
       case 'assessment':
       case 'assessment-result': {
         const assessment = assessmentOptions().find(item=>item.key===route.key);
-        if (assessment && route.kind==='assessment') showAssessment(assessment);
-        if (assessment && route.kind==='assessment-result') showAssessmentResult(assessment,route.selections);
+        if (!assessment) break;
+        if (route.kind==='assessment-result' && route.version===quizVersion(assessment.items.map(item=>item.quiz))) showAssessmentResult(assessment,route.selections);
+        else showAssessment(assessment);
         break;
       }
     }

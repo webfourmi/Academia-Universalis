@@ -50,47 +50,47 @@ function showAssessments() {
   heading.scrollIntoView({block:'center'});
 }
 
-function showAssessment(assessment) {
-  rememberCampusRoute('assessment',{key:assessment.key});
-  const {title, items, description} = assessment;
+function showAssessment(assessment, retry=false) {
+  const {key,title,items,description}=assessment;
+  const quizKey='bilan:'+key;
+  const rows=items.map(({quiz})=>quiz);
+  const last=currentQuizAttempts(quizKey,rows).at(-1);
+  if(last&&!retry){showAssessmentResult(assessment,last.choices);return;}
+  rememberCampusRoute('assessment',{key});
   v.innerHTML = `<button onclick="showAssessments()">Retour aux évaluations</button><h2 tabindex="-1">${title}</h2>
     <p>${e(description||'Choisis une réponse par question. Tu peux refaire ce bilan à tout moment.')}</p>
     <form id="assessment-form" class="card lesson">${items.map(({quiz:[question, choices]}, index) => `
       <fieldset><legend>${index+1}. ${question}</legend>
         ${choices.map((choice, value) => `<label class="quiz-option"><input type="radio" name="question-${index}" value="${value}" required> ${choice}</label>`).join('')}
       </fieldset>`).join('')}
-      <button type="submit">Corriger mon bilan</button>
+      <button type="submit">Corriger mon bilan</button><p role="status" data-assessment-feedback></p>
     </form>`;
   v.querySelector('h2').focus();
-  v.querySelector('#assessment-form').onsubmit = event => {
-    event.preventDefault();
-    const answers = new FormData(event.currentTarget);
-    const selections = items.map((_, index) => Number(answers.get('question-'+index)));
-    showAssessmentResult(assessment, selections);
-  };
+  bindChoiceQuiz(v.querySelector('#assessment-form'),{
+    key:quizKey,items:rows,names:items.map((_,i)=>'question-'+i),feedback:v.querySelector('[data-assessment-feedback]'),
+    fields:(choices,score)=>{
+      const total=items.length;
+      const best=currentQuizAttempts(quizKey,rows).reduce((max,a)=>Math.max(max,quizResult(rows,a.choices)),score);
+      const reviews={...S.reviews};
+      const today=localStudyDate();
+      items.forEach(({course,lesson,quiz},i)=>{
+        if(choices[i]!==quiz[2])reviews[lessonProgressKey(course.key,lesson.id)]={date:today,step:0,last:today,correct:false};
+      });
+      return {assessments:{...S.assessments,[key]:{last:score,best,total}},reviews};
+    },
+    onSaved:choices=>showAssessmentResult(assessment,choices),
+    startFresh:retry
+  });
 }
 
 function showAssessmentResult(assessment, selections) {
-  const {key, title, items} = assessment;
-  rememberCampusRoute('assessment-result',{key,selections});
-  const score = items.filter(({quiz}, index) => selections[index]===quiz[2]).length;
-  const previous = S.assessments?.[key];
-  const total = items.length;
-  const best = previous?.total === total ? Math.max(score, previous.best) : score;
-  if (!restoringCampusRoute) {
-    S.assessments ??= {};
-    S.assessments[key] = {last:score,best,total};
-    items.forEach(({course, lesson, quiz}, index) => {
-      // Le résultat d’un bilan inscrit la notion à revoir, sans simuler un rappel différé.
-      if (selections[index] !== quiz[2]) {
-        const reviewKey = lessonProgressKey(course.key, lesson.id);
-        const today = localStudyDate();
-        S.reviews ??= {};
-        S.reviews[reviewKey] = {date:today,step:0,last:today,correct:false};
-      }
-    });
-    save();
-  }
+  const {key,title,items}=assessment;
+  const rows=items.map(({quiz})=>quiz);
+  const version=quizVersion(rows);
+  rememberCampusRoute('assessment-result',{key,selections,version});
+  const score=quizResult(rows,selections);
+  const total=items.length;
+  const best=currentQuizAttempts('bilan:'+key,rows).reduce((max,a)=>Math.max(max,quizResult(rows,a.choices)),score);
   v.innerHTML = `<button onclick="showAssessments()">Retour aux évaluations</button><h2 tabindex="-1">Résultat · ${title}</h2>
     <p role="status"><strong>${score} sur ${total}</strong> · Meilleur résultat : ${best}/${total}</p>
     ${score < total ? '<p>Les leçons liées aux réponses à reprendre sont inscrites au planning de révision à partir de J+2.</p>' : ''}
@@ -99,7 +99,10 @@ function showAssessmentResult(assessment, selections) {
       <p>${quiz[3]}</p><h4><button class="title-action" data-assessment-item="${position}">${e(lesson.title)}</button></h4></li>`).join('')}</ol>
     <button id="retry-assessment">Refaire le bilan</button>`;
   v.querySelector('h2').focus();
-  v.querySelector('#retry-assessment').onclick = () => showAssessment(assessment);
+  v.querySelector('#retry-assessment').onclick=()=>showAssessment(assessment,true);
+  const history=quizAttemptHistory('bilan:'+key,rows);
+  v.querySelector('#retry-assessment').after(history.panel);
+  history.draw();
   v.querySelectorAll('[data-assessment-item]').forEach(button => {
     button.onclick = () => {
       const {course,index,readingTarget}=items[Number(button.dataset.assessmentItem)];

@@ -109,7 +109,8 @@ function showProgress() {
 
 function showQuickReview(course,index) {
   const lesson = course.lessons[index];
-  const [question,options,answer,rationale] = lesson.quiz;
+  const quiz=historyQuiz(lesson);
+  const [question,options,answer,rationale] = quiz;
   rememberCampusRoute('review',{key:course.key,id:lesson.id});
   v.innerHTML=`<h2 class="reading-title">Révision · ${e(lesson.title)}</h2>
     <form id="quick-review" class="card"><fieldset><legend>${e(question)}</legend>
@@ -118,16 +119,15 @@ function showQuickReview(course,index) {
     <button type="button" id="review-lesson">Relire le passage du cours</button>
     <button type="button" onclick="go(13)">Retour au suivi</button></div></form>`;
   const form = v.querySelector('#quick-review');
-  form.onsubmit = event=>{
-    event.preventDefault();
-    const selected = Number(new FormData(form).get('answer'));
-    const correct = selected===answer;
-    captureQuizEvidence(course,lesson,selected,correct);
-    recordReview(course,lesson,correct);
-    form.querySelector('[role="status"]').textContent=`${correct?'Réponse correcte.':'Réponse attendue : '+options[answer]+'.'} ${rationale}`;
-    form.querySelector('#review-links').hidden=false;
-    form.querySelectorAll('input, button[type="submit"], button:not([type])').forEach(control=>control.disabled=true);
-  };
+  const links=form.querySelector('#review-links');
+  bindChoiceQuiz(form,{key:lessonQuizKey(course.key,lesson.id),items:[quiz],names:['answer'],
+    fields:([selected],score)=>lessonQuizEvidenceFields(course,lesson,selected,score===1),
+    onResult:(_,score,feedback)=>{
+      feedback.textContent=`${score?'Réponse correcte.':'Réponse attendue : '+options[answer]+'.'} ${rationale}`;
+      links.hidden=false;
+    },
+    onReset:()=>{links.hidden=true;}
+  });
   form.querySelector('#review-lesson').onclick=()=>{
     showLesson(course,index);
     jumpToStudySection(quizReadingTarget(lesson));

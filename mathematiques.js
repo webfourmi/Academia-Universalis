@@ -205,14 +205,16 @@ function showMathExercises(content,group) {
     const card=form.closest('article');
     const status=card.querySelector('[role="status"]');
     const correction=card.querySelector('[data-math-correction]');
-    form.onsubmit=event=>{
-      event.preventDefault();
-      const correct=Number(new FormData(form).get('choice'))===item.answer;
-      const saved=!correct || storeMathRecord('done',`math-${item.id}`,true);
-      status.textContent=correct ? (saved?'Réponse correcte.':'Réponse correcte. La progression n’a pas pu être enregistrée.') : 'Réponse à revoir.';
-      correction.innerHTML = `<p>${item.correction}</p><p>${item.transfer}</p>`;
-      v.querySelector('[data-math-progress]').textContent=mathProgress();
-    };
+    bindChoiceQuiz(form,{key:lessonQuizKey('math',item.id,'exercice'),
+      items:[[item.prompt,item.options,item.answer,item.correction+' '+item.transfer]],names:['choice'],feedback:status,
+      fields:(_,score)=>score?{done:{...S.done,['math-'+item.id]:true}}:{},
+      onResult:(_,score)=>{
+        status.textContent=score?'Réponse correcte.':'Réponse à revoir.';
+        correction.innerHTML=`<p>${item.correction}</p><p>${item.transfer}</p>`;
+        v.querySelector('[data-math-progress]').textContent=mathProgress();
+      },
+      onReset:()=>correction.replaceChildren()
+    });
   });
 }
 

@@ -122,9 +122,9 @@ return '<h3>Atlas : observer les documents scientifiques</h3><p>Notices consult�
 function evolutionAnatomy(){
 return '<figure class="history-overview"><svg viewBox="0 0 340 150" width="100%" role="img" aria-label="Comparaison schématique de deux formes de boîte crânienne"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 85 Q5 20 85 25 Q145 25 145 75 L125 95 L125 116 L90 116 L70 96 Z"/><path d="M190 85 Q165 12 235 12 Q300 12 305 75 L285 95 L285 116 L250 116 L230 96 Z"/><path d="M82 89 L112 89 M242 89 L272 89"/></g><g fill="currentColor" font-size="10" text-anchor="middle"><text x="83" y="135">Forme allongée</text><text x="247" y="135">Forme plus globulaire</text></g></svg><figcaption>Schéma conceptuel, non métrique, non reproduction de fossiles : évolution en mosaïque de la face et de la boîte crânienne. Voir Hublin et al. [3].</figcaption></figure>';
 }
+const evolutionQuizItems=[['Que date la thermoluminescence du silex ?',['La dernière chauffe suffisante','La naissance du fabricant','La formation de la roche'],0,'Le signal est réinitialisé par une chauffe suffisante.'],['Quel est le recouvrement des deux intervalles publiés ?',['254 000–349 000','281 000–318 000','286 000–315 000'],1,'Le maximum des bornes basses et le minimum des bornes hautes donnent 281 000–318 000.'],['Que signifie évolution en mosaïque ?',['Tous les caractères changent ensemble','Les caractères évoluent à des rythmes différents','Les espèces suivent une échelle'],1,'La face et la boîte crânienne peuvent évoluer différemment.'],['Que démontre le génome étudié par Slon et al. ?',['Une origine unique de Sapiens','Une filiation directe de tous les humains','Une reproduction entre Néandertaliens et Denisoviens'],2,'Cet individu avait une mère néandertalienne et un père denisovien.']];
 function evolutionQuiz(lesson){
-const qs=[['Que date la thermoluminescence du silex ?',['La dernière chauffe suffisante','La naissance du fabricant','La formation de la roche'],0,'Le signal est réinitialisé par une chauffe suffisante.'],['Quel est le recouvrement des deux intervalles publiés ?',['254 000–349 000','281 000–318 000','286 000–315 000'],1,'Le maximum des bornes basses et le minimum des bornes hautes donnent 281 000–318 000.'],['Que signifie évolution en mosaïque ?',['Tous les caractères changent ensemble','Les caractères évoluent à des rythmes différents','Les espèces suivent une échelle'],1,'La face et la boîte crânienne peuvent évoluer différemment.'],['Que démontre le génome étudié par Slon et al. ?',['Une origine unique de Sapiens','Une filiation directe de tous les humains','Une reproduction entre Néandertaliens et Denisoviens'],2,'Cet individu avait une mère néandertalienne et un père denisovien.']];
-return '<h3>Quiz complémentaire</h3>'+qs.map(([q,opts,a,why],i)=>'<fieldset><legend>'+e(q)+'</legend>'+opts.map((o,j)=>'<label class="quiz-option"><input type="radio" name="evo-extra-'+i+'" value="'+j+'"> '+e(o)+'</label>').join('')+'<button type="button" data-evo-answer="'+a+'" data-evo-why="'+e(why)+'">Vérifier</button><p role="status"></p>'+historySectionLinks(lesson, [[4],[4],[3],[5]][i], 'Passage du cours.')+'</fieldset>').join('');
+return '<h3>Quiz complémentaire</h3>'+evolutionQuizItems.map(([q,opts,a,why],i)=>'<fieldset><legend>'+e(q)+'</legend>'+opts.map((o,j)=>'<label class="quiz-option"><input type="radio" name="evo-extra-'+i+'" value="'+j+'"> '+e(o)+'</label>').join('')+'<button type="button" data-evo-answer="'+a+'" data-evo-why="'+e(why)+'">Vérifier</button><p role="status"></p>'+historySectionLinks(lesson, [[4],[4],[3],[5]][i], 'Passage du cours.')+'</fieldset>').join('');
 }
 
 function migrationCardDefinitions(){return [["Que prouve une occupation datée ?","Une présence locale, pas une filiation ni un itinéraire."],["Où se trouve Dmanisi ?","Dans le Caucase, en Géorgie."],["Âge des occupations de Dmanisi selon l’étude de 2022 ?","Environ 1,80–1,76 Ma."],["Volume endocrânien de D4500 ?","546 cm³."],["Que désigne le Sahul ?","Australie et Nouvelle-Guinée réunies lors des bas niveaux marins."],["Quel fossile a été découvert à Misliya ?","Un maxillaire attribué à Homo sapiens."],["Datation proposée de Misliya ?","194–177 ka, estimation discutée."],["Datation proposée de Madjedbebe ?","Environ 65 ka, estimation discutée."],["Que trouve-t-on à White Sands ?","Des empreintes humaines datées vers 23–21 ka."],["Que mesure la luminescence OSL ?","Le temps depuis la dernière exposition lumineuse des grains."],["Quel biais affecte les graines aquatiques ?","Le carbone ancien peut augmenter leur âge apparent."],["1,80 Ma équivaut à combien de ka ?","1 800 ka."]];}
@@ -705,7 +705,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       jumpToStudySection(link.hash.slice(1));
     });
   });
-  v.querySelectorAll('[data-evo-answer]').forEach(button=>button.onclick=()=>{const field=button.closest('fieldset');const selected=field.querySelector('input:checked');field.querySelector('[role=status]').textContent=selected?((selected.value===button.dataset.evoAnswer?'Correct. ':'À revoir. ')+button.dataset.evoWhy):'Choisissez une réponse.';});
+  v.querySelectorAll('[data-evo-answer]').forEach((submit,i)=>bindChoiceQuiz(submit.closest('fieldset'),{
+    key:lessonQuizKey(key,lesson.id,'complement-'+i),items:[evolutionQuizItems[i]],names:['evo-extra-'+i],submit
+  }));
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
   bindHistoryWork(v);
@@ -720,8 +722,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
   if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
   if(course.key==='logique')bindLogicLab(v,lesson);
-  if(course.key==='chinois')bindCourseChoiceLab(v,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
-  if(course.key==='methode')bindCourseChoiceLab(v,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
+  if(course.key==='chinois')bindCourseChoiceLab(v,course,lesson,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
+  if(course.key==='methode')bindCourseChoiceLab(v,course,lesson,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
   if(lesson.lab)exercise.before(inlineEngineeringLab(lesson.lab));
   if(lesson.practice?.length){
@@ -768,43 +770,32 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelector('#history-back').onclick = () => {saveReading();showCourse(course);};
   v.querySelector('#history-prev')?.addEventListener('click', () => showLesson(course, index - 1, {fromNote}));
   v.querySelector('#history-next')?.addEventListener('click', () => showLesson(course, index + 1, {fromNote}));
-  v.querySelector('#history-quiz').onsubmit = event => {
-    event.preventDefault();
-    const selected = Number(new FormData(event.currentTarget).get('answer'));
-    const result = selected === answer ? 'Réponse correcte.' : `Réponse attendue : ${options[answer]}.`;
-    recordReview(course, lesson, selected === answer);
-    captureQuizEvidence(course,lesson,selected,selected===answer);
-    const feedback = v.querySelector('#quiz-result');
-    feedback.textContent = `${result} ${rationale}`;
-    if (selected !== answer) {
-      const link = document.createElement('button');
-      link.type = 'button';
-      link.textContent = 'Relire le passage du cours';
-      link.onclick = ()=>jumpToStudySection(Number.isInteger(assessmentGuide?.quiz) ? `lesson-section-${assessmentGuide.quiz}` : quizReadingTarget(lesson));
-      feedback.append(' ',link);
-      const retry=document.createElement('button');
-      retry.type='button';retry.textContent='Réessayer sans le corrigé';
-      retry.onclick=()=>{const form=v.querySelector('#history-quiz');form.reset();feedback.textContent='Reformulez le raisonnement de mémoire avant de choisir.';form.querySelector('input[type="radio"]')?.focus();};
+  bindChoiceQuiz(v.querySelector('#history-quiz'),{
+    key:lessonQuizKey(key,lesson.id),items:[[question,options,answer,rationale]],names:['answer'],
+    fields:([selected],score)=>lessonQuizEvidenceFields(course,lesson,selected,score===1),
+    onResult:([selected],score,feedback)=>{
+      feedback.textContent=`${score?'Réponse correcte.':'Réponse attendue : '+options[answer]+'.'} ${rationale}`;
+      if(score)return;
+      const link=document.createElement('button');
+      link.type='button';
+      link.textContent='Relire le passage du cours';
+      link.onclick=()=>jumpToStudySection(Number.isInteger(assessmentGuide?.quiz)?`lesson-section-${assessmentGuide.quiz}`:quizReadingTarget(lesson));
       const practice=document.createElement('button');
-      practice.type='button';practice.textContent='Faire un rappel actif';
-      practice.onclick=()=>{const target=v.querySelector('#migration-flashcards');if(target){target.setAttribute('tabindex','-1');jumpToStudySection(target.id);}else{jumpToStudySection('lesson-exercise');}};
-      feedback.append(' ',retry,' ',practice);
-      const prompt=document.createElement('p');prompt.textContent='Avant de réessayer : expliquez pourquoi votre première réponse était insuffisante et quel indice permet de la corriger.';feedback.append(prompt);
+      practice.type='button';
+      practice.textContent='Faire un rappel actif';
+      practice.onclick=()=>{
+        const target=v.querySelector('#migration-flashcards');
+        if(target)target.setAttribute('tabindex','-1');
+        jumpToStudySection(target?.id||'lesson-exercise');
+      };
+      feedback.append(' ',link,' ',practice);
+      const prompt=document.createElement('p');
+      prompt.textContent='Avant de réessayer, expliquez quelle notion permet de corriger votre réponse.';
+      feedback.append(prompt);
     }
-  };
-  v.querySelector('#lesson-practice-quiz')?.addEventListener('submit', event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const [, choices, correct, explanation] = lesson.practiceQuiz;
-    const selected = Number(new FormData(form).get('practice-answer'));
-    const result = selected === correct ? 'Réponse correcte.' : `Réponse attendue : ${choices[correct]}.`;
-    form.querySelector('[role="status"]').textContent = `${result} ${explanation}`;
-    if(selected!==correct){
-      const feedback=form.querySelector('[role="status"]');
-      const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer';
-      retry.onclick=()=>{form.reset();feedback.textContent='Expliquez votre raisonnement avant de répondre.';form.querySelector('input[type="radio"]')?.focus();};
-      feedback.append(' ',retry);
-    }
+  });
+  if(lesson.practiceQuiz)bindChoiceQuiz(v.querySelector('#lesson-practice-quiz'),{
+    key:lessonQuizKey(key,lesson.id,'application'),items:[lesson.practiceQuiz],names:['practice-answer']
   });
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   v.querySelector('#history-done').onchange = event => {
@@ -1220,7 +1211,8 @@ function bindPhilosophyWorkshop(v,lesson){
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-philosophy-workshop" tabindex="-1">Atelier de raisonnement</h3><p>'+e(scenario)+'</p><fieldset><legend>'+e(question)+'</legend>'+options.map((o,i)=>'<label><input type="radio" name="philosophy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-philosophy-check>Examiner ma réponse</button><p role="status"></p><label>Formuler une objection ou une limite <textarea rows="3" maxlength="4000"></textarea></label><p data-philosophy-save role="status"></p>';
  const key='philosophie:'+lesson.id+':atelier-argumentation',field=root.querySelector('textarea');field.value=S.notes[key]||'';
  field.oninput=()=>{root.querySelector('[data-philosophy-save]').textContent=auditSave({notes:{...S.notes,[key]:field.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};
- root.querySelector('[data-philosophy-check]').onclick=()=>{const choice=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=choice?(Number(choice.value)===correct?'Réponse correcte. ':'À revoir. ')+feedback:'Choisissez une réponse.';};
+ bindChoiceQuiz(root,{key:lessonQuizKey('philosophie',lesson.id,'atelier'),
+   items:[[question,options,correct,feedback]],names:['philosophy-choice'],submit:root.querySelector('[data-philosophy-check]')});
  const reading=document.createElement('details');reading.innerHTML='<summary>Lecture critique du dossier</summary><p>Reprenez le dossier et les références du cours. Distinguez le texte primaire, sa traduction et le commentaire moderne.</p><label>Passage et référence <textarea data-reading="reference" rows="2"></textarea></label><label>Thèse et raisons <textarea data-reading="argument" rows="3"></textarea></label><label>Objection ou limite de la comparaison <textarea data-reading="limit" rows="3"></textarea></label><p data-reading-status role="status"></p>';
  reading.querySelectorAll('textarea').forEach(f=>{const k=key+':'+f.dataset.reading;f.value=S.notes[k]||'';f.oninput=()=>{reading.querySelector('[data-reading-status]').textContent=auditSave({notes:{...S.notes,[k]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});root.append(reading);
  v.querySelector('#lesson-reading')?.append(root);
@@ -1253,7 +1245,8 @@ const psychologyWorkshopItems={
 function bindPsychologyWorkshop(v,lesson){
  const item=psychologyWorkshopItems[lesson.id];if(!item)return;
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-psychology-workshop" tabindex="-1">Laboratoire de psychologie</h3><p>'+e(item[0])+'</p><fieldset><legend>'+e(item[1])+'</legend>'+item[2].map((o,i)=>'<label><input type="radio" name="psy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-psy-check>Examiner le résultat</button><p role="status"></p><label>Hypothèse <textarea data-psy="hypothesis" rows="2"></textarea></label><label>Protocole et mesure <textarea data-psy="protocol" rows="3"></textarea></label><label>Limites et explications concurrentes <textarea data-psy="limits" rows="3"></textarea></label><p data-psy-save role="status"></p><p>Activité pédagogique, sans valeur diagnostique.</p>';
- root.querySelector('[data-psy-check]').onclick=()=>{const c=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=c?(Number(c.value)===item[3]?'Réponse correcte. ':'À revoir. ')+item[4]:'Choisissez une réponse.';};
+ bindChoiceQuiz(root,{key:lessonQuizKey('psychologie',lesson.id,'atelier'),
+   items:[item.slice(1)],names:['psy-choice'],submit:root.querySelector('[data-psy-check]')});
  root.querySelectorAll('textarea').forEach(f=>{const key='psychologie:'+lesson.id+':atelier:'+f.dataset.psy;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-psy-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
  if(lesson.id==='memoire'){
  const sim=document.createElement('section');sim.innerHTML='<h4>Simulation : comparer deux résultats fictifs</h4><label>Rappel actif <input data-psy-a type="range" min="0" max="12" value="7"></label><label>Relecture <input data-psy-b type="range" min="0" max="12" value="5"></label><output data-psy-result></output><p>Écart descriptif uniquement, sans inférence causale.</p>';
@@ -1409,7 +1402,7 @@ const methodologyCycleLabs = {
     "Décrire les mesures et la portée de chaque résultat évite de confondre deux critères de réussite."
   ]
 };
-function bindCourseChoiceLab(view, item, id, heading) {
+function bindCourseChoiceLab(view, course, lesson, item, id, heading) {
   if (!item) return;
   const [question, options, correct, explanation] = item;
   const panel = document.createElement('section');
@@ -1418,11 +1411,7 @@ function bindCourseChoiceLab(view, item, id, heading) {
     <form><fieldset><legend>${e(question)}</legend>
     ${options.map((option,index)=>`<label class="quiz-option"><input type="radio" name="course-lab-choice" value="${index}" required> ${e(option)}</label>`).join('')}
     </fieldset><button type="submit">Vérifier</button><p role="status"></p></form>`;
-  panel.querySelector('form').onsubmit = event => {
-    event.preventDefault();
-    const selected = panel.querySelector('[name="course-lab-choice"]:checked');
-    if (!selected) return;
-    panel.querySelector('[role=status]').textContent = (Number(selected.value) === correct ? 'Correct. ' : 'À revoir. ')+explanation;
-  };
+  bindChoiceQuiz(panel.querySelector('form'),{key:lessonQuizKey(course.key,lesson.id,id),
+    items:[item],names:['course-lab-choice'],onResult:(_,score,status)=>{status.textContent=(score?'Correct. ':'À revoir. ')+explanation;}});
   view.querySelector('#lesson-reading')?.append(panel);
 }

@@ -42,12 +42,19 @@ function showAdaptiveRevision(){
   if(!q){panel.innerHTML='<p>'+e(session.answers.length)+' réponses enregistrées.</p><button id="ar-new">Nouvelle séance</button>';panel.querySelector('#ar-new').onclick=()=>{if(auditSave({adaptiveSession:null}))setup();};return;}
   panel.innerHTML='<p>'+e(session.cursor+1)+' / '+e(session.queue.length)+'</p><h3>'+e(q.prompt)+'</h3><div id="ar-answer"></div><p id="ar-feedback" role="status"></p><button id="ar-stop">Terminer cette séance</button>';
   const answer=panel.querySelector('#ar-answer');
+  const quizKey=q.kind==='quiz'?'adaptatif:'+quizVersion([q.id]):null;
+  const quiz=q.kind==='quiz'?[[q.prompt,q.choices,q.correctIndex,q.explanation||'']]:null;
+  const history=quiz&&quizAttemptHistory(quizKey,quiz);
+  if(history){answer.after(history.panel);history.draw();}
+
   function respond(response){
    if(S.adaptiveSession?.cursor!==session.cursor)return;
    const result=RevisionSessions.respond(session,bank,S.adaptiveStates||{},response,localStudyDate());
-   if(!auditSave({adaptiveSession:result.session,adaptiveStates:result.states}))return;
+   const quizFields=quiz?quizAttemptFields(quizKey,quiz,[response.choice]):{};
+   if(!auditSave({adaptiveSession:result.session,adaptiveStates:result.states,...quizFields}))return;
    answer.innerHTML='<p role="status">'+(result.feedback.correct===null?'Réponse enregistrée':result.feedback.correct?'Réponse correcte':'Réponse incorrecte')+'</p><p style="white-space:pre-wrap">'+e(result.feedback.answer)+'</p><p>'+e(result.feedback.explanation)+'</p>'+(result.feedback.needsReview?'<section><h4>À retravailler</h4><p>'+e(result.feedback.notionIds.join(' · '))+'</p><p>'+e(result.feedback.remediation||'Reprendre le passage du cours associé à cette question.')+'</p></section>':'')+'<button id="ar-next">Suivant</button>';
    answer.querySelector('#ar-next').onclick=draw;
+   history?.draw();
   }
   if(q.kind==='quiz'){q.choices.forEach((choice,index)=>{const b=document.createElement('button');b.textContent=choice;b.onclick=()=>respond({choice:index});answer.append(b);});}
   else {const b=document.createElement('button');b.textContent='Afficher la réponse';answer.append(b);b.onclick=()=>{answer.style.whiteSpace='pre-wrap';answer.textContent=q.answer;for(const [rating,label] of [['again','À revoir'],['hard','Difficile'],['good','Bien compris'],['easy','Facile']]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>respond({rating});answer.append(btn);}};}

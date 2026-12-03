@@ -247,13 +247,16 @@ function showStudySession(key,planned) {
   };
 }
 
-function captureQuizEvidence(course,lesson,selected,correct) {
+function lessonQuizEvidenceFields(course,lesson,selected,correct) {
   const key=lessonProgressKey(course.key,lesson.id);
   const evidence=S.quizEvidence?.[key]||{success:[],error:null};
   const date=localStudyDate();
   const success=correct?[...new Set([...evidence.success,date])].slice(-2):[];
   const error=correct?evidence.error:{date,answer:String(lesson.quiz[1][selected]??'').slice(0,5000)};
-  auditSave({quizEvidence:{...S.quizEvidence,[key]:{success,error}}});
+  return {
+    quizEvidence:{...S.quizEvidence,[key]:{success,error}},
+    reviews:{...S.reviews,[key]:nextMemoryReview(S.reviews?.[key],correct,date)}
+  };
 }
 
 const exerciseCriteria = [
@@ -366,11 +369,16 @@ function showPersonalExam(items) {
     const [question,options,answer,rationale]=item.lesson.quiz;
     v.insertAdjacentHTML('beforeend',`<form class="card"><fieldset><legend>${e(question)}</legend>${options.map((label,i)=>`<p><label><input type="radio" name="answer" value="${i}" required> ${e(label)}</label></p>`).join('')}</fieldset><button>Valider</button><p role="status"></p><button type="button" hidden>Continuer</button></form>`);
     const form=v.querySelector('form');
+    let answered=false;
     form.onsubmit=event=>{
       event.preventDefault();
-      const selected=Number(new FormData(form).get('answer'));
-      captureQuizEvidence(item.course,item.lesson,selected,selected===answer);
-      recordReview(item.course,item.lesson,selected===answer);
+      const raw=new FormData(form).get('answer');
+      if(answered||raw===null)return;
+      const selected=Number(raw);
+      const quiz=historyQuiz(item.lesson);
+      if(!auditSave({...quizAttemptFields(lessonQuizKey(item.course.key,item.lesson.id),[quiz],[selected]),
+        ...lessonQuizEvidenceFields(item.course,item.lesson,selected,selected===answer)}))return;
+      answered=true;
       score+=Number(selected===answer);
       form.querySelector('fieldset').disabled=true;
       form.querySelector('button').disabled=true;
@@ -3525,11 +3533,9 @@ function workshopActivity(item,index) {
     </fieldset><button>Vérifier mon raisonnement</button><p role="status"></p></form>
     <button type="button">Relire la leçon associée</button>`;
   const form=panel.querySelector('form');
-  form.onsubmit=event=>{
-    event.preventDefault();
-    const selected=Number(new FormData(form).get('atelier-'+index));
-    form.querySelector('[role=status]').textContent=(selected===item.answer?'Correct. ':'À revoir. ')+item.feedback;
-  };
+  bindChoiceQuiz(form,{key:lessonQuizKey(item.course,item.lesson,'atelier-'+index),
+    items:[[item.prompt,item.choices,item.answer,item.feedback]],names:['atelier-'+index],
+    onResult:(_,score,status)=>{status.textContent=(score?'Correct. ':'À revoir. ')+item.feedback;}});
   panel.lastElementChild.onclick=()=>spaceLesson(item.course,item.lesson);
   return panel;
 }

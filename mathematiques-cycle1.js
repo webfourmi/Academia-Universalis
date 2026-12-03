@@ -172,12 +172,12 @@ function showMathDiagnostic(content) {
       <p>${explanation}</p><p>${retry}</p><details><summary>Vérifier</summary><p>${answer}</p></details></details>`).join('');
   }
   if (S.notes[key]!==undefined) showResult(saved,true);
-  form.onsubmit = event=>{
-    event.preventDefault();
-    const data = new FormData(form);
-    const answers = mathDiagnosticItems.map((_,i)=>data.get('q'+i)||'');
-    showResult(answers,storeMathRecord('notes',key,answers.join(',')));
-  };
+  bindChoiceQuiz(form,{key:'math:diagnostic',items:mathDiagnosticItems.map(([,prompt,choices,expected,explanation])=>[prompt,choices,expected,explanation]),
+    names:mathDiagnosticItems.map((_,i)=>'q'+i),feedback:content.querySelector('[role=status]'),allowBlank:true,
+    fields:choices=>({notes:{...S.notes,[key]:choices.join(',')}}),
+    onResult:choices=>showResult(choices.map(n=>n===null?'':String(n)),true),
+    onReset:()=>result.replaceChildren()
+  });
 }
 
 const mathExplorationItems=[["fondements-1","Une conjecture à éprouver","La somme de deux impairs est paire. Quel argument établit la règle ?",["Tester 3 + 5","Écrire (2a+1)+(2b+1)=2(a+b+1)","Tester cent couples"],1,"La factorisation vaut pour tous les entiers a et b."],["fondements-2","Explorer les nombres","Quel est le plus petit ensemble contenant 7/2 ?",["ℕ","ℤ","ℚ"],2,"7/2 est rationnel et non entier."],["fondements-3","Explorer une application","f(a)=1, f(b)=1, f(c)=2, arrivée {1,2}. Quelle propriété ?",["Injective seulement","Surjective seulement","Bijective"],1,"Les deux valeurs sont atteintes, mais a et b ont la même image."],["fondements-4","Table de vérité","P est vraie, Q est fausse. Que vaut P ⇒ Q ?",["Vrai","Faux"],1,"C’est le seul cas où l’implication est fausse."],["fondements-5","Laboratoire de contre-exemples","Tout entier positif impair est premier. Quel cas réfute cette règle ?",["2","7","9"],2,"9 est impair, positif et composé."],["fondements-6","Construire une récurrence","Si Sₙ=n² pour la somme des n premiers impairs, quel terme ajouter ?",["2n−1","2n","2n+1"],2,"Le terme suivant est 2(n+1)−1. La somme devient (n+1)²."]];
@@ -213,8 +213,10 @@ function mathExplorationPanel(lesson){
 function bindMathExploration(content,lesson){
  const root=content.querySelector('[data-math-exploration]');if(!root)return;
  const item=mathExplorationItems.find(x=>x[0]===lesson.id),status=root.querySelector('[role="status"]');
- root.querySelector('[data-explore-check]').onclick=()=>{const choice=root.querySelector('input:checked');status.textContent=!choice?'Choisis une réponse.':Number(choice.value)===item[4]?'Correct. '+item[5]:'À revoir. '+item[5];};
- root.querySelector('[data-explore-reset]').onclick=()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);status.textContent='';};
+ root.querySelector('[data-explore-reset]').remove();
+ bindChoiceQuiz(root,{key:lessonQuizKey('math',lesson.id,'exploration'),
+   items:[[item[2],item[3],item[4],item[5]]],names:['math-explore'],submit:root.querySelector('[data-explore-check]'),feedback:status,
+   onResult:(_,score)=>{status.textContent=(score?'Correct. ':'À revoir. ')+item[5];}});
 }
 function showMathFoundationLesson(content,lesson) {
   const key='math-'+lesson.id;
@@ -429,18 +431,18 @@ function bindMathAssessments(content,quiz,key) {
     heading.scrollIntoView({block:'start'});
   });
   const form=content.querySelector('[data-math-model-quiz]');
-  form.onsubmit=event=>{
-    event.preventDefault();
-    const answers=new FormData(form);
-    const feedback=form.querySelectorAll('[data-math-quiz-feedback]');
-    let score=0;
-    quiz.forEach(([,section,,options,expected,explanation],i)=>{
-      const correct=answers.get('item'+i)===String(expected);
-      if(correct) score++;
-      feedback[i].textContent=`${correct?'Correct.':'À revoir.'} ${options[expected]}. ${explanation} Voir section ${section}.`;
-    });
-    form.querySelector('[data-math-quiz-score]').textContent=`${score} / ${quiz.length} réponses correctes.`;
-  };
+  const feedback=form.querySelectorAll('[data-math-quiz-feedback]');
+  bindChoiceQuiz(form,{key:lessonQuizKey('math',key.slice(5)),
+    items:quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]),
+    names:quiz.map((_,i)=>'item'+i),feedback:form.querySelector('[data-math-quiz-score]'),
+    onResult:(choices,score,status)=>{
+      quiz.forEach(([,section,,options,expected,explanation],i)=>{
+        feedback[i].textContent=`${choices[i]===expected?'Correct.':'À revoir.'} ${options[expected]}. ${explanation} Voir section ${section}.`;
+      });
+      status.textContent=`${score} / ${quiz.length} réponses correctes.`;
+    },
+    onReset:()=>feedback.forEach(node=>node.replaceChildren())
+  });
   const seminar=content.querySelector('#math-seminar');
   updateSeminarWordCount(seminar);
   seminar.oninput=()=>{
