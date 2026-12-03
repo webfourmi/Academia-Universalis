@@ -215,6 +215,7 @@ async function checkPerse(browser) {
     await page.evaluate(()=>showCivilisations());
     await page.getByText('Explorer librement les enseignements d’histoire',{exact:true}).click();
     const navigation=page.getByText('Cycle III · Royaumes et empires d’Asie',{exact:true}).locator('..');
+    assert.equal(await navigation.locator('h4').filter({hasText:'Cycle III'}).locator('+ ul button').count(),6);
     await navigation.getByRole('button',{name:/Perse achéménide/}).first().click();
     assert.equal(await page.locator('#history-perse-map svg').count(),1);
     await page.evaluate(()=>jumpToStudySection('history-critical-documents'));
@@ -234,6 +235,15 @@ async function checkPerse(browser) {
     assert.equal(await page.locator('#history-perse-map svg').count(),1);
     await page.evaluate(()=>jumpToStudySection('lesson-seminar'));
     assert.match(await page.locator('#seminar-answer').inputValue(),/opérations différentes/);
+    await page.evaluate(()=>spaceLesson('histoire','han-xuanquan','lesson-history-td'));
+    const hanKey='histoire:han-xuanquan:td:0';
+    await submitWork(page.locator('#lesson-history-td').locator('..'),hanKey);
+    await page.evaluate(()=>openHistoryCycleThreeExam());
+    const examKey='synthese:histoire-cycle3-royaumes-asie';
+    await submitWork(page.locator('#history-cycle-three-assessment').locator('..'),examKey);
+    await page.reload();
+    await page.evaluate(()=>openHistoryCycleThreeExam());
+    assert.equal(await page.locator(`[data-history-copy="${examKey}:revision"]`).inputValue(),'Révision '+examKey);
     assert.deepEqual(errors,[]);
   } finally {await context.close();}
 }
@@ -248,7 +258,7 @@ async function checkPerse(browser) {
     await checkCities(browser,390);
     await checkCities(browser,1366);
     await checkPerse(browser);
-    console.log('Cycle III · navigation, TD archivé et dossier de Perse hors connexion sur écran mobile.');
+    console.log('Cycle III · six leçons visibles, TD de Perse et Han, examen et conservation hors connexion sur écran mobile.');
     console.log('Cycle II · six TD uniques, entraînement, examen, révisions, deux notes, carnet, planning, progression et hors connexion sur deux vues.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

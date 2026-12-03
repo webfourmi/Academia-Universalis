@@ -71,7 +71,9 @@ function showCourse(course) {
       </details>
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation(key)+historyDepthCatalog() : ''}
-    ${key==='histoire'?historyCitiesCoursePanel()+'<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p><p><button type="button" class="title-action" onclick="openHistoryCycleTwoExam()">Évaluation du cycle II · Premières villes et États</button></p>':''}
+    ${key==='histoire'?historyCitiesCoursePanel()+`<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>
+      <p><button type="button" class="title-action" onclick="openHistoryCycleTwoExam()">Évaluation du cycle II · Premières villes et États</button></p>
+      <p><button type="button" class="title-action" onclick="openHistoryCycleThreeExam()">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
@@ -544,6 +546,11 @@ function historyBridges(lesson){
  'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
  uruk:[['arbitrages','Étudier les décisions économiques']],
  nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
+ 'inde-vedique':[['indus','Distinguer occupations et traditions textuelles'],['methodes-archeologiques','Revoir la lecture des couches']],
+ 'maurya-ashoka':[['perse-achemenide','Comparer deux publications royales en plusieurs langues']],
+ 'zhou-bronzes':[['chine','Relire les documents divinatoires Shang']],
+ 'qin-administration':[['qin','Revoir le contexte impérial dans le cursus chinois'],['zhou-bronzes','Situer la transition politique']],
+ 'han-xuanquan':[['han','Revoir la transition Qin–Han dans le cursus chinois'],['qin-administration','Comparer des pratiques de bureau']],
  'perse-achemenide':[['uruk','Revoir la lecture d’un compte'],['nil','Comparer deux représentations de souveraineté']],
  'nubie-kerma':[['nil','Comparer des représentations de souveraineté'],['villages-neolithiques','Relier habitat, contextes et échelle de comparaison']],
  indus:[['intro-physique','Tester une hypothèse explicative']],

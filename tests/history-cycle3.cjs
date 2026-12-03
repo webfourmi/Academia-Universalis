@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 const context=vm.createContext({e:value=>String(value??'')});
-for(const file of ['civilisations-data','histoire-cycle1','histoire-cycle2','question-bank']){
+for(const file of ['civilisations-data','histoire-cycle1','histoire-cycle2','histoire-evaluations','question-bank','syntheses']){
   vm.runInContext(fs.readFileSync(file+'.js','utf8'),context,{filename:file+'.js'});
 }
 const lesson=vm.runInContext("civilisations.find(item=>item.id==='perse-achemenide')",context);
@@ -29,4 +29,23 @@ assert.match(result.work.correction.join(' '),/1,5 QA/);
 assert.equal(result.questions.length,3);
 assert.equal(new Set(result.questions.map(q=>q.id)).size,3);
 assert.ok(result.roles.every(list=>list.length===1));
-console.log('Cycle III · dossier de Perse, TD /20, trois révisions et huit rôles.');
+const cycle=vm.runInContext('civilisations.filter(lesson=>lesson.historyCycle===3)',context);
+assert.deepEqual(Array.from(cycle,item=>item.id),[
+  'perse-achemenide','inde-vedique','maurya-ashoka','zhou-bronzes','qin-administration','han-xuanquan'
+]);
+for(const item of cycle){
+  assert.ok(item.plan.length>=3, item.id);
+  assert.ok(item.diagram[2].length>=2, item.id);
+  assert.ok(item.sources.length>=2, item.id);
+  assert.ok(item.criticalDocuments.every(([index])=>item.sources[index-1]),item.id);
+  assert.ok(item.historyRecall.every(([, , , , ,section])=>item.sections.some(([title])=>title===section)),item.id);
+  const links=[item.assessmentGuide.quiz,...item.assessmentGuide.exercise,...item.assessmentGuide.seminar];
+  assert.ok(links.every(index=>item.sections[index]),item.id);
+  assert.equal(item.historyWork.rubric.reduce((sum,[,points])=>sum+points,0),20,item.id);
+  assert.ok(item.historyWork.revised,item.id);
+}
+const exam=vm.runInContext('historyCycleAssessments().find(exam=>exam.cycle==="III")',context);
+assert.equal(exam.work.minutes,90);
+assert.equal(exam.work.rubric.reduce((sum,[,points])=>sum+points,0),20);
+assert.equal(vm.runInContext('historyCycleAssessmentForNote(historyCycleThreeExamKey+":revision").cycle',context),'III');
+console.log('Cycle III · six corpus, six TD sur 20, révisions et épreuve sur 20.');

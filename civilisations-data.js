@@ -1525,5 +1525,306 @@ const civilisations = [
       ['Department of Ancient Near Eastern Art · The Met','The Achaemenid Persian Empire (550–330 B.C.)','2004','https://www.metmuseum.org/essays/the-achaemenid-persian-empire-550-330-b-c','Contextualisation des règnes et borne conventionnelle.','anglais','03/12/2026'],
       ['Archaeological Exploration of Sardis · recueil de sources','Appendix: Near Eastern Sources, documents 298 et 301','2011','https://omphale.arthistory.wisc.edu/pdf/Sardis_M2.pdf#page=47','Reproduction des lectures de Hallock (PF 1321) et de Kent (DB I, l. 12–17), pour comparer le vocabulaire.','anglais','03/12/2026']
     ]
+  },
+  {
+    id:'inde-vedique', historyCycle:3, title:'Inde védique : dater une tradition orale',
+    goal:'Distinguer preuve linguistique, témoin manuscrit et contexte archéologique, puis évaluer un rapprochement entre deux archives.',
+    prerequisite:'Revoir l’Indus et la stratigraphie. Pour chaque indice, demander quel phénomène est effectivement daté : fabrication, dépôt, copie ou composition.',
+    overview:'<p>Comment écrire l’histoire d’un texte transmis oralement quand la copie conservée est bien plus récente ? Le dossier rapproche le Ṛgveda d’une fouille du nord de l’Inde pour exercer la critique des chronologies.</p><p>Socle : 35 min. Parcours universitaire avec TD : 1 h 40. Recherche facultative : prolonger par la comparaison des éditions et des hypothèses archéologiques.</p>',
+    plan:[[0,'Situer les archives'],[1,'Lire les preuves'],[3,'Évaluer leur rapprochement']],
+    sections:[
+      ['Trois chronologies','L’Indus urbain et les traditions védiques concernent en partie des régions voisines d’Asie du Sud, mais leurs archives diffèrent. On étudie ici le nord-ouest du sous-continent au deuxième millénaire av. n. è., puis les témoins beaucoup plus tardifs d’une transmission. La chronologie du Ṛgveda s’établit par indices et comparaisons entre couches de langue et de poésie. La date d’une copie vaut pour le témoin recopié. Celle d’une strate circonscrit des dépôts. Même si des fourchettes se recouvrent, le recouvrement ne démontre ni une identité de population ni une relation de cause à effet. [1, 2, 4]'],
+      ['A · Un hymne et sa transmission','Le Ṛgveda rassemble des hymnes en sanskrit védique. L’hymne 10.129, strophes 6 et 7, interroge la connaissance de l’origine du monde. Dans la strophe 6, les dieux viennent après la formation du monde dans la lecture de Griffith. La dernière strophe laisse en suspens le savoir de celui qui observe depuis le ciel. Ce passage documente une forme d’interrogation poétique. Il ne date pas la composition, ne décrit pas les institutions de tous les groupes et ne se lit pas comme une chronique. La comparaison linguistique peut repérer des états relatifs de la langue, avec des formules anciennes susceptibles d’être réemployées. [1, 2, 3]'],
+      ['B · Une séquence de fouille','À Bhagwanpura, dans l’Haryana actuel, le rapport de Jagat Pati Joshi discute des assemblages harappéens tardifs et de la céramique grise peinte. Il propose même de distinguer différents états de la céramique grise, dont des formes non peintes. Les termes renvoient à des catégories de vestiges et à leurs contextes. Ils n’identifient pas une langue. L’auteur propose par rapprochement géographique et chronologique une interprétation linguistique. Pour l’évaluer, il faut séparer les observations de terrain, leur mise en phases et l’attribution historique discutée dans la conclusion. [4]'],
+      ['Faire correspondre des indices','Le manuscrit Penn 390, item 48, daté de 1711 d’après son colophon, contient une copie de l’hymne. L’édition d’Aufrecht et la traduction de Griffith constituent d’autres objets de travail. Comparer les lectures permet de mieux circonscrire le sens des strophes. Pour attribuer une langue aux habitants de Bhagwanpura, il faudrait des indices indépendants associés au même lieu et à la même phase, par exemple un texte lisible de provenance sûre. Même ce texte documenterait d’abord son producteur ou son usage. Sa langue ne représenterait pas nécessairement tous les habitants. [1, 2, 4]'],
+      ['Synthèse','Une comparaison solide précise ce que chaque archive permet de dater. La poésie nous renseigne sur une tradition et ses modes d’expression. Les couches et objets renseignent des occupations matérielles. Leur rapprochement permet de formuler une question historique, dont la réponse dépend d’indices supplémentaires.']
+    ],
+    glossary:[['Colophon','Mention de fin de manuscrit qui peut renseigner la copie, son scribe ou sa date.'],['Stratigraphie','Étude des unités de dépôt et de leurs relations chronologiques.'],['Sanskrit védique','Formes anciennes de la langue des textes védiques, étudiées entre autres par comparaison linguistique.']],
+    diagram:['Repères documentaires, sans échelle',['Trace','Repère','Ce que le repère date'],[
+      ['Bhagwanpura','Deuxième millénaire av. n. è. dans le cadre discuté','Assemblages et phases proposés par le rapport'],
+      ['Ṛgveda 10.129','Composition antique, date précise ouverte','Tradition poétique et indices de langue'],
+      ['Penn 390, item 48','1711, d’après le colophon','Copie manuscrite conservée']
+    ]],
+    dossier:'Les sections A et B résument les deux dossiers. Pour vérifier ce que l’éditeur ajoute, comparer les strophes 6–7 dans la transcription et dans la traduction [1]. Dans la conclusion de Bhagwanpura [4], relever une observation et une phrase où l’auteur propose une attribution.',
+    criticalDocuments:[
+      [1,'L’hymne et son témoin','Que peut-on dater avec 1711 ?','Le témoin manuscrit décrit et son travail de copie. La composition de l’hymne demande des indices distincts.'],
+      [4,'Fouille, catégories et hypothèse','Que prouve la présence de céramique grise peinte ?','Elle renseigne sur un assemblage dans un contexte de fouille. L’identification de la langue des occupants demande une preuve indépendante.']
+    ],
+    activity:'Un musée légende une jarre de Bhagwanpura « Objet des auteurs du Ṛgveda, daté du même millénaire que les hymnes ». Réécrivez la notice en deux phrases et signalez un contrôle nécessaire.',
+    correction:'Attribuer la jarre à un assemblage et à une phase décrits par le rapport. Dire que le rapprochement avec une tradition védique est une hypothèse historique, sans preuve de langue pour le producteur de la jarre. Vérifier la provenance stratigraphique et chercher un témoignage linguistique indépendant.',
+    quiz:['Quelle conclusion est soutenue par la date inscrite dans le manuscrit Penn ?',['Elle renseigne sur ce témoin de la transmission','Elle fixe la première récitation','Elle date une couche de Bhagwanpura'],0,'Le colophon renseigne la copie. La date de composition et la datation archéologique sont des questions indépendantes.'],
+    seminar:'En 150 à 220 mots, discutez ce que gagnerait et ce que risquerait une histoire de l’Inde védique écrite seulement avec des textes. Utilisez A et B et formulez une hypothèse dont vous préciseriez le contrôle.',
+    assessmentGuide:{quiz:3,exercise:[2,3],seminar:[0,1,2,3],rubric:['Fonction et chronologie de chaque dossier · 6 points','Preuve et limite correctement attribuées · 6 points','Hypothèse et contrôle indépendant · 6 points','Conclusion proportionnée · 2 points'],answer:'L’hymne transmet une mise en question poétique de l’origine, et son témoin révèle une transmission bien postérieure. La fouille introduit des catégories matérielles et des occupations qui resteraient invisibles avec le texte seul. Le chevauchement présumé de périodes permet de poser une question et demande un indice linguistique lié à un contexte de fouille pour étayer une attribution.'},
+    research:'Comparez la lecture de la dernière strophe dans deux éditions identifiées. Relevez une différence de traduction et expliquez quelle question historique elle modifie effectivement.',
+    review:'À J+2, retrouver les trois chronologies. À J+7, reformuler la notice de la jarre. À J+30, appliquer la méthode à un autre texte transmis tardivement.',
+    historyRecall:[
+      ['copie','understanding','Compréhension','Quel événement le colophon de 1711 peut-il documenter ?','La copie conservée et sa transmission.','Faire correspondre des indices'],
+      ['chronologies','analysis','Analyse','Deux fourchettes se chevauchent. Quelle conclusion devient possible ?','Une contemporanéité est possible. L’identité de population ne se déduit pas de ce seul recouvrement.','Trois chronologies'],
+      ['jarre','transfer','Transfert','Une jarre grise provient d’un ramassage de surface. Quel contrôle manque ?','Le contexte stratigraphique et l’association avec des éléments datables.','B · Une séquence de fouille']
+    ],
+    historyWork:{
+      title:'TD · Un hymne, une copie et une couche',minutes:55,
+      corpusLabel:'A et B résument les sources effectivement consultées. C est une proposition pédagogique à examiner.',
+      documents:[
+        ['A · Ṛgveda 10.129, strophes 6–7','L’hymne interroge l’origine du monde et celui qui pourrait la connaître. Le témoin Penn 390, item 48, porte une date de copie de 1711. Voir [1].'],
+        ['B · Bhagwanpura, rapport et conclusion','Le rapport décrit des assemblages harappéens tardifs et de céramique grise et propose une attribution historique à discuter. Voir [4].'],
+        ['C · Commentaire fictif','La céramique grise peinte date la composition de cet hymne et révèle la langue parlée dans les maisons.']
+      ],
+      task:'Faites deux fiches documentaires, indiquez trois événements à dater séparément, puis critiquez C. Décrivez un résultat qui renforcerait le lien entre un texte et une occupation locale et un autre qui l’affaiblirait.',
+      rubric:[['Identification des traces et chronologies',8],['Critique du rapprochement',6],['Hypothèse et contrôle indépendant',4],['Références et clarté',2]],
+      correction:[
+        'A est un hymne transmis oralement et un témoin écrit tardif. B est une publication archéologique moderne de dépôts anciens. Distinguer composition, copie et dépôt.',
+        'Les catégories céramiques sont définies par des caractères matériels et leur assemblage. Les dater ou les classer ne suffit pas à reconnaître une langue. La fourchette chronologique est un contrôle préalable.',
+        'Une inscription lisible associée à un dépôt comparable renforcerait une proposition locale, à condition d’étudier sa provenance et son usage. Un décalage d’époque ou un contexte remanié affaiblirait le lien. Citer l’hymne et la page du rapport.'
+      ],
+      errors:'Attribuer une date de copie à la composition ou un groupe linguistique à une catégorie de poterie.',
+      revised:'Une inscription lisible est maintenant trouvée en remblai près du site, sans association certaine avec le niveau des jarres. Reformulez votre verdict et indiquez ce que le remblai change.'
+    },
+    sources:[
+      ['Ṛgveda · Aufrecht, Griffith et Penn Libraries','RV 10.129, strophes 6–7 et témoin Penn 390, item 48','1877–1897 pour les éditions','https://theosislibrary.com/library/verified-rigveda-10-129','Transcription et traduction consultées avec renvoi au manuscrit Penn, fol. 119r–v. Résumé original.','sanskrit védique, anglais','03/12/2026'],
+      ['Stephanie W. Jamison et Joel P. Brereton','The Rigveda: Dating and Authorship','2020','https://academic.oup.com/book/33632/chapter-abstract/288152909','Résumé consulté : difficultés de datation dans une tradition orale.','anglais','03/12/2026'],
+      ['UNESCO, Patrimoine culturel immatériel','Tradition of Vedic chanting','2008','https://ich.unesco.org/en/RL/tradition-of-vedic-chanting-00062','Notice sur la transmission et les techniques de récitation. Aucun média repris.','anglais','03/12/2026'],
+      ['Jagat Pati Joshi, Archaeological Survey of India','Excavations at Bhagwanpura, 1975–76','1993','https://ignca.gov.in/Asi_data/80282.pdf#page=49','Conclusion p. 26, observations et rapprochements proposés par l’auteur.','anglais','03/12/2026']
+    ]
+  },
+  {
+    id:'maurya-ashoka', historyCycle:3, title:'Maurya : Ashoka et les publics de l’édit',
+    goal:'Comparer deux inscriptions en distinguant langue, support et argument, puis formuler une hypothèse vérifiable sur la diffusion du message.',
+    prerequisite:'Revoir Bisotun : un même pouvoir peut inscrire des messages sous plusieurs formes. Distinguer langue, système d’écriture et traduction moderne.',
+    overview:'<p>Pourquoi graver un message royal en plusieurs langues ? À partir du récit de Kalinga et des inscriptions de Kandahar, étudiez ce que le support et le vocabulaire révèlent des publics visés.</p><p>Socle : 35 min. Parcours universitaire avec TD : 1 h 40. Recherche facultative : comparer deux éditions d’un passage.</p>',
+    plan:[[0,'Situer le pouvoir maurya'],[1,'Confronter les inscriptions'],[3,'Évaluer la diffusion']],
+    sections:[
+      ['Un pouvoir et plusieurs sites','Les Maurya gouvernent une grande partie de l’Asie du Sud à partir de la fin du IVe siècle av. n. è. Ashoka relève du IIIe siècle. Les dossiers s’étendent de Girnar, à l’ouest de l’Inde actuelle, à Kandahar, au sud de l’Afghanistan. Kalinga renvoie à une région de l’est de l’Inde, autour de l’actuel Odisha. Ces positions situent des lieux d’inscription et une région évoquée. Une carte qui relie ces points reste une carte de sources : elle ne trace pas à elle seule une frontière impériale ou un itinéraire complet. [1, 2, 3]'],
+      ['A · Le grand édit rupestre XIII','Le texte royal associe la conquête de Kalinga aux souffrances causées par la guerre et valorise ensuite une conquête par le dhamma. Il construit un argument politique à partir des conséquences de la violence. La parole est celle du souverain inscrite en public. On peut en tirer une comparaison entre deux formes de victoire revendiquées. On ne peut pas mesurer le nombre réel de victimes, les décisions effectivement prises partout ni l’adhésion des populations avec cette seule proclamation. Les versions et traductions donnent aussi des conventions différentes pour compter les années du règne. [1, 3]'],
+      ['B · Le bilingue de Kandahar','À Shar-i-Kuna, près de Kandahar, une autre inscription adapte un message royal en grec et en araméen. La version grecque emploie eusebeia pour exprimer le thème moral, un terme généralement rendu par piété. Ce choix ouvre une question de traduction et de réception. Cette inscription bilingue constitue une pièce distincte des fragments grecs des grands édits XII et XIII également découverts à Kandahar. Confondre ces pièces fabriquerait une version araméenne de XIII à partir d’un objet qui transmet un autre texte. [1, 2]'],
+      ['Public visé et réception','Une inscription dont le contenu est adapté près d’un carrefour fournit un indice de prise en compte de lecteurs ou de médiateurs différents. Le choix du support compte également : une roche gravée sur place et un moulage moderne en musée n’ont ni la même audience ni la même provenance immédiate. Pour discuter la réception antique, rechercher emplacement, accessibilité, traces de réemploi et autres inscriptions contemporaines. La traduction anglaise et notre résumé français sont deux étapes modernes qu’il faut distinguer du message antique. [1, 2, 3]'],
+      ['Synthèse','Relevez d’abord le lieu, la langue et le genre de chacune des pièces. Puis distinguez le contenu publié par le roi, l’adaptation à un contexte linguistique et les traces qui permettraient d’observer sa réception.']
+    ],
+    glossary:[['Édit rupestre','Inscription royale gravée sur une paroi rocheuse.'],['Dhamma','Terme des inscriptions dont le sens dépend du contexte, ici programme de conduite et de devoirs formulé par le pouvoir.'],['Moulage','Reproduction physique d’un objet ou d’une surface. Sa date diffère de celle de l’inscription moulée.']],
+    diagram:['Repères des inscriptions et lieux mentionnés',['Lieu','Rôle dans le dossier','Limite'],[
+      ['Girnar · ouest','Site d’une série d’édits rupestres','Le moulage représenté au musée est une reproduction'],
+      ['Kalinga · est','Région conquise évoquée dans XIII','Le texte donne le récit royal des conséquences'],
+      ['Kandahar · nord-ouest','Bilingue et pièces grecques distinctes','Une proximité géographique ne fusionne pas les textes']
+    ]],
+    dossier:'A et B sont résumés dans le cours. Comparez les versions et types d’écrits dans la notice Iranica [1] et le commentaire de Sircar [2]. La notice du National Museum identifie le moulage de Girnar [3].',
+    criticalDocuments:[
+      [1,'Kalinga et la parole royale','Quelle différence y a-t-il entre un regret proclamé et la fin effective des guerres ?','Le premier est attesté comme parole royale. La seconde demande une série d’indices sur les pratiques politiques et militaires.'],
+      [2,'Deux langues sur une même pierre','Pourquoi séparer le bilingue des fragments grecs de XIII ?','Le bilingue transmet un autre texte. Il n’autorise pas à attribuer au fragment XIII une version araméenne.']
+    ],
+    activity:'Comparez deux cartels : « XIII est un édit grec-araméen de Kandahar » et « À Kandahar, on a retrouvé un bilingue grec-araméen et des fragments grecs d’autres édits ». Corrigez le premier avec une référence.',
+    correction:'Distinguer le bilingue de Shar-i-Kuna du fragment grec de XIII à Kandahar. Les deux pièces témoignent d’emplois différents du grec dans une même région. L’araméen du premier document ne doit pas être transféré au second.',
+    quiz:['Quelle proposition est soutenue par le corpus de Kandahar ?',['Chaque site transmet exactement la même série','Deux types d’inscriptions y emploient le grec','Les lecteurs antiques ont tous appris le grec'],1,'Le grec apparaît dans le bilingue et dans des fragments séparés. Le corpus ne donne ni l’ensemble des versions locales ni les compétences des lecteurs.'],
+    seminar:'En 150 à 220 mots, proposez une explication au choix de plusieurs langues en comparant A et B. Donnez une limite concernant les publics et un indice susceptible de la réduire.',
+    assessmentGuide:{quiz:2,exercise:[1,2],seminar:[0,1,2,3],rubric:['Identification des deux pièces · 6 points','Interprétation des choix politiques et linguistiques · 6 points','Limite, alternative et contrôle · 6 points','Références et conclusion · 2 points'],answer:'XIII met en récit la conquête et reformule la victoire. Le bilingue témoigne d’une adaptation à des usages linguistiques locaux. Une diffusion à des publics distincts est une hypothèse plausible. La visibilité des emplacements, les supports associés et d’autres inscriptions aideraient à préciser les usages sans permettre de compter directement les personnes convaincues.'},
+    research:'Comparez un terme dans la version grecque et son correspondant discuté dans la version araméenne. Indiquez la traduction utilisée et une ambiguïté qui demeure.',
+    review:'À J+2, distinguer XIII et le bilingue. À J+7, expliquer public visé et réception. À J+30, appliquer le contrôle à Bisotun.',
+    historyRecall:[
+      ['deux-pieces','understanding','Compréhension','Quelles pièces distinctes trouve-t-on à Kandahar ?','Le bilingue grec-araméen de Shar-i-Kuna et des fragments grecs de grands édits, dont XIII.','B · Le bilingue de Kandahar'],
+      ['victoire','analysis','Analyse','Que permet de relever XIII au sujet de Kalinga ?','Le discours royal sur la conquête et sa réévaluation morale. La réception et la portée pratique demandent d’autres preuves.','A · Le grand édit rupestre XIII'],
+      ['reception','transfer','Transfert','Un édit est gravé près d’un passage fréquenté. Quel indice manque pour discuter sa réception ?','Rechercher des traces d’accès, de lecture, de copie ou de réemploi, avec leur chronologie.','Public visé et réception']
+    ],
+    historyWork:{
+      title:'TD · Une histoire de la diffusion, deux pièces',minutes:55,
+      corpusLabel:'A et B résument des inscriptions antiques référencées. C sert à tester une attribution.',
+      documents:[
+        ['A · Grand édit rupestre XIII','Ashoka évoque la conquête de Kalinga, les souffrances qui l’accompagnent et la prééminence d’une victoire par le dhamma. Voir [1, 3].'],
+        ['B · Shar-i-Kuna, près de Kandahar','Une inscription bilingue en grec et en araméen transmet une adaptation du message royal. Les fragments grecs XII–XIII sont d’autres pièces. Voir [1, 2].'],
+        ['C · Cartel fictif','Voici le même édit XIII, affiché partout dans la même traduction grecque et araméenne. Tous les sujets y ont répondu de la même façon.']
+      ],
+      task:'Situez les trois lieux du dossier. Pour chaque pièce, donnez son support, son message et sa limite. Corrigez C et proposez deux recherches capables de distinguer une diffusion délibérée d’une réception effectivement observée.',
+      rubric:[['Repères et identification des sources',8],['Critique du cartel et du vocabulaire',6],['Hypothèse sur les publics et contrôles',4],['Références et clarté',2]],
+      correction:[
+        'Kalinga est le lieu de la conquête évoquée, Girnar est un lieu de conservation d’une série d’édits, Kandahar est un emplacement de pièces grecques et bilingues. B est une inscription à part.',
+        'XIII construit un récit de la violence et une norme royale. B documente une adaptation linguistique. Le choix des langues peut élargir les publics visés, mais il ne mesure pas leur adhésion.',
+        'Comparer la localisation et les langues de plusieurs témoins pour tester la diffusion. Chercher des copies, réemplois ou réponses datés pour discuter l’appropriation. Attribuer précisément chaque indice.'
+      ],
+      errors:'Confondre lieu évoqué et lieu d’inscription, puis confondre deux objets de Kandahar.',
+      revised:'Une nouvelle pièce grecque, très fragmentaire, est signalée sans contexte précis. Indiquez quels caractères permettraient de l’attribuer à XIII et ce que sa seule présence permettrait de conclure.'
+    },
+    sources:[
+      ['J. G. de Casparis, Gérard Fussman et Prods Oktor Skjærvø','Aśoka · Encyclopaedia Iranica','1987, mise à jour 2018','https://www.iranicaonline.org/articles/asoka-mauryan-emperor/?generate_pdf=1#page=2','Sections I et II, contenu de XIII, langues et distinction des pièces de Kandahar.','anglais','03/12/2026'],
+      ['D. C. Sircar','Inscriptions of Aśoka · chapitre VIII','1967','https://ignca.gov.in/Asi_data/67068.pdf#page=126','P. 113 imprimée et suivantes, commentaire du bilingue, différences et lectures discutées.','anglais, grec et araméen','03/12/2026'],
+      ['National Museum, New Delhi','Edict of Ashoka · Archaeology','s. d.','https://nationalmuseumindia.gov.in/en/collections/index/21','Notice du moulage de Girnar, série des quatorze édits. Aucune image reprise.','anglais','03/12/2026']
+    ]
+  },
+  {
+    id:'zhou-bronzes', historyCycle:3, title:'Les Zhou : le pouvoir et la mémoire dans le bronze',
+    goal:'Comparer la fonction d’un document divinatoire Shang et celle d’un bronze Zhou, puis expliquer ce que le second renseigne sur un lien d’autorité.',
+    prerequisite:'Dans le cours Shang, relire la fonction des os divinatoires. Reprendre la différence entre le texte porté par un objet, son usage et son histoire de collection.',
+    overview:'<p>Que fait un roi Zhou lorsqu’il charge Yu d’une responsabilité ? Le grand ding de Yu permet de distinguer l’acte d’autorité conservé, les dons énumérés et un récit politique sur la chute des Shang.</p><p>Socle : 35 min. Parcours universitaire avec TD : 1 h 35. Recherche facultative : comparer deux bronzes de périodes différentes.</p>',
+    plan:[[0,'Construire les repères'],[1,'Lire le bronze'],[3,'Comparer les usages de l’écrit']],
+    sections:[
+      ['Deux périodes Zhou','La chronologie du Met place les Zhou occidentaux vers 1046–771 av. n. è., puis les Zhou orientaux à partir de 770, avec le déplacement du centre royal vers Luoyang, dans le Henan actuel. La dynastie Zhou s’achève avant l’unification par Qin en 221. Le découpage Printemps et Automnes puis Royaumes combattants sert à situer des changements de rapports entre pouvoirs régionaux. Il n’impose pas une date commune à toutes les pratiques. Le grand ding de Yu se place dans le premier dossier, celui des Zhou occidentaux. [1, 2, 3]'],
+      ['A · Le grand ding de Yu','Ce grand récipient tripode en bronze conserve une inscription intérieure de 291 caractères selon le National Museum of China. Le texte présente un discours du roi et des charges données à Yu, qui reçoit aussi des dons énumérés. Yu fait réaliser le bronze en relation avec la mémoire de son ancêtre. Une pièce noue donc plusieurs actes : attribution de responsabilités, distribution de ressources ou de personnes, puis inscription de leur souvenir dans un support durable. L’objet renseigne un cas de relation entre une cour et un bénéficiaire, sans livrer la liste de toutes les charges du royaume. [1, 2]'],
+      ['Des chronologies et des récits','Le musée attribue l’objet au roi Kang. Leung situe le débat entre les règnes de Cheng et de Kang. La mention de la 23e année dans la lecture du musée est un repère propre au règne retenu, pas une conversion calendaire automatique. Le discours royal explique la perte de pouvoir des Shang par un défaut moral, dont l’excès de boisson des responsables. Il permet d’observer comment la cour se donne un précédent. Évaluer une cause historique réclamerait des traces indépendantes sur la transition, au-delà de cette mise en scène. [1, 2]'],
+      ['B · Revenir aux archives Shang','À Anyang, des inscriptions sur os ou carapaces documentent la pratique divinatoire. On peut comparer des producteurs liés à la cour et des écrits sur supports durables. Le dossier Shang pose une question à travers la divination, tandis que le bronze de Yu sélectionne une décision à commémorer et un récit du passé. Les deux archives montrent des usages différents de l’écrit. Elles ne suffisent pas à établir que toute charge Zhou prolonge une charge Shang, ni que les pratiques divinatoires disparaissent à la transition. [1, 4]'],
+      ['Synthèse','Le grand ding renseigne un acte de commandement, une mémoire familiale et un discours de légitimation. Distinguer ces fonctions aide à comparer les documents de cour entre deux dynasties en gardant visibles les incertitudes de date et de représentativité.']
+    ],
+    glossary:[['Ding','Récipient tripode, souvent en bronze dans ce dossier, employé dans des contextes rituels.'],['Inscription commémorative','Texte destiné à préserver la mémoire d’un fait ou d’une relation sélectionnée par son commanditaire.'],['Archive divinatoire','Ensemble de traces produites et conservées dans le cadre d’une interrogation rituelle.']],
+    diagram:['Repères, lieux et genres',['Dossier','Lieu et repère','Usage documenté'],[
+      ['Shang tardifs','Anyang, Henan actuel','Questions et traces de divination'],
+      ['Zhou occidentaux','Grand ding signalé à Meixian, Shaanxi actuel','Charge et dons commémorés'],
+      ['Zhou orientaux','Centre royal déplacé vers Luoyang','Nouveau repère de la chronologie politique']
+    ]],
+    dossier:'Comparer la notice de l’objet et la lecture de Leung pour A [1, 2]. Pour B, reprendre le dossier Shang ou la synthèse Smithsonian [4]. Les deux traces sont décrites dans le cours.',
+    criticalDocuments:[
+      [1,'Un objet, plusieurs actes','À qui attribuer la décision et la commande du bronze ?','Le texte attribue la décision au roi. Yu fait fabriquer le récipient pour en conserver la mémoire.'],
+      [2,'Une date discutée','La date de règne est-elle identique dans la notice et le chapitre ?','Le musée retient Kang. Leung laisse ouverte une attribution à Cheng ou Kang. Présenter l’attribution avec sa provenance.']
+    ],
+    activity:'Présentez deux affirmations de portée différente : l’une sur la relation roi–Yu et l’autre sur les causes de la fin des Shang. Indiquez laquelle le bronze étaye directement.',
+    correction:'Le bronze atteste l’inscription d’une relation, de charges et de dons dans ce dossier. Le passage sur la chute des Shang renseigne d’abord une explication attribuée au roi, dont la causalité demande une confrontation indépendante.',
+    quiz:['Quelle proposition est directement étayée par le grand ding de Yu ?',['La cause unique de la chute des Shang','L’organigramme complet des Zhou','La commémoration d’une charge et de dons'],2,'Le bronze énumère charges et dons dans une relation donnée. Une explication historique générale exige d’autres corpus.'],
+    seminar:'En 150 à 220 mots, comparez le type d’information produit par A et B. Délimitez ce que les deux pièces enseignent sur la continuité d’une institution et indiquez une recherche complémentaire.',
+    assessmentGuide:{quiz:1,exercise:[1,2],seminar:[1,2,3],rubric:['Contexte des deux dossiers · 6 points','Comparaison des genres et des fonctions · 6 points','Limite et contrôle proposé · 6 points','Références · 2 points'],answer:'Les deux sources concernent des milieux proches de cours mais sélectionnent des actes différents : une interrogation rituelle d’un côté et la mémoire d’une charge de l’autre. On peut comparer les formes de production écrite. Une continuité institutionnelle spécifique demande des textes ou des ensembles datés où le même acte et les mêmes responsabilités sont identifiables.'},
+    research:'Relevez dans une autre notice de bronze la provenance de l’objet et celle du texte. Comparez la structure de son inscription avec celle du ding de Yu.',
+    review:'À J+2, restituer trois fonctions du bronze. À J+7, expliquer la limite d’une 23e année de règne. À J+30, comparer inscriptions royales et comptes.',
+    historyRecall:[
+      ['charge','understanding','Compréhension','Qui charge Yu et qui fait réaliser le bronze ?','Le roi lui confie une charge. Yu fait réaliser le bronze qui la commémore.','A · Le grand ding de Yu'],
+      ['attribution','analysis','Analyse','Pourquoi garder une attribution de règne explicite ?','Le musée retient Kang, et Leung signale une autre attribution proposée. Un repère de règne dépend de ce choix.','Des chronologies et des récits'],
+      ['fonction','transfer','Transfert','Comment comparer un bronze de nomination et un os divinatoire ?','Comparer producteurs, genre, support et acte documenté avant d’inférer une continuité.','B · Revenir aux archives Shang']
+    ],
+    historyWork:{
+      title:'TD · Qui décide, qui commémore ?',minutes:55,
+      corpusLabel:'A et B résument les archives présentées. C est une affirmation conçue pour la critique.',
+      documents:[
+        ['A · Grand ding de Yu','Inscription intérieure avec discours royal, charge confiée à Yu et dons. Le musée attribue le bronze au roi Kang. Voir [1, 2].'],
+        ['B · Anyang sous les Shang','Des inscriptions sur os et carapaces témoignent de consultations divinatoires. Le support et les questions répondent à un usage de cour. Voir [4].'],
+        ['C · Commentaire fictif','Les deux archives attestent le même mode de nomination et le ding prouve que les abus de boisson ont causé la chute des Shang.']
+      ],
+      task:'Rédigez deux fiches de source. Expliquez comment le bronze construit une mémoire de la charge. Discutez les deux propositions de C et proposez deux indices pour étudier une continuité institutionnelle.',
+      rubric:[['Contextualisation et fonctions des archives',8],['Réfutation argumentée de C',6],['Hypothèses et contrôle',4],['Traçabilité et prudence sur les dates',2]],
+      correction:[
+        'A est une inscription dans un bronze commémoratif Zhou occidental. B est un ensemble lié à la divination Shang. La sélection des actes conservés est différente.',
+        'Le discours rapporte un acte de nomination et relit le passé à des fins d’autorité. Il constitue une preuve de ce récit, indépendamment de la validité de l’explication morale.',
+        'Comparer des pièces nommant des fonctions analogues et des objets contemporains bien contextualisés. Contrôler l’équivalence d’un titre et d’une responsabilité avant d’inférer leur continuité. Signaler l’attribution discutée du règne.'
+      ],
+      errors:'Transférer automatiquement un usage de l’écrit d’un support à l’autre ou prendre un jugement royal pour une preuve de causalité.',
+      revised:'Une autre inscription attribue à un bénéficiaire des dons comparables, mais aucune charge n’y figure. Précisez ce que cette comparaison change dans votre explication.'
+    },
+    sources:[
+      ['National Museum of China','Yu Bronze Ding','s. d.','https://en.chnmuseum.cn/collections_577/collection_highlights_608/artifacts_handed___down_from_ancient_times_612/201911/t20191121_172610.html','Notice et description de l’inscription, attribution au règne de Kang. Aucun média repris.','anglais','03/12/2026'],
+      ['Vincent S. Leung','Time out of Joint · The Politics of the Past in Early China','2019','https://www.cambridge.org/core/books/politics-of-the-past-in-early-china/time-out-of-joint/64EA64CE425951C77D90340A7F5AE534','Section « Western Zhou », datation discutée et structure du discours.','anglais','03/12/2026'],
+      ['The Metropolitan Museum of Art','China, 1000 B.C.–1 A.D.','2000','https://82nd-and-fifth.metmuseum.org/toah/ht/04/eac.html','En-têtes de chronologie et passage sur le déplacement vers Luoyang.','anglais','03/12/2026'],
+      ['Smithsonian, National Museum of Asian Art','Anyang: China’s Ancient City of Kings','2023','https://asia.si.edu/whats-on/exhibitions/anyang-chinas-ancient-city-of-kings/','Présentation des archives divinatoires et usages de l’écrit sous les Shang.','anglais','03/12/2026']
+    ]
+  },
+  {
+    id:'qin-administration', historyCycle:3, title:'Qin : écrire et faire circuler une décision',
+    goal:'Reconstituer la circulation attestée d’un dossier Qin et distinguer prescription générale, décision locale et preuve d’exécution.',
+    prerequisite:'Revoir ce qui est indiqué sur la tablette de Persépolis. Le cours de chinois sur Qin fournit des repères facultatifs sur le vocabulaire impérial.',
+    overview:'<p>Que se passe-t-il entre une demande de nomination et sa transmission ? Une tablette de Liye permet de suivre le travail de deux bureaux sous les Qin.</p><p>Socle : 35 min. Parcours universitaire avec TD : 1 h 35. Recherche facultative : comparer procédures et formats sur une autre série.</p>',
+    plan:[[0,'Situer les bureaux'],[1,'Lire la tablette'],[3,'Contrôler la généralisation']],
+    sections:[
+      ['De l’État de Qin à l’empire','En 221 av. n. è., le roi de Qin achève la conquête de ses derniers rivaux et prend le titre de premier empereur. Les archives dont nous disposons ici éclairent un autre aspect du changement d’échelle : les échanges entre bureaux locaux. Les tablettes de Liye, mises au jour dans le Hunan actuel, comprennent des pièces administratives déposées dans un puits. Le site se rattache à l’administration de Qianling. Le lieu de découverte, le bureau d’origine et la destination d’un message peuvent être différents. [1, 2, 3]'],
+      ['A · La tablette 8-157','Dans l’édition étudiée par Maxim Korolkov, la tablette 8-157 porte deux documents liés : une demande émanant de Qiling, subdivision locale de Qianling, et la réponse du magistrat adjoint de Qianling. La demande concerne des fonctions locales à pourvoir. La réponse questionne une nomination au regard des règles, tout en traitant la désignation des agents du relais de Qiling. Des mentions de livraison et d’expédition accompagnent les textes. La tablette renseigne les actes écrits et leur suivi. Elle ne contient pas une observation de la prise de fonctions. [1]'],
+      ['L’écrit comme action contrôlable','Un dossier administratif peut insérer plusieurs étapes : rédaction, copie, transmission, réception et classement. Dans 8-157, les indications de main et d’envoi aident l’historien à distinguer des interventions. La date de rédaction d’une partie du dossier doit être séparée du moment où le message a circulé. Si la destination est un bureau, le support ne garantit pas la réception finale d’une réponse sans une marque correspondante. Ces différences sont les mêmes que dans le dossier PF 1321, où destination et arrivée effective étaient distinctes. [1]'],
+      ['B · Une norme et ses usages','Thies Staack confronte des prescriptions sur les documents administratifs à des pièces excavées à Liye. L’existence d’une règle, des modèles matériels fréquents et la conformité de documents particuliers sont trois propositions à vérifier séparément. Certaines formes peuvent être suivies plus étroitement que d’autres. Pour comparer des longueurs proposées comme standards ou des marques d’envoi, prendre des séries de même genre, expliquer le traitement des fragments et se demander si la variation traduit une tolérance, une erreur ou une autre catégorie de document. [2]'],
+      ['Synthèse','La tablette atteste une demande, une réponse et des traces de leur transmission. Elle donne un exemple de gouvernement par dossiers. La comparaison de plusieurs séries est nécessaire pour mesurer la portée d’une procédure ou en démontrer l’exécution régulière.']
+    ],
+    glossary:[['Tablette administrative','Support inscrit qui conserve une ou plusieurs opérations de bureau.'],['Norme documentaire','Prescription portant sur la forme ou le traitement d’un document.'],['Traçabilité','Possibilité de relier une opération à un document, un agent, un lieu ou une étape vérifiables.']],
+    diagram:['Trajet documentaire de 8-157, sans itinéraire reconstitué',['Étape','Indice donné','Portée'],[
+      ['Qiling vers Qianling','Demande du bureau de Qiling et mention de livraison','Transmission d’un dossier'],
+      ['Qianling vers Qiling','Réponse du magistrat adjoint et mention d’expédition','Une procédure, dont le résultat local reste à contrôler'],
+      ['Découverte à Liye','Contexte archéologique du corpus','Le lieu de dépôt ne résume pas le circuit']
+    ]],
+    dossier:'A résume la tablette 8-157 décrite et transcrite par Korolkov [1]. B présente la méthode de comparaison entre normes et documents de terrain [2]. Lisez d’abord les mentions liées à la circulation, puis distinguez les opérations qu’elles ne suffisent pas à documenter.',
+    criticalDocuments:[
+      [1,'Chronologie interne de 8-157','Que gagne-t-on à lire les annotations et la réponse séparément ?','Les annotations renseignent des opérations de transmission. La réponse traite la demande. Ces inscriptions documentent des étapes différentes.'],
+      [2,'Norme et échantillon','Pourquoi comparer des pièces du même genre et contrôler les fragments ?','Une longueur ou une marque peut varier par fonction, et une pièce incomplète peut fausser le relevé.']
+    ],
+    activity:'Replacez trois étiquettes : « demande locale », « réponse du magistrat adjoint » et « preuve de prise de poste ». Indiquez lesquelles figurent dans A et proposez une pièce qui fournirait la troisième.',
+    correction:'8-157 documente les deux premiers actes et des mentions de circulation. Un registre daté de prise de fonctions ou un autre acte attribuable à l’agent en poste appuierait la troisième proposition.',
+    quiz:['Quelle trace permet d’étudier le traitement du dossier 8-157 ?',['La preuve que tous les personnels ont pris leur poste','La demande, la réponse et les marques de circulation','L’itinéraire géographique précis de chaque porteur'],1,'Les notes de transmission et les deux actes permettent de suivre une procédure, avec des étapes ultérieures qui restent ouvertes.'],
+    seminar:'En 150 à 220 mots, expliquez ce que A nous apprend sur l’application d’une procédure. À l’aide de B, précisez un échantillon avec lequel vous pourriez vérifier sa fréquence.',
+    assessmentGuide:{quiz:1,exercise:[1,2],seminar:[0,1,2,3],rubric:['Reconstitution de la procédure · 6 points','Preuves correctement identifiées · 6 points','Échantillon et limites · 6 points','Références et clarté · 2 points'],answer:'La tablette associe une demande à une réponse qui interroge la conformité d’une nomination, avec des mentions de transmission. On peut comparer des dossiers de nominations de même période et de bureaux différents en relevant les étapes présentes, le genre et l’état de conservation. Une notification isolée ne mesure pas la fréquence de l’exécution.'},
+    research:'Dans l’étude de Staack, choisissez un exemple de norme d’écriture administrative. Notez le support, le problème de mesure et deux causes possibles d’une variation.',
+    review:'À J+2, retrouver les bureaux et leur rôle. À J+7, distinguer trois étapes de circulation. À J+30, confronter le dossier à Persépolis ou à Xuanquan.',
+    historyRecall:[
+      ['bureaux','understanding','Compréhension','Qui écrit la demande et qui répond ?','Le bureau de Qiling adresse la demande. Le magistrat adjoint de Qianling fournit la réponse.','A · La tablette 8-157'],
+      ['execution','analysis','Analyse','Une mention d’expédition vaut-elle preuve de prise de poste ?','Elle documente une étape de circulation. La prise de fonctions exige une trace supplémentaire.','L’écrit comme action contrôlable'],
+      ['fragment','transfer','Transfert','Une tablette brisée paraît plus courte que le modèle prescrit. Que tester ?','Reconstituer sa longueur initiale ou l’exclure des mesures complètes et vérifier le genre documentaire.','B · Une norme et ses usages']
+    ],
+    historyWork:{
+      title:'TD · Reconstituer le trajet d’une demande',minutes:55,
+      corpusLabel:'A résume la tablette et B la comparaison d’une règle aux pratiques. C offre un cas fictif.',
+      documents:[
+        ['A · Liye 8-157','Qiling formule une demande sur des postes locaux. Qianling lui répond. Des notes mentionnent livraison et expédition. Voir [1].'],
+        ['B · La comparaison des formats','L’étude de Staack compare des prescriptions sur les documents aux pièces de Liye. La mesure d’une pièce complète n’a pas le même statut que celle d’un fragment. Voir [2].'],
+        ['C · Cas fictif','Un fragment porte une mention d’expédition et une signature. Un inventaire lui attribue une réponse reçue puis une prise de fonctions.']
+      ],
+      task:'Tracez la circulation attestée de A. Comparez les indices de C avec A. Distinguez une prescription, un acte inscrit et une exécution réelle. Proposez un moyen de rechercher la réponse et un moyen de vérifier la prise de fonctions.',
+      rubric:[['Identification des traces et étapes',8],['Critique du cas C',6],['Contrôles proposés et faisabilité',4],['Références et clarté',2]],
+      correction:[
+        'A conserve demande, réponse et marques administratives. Identifier Qiling et Qianling et distinguer la mise par écrit du transport.',
+        'Les éléments de C étayent la préparation ou l’envoi selon leur lecture. Ils sont compatibles avec une réponse perdue ou avec une absence de réponse. Ils n’établissent pas l’exécution.',
+        'Chercher un registre de réception ou une réponse qui cite le dossier. Pour les fonctions, chercher un acte daté associé au titulaire. Relever les lacunes du support avant de juger sa conformité.'
+      ],
+      errors:'Confondre réponse conservée, réponse effectivement reçue et résultat local. Compter une pièce incomplète comme une longueur initiale.',
+      revised:'Une réponse a été retrouvée dans un autre dépôt avec le même nom et une date postérieure, mais sans référence explicite au dossier. Indiquez deux critères pour tester le rapprochement.'
+    },
+    sources:[
+      ['Maxim Korolkov','Handwriting in the Official Documents from Liye and Bureaucratic Politics in the Qin Empire','2024','https://www.degruyterbrill.com/document/doi/10.1515/9783111323664-005/pdf?licenseType=open-access#page=13','P. 108–109, tablette 8-157, marques administratives et transcription. Édition CC BY-NC-ND, aucune traduction reproduite.','anglais et chinois','03/12/2026'],
+      ['Thies Staack','The pragmatics of standardization: document standards and their implementation in Qin administration','2023','https://doi.org/10.1017/S0041977X23000228','Introduction et description de Liye, distinction norme et application. Article CC BY 4.0.','anglais','03/12/2026'],
+      ['The Metropolitan Museum of Art','Qin Dynasty (221–206 B.C.)','2000','https://www.metmuseum.org/de/essays/qin-dynasty-221-206-b-c','Notice chronologique sur l’unification et l’administration impériale.','anglais','03/12/2026']
+    ]
+  },
+  {
+    id:'han-xuanquan', historyCycle:3, title:'Han : les archives d’un relais à Xuanquan',
+    goal:'Comparer deux lamelles administratives Han, distinguer opération et convention documentaire, puis proposer un contrôle de représentativité.',
+    prerequisite:'Revoir la tablette Qin de Liye. Le cours de chinois sur la transition Qin–Han est un complément facultatif.',
+    overview:'<p>Que peut raconter le nom d’un cheval dans une archive impériale ? Deux pièces de Xuanquan montrent le travail d’un relais et les difficultés de lecture d’une liste.</p><p>Socle : 35 min. Parcours universitaire avec TD : 1 h 40. Recherche facultative : comparer d’autres genres d’écrits du relais.</p>',
+    plan:[[0,'Situer un relais'],[1,'Comparer deux pièces'],[3,'Passer du relais au réseau']],
+    sections:[
+      ['Les Han et le corridor du Hexi','La chronologie distingue les Han occidentaux, à partir de la fin du IIIe siècle av. n. è., l’interruption liée à Wang Mang, puis les Han orientaux jusqu’en 220 de n. è. Le dossier appartient aux Han occidentaux, au Ier siècle av. n. è. Xuanquan, près de Dunhuang dans le Gansu actuel, se situe dans le corridor du Hexi. Ses documents donnent des informations sur un relais et ses écuries, un maillon local des circulations officielles. Il faut distinguer cette échelle de celle de l’ensemble des échanges à travers l’Asie. [1, 2]'],
+      ['A · Un rapport de maladie','Dans une lamelle éditée par Kelsey Granger, un responsable adjoint de l’écurie fait rapport sur un cheval postal de dix-huit ans dont l’état s’est dégradé. La description donne notamment âge, robe et taille. Plusieurs personnes participent au constat. L’identification précise d’un animal et le signalement à des responsables éclairent une procédure de suivi. Le passage comporte une difficulté chronologique : Granger signale une correction du chiffre de l’année dans sa conversion vers le calendrier moderne. Distinguer ce que la lamelle porte de ce que l’édition reconstitue. [1]'],
+      ['B · Une liste pour Zeshang','Un autre document donne une liste de chevaux liés à un déplacement vers Zeshang. Le total indiqué est seize. L’édition présente deux groupes annoncés comme huit et huit, alors que la répartition des noms dans la transcription donne dix et six. Granger discute une difficulté de mise en page et une possible erreur de lecture. Les deux sommes donnent seize, mais ce total commun ne valide pas la répartition. Un agrandissement du support, si accessible, ou une nouvelle édition pourrait aider à vérifier la segmentation des noms. [1]'],
+      ['Comparer les genres avant les chiffres','A décrit un individu et une maladie dans un cadre de responsabilité. B coordonne un groupe et permet de relever des noms, qui facilitent l’identification. Des comptes de rations cités par Granger traitent d’animaux en groupe et peuvent omettre les noms. Son corpus comprend 115 noms distincts après exclusion de doublons et de lectures ambiguës. Nombre de noms, nombre d’individus et taille d’un effectif à une date donnée sont des mesures différentes. L’absence de nom dans certains documents ne suffit pas à conclure que les bêtes n’étaient jamais nommées. [1]'],
+      ['Synthèse','Le relais apparaît à travers des décisions matérielles, des agents et des opérations traçables. Un rapport et une liste exposent deux conventions de bureau. Étendre l’observation suppose de comparer plusieurs relais, plusieurs genres d’écrits et des conditions de conservation analogues.']
+    ],
+    glossary:[['Relais postal','Point de service où agents et ressources soutiennent des déplacements officiels.'],['Lamelle','Support d’écriture étroit ; plusieurs pièces peuvent appartenir à un même dossier.'],['Segmentation','Découpage des signes ou des noms en unités, qui dépend parfois de l’état du support et de la mise en page.']],
+    diagram:['Xuanquan, dossier du Ier siècle av. n. è.',['Pièce','Échelle','Contrôle'],[
+      ['A · Rapport de maladie','Un cheval suivi par des agents','Identifier date, scribe et lecture éditoriale'],
+      ['B · Liste pour Zeshang','Seize au total dans le texte','Vérifier la répartition des deux groupes'],
+      ['Série de Granger','115 noms distincts retenus','Distinguer noms, individus et capacité du relais']
+    ]],
+    dossier:'Les documents A et B sont résumés à partir des passages et des notes de l’article [1]. Dans B, contrôlez séparément la somme et le découpage. Dans A, notez la différence entre le repère ancien rapporté et la date corrigée par l’édition.',
+    criticalDocuments:[
+      [1,'Un rapport et une liste','Quel détail aide à suivre un individu dans A et qu’est-ce qui diffère dans B ?','A décrit un animal et son état. B énumère des noms pour une opération impliquant plusieurs animaux. Les deux répondent à des besoins différents.'],
+      [1,'Une somme exacte peut masquer un découpage incertain','Que vérifie le total de seize ?','Les deux additions donnent seize. La répartition et la lecture de la mise en page demeurent à contrôler.']
+    ],
+    activity:'Une exposition multiplie 115 noms par une ration quotidienne pour estimer les besoins du relais. Corrigez la démarche. Indiquez la donnée qui manque au calcul.',
+    correction:'Les 115 noms distincts sont tirés d’un corpus couvrant plusieurs documents. Il faut un effectif contemporain associé à la date et à l’unité de ration, en contrôlant les doublons, les départs et les retours.',
+    quiz:['Quel résultat peut-on retenir de la liste de Zeshang telle qu’elle est éditée ?',['La répartition huit et huit est démontrée','Cent quinze chevaux sont présents au relais à cette date','Le texte indique seize au total, avec une répartition discutée'],2,'Le total concorde avec les deux additions. Il ne valide pas le découpage des noms ni les groupes reconstitués.'],
+    seminar:'En 150 à 220 mots, comparez A et B et expliquez comment l’archive permet d’étudier un relais. Définissez une preuve qui aiderait à étendre ce constat à d’autres relais.',
+    assessmentGuide:{quiz:2,exercise:[2,3],seminar:[0,1,2,3],rubric:['Identification des deux pièces · 6 points','Analyse des quantités et des fonctions · 6 points','Contrôle de représentativité · 6 points','Références · 2 points'],answer:'A permet d’étudier un suivi individuel et une chaîne de responsabilité. B montre une coordination de groupe, avec des difficultés de lecture des noms. Pour comparer des relais, construire un échantillon de documents de même fonction, situés et datés, puis tenir compte des différences de conservation et de transcription.'},
+    research:'À partir de l’article, choisissez une autre convention de nomination ou de description. Expliquez comment l’autrice définit son corpus et testez une lecture concurrente.',
+    review:'À J+2, retrouver les fonctions de A et B. À J+7, expliquer pourquoi un total juste ne valide pas sa décomposition. À J+30, comparer la responsabilité écrite à Liye et Xuanquan.',
+    historyRecall:[
+      ['agent','understanding','Compréhension','Qu’est-ce qui rend A utile pour l’histoire du relais ?','Il décrit un animal et un constat réalisé par plusieurs agents, donc une opération de suivi identifiable.','A · Un rapport de maladie'],
+      ['total','analysis','Analyse','Que changent les répartitions 10+6 et 8+8 au total ?','Aucune différence pour le total. La composition des deux groupes reste incertaine.','B · Une liste pour Zeshang'],
+      ['serie','transfer','Transfert','Dans un relais, aucun compte de rations ne livre de nom. Que conclure ?','Le genre peut omettre les noms. Examiner des rapports individuels avant de comparer les pratiques de nomination.','Comparer les genres avant les chiffres']
+    ],
+    historyWork:{
+      title:'TD · Lire deux pièces sans fabriquer un effectif',minutes:55,
+      corpusLabel:'A et B sont des résumés d’archives publiées. C est une conclusion fictive.',
+      documents:[
+        ['A · Rapport de maladie, Xuanquan','Un cheval postal de dix-huit ans est signalé malade. La pièce décrit l’animal et mentionne un constat par plusieurs agents. Granger signale une correction de l’année. Voir [1], notes 18–20.'],
+        ['B · Liste pour Zeshang','Le texte indique seize chevaux. La transcription discutée donne dix et six noms, là où le texte annonce deux groupes de huit. Voir [1], notes 30–32.'],
+        ['C · Proposition fictive','Le total confirme les groupes de huit. Les 115 noms étudiés démontrent que 115 chevaux étaient présents le même jour.']
+      ],
+      task:'Présentez les deux fonctions documentaires. Calculez la somme dans les deux lectures de B, puis corrigez C. Décrivez le registre que vous chercheriez pour calculer un effectif à une date et le contrôle que vous feriez sur les doubles mentions.',
+      rubric:[['Contextualisation et fonctions des deux pièces',8],['Calculs et critique du dénombrement',6],['Contrôle d’échantillon et de lecture',4],['Références et clarté',2]],
+      correction:[
+        'A relève du signalement individuel et de la responsabilité. B relève d’une opération affectant un groupe. Les documents ne sont pas des inventaires globaux.',
+        '10 + 6 = 16 et 8 + 8 = 16. Le total ne sélectionne pas une segmentation. Les 115 entrées sont des noms distincts retenus par la chercheuse, avec un risque d’homonymie entre individus.',
+        'Chercher une liste datée des animaux présents ou des mouvements complets sur une journée. Contrôler le nom, l’âge, la robe, le statut et les entrées/sorties. Réserver la vérification des groupes à une lecture du support ou à une meilleure édition.'
+      ],
+      errors:'Assimiler noms distincts à animaux présents et inférer le découpage des groupes à partir du total.',
+      revised:'Deux pièces datées de jours successifs nomment un cheval de même robe et de même nom, mais avec des âges différents. Proposez deux explications et un contrôle pour éviter de compter deux fois le même individu.'
+    },
+    sources:[
+      ['Kelsey Granger','Calm at the Carriage, Kills Bandits, Protects the Stables · Early China 47, p. 181–201','2024, en ligne 2025','https://doi.org/10.1017/eac.2024.7','Sections sur les pièces de Xuanquan et corpus des noms. Notes 18–20 et 30–32. Article CC BY 4.0.','anglais et chinois','03/12/2026'],
+      ['The Metropolitan Museum of Art','Cultural Convergence in the Northern Qi Period · tableau chronologique','2013','https://resources.metmuseum.org/resources/metpublications/pdf/Cultural_Convergence_in_the_Northern_Qi_Period_A_Flamboyant_Chinese_Ceramic_Container_a_research.pdf#page=11','Tableau chronologique p. 10 imprimée pour les subdivisions Han.','anglais','03/12/2026']
+    ]
   }
 ];

@@ -9,3 +9,13 @@ Neuf suites Node réussies : `smoke`, `learning-comfort`, `backup-folder`, `adap
 ## Prochain travail
 
 Compléter le cycle III sur la branche existante, à partir de la [maquette annuelle](../audit-pedagogique-v061/05-programmes-annuels.md) : Inde védique, Maurya, Zhou, Qin et Han. Conserver les clés du dossier Perse et les cours chinois existants. Préparer l’épreuve de cycle et consigner les passages consultés. La maquette prévoit aussi les cycles IV à VI, deux épreuves semestrielles et un dossier annuel.
+
+## Phase suivante reçue · Cycle III
+
+Les six leçons sont intégrées avec dossiers, activités corrigées, lectures, séminaires, TD sur 20, révisions et tutorat. Les passerelles Qin et Han mènent aux cours de chinois existants. L’épreuve de 90 minutes est accessible depuis le cours, les évaluations, la progression et le carnet après sauvegarde. Références et limites dans [le registre](sources-cycle-iii.md).
+
+Tests : neuf suites Node au rapprochement, contrôle de structure des trois cycles après intégration, navigateur Chromium sur les cycles I à III à 390 et 1 366 px (cycle III : 390 px), catalogue de 161 leçons à 320, 390 et 1 366 px, 14 migrations PWA réussies. Les tests navigateur ont été récupérés avec Chromium 158, après le téléchargement Playwright refusé. Conservation vérifiée hors connexion des productions du TD et de l’épreuve du cycle III. `git diff --check` réussi.
+
+Bilan : 18 séquences des cycles I à III, quatre leçons historiques du cycle IV et la comparaison du cycle VI. Cela correspond à 23 séquences sur les 36, dont les 18 des trois premiers cycles. Les 13 manquantes se répartissent en 2 au cycle IV, 6 au cycle V et 5 au cycle VI. Les sujets semestriels et le dossier annuel restent à faire.
+
+Prochaine séquence : Phéniciens et Carthage. Associer une notice de site et une pièce de provenance connue pour séparer installation, échange et attribution d’un contrôle fondateur. Puis rédiger Alexandre et les royaumes hellénistiques, avant la réception du cycle IV avec les quatre leçons de Grèce et Rome.
