@@ -64,6 +64,12 @@ function showCourse(course) {
   const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
   const lessonRow=(lesson,index)=>`<li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`;
   const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?lessonRow(lesson,index):'').join('')}</ol>`;
+  const infoModules=()=>`
+    <section aria-labelledby="info-python"><h3 id="info-python">Semestre I · Programmer, analyser, tester</h3>
+      <ol class="lesson-list">${infoPythonIds.map(id=>{const i=lessons.findIndex(lesson=>lesson.id===id);return lessonRow(lessons[i],i);}).join('')}</ol>
+      <p><button class="title-action" type="button" onclick="openInfoExam()">Dossier pratique d’informatique · sur 20</button></p></section>
+    <section aria-labelledby="info-embarque"><h3 id="info-embarque">Semestre II · Introduction à l’embarqué</h3>
+      ${lessonRows(l=>infoEmbeddedIds.includes(l.id))}</section>`;
   const logicModules=()=>`
     <section aria-labelledby="logic-cycle-1"><h3 id="logic-cycle-1">Cycle I · Évaluer les raisons</h3>${lessonRows(l=>logicCycleOneIds.includes(l.id))}
       <p><button class="title-action" type="button" onclick="openLogicCycleExam(1)">Évaluation du cycle I · Évaluer les raisons</button></p></section>
@@ -125,7 +131,7 @@ function showCourse(course) {
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Les six cycles sont accessibles dans l’ordre ou séparément. Les rappels sont facultatifs. Les laboratoires virtuels ne demandent ni montage sur secteur ni manipulation de source radioactive.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
-    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():lessonRows()}
+    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>

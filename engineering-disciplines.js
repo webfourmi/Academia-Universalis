@@ -1,7 +1,7 @@
 const engineeringDisciplines = [
   {
     key:'informatique', subject:'Informatique', title:'Informatique · Programmer et tester',
-    introduction:'Écrire, tester et intégrer les programmes du robot, depuis les calculs en Python jusqu’à la boucle embarquée.',
+    introduction:'Construire puis tester un programme Python, traiter un journal de mesures et découvrir la programmation embarquée.',
     lessons:[
       engineeringLesson('python','Python : calculs, conditions et fonctions',{
         goal:'Écrire une fonction, utiliser une boucle pour traiter des mesures et exprimer les unités dans le programme.',

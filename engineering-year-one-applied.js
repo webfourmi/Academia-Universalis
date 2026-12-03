@@ -195,46 +195,63 @@ addEngineeringYearOne('conception-numerique',engineeringLesson('fabrication-coup
 }));
 
 addEngineeringYearOne('informatique',engineeringLesson('python-journal','Python : structurer et trier un journal de mesures',{
-  goal:'Traiter des enregistrements à l’aide de listes et de dictionnaires, valider leur unité et isoler les valeurs rejetées.',
+  goal:'Traiter un journal dont l’unité d’entrée (mm) a déjà été établie, convertir les distances en mètres et expliquer chaque rejet.',
   prerequisite:'Variables, boucles, conditions et fonctions Python.',
   sections:[
-    ["Contrat et conservation des données","Conserver les lignes brutes, puis produire une liste dérivée validée. sorted(records, key=lambda r: r['time_ms']) crée une nouvelle liste et préserve l’ordre relatif des clés égales. Cela ne copie pas profondément les objets. Deux horodatages égaux doivent être signalés avant tout calcul de pente. Référence : https://docs.python.org/3/howto/sorting.html"],
+    ["Contrat et conservation des données","Conserver les lignes brutes, puis produire une liste dérivée validée. sorted(records, key=lambda r: r['time_ms']) crée une nouvelle liste et préserve l’ordre relatif des clés égales. Cela ne copie pas profondément les objets. Deux horodatages égaux doivent être signalés avant tout calcul de pente. [3]"],
     ["Exercice corrigé : ordre et doublons","Trois couples (temps en ms, distance en mm) arrivent dans l’ordre (20,120), (10,130), (20,119). Après tri stable : (10,130), (20,120), (20,119). Les deux dernières lectures ne définissent pas une vitesse par quotient : Δt=0. Conserver les deux lectures et signaler le doublon plutôt que choisir silencieusement."],
-    ['Structurer avant de calculer','Un enregistrement est un dictionnaire avec temps, distance et validité ; une liste conserve l’ordre d’acquisition [1]. Évite un tableau sans unités implicites. Prévois que l’entrée peut être absente, négative, non finie ou ancienne.'],
+    ['Structurer avant de calculer','Un enregistrement est un dictionnaire avec temps, distance et validité ; une liste conserve l’ordre d’acquisition [1]. Évite de laisser les unités implicites. Cette fonction valide seulement la distance de chaque ligne. Un autre étage du traitement vérifie les horodatages et leur fraîcheur, avant tout calcul temporel. Un indicateur matériel de validité se vérifie également à cette étape, séparément de la plage de distance.'],
     ['Décomposer l’algorithme','Pour chaque enregistrement, extraire la distance, rejeter ce que le schéma interdit, convertir les millimètres en mètres, puis ajouter les valeurs valides à une nouvelle liste. Le nombre d’éléments visités croît linéairement avec le nombre d’observations.'],
     ['Prévoir les cas de test','Construis un cas nominal, une entrée vide et une série mêlant valeurs valides et invalides. Vérifie que l’entrée n’est jamais modifiée et que deux lectures valides gardent leur ordre relatif.'],
-    ['Interpréter et export','Une liste filtrée ne suffit pas à diagnostiquer une perte de mesures. Garde le nombre de rejets et la cause dans le journal complet. Une moyenne ne doit jamais être calculée sur une liste vide sans définir la réaction de comparaison.']
+    ['Interpréter et export','Une liste filtrée ne suffit pas à diagnostiquer une perte de mesures. Garde l’index et le motif des rejets, puis rapproche leur total du nombre de lignes brutes. Une moyenne ne doit jamais être calculée sur une liste vide sans définir le traitement du cas vide.']
   ],
   code:`import math
 
-def distances_en_metres(records):
-    """Convertit les distances finies et positives ou nulles."""
-    result = []
-    for row in records:
-        value = row.get("distance_mm")
-        if type(value) not in (int, float):
-            continue
-        if isinstance(value, float) and not math.isfinite(value):
-            continue
-        if 0 <= value <= 4000:  # Domaine d'essai fixé pour la fonction
-            result.append(value / 1000)
-    return result
+def rapport_distances(records):
+    """Sépare distances admises en mètres et rejets (index, motif)."""
+    valides, rejets = [], []
+    for index, row in enumerate(records):
+        if not isinstance(row, dict):
+            motif = "ligne non structurée"
+        elif "distance_mm" not in row or row["distance_mm"] is None:
+            motif = "absent"
+        else:
+            value = row["distance_mm"]
+            if type(value) not in (int, float):
+                motif = "type incorrect"
+            elif type(value) is float and not math.isfinite(value):
+                motif = "non fini"
+            elif not 0 <= value <= 4000:
+                motif = "hors domaine"
+            else:
+                valides.append(value / 1000)
+                continue
+        rejets.append((index, motif))
+    return valides, rejets
 
-assert distances_en_metres([{"distance_mm": 250}, {},
-                            {"distance_mm": -10},
-                            {"distance_mm": float("nan")},
-                            {"distance_mm": 0}]) == [0.25, 0.0]
+def distances_en_metres(records):
+    """Projection du rapport, lorsque seuls les résultats sont utiles."""
+    return rapport_distances(records)[0]
+
+brut = [{"distance_mm": 250}, {}, {"distance_mm": -10},
+        {"distance_mm": float("nan")}, {"distance_mm": 0}]
+assert rapport_distances(brut) == (
+    [0.25, 0.0], [(1, "absent"), (2, "hors domaine"), (3, "non fini")]
+)
 assert distances_en_metres([]) == []
-assert distances_en_metres([{"distance_mm": 4001}]) == []`,
+assert rapport_distances([None, {"distance_mm": True},
+                          {"distance_mm": 4001}]) == (
+    [], [(0, "ligne non structurée"), (1, "type incorrect"), (2, "hors domaine")]
+)`,
   dossier:'Dans [1], distingue un accès par clé d’un accès par indice et identifie comment conserver l’ordre des mesures.',
   activity:'Prédire la sortie pour 125 mm, une valeur absente, 4500 mm et 230 mm. Explique comment relever les rejets.',
-  correction:'La valeur 125 devient 0,125 m et 230 devient 0,230 m. L’absence et la mesure hors domaine sont rejetées. La liste de résultat contient [0,125 ; 0,230] m. Pour diagnostiquer, ajouter un compteur par motif plutôt que de convertir l’absence en zéro, qui pourrait être une vraie lecture.',
+  correction:'La valeur 125 devient 0,125 m et 230 devient 0,230 m. L’absence et la mesure hors domaine sont rejetées. La liste de résultat contient [0,125 ; 0,230] m. rapport_distances signale l’indice 1 pour l’absence et l’indice 2 pour le dépassement. Leur classement permet de retrouver les lignes brutes sans inventer des mesures.',
   quiz:['Quand déclarer explicitement l’unité en entrée ?', ['Avant d’implémenter et de tester la fonction','Seulement dans le commentaire final','Jamais si la variable est numérique'],0,'Le même nombre peut décrire des grandeurs différentes selon l’unité.'],
   seminar:'Propose deux tests pour une suite de mesures qui contient des valeurs invalides au milieu.',
-  seminarAnswer:'Un test vérifie les cas limite 0 et 4000 mm en présence d’une valeur périmée ou manquante. Un autre vérifie que l’ordre des mesures valides et les motifs de rejet sont conservés.',
+  seminarAnswer:'Un test vérifie les cas limite 0 et 4000 mm en présence d’une valeur non finie ou manquante. Un autre vérifie que l’ordre des mesures valides et les motifs de rejet sont conservés.',
   glossary:[['Dictionnaire','Association de clés à des valeurs.'],['Contrat d’entrée','Conditions qui définissent ce que la fonction accepte et la manière dont elle traite les écarts.']],
   sources:['pythonCollections','testing'],
-  practice:[["TD 1 · Filtrage","Prédire distances_en_metres pour 0, 4000, 4001, True et NaN. Indice : vérifier type, finitude et bornes.","[0.0, 4.0]. True est exclu par le test de type exact, NaN par isfinite. Compétence : validation."],["TD 2 · Tri stable","Trier (30,4),(10,8),(30,5) par temps. Indice : sorted conserve l’ordre des clés égales.","(10,8),(30,4),(30,5). Le doublon temporel interdit un quotient de différences entre les deux dernières lignes. Compétence : intégrité des données."],["TD 3 · Tests de non-mutation","Écrire un test vérifiant que le filtrage ne modifie pas une liste de dictionnaires. Indice : deepcopy avant appel.","import copy ; avant=copy.deepcopy(records) ; distances_en_metres(records) ; assert records==avant. Utiliser des données finies pour ce test d’égalité. Compétence : test de contrat."],["TD 4 · Projet — journal des rejets","Pour 100, −1, valeur absente et 4001 mm, proposer une sortie diagnostique. Indice : conserver index et motif.","Une mesure valide 0,1 m ; rejets aux indices 1 (négatif), 2 (absent), 3 (hors domaine). Conserver le journal brut. Ne pas remplacer les rejets par zéro. Compétence : traçabilité."],['Changer le domaine','Comment passer de 4000 mm à une borne configurable sans changer les tests de base ?', 'Ajouter un argument explicite maximum_mm avec valeur par défaut. Conserver les tests historiques, puis tester une valeur à et au-dessus de la nouvelle limite.']],
+  practice:[["TD 1 · Filtrage","Prédire distances_en_metres pour 0, 4000, 4001, True et NaN. Indice : vérifier type, finitude et bornes.","[0.0, 4.0]. True est exclu par le test de type exact, NaN par isfinite. Compétence : validation."],["TD 2 · Tri stable","Trier (30,4),(10,8),(30,5) par temps. Indice : sorted conserve l’ordre des clés égales.","(10,8),(30,4),(30,5). Le doublon temporel interdit un quotient de différences entre les deux dernières lignes. Compétence : intégrité des données."],["TD 3 · Tests de non-mutation","Écrire un test vérifiant que le filtrage ne modifie pas une liste de dictionnaires. Indice : deepcopy avant appel.","import copy ; avant=copy.deepcopy(records) ; distances_en_metres(records) ; assert records==avant. Utiliser des données finies pour ce test d’égalité. Compétence : test de contrat."],["TD 4 · Projet — journal des rejets","Pour 100, −1, valeur absente et 4001 mm, proposer une sortie diagnostique. Indice : conserver index et motif.","Une mesure valide 0,1 m ; rejets aux indices 1 (hors domaine : négatif), 2 (absent), 3 (hors domaine : trop grand). Conserver le journal brut. Ne pas remplacer les rejets par zéro. Compétence : traçabilité."],['Changer le domaine','Comment passer de 4000 mm à une borne configurable sans changer les tests de base ?', 'Ajouter un argument explicite maximum_mm avec valeur par défaut à rapport_distances, puis le transmettre via distances_en_metres. Conserver les tests historiques, puis tester une valeur à et au-dessus de la nouvelle limite.']],
   recall:['Pourquoi séparer filtrage et calcul de moyenne ?', 'Le filtrage isole les entrées valides et ses rejets sont auditables. La moyenne peut ensuite gérer explicitement le cas sans valeurs.']
 }));
 

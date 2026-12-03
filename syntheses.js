@@ -1,5 +1,12 @@
 const writtenProjects = [
   {
+    id:'informatique-python-examen',
+    title:'Informatique · Dossier pratique Python (90 min)',
+    question:'Un journal synthétique contient l’en-tête capteur,distance_mm puis les cinq enregistrements A,4000 ; A,0 ; B, ; C,nan ; C,4001. Rédige le contrat, écris un programme qui lit les enregistrements et renvoie la liste des mesures en mètres ainsi que les rejets numérotés. Explique comment tester automatiquement 4000 mm, zéro, absence et NaN. Compare une recherche ponctuelle dans le journal et cent recherches récurrentes par capteur. Le navigateur conserve ta copie mais n’exécute pas ton code : utilise Python 3 local si disponible ou trace les exemples à la main.',
+    rubric:['Contrat (colonnes, unités, bornes et motifs) · 4 points','Décomposition, conversion et rapport des rejets · 8 points','Tests indépendants, limites et absence distincte de zéro · 5 points','Comparaison et limites de coût · 3 points'],
+    correction:'1. Lire avec DictReader, vérifier l’en-tête, numéroter les enregistrements et conserver le fichier brut. 2. Séparer lecture, validation et présentation. Les lignes 1 et 2 donnent (A, 4 m) et (A, 0 m) ; rejeter 3 (absente), 4 (non finie), 5 (hors borne). Le total des valides et des rejets vaut cinq. 3. Écrire un oracle indépendant par cas et un test de bout en bout avec ces cinq lignes. Vérifier que le test à 4000 échoue si la borne devient stricte. 4. Une recherche peut parcourir n lignes ; cent recherches peuvent parcourir jusqu’à 100n lignes. Un index de listes de positions parcourt le journal une fois, économise des recherches récurrentes selon le modèle de hachage et utilise de la mémoire. Il ne garantit pas un temps réel fixe. Relire le TD CSV si le zéro a été perdu, les tests de contrat si la borne n’est pas couverte.'
+  },
+  {
     id:'logique-cycle2-examen',
     title:'Logique · Cycle II · Prouver et réfuter (90 minutes)',
     question:'A (20 min) : traduire « P seulement si Q » et donner une valuation qui distingue la formule de sa réciproque. B (25 min) : dériver P → R à partir de P → Q et Q → R en justifiant la fermeture de la sous-preuve. C (25 min) : dans un modèle à deux personnes, séparer ∀x∃y R(x,y) et ∃y∀x R(x,y). D (20 min) : expliquer le paradoxe de Russell, puis montrer que Rₐ = {x ∈ A : x ∉ x} n’appartient pas à A. Conserve une première copie et une version révisée.',
@@ -156,9 +163,9 @@ function showWrittenProjects() {
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
       <details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
     installSavedAnswer(input,'synthese:'+input.dataset.project);
@@ -187,7 +194,14 @@ function openLogicCycleExam(cycle){
   jumpToStudySection('project-logique-cycle'+cycle+'-examen');
 }
 
+function openInfoExam(){
+  showWrittenProjects();
+  jumpToStudySection('project-informatique-python-examen');
+}
+
 function noteTitle(key) {
+  const info=/^synthese:informatique-python-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
+  if(info)return 'Informatique · Dossier pratique Python'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[info[1]]||'');
   const logicTwo=/^synthese:logique-cycle2-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
   if(logicTwo)return 'Logique · Évaluation du cycle II'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[logicTwo[1]]||'');
   const phys=/^synthese:physique-(cycle[2-6]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
@@ -235,7 +249,7 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2)-examen-note-(initiale|revisee)$/.test(key);
+ const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2|informatique-python)-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();

@@ -23,7 +23,7 @@ assert.equal(evaluate("[...curriculumReferences.get('mecatronique')].every(ref=>
 assert.equal(evaluate('engineeringMissions.every(([, , , reference])=>curriculumLesson(reference))'),true);
 const holes=evaluate('allStudyCourses().flatMap(c=>c.lessons).filter(l=>l.glossary?.length&&l.assessmentGuide).filter(l=>editorialStatus(l)!=="Structure complète").map(l=>l.title).join(",")');
 assert.equal(holes,'');
-assert.equal(evaluate('Object.keys(engineeringLabs).length'),37);
+assert.equal(evaluate('Object.keys(engineeringLabs).length'),40);
 assert.equal(evaluate('Object.keys(engineeringTutor).length'),8);
 assert.equal(evaluate(`(()=>{
   const lesson=locateLesson('robotique','reperes-odometrie').lesson;
@@ -44,7 +44,7 @@ assert.equal(evaluate('engineeringExamItems.length'),5);
 assert.equal(evaluate('Object.values(engineeringExams).every(exam=>exam.items.length===5&&exam.items.every(item=>!item[4]||curriculumLesson(item[4])))'),true);
 assert.equal(evaluate('curricula.mecatronique.years[0].semesters.every(groups=>groups.length===7&&groups.every(group=>group[2].length))'),true);
 assert.equal(evaluate('curricula.mecatronique.years[0].workload.reduce((total,row)=>total+row.units.reduce((subtotal,h)=>subtotal+h,row.project),0)'),615);
-assert.equal(evaluate('new Set(curriculumYearReferences(curricula.mecatronique.years[0])).size'),61);
+assert.equal(evaluate('new Set(curriculumYearReferences(curricula.mecatronique.years[0])).size'),67);
 assert.equal(evaluate(`curricula.mecatronique.years[0].semesters.every((_,index)=>
   curriculumSemesterReferences(curricula.mecatronique.years[0],index).filter(ref=>ref.startsWith('robotique:')).length===6)`),true);
 assert.equal(evaluate(`Object.keys(engineeringRobotPrerequisites).every(id=>{

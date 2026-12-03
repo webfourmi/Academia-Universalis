@@ -25,7 +25,8 @@ const releaseBaselines=[
   ['b61ccc32d8d3b88e5d3e1150b556f20930d658c9','V0.62.6','academia-v0626'],
   ['e418402aabfb1d0d73e7812d32bb2d205b873e64','V0.62.7','academia-v0627'],
   ['9230ec1cff542087da626593bfe049721bd77b52','V0.62.8','academia-v0628'],
-  ['e1bb0d5b586b69ba673e80f2ef58c56bc2b83f08','V0.62.9','academia-v0629']
+  ['e1bb0d5b586b69ba673e80f2ef58c56bc2b83f08','V0.62.9','academia-v0629'],
+  ['f00e76080da3eb3c362d7eb7b0f21325ac1c052e','V0.62.10','academia-v06210']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -155,7 +156,7 @@ async function verifyUpgrade(base,version,oldCache){
     await navigation;
     assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.10/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v06210']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v06211']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -290,7 +291,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.10, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.11, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));
