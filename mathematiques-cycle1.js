@@ -267,8 +267,8 @@ function showMathFoundationLesson(content,lesson) {
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
 `;
   content.innerHTML=`
-    ${learningSection('objectifs','Objectifs, prérequis et parcours',`<p>${e(lesson.objective)}</p>
-      ${prerequisiteDetails(lesson)}<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>`,{open:true})}
+    ${learningSection('objectifs','Objectifs, prérequis et parcours',`<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
+      <p>${e(lesson.objective)}</p>${prerequisiteDetails(lesson)}`,{open:true})}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${learningSection('documents','Documents et sources',documents)}
     ${learningSection('exercices','Exercices d’application',proof+transferSection)}

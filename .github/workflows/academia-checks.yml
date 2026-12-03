@@ -12,6 +12,7 @@ jobs:
           node-version: '22'
       - run: node tests/smoke.cjs
       - run: node tests/learning-comfort.cjs
+      - run: node tests/backup-folder.cjs
       - run: node tests/adaptive.cjs
       - run: node tests/refonte-smoke.cjs
       - run: node tests/history-cycle.cjs
@@ -40,4 +41,7 @@ jobs:
           node tests/history-cycle-browser.cjs
           node tests/catalog-layout.cjs
           node tests/learning-comfort-browser.cjs
+          node tests/backup-folder-browser.cjs
+          node tests/restore-folder-browser.cjs
+          node tests/mobile-lesson-layout.cjs
           node tests/pwa-upgrade.cjs

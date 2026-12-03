@@ -695,8 +695,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     <button id="history-back">${key==='histoire'?'Retour au cycle d’histoire':'Retour au parcours'}</button>
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2>
     ${learningSection('objectifs','Objectifs, prérequis et parcours',
-      `<p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson)}
-      <section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>`,{open:true})}
+      `<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
+      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson)}`,{open:true})}
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button>
       ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':''}

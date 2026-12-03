@@ -22,14 +22,232 @@ function exportNotes() {
   downloadBackup({format:'academia-notes', version:2, notes:S.notes, noteDates:S.noteDates, readingTools:S.readingTools}, 'academia-notes-'+localStudyDate()+'.json');
 }
 
-function backup() {
-  const date=localStudyDate();
-  const {studySession,...data}=S;
-  if(studySession)data.studySession={...studySession,elapsed:sessionElapsed(studySession),started:null};
-  downloadBackup(data,'academia-sauvegarde-'+date+'.json');
-  try{localStorage.setItem('au-export-date',date);}catch{}
-  const status=v.querySelector('#last-export');
-  if(status)status.textContent='Dernier export lancé le '+date+'.';
+function canChooseBackupFolder() {
+  return typeof window.showDirectoryPicker==='function' && typeof indexedDB!=='undefined';
+}
+
+function backupFolderSetting(action='get', value, key='folder') {
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('academia-backup-settings',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('settings');
+    req.onerror=()=>reject(req.error);
+    req.onblocked=()=>reject(new Error('Réglages de sauvegarde indisponibles'));
+    req.onsuccess=()=>{
+      const db=req.result;
+      try{
+        const tx=db.transaction('settings',action==='get'?'readonly':'readwrite');
+        const store=tx.objectStore('settings');
+        const operation=action==='put'?store.put(value,key):store[action](key);
+        tx.oncomplete=()=>{db.close();resolve(operation.result);};
+        tx.onabort=()=>{db.close();reject(tx.error);};
+      }catch(error){db.close();reject(error);}
+    };
+  });
+}
+
+let backupFolderLoading;
+let backupActionInProgress=false;
+
+function readBackupFolder() {
+  if(!backupFolderLoading)backupFolderLoading=backupFolderSetting().catch(error=>{
+    backupFolderLoading=undefined;
+    throw error;
+  });
+  return backupFolderLoading;
+}
+
+function backupFolderMessage(message) {
+  const status=v.querySelector('#backup-folder-status');
+  if(status)status.textContent=message;
+}
+
+function showBackupFolderName(folder) {
+  backupFolderMessage(folder?'Dossier mémorisé : '+folder.name+'.':'Aucun dossier choisi. Tes sauvegardes seront téléchargées.');
+  const forget=v.querySelector('#backup-folder-forget');
+  if(forget)forget.hidden=!folder;
+}
+
+async function refreshBackupFolder() {
+  if(!canChooseBackupFolder()){
+    backupFolderMessage('Ce navigateur ne permet pas de mémoriser un dossier. Le téléchargement reste disponible.');
+    return;
+  }
+  try{
+    const pending=readBackupFolder();
+    const folder=await pending;
+    if(pending===backupFolderLoading&&!backupActionInProgress)showBackupFolderName(folder);
+  }catch{backupFolderMessage('Impossible de lire le dossier mémorisé. Tu peux toujours télécharger ta sauvegarde.');}
+}
+
+async function chooseBackupFolder() {
+  if(!canChooseBackupFolder()||backupActionInProgress)return;
+  backupActionInProgress=true;
+  try{
+    const folder=await window.showDirectoryPicker({id:'academia-backups',mode:'readwrite'});
+    await backupFolderSetting('put',folder);
+    backupFolderLoading=Promise.resolve(folder);
+    showBackupFolderName(folder);
+  }catch(error){
+    if(error?.name==='AbortError'){
+      try{showBackupFolderName(await readBackupFolder());}
+      catch{backupFolderMessage('Aucun changement apporté au dossier.');}
+    }else backupFolderMessage('Impossible de mémoriser ce dossier. Le téléchargement reste disponible.');
+  }finally{backupActionInProgress=false;}
+}
+
+async function forgetBackupFolder() {
+  if(!canChooseBackupFolder()||backupActionInProgress)return;
+  backupActionInProgress=true;
+  try{
+    await backupFolderSetting('delete');
+    backupFolderLoading=Promise.resolve(undefined);
+    showBackupFolderName();
+  }catch{backupFolderMessage('Impossible d’oublier ce dossier.');}
+  finally{backupActionInProgress=false;}
+}
+
+async function backup(asDownload=false) {
+  if(backupActionInProgress)return;
+  backupActionInProgress=true;
+  try{
+    const date=localStudyDate();
+    const {studySession,...data}=S;
+    if(studySession)data.studySession={...studySession,elapsed:sessionElapsed(studySession),started:null};
+    const folder=!asDownload&&canChooseBackupFolder()?await readBackupFolder():null;
+    let message='Dernier export lancé le '+date+'.';
+    if(folder){
+      const mode={mode:'readwrite'};
+      if(await folder.queryPermission(mode)!=='granted'&&await folder.requestPermission(mode)!=='granted'){
+        backupFolderMessage('Autorisation d’écriture refusée. Réessaie ou choisis « Télécharger sans utiliser ce dossier ».');
+        return;
+      }
+      const time=new Date().toISOString().slice(11,23).replace(/[:.]/g,'-');
+      const name='academia-sauvegarde-'+date+'-'+time+'-'+crypto.randomUUID().slice(0,8)+'.json';
+      const file=await folder.getFileHandle(name,{create:true});
+      const stream=await file.createWritable();
+      try{
+        await stream.write(JSON.stringify(data,null,2));
+        await stream.close();
+      }catch(error){
+        try{await stream.abort();}catch{}
+        throw error;
+      }
+      message='Sauvegarde enregistrée dans « '+folder.name+' » : '+name;
+    }else downloadBackup(data,'academia-sauvegarde-'+date+'.json');
+    try{localStorage.setItem('au-export-date',date);}catch{}
+    backupFolderMessage(message);
+    const status=v.querySelector('#last-export');
+    if(status)status.textContent=message;
+  }catch{
+    backupFolderMessage('Impossible d’enregistrer la sauvegarde dans ce dossier. Choisis un autre dossier ou télécharge le fichier.');
+  }finally{backupActionInProgress=false;}
+}
+
+let restoreFolderBusy=false;
+let restoreFolderFiles=new Map();
+
+function restoreFolderMessage(message) {
+  const status=v.querySelector('#restore-folder-status');
+  if(status)status.textContent=message;
+}
+
+function hideRestoreFolderFiles() {
+  restoreFolderFiles=new Map();
+  const panel=v.querySelector('#restore-folder-list');
+  if(panel)panel.hidden=true;
+}
+
+function showRestoreFolderName(folder) {
+  restoreFolderMessage(folder?'Dossier de chargement mémorisé : '+folder.name+'.':'Aucun dossier de chargement mémorisé.');
+  for(const id of ['#restore-folder-browse','#restore-folder-forget']){
+    const button=v.querySelector(id);
+    if(button)button.hidden=!folder;
+  }
+}
+
+async function refreshRestoreFolder() {
+  const status=v.querySelector('#restore-folder-status');
+  if(!status||restoreFolderBusy)return;
+  try{
+    const folder=await backupFolderSetting('get',undefined,'restoreFolder');
+    if(!restoreFolderBusy&&v.querySelector('#restore-folder-status')===status)showRestoreFolderName(folder);
+  }catch{if(v.querySelector('#restore-folder-status')===status)restoreFolderMessage('Impossible de lire le dossier mémorisé. Tu peux toujours utiliser « Importer » pour choisir un fichier.');}
+}
+
+async function chooseRestoreFolder() {
+  if(!canChooseBackupFolder()||restoreFolderBusy)return;
+  restoreFolderBusy=true;
+  try{
+    const folder=await window.showDirectoryPicker({id:'academia-restore',mode:'read'});
+    await backupFolderSetting('put',folder,'restoreFolder');
+    hideRestoreFolderFiles();
+    showRestoreFolderName(folder);
+  }catch(error){
+    if(error?.name!=='AbortError')restoreFolderMessage('Impossible de mémoriser ce dossier de chargement.');
+  }finally{restoreFolderBusy=false;}
+}
+
+async function forgetRestoreFolder() {
+  if(restoreFolderBusy)return;
+  restoreFolderBusy=true;
+  try{
+    await backupFolderSetting('delete',undefined,'restoreFolder');
+    hideRestoreFolderFiles();
+    showRestoreFolderName();
+  }catch{restoreFolderMessage('Impossible d’oublier ce dossier de chargement.');}
+  finally{restoreFolderBusy=false;}
+}
+
+async function browseRestoreFolder() {
+  if(restoreFolderBusy)return;
+  restoreFolderBusy=true;
+  hideRestoreFolderFiles();
+  const panel=v.querySelector('#restore-folder-list');
+  try{
+    const folder=await backupFolderSetting('get',undefined,'restoreFolder');
+    if(!folder){showRestoreFolderName();return;}
+    const permission={mode:'read'};
+    if(await folder.queryPermission(permission)!=='granted'&&await folder.requestPermission(permission)!=='granted'){
+      restoreFolderMessage('Autorisation de lecture refusée. Réessaie ou choisis un fichier avec « Importer ».');
+      return;
+    }
+    const files=new Map();
+    for await(const [name,handle] of folder.entries()){
+      if(handle.kind==='file'&&/\.json$/i.test(name))files.set(name,handle);
+    }
+    const select=v.querySelector('#restore-folder-files');
+    if(!select||!panel?.isConnected)return;
+    if(!files.size){
+      restoreFolderMessage('Aucun fichier JSON dans « '+folder.name+' ». Tu peux choisir un autre dossier ou utiliser « Importer ».');
+      return;
+    }
+    restoreFolderFiles=files;
+    select.replaceChildren(new Option('Choisir un fichier JSON',''),...[...files.keys()].sort((a,b)=>b.localeCompare(a,'fr')).map(name=>new Option(name,name)));
+    panel.hidden=false;
+    showRestoreFolderName(folder);
+    select.focus();
+  }catch{
+    restoreFolderMessage('Impossible d’ouvrir ce dossier. Choisis un autre dossier ou utilise « Importer ».');
+  }finally{restoreFolderBusy=false;}
+}
+
+async function restoreFromRememberedFolder() {
+  if(restoreFolderBusy)return;
+  const name=v.querySelector('#restore-folder-files')?.value;
+  const handle=restoreFolderFiles.get(name);
+  if(!handle){restoreFolderMessage('Sélectionne le fichier à importer.');return;}
+  restoreFolderBusy=true;
+  const status=v.querySelector('#restore-folder-status');
+  try{
+    const file=await handle.getFile();
+    if(status!==v.querySelector('#restore-folder-status'))return;
+    // Reuse the same validation, confirmation and previous-copy logic as the file input.
+    await restore({files:[file],value:''});
+  }catch{restoreFolderMessage('Impossible de lire le fichier. Rouvre le dossier ou utilise « Importer ».');}
+  finally{
+    restoreFolderBusy=false;
+    if(status!==v.querySelector('#restore-folder-status'))refreshRestoreFolder();
+  }
 }
 
 function safeBackupTree(value, depth = 0) {
@@ -203,6 +421,8 @@ function showNotebook() {
       <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
       <p class="note-text">${e(note)}</p><button type="button" data-edit-note="${index}">Modifier</button></article>`).join('')}</div>
     </div></section>${backupControls()}`;
+  refreshBackupFolder();
+  refreshRestoreFolder();
   appendPassageNotebook();
   unifyNotebookTimeline();
   for(const card of v.querySelectorAll('.note-entry')){
@@ -318,6 +538,18 @@ function backupControls() {
   return `<details id="notes-backup-panel" class="card"><summary>Sauvegarder mes notes</summary><p><button onclick="exportNotes()">Exporter mes notes</button></p>
     <label>Importer des notes <input type="file" accept=".json,application/json" onchange="importNotes(this)"></label>
   </details>
+  <p id="backup-folder-status" role="status"></p>
+  ${canChooseBackupFolder()?`<p><button id="backup-folder-choose" type="button" onclick="chooseBackupFolder()">Choisir ou changer le dossier de sauvegarde</button>
+    <button id="backup-folder-forget" type="button" onclick="forgetBackupFolder()" hidden>Oublier ce dossier</button>
+    <button id="backup-folder-export" type="button" onclick="backup(true)">Télécharger sans utiliser ce dossier</button></p>`:''}
+  ${canChooseBackupFolder()?`<section class="card" aria-label="Dossier de chargement">
+    <p id="restore-folder-status" role="status"></p>
+    <p><button id="restore-folder-choose" type="button" onclick="chooseRestoreFolder()">Choisir ou changer le dossier de chargement</button>
+    <button id="restore-folder-forget" type="button" onclick="forgetRestoreFolder()" hidden>Oublier le dossier de chargement</button>
+    <button id="restore-folder-browse" type="button" onclick="browseRestoreFolder()" hidden>Ouvrir mon dossier de chargement</button></p>
+    <p id="restore-folder-list" hidden><label>Fichier à importer <select id="restore-folder-files"></select></label>
+    <button id="restore-folder-load" type="button" onclick="restoreFromRememberedFolder()">Importer le fichier choisi</button></p>
+  </section>`:''}
   <p id="notes-import-status" role="status"></p>
   <p><button type="button" onclick="recoverPreviousBackup()">Récupérer la sauvegarde précédente</button></p><p><button onclick="backup()">Exporter ma sauvegarde</button> <label>Importer <input type="file" accept=".json,application/json" onchange="restore(this)"></label></p>`;
 }
@@ -328,6 +560,8 @@ function showBackup() {
     <p>Pour changer d’appareil, exporte le fichier complet puis importe-le sur l’autre appareil.</p>
     <p>La sauvegarde complète contient tes notes, ta progression et tes évaluations. Tu peux aussi exporter uniquement tes notes.</p>
     ${backupControls()}`;
+  refreshBackupFolder();
+  refreshRestoreFolder();
 }
 
 function notebookPassages(){
