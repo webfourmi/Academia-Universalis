@@ -303,7 +303,7 @@ function historySectionLinks(lesson, indices, label) {
 function historySeminarFeedback(lesson, guidance) {
   if (!guidance) return '';
   return `${historySectionLinks(lesson, guidance.seminar, 'Passages pour préparer le séminaire.')}
-    <details><summary>Barème et pistes de réponse</summary>
+    <details id="seminar-course-guide"><summary>Barème et pistes de réponse</summary>
       <h4>Barème sur 20</h4><ul>${guidance.rubric.map(criterion=>`<li>${e(criterion)}</li>`).join('')}</ul>
       <p>${e(guidance.answer)}</p>
     </details>`;
@@ -325,10 +325,10 @@ function updateSeminarWordCount(field) {
   field.nextElementSibling.textContent = `${count} ${count > 1 ? 'mots' : 'mot'}`;
 }
 
-function seminarGradeDelta(grades){
+function seminarGradeDelta(grades,max=20){
  if(!Number.isFinite(grades?.first)||!Number.isFinite(grades?.revised))return 'La comparaison sera disponible après les deux évaluations.';
  const delta=grades.revised-grades.first;
- return 'Écart après révision : '+(delta>0?'+':'')+Number(delta.toFixed(2)).toLocaleString('fr-FR')+' points sur 20.';
+ return 'Écart après révision : '+(delta>0?'+':'')+Number(delta.toFixed(2)).toLocaleString('fr-FR')+' points sur '+max+'.';
 }
 
 function seminarGradeForm(key, max, label = 'du séminaire') {
@@ -337,7 +337,7 @@ function seminarGradeForm(key, max, label = 'du séminaire') {
     <fieldset><legend>Notes ${label} sur ${max}</legend>
       <label>Premier rendu <input type="number" name="first" min="0" max="${max}" step="any" value="${e(grades?.first)}"></label>
       <label>Après correction et révision <input type="number" name="revised" min="0" max="${max}" step="any" value="${e(grades?.revised)}"></label>
-      <p data-grade-delta aria-live="polite">${seminarGradeDelta(grades)}</p>
+      <p data-grade-delta aria-live="polite">${seminarGradeDelta(grades,max)}</p>
       <button type="submit">Enregistrer les notes</button>
       <p role="status"></p>
     </fieldset>
@@ -374,20 +374,65 @@ function bindSeminarGrades(view) {
       seminarGrades[key]=merged;
       if(auditSave({seminarGrades})){
         for(const stage of ['first','revised'])form.elements[stage].value=merged[stage]??'';
-        form.querySelector('[data-grade-delta]').textContent=seminarGradeDelta(merged);
+        form.querySelector('[data-grade-delta]').textContent=seminarGradeDelta(merged,max);
         status.textContent='Notes enregistrées. Une case vide ne supprime pas une note existante.';
       }else status.textContent='Enregistrement impossible.';
     };
   });
 }
 
-function seminarAnswer(id, key) {
+function seminarQuestionText(markup) {
+  const template=document.createElement('template');
+  template.innerHTML=markup;
+  return template.content.textContent.trim();
+}
+function seminarNextSteps(id, {question, correction, max=20}) {
+  return `<section class="card seminar-next-steps" data-seminar-guide="${e(id)}" data-question="${e(question)}" data-correction="${e(correction||'')}" data-max="${max}">
+    <h4>Que faire après ta réponse ?</h4>
+    <p>Ton brouillon est sauvegardé pendant la saisie. Academia ne note pas ta réponse automatiquement.</p>
+    <ol>
+      <li><strong>Garde ton premier rendu.</strong> Choisis « Premier rendu », puis « Archiver cette version » avant de retoucher ton texte.</li>
+      <li><strong>Relis ton travail.</strong> ${correction?'Le corrigé du cours est une réponse indicative, pas un commentaire sur ta copie.':'Ce séminaire ne propose pas de corrigé intégré. Appuie-toi sur les notions du cours pour te relire.'} Pour un retour personnalisé, prépare une demande, puis copie-la dans ChatGPT ou donne-la à une personne qui te relit. Rien n’est envoyé automatiquement.</li>
+      <li><strong>Révise et archive à nouveau.</strong> Modifie ta réponse, choisis « Après révision » et archive-la séparément. Si tu as une note, reporte-la dans la case correspondante. Tu peux garder un commentaire reçu ou tes propres remarques, mais ce n’est pas obligatoire.</li>
+    </ol>
+    ${correction?`<button type="button" data-seminar-correction aria-controls="${e(correction)}">Voir le corrigé du cours</button>`:''}
+    <button type="button" data-seminar-tutor disabled>Préparer une demande de correction</button>
+    <p>Le bouton s’active dès que tu as écrit une réponse.</p>
+  </section>`;
+}
+function bindSeminarGuides(view) {
+  view.querySelectorAll('[data-seminar-guide]').forEach(guide=>{
+    const field=document.getElementById(guide.dataset.seminarGuide);
+    const correction=document.getElementById(guide.dataset.correction);
+    const tutor=view.querySelector('[data-lesson-tutor]');
+    const request=guide.querySelector('[data-seminar-tutor]');
+    const update=()=>{request.disabled=!field.value.trim();};
+    field.addEventListener('input',update);
+    update();
+    const compare=guide.querySelector('[data-seminar-correction]');
+    if(compare&&correction)compare.onclick=()=>{
+      correction.open=true;
+      const heading=correction.querySelector('summary');
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+    };
+    request.onclick=()=>{
+      if(!field.value.trim())return;
+      const rubric=correction?.querySelector('[data-seminar-rubric]')||correction?.querySelector('ul,ol')||correction;
+      const items=rubric?.matches('ul,ol')?[...rubric.children].map(item=>'- '+item.textContent.trim()).join('\n'):rubric?.textContent.trim();
+      tutor.prepareSeminarReview({question:guide.dataset.question,text:field.value,max:Number(guide.dataset.max),rubric:items});
+      jumpToStudySection('lesson-tutor');
+    };
+  });
+}
+function seminarAnswer(id, key, options) {
   return `<div class="seminar-answer" data-seminar-key="${e(key)}">
     <label for="${id}">Ma réponse au séminaire</label>
     <textarea id="${id}" rows="7" maxlength="12000" aria-describedby="${id}-count"></textarea>
     <p id="${id}-count"></p>
+    ${seminarNextSteps(id,options)}
     <label>Étape du rendu <select data-archive-stage><option value="first">Premier rendu</option><option value="revised">Après révision</option></select></label>
-    <label>Correction ou commentaire reçu <textarea data-archive-feedback rows="3" maxlength="12000"></textarea></label>
+    <label>Retour reçu ou mes remarques (facultatif) <textarea data-archive-feedback rows="3" maxlength="12000"></textarea></label>
     <button type="button" data-archive-submit>Archiver cette version</button>
     <div data-archive-list></div>
     <p role="status"></p>
@@ -671,7 +716,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
-      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
+      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary><p data-seminar-rubric>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
 
     <div data-engineering-practice></div>`;
   const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
@@ -682,9 +727,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <p>Les dossiers intégrés permettent de préparer ce travail. La lecture guidée approfondit leur analyse.</p>
         ${seminar.method.map(paragraph => `<p>${cite(paragraph)}</p>`).join('')}
         <p><a href="${e(historyReferenceUrl(lesson.sources[seminar.source][3]))}" target="_blank" rel="noopener">Lecture guidée · ${lesson.sources[seminar.source][1]}</a></p>
-        <h3>Travail écrit</h3><p>${seminar.task}</p>${seminarAnswer("advanced-seminar-answer", noteKey+":seminaire-approfondi")}
-        <h3>Barème sur 20</h3><ul>${seminar.rubric.map(criterion => `<li>${criterion}</li>`).join('')}</ul>
-        <details><summary>Consulter le corrigé ou le plan indicatif</summary><p>${seminar.answer}</p></details>
+        <h3>Travail écrit</h3><p>${seminar.task}</p>${seminarAnswer("advanced-seminar-answer", noteKey+":seminaire-approfondi",{question:seminarQuestionText(seminar.task),correction:"advanced-seminar-correction"})}
+        <details id="advanced-seminar-correction"><summary>Corrigé indicatif et barème sur 20</summary><ul>${seminar.rubric.map(criterion => `<li>${criterion}</li>`).join('')}</ul><p>${seminar.answer}</p></details>
       </details>
 ` : ''}
     <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
@@ -772,6 +816,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   }
   if(exercise&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
   v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,lesson));
+  bindSeminarGuides(v);
   installReadingTools(course,lesson);
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
     const resume=document.createElement('button');

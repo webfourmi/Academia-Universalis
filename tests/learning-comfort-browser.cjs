@@ -321,6 +321,7 @@ async function restartQuizRecipe(){
       await editorRecipe(desktopPage,desktop);
     }finally{await desktop.close();}
   }finally{await browser.close();}
+  await require('./seminar-flow-browser.cjs')();
   await restartQuizRecipe();
   console.log('Saisie scientifique sur ordinateur et reprise d’un quiz hors ligne après arrêt du navigateur.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
