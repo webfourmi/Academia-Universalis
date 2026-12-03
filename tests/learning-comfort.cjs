@@ -21,3 +21,9 @@ assert.equal(run('validQuizAttempts(JSON.parse(JSON.stringify(S.quizAttempts)))'
 assert.equal(run('validQuizAttempts({x:{bad:{items:[],attempts:[]}}})'),false);
 assert.equal(run('S.quizEvidence.test.success[0]'),'2026-12-02');
 console.log('Quiz : versions, intégrité de sauvegarde et absence de migration fictive.');
+
+vm.runInContext(fs.readFileSync('learning-paths.js','utf8'),context);
+assert.equal(run('validLessonPaths(undefined)'),true);
+assert.equal(run('validLessonPaths({uruk:{level:0,selected:2,declared:{lecture:true}}})'),true);
+assert.equal(run('validLessonPaths({uruk:{level:3}})'),false);
+assert.equal(run('validLessonPaths({uruk:{declared:{lecture:"true"}}})'),false);

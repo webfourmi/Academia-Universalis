@@ -81,6 +81,7 @@ function noteTitle(key) {
     const directedWork=historyDirectedWork(target.course,target.lesson);
     if (directedWork && key.includes(':td:0')) return 'TD · '+directedWork.title+(key.endsWith(':revision')?' · Seconde production':'');
     if (target.course.key==='histoire' && key.endsWith(':entrainement')) return 'Entraînement · '+target.lesson.title;
+    if (key.endsWith(':recherche')) return 'Recherche · '+target.lesson.title;
     if (key.endsWith(':seminaire-approfondi')) return 'Séminaire approfondi · '+target.lesson.title;
     if (key.endsWith(':seminaire')) return 'Séminaire · '+target.lesson.title;
     return target.lesson.title;
@@ -104,7 +105,7 @@ function installSavedAnswer(input,key){
  const isExamGrade=/^synthese:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
- try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
+ try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
  };
  render();
 }

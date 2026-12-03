@@ -14,12 +14,11 @@ function showCivilisations() {
 }
 
 function lessonStatus(courseKey, lesson) {
-  const key = lessonProgressKey(courseKey, lesson.id);
-  if (!S.history?.[key]) return '';
-  // Increment a lesson’s revision when its teaching content changes. Legacy completions use revision 1.
-  const updated = (lesson.revision ?? 1) > (S.lessonRevisions?.[key] ?? 1);
-  const label = updated ? 'Mise à jour depuis la validation' : 'Leçon validée';
-  return `<span class="lesson-status ${updated?'lesson-updated':''}" title="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${updated?'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z':'M5 12l4 4L19 6'}"/></svg><span class="lesson-status-label">${label}</span></span>`;
+  const key=lessonProgressKey(courseKey,lesson.id);
+  if(!S.history?.[key])return '';
+  const attained=pathBadge(key,true);
+  const updated=(lesson.revision??1)>(S.lessonRevisions?.[key]??1);
+  return attained+(updated?'<span class="lesson-status lesson-updated" title="Mise à jour depuis la validation">✦ <span class="lesson-status-label">À réviser</span></span>':'');
 }
 
 const courseIntroductions = {
@@ -424,6 +423,7 @@ function bindSeminarAnswers(view) {
       try {
         localStorage.au = JSON.stringify(next);
         S = next;
+        syncLessonPath();
         status.textContent = 'Brouillon enregistré.';
       } catch {
         status.textContent = 'Enregistrement impossible.';
@@ -593,7 +593,6 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const assessmentGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
   const candidate = key === 'histoire' ? historySeminars[lesson.id] : undefined;
   const seminar = candidate && lesson.sources?.[candidate.source] ? candidate : undefined;
-  const [level, duration, guidance] = studyLevels[studyLevel()];
   let citationIndex = 0;
   const cite = text => text.replace(/\[(\d+(?:, *\d+)*)\]/g, (match, numbers) => {
     const refs = numbers.split(',').map(Number);
@@ -613,17 +612,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
     <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
+    <section class="card learning-path" data-learning-path aria-label="Parcours de validation"></section>
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button><button type="button" data-jump="lesson-exercise">Exercice</button><button type="button" data-jump="history-quiz">Quiz</button><button type="button" data-jump="history-notes">Notes</button><button type="button" data-jump="lesson-tutor">Tuteur</button>
       ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
     </nav>
     <article class="card lesson" id="lesson-reading" tabindex="-1">
       <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>
-      <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
       ${prerequisiteDetails(lesson)}
       ${overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
-      ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
@@ -663,12 +661,11 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}</details>
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
-      ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
+      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
       <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
       ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
       <label for="history-notes">Mes notes</label>
       <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
-      <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
     </article>
     ${seminar ? `<article class="card lesson">
       <details>
@@ -798,18 +795,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     key:lessonQuizKey(key,lesson.id,'application'),items:[lesson.practiceQuiz],names:['practice-answer']
   });
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
-  v.querySelector('#history-done').onchange = event => {
-    S.history ??= {};
-    const progressKey = lessonProgressKey(key, lesson.id);
-    S.history[progressKey] = event.target.checked;
-    if (event.target.checked) {
-      S.lessonRevisions ??= {};
-      S.lessonRevisions[progressKey] = lesson.revision ?? 1;
-    } else if (S.lessonRevisions) {
-      delete S.lessonRevisions[progressKey];
-    }
-    save();
-  };
+  bindPathResearch(v,noteKey);
+  bindLessonPath(v,course,lesson);
 }
 
 function guidedJourney() {

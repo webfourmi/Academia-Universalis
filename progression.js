@@ -50,6 +50,7 @@ function showProgress() {
     course,lesson,index,
     review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]
   }))).filter(item=>item.review);
+  const acquisitions=[...studyItems(),...curriculumMathItems()].filter(studyItemComplete);
   const due = studied.filter(item=>reviewDue(item.review));
   const correct = studied.filter(item=>item.review.correct).length;
   const options = assessmentOptions();
@@ -62,6 +63,9 @@ function showProgress() {
   const completed=catalog.reduce((sum,course)=>sum+course.lessons.filter(lesson=>S.history?.[lessonProgressKey(course.key,lesson.id)]).length,0);
   v.innerHTML=`<h2>Progression et évaluations</h2>
     <div class="au-progress-summary"><article class="card"><h3>Leçons du catalogue</h3><strong>${completed} / ${total}</strong></article><article class="card"><h3>Révisions à échéance</h3><strong>${due.length}</strong></article><article class="card"><h3>Évolution des séminaires</h3><strong>${gain===null?'Non évaluée':(gain>0?'+':'')+format.format(Math.round(gain*100)/100)+' / 20'}</strong><p>${paired.length} séminaire(s) avec deux notes · écart moyen normalisé sur 20</p></article></div>
+    <details class="card"><summary>Parcours acquis · ${acquisitions.length} leçons</summary>
+      ${acquisitions.length?`<ul>${acquisitions.map(item=>`<li><button type="button" class="title-action" data-path-lesson="${e(item.key)}">${e(item.lesson.title)}</button>
+        ${pathBadge(item.key,true)}</li>`).join('')}</ul>`:'<p>Les validations de leçon apparaîtront ici.</p>'}</details>
     ${curriculumProgressCards()}
     ${curriculumMode()!=='libre'||S.engineeringProjects||hasEngineeringExamGrades()?engineeringProjectSummary()+engineeringExamSummary():''}
     <p>Retrouve tes leçons terminées, tes scores et les révisions en attente.</p>
@@ -90,6 +94,10 @@ function showProgress() {
     <section class="card"><h3><button class="title-action" type="button" onclick="showMath()">Mathématiques</button></h3><p>${mathProgress()}</p></section>
     <h3>Leçons terminées</h3><div class="grid">${yearCards}</div>
     ${assessmentSection(options)}`;
+  v.querySelectorAll('[data-path-lesson]').forEach(button=>button.onclick=()=>{
+    const item=acquisitions.find(item=>item.key===button.dataset.pathLesson);
+    if(item)openStudyItem(item);
+  });
   v.querySelector('#jump-to-assessment').onclick=()=>{
     const heading=v.querySelector('#assessment-title');
     heading.focus({preventScroll:true});

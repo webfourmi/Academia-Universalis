@@ -1,3 +1,4 @@
+const {validateEssential}=require('./helpers/lesson-path.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
@@ -93,6 +94,56 @@ async function tutorRecipe(page){
   assert.match(await page.locator('[data-lesson-tutor] textarea').inputValue(),/grandeur|unités/);
 }
 
+async function pathRecipe(page){
+  await page.evaluate(()=>spaceLesson('histoire','nubie-kerma','lesson-reading'));
+  const panel=page.locator('[data-learning-path]');
+  assert.equal(await panel.locator('[data-path-award]').count(),0);
+  await validateEssential(page);
+  assert.match(await panel.textContent(),/Parcours essentiel validé/);
+  const selector=panel.locator('select');
+  await selector.selectOption('1');
+  assert.equal(await panel.locator('[data-path-award]').count(),0);
+  await panel.locator('[data-path-anchor="lesson-exercise"]').click();
+  const exercise=page.locator('.written-exercise');
+  await exercise.locator('textarea').fill('Comparer les dépôts et leurs phases.');
+  await exercise.locator('#save-exercise').click();
+  assert.equal(await panel.locator('[data-path-award]').count(),0);
+  await exercise.locator('summary').click();
+  for(const criterion of await exercise.locator('select').all())await criterion.selectOption('2');
+  await exercise.locator('#save-exercise-review').click();
+  const td=page.locator('[data-history-copy="histoire:nubie-kerma:td:0"]');
+  await td.fill('Compter les fosses contemporaines.');
+  await td.locator('..').getByRole('button',{name:'Enregistrer',exact:true}).click();
+  assert.equal(await panel.locator('[data-path-award]').count(),0);
+  const grades=page.locator('[data-seminar-grades="histoire:nubie-kerma:td:0"]');
+  await grades.locator('[name=first]').fill('0');
+  await grades.getByRole('button',{name:'Enregistrer les notes'}).click();
+  assert.match(await panel.textContent(),/Note saisie · 0/);
+  await page.locator('#seminar-answer').fill('Comparer des preuves à la même échelle.');
+  await panel.locator('[data-path-declare="seminaire"]').check();
+  await panel.locator('[data-path-award]').click();
+  assert.match(await panel.textContent(),/Parcours universitaire validé/);
+  await selector.selectOption('2');
+  await panel.locator('[data-path-anchor="lesson-history-seminar"]').first().click();
+  await panel.locator('[data-path-declare="sources"]').check();
+  await page.locator('#advanced-seminar-answer').fill('Une preuve réfutable à partir des réserves.');
+  await panel.locator('[data-path-declare="avance"]').check();
+  await panel.locator('[data-path-award]').click();
+  assert.match(await panel.textContent(),/Parcours recherche validé/);
+  await selector.selectOption('0');
+  await page.evaluate(()=>showCivilisations());
+  assert.equal(await page.getByText('Parcours recherche validé',{exact:true}).count(),1);
+  await page.evaluate(()=>go(13));
+  await page.getByText(/Parcours acquis/).click();
+  assert.equal(await page.getByText('Parcours recherche validé',{exact:true}).count(),1);
+  await page.evaluate(()=>{
+    auditSave({history:{...S.history,ameriques:true}});
+    spaceLesson('histoire','ameriques','lesson-reading');
+  });
+  assert.match(await panel.textContent(),/Validation historique/);
+  assert.equal(await page.evaluate(()=>S.lessonPaths.ameriques?.level),undefined);
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
@@ -101,6 +152,8 @@ async function tutorRecipe(page){
     page.on('dialog',dialog=>dialog.accept());
     await quizRecipe(page,context);
     await tutorRecipe(page);
+    await pathRecipe(page);
+    console.log("Parcours : validation cumulative et héritage sans niveau inventé.");
     console.log('Tutorat : panneau unique, huit rôles et consignes de mécatronique préservées.');
     console.log('Quiz principaux, complémentaires et mathématiques : navigation, restauration, version, reprise hors ligne.');
   }finally{await browser.close();}

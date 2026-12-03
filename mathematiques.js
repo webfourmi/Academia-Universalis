@@ -178,14 +178,7 @@ function showMathLab(content) {
 }
 
 function storeMathRecord(field,key,value) {
-  const record = {...S[field],[key]:value};
-  try {
-    localStorage.au=JSON.stringify({...S,[field]:record});
-    S[field]=record;
-    return true;
-  } catch {
-    return false;
-  }
+  return auditSave({[field]:{...S[field],[key]:value}});
 }
 
 function showMathExercises(content,group) {

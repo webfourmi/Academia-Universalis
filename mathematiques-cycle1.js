@@ -130,8 +130,9 @@ function showMathFoundationIndex(content) {
   const lessons=mathFoundationLessons.map(({id,title,revision})=>{
     const review=S.reviews?.['math-'+id+'-rappel'];
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
-    const updated=S.done['math-'+id]&&(revision??1)>(S.lessonRevisions?.['math-'+id]??1);
-    const status=updated?' <small class="lesson-updated">NEW</small>':S.done['math-'+id]?' ✓':'';
+    const key='math-'+id;
+    const updated=(S.lessonPaths?.[key]?.level!==undefined||S.done[key])&&(revision??1)>(S.lessonRevisions?.[key]??1);
+    const status=pathBadge(key,S.done[key])+(updated?' <small class="lesson-updated">À réviser</small>':'');
     return `<li><button type="button" class="title-action" data-math-open="${id}">${curriculumBadge("math",id)}${title}${status}</button>${reminder}</li>`;
   }).join('');
   content.innerHTML = `<article class="card"><h3>Explorer les mathématiques</h3>
@@ -225,11 +226,11 @@ function showMathFoundationLesson(content,lesson) {
   const quiz=model ? mathModelQuiz : guide.quiz;
   const cards=mathFoundationCards(lesson);
   const initial=S.notes[key+'-tentative'] || '';
-  content.innerHTML=`<article class="card">
+  content.innerHTML=`<section class="card learning-path" data-learning-path aria-label="Parcours de validation"></section><article class="card">
     ${prerequisiteDetails(lesson)}
     <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
-    <h3>Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
+    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
     ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
       <p>${e(lesson.engineeringExtension[1])}</p><p><a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
@@ -260,6 +261,8 @@ function showMathFoundationLesson(content,lesson) {
         <button type="button" data-math-recall="no">À revoir</button></details>
         <p data-math-review-status role="status">${review?'Prochain rappel le '+e(reviewDate(review)):'Carte à découvrir'}</p></section>`;
     }).join('')}
+    ${model||guide.research?`<details data-path-research><summary id="lesson-research">Travail de recherche</summary>
+      <p data-research-prompt></p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label></details>`:''}
     <details><summary>Bilan éditorial</summary><p>Contrôle interne des raisonnements, des renvois et de la couverture des objectifs. Les lectures externes sont facultatives. ${model?'La proposition d’Euclide est citée par lien et reformulée dans le cours.':'Les tableaux et les cas calculés sont des supports pédagogiques originaux. Les lectures mathématiques sont citées par lien.'} Relecture indépendante à organiser.</p></details>
   </article>`;
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));
@@ -275,6 +278,8 @@ function showMathFoundationLesson(content,lesson) {
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
+  bindPathResearch(content,key,model?'Comparez la proposition d’Euclide et les conditions du cours. Expliquez dans quels cas la construction de C demande une justification supplémentaire.':guide.research);
+  bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
   const seminarField=content.querySelector('#math-seminar');
   const archive=document.createElement('section');
   archive.className='card';
@@ -406,7 +411,7 @@ function mathModelCourse() {
 }
 
 function mathModelQuizMarkup(quiz) {
-  return `<section><h3>Quiz de compréhension</h3><form data-math-model-quiz>
+  return `<section><h3>Quiz de compréhension</h3><form data-math-model-quiz id="math-main-quiz" tabindex="-1">
   ${quiz.map(([objective,section,question,options],i)=>`<fieldset style="min-inline-size:0"><legend>${i+1}. ${question}</legend>
     <p>Objectif ${objective+1} · <a href="#math-section-${section}" data-math-jump>Section ${section}</a></p>
     ${options.map((option,j)=>`<p><label><input required type="radio" name="item${i}" value="${j}"> ${option}</label></p>`).join('')}

@@ -1,3 +1,4 @@
+const {validateEssential}=require('./helpers/lesson-path.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
@@ -466,7 +467,7 @@ async function verifyHistory(browser, viewport) {
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-1');
-  await page.locator('#history-done').check();
+  await validateEssential(page);
   await page.locator('.written-exercise textarea').fill('Comparaison de deux passages et du commandement provincial.');
   await page.locator('#save-exercise').click();
 
@@ -475,7 +476,7 @@ async function verifyHistory(browser, viewport) {
   await page.reload();
   await page.evaluate(()=>showLesson(antiquite,3));
   await page.locator('.lesson-plan').waitFor();
-  assert.equal(await page.locator('#history-done').isChecked(),true);
+  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
   assert.equal(await page.locator('.written-exercise textarea').inputValue(),'Comparaison de deux passages et du commandement provincial.');
   assert.equal(await page.locator('.lesson-plan a').count(),7);
   assert.deepEqual(errors,[]);
@@ -503,13 +504,13 @@ async function verifyPhilosophy(browser, viewport) {
   await practice.getByRole('radio').nth(1).check();
   await practice.getByRole('button').click();
   assert.match(await practice.getByRole('status').textContent(), /Réponse correcte/);
-  await page.locator('#history-done').check();
+  await validateEssential(page);
 
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
   await openLesson(1);
-  assert.equal(await page.locator('#history-done').isChecked(), true);
+  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
   assert.ok(await page.locator('.lesson-plan a').count() >= 13);
   await context.close();
 }
@@ -534,12 +535,12 @@ async function verifyLiterature(browser, viewport) {
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-2');
-  await page.locator('#history-done').check();
+  await validateEssential(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
   await openLesson(6);
-  assert.equal(await page.locator('#history-done').isChecked(),true);
+  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
   assert.match(await page.locator('#lesson-dossier').textContent(),/commissaire/);
   await context.close();
 }
@@ -564,12 +565,12 @@ async function verifyPhysics(browser, viewport) {
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
-  await page.locator('#history-done').check();
+  await validateEssential(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
   await openLesson(7);
-  assert.equal(await page.locator('#history-done').isChecked(),true);
+  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
   assert.match(await page.locator('#lesson-dossier').textContent(),/caisse/);
   await context.close();
 }
@@ -613,12 +614,12 @@ async function verifyPsychology(browser, viewport) {
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
-  await page.locator('#history-done').check();
+  await validateEssential(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
   await openLesson('memoire');
-  assert.equal(await page.locator('#history-done').isChecked(),true);
+  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
   assert.match(await page.locator('#lesson-dossier').textContent(),/swahili/);
   await context.close();
 }

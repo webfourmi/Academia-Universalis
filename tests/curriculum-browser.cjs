@@ -1,3 +1,4 @@
+const {validateEssential}=require('./helpers/lesson-path.cjs');
 const assert = require('node:assert/strict');
 const {readFile}=require('node:fs/promises');
 const {chromium,devices} = require('playwright');
@@ -169,7 +170,7 @@ async function verifyEngineering(page) {
 async function verifyPlanningAndMastery(page) {
   for(const [course,id] of [['physique','moments'],['robotique','mobile-differentiel']]){
     await page.evaluate(([course,id])=>spaceLesson(course,id),[course,id]);
-    await page.locator('#history-done').check();
+    await validateEssential(page);
   }
   await page.evaluate(()=>showSpace('Planning'));
   const planning=page.locator('.personal-planning');
@@ -245,17 +246,16 @@ async function verify(browser, options) {
     await page.locator('#history-notes + div + button').click();
     await page.locator('#history-notes').fill('Même note dans les deux modes');
     await page.locator('#history-notes + div + button').click();
-    await page.locator('#history-done').uncheck();
     await page.goBack();
     await physics.waitFor();
-    assert.doesNotMatch(await physics.textContent(),/✓/);
+    assert.match(await physics.textContent(),/Validation historique/);
     await selector.selectOption('libre');
     await page.getByRole('button',{name:'Année 1 · Comprendre le monde',exact:true}).click();
     await page.locator('.subject-card').getByRole('button',{name:'Physique',exact:true}).click();
     const title = await page.evaluate(()=>locateLesson('physique','forces').lesson.title);
     await page.getByRole('button',{name:title,exact:true}).click();
     assert.equal(await page.locator('#history-notes').inputValue(),'Même note dans les deux modes');
-    await page.locator('#history-done').check();
+    await validateEssential(page);
     await selector.selectOption(mode);
     await page.evaluate(()=>showSpace('Planning'));
     const courses=await page.locator('.personal-planning select[name=priority] option').evaluateAll(options=>options.map(option=>option.value));

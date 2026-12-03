@@ -128,7 +128,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.locator(`[data-seminar-grades="${currentCycle}"] [name=revised]`).inputValue(),'18');
       await page.evaluate(()=>spaceLesson('histoire','chine','lesson-reading'));
       assert.equal(await page.locator('#history-notes').inputValue(),original.notes['histoire:chine']);
-      assert.equal(await page.locator('#history-done').isChecked(),true);
+      assert.equal(await page.locator('[data-learning-path]').getByText('Validation historique',{exact:true}).isVisible(),true);
       assert.deepEqual(await page.evaluate(()=>S.adaptiveStates),original.adaptiveStates);
       assert.deepEqual(await page.evaluate(()=>S.reviews),original.reviews);
       await page.evaluate(()=>openHistoryCycleTwoExam());

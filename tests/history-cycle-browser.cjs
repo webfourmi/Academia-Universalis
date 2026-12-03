@@ -1,3 +1,4 @@
+const {validateEssential}=require('./helpers/lesson-path.cjs');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
@@ -136,7 +137,7 @@ async function checkCities(browser,width) {
       await page.evaluate(id=>spaceLesson('histoire',id,'lesson-history-td'),id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),id);
       assert.ok(await page.locator('[data-history-evidence] svg[role="img"]').count()>0,id);
-      await page.locator('#history-done').check();
+      await validateEssential(page);
       const key='histoire:'+id+':td:0';
       await submitWork(page.locator('#lesson-history-td').locator('..'),key);
       const citation=page.locator('li[id^=source-] a').first();

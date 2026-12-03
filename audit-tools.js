@@ -47,11 +47,12 @@ function auditSave(fields) {
   try {
     localStorage.au = JSON.stringify(next);
     S = next;
-    return true;
   } catch {
     alert('Enregistrement impossible. Exporte tes données puis vérifie l’espace disponible.');
     return false;
   }
+  if(typeof syncLessonPath==='function')syncLessonPath();
+  return true;
 }
 
 function studyItems() {
@@ -140,7 +141,7 @@ function planningPanel(message='') {
         <label>Au <input type="date" name="to" value="${e(plan.to)}"></label></div></details>
       <button class="active">Enregistrer le planning</button><p role="status">${e(message)}</p>
     </form>
-    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
+    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites,item,lessonId,courseKey},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${item?pathBadge(item.key,studyItemComplete(item)):lessonId?pathBadge(lessonProgressKey(courseKey,lessonId),S.history?.[lessonProgressKey(courseKey,lessonId)]):''}${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
   const form=panel.querySelector('form');
   form.onsubmit=event=>{
     event.preventDefault();
