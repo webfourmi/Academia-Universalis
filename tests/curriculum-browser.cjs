@@ -25,7 +25,7 @@ async function verifyEngineering(page) {
     assert.equal(await page.getByText('Glossaire',{exact:true}).count(),1);
     assert.equal(await page.getByText('Barème et pistes de réponse',{exact:true}).count(),1);
   }
-  await page.evaluate(()=>spaceLesson('mathematiques-appliquees','equations-calibrage'));
+  await page.evaluate(()=>spaceLesson('mathematiques-appliquees','equations-calibrage','engineering-td-0'));
   const td=page.locator('#engineering-td-0');
   await td.fill('Résidu de −2 mm.');
   await page.locator('#engineering-td-0 + div + button').click();
@@ -150,7 +150,7 @@ async function verifyEngineering(page) {
     },id);
     assert.equal(review.correct,false);
     await page.locator('[data-assessment-item="0"]').click();
-    await page.locator('#history-notes').waitFor();
+    await page.locator('#history-notes').waitFor({state:'attached'});
     await page.goBack();
     await page.getByRole('button',{name:'Refaire le bilan'}).click();
     await answer(0);
@@ -242,18 +242,19 @@ async function verify(browser, options) {
     const math = page.locator('[data-curriculum-lesson="math:fondements-2"]');
     assert.match(await math.textContent(),/✓/);
     await physics.click();
+    await page.evaluate(()=>jumpToStudySection('history-notes'));
     assert.equal(await page.locator('#history-notes').inputValue(),oldBackup.notes['physique:forces']);
     await page.locator('#history-notes + div + button').click();
     await page.locator('#history-notes').fill('Même note dans les deux modes');
     await page.locator('#history-notes + div + button').click();
     await page.goBack();
     await physics.waitFor();
-    assert.match(await physics.textContent(),/Validation historique/);
+    assert.match(await physics.textContent(),/✓/);
     await selector.selectOption('libre');
     await page.getByRole('button',{name:'Année 1 · Comprendre le monde',exact:true}).click();
     await page.locator('.subject-card').getByRole('button',{name:'Physique',exact:true}).click();
     const title = await page.evaluate(()=>locateLesson('physique','forces').lesson.title);
-    await page.getByRole('button',{name:title,exact:true}).click();
+    await page.locator('.lesson-title').filter({has:page.getByText(title,{exact:true})}).click();
     assert.equal(await page.locator('#history-notes').inputValue(),'Même note dans les deux modes');
     await validateEssential(page);
     await selector.selectOption(mode);

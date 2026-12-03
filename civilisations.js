@@ -583,6 +583,13 @@ function cycleOneVisual(lesson){
  return '';
 }
 
+function applyLessonAppearance(view,prefs) {
+  view.querySelectorAll(':scope > .lesson-group, :scope > .lesson-tutor').forEach(section=>{
+    section.dataset.learningTheme=prefs.theme;
+    section.style.setProperty('--learning-scale',prefs.size+'%');
+  });
+}
+
 function learningSection(kind,title,body,{open=false,inner=false}={}) {
   return `<details class="${inner?'lesson-item':'card lesson-group'}" data-learning-section="${kind}" ${open?'open':''}>
     <summary>${title}</summary><div class="lesson-group-body">${body}</div></details>`;
@@ -635,7 +642,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         </table>
       </div>` : ''}
   </article>`;
-  const documents=`${lesson.dossier?`<h3 id="lesson-dossier" tabindex="-1">Dossier commenté</h3><p>${cite(lesson.dossier)}</p>`:''}
+  const documents=`${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
     ${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
       <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
@@ -764,8 +771,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     lesson.practice.forEach((_,n)=>installSavedAnswer(practice.querySelector('#engineering-td-'+n),noteKey+':td:'+n));
   }
   if(exercise&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
-  installReadingTools(course,lesson);
   v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,lesson));
+  installReadingTools(course,lesson);
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
     const resume=document.createElement('button');
     resume.textContent='Reprendre la séance guidée';
@@ -902,10 +909,23 @@ function installReadingTools(course,lesson) {
   const theme=panel.querySelector('[data-theme]'),size=panel.querySelector('[data-size]'),status=panel.querySelector('[role=status]');
   theme.value=prefs.theme;size.value=String(prefs.size);
   function persist(){try{S.readingTools=prefs;save();status.textContent='Préférences enregistrées.';}catch{status.textContent='Enregistrement impossible.';}}
-  function apply(){article.dataset.readingTheme=prefs.theme;article.style.fontSize=prefs.size+'%';}
+  function apply(){
+    article.dataset.readingTheme=prefs.theme;
+    article.style.fontSize=prefs.size+'%';
+    applyLessonAppearance(v,prefs);
+  }
   theme.onchange=()=>{prefs.theme=theme.value;apply();persist();};size.onchange=()=>{prefs.size=Number(size.value);apply();persist();};apply();
   const focus=panel.querySelector('[data-focus]');
-  focus.onclick=()=>{const active=article.classList.toggle('reading-immersive');focus.setAttribute('aria-pressed',String(active));focus.textContent=active?'Quitter la lecture immersive':'Lecture immersive';v.querySelectorAll(':scope > article:not(#lesson-reading), :scope > nav').forEach(el=>{el.hidden=active;});};
+  const immersiveHidden=[];
+  focus.onclick=()=>{
+    const active=article.classList.toggle('reading-immersive');
+    focus.setAttribute('aria-pressed',String(active));
+    focus.textContent=active?'Quitter la lecture immersive':'Lecture immersive';
+    if(active){
+      v.querySelectorAll(':scope > .lesson-group:not([data-learning-section=cours]), :scope > .lesson-jumps, :scope > .lesson-tutor')
+        .forEach(el=>{if(!el.hidden){el.hidden=true;immersiveHidden.push(el);}});
+    }else immersiveHidden.splice(0).forEach(el=>{el.hidden=false;});
+  };
   const speech=window.speechSynthesis;
   const speak=panel.querySelector('[data-speak]'),stop=panel.querySelector('[data-stop]');
   const localVoice=()=>speech?.getVoices().find(voice=>voice.localService&&voice.lang.toLowerCase().startsWith('fr'));

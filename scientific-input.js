@@ -180,6 +180,7 @@ function watchScientificInputs(view) {
     if(editor)editor.hidden=field.hidden||field.disabled||field.readOnly;
   };
   const scan=root=>{
+    if(!root.isConnected)return;
     update(root);
     root.querySelectorAll?.('textarea,.annotation-editor[contenteditable=true]').forEach(update);
   };

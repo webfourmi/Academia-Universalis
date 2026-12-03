@@ -159,6 +159,7 @@ async function checkCities(browser,width) {
     });
     assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-history-td');
 
+    await page.evaluate(()=>jumpToStudySection('history-city-practice'));
     const practiceKey='histoire:nubie-kerma:entrainement';
     await submitCopy(page.locator('[data-history-city-practice]'),practiceKey,'Analyse de deux contextes');
     await page.evaluate(()=>openSubjectNotebook(notebookCourseSubject(histoire)));

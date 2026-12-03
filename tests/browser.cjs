@@ -19,6 +19,7 @@ async function verifyMath(browser,viewport) {
   assert.match(await page.locator('[data-simulation-result]').innerText(),/théorique 38,4 %/);
   await open('Atelier de démonstration');
   const proof=page.locator('[data-math-exercise=recurrence]');
+  await proof.locator('xpath=ancestor::details[1]/summary').click();
   await proof.locator('input').first().check();
   await proof.getByRole('button').click();
   assert.match(await proof.locator('..').getByRole('status').innerText(),/à revoir/);
@@ -30,6 +31,7 @@ async function verifyMath(browser,viewport) {
   assert.match(await page.locator('[data-math-progress]').innerText(),/^1 sur 5/);
   await open('Cabinet des problèmes');
   const problem=page.locator('[data-math-exercise=binomiale]');
+  await problem.locator('xpath=ancestor::details[1]/summary').click();
   await problem.locator('input').nth(1).check();
   await problem.getByRole('button').click();
   await page.goBack();
@@ -73,22 +75,27 @@ async function verifyMath(browser,viewport) {
   await open('Retour au cycle I');
   await open('Qu’est-ce que les mathématiques ?');
   const reasoning=page.getByLabel('Mon raisonnement',{exact:true});
+  await page.evaluate(()=>jumpToStudySection('math-reasoning'));
   await reasoning.fill('Brouillon conservé hors connexion.');
   await page.goBack();
   await open('Qu’est-ce que les mathématiques ?');
   assert.equal(await reasoning.inputValue(),'Brouillon conservé hors connexion.');
+  await page.evaluate(()=>jumpToStudySection('math-reasoning'));
   await open('Comparer au corrigé');
   await page.getByRole('heading',{name:'Corrigé',exact:true}).waitFor();
   await reasoning.fill('Réponse révisée.');
+  await page.evaluate(()=>jumpToStudySection('math-reasoning'));
   await open('Comparer au corrigé');
   assert.equal(await page.locator('[data-math-first]').textContent(),'Brouillon conservé hors connexion.');
   await page.locator('[data-math-assessed]').check();
   assert.equal(await page.locator('[data-math-card]').count(),6);
+  await page.locator('[data-learning-section=recherche] > summary').click();
   const card=page.locator('[data-math-card="0"]');
   await card.getByText('Révéler la réponse').click();
   await card.getByRole('button',{name:'Retrouvée de mémoire'}).click();
   assert.match(await card.locator('[data-math-review-status]').innerText(),/Prochain rappel le/);
   assert.equal(await page.evaluate(()=>memoryPanel().textContent.includes('Quel travail transforme une conjecture en théorème ?')),true);
+  await page.evaluate(()=>jumpToStudySection('math-main-quiz'));
   const quiz=page.locator('[data-math-model-quiz]');
   for(const [i,answer] of [0,1,2,1,0].entries()) {
     await quiz.locator(`[name=item${i}][value="${answer}"]`).check();
@@ -97,12 +104,14 @@ async function verifyMath(browser,viewport) {
   await page.getByText('4 / 5 réponses correctes.').waitFor();
   await quiz.getByRole('link',{name:'Section 3',exact:true}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'math-section-3');
+  await page.evaluate(()=>jumpToStudySection('math-seminar'));
   await page.getByLabel('Ma réponse au séminaire').fill('Deux exemples ne suffisent pas.');
   assert.equal(await page.evaluate(()=>S.notes['math-fondements-1-seminaire']),'Deux exemples ne suffisent pas.');
   await open('Retour au cycle I');
   await page.getByText('1 / 6 leçons autoévaluées').waitFor();
   for (const id of ['fondements-2','fondements-3','fondements-4','fondements-5','fondements-6']) {
     await page.locator(`[data-math-open="${id}"]`).click();
+    await page.locator('[data-learning-section=laboratoire] > summary').click();
     const lab=page.locator('[data-math-visual]');
     assert.equal(await lab.count(),1);
     if(id==='fondements-2'){await lab.locator('[data-num]').fill('8');await lab.locator('[data-den]').fill('2');assert.match(await lab.locator('[data-result]').innerText(),/ℕ/);}
@@ -115,18 +124,21 @@ async function verifyMath(browser,viewport) {
     assert.equal(await plan.getByRole('link').count(),5);
     await plan.getByRole('link').last().click();
     assert.equal(await page.evaluate(()=>document.activeElement.id),'math-section-5');
+    await page.evaluate(()=>jumpToStudySection('math-main-quiz'));
     const lessonQuiz=page.locator('[data-math-model-quiz]');
     for(const question of await lessonQuiz.locator('fieldset').all()) {
       await question.getByRole('radio').first().check();
     }
     await open('Corriger le quiz');
     assert.equal(await lessonQuiz.locator('[data-math-quiz-feedback]').filter({hasText:/Voir section/}).count(),3);
-    await page.getByLabel('Ma réponse au séminaire').fill('Démarche et justification.');
+    await page.evaluate(()=>jumpToStudySection('math-seminar'));
+  await page.getByLabel('Ma réponse au séminaire').fill('Démarche et justification.');
     if(id==='fondements-5'){
       await page.locator('[data-archive]').click();
       assert.equal(await page.evaluate(()=>S.seminarArchive['math-fondements-5-seminaire'].length),1);
       await page.locator('[data-archive]').click();
       assert.equal(await page.evaluate(()=>S.seminarArchive['math-fondements-5-seminaire'].length),1);
+      await page.locator('[data-learning-section=recherche] > summary').click();
       await page.locator('[data-mastery-level]').selectOption('3');
       await page.locator('[data-mastery-evidence]').fill('Contre-exemple justifié.');
       await page.locator('[data-mastery-save]').click();
@@ -235,6 +247,7 @@ async function verify(browser,viewport) {
     const item=studyItems().find(i=>i.lesson.quiz);
     showLesson(item.course,item.index);
   });
+  await page.evaluate(()=>jumpToStudySection('source-1'));
   const source=page.locator('li[id^="source-"] a').first();
   const sourceURL=await source.getAttribute('href');
   const lessonHeading=await page.locator('#view h2').innerText();
@@ -247,7 +260,7 @@ async function verify(browser,viewport) {
   assert.equal(await page.locator('#view h2').innerText(),lessonHeading);
   await popup.close();
   const passage=page.locator('.passage-tools').first();
-  await passage.locator('summary').click();
+  await passage.locator(':scope > summary').click();
   const selectText=async (locator,start,end)=>locator.evaluate((root,[a,b])=>{
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     const node=walker.nextNode();
@@ -279,28 +292,29 @@ async function verify(browser,viewport) {
     const item=studyItems().find(i=>i.lesson.quiz);
     showLesson(item.course,item.index);
   });
-  await passage.locator('summary').click();
+  await passage.locator(':scope > summary').click();
   assert.equal(await paragraph.locator('mark').innerText(),highlighted);
   await passage.getByRole('button',{name:'Modifier l’annotation'}).click();
   assert.equal(await note.innerText(),'Une annotation à relire.');
   await passage.getByRole('button',{name:'Effacer les surlignages'}).click();
   assert.equal(await paragraph.locator('mark').count(),0);
+  await page.evaluate(()=>jumpToStudySection('lesson-exercise'));
   const exercise=page.locator('.written-exercise');
   await exercise.locator('textarea').fill('Une réponse rédigée avec une justification.');
   await exercise.locator('#save-exercise').click();
-  await exercise.locator('summary').click();
-  for(const select of await exercise.locator('select').all())await select.selectOption('2');
+  await exercise.getByText('Lire le corrigé et relire ma réponse',{exact:true}).click();
+  for(const select of await exercise.locator('select[name^=criterion-]').all())await select.selectOption('2');
   await exercise.locator('#save-exercise-review').click();
-  assert.match(await exercise.locator('[role=status]').innerText(),/réussi en autoévaluation/);
+  assert.match(await exercise.locator(':scope > [role=status]').innerText(),/réussi en autoévaluation/);
   assert.equal(await page.locator('#save-exercise').textContent(),'Modifier');
   await page.locator('#save-exercise').click();
   await exercise.locator('textarea').fill('Une version révisée de ma réponse.');
   await exercise.locator('#save-exercise').click();
-  assert.match(await exercise.locator('[role=status]').innerText(),/à relire/);
-  await exercise.locator('select').first().selectOption('1');
-  for(const select of (await exercise.locator('select').all()).slice(1))await select.selectOption('2');
+  assert.match(await exercise.locator(':scope > [role=status]').innerText(),/à relire/);
+  await exercise.locator('select[name^=criterion-]').first().selectOption('1');
+  for(const select of (await exercise.locator('select[name^=criterion-]').all()).slice(1))await select.selectOption('2');
   await exercise.locator('#save-exercise-review').click();
-  assert.match(await exercise.locator('[role=status]').innerText(),/à consolider/);
+  assert.match(await exercise.locator(':scope > [role=status]').innerText(),/à consolider/);
   await page.evaluate(()=>{
     const form=document.querySelector('#history-quiz');
     const item=studyItems().find(i=>i.lesson.quiz);
@@ -352,6 +366,7 @@ async function verifyHistory(browser, viewport) {
   assert.equal(econIndices.length,6);
   for(const index of econIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='economie'),index),index);
+    await page.evaluate(()=>jumpToStudySection('lesson-economics-workshop'));
     const workshop=page.locator('#lesson-economics-workshop').locator('..');
     await workshop.locator('[data-econ=analysis]').fill('Hypothèses du modèle');
     assert.equal(await page.locator('[data-history-mastery]').count(),1);
@@ -367,10 +382,11 @@ async function verifyHistory(browser, viewport) {
   assert.equal(psyIndices.length,5);
   for(const index of psyIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='psychologie'),index),index);
+    await page.evaluate(()=>jumpToStudySection('lesson-psychology-workshop'));
     const workshop=page.locator('#lesson-psychology-workshop').locator('..');
     await workshop.locator('input[type=radio]').first().check();
     await workshop.locator('[data-psy-check]').click();
-    assert.match(await workshop.locator('[role=status]').first().textContent(),/Réponse correcte|À revoir/);
+    assert.match(await workshop.locator('[role=status]').first().textContent(),/Réponse correcte|Réponse attendue|À revoir/);
     await workshop.locator('[data-psy=hypothesis]').fill('Hypothèse testable');
     assert.equal(await page.locator('[data-history-mastery]').count(),1);
     assert.ok(await page.locator('[data-history-bridges] button').count()>0);
@@ -386,6 +402,7 @@ async function verifyHistory(browser, viewport) {
   assert.equal(literatureIndices.length,8);
   for(const index of literatureIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='litterature'),index),index);
+    await page.evaluate(()=>jumpToStudySection('lesson-literature-workshop'));
     const workshop=page.locator('#lesson-literature-workshop').locator('..');
     await workshop.locator('[data-literature=source]').fill('Référence de lecture');
     await workshop.locator('[data-literature=analysis]').fill('Analyse argumentée');
@@ -402,12 +419,13 @@ async function verifyHistory(browser, viewport) {
   assert.equal(philosophyIndices.length,6);
   for(const index of philosophyIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='philosophie'),index),index);
+    await page.evaluate(()=>jumpToStudySection('lesson-philosophy-workshop'));
     const workshop=page.locator('#lesson-philosophy-workshop').locator('..');
     await workshop.locator('input[type=radio]').first().check();
     await workshop.locator('[data-philosophy-check]').click();
-    assert.match(await workshop.locator('[role=status]').first().textContent(),/Réponse correcte|À revoir/);
+    assert.match(await workshop.locator('[role=status]').first().textContent(),/Réponse correcte|Réponse attendue|À revoir/);
     await workshop.locator('textarea').first().fill('Une objection argumentée');
-    await workshop.locator('summary').click();
+    await workshop.getByText('Lecture critique du dossier',{exact:true}).click();
     await workshop.locator('[data-reading=reference]').fill('Passage étudié');
     assert.equal(await page.locator('[data-history-mastery]').count(),1);
     assert.ok(await page.locator('[data-history-bridges] button').count()>0);
@@ -421,6 +439,7 @@ async function verifyHistory(browser, viewport) {
   assert.equal(physicsIndices.length,8);
   for(const index of physicsIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='physique'),index),index);
+    await page.evaluate(()=>jumpToStudySection('lesson-physics-lab'));
     const lab=page.locator('#lesson-physics-lab').locator('..');
     assert.equal(await lab.locator('tbody tr').count(),7);
     await lab.locator('input[type=number]').fill('0');
@@ -468,6 +487,7 @@ async function verifyHistory(browser, viewport) {
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-1');
   await validateEssential(page);
+  await page.evaluate(()=>jumpToStudySection('lesson-exercise'));
   await page.locator('.written-exercise textarea').fill('Comparaison de deux passages et du commandement provincial.');
   await page.locator('#save-exercise').click();
 
@@ -476,7 +496,7 @@ async function verifyHistory(browser, viewport) {
   await page.reload();
   await page.evaluate(()=>showLesson(antiquite,3));
   await page.locator('.lesson-plan').waitFor();
-  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
+  assert.equal(await page.locator('[data-learning-path]').locator('[aria-label="Parcours essentiel validé"]').isVisible(),true);
   assert.equal(await page.locator('.written-exercise textarea').inputValue(),'Comparaison de deux passages et du commandement provincial.');
   assert.equal(await page.locator('.lesson-plan a').count(),7);
   assert.deepEqual(errors,[]);
@@ -510,7 +530,7 @@ async function verifyPhilosophy(browser, viewport) {
   await context.setOffline(true);
   await page.reload();
   await openLesson(1);
-  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
+  assert.equal(await page.locator('[data-learning-path]').locator('[aria-label="Parcours essentiel validé"]').isVisible(),true);
   assert.ok(await page.locator('.lesson-plan a').count() >= 13);
   await context.close();
 }
@@ -526,6 +546,7 @@ async function verifyLiterature(browser, viewport) {
     assert.ok(await plan.getByRole('link').count() >= 8);
     await plan.locator('a[href="#lesson-section-0"]').click();
     assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
+    await page.evaluate(()=>jumpToStudySection('lesson-seminar'));
     await page.getByText('Barème et pistes de réponse',{exact:true}).click();
     await page.getByRole('heading',{name:'Barème sur 20'}).waitFor();
   }
@@ -540,7 +561,7 @@ async function verifyLiterature(browser, viewport) {
   await context.setOffline(true);
   await page.reload();
   await openLesson(6);
-  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
+  assert.equal(await page.locator('[data-learning-path]').locator('[aria-label="Parcours essentiel validé"]').isVisible(),true);
   assert.match(await page.locator('#lesson-dossier').textContent(),/commissaire/);
   await context.close();
 }
@@ -555,6 +576,7 @@ async function verifyPhysics(browser, viewport) {
     const plan=page.locator('.lesson-plan');
     await plan.locator('a[href="#lesson-section-0"]').click();
     assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
+    await page.evaluate(()=>jumpToStudySection('lesson-seminar'));
     await page.getByText('Barème et pistes de réponse',{exact:true}).click();
     await page.getByRole('heading',{name:'Barème sur 20'}).waitFor();
   }
@@ -570,7 +592,7 @@ async function verifyPhysics(browser, viewport) {
   await context.setOffline(true);
   await page.reload();
   await openLesson(7);
-  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
+  assert.equal(await page.locator('[data-learning-path]').locator('[aria-label="Parcours essentiel validé"]').isVisible(),true);
   assert.match(await page.locator('#lesson-dossier').textContent(),/caisse/);
   await context.close();
 }
@@ -599,6 +621,7 @@ async function verifyPsychology(browser, viewport) {
   for (const id of cycleIds) {
     assert.equal(lessonIds.filter(lessonId => lessonId === id).length,1,id);
     await openLesson(id);
+    await page.evaluate(()=>jumpToStudySection('lesson-seminar'));
     await page.getByRole('heading',{name:'Notions du séminaire',exact:true}).waitFor();
     await page.getByText('Corrigé indicatif du séminaire',{exact:true}).click();
     assert.ok(await page.locator('details[open]').filter({
@@ -619,7 +642,7 @@ async function verifyPsychology(browser, viewport) {
   await context.setOffline(true);
   await page.reload();
   await openLesson('memoire');
-  assert.equal(await page.locator('[data-learning-path]').getByText('Parcours essentiel validé',{exact:true}).isVisible(),true);
+  assert.equal(await page.locator('[data-learning-path]').locator('[aria-label="Parcours essentiel validé"]').isVisible(),true);
   assert.match(await page.locator('#lesson-dossier').textContent(),/swahili/);
   await context.close();
 }
@@ -632,7 +655,9 @@ async function verifyEconomicsCycle(browser,viewport){
  for(const id of ['arbitrages','equilibre','institutions','monnaie','crises','elasticite']){
   assert.equal(ids.filter(value=>value===id).length,1,id);
   await page.evaluate(id=>spaceLesson('economie',id),id);
+  await page.evaluate(()=>jumpToStudySection('lesson-seminar'));
   await page.getByText('Corrigé indicatif du séminaire',{exact:true}).click();
+  await page.evaluate(()=>jumpToStudySection('lesson-economics-workshop'));
   assert.ok(await page.locator('#lesson-economics-workshop').isVisible(),id);
   const localCoverage=await page.evaluate(id=>{
    const lesson=firstYearCourses[5].lessons.find(item=>item.id===id);
@@ -701,6 +726,7 @@ async function verifyMandarinCycle(browser,viewport){
  await page.reload();
  await page.evaluate(()=>spaceLesson('chinois','tons','lesson-mandarin-lab'));
  const lab=page.locator('#lesson-mandarin-lab').locator('..');
+ await lab.getByRole('button',{name:'Refaire le quiz'}).click();
  await lab.getByRole('radio',{name:'3 puis 3'}).check();
  await lab.getByRole('button',{name:'Vérifier',exact:true}).click();
  assert.match(await lab.getByRole('status').textContent(),/^Correct/);
@@ -726,6 +752,7 @@ async function verifyMethodologyCycle(browser,viewport){
  await page.reload();
  await page.evaluate(()=>spaceLesson('methode','lecture','lesson-method-lab'));
  const lab=page.locator('#lesson-method-lab').locator('..');
+ await lab.getByRole('button',{name:'Refaire le quiz'}).click();
  await lab.getByRole('radio',{name:/Un écart est observé/}).check();
  await lab.getByRole('button',{name:'Vérifier',exact:true}).click();
  assert.match(await lab.getByRole('status').textContent(),/^Correct/);

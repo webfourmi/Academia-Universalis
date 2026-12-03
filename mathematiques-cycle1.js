@@ -296,6 +296,7 @@ function showMathFoundationLesson(content,lesson) {
   bindSeminarGrades(content);
   bindPathResearch(content,key,model?'Comparez la proposition d’Euclide et les conditions du cours. Expliquez dans quels cas la construction de C demande une justification supplémentaire.':guide.research);
   bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
+  if(validReadingTools(S.readingTools)&&S.readingTools)applyLessonAppearance(content,S.readingTools);
   const seminarField=content.querySelector('#math-seminar');
   const archive=document.createElement('section');
   archive.className='card';

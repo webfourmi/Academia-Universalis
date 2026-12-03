@@ -13,7 +13,7 @@ function pathBadge(key, legacy=false) {
   const level=S.lessonPaths?.[key]?.level;
   if(Number.isInteger(level)&&learningPaths[level]){
     const label='Parcours '+learningPaths[level].label.toLowerCase()+' validé';
-    return `<span class="learning-path-badge" title="${label}">${learningPathIcon(level)}<span>${label}</span></span>`;
+    return `<span class="learning-path-badge" title="${label}" aria-label="${label}">${learningPathIcon(level)}<span>${learningPaths[level].label}</span></span>`;
   }
   return legacy?`<span class="learning-path-badge path-legacy" title="Validation historique, niveau non renseigné">✓ <span>Validation historique</span></span>`:'';
 }
@@ -113,9 +113,11 @@ function bindLessonPath(view,course,lesson,mathQuiz) {
     });
     const achieved=rows.filter(row=>row.done).length;
     const canValidate=achieved===rows.length&&attained<chosen;
+    const revisionDue=(attained>=0||legacy())&&(lesson.revision??1)>(S.lessonRevisions?.[key]??1);
     const {label,duration}=learningPaths[chosen];
     content.innerHTML=`<h3 tabindex="-1">${learningPathIcon(chosen)} ${label} · ${duration}</h3>
       ${state().level!==undefined||legacy()?'<p>'+pathBadge(key,legacy())+'</p>':''}
+      ${revisionDue?'<p>La leçon a été mise à jour depuis ta validation. Tu peux conserver ton acquis et revoir les passages modifiés.</p>':''}
       <p>${achieved} sur ${rows.length} activités requises</p>
       <progress aria-label="Activités du parcours réalisées" value="${achieved}" max="${rows.length}"></progress>
       <ul>${rows.map(({item,ready,stateLabel,scored})=>`<li><button type="button" class="title-action" data-path-anchor="${e(item.anchor)}">${e(item.label)}</button>
