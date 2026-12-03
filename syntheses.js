@@ -34,14 +34,26 @@ const writtenProjects = [
   }
 ];
 
+function historyCycleAssessments() {
+  return [
+    {key:historyCycleOneExamKey,work:historyCycleOneExam,anchor:'history-cycle-one-assessment',cycle:'I',open:openHistoryCycleOneExam},
+    {key:historyCycleTwoExamKey,work:historyCycleTwoExam,anchor:'history-cycle-two-assessment',cycle:'II',open:openHistoryCycleTwoExam}
+  ];
+}
+
+function historyCycleAssessmentForNote(key) {
+  return historyCycleAssessments().find(exam=>key===exam.key||key===exam.key+':revision');
+}
+
 function showWrittenProjects() {
   rememberCampusRoute('projects');
   v.innerHTML = '<button onclick="showAssessments()">Retour aux évaluations</button><h2>Travaux de synthèse · Année 1</h2><p>Prépare les travaux à ton rythme, relis les leçons et compare ton brouillon avec le barème et le plan indicatif. Le Carnet conserve tes brouillons.</p>'+
-    `<article class="card"><details><summary>${historyCycleOneExam.title} · 90 minutes</summary>
-      <h3 id="history-cycle-one-assessment" tabindex="-1">${historyCycleOneExam.title}</h3>
-      <p>Cette épreuve clôt le cycle I. Les évaluations semestrielle et annuelle suivent d’autres critères de périmètre.</p>
-      ${historyWorkMarkup(historyCycleOneExam,historyCycleOneExamKey)}
-    </details></article>`+
+    historyCycleAssessments().map(({key,work,anchor,cycle})=>`<article class="card"><details>
+      <summary>${e(work.title)} · ${work.minutes} minutes</summary>
+      <h3 id="${anchor}" tabindex="-1">${e(work.title)}</h3>
+      <p>Cette épreuve clôt le cycle ${cycle}. Les évaluations semestrielle et annuelle suivent d’autres critères de périmètre.</p>
+      ${historyWorkMarkup(work,key)}
+    </details></article>`).join('')+
     writtenProjects.map(project => `<article class="card"><details><summary>${project.title}</summary>
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
@@ -60,15 +72,15 @@ function showWrittenProjects() {
 function noteTitle(key) {
   const examLabels={'synthese:methode-cycle1-examen-note-initiale':'Examen méthodologie I · Note initiale','synthese:methode-cycle1-examen-note-revisee':'Examen méthodologie I · Note révisée','synthese:methode-cycle1-examen-revision':'Examen méthodologie I · Copie révisée','synthese:chinois-cycle1-examen-note-initiale':'Examen chinois I · Note initiale','synthese:chinois-cycle1-examen-note-revisee':'Examen chinois I · Note révisée','synthese:chinois-cycle1-examen-revision':'Examen chinois I · Copie révisée','synthese:logique-cycle1-examen-note-initiale':'Examen logique I · Note initiale','synthese:logique-cycle1-examen-note-revisee':'Examen logique I · Note révisée','synthese:logique-cycle1-examen-revision':'Examen logique I · Copie révisée','synthese:economie-cycle1-examen-note-initiale':'Examen économie I · Note initiale','synthese:economie-cycle1-examen-note-revisee':'Examen économie I · Note révisée','synthese:economie-cycle1-examen-revision':'Examen économie I · Copie révisée','synthese:psychologie-cycle1-examen-note-initiale':'Examen psychologie I · Note initiale','synthese:psychologie-cycle1-examen-note-revisee':'Examen psychologie I · Note révisée','synthese:physique-cycle1-examen-note-initiale':'Examen physique I · Note initiale','synthese:physique-cycle1-examen-note-revisee':'Examen physique I · Note révisée','synthese:physique-cycle1-examen-revision':'Examen physique I · Copie révisée','synthese:litterature-cycle1-examen-note-initiale':'Examen littérature I · Note initiale','synthese:litterature-cycle1-examen-note-revisee':'Examen littérature I · Note révisée','synthese:litterature-cycle1-examen-revision':'Examen littérature I · Copie révisée','synthese:philosophie-cycle1-examen-note-initiale':'Examen philosophie I · Note initiale','synthese:philosophie-cycle1-examen-note-revisee':'Examen philosophie I · Note révisée','synthese:philosophie-cycle1-examen-revision':'Examen philosophie I · Copie révisée','synthese:histoire-cycle1-examen-note-initiale':'Examen histoire I · Note initiale','synthese:histoire-cycle1-examen-note-revisee':'Examen histoire I · Note révisée','synthese:histoire-cycle1-examen-revision':'Examen histoire I · Copie révisée'};
   if(examLabels[key])return examLabels[key];
-  if (key===historyCycleOneExamKey || key===historyCycleOneExamKey+':revision') {
-    return historyCycleOneExam.title+(key.endsWith(':revision')?' · Seconde production':'');
-  }
+  const historyExam=historyCycleAssessmentForNote(key);
+  if (historyExam) return historyExam.work.title+(key.endsWith(':revision')?' · Seconde production':'');
   const project = writtenProjects.find(item => key==='synthese:'+item.id);
   if (project) return project.title;
   const target = lessonForNote(key);
   if (target) {
     const directedWork=historyDirectedWork(target.course,target.lesson);
     if (directedWork && key.includes(':td:0')) return 'TD · '+directedWork.title+(key.endsWith(':revision')?' · Seconde production':'');
+    if (target.course.key==='histoire' && key.endsWith(':entrainement')) return 'Entraînement · '+target.lesson.title;
     if (key.endsWith(':seminaire-approfondi')) return 'Séminaire approfondi · '+target.lesson.title;
     if (key.endsWith(':seminaire')) return 'Séminaire · '+target.lesson.title;
     return target.lesson.title;

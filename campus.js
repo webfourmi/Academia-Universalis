@@ -142,6 +142,7 @@ const historyCampusActivities = {
   'methodes-archeologiques': ['Amphithéâtre', 'Laboratoire'],
   uruk: ['Amphithéâtre', 'Musée'],
   nil: ['Amphithéâtre', 'Musée'],
+  'nubie-kerma': ['Amphithéâtre', 'Musée'],
   indus: ['Amphithéâtre'],
   chine: ['Amphithéâtre', 'Musée'],
   ameriques: ['Amphithéâtre'],

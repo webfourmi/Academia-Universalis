@@ -104,8 +104,121 @@ const historyCycleOneWork = {
   }
 };
 
+const historyCycleTwoIds = ['uruk','nil','nubie-kerma','indus','chine','ameriques'];
+
+const historyCycleTwoWork = {
+  ameriques: {
+    title: 'Caral et Teotihuacan : comparer les chantiers sans rapprocher les époques', minutes: 35,
+    corpusLabel: 'A : paraphrase de Shady Solís et al. et de la notice UNESCO [1, 4]. B : synthèse INAH et Clayton [3, 5]. C : scénario fictif.',
+    documents: [
+      ['A · Supe, Pérou', 'À Caral, des terrasses et plateformes monumentales sont associées à des places circulaires en contrebas. Le rapport de 2001 étudie notamment des matériaux végétaux de sacs employés dans les remblais. Parmi les dates publiées, deux repères sont 2627 et 1977 cal av. n. è.'],
+      ['B · Bassin de Mexico', 'À Teotihuacan, les ensembles monumentaux se déploient le long d’axes et voisinent avec des quartiers. L’INAH décrit à La Ventilla des ensembles à fonctions diverses, dont des habitations et des activités artisanales. Clayton compare des sépultures de plusieurs ensembles résidentiels et d’un site de l’arrière-pays.'],
+      ['C · Faux dossier', 'Un cartel fictif déduit de la présence de constructions monumentales que les villes ont été contemporaines et gouvernées par le même type d’institution. Aucun indice de circulation entre les deux sites n’est fourni.']
+    ],
+    task: 'Situez les sites sur une frise et une carte schématique textuelle. Identifiez un indicateur comparable du travail collectif. Expliquez comment A et B le renseignent, puis rédigez une réponse à C en explicitant la portée et la limite de chaque archive.',
+    rubric: [['Temps, lieu et provenance',4],['Lecture propre à chaque dossier',6],['Critère et comparaison argumentée',6],['Limites et références',4]],
+    correction: [
+      'A relève des Andes centrales et des IIIe et début du IIe millénaires avant notre ère. B concerne le centre du Mexique et la ville des premiers siècles de notre ère. Employer une comparaison indépendante des contacts ou de la contemporanéité.',
+      'Un critère possible est la coordination nécessaire pour maintenir un aménagement collectif. Dans A, volumes et séquences de remblai éclairent un chantier. Un âge organique doit être associé à la phase d’ouvrage. Dans B, axes, accès et structures résidentielles renseignent des usages et aménagements à une autre échelle.',
+      'Un chantier coordonné ne suffit pas à identifier qui décide ni comment le travail est mobilisé. Demander des séquences d’entretien et des indices indépendants d’accès ou de distribution. La comparaison porte sur des questions communes et des résultats propres à chaque site.'
+    ],
+    errors: 'Confondre monumentalité et même régime politique, donner un âge d’inauguration à partir d’une seule fibre, ou généraliser La Ventilla à tous les quartiers.',
+    revised: 'Cas fictif : une analyse montre des réparations dans trois quartiers de Teotihuacan et un seul état conservé à Caral. Reformulez votre comparaison en distinguant conservation et comportements anciens.'
+  },
+  chine: {
+    title: 'Que nous apprend une inscription oraculaire Shang ?', minutes: 35,
+    corpusLabel: 'A : paraphrase de deux notices d’Academia Sinica [7]. B : synthèse archéologique [8]. C : comparaison fictive explicitement indiquée.',
+    documents: [
+      ['A · Deux plastrons', 'L’IHP conserve le plastron I-pien 0867, qui porte une paire de propositions divinatoires concernant une bonne récolte. Dans le dossier I-pien 5867+8202, la notice identifie une consultation sur la pluie, une date et le nom du devin, gravés sur deux faces. Il s’agit de deux objets distincts.'],
+      ['B · Fonderies et récipients', 'Les fouilles d’Anyang ont livré des bronzes et des restes de fonderie, dont des fragments de moules en terre. Yu Liu rapproche les vestiges d’atelier de l’étude des récipients rituels pour discuter la chaîne de production.'],
+      ['C · Terrain fictif', 'Un établissement A livre des fragments de moules mais aucun récipient intact. Une tombe B révèle deux récipients entiers dans un contexte contemporain du premier site. Le corpus ne donne ni analyse de matière ni lien direct entre A et B.']
+    ],
+    task: 'Identifiez le support et le producteur de chaque information. Distinguez question, réponse et événement. À partir de B et C, proposez une méthode pour relier production et dépôt. Terminez par une comparaison de ce que chaque type d’archive apprend de la cour et de ses relations.',
+    rubric: [['Lecture et identification du corpus',5],['Opérations de l’archive rituelle',5],['Production, contexte et contrôle',6],['Interprétation et traçabilité',4]],
+    correction: [
+      'A donne une question sur la récolte et une autre sur la pluie, sur deux objets. Une paire positive/négative renseigne la formulation. Elle ne donne ni rendement observé ni fréquence de consultation. La date et le nom gravés appartiennent à l’autre notice.',
+      'Un fragment de moule en contexte primaire appuie une activité de production. Un récipient intact en tombe renseigne le choix de dépôt. Pour relier les deux, comparer profils et motifs en négatif et positif, datations et caractéristiques techniques. Plusieurs ateliers peuvent partager des procédés.',
+      'Le corpus de cour documente des préoccupations, des gestes et des circonstances de conservation. Un quartier producteur et une tombe renseignent d’autres acteurs et temporalités. Conclure en nommant ce qu’il faudrait encore observer pour reconstruire une relation de contrôle.'
+    ],
+    errors: 'Fusionner deux numéros d’inventaire, transformer une demande rituelle en réponse enregistrée ou attribuer un récipient à un atelier par la seule contemporanéité.',
+    revised: 'Cas fictif : un troisième plastron donne une observation datée après une consultation. Précisez ce que cet ajout change pour la prévision, l’événement et la possibilité de généraliser à d’autres récoltes.'
+  },
+  indus: {
+    title: 'Briques, drains et sceaux : qui coordonne la ville ?', minutes: 35,
+    corpusLabel: 'A : lecture de plans et de notices [3, 4, 9]. B : exemple de briques d’après Kenoyer [5] et scénario fictif explicitement signalé. C : notice [6].',
+    documents: [
+      ['A · Plans de deux échelles', 'À Harappa, un secteur du tertre E montre une rue, des drains et des pots de décantation. À Mohenjo-Daro, un plan d’ensemble distingue le secteur occidental surélevé avec le Grand Bain et des secteurs résidentiels à l’est. Les deux relevés couvrent des surfaces différentes.'],
+      ['B · Standard et entretien', 'Kenoyer donne des briques crues de 10 × 20 × 40 cm dans des murailles du Harappa ancien. Scénario fictif : dans deux îlots d’une ville type, trois canaux de même largeur se rejoignent. Le raccord de l’îlot B recoupe le sol construit avec le premier drain.'],
+      ['C · Objet 49.40.3', 'Fragment de sceau en stéatite chauffée du Met, phase harappéenne mature (vers 2600–1900). Motif dit de licorne, signes brefs et objet au sens discuté. La notice donne une attribution à la vallée de l’Indus, sans préciser ici le bâtiment de découverte.']
+    ],
+    task: 'Simplifiez le rapport des dimensions de B. Comparez les échelles d’A et datez relativement le raccord fictif. Défendez une coordination centrale et une coordination entre unités locales à partir d’indices explicites. Donnez un test pour chacune et expliquez ce que C permet de soutenir.',
+    rubric: [['Provenance, plan et phases',5],['Calcul et interprétation du standard',4],['Deux modèles et contrôles',7],['Lecture du sceau et limites',4]],
+    correction: [
+      '10:20:40 devient 1:2:4. Un rapport commun autorise des mesures absolues différentes. A compare une zone précise et plusieurs secteurs d’une autre ville. La surface ou la densité de traits n’y est pas comparable directement.',
+      'Le raccord de B est postérieur au sol qu’il recoupe. Une administration commune peut avoir planifié un réseau puis organisé sa maintenance en phases. Des unités de quartier peuvent aussi avoir raccordé plus tard leurs installations. Tester, sur une même phase, les récurrences de chantiers, marques de lots, entretien et accès.',
+      'Le sceau documente un support et des conventions graphiques. Le signe et sa traduction demeurent des problèmes distincts. Pour associer ce type d’objet à un contrôle particulier, chercher empreintes et contextes d’usage, en distinguant échange, stockage et information sur le pouvoir.'
+    ],
+    errors: 'Confondre largeur égale et chantier synchrone, supposer qu’un plan saisit toute la ville ou traduire un titre de souverain à partir d’un signe.',
+    revised: 'Dans B, supposez qu’un autre quartier utilise des briques 7 × 14 × 28 cm. Reprenez le standard, l’hypothèse sur l’entretien et les preuves qui permettraient d’aller plus loin.'
+  },
+  'nubie-kerma': {
+    title: 'Enquêter sur l’autorité en Nubie à partir de trois archives', minutes: 35,
+    corpusLabel: 'A et B : notices de synthèse d’après le rapport de Qustul et celui de Pré-Kerma [1, 2, 5]. C : synthèse du dossier patrimonial soudanais et de la mission [3, 4].',
+    documents: [
+      ['A · Qustul', 'La tombe L24 a livré un brûle-parfum fragmentaire dont le décor restitué comporte une embarcation et des signes rapprochés de conventions royales. Dans le cimetière L, les tombes et les équipements sont inégaux ; le pillage affecte l’inventaire.'],
+      ['B · Pré-Kerma', 'Des fosses de réserve et des céramiques sont installées avant les tombes de la nécropole orientale. D’autres séries pré-Kerma sont documentées sur des sites voisins et des îles. La continuité vers la ville plus récente reste à démontrer.'],
+      ['C · Kerma', 'La ville rassemble habitats, réserves, ateliers et monument en briques crues. Certains édifices ont été remaniés. Dans les contextes fouillés apparaissent des produits issus de plusieurs régions et des scellés.']
+    ],
+    task: 'Situez les trois contextes. Pour chaque dossier, indiquez une observation, une proposition sur l’organisation collective et sa limite. Défendez deux modèles du rôle des réserves et proposez une façon de les départager. Citez A, B et C.',
+    rubric: [['Provenance et chronologie',4],['Observations et inférences',6],['Deux modèles et contrôle',6],['Limites et traçabilité',4]],
+    correction: [
+      'A est une archive funéraire de Basse-Nubie vers la fin du IVe millénaire ; B documente des occupations plus anciennes que la ville de Kerma, en Haute-Nubie. C est une archive urbaine du IIIe et du IIe millénaires. Les contextes ne décrivent pas une dynastie continue.',
+      'A étaye une différenciation au sein des dépôts funéraires. Une élite peut partager, emprunter ou recréer un répertoire visuel. B montre une mise en réserve dans des contextes d’habitat. C étaye une coordination plus vaste et durable. La construction monumentale et les scellés ne révèlent pas seuls les règles de décision.',
+      'Comparer réserves distribuées de ménages et dispositif commun de collecte. Tester leur capacité et leur accès dans une même phase et chercher des traces de mesure et de contrôle. Les archives disponibles documentent des pratiques différentes. Indiquer pour chaque hypothèse la donnée qui pourrait l’affaiblir.'
+    ],
+    errors: 'Confondre origine d’un objet et lieu de dépôt, identifier une frontière par un motif, ou aligner trois contextes en une succession politique démontrée.',
+    revised: 'Cas fictif : des fosses apparemment voisines dans le plan appartiennent à deux phases écartées. Révisez le modèle de stockage et proposez une comparaison qui reste possible au sein d’une seule phase.'
+  },
+
+  nil: {
+    title: 'Narmer : image royale ou récit de bataille ?', minutes: 35,
+    corpusLabel: 'A et B : descriptions originales des deux faces, d’après OpenStax, figure 3.18, source [1] du cours. C : scénario fictif.',
+    documents: [
+      ['A · Couronne blanche', 'Un personnage royal de grande taille lève une massue au-dessus d’un captif agenouillé. Il porte la couronne blanche.'],
+      ['B · Couronne rouge', 'Le roi porte la couronne rouge dans une procession. Deux animaux fantastiques aux longs cous entrelacés figurent dans un autre registre. Le manuel date la palette vers 3150–3000 av. J.-C.'],
+      ['C · Hypothèse à tester', 'Un chercheur fictif propose que la palette représente une seule bataille ayant unifié toute la vallée en une journée. Aucun lieu de bataille ni date indépendante ne sont fournis.']
+    ],
+    task: 'Situez Haute et Basse-Égypte. Distinguez quatre observations et deux interprétations. Discutez C, proposez deux preuves indépendantes et concluez en citant A et B.',
+    rubric: [['Repères spatiaux et chronologiques',4],['Observations et attributs',6],['Critique de l’hypothèse',6],['Preuves complémentaires et conclusion',4]],
+    correction: [
+      'Haute-Égypte au sud en amont, Basse-Égypte au nord vers le delta. La plage 3150–3000 av. J.-C. situe approximativement l’objet, non la date d’une bataille.',
+      'A et B montrent notamment deux couronnes, un geste de domination, une procession et des animaux fantastiques. Les scènes construisent une image de souveraineté ; leur lecture comme affirmation d’autorité sur les deux régions est une interprétation.',
+      'C dépasse le corpus : ni durée ni localisation de l’événement ne sont établies. Comparer les contextes datés de plusieurs sites et la distribution d’indices administratifs ou d’inscriptions royales. Ces séries peuvent renseigner la progression de l’intégration politique sans démontrer une bataille unique.'
+    ],
+    errors: 'Inverser Haute et Basse-Égypte, confondre date de fabrication et date d’un événement, traiter une image cérémonielle comme un reportage.',
+    revised: 'Reprenez Former un royaume. Imaginez que des indices administratifs royaux apparaissent dans deux sites à des dates différentes. Expliquez ce que cela change à C et quelles incertitudes de datation demeurent.'
+  },
+  uruk: {
+    title: 'Une tablette peut-elle expliquer le fonctionnement d’une ville ?', minutes: 35,
+    corpusLabel: 'A : notice muséale résumée dans le cours, source [3]. B : scénario fictif, sans attribution à une fouille réelle.',
+    documents: [
+      ['A · Tablette administrative', 'Metropolitan Museum, inventaire 1988.433.3, argile, vers 3100–2900 av. J.-C., provenance probable Uruk. La notice identifie du malt et de l’orge concassée et propose une distribution institutionnelle de céréales. Voir la source [3] du cours.'],
+      ['B · Prospection fictive', 'Trois secteurs livrent des bols de forme semblable. Des scellés et des tablettes sont retrouvés dans le secteur X uniquement. Les secteurs Y et Z ont été moins fouillés. Les bâtiments représentés sur le plan appartiennent à deux phases dont les limites restent incertaines.']
+    ],
+    task: 'Identifiez A et situez-le dans le temps. Séparez les observations, les attributions et les interprétations. Proposez deux modèles de circulation des denrées compatibles avec B et deux observations susceptibles de les départager. Concluez sur les limites du corpus.',
+    rubric: [['Identification et provenance',4],['Contextualisation chronologique',4],['Distinction entre données et interprétations',6],['Modèles et preuves complémentaires',6]],
+    correction: [
+      'A est un compte administratif sur argile, attribué probablement à Uruk et daté approximativement de 3100–2900 av. J.-C. Cette date ne fixe pas celle de l’invention de l’écriture.',
+      'Les catégories de denrées identifiées renseignent une opération comptable. La provenance probable et la distribution par une institution sont des interprétations à distinguer du matériau et des catégories lues. Aucun total de livraisons pour la ville entière ne peut être calculé.',
+      'B est compatible avec une redistribution centralisée ou avec plusieurs réseaux adoptant des formes communes. Comparer les contextes contemporains de stockage et de scellés, puis les lieux de fabrication et les analyses de pâte. La différence de surface fouillée et les phases multiples limitent la comparaison. Une absence de tablette ne prouve pas une absence d’administration.'
+    ],
+    errors: 'Confondre provenance probable et certaine, dater l’invention de l’écriture avec A, traiter un plan multiphasé comme synchrone ou assimiler absence de découverte et absence historique.',
+    revised: 'Reprenez Écrire pour compter et Comparer à bonne échelle. Dans B, supposez que Y livre des scellés de même type que X, mais dans une phase plus récente. Réévaluez les deux modèles et proposez un contrôle chronologique.'
+  }
+};
+
 function historyDirectedWork(course, lesson) {
-  return course.key === 'histoire' ? historyCycleOneWork[lesson.id] : undefined;
+  return course.key === 'histoire' ? (historyCycleOneWork[lesson.id] || historyCycleTwoWork[lesson.id]) : undefined;
 }
 
 function historyWorkMarkup(work, key) {
@@ -153,7 +266,35 @@ function historyRangeFigure(title, rows, {min,max,ticks,unit,oldestFirst=false,c
     height,caption);
 }
 
+function historyNileMap() {
+  const sites = [
+    [159,37,'Delta · Basse-Égypte'],
+    [159,72,'Vallée · Haute-Égypte'],
+    [154,107,'Nekhen'],
+    [148,139,'1re cataracte · Assouan'],
+    [153,177,'Qustul · Basse-Nubie'],
+    [145,210,'2e cataracte'],
+    [150,244,'3e cataracte'],
+    [157,275,'Kerma · Haute-Nubie']
+  ];
+  return historyEvidenceFigure('Repères de la vallée du Nil',
+    'Schéma orienté nord en haut. Le Nil coule vers le delta. En remontant, Nekhen précède Assouan puis Qustul et Kerma.',
+    `<path d="M157 280Q140 255 149 239T145 207T153 174T148 137T156 103T159 67V37L130 16M159 37L183 16" stroke="#387e9a" stroke-width="4" fill="none"/>
+      <path d="M36 57V23L29 32M36 23L43 32" stroke="currentColor" fill="none"/>
+      <text x="54" y="34" fill="currentColor" font-size="12">Nord · aval</text>
+      <g fill="currentColor" font-size="13">${sites.map(([x,y,name])=>
+        `<circle cx="${x}" cy="${y}" r="3"/><text x="178" y="${y+4}">${e(name)}</text>`).join('')}</g>`,
+    294,'Carte schématique originale, sans distances ni frontières. Ordre des repères d’après les notices de Nekhen [4], Qustul [5] et la localisation de Kerma dans le dossier du Soudan à l’UNESCO. Les positions correspondent à des lieux ou secteurs, pas à une extension politique.');
+}
+
 function historyCycleEvidence(lesson) {
+  if (lesson.id==='nil') {
+    return historyNileMap()+historyRangeFigure('Repères comparés · Nil au tournant du IVe millénaire',
+      [['Prédynastique',4500,3100],['Débuts dynastiques',3100,2649],
+       ['Ancien Empire',2649,2150],['Groupe A',3700,2800],['Qustul, E24069',3100,3100]],
+      {min:2000,max:4500,ticks:[4500,4000,3500,3000,2500,2000],unit:'av. n. è.',
+        oldestFirst:true,caption:'Échelle chronologique linéaire. Les bandes suivent les conventions du Met [2]. Qustul est un repère approximatif d’après la notice de Chicago [5], pas la durée d’un règne. Les chronologies régionales ont des recouvrements.'});
+  }
   if (lesson.id==='evolution-humaine') {
     return historyRangeFigure('Deux matériaux, deux estimations',
       [['Silex · TL',281,349],['Dent · U/ESR',254,318]],
@@ -234,8 +375,10 @@ const historyCycleReviews = {
 
 function historySupplementaryQuestions(course,lesson) {
   if (course.key!=='histoire') return [];
-  return (historyCycleReviews[lesson.id]||[]).map(([id,difficulty,label,prompt,answer,section])=>({
-    id:'v062-'+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
+  const secondCycle=historyCycleTwoIds.includes(lesson.id);
+  const items=secondCycle?historyCityReviews[lesson.id]:historyCycleReviews[lesson.id];
+  return (items||[]).map(([id,difficulty,label,prompt,answer,section])=>({
+    id:(secondCycle?'v0621-':'v062-')+id,kind:'recall',difficulty,prompt:label+' · '+prompt,answer,
     notionIds:[section],remediation:'Reprendre « '+section+' », puis refaire la tâche en distinguant trace, interprétation et limite.'
   }));
 }
@@ -243,15 +386,16 @@ function historySupplementaryQuestions(course,lesson) {
 function historyTutorEvidence(course,lesson,role) {
   const work=historyDirectedWork(course,lesson);
   if (!work) return [];
+  const study=historyCycleTwoIds.includes(lesson.id)?historyCityStudies[lesson.id]:null;
   const evidence={
-    Professeur: ['Expliciter la méthode',lesson.goal+' Commencez par identifier le matériau ou la trace du corpus A.'],
-    Socrate: ['Chercher l’indice manquant','Quelle autre cause pourrait expliquer le premier document ? Quel indice la distinguerait de votre interprétation ?'],
+    Professeur: ['Expliciter la méthode',lesson.goal+' '+(study ? study.tasks[0][2] : 'Commencez par identifier le matériau ou la trace du corpus A.')],
+    Socrate: ['Chercher l’indice manquant',study ? study.tasks[1][1]+' Quel indice ferait changer votre réponse ?' : 'Quelle autre cause pourrait expliquer le premier document ? Quel indice la distinguerait de votre interprétation ?'],
     Examinateur: ['Travailler sur une variante',work.revised],
-    'Directeur de mémoire': ['Formuler une question vérifiable','Définissez le site, la période, le matériau et la limite de la comparaison. Formulez ensuite une question dont une observation pourrait changer la réponse.'],
+    'Directeur de mémoire': ['Formuler une question vérifiable',study ? study.tasks[2][1]+' Définissez une preuve et un résultat qui réfuterait votre hypothèse.' : 'Définissez le site, la période, le matériau et la limite de la comparaison. Formulez ensuite une question dont une observation pourrait changer la réponse.'],
     Correcteur: ['Contrôler le barème et une erreur fréquente',work.rubric.map(([criterion,points])=>criterion+' '+points+' points.').join(' ')+' '+work.errors],
-    Chercheur: ['Contrôler la provenance',work.corpusLabel+' Séparez publication originale, résumé et donnée fictive. Notez le passage que vous avez réellement consulté.'],
+    Chercheur: ['Contrôler la provenance',work.corpusLabel+' Séparez publication originale, résumé et donnée fictive. '+(study ? 'Associez un document à une phrase du dossier '+lesson.title+'. ' : '')+'Notez le passage que vous avez réellement consulté.'],
     Contradicteur: ['Mettre une conclusion à l’épreuve',work.errors+' Formulez une objection en citant le document qui la motive.'],
-    Mentor: ['Organiser une reprise','Planifiez '+work.minutes+' minutes pour un premier travail. Comparez ensuite aux critères, choisissez un point à reprendre et conservez les deux productions.']
+    Mentor: ['Organiser une reprise','Planifiez '+work.minutes+' minutes pour un premier travail. '+(study ? 'Commencez l’entraînement par « '+study.tasks[0][0]+' ». ' : '')+'Comparez ensuite aux critères, choisissez un point à reprendre et conservez les deux productions.']
   };
   return evidence[role]?[evidence[role]]:[];
 }

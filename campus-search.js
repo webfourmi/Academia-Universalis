@@ -23,7 +23,8 @@ function lessonForNote(key) {
       (rest.length===1 || (courseKey==='histoire' && rest.length===2 && rest[1]==='revision'))) {
     return locateLesson(courseKey,lessonId);
   }
-  if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi')) {
+  if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi' ||
+      (courseKey==='histoire' && kind==='entrainement' && historyCycleTwoIds.includes(lessonId)))) {
     return locateLesson(courseKey,lessonId);
   }
 }
@@ -62,10 +63,21 @@ function resumeReading() {
 }
 
 function openNotebookLesson(key) {
+  const exam=historyCycleAssessmentForNote(key);
+  if (exam) {
+    exam.open();
+    if (key.endsWith(':revision')) {
+      const field=v.querySelector('[data-history-copy="'+key+'"]');
+      const details=field?.closest('details');
+      if(details)details.open=true;
+    }
+    return;
+  }
   const target = lessonForNote(key);
   if (!target) return;
   showLesson(target.course,target.index,{fromNote:key});
   if (historyDirectedWork(target.course,target.lesson) && /:td:0(?::revision)?$/.test(key)) jumpToStudySection('lesson-history-td');
+  else if (target.course.key==='histoire' && key.endsWith(':entrainement')) jumpToStudySection('history-city-practice');
 }
 
 function returnToNotebookNote(key) {
