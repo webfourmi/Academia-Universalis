@@ -13,3 +13,7 @@ Syntaxe, smoke et history-cycle réussis. Chronologie comparée et schéma du Ni
 ## Phase 3 · Lot 2.3 · Nubie et Kerma
 
 Syntaxe, smoke et history-cycle réussis. Vérification du nouvel identifiant nubie-kerma et du barème sur 20. La navigation thématique organise le cycle par identifiants. Le rapport original de Qustul et le dossier soudanais distinguent assemblages locaux, dépôts et chaînes d’inférence. Test navigateur mis à jour pour les 17 leçons d’histoire.
+
+## Phase 4 · Lot 2.4 · Les villes de l’Indus
+
+Syntaxe, smoke et history-cycle réussis. Les sections et les questions historiques gardent leurs positions et clés. Le TD vérifie une proportion 1:2:4, la relation de recoupement et deux modèles de coordination. La fiche de l’objet 49.40.3 distingue attribution régionale et provenance de fouille.

@@ -107,6 +107,24 @@ const historyCycleOneWork = {
 const historyCycleTwoIds = ['uruk','nil','nubie-kerma','indus','chine','ameriques'];
 
 const historyCycleTwoWork = {
+  indus: {
+    title: 'Briques, drains et sceaux : qui coordonne la ville ?', minutes: 35,
+    corpusLabel: 'A : lecture de plans et de notices [3, 4, 9]. B : exemple de briques d’après Kenoyer [5] et scénario fictif explicitement signalé. C : notice [6].',
+    documents: [
+      ['A · Plans de deux échelles', 'À Harappa, un secteur du tertre E montre une rue, des drains et des pots de décantation. À Mohenjo-Daro, un plan d’ensemble distingue le secteur occidental surélevé avec le Grand Bain et des secteurs résidentiels à l’est. Les deux relevés couvrent des surfaces différentes.'],
+      ['B · Standard et entretien', 'Kenoyer donne des briques crues de 10 × 20 × 40 cm dans des murailles du Harappa ancien. Scénario fictif : dans deux îlots d’une ville type, trois canaux de même largeur se rejoignent. Le raccord de l’îlot B recoupe le sol construit avec le premier drain.'],
+      ['C · Objet 49.40.3', 'Fragment de sceau en stéatite chauffée du Met, phase harappéenne mature (vers 2600–1900). Motif dit de licorne, signes brefs et objet au sens discuté. La notice donne une attribution à la vallée de l’Indus, sans préciser ici le bâtiment de découverte.']
+    ],
+    task: 'Simplifiez le rapport des dimensions de B. Comparez les échelles d’A et datez relativement le raccord fictif. Défendez une coordination centrale et une coordination entre unités locales à partir d’indices explicites. Donnez un test pour chacune et expliquez ce que C permet de soutenir.',
+    rubric: [['Provenance, plan et phases',5],['Calcul et interprétation du standard',4],['Deux modèles et contrôles',7],['Lecture du sceau et limites',4]],
+    correction: [
+      '10:20:40 devient 1:2:4. Un rapport commun autorise des mesures absolues différentes. A compare une zone précise et plusieurs secteurs d’une autre ville. La surface ou la densité de traits n’y est pas comparable directement.',
+      'Le raccord de B est postérieur au sol qu’il recoupe. Une administration commune peut avoir planifié un réseau puis organisé sa maintenance en phases. Des unités de quartier peuvent aussi avoir raccordé plus tard leurs installations. Tester, sur une même phase, les récurrences de chantiers, marques de lots, entretien et accès.',
+      'Le sceau documente un support et des conventions graphiques. Le signe et sa traduction demeurent des problèmes distincts. Pour associer ce type d’objet à un contrôle particulier, chercher empreintes et contextes d’usage, en distinguant échange, stockage et information sur le pouvoir.'
+    ],
+    errors: 'Confondre largeur égale et chantier synchrone, supposer qu’un plan saisit toute la ville ou traduire un titre de souverain à partir d’un signe.',
+    revised: 'Dans B, supposez qu’un autre quartier utilise des briques 7 × 14 × 28 cm. Reprenez le standard, l’hypothèse sur l’entretien et les preuves qui permettraient d’aller plus loin.'
+  },
   'nubie-kerma': {
     title: 'Enquêter sur l’autorité en Nubie à partir de trois archives', minutes: 35,
     corpusLabel: 'A et B : notices de synthèse d’après le rapport de Qustul et celui de Pré-Kerma [1, 2, 5]. C : synthèse du dossier patrimonial soudanais et de la mission [3, 4].',
