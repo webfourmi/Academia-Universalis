@@ -298,9 +298,10 @@ function showMathFoundationLesson(content,lesson) {
   bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
   if(validReadingTools(S.readingTools)&&S.readingTools)applyLessonAppearance(content,S.readingTools);
   const seminarField=content.querySelector('#math-seminar');
+  bindSeminarGuides(content);
   const archive=document.createElement('section');
   archive.className='card';
-  archive.innerHTML='<h3>Historique du séminaire</h3><label>Version <select data-stage><option value="first">Initiale</option><option value="revised">Révisée</option></select></label><label>Correction reçue <textarea data-feedback maxlength="12000"></textarea></label><button type="button" data-archive>Archiver cette version</button><p role="status"></p><div data-entries></div>';
+  archive.innerHTML='<h3>Historique du séminaire</h3><label>Étape du rendu <select data-stage><option value="first">Premier rendu</option><option value="revised">Après révision</option></select></label><label>Retour reçu ou mes remarques (facultatif) <textarea data-feedback maxlength="12000"></textarea></label><button type="button" data-archive>Archiver cette version</button><p role="status"></p><div data-entries></div>';
   seminarField.parentElement.append(archive);
   const archiveKey=key+'-seminaire';
   const entries=()=>Array.isArray(S.seminarArchive?.[archiveKey])?S.seminarArchive[archiveKey]:[];
@@ -440,12 +441,15 @@ function mathModelQuizMarkup(quiz) {
 }
 
 function mathModelSeminar() {
+  const dossier='Ana affirme que la somme de deux impairs est paire parce que 3 + 5 = 8 et 5 + 7 = 12. Bilal pose deux entiers impairs quelconques et les écrit 2k + 1 et 2m + 1.';
+  const question='Compare les deux démarches. Rédige l’argument de Bilal jusqu’à la conclusion, puis explique pourquoi l’hypothèse « deux nombres impairs » est importante en donnant un contre-exemple si l’un des deux est pair.';
   return `<section><h3>Séminaire · Évaluer une justification</h3>
-  <p><strong>Dossier intégré</strong> · Ana affirme que la somme de deux impairs est paire parce que 3 + 5 = 8 et 5 + 7 = 12. Bilal pose deux entiers impairs quelconques et les écrit 2k + 1 et 2m + 1. Les écritures de parité et la portée des exemples sont traitées aux sections 1 à 3.</p>
-  <p>Compare les deux démarches. Rédige l’argument de Bilal jusqu’à la conclusion, puis explique pourquoi l’hypothèse « deux nombres impairs » est importante en donnant un contre-exemple si l’un des deux est pair.</p>
+  <p><strong>Dossier intégré</strong> · ${dossier} Les écritures de parité et la portée des exemples sont traitées aux sections 1 à 3.</p>
+  <p>${question}</p>
   <label for="math-seminar">Ma réponse au séminaire</label><textarea id="math-seminar" aria-describedby="math-seminar-count" maxlength="12000">${e(S.notes['math-fondements-1-seminaire'])}</textarea><p id="math-seminar-count"></p><p data-math-seminar-status role="status"></p>
+  ${seminarNextSteps('math-seminar',{question:dossier+' '+question,correction:'math-seminar-correction',max:6})}
   ${seminarGradeForm('math-fondements-1-seminaire', 6)}
-  <details><summary>Corrigé indicatif et barème sur 6</summary>
+  <details id="math-seminar-correction"><summary>Corrigé indicatif et barème sur 6</summary>
     <ol><li>2 points · Deux exemples soutiennent la conjecture. Ils ne vérifient que deux couples (section 2).</li>
     <li>2 points · Pour k et m entiers quelconques, (2k + 1) + (2m + 1) = 2(k + m + 1), avec k + m + 1 entier (sections 1 et 3).</li>
     <li>2 points · Par exemple, 2 + 3 = 5. Ce couple montre que la conclusion peut échouer si l’un des deux entiers est pair (section 3).</li></ol>
@@ -591,8 +595,9 @@ function mathFoundationSeminar(key,guide) {
     <label for="math-seminar">Ma réponse au séminaire</label><textarea id="math-seminar" aria-describedby="math-seminar-count" maxlength="12000">${e(S.notes[key+'-seminaire'])}</textarea>
     <p id="math-seminar-count"></p>
     <p data-math-seminar-status role="status"></p>
+    ${seminarNextSteps('math-seminar',{question:seminarQuestionText(prompt),correction:'math-seminar-correction',max:6})}
     ${seminarGradeForm(key+'-seminaire', 6)}
-    <details><summary>Corrigé indicatif et barème sur 6</summary><ol>
+    <details id="math-seminar-correction"><summary>Corrigé indicatif et barème sur 6</summary><ol>
       ${rubric.map(item=>`<li>2 points · ${item}</li>`).join('')}
     </ol><p>Toute démarche équivalente, explicitement justifiée, vaut les mêmes points.</p></details></section>`;
 }

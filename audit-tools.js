@@ -3307,6 +3307,7 @@ function tutorPanel(course,lesson) {
     <label data-tutor-work hidden>Joindre au prompt <select><option value="">Aucune production</option></select></label>
     <label>Prompt <textarea readonly rows="7"></textarea></label><button>Copier le prompt</button><p role="status"></p>`;
   const select=panel.querySelector('select'), prompt=panel.querySelector('textarea');
+  let seminarReview;
   const workLabel=panel.querySelector('[data-tutor-work]');
   const workSelect=workLabel.querySelector('select');
   const math=course.key==='math';
@@ -3334,10 +3335,25 @@ function tutorPanel(course,lesson) {
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
     const work=choices().find(([label])=>label===workSelect.value);
     prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`+(work?'\n\nMa production · '+work[0]+'\n'+work[1]:'');
+    if(seminarReview){
+      const {question,text,max,rubric}=seminarReview;
+      prompt.value=`Rôle : Correcteur de séminaire. Donne un retour sur cette copie en français : points solides, lacunes et pistes concrètes de révision. Justifie chaque appréciation à partir du texte. ${rubric?`Propose une note indicative sur ${max} uniquement si les critères fournis permettent de la justifier.`:'Aucun barème n’est fourni : donne un retour qualitatif, sans inventer de note.'}
+Cours : ${course.title} · ${lesson.title}
+Question du séminaire : ${question}
+${rubric?'Barème et repères du cours :\n'+rubric+'\n':''}
+Ma réponse :
+${text}`;
+    }
   };
   updateWork();draw();
-  select.onchange=draw;
-  workSelect.onchange=draw;
+  panel.prepareSeminarReview=review=>{
+    seminarReview=review;
+    updateWork();
+    workSelect.value='';
+    select.value='Correcteur';
+    draw();
+  };
+  select.onchange=workSelect.onchange=()=>{seminarReview=undefined;draw();};
   panel.ontoggle=()=>{if(panel.open){updateWork();draw();}};
   panel.querySelector('button').onclick=async()=>{
     const status=panel.querySelector('[role=status]');
