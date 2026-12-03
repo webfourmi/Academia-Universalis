@@ -105,6 +105,24 @@ const historyCycleOneWork = {
 };
 
 const historyCycleTwoWork = {
+  nil: {
+    title: 'Narmer : image royale ou récit de bataille ?', minutes: 35,
+    corpusLabel: 'A et B : descriptions originales des deux faces, d’après OpenStax, figure 3.18, source [1] du cours. C : scénario fictif.',
+    documents: [
+      ['A · Couronne blanche', 'Un personnage royal de grande taille lève une massue au-dessus d’un captif agenouillé. Il porte la couronne blanche.'],
+      ['B · Couronne rouge', 'Le roi porte la couronne rouge dans une procession. Deux animaux fantastiques aux longs cous entrelacés figurent dans un autre registre. Le manuel date la palette vers 3150–3000 av. J.-C.'],
+      ['C · Hypothèse à tester', 'Un chercheur fictif propose que la palette représente une seule bataille ayant unifié toute la vallée en une journée. Aucun lieu de bataille ni date indépendante ne sont fournis.']
+    ],
+    task: 'Situez Haute et Basse-Égypte. Distinguez quatre observations et deux interprétations. Discutez C, proposez deux preuves indépendantes et concluez en citant A et B.',
+    rubric: [['Repères spatiaux et chronologiques',4],['Observations et attributs',6],['Critique de l’hypothèse',6],['Preuves complémentaires et conclusion',4]],
+    correction: [
+      'Haute-Égypte au sud en amont, Basse-Égypte au nord vers le delta. La plage 3150–3000 av. J.-C. situe approximativement l’objet, non la date d’une bataille.',
+      'A et B montrent notamment deux couronnes, un geste de domination, une procession et des animaux fantastiques. Les scènes construisent une image de souveraineté ; leur lecture comme affirmation d’autorité sur les deux régions est une interprétation.',
+      'C dépasse le corpus : ni durée ni localisation de l’événement ne sont établies. Comparer les contextes datés de plusieurs sites et la distribution d’indices administratifs ou d’inscriptions royales. Ces séries peuvent renseigner la progression de l’intégration politique sans démontrer une bataille unique.'
+    ],
+    errors: 'Inverser Haute et Basse-Égypte, confondre date de fabrication et date d’un événement, traiter une image cérémonielle comme un reportage.',
+    revised: 'Reprenez Former un royaume. Imaginez que des indices administratifs royaux apparaissent dans deux sites à des dates différentes. Expliquez ce que cela change à C et quelles incertitudes de datation demeurent.'
+  },
   uruk: {
     title: 'Une tablette peut-elle expliquer le fonctionnement d’une ville ?', minutes: 35,
     corpusLabel: 'A : notice muséale résumée dans le cours, source [3]. B : scénario fictif, sans attribution à une fouille réelle.',
