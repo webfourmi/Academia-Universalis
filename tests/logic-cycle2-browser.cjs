@@ -1,0 +1,64 @@
+const assert=require('node:assert/strict');
+const {chromium,devices}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ try{
+  const context=await browser.newContext({...devices['Pixel 7']});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const open=()=>page.evaluate(()=>{go(1);course(0,6);});
+  await page.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
+  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  await open();
+  assert.equal(await page.locator('#history-progress').getAttribute('max'),'9');
+  assert.equal(await page.locator('section[aria-labelledby=logic-cycle-1] [data-lesson]').count(),3);
+  assert.equal(await page.evaluate(()=>courseCampusActivities(firstYearCourses[6],'Laboratoire').filter(a=>a.section==='lesson-logic-lab').length),7);
+  const c=page.locator('section[aria-labelledby=logic-cycle-2]');
+  const names=await c.locator('.lesson-name').allTextContents();
+  assert.equal(names.length,6);
+  for(const name of names){
+   await c.getByRole('button',{name,exact:false}).click();
+   await page.evaluate(()=>jumpToStudySection('lesson-logic-lab'));
+   const lab=page.locator('[data-formal-logic-lab]');
+   assert.ok(await lab.isVisible(),name);
+   await lab.getByRole('button',{name:'Vérifier le cas'}).tap();
+   assert.ok((await lab.locator('[data-logic-feedback]').innerText()).length>25,name);
+   assert.ok(await lab.locator('tbody tr').count(),name);
+   assert.equal(await page.locator('#lesson-reading').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,name);
+   await page.locator('#history-back').click();
+  }
+  await c.getByRole('button',{name:/paradoxe de Russell/}).tap();
+  await page.evaluate(()=>jumpToStudySection('lesson-logic-lab'));
+  const r=page.locator('[data-formal-logic-lab=russell-ensembles]');
+  const selector=r.getByRole('combobox');
+  await selector.selectOption('1');await r.getByRole('button',{name:'Vérifier le cas'}).tap();
+  assert.match(await r.locator('tbody').innerText(),/Contradiction/);
+  await selector.selectOption('2');
+  assert.equal(await r.locator('[data-logic-table]').isVisible(),false);
+  await r.getByRole('button',{name:'Vérifier le cas'}).tap();
+  assert.match(await r.locator('[data-logic-feedback]').innerText(),/ce qui ne veut pas dire/);
+  await r.getByRole('textbox').fill('Ne pas confondre inclusion et appartenance.');
+  await r.getByRole('button',{name:'Enregistrer',exact:true}).tap();
+  await page.evaluate(()=>openSubjectNotebook('Logique'));
+  const note=page.locator('[data-note-key="logique:russell-ensembles:laboratoire-prediction"]');
+  assert.ok(await note.isVisible());
+  await note.getByRole('button',{name:/Prédiction.*Russell/}).tap();
+  assert.equal(await r.locator('[data-logic-prediction] + div').innerText(),'Ne pas confondre inclusion et appartenance.');
+  await open();
+  await c.getByRole('button',{name:/Évaluation du cycle II/}).tap();
+  const exam='logique-cycle2-examen';
+  await page.locator('#project-'+exam).fill('Une preuve et un contre-modèle.');
+  await page.locator('#project-'+exam+' + div + button').tap();
+  const score=page.locator('#exam-second-'+exam),save=page.locator('#exam-second-'+exam+' + div + button');
+  await score.fill('25');await save.tap();
+  assert.match(await save.locator('xpath=following-sibling::p[1]').innerText(),/entre 0 et 20/);
+  await score.fill('16');await save.tap();
+  await context.setOffline(true);
+  await page.reload();await open();
+  await c.getByRole('button',{name:/Évaluation du cycle II/}).tap();
+  assert.equal(await page.locator('#project-'+exam+' + div').innerText(),'Une preuve et un contre-modèle.');
+  assert.equal(await page.locator('#exam-second-'+exam+' + div').innerText(),'16');
+  assert.deepEqual(errors,[]);
+  console.log('Logique II sur mobile : six ateliers, deux cas de Russell, carnet et examen hors connexion.');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -24,7 +24,8 @@ const releaseBaselines=[
   ['83ff246e59a1ab2779fdb3153e7f7059fc331604','V0.62.5','academia-v0625'],
   ['b61ccc32d8d3b88e5d3e1150b556f20930d658c9','V0.62.6','academia-v0626'],
   ['e418402aabfb1d0d73e7812d32bb2d205b873e64','V0.62.7','academia-v0627'],
-  ['9230ec1cff542087da626593bfe049721bd77b52','V0.62.8','academia-v0628']
+  ['9230ec1cff542087da626593bfe049721bd77b52','V0.62.8','academia-v0628'],
+  ['e1bb0d5b586b69ba673e80f2ef58c56bc2b83f08','V0.62.9','academia-v0629']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -37,6 +38,13 @@ async function verifyUpgrade(base,version,oldCache){
   if(oldCache!=='academia-v0540'){
     original.curriculum='mecatronique';
     original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
+  }
+  if(oldCache==='academia-v0629'){
+    original.history['logique:validite']=true;
+    original.notes['logique:validite']='Ancienne note sur les contre-modèles.';
+    original.notes['synthese:logique-cycle1-examen']='Ancienne copie du cycle I.';
+    original.notes['synthese:logique-cycle1-examen-note-initiale']='15';
+    original.notes['physique:ondes']='Ancienne note de physique.';
   }
   if(oldCache==='academia-v0628'){
     original.history['physique:ondes']=true;
@@ -145,9 +153,9 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.9/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.10/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0629']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v06210']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -161,7 +169,14 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(oldCache==='academia-v0628'){
+    if(oldCache==='academia-v0629'){
+    original.history['logique:validite']=true;
+    original.notes['logique:validite']='Ancienne note sur les contre-modèles.';
+    original.notes['synthese:logique-cycle1-examen']='Ancienne copie du cycle I.';
+    original.notes['synthese:logique-cycle1-examen-note-initiale']='15';
+    original.notes['physique:ondes']='Ancienne note de physique.';
+  }
+  if(oldCache==='academia-v0628'){
     original.history['physique:ondes']=true;
     original.notes['physique:forces:laboratoire-hypothese']='Prédiction du chariot avant la mise à jour.';
     original.notes['physique:ondes']='Ancienne note sur les ondes.';
@@ -275,7 +290,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.9, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.10, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

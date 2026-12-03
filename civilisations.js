@@ -58,11 +58,18 @@ function showCourse(course) {
   const {title, introduction, key, lessons, links = []} = course;
   const entryResource = courseIntroductions[key];
   const physicsIds=key==='physique'?physicsYearCycles.flatMap(c=>c.ids):[];
+  const logicIds=key==='logique'?[...logicCycleOneIds,...logicCycleTwoIds]:[];
   const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.filter((lesson,index)=>
-     (key!=='litterature'||index<6||lesson.literatureCycle) && (key!=='physique'||physicsIds.includes(lesson.id))).map(lesson=>[course,lesson.id]);
+     (key!=='litterature'||index<6||lesson.literatureCycle) && (key!=='physique'||physicsIds.includes(lesson.id)) && (key!=='logique'||logicIds.includes(lesson.id))).map(lesson=>[course,lesson.id]);
   const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
   const lessonRow=(lesson,index)=>`<li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`;
   const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?lessonRow(lesson,index):'').join('')}</ol>`;
+  const logicModules=()=>`
+    <section aria-labelledby="logic-cycle-1"><h3 id="logic-cycle-1">Cycle I · Évaluer les raisons</h3>${lessonRows(l=>logicCycleOneIds.includes(l.id))}
+      <p><button class="title-action" type="button" onclick="openLogicCycleExam(1)">Évaluation du cycle I · Évaluer les raisons</button></p></section>
+    <section aria-labelledby="logic-cycle-2"><h3 id="logic-cycle-2">Cycle II · De la formule au contre-modèle</h3>${lessonRows(l=>logicCycleTwoIds.includes(l.id))}
+      <p><button class="title-action" type="button" onclick="openLogicCycleExam(2)">Évaluation du cycle II · De la formule au contre-modèle</button></p></section>
+    <details class="card"><summary>Applications et compléments de mécatronique</summary>${lessonRows(l=>!logicIds.includes(l.id))}</details>`;
   const physicsModules=()=>physicsYearCycles.map(({number,title,ids})=>`
     <section aria-labelledby="physics-cycle-${number}"><h3 id="physics-cycle-${number}">Cycle ${number} · ${e(title)}</h3>
       <ol class="lesson-list" start="${(number-1)*6+1}">${ids.map(id=>{
@@ -118,7 +125,7 @@ function showCourse(course) {
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Les six cycles sont accessibles dans l’ordre ou séparément. Les rappels sont facultatifs. Les laboratoires virtuels ne demandent ni montage sur secteur ni manipulation de source radioactive.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
-    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():lessonRows()}
+    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
@@ -1530,6 +1537,7 @@ function bindPsychologyLab(v,lesson){
 }
 
 function bindLogicLab(view, lesson) {
+  if (lesson.logicLab) { bindFormalLogicLab(view,lesson); return; }
   if (lesson.id !== 'validite') return;
   const panel = document.createElement('section');
   panel.className = 'card';
@@ -1553,6 +1561,37 @@ function bindLogicLab(view, lesson) {
     panel.querySelector('[role=status]').textContent = 'P → Q : '+label(implication)
       +' ; deuxième prémisse : '+label(premise)+' ; conclusion : '+label(conclusion)
       +'. '+(countermodel ? 'Cette ligne est un contre-modèle.' : 'Cette ligne ne fournit pas de contre-modèle.');
+  };
+  view.querySelector('#lesson-labs')?.append(panel);
+}
+
+function bindFormalLogicLab(view,lesson){
+  const lab=lesson.logicLab;
+  const panel=document.createElement('section');
+  panel.className='card';panel.dataset.formalLogicLab=lesson.id;
+  panel.innerHTML=`<h3 id="lesson-logic-lab" tabindex="-1" class="au-activity-heading au-lab-heading">Laboratoire de logique</h3>
+    <p>${e(lab.prompt)}</p>
+    <label>Cas à examiner <select>${lab.models.map((model,i)=>'<option value="'+i+'">'+e(model.name)+'</option>').join('')}</select></label>
+    <label>Ma prédiction / mon raisonnement <textarea rows="3" maxlength="12000" data-logic-prediction></textarea></label>
+    <button type="button" data-logic-reveal>Vérifier le cas</button>
+    <p role="status" data-logic-feedback></p>
+    <div hidden data-logic-table class="lesson-table" role="region" aria-label="Résultat du modèle" tabindex="0">
+      <table><caption>Résultat pour le cas choisi</caption><thead><tr>${lab.headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')}</tr></thead><tbody></tbody></table>
+    </div>`;
+  const select=panel.querySelector('select');
+  const field=panel.querySelector('[data-logic-prediction]');
+  const table=panel.querySelector('[data-logic-table]');
+  const feedback=panel.querySelector('[data-logic-feedback]');
+  const key='logique:'+lesson.id+':laboratoire-prediction';
+  field.value=S.notes[key]||'';
+  installSavedAnswer(field,key);
+  const reveal=panel.querySelector('[data-logic-reveal]');
+  select.onchange=()=>{table.hidden=true;feedback.textContent='';};
+  reveal.onclick=()=>{
+    const model=lab.models[Number(select.value)];
+    table.querySelector('tbody').innerHTML=model.rows.map(row=>'<tr>'+row.map(value=>'<td>'+e(value)+'</td>').join('')+'</tr>').join('');
+    table.hidden=false;
+    feedback.textContent=model.feedback;
   };
   view.querySelector('#lesson-labs')?.append(panel);
 }
