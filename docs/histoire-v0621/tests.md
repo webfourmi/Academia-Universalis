@@ -48,3 +48,7 @@ Les onze suites `tests/*.cjs` passent en local sur Node et Chromium 158. Les six
 | Essais physiques | Aucun appareil physique, assistance vocale ou matériel AU-01 utilisé. |
 
 La première recette du cycle II a repéré une note d’entraînement enregistrée mais sans raccourci vers sa leçon. Le rattachement au carnet a été corrigé pour la clé dédiée. La suite navigateur a réussi après correction, puis l’ensemble des suites a été relancé avec succès après ajout des repères géographiques.
+
+## Phase 10 · Dossier de réception et reprise du cycle III
+
+Renvois internes et cohérence des tableaux vérifiés. Six identifiants de cycle, 17 séquences associées sur 36, 18 h sur le cycle et 100 h annuelles. La suite history-cycle passe après rédaction. Aucun changement de code pendant cette phase.
