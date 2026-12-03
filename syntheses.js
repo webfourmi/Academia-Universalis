@@ -1,5 +1,47 @@
 const writtenProjects = [
   {
+    id:'physique-annee1-examen',
+    title:'Physique · Dossier expérimental final (120 minutes)',
+    question:'Les données suivantes sont simulées, avec une méthode à discuter. A : un chariot de 2 kg est lâché et avance sur une piste. Les vitesses aux points A et B valent 0,50 et 1,50 m/s, la baisse d’énergie potentielle entre A et B est de 3,00 J. Chaque vitesse est connue à ±0,05 m/s. B : une source virtuelle de 6 V alimente en parallèle des résistances idéales de 100 et 200 Ω. On relève un courant total de 82 mA à ±3 mA, la tension de 6 V et les résistances étant supposées exactes pour cet exercice. C : un résumé scientifique rapporte un délai d’environ 6,9 ms entre deux détecteurs, pour une onde se propageant à c. Pour ces trois cas, identifie le système, calcule les grandeurs utiles en SI, compare la prédiction aux données et justifie les limites. Propose un test de contrôle par cas. Rédige une seconde production après correction.',
+    rubric:['Modèles, hypothèses et définitions des systèmes · 4 points','Calculs de mécanique et d’électricité, unités · 7 points','Interprétation des écarts et du délai · 6 points','Contrôles reproductibles et limites · 3 points'],
+    correction:'A : ΔEc = ½m(1,50²−0,50²) = 2,00 J. L’écart au bilan mécanique sans dissipation vaut 1,00 J ; en prenant les extrêmes des vitesses, ΔEc est entre 1,80 et 2,20 J, donc le bilan dissipatif est compatible avec 0,80 à 1,20 J sous les hypothèses fixées. Ne pas attribuer automatiquement l’écart à un seul frottement : vérifier par exemple référence de hauteur, mesure de vitesse et répétitions. B : 60 + 30 = 90 mA attendus ; l’intervalle [79 ; 85] mA n’inclut pas 90 mA. Contrôler résistance effective, unités et montage virtuel. C : 0,0069 s × 3,0 × 10⁸ m/s ≈ 2 070 km de différence projetée de trajet ; ce n’est pas une distance à la source. Vérifier la concordance des formes d’onde et les incertitudes instrumentales avec la publication. Dans chaque cas, séparer prédiction, mesure simulée et interprétation.'
+  },
+  {
+    id:'physique-cycle2-examen',
+    title:'Physique · Cycle II · Conservation et collisions (90 minutes)',
+    question:'A : un chariot de 2 kg quitte le repos et perd 16 J d’énergie potentielle. Il dissipe 4 J avant une collision et adhère ensuite à un chariot immobile de 1 kg. Modéliser les deux phases séparément : énergie cinétique puis vitesse avant choc ; vitesse et énergie cinétique après choc. Justifier les lois et les unités, et proposer un contrôle virtuel.',
+    rubric:['Choix des systèmes et des deux phases · 4 points','Bilan de descente et vitesse avant choc · 6 points','Quantité de mouvement, vitesse et énergie après choc · 7 points','Limites, unités et contrôle · 3 points'],
+    correction:'Descente : Ec = 16−4 = 12 J. Pour 2 kg, v = √12 ≈ 3,46 m/s. Pendant le choc, si l’impulsion extérieure est négligeable, les 3 kg ont vf = 2√12/3 ≈ 2,31 m/s. Ec après choc = ½×3×(2√12/3)² = 8 J. La différence de 4 J du choc ne doit pas être confondue avec les 4 J de la descente. Contrôler les vitesses juste avant et après le choc simulé, et discuter l’axe positif.'
+  },
+  {
+    id:'physique-cycle3-examen',
+    title:'Physique · Cycle III · Bilan thermique (90 minutes)',
+    question:'Refroidissement simulé : 0,20 kg d’eau passe de 32 °C à 27 °C, sans changer d’état, à travail négligeable. Prendre c = 4,18 kJ/(kg·K). Puis comparer un échange idéal de 500 J entre deux thermostats à 330 K et 290 K. Calculer les bilans et préciser la différence entre ces deux modèles ; ne pas chauffer d’eau pour réaliser l’épreuve.',
+    rubric:['Systèmes et conventions de signe · 4 points','Bilan du liquide et unités · 6 points','Bilan d’entropie et interprétation · 7 points','Comparaison et limites · 3 points'],
+    correction:'Eau : ΔT = −5 K, Q = 0,20×4,18×(−5) = −4,18 kJ ; à travail négligeable, ΔU≈Q. Thermostats : ΔS = 500(1/290−1/330) ≈ +0,209 J/K. Le signe positif correspond au transfert spontané du chaud au froid. La température de l’eau évolue : ne pas traiter cet échantillon comme un thermostat à une température unique. Un contrôle consiste à distinguer chaleur perdue par l’eau et chaleur éventuellement absorbée par le récipient.'
+  },
+  {
+    id:'physique-cycle4-examen',
+    title:'Physique · Cycle IV · Mesurer sans exposition optique (90 minutes)',
+    question:'Dans une simulation, un écho revient en 42 ms dans l’air (343 m/s). Une lentille convergente mince forme une image nette à 20 cm pour un objet à 30 cm. Calcule la distance à la paroi et la focale, puis explique le sens et la taille relative de l’image. Propose un contrôle sur données virtuelles ; aucun Soleil, laser ou son intense.',
+    rubric:['Schémas et définition des distances · 4 points','Calcul de l’écho et unités · 5 points','Focale et grandissement · 8 points','Contrôle et domaine du modèle · 3 points'],
+    correction:'Écho : 42 ms = 0,042 s ; d = 343×0,042/2 ≈ 7,20 m. Lentille : f = (1/30+1/20)⁻¹ = 12 cm. Grandissement −20/30 = −2/3 : image renversée et réduite. Tester une autre distance objet bien au-delà du foyer et comparer entre plusieurs couples (do,di). Une confusion entre trajet total et trajet simple doublerait le premier résultat.'
+  },
+  {
+    id:'physique-cycle5-examen',
+    title:'Physique · Cycle V · Circuit virtuel et induction (90 minutes)',
+    question:'Une source idéale de 6 V alimente en parallèle 150 Ω et 300 Ω. Calcule les deux courants, le courant total et la puissance totale. Indépendamment, un flux par spire augmente de 0,004 Wb en 0,20 s à travers 30 spires, dans un modèle virtuel. Calcule le module moyen de la force électromotrice, explique le signe et propose un contrôle. Aucun montage réel.',
+    rubric:['Schéma et conventions de repérage · 4 points','Courants de branche et courant total · 6 points','Puissance et induction, sens · 7 points','Sécurité, unités et contrôle · 3 points'],
+    correction:'Branche 1 : 6/150 = 40 mA ; branche 2 : 20 mA ; total : 60 mA. P = 6×0,060 = 0,36 W. Induction : |ℰ| = 30×0,004/0,20 = 0,60 V. Le signe dépend du contour orienté et le sens induit s’oppose à la variation du flux. Contrôler la somme au nœud et tester une rampe de flux deux fois plus lente dans la simulation.'
+  },
+  {
+    id:'physique-cycle6-examen',
+    title:'Physique · Cycle VI · Modèles modernes et preuve (90 minutes)',
+    question:'A : pour deux événements à la même place dans un véhicule, Δτ = 6 s et v = 0,80 c. B : des photons de 2,8 eV éclairent une surface de travail de sortie 2,1 eV dans un modèle à un photon. C : la collaboration LIGO compare des formes d’onde enregistrées par plusieurs instruments. Calcule la durée extérieure et l’énergie d’émission maximale ; décris une observation, une hypothèse et une inférence dans C. Aucun dispositif réel.',
+    rubric:['Définitions et hypothèses des modèles · 4 points','Calcul relativiste et événements · 5 points','Effet photoélectrique et unités · 5 points','Analyse de la preuve et limite · 6 points'],
+    correction:'A : γ = 1/√(1−0,64) = 5/3 et Δt = 10 s ; c’est l’intervalle des mêmes émissions dans l’autre référentiel, pas le délai de réception. B : 2,8−2,1 = 0,7 eV au maximum, le seuil est franchi dans le modèle à un photon. C : le signal instrumental est observé, la forme attendue est construite avec un modèle, la nature de la source est inférée après comparaison du signal et du bruit. Une seule ressemblance ou un délai ne suffirait pas à cette identification.'
+  },
+  {
     id:'litterature-annee1-examen',
     title:'Littérature · Dossier comparé final (120 minutes)',
     question:'Choisis deux documents consultables gratuitement de deux cycles et de traditions distinctes. Option hors ligne fournie : A, scène originale. À la gare, La Gardienne : « Vous deviez rentrer avant le signal. » L’Enfant : « J’ai entendu un autre signal. » Une voix, hors de scène : « Il n’y a jamais eu de signal. » B, bref récit original. Le lendemain, la tour semblait vide ; Maïa se souvint que la lumière y brûlait, mais seulement les jours qu’elle n’avait pas vécus. Si tu prends le corpus original fourni, compare ses formes à deux traditions analysées dans les cours, sans lui attribuer ces traditions. En 650 à 900 mots : (1) identifie les supports et formule une problématique ; (2) analyse deux indices précis par document ; (3) compare un procédé et explique une différence de contexte ou de forme ; (4) formule une objection et explique la limite de la comparaison. Si tes documents sont des traductions, indique auteur, traducteur et édition. Révise au moins un paragraphe après le corrigé.',
@@ -107,9 +149,9 @@ function showWrittenProjects() {
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^litterature-(?:cycle[456]|annee1)-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
       <details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^litterature-(?:cycle[456]|annee1)-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
     installSavedAnswer(input,'synthese:'+input.dataset.project);
@@ -128,7 +170,14 @@ function openLiteratureAnnualExam(){
   jumpToStudySection('project-litterature-annee1-examen');
 }
 
+function openPhysicsYearExam(cycle){
+  showWrittenProjects();
+  jumpToStudySection('project-physique-'+(cycle==='annee1'?cycle:'cycle'+cycle)+'-examen');
+}
+
 function noteTitle(key) {
+  const phys=/^synthese:physique-(cycle[2-6]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
+  if(phys)return 'Physique · '+(phys[1]==='annee1'?'Dossier annuel':'Évaluation du '+phys[1].replace('cycle','cycle '))+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[phys[2]]||'');
   const laterLiterature=/^synthese:litterature-(cycle[456]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
   if(laterLiterature)return 'Littérature · '+({cycle4:'Évaluation du cycle IV',cycle5:'Évaluation du cycle V',cycle6:'Évaluation du cycle VI',annee1:'Dossier annuel'}[laterLiterature[1]])+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[laterLiterature[2]]||'');
   const literatureThree=/^synthese:litterature-cycle3-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
@@ -148,6 +197,8 @@ function noteTitle(key) {
     const directedWork=historyDirectedWork(target.course,target.lesson);
     if (directedWork && key.includes(':td:0')) return 'TD · '+directedWork.title+(key.endsWith(':revision')?' · Seconde production':'');
     if (target.course.key==='histoire' && key.endsWith(':entrainement')) return 'Entraînement · '+target.lesson.title;
+    if (key.endsWith(':laboratoire-hypothese')) return 'Hypothèse · '+target.lesson.title;
+    if (key.endsWith(':laboratoire-interpretation')) return 'Interprétation · '+target.lesson.title;
     if (key.endsWith(':recherche')) return 'Recherche · '+target.lesson.title;
     if (key.endsWith(':seminaire-approfondi')) return 'Séminaire approfondi · '+target.lesson.title;
     if (key.endsWith(':seminaire')) return 'Séminaire · '+target.lesson.title;
@@ -169,7 +220,7 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|litterature-(?:cycle[2-6]|annee1))-examen-note-(initiale|revisee)$/.test(key);
+ const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1))-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();
