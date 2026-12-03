@@ -191,7 +191,35 @@ function historyRangeFigure(title, rows, {min,max,ticks,unit,oldestFirst=false,c
     height,caption);
 }
 
+function historyNileMap() {
+  const sites = [
+    [159,37,'Delta · Basse-Égypte'],
+    [159,72,'Vallée · Haute-Égypte'],
+    [154,107,'Nekhen'],
+    [148,139,'1re cataracte · Assouan'],
+    [153,177,'Qustul · Basse-Nubie'],
+    [145,210,'2e cataracte'],
+    [150,244,'3e cataracte'],
+    [157,275,'Kerma · Haute-Nubie']
+  ];
+  return historyEvidenceFigure('Repères de la vallée du Nil',
+    'Schéma orienté nord en haut. Le Nil coule vers le delta. En remontant, Nekhen précède Assouan puis Qustul et Kerma.',
+    `<path d="M157 280Q140 255 149 239T145 207T153 174T148 137T156 103T159 67V37L130 16M159 37L183 16" stroke="#387e9a" stroke-width="4" fill="none"/>
+      <path d="M36 57V23L29 32M36 23L43 32" stroke="currentColor" fill="none"/>
+      <text x="54" y="34" fill="currentColor" font-size="12">Nord · aval</text>
+      <g fill="currentColor" font-size="13">${sites.map(([x,y,name])=>
+        `<circle cx="${x}" cy="${y}" r="3"/><text x="178" y="${y+4}">${e(name)}</text>`).join('')}</g>`,
+    294,'Carte schématique originale, sans distances ni frontières. Ordre des repères d’après les notices de Nekhen [4], Qustul [5] et la localisation de Kerma dans le dossier du Soudan à l’UNESCO. Les positions correspondent à des lieux ou secteurs, pas à une extension politique.');
+}
+
 function historyCycleEvidence(lesson) {
+  if (lesson.id==='nil') {
+    return historyNileMap()+historyRangeFigure('Repères comparés · Nil au tournant du IVe millénaire',
+      [['Prédynastique',4500,3100],['Débuts dynastiques',3100,2649],
+       ['Ancien Empire',2649,2150],['Groupe A',3700,2800],['Qustul, E24069',3100,3100]],
+      {min:2000,max:4500,ticks:[4500,4000,3500,3000,2500,2000],unit:'av. n. è.',
+        oldestFirst:true,caption:'Échelle chronologique linéaire. Les bandes suivent les conventions du Met [2]. Qustul est un repère approximatif d’après la notice de Chicago [5], pas la durée d’un règne. Les chronologies régionales ont des recouvrements.'});
+  }
   if (lesson.id==='evolution-humaine') {
     return historyRangeFigure('Deux matériaux, deux estimations',
       [['Silex · TL',281,349],['Dent · U/ESR',254,318]],
