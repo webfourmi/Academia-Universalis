@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const old=['premisses','validite','induction'];
+const logicLessons=old.map(id=>({id,revision:7,sections:[]}));
+const ctx=vm.createContext({logicLessons});
+assert.ok(fs.existsSync('logique-cycle2.js'),'Les leçons du cycle II doivent être intégrées.');
+vm.runInContext(fs.readFileSync('logique-cycle2.js','utf8'),ctx);
+assert.equal(logicLessons.length,9);
+assert.deepEqual(logicLessons.slice(0,3).map(l=>[l.id,l.revision]),old.map(id=>[id,7]));
+const ids=['connecteurs-logiques','tables-equivalences','deduction-naturelle','quantificateurs','contre-modeles-predicats','russell-ensembles'];
+assert.deepEqual(logicLessons.slice(3).map(l=>l.id),ids);
+for(const l of logicLessons.slice(3)){
+ assert.ok(l.sections.length>=6&&l.sources.every(s=>s[3].startsWith('https://')),l.id);
+ assert.ok(l.quiz[1][l.quiz[2]]&&l.practiceQuiz[1][l.practiceQuiz[2]]&&l.revisionQuestions.length>=2,l.id);
+ assert.equal(l.assessmentGuide.rubric.reduce((sum,c)=>sum+parseInt(c,10),0),20,l.id);
+ assert.ok(l.logicLab.models.length>=2,l.id);
+}
+const expr=s=>vm.runInContext(s,ctx);
+assert.equal(expr("logicTruth('imp',false,true)"),true);
+assert.equal(expr("logicTruth('imp',true,false)"),false);
+assert.equal(expr("logicTruth('xor',true,true)"),false);
+assert.deepEqual(Array.from(expr("logicProofRows('consequent').filter(r=>r.counter).map(r=>r.key)")),['F,V']);
+assert.equal(expr("logicProofRows('modus').some(r=>r.counter)"),false);
+assert.equal(expr("logicPredicateCases.separes.universelExiste"),true);
+assert.equal(expr("logicPredicateCases.separes.existeUniversel"),false);
+assert.equal(expr("logicPredicateCases.vide.entailsExistence"),false);
+assert.deepEqual(Array.from(expr("logicRussellCases.global.map(x=>x.consistent)")),[false,false]);
+assert.equal(expr("logicRussellCases.restreint[0].inDomain"),false);
+assert.ok(fs.readFileSync('index.html','utf8').includes('src="logique-cycle2.js"'));
+assert.ok(fs.readFileSync('sw.js','utf8').includes("'./logique-cycle2.js'"));
+assert.match(fs.readFileSync('syntheses.js','utf8'),/logique-cycle2-examen/);
+console.log('Logique II : six leçons neuves, calcul des contre-modèles et restrictions vérifiées.');

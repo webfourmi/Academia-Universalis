@@ -1,5 +1,12 @@
 const writtenProjects = [
   {
+    id:'logique-cycle2-examen',
+    title:'Logique · Cycle II · Prouver et réfuter (90 minutes)',
+    question:'A (20 min) : traduire « P seulement si Q » et donner une valuation qui distingue la formule de sa réciproque. B (25 min) : dériver P → R à partir de P → Q et Q → R en justifiant la fermeture de la sous-preuve. C (25 min) : dans un modèle à deux personnes, séparer ∀x∃y R(x,y) et ∃y∀x R(x,y). D (20 min) : expliquer le paradoxe de Russell, puis montrer que Rₐ = {x ∈ A : x ∉ x} n’appartient pas à A. Conserve une première copie et une version révisée.',
+    rubric:['Traduction et valuation pertinente · 4 points','Déduction et portée des hypothèses · 6 points','Modèle fini et vérification des deux formules · 5 points','Paradoxe, séparation et distinction des relations · 5 points'],
+    correction:'A : P → Q ; pour P faux et Q vrai, cette implication est vraie, la réciproque Q → P est fausse. B : sous P, appliquer successivement P → Q puis Q → R, fermer la sous-preuve et conclure P → R sans garder R isolée. C : avec R(A,A) et R(B,B) seuls vrais, chaque x a un témoin y mais aucun y ne convient aux deux. D : une définition globale donnerait R ∈ R ⇔ R ∉ R. Restreindre à A : si Rₐ ∈ A, la même contradiction suit en substituant x = Rₐ. On conclut Rₐ ∉ A. Son inclusion dans A est vraie par définition, mais elle ne signifie pas l’appartenance. En cas d’erreur, écris les dépendances dans B, puis recompte séparément les témoins possibles dans C.'
+  },
+  {
     id:'physique-annee1-examen',
     title:'Physique · Dossier expérimental final (120 minutes)',
     question:'Les données suivantes sont simulées, avec une méthode à discuter. A : un chariot de 2 kg est lâché et avance sur une piste. Les vitesses aux points A et B valent 0,50 et 1,50 m/s, la baisse d’énergie potentielle entre A et B est de 3,00 J. Chaque vitesse est connue à ±0,05 m/s. B : une source virtuelle de 6 V alimente en parallèle des résistances idéales de 100 et 200 Ω. On relève un courant total de 82 mA à ±3 mA, la tension de 6 V et les résistances étant supposées exactes pour cet exercice. C : un résumé scientifique rapporte un délai d’environ 6,9 ms entre deux détecteurs, pour une onde se propageant à c. Pour ces trois cas, identifie le système, calcule les grandeurs utiles en SI, compare la prédiction aux données et justifie les limites. Propose un test de contrôle par cas. Rédige une seconde production après correction.',
@@ -149,9 +156,9 @@ function showWrittenProjects() {
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
       <details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
     installSavedAnswer(input,'synthese:'+input.dataset.project);
@@ -175,7 +182,14 @@ function openPhysicsYearExam(cycle){
   jumpToStudySection('project-physique-'+(cycle==='annee1'?cycle:'cycle'+cycle)+'-examen');
 }
 
+function openLogicCycleExam(cycle){
+  showWrittenProjects();
+  jumpToStudySection('project-logique-cycle'+cycle+'-examen');
+}
+
 function noteTitle(key) {
+  const logicTwo=/^synthese:logique-cycle2-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
+  if(logicTwo)return 'Logique · Évaluation du cycle II'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[logicTwo[1]]||'');
   const phys=/^synthese:physique-(cycle[2-6]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
   if(phys)return 'Physique · '+(phys[1]==='annee1'?'Dossier annuel':'Évaluation du '+phys[1].replace('cycle','cycle '))+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[phys[2]]||'');
   const laterLiterature=/^synthese:litterature-(cycle[456]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
@@ -199,6 +213,7 @@ function noteTitle(key) {
     if (target.course.key==='histoire' && key.endsWith(':entrainement')) return 'Entraînement · '+target.lesson.title;
     if (key.endsWith(':laboratoire-hypothese')) return 'Hypothèse · '+target.lesson.title;
     if (key.endsWith(':laboratoire-interpretation')) return 'Interprétation · '+target.lesson.title;
+    if (key.endsWith(':laboratoire-prediction')) return 'Prédiction · '+target.lesson.title;
     if (key.endsWith(':recherche')) return 'Recherche · '+target.lesson.title;
     if (key.endsWith(':seminaire-approfondi')) return 'Séminaire approfondi · '+target.lesson.title;
     if (key.endsWith(':seminaire')) return 'Séminaire · '+target.lesson.title;
@@ -220,7 +235,7 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1))-examen-note-(initiale|revisee)$/.test(key);
+ const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2)-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();
