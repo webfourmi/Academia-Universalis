@@ -57,7 +57,7 @@ function showCourse(course) {
   if (course.key!=='methode' || tab!==9) rememberCampusRoute('course',{key:course.key});
   const {title, introduction, key, lessons, links = []} = course;
   const entryResource = courseIntroductions[key];
-  const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.map(lesson=>[course,lesson.id]);
+  const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.filter((lesson,index)=>key!=='litterature'||index<6||lesson.literatureCycle).map(lesson=>[course,lesson.id]);
   const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
   const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?`
       <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`:'').join('')}</ol>`;
@@ -66,10 +66,16 @@ function showCourse(course) {
       <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(1)">Évaluation du cycle I · L’art de lire</button></p></section>
     <section aria-labelledby="literature-cycle-two"><h3 id="literature-cycle-two">Cycle II · Aux origines des récits</h3>${lessonRows(l=>l.literatureCycle===2)}
       <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(2)">Évaluation du cycle II · Aux origines des récits</button></p></section>
-    <details class="card"><summary>Lectures complémentaires déjà disponibles</summary>${lessonRows((l,i)=>i>=6&&!l.literatureCycle)}</details>
-    <details class="card"><summary>Les quatre cycles suivants · au programme, pas encore complets</summary>
-      <ol start="3"><li>La poésie du monde</li><li>Le théâtre et les arts du récit</li><li>Le roman et les sociétés</li><li>Mémoire, identité et imaginaires</li></ol>
-      <p><a href="docs/Academia_Universalis_Litterature_Annee1.pdf" target="_blank" rel="noopener">Programme de référence de la première année (PDF)</a></p></details>`;
+    <section aria-labelledby="literature-cycle-three"><h3 id="literature-cycle-three">Cycle III · La poésie du monde</h3>${lessonRows(l=>l.literatureCycle===3)}
+      <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(3)">Évaluation du cycle III · La poésie du monde</button></p></section>
+    ${[['four','IV','Le théâtre et les arts du récit'],['five','V','Le roman et les sociétés'],['six','VI','Mémoire, identité et imaginaires']].map(([id,roman,label],i)=>`
+      <section aria-labelledby="literature-cycle-${id}"><h3 id="literature-cycle-${id}">Cycle ${roman} · ${label}</h3>${lessonRows(l=>l.literatureCycle===i+4)}
+        <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(${i+4})">Évaluation du cycle ${roman} · ${label}</button></p></section>`).join('')}
+    <section class="card" aria-labelledby="literature-annual-heading"><h3 id="literature-annual-heading">Dossier de fin d’année</h3>
+      <p>Comparer deux documents de traditions distinctes. La première et la seconde copie sont conservées sur cet appareil.</p>
+      <p><button class="title-action" type="button" onclick="openLiteratureAnnualExam()">Ouvrir l’épreuve finale de littérature</button></p>
+      <p><a href="docs/Academia_Universalis_Litterature_Annee1.pdf" target="_blank" rel="noopener">Programme de référence de la première année (PDF)</a></p></section>
+    <details class="card"><summary>Lectures complémentaires déjà disponibles</summary>${lessonRows((l,i)=>i>=6&&!l.literatureCycle)}</details>`;
   v.innerHTML = `
     <h2>${curriculumBadge(key)}${title}</h2>
     <p>Année ${course.year || 1}${course.year ? (lessons.length > 1 ? ' · Cycle en développement' : ' · Leçon d’ouverture') : ''}</p>
@@ -99,7 +105,7 @@ function showCourse(course) {
       </details>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
-    ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
+    ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
     ${key==='litterature'?literatureModules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}

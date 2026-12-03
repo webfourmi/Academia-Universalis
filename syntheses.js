@@ -1,5 +1,40 @@
 const writtenProjects = [
   {
+    id:'litterature-annee1-examen',
+    title:'Littérature · Dossier comparé final (120 minutes)',
+    question:'Choisis deux documents consultables gratuitement de deux cycles et de traditions distinctes. Option hors ligne fournie : A, scène originale. À la gare, La Gardienne : « Vous deviez rentrer avant le signal. » L’Enfant : « J’ai entendu un autre signal. » Une voix, hors de scène : « Il n’y a jamais eu de signal. » B, bref récit original. Le lendemain, la tour semblait vide ; Maïa se souvint que la lumière y brûlait, mais seulement les jours qu’elle n’avait pas vécus. Si tu prends le corpus original fourni, compare ses formes à deux traditions analysées dans les cours, sans lui attribuer ces traditions. En 650 à 900 mots : (1) identifie les supports et formule une problématique ; (2) analyse deux indices précis par document ; (3) compare un procédé et explique une différence de contexte ou de forme ; (4) formule une objection et explique la limite de la comparaison. Si tes documents sont des traductions, indique auteur, traducteur et édition. Révise au moins un paragraphe après le corrigé.',
+    rubric:['Présentation des supports, problématique et attribution · 4 points','Quatre indices analysés et reliés à la thèse · 6 points','Comparaison explicite et contextualisée · 5 points','Objection, limite et organisation · 5 points'],
+    correction:'Corpus de secours : en A, le mot signal circule entre trois voix ; l’origine invisible de la dernière réplique change le statut de la preuve. En B, le passage du lendemain au souvenir impossible fait vaciller la chronologie ; la lumière constitue un indice et non un fait expliqué. On peut comparer ce qui rend un événement incertain puis distinguer conflit de voix et déplacement temporel. Une objection : la réplique hors scène n’est pas nécessairement mensongère et le récit peut construire une mémoire fictive plutôt qu’une erreur ; maintenir les deux lectures si elles restent compatibles avec les indices. Si tu as choisi des œuvres : attribue les supports, distingue texte, traduction et commentaire, puis confronte tes quatre indices. Révise un paragraphe en rendant explicite ce que chaque indice autorise et ce qu’il ne démontre pas.'
+  },
+  {
+    id:'litterature-cycle4-examen',
+    title:'Littérature · Cycle IV · Deux mises en scène (90 minutes)',
+    question:'Scène originale. A : « Le sceau est intact. » B : « C’est ce que je voulais que tu voies. » Une chaise vide est au centre. Un tiers se tient derrière un rideau et ne parle pas. Mise en scène X : le public voit le tiers dès le début, A ne le voit pas. Mise en scène Y : le public le découvre après la réponse de B. Compare en 400 à 600 mots la distribution des regards, l’écart d’information et le rôle du rythme. Appuie la comparaison sur deux leçons du cycle, en signalant une différence de convention.',
+    rubric:['Situer les deux mises en scène et leurs éléments · 4 points','Comparer le partage des informations et le rythme · 6 points','Construire une comparaison argumentée avec le cycle · 7 points','Préciser une limite et organiser la réponse · 3 points'],
+    correction:'En X, le public peut attendre de savoir ce que le témoin fera : l’écart avec A existe avant la réplique de B. En Y, la révélation fait changer le sens de ce qu’on vient d’entendre. Une pause accentue l’attente dans X ou le retournement dans Y. Avec Tartuffe ou Hamlet, on peut comparer les dispositifs de témoin caché ; un autre choix peut porter sur un relais de voix, sans assimiler le chœur du nô à une cachette. Révise une observation en précisant qui sait quoi, à quel moment, et si le texte ou la mise en scène le détermine.'
+  },
+  {
+    id:'litterature-cycle5-examen',
+    title:'Littérature · Cycle V · Roman et société (90 minutes)',
+    question:'Corpus de comparaison original. A : Seule devant le portail, Nora croit que le propriétaire l’attend ; un bruit de clés lui rappelle une autre visite, et elle remet la lettre dans sa poche. B : Le quartier dit que Nora vient réclamer une dette. Au café on affirme l’avoir vue retirer une enveloppe ; personne ne sait pourquoi elle la garde. Sur 400 à 600 mots, construis une carte des savoirs, interprète l’effet de deux détails et compare ces procédés à deux leçons. Ajoute une hypothèse sociale et une limite de ce que le récit permet de prouver.',
+    rubric:['Identifier les voix et dresser une carte des savoirs · 4 points','Analyser deux indices et leur effet narratif · 6 points','Construire la comparaison et discuter l’hypothèse · 7 points','Organiser et limiter les conclusions · 3 points'],
+    correction:'A suit l’interprétation et la mémoire de Nora ; le bruit de clés n’atteste pas que le propriétaire est là. B distribue un commentaire collectif et laisse la cause opaque. On peut comparer A à un passage du présent vers la mémoire chez Woolf, B à une question de distribution des voix dans un roman de quartier. Les récits montrent la diffusion d’une interprétation, mais ne permettent pas de conclure que tout quartier réagit de cette manière. Révise en séparant ce qui est entendu, ce qui est rapporté et ce qui est supposé.'
+  },
+  {
+    id:'litterature-cycle6-examen',
+    title:'Littérature · Cycle VI · Mémoire et possibles (90 minutes)',
+    question:'Corpus original. A : Une salle de classe garde la marque d’un tableau disparu ; la narratrice en parle au présent, puis raconte deux souvenirs incompatibles. B : Dans une ville imaginaire, les habitants peuvent conserver trois voix dans une boîte. Réparer la boîte oblige à abandonner une voix, et une personne refuse de choisir. En 400 à 600 mots, compare le rôle du dispositif matériel, propose deux lectures d’un silence ou d’une absence et discute la cohérence interne d’une règle.',
+    rubric:['Situer voix, temps et statut des documents · 4 points','Analyser deux dispositifs et leurs effets · 6 points','Comparer les lectures et éprouver une règle · 7 points','Limiter, référencer et organiser l’argument · 3 points'],
+    correction:'En A, la trace et les désaccords font du lieu un opérateur de mémoire sans trancher la cause. En B, la limite de trois voix et la réparation mettent en jeu sélection et responsabilité. Le refus reste crédible s’il produit des conséquences ; s’il annule gratuitement la règle, le monde paraît incohérent. Une absence peut faire entendre un oubli ou une résistance, selon les indices. Pour la seconde production, explicite quelle donnée confirmerait ou fragiliserait chaque lecture, en distinguant fiction et preuve d’histoire.'
+  },
+  {
+    id:'litterature-cycle3-examen',
+    title:'Littérature · Cycle III · Mettre en voix et comparer (90 minutes)',
+    question:'Corpus original, pas des traductions. A : « Sous le porche / la pluie s’arrête / dans la voix du dehors. » B : « Garde la clef quand l’hiver ferme la porte. Garde le bruit du pas que la neige recouvre. Au printemps, ouvre non la porte, mais l’oreille. » Lis les deux textes à voix haute, puis propose une autre coupe pour A. En 400 à 600 mots, analyse l’effet d’une coupe en A et de la reprise ainsi que du retournement en B. Compare ensuite avec deux procédés vus dans les leçons, sans attribuer ces textes à une tradition ni supposer un mètre qui n’est pas établi.',
+    rubric:['Décrire et justifier deux essais de mise en voix · 4 points','Analyser une coupe, une reprise et un retournement · 6 points','Construire une comparaison et en expliciter la limite · 7 points','Organiser l’argument et identifier le corpus · 3 points'],
+    correction:'1. Marquer une légère suspension avant « dans la voix du dehors », puis relire en reliant les deux derniers vers : l’arrêt de la pluie peut être momentanément entendu comme un fait autonome ou associé à la voix. 2. B présente deux demandes de garde, puis déplace l’action d’un objet vers l’écoute ; la reprise prépare le déplacement. 3. On peut comparer une coupe à celle du dossier Bashō et une attente transformée à celle de Hwang Jini, ou rapprocher la reprise d’une autre adresse du cycle. Préciser qu’un effet comparable ne suffit pas à attribuer un genre. 4. En seconde version, relever un autre indice précis plutôt que d’ajouter une étiquette de mètre ou de tradition.'
+  },
+  {
     id:'litterature-cycle2-examen',
     title:'Littérature · Cycle II · Comparer deux récits (90 minutes)',
     question:'Corpus de travail, reformulations du cours. A (Rāmāyaṇa, Ayodhyākāṇḍa 2.19) : Kaikeyī exige que Bharata soit désigné héritier et que Rāma parte ; Rāma accepte de respecter les engagements de son père. B (Mahābhārata, Vana Parva, Ganguli, CCCXI) : invité à choisir un frère à ranimer, Yudhiṣṭhira choisit Nakula pour qu’il reste un fils à chacune des deux mères. En 400 à 600 mots, identifie les deux scènes et leurs sources, compare ce que les décisions sacrifient, puis présente une objection qui limite la comparaison.',
@@ -72,9 +107,9 @@ function showWrittenProjects() {
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^litterature-(?:cycle[456]|annee1)-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
       <details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^litterature-(?:cycle[456]|annee1)-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
     installSavedAnswer(input,'synthese:'+input.dataset.project);
@@ -88,7 +123,16 @@ function openLiteratureCycleExam(cycle) {
   jumpToStudySection('project-litterature-cycle'+cycle+'-examen');
 }
 
+function openLiteratureAnnualExam(){
+  showWrittenProjects();
+  jumpToStudySection('project-litterature-annee1-examen');
+}
+
 function noteTitle(key) {
+  const laterLiterature=/^synthese:litterature-(cycle[456]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
+  if(laterLiterature)return 'Littérature · '+({cycle4:'Évaluation du cycle IV',cycle5:'Évaluation du cycle V',cycle6:'Évaluation du cycle VI',annee1:'Dossier annuel'}[laterLiterature[1]])+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[laterLiterature[2]]||'');
+  const literatureThree=/^synthese:litterature-cycle3-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
+  if(literatureThree)return 'Littérature · Évaluation du cycle III'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[literatureThree[1]]||'');
   const literatureTwo=/^synthese:litterature-cycle2-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
   if(literatureTwo)return 'Littérature · Évaluation du cycle II'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[literatureTwo[1]]||'');
   const engineeringAnswer=engineeringExamAnswer(key);
@@ -125,7 +169,7 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|litterature-cycle2)-examen-note-(initiale|revisee)$/.test(key);
+ const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|litterature-(?:cycle[2-6]|annee1))-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();

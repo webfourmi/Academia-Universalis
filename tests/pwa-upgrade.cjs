@@ -22,7 +22,8 @@ const releaseBaselines=[
   ['13de0c985d599f6271f9edaa5bda2d359713280d','V0.62.4','academia-v0624'],
   ['a13fa3cb226cc34dbec7065f2515107ec4e5dae4','V0.62.4.1','academia-v0624-r2'],
   ['83ff246e59a1ab2779fdb3153e7f7059fc331604','V0.62.5','academia-v0625'],
-  ['b61ccc32d8d3b88e5d3e1150b556f20930d658c9','V0.62.6','academia-v0626']
+  ['b61ccc32d8d3b88e5d3e1150b556f20930d658c9','V0.62.6','academia-v0626'],
+  ['e418402aabfb1d0d73e7812d32bb2d205b873e64','V0.62.7','academia-v0627']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -35,6 +36,13 @@ async function verifyUpgrade(base,version,oldCache){
   if(oldCache!=='academia-v0540'){
     original.curriculum='mecatronique';
     original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
+  }
+  if(oldCache==='academia-v0627'){
+    original.history['litterature:gilgamesh-enheduanna']=true;
+    original.notes['litterature:gilgamesh-enheduanna']='Annotation ancienne du cycle II';
+    original.notes['synthese:litterature-cycle2-examen']='Copie initiale de littérature';
+    original.notes['synthese:litterature-cycle2-examen-revision']='Copie révisée de littérature';
+    original.notes['synthese:litterature-cycle2-examen-note-revisee']='14';
   }
   if(oldCache==='academia-v0604'){
     original.history['evolution-humaine']=true;
@@ -129,9 +137,9 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.7/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.8/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0627']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0628']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -145,7 +153,14 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(oldCache==='academia-v0604'){
+    if(oldCache==='academia-v0627'){
+    original.history['litterature:gilgamesh-enheduanna']=true;
+    original.notes['litterature:gilgamesh-enheduanna']='Annotation ancienne du cycle II';
+    original.notes['synthese:litterature-cycle2-examen']='Copie initiale de littérature';
+    original.notes['synthese:litterature-cycle2-examen-revision']='Copie révisée de littérature';
+    original.notes['synthese:litterature-cycle2-examen-note-revisee']='14';
+  }
+  if(oldCache==='academia-v0604'){
       await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-history-td'));
       assert.equal(await page.locator('#lesson-history-td').textContent(),'Une fouille archéologique hypothétique');
       assert.ok(await page.locator('#lesson-section-0 + p').evaluate(p=>p.classList.contains('passage-highlight')));
@@ -245,7 +260,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.7, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.8, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

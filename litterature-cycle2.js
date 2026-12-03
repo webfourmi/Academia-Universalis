@@ -155,32 +155,36 @@ const literatureCycleTwo = [
  }
 ];
 
-for(const d of literatureCycleTwo){
-  const sections=[...d.sections,
-    ['Atelier de lecture',d.task],
-    ['Synthèse et glossaire',d.terms.map(([term,meaning])=>term+' : '+meaning).join(' ')]];
-  const remontée=d.sections[0][0];
-  const quiz=[d.question,d.opts,d.correct,d.why];
-  litterature.push({
-    id:d.id,title:d.title,literatureCycle:2,revision:1,goal:d.goal,overview:d.overview,
-    prerequisite:'Aucun achat nécessaire. Facultatif : revoir l’oralité et le commentaire dans le cycle I. Le dossier inclus suffit pour travailler hors connexion.',
-    sections,plan:[[0,'Lire et situer les documents'],[2,'Comparer les procédés et leurs limites'],[4,'Atelier, synthèse et glossaire']],
-    sources:d.refs.map(id=>[...literatureCycleTwoSources[id],'Consultation par lien externe ; aucun texte, fac-similé ou enregistrement repris.']),
-    dossier:d.docs,diagram:d.table,glossary:d.terms,activity:d.task,correction:d.correction,
-    quiz,practiceQuiz:d.transfer,labChoice:d.lab,seminar:d.seminar,research:d.research,
-    review:'De mémoire, identifie les deux supports, puis explique l’effet d’un détail et la limite de ton interprétation. Compare ensuite avec le dossier et corrige ton exemple.',
-    assessmentGuide:{quiz:0,exercise:[1,2,4],seminar:[0,2,3],rubric:[
-      '6 points · Identifier les documents et analyser deux indices précis.',
-      '6 points · Expliquer l’effet de leur organisation ou de leur médiation.',
-      '5 points · Justifier le rapprochement et expliciter une différence ou une limite.',
-      '3 points · Organiser l’argument, attribuer les supports et respecter les conditions d’usage.'
-    ],answer:d.seminarKey},
-    flashcards:[...d.terms.map(([word,meaning])=>['Qu’est-ce que : '+word+' ?',meaning]),
-      [d.question,d.why],[d.transfer[0],d.transfer[3]],['Quel est l’enjeu ? '+d.overview,d.seminarKey]],
-    revisionQuestions:[
-      {kind:'recall',prompt:d.question,answer:d.why,notionIds:[d.terms[0][0]],difficulty:'recall',remediation:remontée},
-      {kind:'recall',prompt:d.transfer[0],answer:d.transfer[3],notionIds:[d.terms[1][0]],difficulty:'application',remediation:d.sections[2][0]},
-      {kind:'recall',prompt:d.task,answer:d.correction,notionIds:[d.terms[2][0]],difficulty:'analysis',remediation:'Atelier de lecture'}
-    ]
-  });
+function installLiteratureCycle(definitions,sources,cycle,prerequisite){
+  for(const d of definitions){
+    const sections=[...d.sections,
+      ['Atelier de lecture',d.task],
+      ['Synthèse et glossaire',d.terms.map(([term,meaning])=>term+' : '+meaning).join(' ')]];
+    const remontée=d.sections[0][0];
+    const quiz=[d.question,d.opts,d.correct,d.why];
+    litterature.push({
+      id:d.id,title:d.title,literatureCycle:cycle,revision:1,goal:d.goal,overview:d.overview,
+      prerequisite,
+      sections,plan:[[0,'Lire et situer les documents'],[2,'Comparer les procédés et leurs limites'],[4,'Atelier, synthèse et glossaire']],
+      sources:d.refs.map(id=>[...sources[id],'Consultation par lien externe ; aucun texte, fac-similé ou enregistrement repris.']),
+      dossier:d.docs,diagram:d.table,glossary:d.terms,activity:d.task,correction:d.correction,
+      quiz,practiceQuiz:d.transfer,labChoice:d.lab,seminar:d.seminar,research:d.research,
+      review:'De mémoire, identifie les deux supports, puis explique l’effet d’un détail et la limite de ton interprétation. Compare ensuite avec le dossier et corrige ton exemple.',
+      assessmentGuide:{quiz:0,exercise:[1,2,4],seminar:[0,2,3],rubric:[
+        '6 points · Identifier les documents et analyser deux indices précis.',
+        '6 points · Expliquer l’effet de leur organisation ou de leur médiation.',
+        '5 points · Justifier le rapprochement et expliciter une différence ou une limite.',
+        '3 points · Organiser l’argument, attribuer les supports et respecter les conditions d’usage.'
+      ],answer:d.seminarKey},
+      flashcards:[...d.terms.map(([word,meaning])=>['Qu’est-ce que : '+word+' ?',meaning]),
+        [d.question,d.why],[d.transfer[0],d.transfer[3]],['Quel est l’enjeu ? '+d.overview,d.seminarKey]],
+      revisionQuestions:[
+        {kind:'recall',prompt:d.question,answer:d.why,notionIds:[d.terms[0][0]],difficulty:'recall',remediation:remontée},
+        {kind:'recall',prompt:d.transfer[0],answer:d.transfer[3],notionIds:[d.terms[1][0]],difficulty:'application',remediation:d.sections[2][0]},
+        {kind:'recall',prompt:d.task,answer:d.correction,notionIds:[d.terms[2][0]],difficulty:'analysis',remediation:'Atelier de lecture'}
+      ]
+    });
+  }
 }
+installLiteratureCycle(literatureCycleTwo,literatureCycleTwoSources,2,
+  'Aucun achat nécessaire. Facultatif : revoir l’oralité et le commentaire dans le cycle I. Le dossier inclus suffit pour travailler hors connexion.');
