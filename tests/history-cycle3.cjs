@@ -58,3 +58,14 @@ for(const item of nextCycle){
   assert.ok(item.criticalDocuments.every(([index])=>item.sources[index-1]),item.id);
 }
 assert.equal(vm.runInContext('historyCycleFourExam.rubric.reduce((sum,[,points])=>sum+points,0)',context),20);
+
+const regionalCycle=vm.runInContext('historyLaterLessons.filter(lesson=>lesson.historyCycle===5)',context);
+assert.deepEqual(Array.from(regionalCycle,item=>item.id),[
+  'koush-meroe','aksoum-monnaie','nok-contextes','mesoamerique-tikal','andes-moche-nasca','oceanie-lapita'
+]);
+for(const item of regionalCycle){
+  assert.ok(item.sections.every(([title,text])=>typeof title==='string'&&typeof text==='string'),item.id);
+  assert.equal(item.historyWork.rubric.reduce((sum,[,points])=>sum+points,0),20,item.id);
+  assert.ok(item.criticalDocuments.every(([index])=>item.sources[index-1]),item.id);
+}
+assert.equal(vm.runInContext('historyCycleFiveExam.rubric.reduce((sum,[,points])=>sum+points,0)',context),20);

@@ -74,7 +74,8 @@ function showCourse(course) {
     ${key==='histoire'?historyCitiesCoursePanel()+`<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>
       <p><button type="button" class="title-action" onclick="openHistoryCycleTwoExam()">Évaluation du cycle II · Premières villes et États</button></p>
       <p><button type="button" class="title-action" onclick="openHistoryCycleThreeExam()">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleFourExam()">Évaluation du cycle IV · Méditerranée et empires</button></p>`:''}
+      <p><button type="button" class="title-action" onclick="openHistoryCycleFourExam()">Évaluation du cycle IV · Méditerranée et empires</button></p>
+      <p><button type="button" class="title-action" onclick="openHistoryCycleFiveExam()">Évaluation du cycle V · Mondes africains, américains et océaniens</button></p>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
@@ -113,6 +114,7 @@ function historyModularNavigation() {
       [histoire,'pheniciens-carthage'],[antiquite,'athenes'],[antiquite,'empire-athenien'],
       [histoire,'alexandre-royaumes-hellenistiques'],[antiquite,'republique-romaine'],[antiquite,'auguste']
     ]],
+    ['Cycle V · Mondes africains, américains et océaniens', cycleLessons(5)],
     ['Connexions et comparaison', historicalLessons(['comparaison'])]
   ];
   const entries = groups.map(([label,lessons])=>`<h4>${e(label)}</h4><ul>${lessons.map(([course,id])=>{
@@ -557,6 +559,12 @@ function historyBridges(lesson){
  'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
  uruk:[['arbitrages','Étudier les décisions économiques']],
  nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
+ 'koush-meroe':[['nubie-kerma','Comparer deux périodes de la vallée nubienne'],['auguste','Comparer l’image impériale à son contexte romain']],
+ 'aksoum-monnaie':[['alexandre-royaumes-hellenistiques','Revoir la lecture des monnaies']],
+ 'nok-contextes':[['methodes-archeologiques','Revoir les associations stratigraphiques']],
+ 'mesoamerique-tikal':[['ameriques','Approfondir le contexte de Teotihuacan']],
+ 'andes-moche-nasca':[['ameriques','Revoir le contexte andin de Caral']],
+ 'oceanie-lapita':[['methodes-archeologiques','Vérifier la relation entre matière datée et dépôt']],
  'pheniciens-carthage':[['republique-romaine','Relier Carthage à l’expansion de Rome']],
  'alexandre-royaumes-hellenistiques':[['perse-achemenide','Reprendre le cadre achéménide']],
  'inde-vedique':[['indus','Distinguer occupations et traditions textuelles'],['methodes-archeologiques','Revoir la lecture des couches']],

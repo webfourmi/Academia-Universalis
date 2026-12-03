@@ -106,5 +106,205 @@ const historyLaterLessons = [
       ['University of Canterbury','Ptolemy’s Divine Alexander coin','exposition s. d.','https://www.canterbury.ac.nz/about-uc/what-we-do/uc-in-the-community/exhibitions-and-collections/alexander-the-great-exhibition/the-coins-of-alexander-the-great/ptolemy-s-divine-alexander-coin','Notice, types, succession des revers et prudence sur les premières dates.','anglais','03/12/2026'],
       ['University of Canterbury','Lysimachus’ Ammon Alexander coin','exposition s. d.','https://www.canterbury.ac.nz/about-uc/what-we-do/uc-in-the-community/exhibitions-and-collections/alexander-the-great-exhibition/the-coins-of-alexander-the-great/lysimachus--ammon-alexander-coin','Notice, motifs du portrait, revers et repères du règne.','anglais','03/12/2026']
     ]
+  }),
+  historyDocumentLesson({
+    id:'koush-meroe',cycle:5,title:'Koush : deux traces de pouvoir à Méroé',
+    goal:'Comparer le remploi d’une image romaine et une inscription méroïtique en identifiant le contexte et les limites de chaque trace.',
+    prerequisite:'Revoir Kerma et la lecture d’une image politique. Kerma et le royaume de Koush renvoient à des contextes chronologiques distincts.',
+    question:'Comment étudier une rencontre entre deux pouvoirs avec un objet déplacé et une inscription partiellement comprise ?',
+    sections:[
+      ['De la vallée du Nil à Méroé','Le royaume de Koush se développe au premier millénaire av. n. è. dans la vallée nubienne du Nil, dans l’actuel Soudan. Napata et Méroé renvoient à des lieux et à des phases politiques. Les pièces de ce dossier relèvent de l’époque méroïtique et des contacts avec l’Égypte sous pouvoir romain à la fin du Ier siècle av. n. è. On distinguera cette comparaison de la phase de Kerma étudiée au cycle II. [1, 2]'],
+      ['A · La tête d’Auguste','La tête de bronze découverte à Méroé sous un accès de temple provient d’une statue romaine. Le British Museum la rattache à un contexte d’affrontement et de butin. Le lieu de découverte atteste une disposition particulière à Méroé. L’hypothèse d’une humiliation rituelle du portrait est une interprétation qui s’appuie sur son emplacement et sur le contexte historique. Un portrait trouvé hors de son contexte de production atteste un déplacement, avec un mécanisme à établir. [1, 2]'],
+      ['B · La stèle de Hamadab','La stèle de Hamadab porte une longue inscription méroïtique. La présentation du British Museum y associe les noms d’Amanirenas et d’Akinidad. Pouvoir reconnaître une écriture et des noms ne suffit pas à traduire librement des passages dont la langue reste imparfaitement comprise. La stèle est un témoignage local. Elle ne sert pas à attribuer au texte une description complète de la guerre que l’archéologue n’a pas pu lire. [1]'],
+      ['Vérifier une relation','A fournit un témoignage sur le traitement d’une image venue d’ailleurs. B donne une source locale, avec des contraintes de lecture. Les deux pièces convergent vers une question sur les interactions entre pouvoirs. Pour les relier au même événement, vérifier phases, lieux, identifications et éventuelles mentions communes. Une hypothèse devient plus forte si ce rapprochement tient face à un document indépendant et contemporain. [1, 2]'],
+      ['Bilan','Comparer les deux contextes rend visible la capacité d’action d’un pouvoir nubien. L’histoire du déplacement de l’objet et la lecture de la stèle restent deux enquêtes à documenter.']
+    ],
+    timeline:[['Méroé, Soudan','Tête impériale déplacée','Lieu de dépôt distinct de l’origine'],['Hamadab, Soudan','Stèle et noms royaux','Sens intégral limité'],['Égypte romaine','Contexte d’affrontement','L’événement exact demande des sources croisées']],
+    documents:[
+      ['A · Tête d’Auguste à Méroé','Tête de bronze d’une statue impériale, découverte sous un passage de temple à Méroé.',2,'Distinguez le lieu de production culturelle et celui du dépôt.','Image impériale romaine, dépôt matériel à Méroé. Le trajet précis relève d’une enquête.'],
+      ['B · Stèle de Hamadab','Le British Museum présente la stèle méroïtique en relation avec Amanirenas et Akinidad.',1,'Reconnaître des noms suffit-il à traduire le texte ?','La reconnaissance de formes et de noms ne donne pas une traduction complète de la langue.']
+    ],
+    quiz:['Quel élément établit directement une présence romaine matérielle à Méroé ?',['La tête d’une statue romaine découverte sur place','La seule présence d’un texte méroïtique','Une traduction complète inventée'],0,'La présence de l’objet est établie par le contexte de découverte. Elle ne transforme pas Méroé en ville administrée par Rome.'],
+    exercise:['Interprétez deux identifications possibles d’un portrait impérial déposé sous un passage : trophée ou matériau de remploi. Quel indice départagerait ces lectures ?','La position choisie sous l’accès et l’état du portrait peuvent appuyer un traitement signifiant. Examiner la stratigraphie, le mobilier associé et les autres dépôts du bâtiment pour comparer un réemploi utilitaire et une mise en scène.'],
+    seminar:['Comparez la visibilité du pouvoir dans A et B. Distinguez une observation, une interprétation et une lacune pour chacune des pièces.','A atteste le dépôt local d’une image impériale, dont la portée symbolique est une hypothèse. B atteste un acte d’écriture local avec des noms identifiés et un sens partiellement accessible. Une convergence sur un événement demanderait une correspondance datée indépendante.'],
+    research:'Comparez la notice du moulage de Cambridge avec le document du British Museum. Indiquez quel musée conserve l’original et comment la copie est identifiée.',
+    work:['TD · Un objet déplacé et une parole locale','Établissez deux notices en distinguant provenance, nature de la trace et interprétation. Défendez une conclusion sur les contacts politiques et indiquez ce qui manque pour attribuer A et B à un événement unique.',
+      ['Situer les deux pièces dans le royaume de Koush et séparer production, dépôt et redécouverte.',
+       'La tête documente le déplacement et le dépôt, la stèle un acte d’écriture local. Selon le contexte, un déplacement peut relever du butin, de l’échange ou du remploi.',
+       'Comparer chronologies, traces de chantier et témoignages indépendants. Attribuer explicitement à la notice la lecture des noms.'],
+      'Déduire une domination romaine du portrait trouvé à Méroé ou traduire un passage lacunaire de façon affirmative.',
+      'Un fragment identique est trouvé dans un autre dépôt non stratifié. Comment ce nouvel indice modifie-t-il votre récit du remploi ?'],
+    glossary:[['Méroïtique','Écriture et langue du royaume de Méroé. L’écriture est lisible dans une mesure qui dépasse celle de la compréhension détaillée de la langue.'],['Remploi','Réutilisation d’un objet dans un contexte ou un usage différent de son usage d’origine.']],
+    sources:[
+      ['British Museum','African Kingdoms Timeline · Kush','s. d.','https://www.britishmuseum.org/sites/default/files/2024-04/African_Kingdoms_Timeline.pdf#page=1','Entrées sur Koush, la tête d’Auguste et la stèle.','anglais','03/12/2026'],
+      ['Museum of Classical Archaeology, Cambridge','Meroë Augustus','s. d.','https://museum.classics.cam.ac.uk/collections/casts/mero%C3%AB-augustus','Notice du moulage et contexte du bronze original.','anglais','03/12/2026']
+    ]
+  }),
+  historyDocumentLesson({
+    id:'aksoum-monnaie',cycle:5,title:'Aksoum : lire les échanges dans les monnaies',
+    goal:'Former une hypothèse sur l’usage d’une monnaie et expliquer comment la confronter à ses lieux de découverte.',
+    prerequisite:'Revoir le rôle d’une légende et du métal dans le dossier sur les successeurs d’Alexandre.',
+    question:'Reconnaître des signes sur une pièce permet-il de savoir qui s’en servait ?',
+    sections:[
+      ['Les hautes terres et la mer Rouge','Aksoum, dans le nord de l’Éthiopie actuelle, donne son nom à un royaume qui a développé des relations avec la mer Rouge et l’Arabie. Une monnaie peut être frappée à l’intérieur des terres et circuler dans plusieurs circuits. Une carte d’ateliers, une carte de trouvailles et une carte des échanges ne répondent pas aux mêmes questions. Pour ce cours, comparer une pièce d’Endubis, vers la fin du IIIe siècle, et les types attribués à Ezana au IVe siècle. [1, 2, 3]'],
+      ['A · Endubis, une monnaie d’or','La notice présente un portrait d’Endubis encadré par deux épis et surmonté d’un disque et d’un croissant. Le métal, le poids, les inscriptions et la typologie permettent de comparer des exemplaires. L’hypothèse d’un usage dans les échanges lointains se nourrit de ces propriétés et des rapprochements pondéraux. La valeur de cette hypothèse dépend aussi du contexte des trouvailles. Une apparence compatible avec des paiements transrégionaux ne mesure pas directement leur volume. [1]'],
+      ['B · Les types d’Ezana','Butts présente notamment un type d’or à croix et des types au disque et au croissant attribués à Ezana. Il distingue les registres de langage dans les inscriptions et les symboles monétaires. Le corpus donne une preuve de l’emploi d’images chrétiennes par le pouvoir dans certaines émissions. Un symbole ne fixe pas à lui seul la chronologie d’adoption pour tous les publics. Assigner un métal, un atelier et une date suppose d’identifier la série précise. [2]'],
+      ['Comparer les circuits','Un dépôt monétaire dit où des monnaies ont été sélectionnées et enfouies. Un contexte de perte isolé éclaire une présence ponctuelle. Comparer un port et une localité intérieure exige d’enregistrer dates, nombre de pièces, mode de découverte et pièces concurrentes. Si la série à croix domine un ensemble local, cela teste une distribution des monnaies dans cet ensemble. Il faut d’autres sources pour étudier un changement religieux dans la population. [1, 2]'],
+      ['Bilan','Le type monétaire associe une décision d’émission et des signes choisis. Sa présence archéologique renseigne une histoire de circulation. Les critères de lecture et les dénominateurs doivent être explicités pour relier ces deux niveaux.']
+    ],
+    timeline:[['Fin du IIIe siècle','Type d’Endubis en or','Iconographie et convention pondérale'],['IVe siècle','Types d’Ezana','Croix sur certaines pièces et autres symboles sur d’autres'],['Sites côtiers et intérieurs','Trouvailles à comparer','Lieu de dépôt distinct de l’atelier']],
+    documents:[
+      ['A · Or d’Endubis','Portrait royal, épis, disque et croissant. La pièce présentée est datée vers 270–300.',1,'Quelle différence entre poids théorique et circulation réelle ?','Le poids permet de comparer un choix d’émission. Les trouvailles et leurs contextes aident à étudier les usages.'],
+      ['B · Types d’Ezana','L’article présente entre autres un type à croix et des types au disque et au croissant.',2,'La croix d’un type décrit-elle l’ensemble des monnaies d’Ezana ?','Elle caractérise le type observé. L’article montre aussi des types attribués au même souverain avec d’autres symboles.']
+    ],
+    quiz:['Quelle observation apporterait un contrôle direct à l’hypothèse d’une circulation entre deux ports ?',['Une seule ressemblance de portrait','Un dépôt de provenance inconnue','Des exemplaires identifiés dans des ensembles datés des deux ports'],2,'Une présence documentée dans deux contextes permet de discuter la circulation, en gardant ouverte la question des intermédiaires.'],
+    exercise:['Un lot de vingt monnaies à croix provient d’un seul dépôt. Expliquez pourquoi vingt est un mauvais dénominateur pour mesurer la diffusion d’une croyance.','Le dépôt rassemble une sélection et ne recense ni les personnes ni leurs pratiques. Pour étudier la diffusion monétaire, comparer dépôts et découvertes isolées. Pour étudier les croyances, ajouter des sources indépendantes sur des pratiques situées.'],
+    seminar:['Formulez un argument sur l’ouverture des échanges d’Aksoum et une limite de l’argument. Appuyez-vous sur les propriétés d’une monnaie, puis sur l’échantillon que vous chercheriez.','Des émissions en métal précieux et des standards comparables rendent une fonction transrégionale plausible. Rechercher des trouvailles documentées dans plusieurs régions pour contrôler la diffusion. Clarifier ce qui dépend des méthodes de collecte.'],
+    research:'Comparez les légendes ou motifs des figures utilisées par Butts et les interprétations concurrentes proposées. Décrivez le passage consulté.',
+    work:['TD · Du type monétaire au réseau','Comparez trois propriétés des types A et B. Proposez deux ensembles de trouvaille qui permettraient de tester un circuit côtier. Distinguez signe royal et choix individuel de croyance.',
+      ['Identifier Émetteur, métal connu et signes. Les types ne sont pas forcément des pièces contemporaines en circulation.',
+       'Le standard et le métal sont compatibles avec une hypothèse d’échange. Un type à croix atteste un programme sur une émission, avec une portée à contrôler.',
+       'Documenter des dépôts datés et des pertes isolées de même période. Indiquer comment la découverte et la conservation peuvent modifier les effectifs.'],
+      'Confondre lieu de frappe et lieu d’usage, ou symbolique officielle et adhésion de toute la population.',
+      'Le même type est trouvé dans un port lointain, en dépôt de bijouterie. Expliquez l’interprétation supplémentaire que ce contexte rend possible.'],
+    glossary:[['Type monétaire','Catégorie qui regroupe des pièces selon leurs éléments d’émission identifiables.'],['Standard pondéral','Convention de poids servant à fabriquer ou comparer des unités monétaires.']],
+    sources:[
+      ['Smarthistory','Aksumite coins','2016','https://smarthistory.org/aksumite-coins/','Notice d’Endubis, métal, symboles et hypothèse d’usage.','anglais','03/12/2026'],
+      ['Aaron Michael Butts','Ezana of Aksum: The First Christian African King · Aethiopica','2025','https://journals.sub.uni-hamburg.de/aethiopica/article/download/2433/2360#page=5','Figures 2 et 3, discussion des types et des formulations religieuses.','anglais','03/12/2026'],
+      ['British Museum','African Kingdoms Timeline · Aksum','s. d.','https://www.britishmuseum.org/sites/default/files/2024-04/African_Kingdoms_Timeline.pdf#page=1','Repères régionaux et commerce.','anglais','03/12/2026']
+    ]
+  }),
+  historyDocumentLesson({
+    id:'nok-contextes',cycle:5,title:'Nok : dater une terre cuite et son contexte',
+    goal:'Évaluer une attribution Nok avec un classement de poterie, des datations et la relation entre échantillon et objet.',
+    prerequisite:'Revoir la calibration radiocarbone et le rôle de la stratigraphie dans la leçon de méthodes archéologiques.',
+    question:'Pourquoi l’âge d’un charbon associé à une tête en terre cuite ne donne-t-il pas directement l’âge de la figure ?',
+    sections:[
+      ['Une chronologie construite au Nigeria central','Les fouilles et l’analyse des poteries documentent environ quinze siècles, du milieu du deuxième millénaire av. n. è. à l’approche du début de notre ère. Franke situe une phase ancienne vers 1500–900 av. n. è. dans son modèle. Les figurines en terre cuite et les indices de production du fer n’apparaissent pas partout dès cette phase. Le mot Nok désigne un ensemble archéologique et ses variantes comparées, sans attribuer automatiquement un nom de peuple ou une langue. [1, 2]'],
+      ['A · Une série de dates et de formes','Franke combine les caractères des poteries avec des datations absolues enregistrées à plusieurs sites. Une série permet de repérer des associations récurrentes et de dresser une succession proposée. Un résultat radiocarbone s’applique d’abord au matériau organique daté. Sa relation avec une figurine dépend de la formation du contexte, et une longue durée entre la combustion, la mise au rebut ou le dépôt peut brouiller le lien. [1]'],
+      ['B · Des fragments issus de recherches de terrain','Rupp, Breunig et Kahlheber présentent un projet de fouilles d’établissements visant à replacer les figurines dans leurs contextes. Des fragments associés à d’autres vestiges apportent une information absente d’un objet isolé. Les analyses de restes végétaux élargissent l’histoire vers les occupations et les activités de subsistance. Un fragment de figure et une graine issus de deux couches différentes ne forment pas une même unité de date. [2]'],
+      ['Un objet attribué, trois contrôles','Comparer l’objet à la série de caractères, vérifier la provenance et tester l’association de l’échantillon daté à l’objet. Une pièce sans lieu de découverte peut être rapprochée stylistiquement d’un ensemble, avec une attribution d’amplitude et de confiance réduites. Rechercher aussi des traces indépendantes de fabrication ou d’usage pour étayer une datation de l’objet lui-même. [1, 2]'],
+      ['Bilan','Le classement archéologique prend sa force d’un ensemble de contextes. Une attribution stylistique, une date mesurée et une date de fabrication sont trois propositions à éprouver séparément.']
+    ],
+    timeline:[['Environ 1500–900 av. n. è.','Phase ancienne du modèle de Franke','Classement et dates de contextes'],['Phases suivantes','Assemblages où figurent terres cuites et traces de fer','Répartition variable'],['Objet sans provenance','Rapprochement de style','Contexte et datation directe manquants']],
+    documents:[
+      ['A · Série étudiée par Franke','Classement de céramiques et datations associées de plusieurs sites du Nigeria central.',1,'Pourquoi avoir besoin d’une série de contextes ?','Une récurrence de caractères et des dates bien associées donnent un contrôle que ne fournit pas un objet isolé.'],
+      ['B · Les recherches de terrain Nok','Fragments de terres cuites et données de subsistance documentés dans des fouilles d’établissements.',2,'Que perd-on lorsque la pièce est séparée de son contexte ?','Relations de dépôt, assemblage, association aux échantillons datables et indices d’usage.']
+    ],
+    quiz:['Que date une mesure radiocarbone sur un charbon ?',['Le fondeur de toute figure trouvée près de lui','Le matériau organique analysé','La langue de ses utilisateurs'],1,'Il faut documenter le lien stratigraphique avec la figurine ou l’activité qu’on cherche à dater.'],
+    exercise:['Une figurine est trouvée dans une fosse et un charbon dans une couche que cette fosse coupe. Le charbon date-t-il directement la figurine ?','La fosse recoupe la couche et lui est postérieure si la relation est sûre. La date du charbon s’applique à son matériau, puis éventuellement à la couche si son association est démontrée. Chercher un échantillon en place dans le comblement et contrôler le remploi.'],
+    seminar:['Comparez deux manières de raconter Nok : par les œuvres collectées ou par les dépôts fouillés. Indiquez ce que gagnerait un récit qui les relie.','Une collection permet souvent une comparaison iconographique. Les contextes fouillés permettent de tester la chronologie et les associations. Le rapprochement se justifie par des traces précises tout en gardant les réserves de provenance.'],
+    research:'Comparez les limites de phase dans le texte de Franke et les éléments matériels employés pour les définir.',
+    work:['TD · Une date pour quelle trace ?','Classez style, mesure et contexte. Pour une figure provenant d’une fosse recoupant une couche à charbon, tracez la relation d’antériorité et proposez deux contrôles.',
+      ['Situer le modèle dans le Nigeria central. La taille ou le style décrivent l’objet et le radiocarbone décrit l’échantillon.',
+       'La coupe peut ordonner les dépôts. Elle ne transforme pas le charbon en date de cuisson de la figure. Discuter l’état de conservation et l’association.',
+       'Chercher plusieurs échantillons à vie courte en place et comparer les assemblages avec des sites documentés. Attribuer les plages au modèle précis.'],
+      'Confondre phase archéologique, style, période d’usage d’un objet et groupes linguistiques.',
+      'Un second échantillon date un dépôt plus ancien, mais le charbon pourrait être résiduel. Dites ce qui reste solide dans l’ordre des événements.'],
+    glossary:[['Résiduel','Objet ou matériau plus ancien qu’un dépôt qui le contient à la suite d’un transfert.'],['Assemblage','Ensemble de vestiges considérés avec leurs contextes, leurs associations et leurs phases.']],
+    sources:[
+      ['Gabriele Franke','A Chronology of the Central Nigerian Nok Culture','2016','https://brill.com/downloadpdf/view/journals/jaa/14/3/article-p257_2.pdf#page=16','Conclusion et phases, passages indexés ; p. 257–289 pour l’article.','anglais','03/12/2026'],
+      ['Nicole Rupp, Peter Breunig et Stefanie Kahlheber','Exploring the Nok enigma · Antiquity Project Gallery','2008','https://www.antiquity.ac.uk/projgall/kahlheber316','Résumé du projet, fragments, établissements et subsistance ; texte de la galerie de projet.','anglais','03/12/2026']
+    ]
+  }),
+  historyDocumentLesson({
+    id:'mesoamerique-tikal',cycle:5,title:'Mésoamérique : Tikal et Teotihuacan',
+    goal:'Comparer des indices de pouvoir entre deux centres et expliquer pourquoi une image étrangère n’établit pas à elle seule une domination.',
+    prerequisite:'Revoir Teotihuacan et les différences entre plan urbain, contexte de fouille et récit commémoratif.',
+    question:'Comment rechercher l’origine d’une transformation politique quand un texte rétrospectif et des vestiges de quartier parlent à deux échelles ?',
+    sections:[
+      ['Deux centres, deux archives','Tikal se situe dans les basses terres mayas, au Guatemala actuel. Teotihuacan se trouve dans le bassin de Mexico. Les deux centres connaissent une occupation importante pendant la première moitié du premier millénaire de notre ère. Le rapprochement porte sur deux types de preuve : un texte monumental de Tikal et un ensemble de quartier excavé à Teotihuacan. Deux centres peuvent être reliés sans subir la même chronologie politique. [1, 2]'],
+      ['A · Stèle 31 de Tikal','La stèle est dédiée en 445 de n. è. par Siyaj Chan K’awiil. Dans son étude, David Stuart décrit une partie de l’inscription consacrée à l’apparition de Siyaj K’ahk’ en 378 et au règne de Nun Yax Ahiin. La stèle met en relation des faits antérieurs et la légitimité du présent. Sa date de dédicace et celles des événements évoqués sont différentes. Certaines parties sont endommagées, et des lectures demeurent ouvertes. [1]'],
+      ['B · Teopancazco, à Teotihuacan','L’étude de Linda Manzanilla présente un centre de quartier dont des matériaux et activités sont liés à des échanges, et propose une lecture de la diversité de populations et des formes d’organisation à l’échelle locale. La présence d’activités et de provenances variées fait de ce quartier un observatoire des relations urbaines. Le dossier ne renseigne pas directement les décisions de la dynastie de Tikal. [2]'],
+      ['Trois modèles de relation','Un objet ou un usage peut circuler avec des échanges, des mobilités de personnes ou une intervention politique. Ces mécanismes peuvent coexister. Rapprocher un objet de son contexte, puis rechercher des inscriptions indépendantes, des séquences d’occupation et des changements attribuables dans plusieurs sites permet de départager certaines hypothèses. Une stèle rétrospective porte la perspective de son commanditaire. [1, 2]'],
+      ['Bilan','Comparer les deux villes exige de justifier le passage d’un quartier ou d’un monument à une proposition sur les liens entre pouvoirs. L’écart de date entre le récit et l’événement ne disparaît pas dans une frise.']
+    ],
+    timeline:[['378 de n. è.','Épisode évoqué à Tikal','Reconstruit à travers des textes'],['445 de n. è.','Dédicace de la stèle 31','Production du monument'],['Teotihuacan','Teopancazco','Contexte d’un quartier, non archive de Tikal']],
+    documents:[
+      ['A · Stèle 31 de Tikal','David Stuart distingue le texte de la dédicace de 445 et des passages revenant sur 378.',1,'Que date 445 ?','La dédicace du monument. Les événements rappelés gardent leurs propres repères.'],
+      ['B · Étude de Teopancazco','Fouilles comparées et interprétation de l’organisation d’un quartier de Teotihuacan.',2,'À quelle échelle l’étude travaille-t-elle directement ?','Le quartier de Teopancazco. Les extrapolations vers toute la ville ou vers Tikal demandent d’autres archives.']
+    ],
+    quiz:['Quelle conclusion est compatible avec les deux documents ?',['Le pouvoir de Tikal se déduit de l’inventaire d’un seul quartier','Les deux archives permettent de poser une question de relations à vérifier','La stèle a été dédiée en 378'],1,'Les archives ont des lieux, temporalités et fonctions distincts. Leur comparaison motive une recherche.'],
+    exercise:['Proposez deux mécanismes expliquant la présence d’un objet de style teotihuacain dans un contexte de Tikal, puis un moyen de les tester.','Une importation ou une fabrication locale inspirée d’un répertoire externe sont possibles. Étudier matériau, technique de fabrication, contexte et pièces comparables, avant de discuter le mécanisme de déplacement.'],
+    seminar:['Discutez comment passer du constat de relations à une hypothèse d’intervention politique. Précisez les preuves qui vous feraient changer de conclusion.','Une hypothèse d’intervention demande plusieurs traces convergentes et datées sur les acteurs et les effets locaux. La variation des objets et un récit officiel sont insuffisants à eux seuls. Une autre chronologie ou des provenances locales affaibliraient certains rapprochements.'],
+    research:'Dans l’étude de la stèle, choisissez un bloc analysé et notez une incertitude explicitement décrite par Stuart.',
+    work:['TD · Distinguer une chronologie et une causalité','Construisez trois repères en distinguant date de l’événement, date du récit et phase du vestige. Formulez deux hypothèses sur les relations entre centres et un contrôle pour chacune.',
+      ['Séparer 378 et 445, préciser l’auteur de la dédicace et le contexte matériel du quartier.',
+       'Un lien formel ou matériel peut découler d’échange, de mobilité ou d’intervention. Citer l’indice disponible et son échelle.',
+       'Comparer plusieurs archives datées et réfuter une hypothèse avec un résultat possible. Tenir compte de la lecture partielle du monument.'],
+      'Lire une dédicace comme si elle était contemporaine de tous les événements qu’elle évoque.',
+      'Un objet de style externe est fabriqué avec une argile locale. Indiquez ce que cela change dans vos hypothèses et quelle donnée transporterait la comparaison vers le pouvoir.'],
+    glossary:[['Épigraphie','Étude des inscriptions dans leur matérialité, leurs conventions et leur contexte.'],['Récit rétrospectif','Récit qui sélectionne et organise des événements antérieurs à sa production.']],
+    sources:[
+      ['David Stuart','Some Working Notes on the Text of Tikal Stela 31','2011','https://www.mesoweb.com/stuart/notes/Tikal.pdf#page=1','P. 1, introduction, figure et découpage chronologique.','anglais','03/12/2026'],
+      ['Linda R. Manzanilla','Cooperation and tensions in multiethnic corporate societies using Teotihuacan as a case study','2015','https://pmc.ncbi.nlm.nih.gov/articles/PMC4522775/','Sections sur Teopancazco, interprétation et discussion.','anglais','03/12/2026']
+    ]
+  }),
+  historyDocumentLesson({
+    id:'andes-moche-nasca',cycle:5,title:'Andes : comparer les centres de Moche et de Nasca',
+    goal:'Comparer deux ensembles monumentaux en séparant construction, usages et interprétation institutionnelle.',
+    prerequisite:'Revoir Caral, notamment ce que date un prélèvement associé à une construction.',
+    question:'Un aménagement monumental manifeste un travail important. Quelles traces permettent de comparer les formes de pouvoir qui l’ont organisé ?',
+    sections:[
+      ['Deux régions de la côte péruvienne','Le complexe des Huacas de Moche se trouve dans une vallée de la côte nord du Pérou actuel. Cahuachi se situe dans la vallée de Nasca, au sud. La comparaison vise des usages documentés au premier millénaire de notre ère. La durée de chaque chantier et les transformations des deux sites doivent être établies séparément. Qualifier deux ensembles de monumentaux ne superpose pas leurs phases. [1, 2, 3]'],
+      ['A · Huacas de Moche','Le projet de l’Universidad Nacional de Trujillo décrit deux édifices monumentaux, un noyau urbain et le contexte de la vallée. Les fouilles du noyau urbain permettent de dissocier espaces de construction et activités dans des unités distinctes. La notice associe le lieu à un système d’irrigation et à une société organisée. Une inférence sur le contrôle de l’eau se teste avec des traces de construction, d’entretien et d’accès indépendantes de la seule proximité entre bâtiments et terres irriguées. [1, 2]'],
+      ['B · Cahuachi','L’inventaire péruvien présente à Cahuachi des bâtiments cérémoniels, des zones différenciées et de grandes enceintes. L’architecture donne des indices d’organisation de l’accès et de rassemblement. Le terme cérémoniel oriente une interprétation qui peut être confrontée aux dépôts et aux usages successifs. Les murs ne donnent pas directement le nombre de visiteurs, la durée de leur séjour ni la forme d’un territoire politique. [3]'],
+      ['Comparer un critère à la fois','Pour étudier la coordination, choisir une unité comparable, par exemple un chantier reconstruit dans une phase, puis chercher les matériaux, les volumes, la séquence de construction et la provenance des ressources. Pour étudier l’usage résidentiel, chercher des sols, des rejets, des structures domestiques et leur répartition à une date donnée. Le dossier monumental ne suffit pas à mesurer une urbanisation totale ou à voir les limites d’un État. [1, 2, 3]'],
+      ['Bilan','Comparer des ensembles monumentaux exige de tenir ensemble contexte et différence de fonction. Une comparaison reste vérifiable si elle explicite la trace susceptible de contredire l’interprétation.']
+    ],
+    timeline:[['Côte nord','Huacas de Moche et noyau urbain','Édifices, activités et espaces distincts'],['Côte sud','Enceintes et bâtiments de Cahuachi','Organisation des accès et fonctions à vérifier'],['Premier millénaire','Chronologies régionales','Comparer des phases explicites']],
+    documents:[
+      ['A · Huacas de Moche','Deux édifices monumentaux et un noyau urbain dans un contexte irrigué. Des fouilles analysent les secteurs du noyau.',1,'Que faut-il pour passer de proximité à contrôle de l’irrigation ?','Des traces de décisions, de travaux et d’entretien avec chronologie et acteurs associés.'],
+      ['B · Centre de Cahuachi','La fiche décrit plusieurs zones et des bâtiments cérémoniels entourés de murs.',3,'Que peut documenter une enceinte ?','Un choix d’aménagement et de délimitation. L’accès ou l’usage réel demandent l’étude des ouvertures, phases et dépôts.']
+    ],
+    quiz:['Quel critère fournit une comparaison proportionnée ?',['Surface totale sans distinction de phase','Envergure d’un chantier dans une phase documentée de chaque site','Supposer une seule autorité pour tous les ensembles'],1,'L’emploi d’un même indicateur et le contrôle de la phase rendent les observations comparables.'],
+    exercise:['Deux enceintes de même surface sont reconstruites à des phases différentes. Que pouvez-vous comparer et quelle conclusion éviter ?','Comparer une dimension observée avec sa méthode. On ne peut pas inférer une population, un usage contemporain ou une autorité identique de la seule surface.'],
+    seminar:['Choisissez un indicateur d’organisation du travail et comparez A et B. Présentez un indice qui soutiendrait une hypothèse concurrente.','Comparer la séquence d’un chantier et les ressources engagées dans chaque site. Un accès fragmenté ou des constructions en étapes distinctes peuvent être compatibles avec des initiatives de groupes, à distinguer d’un programme central unique.'],
+    research:'Dans le rapport de fouille des Huacas, isolez une unité d’observation avec phase et méthode. Cherchez une donnée comparable pour Cahuachi et expliquez votre choix.',
+    work:['TD · Comparer deux monuments par phases','Présentez les deux dossiers. Choisissez un indicateur de travail et un indicateur d’usage. Pour chacun, donnez l’observation requise pour éviter une conclusion uniforme.',
+      ['Donner région et type de trace pour A et B. Les publications n’observent pas exactement les mêmes unités.',
+       'L’importance d’un chantier et la fréquentation sont des grandeurs différentes. Les traces résidentielles ou rituelles demandent des contextes contemporains.',
+       'Comparer une phase et des documents de terrain. Définir les résultats qui soutiendraient deux mécanismes d’organisation.'],
+      'Chronologie unique des Andes ou équivalence directe entre taille d’un édifice et taille d’un État.',
+      'Des analyses révèlent deux phases séparées dans une enceinte. Recalculez la portée de votre comparaison sans additionner leurs traces.'],
+    glossary:[['Huaca','Terme employé ici pour désigner un édifice ou espace de caractère sacré ou cérémoniel nommé dans le dossier.'],['Noyau urbain','Ensemble d’espaces bâtis et d’activités étudiés à une échelle locale dans un site.']],
+    sources:[
+      ['Proyecto Huacas de Moche · Universidad Nacional de Trujillo','Huacas de Moche · Reseña','s. d.','https://huacasdemoche.pe/?idiomaid=2','Présentation du complexe et situation dans la vallée.','espagnol','03/12/2026'],
+      ['Congreso Nacional de Arqueología, Pérou','Excavaciones en el Núcleo Urbano del Complejo Huacas del Sol y de la Luna · temporada 2016','2017','https://congresoarqueologia.cultura.gob.pe/sites/default/files/acta/archivos/CNA%20IV%20%282%29.%20Vol%20I%20Baja.pdf#page=37','Actes IV, entrée sur le secteur urbain.','espagnol','03/12/2026'],
+      ['MINCETUR, Pérou','Centro Ceremonial Cahuachi · fiche 251','s. d.','https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=251','Inventaire, description des ensembles et bibliographie.','espagnol','03/12/2026']
+    ]
+  }),
+  historyDocumentLesson({
+    id:'oceanie-lapita',cycle:5,title:'Océanie : dater et comparer les traversées lapita',
+    goal:'Séparer le déplacement d’un tesson, la datation d’un dépôt et la reconstitution d’une traversée.',
+    prerequisite:'Revoir les phases archéologiques et le principe d’une comparaison de provenance.',
+    question:'Quels indices renseignent un voyage quand les embarcations ne sont pas conservées ?',
+    sections:[
+      ['Changer d’échelle en Océanie','L’archipel des Bismarck se situe près de la Nouvelle-Guinée, les îles Santa Cruz plus à l’est, et Tonga encore plus loin vers la Polynésie occidentale. Le style de poterie lapita se retrouve dans plusieurs archipels avec des chronologies et des techniques étudiées localement. Un motif peut circuler avec ou sans les personnes qui l’ont conçu. Le dossier travaille sur le site de Nukuleka, à Tongatapu. [1, 2]'],
+      ['A · Style et pâte des tessons','Burley et Dickinson comparent les décors et les inclusions minérales de tessons issus du niveau ancien de Nukuleka. Des tessons ont un dégraissant considéré comme étranger à Tonga, et l’un est comparable à un échantillon des îles Santa Cruz. La comparaison pétrographique apporte un indice indépendant du décor, à condition de connaître les matériaux de référence. Elle étaye un déplacement de matériau ou d’objet. Elle ne donne pas les escales, le nombre de traversées ou l’identité de chaque voyageur. [1]'],
+      ['B · Datation de pièces de corail','Burley et ses collègues discutent des datations uranium-thorium réalisées sur des râpes en corail, utilisées pour travailler des surfaces telles que le bois ou le coquillage. La méthode date le carbonate analysé. Pour l’utiliser dans une histoire de peuplement, examiner la relation entre croissance du corail, fabrication de l’outil et dépôt. Une datation de haute précision peut resserrer un repère tout en laissant une incertitude sur le lien entre l’échantillon et le premier établissement. [2]'],
+      ['Tester des modèles de déplacement','Voir ensemble le décor et les inclusions minérales réduit l’ambiguïté d’une lecture purement visuelle. Un seul assemblage peut rester compatible avec une traversée directe, des relais d’île en île ou des échanges postérieurs à l’installation. Comparer les phases de plusieurs sites et les caractéristiques des matières localisées, puis contrôler la cohérence des méthodes de datation. [1, 2]'],
+      ['Bilan','Provenance, date et itinéraire répondent à trois questions. Les tessons et datations contribuent chacun à une partie du raisonnement, sans donner un récit complet de chaque voyage.']
+    ],
+    timeline:[['À l’ouest','Bismarck et traditions anciennes','Repère régional'],['Îles Santa Cruz','Échantillons comparés','Similarité pétrographique dans le corpus'],['Tonga, Nukuleka','Niveau ancien et coraux analysés','Établissement et circulation à étudier séparément']],
+    documents:[
+      ['A · Tessons de Nukuleka','Certains tessons portent des inclusions étrangères à Tonga. L’un possède un dégraissant proche d’un tesson des Santa Cruz.',1,'Quel contrôle apporte la pétrographie ?','Elle compare des propriétés matérielles, indépendamment du seul décor. Plusieurs provenances proches restent à comparer.'],
+      ['B · Corail, étude U-Th','Une râpe de la couche IV a livré 2 838 ± 8 ans BP par U–Th. Les auteurs contrôlent l’altération par des mesures appariées et comparent avec le radiocarbone du contexte.',2,'Quel événement dépend d’une hypothèse d’association ?','La première installation ou l’usage d’un outil. Le résultat date d’abord le matériau.']
+    ],
+    quiz:['Quelle observation étaye une circulation matérielle au-delà d’un motif partagé ?',['La comparaison des inclusions minérales avec des échantillons de référence','La similitude d’un seul motif','L’alignement de trois lieux sur une carte'],0,'Une propriété de la matière peut être comparée indépendamment du style. Elle n’assigne pas une route unique.'],
+    exercise:['Deux fragments de même décor contiennent des matières locales différentes. Quelles hypothèses sont possibles ?','Le motif a pu être appris et reproduit sur place, ou voyager avec des artisans travaillant une pâte locale. La technique, la chronologie et les assemblages voisins aident à comparer ces possibilités.'],
+    seminar:['Défendez une conclusion sur le lien maritime avec une preuve de provenance et une limite chronologique.','Les propriétés d’un tesson rapprochent certains matériaux de zones extérieures à Tonga. Les datations contrôlent les contextes, avec des étapes entre croissance, usage et dépôt. La preuve d’une circulation ne donne pas seule les escales et ne date pas toutes les installations.'],
+    research:'Comparez les méthodes et plages chronologiques des publications [1] et [2], en précisant quel échantillon et quelle unité chaque auteur emploie.',
+    work:['TD · Matière, style et date dans le Pacifique','Classez les indices de A et B par problème. Expliquez deux itinéraires compatibles avec les indices et proposez une observation qui en fragiliserait un.',
+      ['A documente matière et décor, B une mesure sur support. Situer sites et échelle sans tracer d’itinéraire inventé.',
+       'Des trajets directs ou par intermédiaires sont compatibles. Le contexte de dépôt ne raconte pas chaque étape du transfert.',
+       'Comparer des séries pétrographiques de sites intermédiaires et des phases correctement datées. Expliquer le rôle exact de l’échantillon corallien.'],
+      'Assimiler une ressemblance à un trajet précis ou une mesure du corail à une date d’arrivée certaine.',
+      'Un tesson importé vient d’un niveau remanié. Délimitez ce que l’analyse de matière continue de montrer et ce qu’elle perd dans la chronologie.'],
+    glossary:[['Dégraissant','Inclusions du matériau céramique, ajoutées ou présentes dans la pâte, dont certaines aident à comparer les provenances.'],['Pétrographie','Description et comparaison des constituants minéraux d’un matériau.']],
+    sources:[
+      ['David V. Burley et William R. Dickinson','Origin and significance of a founding settlement in Polynesia','2001','https://doi.org/10.1073/pnas.181335398','Résumé, introduction, provenance des tessons et figure de contexte.','anglais','03/12/2026'],
+      ['David Burley et al.','High Precision U/Th Dating of First Polynesian Settlement','2012','https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0048769','Résumé et méthode U-Th, contexte des râpes coralliennes.','anglais','03/12/2026']
+    ]
   })
 ];

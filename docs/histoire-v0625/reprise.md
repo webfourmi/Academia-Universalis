@@ -29,3 +29,11 @@ Sources consultées le 3 décembre : [UNESCO, Carthage](https://whc.unesco.org/f
 Tests : `history-cycle.cjs`, `refonte-smoke.cjs`, `git diff --check` et navigateur `history-cycle-browser.cjs` réussis. Vérification du TD Carthage, de la navigation vers Auguste via sa clé existante et du lien vers l’épreuve, en affichage mobile simulé et hors connexion. Le test général a également atteint les 25 plans d’histoire à 390 px.
 
 Prochaine phase : intégrer le cycle V dans l’ordre Koush, Aksoum, Nok, Mésoamérique, Andes et Océanie, puis son épreuve. Consigner les contextes et les sources indépendantes ; conserver Kerma et les chapitres américains du cycle II.
+
+## Phase V · Mondes africains, américains et océaniens
+
+Six leçons avec dossiers, six TD sur 20, quiz, séminaires, révisions et épreuve de 90 minutes. [Registre du cycle](sources-cycle-v.md). Les six séquences sont accessibles depuis le parcours et les passerelles existantes. L’atelier et le carnet utilisent les clés de travail du cours.
+
+Tests réussis : neuf suites Node et contrôle de structure des six dossiers ; navigateur des cycles I à IV ; catalogue des 169 leçons à 320, 390 et 1 366 px, navigation clavier et préférences. La suite générale après le cycle IV a également testé les 25 plans d’histoire aux deux largeurs, sauvegarde et hors connexion. `git diff --check` réussi.
+
+Prochain travail : les cinq séquences du cycle VI, la réception du chapitre de comparaison existant et les évaluations semestrielles et annuelle de la maquette. La protection des copies exige de créer des clés nouvelles pour chaque nouvelle épreuve.

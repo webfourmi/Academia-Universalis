@@ -51,3 +51,30 @@ function openHistoryCycleFourExam() {
   showWrittenProjects();
   jumpToStudySection('history-cycle-four-assessment');
 }
+
+const historyCycleFiveExamKey = 'synthese:histoire-cycle5-mondes';
+
+const historyCycleFiveExam = {
+  title:'Évaluation du cycle V · Qui fait circuler la matière ?',minutes:90,
+  corpusLabel:'Dossier entièrement fictif. Les deux terrains sont indépendants. Les valeurs sont construites pour travailler la provenance et la comparaison.',
+  documents:[
+    ['A · Île A, niveau inférieur','Sur 12 tessons du niveau intact, 3 contiennent des inclusions compatibles avec une roche absente de l’île et connue sur l’île B. Un quatrième tesson de même décor a une pâte locale. Un outil organique trouvé dans le niveau est daté.'],
+    ['B · Port D, dépôt remanié','Deux monnaies de type P et quatre formes céramiques assimilées à un atelier de la côte E ont été recueillies dans un remblai. Le lot complet n’est pas connu. Une monnaie plus récente figurait dans le même dépôt.'],
+    ['C · Lettre fictive d’exposition','« L’origine des inclusions démontre un aller-retour direct A–B. La monnaie de type P démontre le contrôle de D par son émetteur. Les tessons et monnaies représentent le même pourcentage d’importations. »']
+  ],
+  task:'15 min : identifiez contexte, support et indices. 20 min : calculez le taux observable pour A et expliquez ce qu’on peut calculer pour B. 25 min : critiquez C et proposez deux modèles de circulation compatibles. 20 min : proposez deux contrôles indépendants. 10 min : rédigez une limite et relisez. Environ 400 mots.',
+  rubric:[['Contextes, provenance et calcul',8],['Analyse des mécanismes et critique du cartel',6],['Contrôles et limite raisonnés',4],['Références et clarté',2]],
+  correction:[
+    'A est un dépôt intact. 3/12 = 25 % des tessons échantillonnés ont la caractéristique décrite. On ne compte pas les contenants ni les voyages. B est un remblai avec un dénominateur inconnu, ce qui empêche le taux équivalent.',
+    'Un objet ou une matière peut circuler directement ou avec des intermédiaires. Le décor local compatible avec A est un résultat indépendant. Le type P donne une attribution, pas les compétences politiques exercées sur D.',
+    'Pour A, comparer d’autres affleurements, contextes datés et sites intermédiaires. Pour B, chercher des pièces de même série dans des couches intactes, puis un document politique indépendant. La date de l’outil ou de la monnaie ne date pas automatiquement toutes les pièces.',
+    'Citer clairement support, nombre, unité de comparaison et dossier.'
+  ],
+  errors:'Calculer un pourcentage sur un lot incomplet, assimiler la provenance à une route directe, ou la monnaie à la souveraineté.',
+  revised:'Une analyse montre des roches compatibles dans deux îles. La date de l’outil organique est confirmée. Révisez la séparation entre le contrôle chronologique et le contrôle de provenance.'
+};
+
+function openHistoryCycleFiveExam() {
+  showWrittenProjects();
+  jumpToStudySection('history-cycle-five-assessment');
+}
