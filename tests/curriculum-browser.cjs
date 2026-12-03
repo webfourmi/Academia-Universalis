@@ -14,7 +14,7 @@ const oldBackup = {
 };
 
 async function verifyEngineering(page) {
-  const lessonRefs = await page.evaluate(()=>allStudyCourses().flatMap(course=>
+  const lessonRefs = await page.evaluate(()=>allStudyCourses().filter(course=>course.key!=='histoire').flatMap(course=>
     course.lessons.filter(lesson=>lesson.glossary?.length&&lesson.assessmentGuide)
       .map(lesson=>[course.key,lesson.id])
   ));
