@@ -218,6 +218,7 @@ const historyCycleTwoWork = {
 };
 
 function historyDirectedWork(course, lesson) {
+  if (course.key === 'antiquite') return lesson.historyWork;
   return course.key === 'histoire' ? (historyCycleOneWork[lesson.id] || historyCycleTwoWork[lesson.id] || lesson.historyWork) : undefined;
 }
 

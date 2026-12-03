@@ -1,6 +1,6 @@
 const histoire = {
   title: 'La naissance des civilisations',
-  introduction: 'Interpréter des vestiges et des textes, comparer des trajectoires régionales et défendre une thèse sur les villes, les États et les empires.',
+  introduction: 'Interpréter des vestiges et des textes, comparer des trajectoires régionales et défendre une thèse documentée. Le programme annuel va des origines humaines aux transformations de l’Antiquité tardive, à travers six cycles.',
   key: 'histoire',
   lessons: [...civilisations,...historyLaterLessons],
   links: [
@@ -54,7 +54,8 @@ function showCourse(course) {
   if (course.key!=='methode' || tab!==9) rememberCampusRoute('course',{key:course.key});
   const {title, introduction, key, lessons, links = []} = course;
   const entryResource = courseIntroductions[key];
-  const complete = lessons.filter(lesson => S.history?.[lessonProgressKey(key, lesson.id)]).length;
+  const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.map(lesson=>[course,lesson.id]);
+  const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
   v.innerHTML = `
     <h2>${curriculumBadge(key)}${title}</h2>
     <p>Année ${course.year || 1}${course.year ? (lessons.length > 1 ? ' · Cycle en développement' : ' · Leçon d’ouverture') : ''}</p>
@@ -62,8 +63,8 @@ function showCourse(course) {
     <article class="card">
       <h3>Ce que vous saurez faire</h3>
       <p>${introduction}</p>
-      <label for="history-progress">${complete} leçon${complete === 1 ? '' : 's'} sur ${lessons.length} terminée${complete === 1 ? '' : 's'}</label>
-      <progress id="history-progress" value="${complete}" max="${lessons.length}"></progress>
+      <label for="history-progress">${complete} leçon${complete === 1 ? '' : 's'} sur ${progressLessons.length} terminée${complete === 1 ? '' : 's'}</label>
+      <progress id="history-progress" value="${complete}" max="${progressLessons.length}"></progress>
       <details><summary>Choisir mon rythme</summary>
         <ul><li>Essentiel · 30 à 45 min. Lire le cours, interpréter le schéma et faire le quiz.</li>
           <li>Universitaire · 1 h 30 à 2 h. Ajouter le dossier et l’exercice écrit.</li>
@@ -75,7 +76,13 @@ function showCourse(course) {
       <p><button type="button" class="title-action" onclick="openHistoryCycleTwoExam()">Évaluation du cycle II · Premières villes et États</button></p>
       <p><button type="button" class="title-action" onclick="openHistoryCycleThreeExam()">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>
       <p><button type="button" class="title-action" onclick="openHistoryCycleFourExam()">Évaluation du cycle IV · Méditerranée et empires</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleFiveExam()">Évaluation du cycle V · Mondes africains, américains et océaniens</button></p>`:''}
+      <p><button type="button" class="title-action" onclick="openHistoryCycleFiveExam()">Évaluation du cycle V · Mondes africains, américains et océaniens</button></p>
+      <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-cycle-six-assessment')">Évaluation du cycle VI · Connexions et comparaison</button></p>
+      <details class="card"><summary>Évaluations semestrielles et dossier annuel</summary>
+        <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-semester-one-assessment')">Semestre I · Deux transitions néolithiques</button></p>
+        <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-semester-two-assessment')">Semestre II · Deux politiques impériales</button></p>
+        <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-annual-assessment')">Dossier annuel · Comparaison et défense orale</button></p>
+      </details>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les lectures disponibles constituent les fondements ; les spécialisations restent à développer.</p></details>':''}
@@ -102,22 +109,24 @@ function historyDepthCatalog(){
  return '<details class="card"><summary>Approfondissements disponibles</summary><p>Choisissez librement un travail universitaire, sans prérequis obligatoire.</p><h4>Séminaires approfondis ('+advanced.length+')</h4>'+advanced.map(({course,lesson,index})=>button(course,index,'lesson-history-seminar',historySeminars[lesson.id].title)).join('')+'<h4>Lecture critique des sources</h4>'+available.filter(({lesson})=>historyCriticalDocumentItems(lesson).length).map(({course,lesson,index})=>button(course,index,'history-critical-documents',lesson.title)).join('')+'</details><details class="card"><summary>Horizons de spécialisation · à construire</summary><p>Thèmes proposés pour de futurs modules, non disponibles comme cours. Leur rédaction et leur validation scientifique restent nécessaires.</p><ul>'+themes.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul></details>';
 }
 
-function historyModularNavigation() {
+function historyProgrammeCycles() {
   const historicalLessons = ids=>ids.map(id=>[histoire,id]);
   const cycleLessons = cycle=>historicalLessons(histoire.lessons.filter(lesson=>lesson.historyCycle===cycle).map(lesson=>lesson.id));
-  const groups = [
-    ['Origines humaines', historicalLessons(histoire.lessons.slice(0,3).map(lesson=>lesson.id))],
-    ['Agriculture et archéologie', historicalLessons(histoire.lessons.slice(3,6).map(lesson=>lesson.id))],
-    ['Premières villes et États', historicalLessons(historyCycleTwoIds)],
+  return [
+    ['Cycle I · Origines et méthodes', historicalLessons(histoire.lessons.slice(0,6).map(lesson=>lesson.id))],
+    ['Cycle II · Premières villes et États', historicalLessons(historyCycleTwoIds)],
     ['Cycle III · Royaumes et empires d’Asie', cycleLessons(3)],
     ['Cycle IV · Méditerranée et empires', [
       [histoire,'pheniciens-carthage'],[antiquite,'athenes'],[antiquite,'empire-athenien'],
       [histoire,'alexandre-royaumes-hellenistiques'],[antiquite,'republique-romaine'],[antiquite,'auguste']
     ]],
     ['Cycle V · Mondes africains, américains et océaniens', cycleLessons(5)],
-    ['Connexions et comparaison', historicalLessons(['comparaison'])]
+    ['Cycle VI · Connexions et comparaison', [...cycleLessons(6),...historicalLessons(['comparaison'])]]
   ];
-  const entries = groups.map(([label,lessons])=>`<h4>${e(label)}</h4><ul>${lessons.map(([course,id])=>{
+}
+
+function historyModularNavigation() {
+  const entries = historyProgrammeCycles().map(([label,lessons])=>`<h4>${e(label)}</h4><ul>${lessons.map(([course,id])=>{
     const lesson=course.lessons.find(item=>item.id===id);
     return `<li><button type="button" class="title-action" onclick="spaceLesson('${course.key}','${id}')">${e(lesson.title)}</button></li>`;
   }).join('')}</ul>`).join('');
@@ -559,6 +568,11 @@ function historyBridges(lesson){
  'methodes-archeologiques':[['mesures','Comprendre les incertitudes de mesure'],['doute-argumentation','Examiner les raisons de douter']],
  uruk:[['arbitrages','Étudier les décisions économiques']],
  nil:[['nubie-kerma','Étudier les sociétés nubiennes à partir de leurs propres archives'],['commentaire-litteraire','Distinguer description et interprétation']],
+ 'routes-terrestres':[['han-xuanquan','Relire le dossier du relais Han']],
+ 'reseaux-maritimes':[['aksoum-monnaie','Revoir la lecture des monnaies et des ports'],['pheniciens-carthage','Comparer les fonctions d’un port']],
+ 'religions-circulation':[['maurya-ashoka','Comparer l’adresse publique des édits'],['inde-vedique','Relire les étapes de transmission orale']],
+ 'techniques-matieres':[['oceanie-lapita','Comparer les observations sur les tessons']],
+ 'transformations-imperiales':[['auguste','Revenir au cadre du principat'],['han-xuanquan','Comparer avec un autre repère dynastique']],
  'koush-meroe':[['nubie-kerma','Comparer deux périodes de la vallée nubienne'],['auguste','Comparer l’image impériale à son contexte romain']],
  'aksoum-monnaie':[['alexandre-royaumes-hellenistiques','Revoir la lecture des monnaies']],
  'nok-contextes':[['methodes-archeologiques','Revoir les associations stratigraphiques']],
@@ -679,6 +693,13 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
   const lesson = lessons[index];
+  const sequence = ['histoire','antiquite'].includes(key)
+    ? historyProgrammeCycles().flatMap(([,entries])=>entries)
+    : lessons.map(item=>[course,item.id]);
+  const position = sequence.findIndex(([item,id])=>item.key===key&&id===lesson.id);
+  const previous = sequence[position-1];
+  const next = sequence[position+1];
+  const openAdjacent = ([item,id])=>showLesson(item,item.lessons.findIndex(candidate=>candidate.id===id),{fromNote});
   rememberCampusRoute('lesson',{key,id:lesson.id,...(fromNote?{fromNote}:{})});
   const [caption, columns, rows] = lesson.diagram || [];
   const [question, options, answer, rationale] = historyQuiz(lesson);
@@ -796,8 +817,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       `<label for="history-notes">Mes notes</label><textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
       <p>Pour annoter un passage, utilisez les commandes placées dans le cours.</p>`)}
     <nav aria-label="Navigation des leçons">
-      ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}
-      ${index < lessons.length - 1 ? '<button id="history-next">Leçon suivante</button>' : ''}
+      ${previous ? '<button id="history-prev">Leçon précédente</button>' : ''}
+      ${next ? '<button id="history-next">Leçon suivante</button>' : ''}
     </nav>`;
   bindPhilosophyExperiments(v);
   bindLiteratureExperiments(v);
@@ -873,8 +894,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     };
   });
   v.querySelector('#history-back').onclick = () => {saveReading();showCourse(course);};
-  v.querySelector('#history-prev')?.addEventListener('click', () => showLesson(course, index - 1, {fromNote}));
-  v.querySelector('#history-next')?.addEventListener('click', () => showLesson(course, index + 1, {fromNote}));
+  v.querySelector('#history-prev')?.addEventListener('click', () => openAdjacent(previous));
+  v.querySelector('#history-next')?.addEventListener('click', () => openAdjacent(next));
   bindChoiceQuiz(v.querySelector('#history-quiz'),{
     key:lessonQuizKey(key,lesson.id),items:[[question,options,answer,rationale]],names:['answer'],
     fields:([selected],score)=>lessonQuizEvidenceFields(course,lesson,selected,score===1),

@@ -1434,7 +1434,7 @@ const civilisations = [
   {
     id: 'comparaison', title: 'Comparer les civilisations et débattre du progrès',
     goal: 'Soutenir une thèse comparative avec trois terrains, un contre-exemple et deux limites documentaires.',
-    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Les sept leçons précédentes.',
+    prerequisite: 'Repères facultatifs, sans obligation de suivre les cours précédents : Revoir Uruk, l’Indus et Djenné-Djeno dans la matrice ci-dessous, puis distinguer type de trace et indicateur.',
     overview: "<p><strong>Introduction.</strong> Uruk, l’Indus, Caral et Djenné-Djeno réunissent des indices de coordination, mais ceux-ci ne décrivent ni les mêmes institutions ni les mêmes conséquences sociales. Comment vérifier une affirmation sur les effets de l’urbanisation sans convertir la diversité des trajectoires en classement général ?</p><p><strong>Passerelle facultative et approfondissement :</strong> Philosophie des sciences : tester les critères de comparaison.</p>",
     sections: [
       ["Définir les propriétés comparées","« Civilisation » peut désigner un ensemble historique ou agréger des traits très différents. Pour argumenter, choisissez des propriétés observables, par exemple la densité de l’habitat, la spécialisation du travail et la manière de conserver des informations. Les trois peuvent évoluer selon des rythmes différents. L’unité de comparaison doit être précisée. Un quartier, une ville et un État n’ont pas les mêmes frontières. [1] Formulez une question comparable avant de choisir vos cas. Pour étudier l’entretien, par exemple, choisissez une installation identifiable, une durée et l’échelle à laquelle des réparations sont visibles. Pour étudier l’accès, précisez à quelles personnes et à quels biens vous faites référence. La construction d’un bâtiment et l’accès de plusieurs groupes à ses services sont deux indicateurs différents."],
@@ -1450,6 +1450,36 @@ const civilisations = [
     quiz: ['Quelle affirmation formule un progrès mesurable ?', ['Toute société urbaine est supérieure', 'Pour un groupe défini, l’accès à certains biens augmente sur la durée observée', 'Un monument prouve un progrès général'], 1, 'La deuxième proposition identifie un groupe, une durée et un résultat sur lequel on peut rassembler des preuves.'],
     seminar: 'Présentez votre meilleure objection à votre propre thèse en deux minutes, puis reformulez la thèse pour y répondre.',
     review: 'À J+2, reconstruisez la matrice sans regarder. À J+7, rédigez un paragraphe qui distingue observations, interprétation et jugement de valeur. À J+30, reprenez le séminaire en changeant un terrain.',
+    glossary:[['Indicateur','Propriété observable qui opérationnalise une question de comparaison.'],['Contre-exemple','Cas qui met en défaut une proposition dans le périmètre où elle prétend s’appliquer.'],['Asymétrie documentaire','Différence de nature ou de couverture des traces disponibles d’un terrain à l’autre.']],
+    research:'Lisez l’extrait disponible du chapitre de McIntosh. Définissez l’échelle de son argument et proposez une donnée de terrain qui permettrait de discuter la distribution des activités.',
+    assessmentGuide:{
+      quiz:2,exercise:[0,1,2,3],seminar:[0,1,2,3],
+      rubric:['Thèse vérifiable et preuves · 6 points','Contre-exemple correctement situé · 6 points','Révision de la thèse et portée · 6 points','Clarté · 2 points'],
+      answer:'Opposer à une thèse de centralisation universelle l’organisation de plusieurs sites du delta intérieur du Niger. Reformuler l’indicateur de coordination pour tenir compte de configurations distribuées et préciser quelles dates et activités permettent la comparaison.'
+    },
+    historyRecall:[
+      ['indicateur','understanding','Compréhension','Quels éléments rendent un progrès mesurable ?','Un résultat, un groupe, une durée et la comparaison de la répartition des bénéfices et coûts.','Évaluer des conséquences'],
+      ['echelle','analysis','Analyse documentaire','Que perd-on en comparant Djenné-Djeno à Uruk sans indiquer l’échelle ?','Les preuves d’opérations locales et la distribution d’activités entre sites portent sur des unités distinctes.','Djenné-Djeno : une autre forme urbaine'],
+      ['contre-exemple','transfer','Transfert','Une troisième ville semble contredire votre règle. Que faire ?','Vérifier l’indicateur et l’échelle ; si le désaccord tient, reformuler la thèse avec un domaine de validité explicite.','Traiter les lacunes']
+    ],
+    historyWork:{
+      title:'TD · Mettre un indicateur à l’épreuve',minutes:55,
+      corpusLabel:'A à C résument les dossiers du cours. Les documents permettent une comparaison limitée aux traces décrites.',
+      documents:[
+        ['A · Uruk','Des comptes documentent des opérations enregistrées sur supports durables.'],
+        ['B · Indus','Plans et aménagements permettent d’étudier des conventions de construction et leur distribution.'],
+        ['C · Djenné-Djeno','Les regroupements de sites dans le delta intérieur du Niger invitent à étudier les activités à l’échelle de réseaux de sites.']
+      ],
+      task:'Proposez une définition opérationnelle de la coordination. Comparez au moins deux cas avec la même question. Discutez un contre-exemple et indiquez une mesure indépendante susceptible de modifier votre réponse.',
+      rubric:[['Identification des traces et choix de l’indicateur',8],['Analyse comparative',6],['Objection et contrôle',4],['Références et clarté',2]],
+      correction:[
+        'Pour suivre l’entretien partagé, préciser installation, phase, groupes consommateurs et indices de réparation. La comptabilité est un autre indicateur qu’un plan ou une distribution de sites.',
+        'B décrit une distribution des installations, A une opération enregistrée et C une échelle d’organisation possible. Une lecture unique par centre monumental est fragilisée par C.',
+        'Chercher des contextes contemporains et des traces d’accès ou d’entretien. Distinguer bénéfice mesurable et jugement général de progrès.'
+      ],
+      errors:'Employer un indicateur différent dans chaque terrain sans justifier l’équivalence, ou lire une absence documentaire comme une absence d’activité.',
+      revised:'Un réseau s’avère plus cohérent dans une phase tardive que dans la phase comparée initialement. Révisez le choix de phase et la portée de l’argument.'
+    },
     sources: [
       ['University of Cambridge', 'A1: World Archaeology', 's. d.', 'https://www.hsps.cam.ac.uk/part-i', 'Comparaison transrégionale et prise en compte de plusieurs modèles explicatifs.'],
       ['R. J. McIntosh', 'Different cities: Jenne-jeno and African urbanism', '2015', 'https://www.cambridge.org/core/books/abs/cambridge-world-history/different-cities-jennejeno-and-african-urbanism/4CDCE74CCE3A6D89C52A283B518F579F', 'Urbanisme de Djenné-Djeno et lecture à l’échelle des groupes de sites.']

@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 const context=vm.createContext({e:value=>String(value??'')});
-for(const file of ['civilisations-data','histoire-cycles-suite','histoire-cycle1','histoire-cycle2','histoire-evaluations','question-bank','syntheses']){
+for(const file of ['civilisations-data','antiquite-data','histoire-cycles-suite','histoire-cycle1','histoire-cycle2','histoire-evaluations','question-bank','syntheses','civilisations']){
   vm.runInContext(fs.readFileSync(file+'.js','utf8'),context,{filename:file+'.js'});
 }
 const lesson=vm.runInContext("civilisations.find(item=>item.id==='perse-achemenide')",context);
@@ -69,3 +69,21 @@ for(const item of regionalCycle){
   assert.ok(item.criticalDocuments.every(([index])=>item.sources[index-1]),item.id);
 }
 assert.equal(vm.runInContext('historyCycleFiveExam.rubric.reduce((sum,[,points])=>sum+points,0)',context),20);
+
+const annual=vm.runInContext(`historyProgrammeCycles().map(([title,entries])=>({
+  title,
+  ids:entries.map(([course,id])=>course.key+':'+id),
+  work:entries.map(([course,id])=>historyDirectedWork(course,course.lessons.find(lesson=>lesson.id===id)))
+}))`,context);
+assert.equal(annual.length,6);
+assert.ok(annual.every(({ids})=>ids.length===6));
+assert.equal(new Set(annual.flatMap(({ids})=>Array.from(ids))).size,36);
+for (const cycle of annual) {
+  assert.ok(cycle.work.every(work=>work && work.rubric.reduce((sum,[,points])=>sum+points,0)===20),cycle.title);
+}
+const yearExams=vm.runInContext('historyCycleAssessments()',context);
+assert.equal(yearExams.length,9);
+assert.equal(new Set(Array.from(yearExams,exam=>exam.key)).size,9);
+assert.deepEqual(Array.from(yearExams.slice(-3),exam=>exam.work.minutes),[120,120,240]);
+assert.ok(yearExams.every(exam=>exam.work.rubric.reduce((sum,[,points])=>sum+points,0)===20));
+console.log('Histoire A1 · 36 clés, 36 TD, six cycles et neuf évaluations sur 20.');

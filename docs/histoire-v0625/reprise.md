@@ -37,3 +37,13 @@ Six leçons avec dossiers, six TD sur 20, quiz, séminaires, révisions et épre
 Tests réussis : neuf suites Node et contrôle de structure des six dossiers ; navigateur des cycles I à IV ; catalogue des 169 leçons à 320, 390 et 1 366 px, navigation clavier et préférences. La suite générale après le cycle IV a également testé les 25 plans d’histoire aux deux largeurs, sauvegarde et hors connexion. `git diff --check` réussi.
 
 Prochain travail : les cinq séquences du cycle VI, la réception du chapitre de comparaison existant et les évaluations semestrielles et annuelle de la maquette. La protection des copies exige de créer des clés nouvelles pour chaque nouvelle épreuve.
+
+## Phase VI · Intégration de l’année complète
+
+Cinq dossiers supplémentaires et un TD de comparaison complètent le cycle VI. Les quatre leçons historiques du cycle IV reçoivent leurs propres TD, guides de correction et pistes de recherche. Leurs identifiants `antiquite:*` et les clés de quiz et de séminaire sont conservés. Les boutons de leçon précédente et suivante suivent les six cycles, y compris les passages entre Carthage, Grèce et Rome. Les notes des TD restent reliées à leur leçon.
+
+Le [programme annuel](../programme-histoire-annee1.md) relie 36 leçons, 36 TD, six évaluations, deux sujets semestriels et le dossier annuel avec défense orale. Les trois nouveaux rendus longs ont leurs propres clés. Les versions initiale et révisée et leurs notes sont séparées. La défense orale est préparée et sa trace est écrite dans le dossier. Le [registre documentaire](sources-cycle-vi.md) consigne les lectures et leurs limites.
+
+Tests de phase : neuf suites statiques, contrôle C++ de non-régression et `git diff --check` réussis. La suite générale Chromium a parcouru les 36 plans d’histoire aux formats 390 et 1 366 px. Le parcours annuel mobile vérifie la navigation Carthage–Athènes par boutons précédent/suivant, les 36 leçons annoncées, la saisie des notes, l’accès depuis le Carnet et la conservation hors connexion de la seconde production du dossier annuel.
+
+Prochain point de reprise : terminer et consigner la recette complète V0.62.5, puis vérifier la PR #67 depuis son dernier commit. Après réception technique, les contrôles d’usage externes restent le test sur téléphone Android, le lecteur d’écran, la lecture indépendante des corpus et le chronométrage sur copies réelles. Toute note globale dépend de ces résultats.

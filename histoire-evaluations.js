@@ -78,3 +78,88 @@ function openHistoryCycleFiveExam() {
   showWrittenProjects();
   jumpToStudySection('history-cycle-five-assessment');
 }
+
+const historyCycleSixExam = {
+  title:'Évaluation du cycle VI · Prouver une connexion',minutes:90,
+  corpusLabel:'Dossier fictif. Toutes les pièces utiles sont reproduites ici sous forme de résumés.',
+  documents:[
+    ['A · Lettre commerciale','Une lettre mentionne le port C comme destination de quatre colis et une remise à un intermédiaire dans la ville B. Elle est trouvée dans une archive de B et aucune réponse n’est conservée.'],
+    ['B · Verreries du port C','Deux fragments de verre de type comparable à des pièces trouvées à B proviennent d’un dépôt daté. Les analyses de surface indiquent des compositions voisines. Un des fragments est altéré.'],
+    ['C · Document portuaire','Une liste de droits en vigueur à C nomme le verre parmi les catégories taxées. Elle n’énumère ni expéditeur, ni provenance, ni volumes réels.']
+  ],
+  task:'10 min : distinguez trois genres de documents. 25 min : tracez les liens attestés et supposés. 25 min : discutez les hypothèses « même atelier » et « transfert par B ». 20 min : proposez des contrôles de provenance, de date et de réception. 10 min : relisez. Environ 400 mots.',
+  rubric:[['Identification, contexte et échelles',8],['Analyse comparée, connexions et limites',6],['Contrôles des deux hypothèses',4],['Traçabilité et clarté',2]],
+  correction:[
+    'A est une lettre conservée à un point intermédiaire et décrit une destination. B est un ensemble matériel identifiable avec une réserve analytique. C est une prescription fiscale.',
+    'Le texte ne prouve pas l’arrivée et ne relie pas les fragments aux colis. Les compositions proches sont compatibles avec une recette partagée ou une provenance commune. La taxe annonce une catégorie, sans décrire de transaction.',
+    'Contrôler l’altération par des mesures comparables et rechercher des résidus d’atelier, puis des séries de trouvailles datées. Vérifier la réception avec une lettre de réponse, une livraison enregistrée ou une marque d’identification indépendante.',
+    'Attribuer chaque indice à sa pièce. Présenter deux hypothèses susceptibles d’être mises en défaut.'
+  ],
+  errors:'Lire une réglementation comme un comptage effectif ou une convergence de composition comme une unique route.',
+  revised:'Une analyse de l’intérieur du verre écarte la proximité de composition avec la série de B. Révisez le lien proposé à partir de B. Indiquez la portée qui subsiste pour A et C.'
+};
+
+const historySemesterOneExam = {
+  title:'Évaluation du semestre I · Comparer deux transitions néolithiques',minutes:120,
+  corpusLabel:'Les terrains R et S et les chiffres sont fictifs. L’exercice mobilise les méthodes des cycles I à III. L’âge fourni pour chaque échantillon est calibré.',
+  documents:[
+    ['A · R, une habitation et deux niveaux','Dans R1, 12 bases d’épillets sur 60 possèdent le caractère D, associé à un trait de domestication. Dans R2, 24 sur 80 le présentent. Une graine annuelle de R1 est datée de 7900–7600 av. n. è., et une graine de R2 de 7700–7400. R2 recouvre R1. Les prélèvements sont comparables.'],
+    ['B · S, deux structures en bordure de marais','La structure S1 présente des traces d’aménagement et des restes de plantes cultivables, sans caractère de domestication identifié. Une graine du comblement est datée de 7850–7550 av. n. è. S2 recoupe S1, sa datation est inconnue. La taille des échantillons de S n’est pas donnée.'],
+    ['C · Proposition de comparaison','« R et S ont adopté les mêmes plantes et les mêmes institutions au même moment. La date de S1 prouve la date de construction et les pourcentages de R fixent la quantité récoltée. »']
+  ],
+  task:'20 min : identifiez nature, contexte et événements datables. 20 min : calculez les deux proportions et leur écart. 35 min : discutez C en distinguant culture, domestication et aménagement. 30 min : proposez un contrôle régional avec deux résultats différents. 15 min : relisez. 500 à 700 mots.',
+  rubric:[['Critique des traces et chronologie',8],['Calcul et comparaison régionale',6],['Hypothèses et contrôles',4],['Références et clarté',2]],
+  correction:[
+    'R1 précède R2 selon la superposition malgré le recouvrement des plages. S2 est postérieur au dépôt recoupé, sans date calendaire fournie. La graine du comblement peut dater ce dépôt sous conditions, puis renseigner indirectement une utilisation.',
+    '12/60 = 20 %, 24/80 = 30 %, soit +10 points. Ce résultat porte sur un caractère dans les restes prélevés. La récolte totale, les plantes de S et l’évolution des institutions ne s’en déduisent pas.',
+    'Comparer des échantillons du même type et des dates bien associées. Un trait comparable apparaissant dans plusieurs phases renforce une hypothèse graduelle ; un décalage entre culture et caractère indique que les seuils analysés diffèrent.',
+    'Citer A et B, les dates et les unités. Présenter explicitement les deux limites du rapprochement.'
+  ],
+  errors:'Transformer une date de comblement en date de construction ou des pourcentages d’épillets en quantités produites.',
+  revised:'R2 a été prélevé avec une maille différente, qui retient davantage de petits fragments. Discutez l’effet possible sur la comparaison et proposez une répétition du prélèvement.'
+};
+
+const historySemesterTwoExam = {
+  title:'Évaluation du semestre II · Comparer des politiques impériales',minutes:120,
+  corpusLabel:'Dossier inédit fictif. Les deux ensembles sont indépendants. Les notices indiquent ce qui est matériellement observé.',
+  documents:[
+    ['A · Royaume Q, deux inscriptions portuaires','L’autorité annonce une même exemption en deux langues. Une version énumère quatre ports et l’autre est lacunaire à cet endroit. Dans un des ports, un reçu daté montre un paiement ; la catégorie du marchand ne figure pas.'],
+    ['B · Empire T, décret et deux registres','Le décret exempte les transporteurs munis d’une autorisation. Deux registres de la même année montrent dix cas : cinq autorisations inscrites sans paiement, deux autorisations inscrites avec paiement, et trois paiements sans information sur l’autorisation.'],
+    ['C · Contact entre les deux régions','Des objets de types attribués à Q et à T sont réunis dans un remblai sur une côte intermédiaire. Ni l’origine des propriétaires du lot ni une correspondance politique ne sont établies.']
+  ],
+  task:'20 min : présentez les pièces et leurs échelles. 25 min : calculez la proportion de paiements dans les cas avec autorisation inscrite en B. 35 min : comparez proclamation, application et contrôle. 25 min : discutez au moins deux modèles de contact et définissez un test. 15 min : relisez. 500 à 700 mots.',
+  rubric:[['Contextualisation et calcul',8],['Comparaison des politiques et des pratiques',6],['Critique du contact et contrôles',4],['Références et clarté',2]],
+  correction:[
+    'A associe proclamation et reçu incomplet. B donne un texte normatif et un petit ensemble de pratique. Parmi sept autorisations inscrites, deux paiements donnent 2/7, environ 29 %. Le chiffre ne représente pas tous les échanges ni les autorisations non renseignées.',
+    'Le reçu de Q peut être compatible avec une exemption et demander de vérifier catégorie, date et circonstances. Les deux cas surnuméraires de T demandent de chercher une exception, un autre droit, ou une incohérence d’application.',
+    'Les objets peuvent être réunis par des échanges indirects, un dépôt secondaire ou des échanges directs. Étudier provenance, contexte et documents croisés pour vérifier une liaison ou une décision commune.',
+    'Citer les trois pièces, conserver les unités de comparaison et distinguer l’hypothèse des observations.'
+  ],
+  errors:'Employer 2/10 à la place du dénominateur demandé ou attribuer les paiements non renseignés à une seule catégorie.',
+  revised:'Une des deux autorisations avec paiement a expiré avant le passage. Calculez la proportion parmi les autorisations valides connues et expliquez ce que change la vérification.'
+};
+
+const historyAnnualExam = {
+  title:'Dossier annuel · Défendre une comparaison historique',minutes:240,
+  corpusLabel:'Trois dossiers authentiques résumés à partir des cours. Les résumés et les fiches intégrées suffisent. Les éditions externes sont facultatives.',
+  documents:[
+    ['A · Uruk, tablette d’argile, Met 1988.433.3','La notice attribue probablement la tablette à Uruk, vers 3100–2900 av. n. è. Elle identifie des denrées céréalières et propose une opération de distribution institutionnelle. Dossier Uruk, cycle II.'],
+    ['B · Persépolis, PF 1321 et PF 1322','PF 1321 enregistre 6 QA de farine pour quatre messagers, avec une autorisation mentionnée et une destination. PF 1322 enregistre 2 QA par personne pour deux voyageurs. Dossier Perse, cycle III.'],
+    ['C · Tonga, niveau ancien de Nukuleka','Dans l’étude de Burley et Dickinson, quelques tessons ont des constituants étrangers à Tonga. L’un est rapproché par pétrographie d’un tesson des Santa Cruz. L’étude U–Th est distincte et date des râpes de corail. Dossier Océanie, cycle V.']
+  ],
+  task:'20 min : formulez une question et un indicateur partagé. 55 min : annotez les trois pièces (producteur, contexte, date, observation, interprétation, limite). 95 min : rédigez un dossier de 900 à 1 200 mots avec un contre-exemple et un test. 35 min : préparez une défense de 5 à 7 minutes et deux réponses aux objections. 35 min : présentez votre défense à voix haute, puis consignez votre plan, une objection et votre réponse dans la copie.',
+  rubric:[['Critique des trois preuves et traçabilité',8],['Comparaison et contre-exemple',6],['Défense orale, objection et révision',4],['Clarté du dossier',2]],
+  correction:[
+    'A est une trace de compte attribuée avec réserve. B permet un calcul de 1,5 QA dans le premier cas et donne un contre-exemple à une ration de 1,5 QA universelle. C documente une comparaison de matériaux et une provenance possible avec une limite de trajet.',
+    'Un indicateur recevable porte sur la traçabilité d’un transfert, en précisant que la provenance de C et le compte de B décrivent des phénomènes différents. Le changement de lieu, la distribution et l’étendue d’une institution ne se déduisent pas d’une seule trace.',
+    'À l’oral, citer trois preuves et expliciter une limite propre à chaque preuve. Répondre à une objection sur la portée du rapprochement en indiquant un résultat susceptible de changer la conclusion.',
+    'Le dossier donne les références précises, distingue les échelles et identifie le statut de chaque conclusion. Les hypothèses restent falsifiables.'
+  ],
+  errors:'Imposer un même étalon aux trois dossiers, attribuer une totalité institutionnelle à une opération isolée ou confondre itinéraire et provenance.',
+  revised:'Refaites la défense en remplaçant l’une des pièces par un dossier d’un autre cycle. Indiquez comment le remplacement affecte l’indicateur, le contre-exemple et la portée de la thèse. Conservez un plan de la seconde présentation.'
+};
+
+function openHistoryAssessment(anchor) {
+  showWrittenProjects();
+  jumpToStudySection(anchor);
+}

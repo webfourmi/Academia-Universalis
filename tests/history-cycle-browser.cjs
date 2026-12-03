@@ -249,6 +249,9 @@ async function checkPerse(browser) {
     const mediterranean=page.getByText('Cycle IV · Méditerranée et empires',{exact:true}).locator('+ ul');
     assert.equal(await mediterranean.getByRole('button').count(),6);
     await mediterranean.getByRole('button',{name:/Carthage/}).click();
+    await page.locator('#history-next').click();
+    assert.match(await page.locator('.reading-title').textContent(),/Athènes/);
+    await page.locator('#history-prev').click();
     await page.evaluate(()=>jumpToStudySection('lesson-history-td'));
     await submitWork(page.locator('#lesson-history-td').locator('..'),'histoire:pheniciens-carthage:td:0');
     await page.evaluate(()=>showCivilisations());
@@ -257,6 +260,24 @@ async function checkPerse(browser) {
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.au).notes['histoire:pheniciens-carthage:td:0:revision']),'Révision histoire:pheniciens-carthage:td:0');
     await page.evaluate(()=>openHistoryCycleFourExam());
     assert.match(await page.locator('#history-cycle-four-assessment').textContent(),/Une image, un port et une décision/);
+    await page.evaluate(()=>spaceLesson('antiquite','auguste','lesson-history-td'));
+    const augustKey='antiquite:auguste:td:0';
+    await submitWork(page.locator('#lesson-history-td').locator('..'),augustKey);
+    assert.equal(await page.evaluate(key=>lessonForNote(key+':revision').lesson.id,augustKey),'auguste');
+    await page.evaluate(()=>showCivilisations());
+    assert.equal(await page.locator('#history-progress').getAttribute('max'),'36');
+    await page.getByText('Explorer librement les enseignements d’histoire',{exact:true}).click();
+    for(const cycle of ['V · Mondes africains','VI · Connexions']){
+      assert.equal(await page.getByRole('heading',{name:new RegExp('Cycle '+cycle)}).locator('+ ul button').count(),6);
+    }
+    await page.evaluate(()=>spaceLesson('histoire','oceanie-lapita','lesson-history-td'));
+    assert.match(await page.locator('#lesson-history-td').textContent(),/Matière, style et date/);
+    await page.evaluate(()=>openHistoryAssessment('history-annual-assessment'));
+    await submitWork(page.locator('#history-annual-assessment').locator('..'),'synthese:histoire-annee-1');
+    await page.reload();
+    await page.evaluate(()=>openHistoryAssessment('history-annual-assessment'));
+    assert.equal(await page.locator('[data-history-copy="synthese:histoire-annee-1:revision"]').inputValue(),'Révision synthese:histoire-annee-1');
+    assert.equal(await page.locator('[data-seminar-grades="synthese:histoire-annee-1"] [name=revised]').inputValue(),'16.5');
     assert.deepEqual(errors,[]);
   } finally {await context.close();}
 }
@@ -271,7 +292,7 @@ async function checkPerse(browser) {
     await checkCities(browser,390);
     await checkCities(browser,1366);
     await checkPerse(browser);
-    console.log('Cycle III · six leçons visibles, TD de Perse et Han, examen et conservation hors connexion sur écran mobile.');
+    console.log('Histoire A1 sur écran mobile · six cycles, leçons et TD des cycles III à V, dossier annuel, copies et notes hors connexion.');
     console.log('Cycle II · six TD uniques, entraînement, examen, révisions, deux notes, carnet, planning, progression et hors connexion sur deux vues.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

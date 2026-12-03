@@ -74,7 +74,7 @@ async function verifyUpgrade(base,version,oldCache){
     original.reviews['nubie-kerma']={step:0,last:'2026-12-02',correct:false,due:'2026-12-04'};
   }
   const seminarKey='histoire:evolution-humaine:seminaire';
-  if(['academia-v0623','academia-v0624'].includes(oldCache)){
+  if(['academia-v0623','academia-v0624','academia-v0624-r2'].includes(oldCache)){
     original.notes[seminarKey]='Brouillon de séminaire conservé';
     original.seminarGrades={[seminarKey]:{first:11,revised:16}};
     original.seminarArchive={[seminarKey]:[{date:'2026-12-01T10:00:00.000Z',stage:'first',text:'Premier rendu archivé',feedback:'Vérifier la chronologie',grade:11}]};
@@ -175,12 +175,18 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.evaluate(()=>Object.values(S.quizAttempts['histoire:nubie-kerma:principal'])[0].attempts.length),1);
       assert.equal(await page.locator('[data-learning-path]').getByText('Validation historique',{exact:true}).isVisible(),true);
     }
-    if(['academia-v0623','academia-v0624'].includes(oldCache)){
+    if(['academia-v0623','academia-v0624','academia-v0624-r2'].includes(oldCache)){
       await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-seminar'));
       assert.equal(await page.locator('#seminar-answer').inputValue(),original.notes[seminarKey]);
       assert.deepEqual(await page.evaluate(()=>S.seminarArchive),original.seminarArchive);
       assert.deepEqual(await page.evaluate(()=>S.seminarGrades),original.seminarGrades);
       assert.equal(await page.getByRole('button',{name:'Préparer une demande de correction'}).isEnabled(),true);
+    }
+    if(oldCache==='academia-v0624-r2'){
+      await page.evaluate(()=>showCivilisations());
+      assert.equal(await page.locator('#history-progress').getAttribute('max'),'36');
+      await page.evaluate(()=>openHistoryAssessment('history-annual-assessment'));
+      assert.ok(await page.locator('#history-annual-assessment').isVisible());
     }
     const mode=page.getByLabel('Mode d’étude');
     if(await mode.inputValue()==='mecatronique')await page.evaluate(()=>go(12));
