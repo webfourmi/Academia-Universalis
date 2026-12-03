@@ -779,12 +779,12 @@ async function verifyTutor(browser,viewport){
  await page.evaluate(()=>showLesson(firstYearCourses[4],firstYearCourses[4].lessons.findIndex(lesson=>lesson.id==='methodes')));
  const panel=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
  await panel.locator(':scope > summary').click();
- await panel.locator('select').selectOption('Socrate');
+ await panel.getByLabel('Rôle').selectOption('Socrate');
  assert.match(await panel.locator('[data-local-tutor]').textContent(),/motivation peut précéder ce choix/);
- const roleNames=await panel.locator('select option').allTextContents();
+ const roleNames=await panel.getByLabel('Rôle').locator('option').allTextContents();
  assert.equal(roleNames.length,8);
  for(const role of roleNames){
-  await panel.locator('select').selectOption(role);
+  await panel.getByLabel('Rôle').selectOption(role);
   assert.ok(await panel.locator('[data-local-tutor] details').count(),role);
  }
  await page.waitForFunction(()=>navigator.serviceWorker.controller);

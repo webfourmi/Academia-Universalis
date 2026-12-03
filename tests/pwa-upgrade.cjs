@@ -15,7 +15,8 @@ const releaseBaselines=[
   ['31fab3d9177deadafb275b6f433cf3c2e5c3bb70','V0.60.2','academia-v0602'],
   ['269c65b8076004ad6de2c9dea95bfa8816af5c19','V0.60.3','academia-v0603'],
   ['2eb57df81c84831119a604fea25a786cf1ec2395','V0.60.4','academia-v0604'],
-  ['d492c69e96f31cbfbfdee169909984a2ed7c7e8f','V0.62.0','academia-v0620']
+  ['d492c69e96f31cbfbfdee169909984a2ed7c7e8f','V0.62.0','academia-v0620'],
+  ['f04743afed8f6f74694c51961c4cba18f2376bdd','V0.62.1','academia-v0621']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -39,8 +40,10 @@ async function verifyUpgrade(base,version,oldCache){
     original.reviews={'evolution-humaine':{date:'2026-12-01',step:0,correct:false,due:'2026-12-03'}};
   }
   const currentCycle='synthese:histoire-cycle1-origines';
+  const cityTd='histoire:nubie-kerma:td:0';
+  const recentHistory=['academia-v0620','academia-v0621'].includes(oldCache);
   const originalTd='histoire:evolution-humaine:td:0';
-  if(oldCache==='academia-v0620'){
+  if(recentHistory){
     Object.assign(original.history,{'evolution-humaine':true,uruk:true,chine:true});
     Object.assign(original.notes,{
       [originalTd]:'TD cycle I original',
@@ -54,6 +57,17 @@ async function verifyUpgrade(base,version,oldCache){
     original.readingTools={theme:'sepia',size:115,marks:{'histoire:evolution-humaine:0':{highlight:true,note:'Annotation cycle I témoin'}}};
     original.reviews={'evolution-humaine':{step:0,last:'2026-12-01',correct:false,due:'2026-12-03'}};
     original.adaptiveStates={'histoire:evolution-humaine:item:v062-mosa%C3%AFque':{step:0,due:'2026-12-05',history:[{date:'2026-12-02',rating:'hard'}]}};
+  }
+  if(oldCache==='academia-v0621'){
+    original.history['nubie-kerma']=true;
+    original.notes[cityTd]='Copie évaluée du cycle II';
+    original.notes[cityTd+':revision']='Copie révisée du cycle II';
+    original.seminarGrades[cityTd]={first:0,revised:16};
+    original.quizEvidence={
+      'evolution-humaine':{success:['2026-12-01'],error:null},
+      'nubie-kerma':{success:[],error:{date:'2026-12-02',answer:'Réponse antérieure erronée'}}
+    };
+    original.reviews['nubie-kerma']={step:0,last:'2026-12-02',correct:false,due:'2026-12-04'};
   }
   let directory=baseline, server, browser;
   try{
@@ -89,13 +103,13 @@ async function verifyUpgrade(base,version,oldCache){
     await page.locator('#campus-installation').click();
     await page.locator('#updates summary').click();
     await page.locator('#check').click();
-    await page.locator('#update').waitFor({timeout:15000});
+    await page.getByRole('button',{name:'Installer la mise à jour'}).waitFor({timeout:15000});
     const navigation=page.waitForEvent('load');
-    await page.locator('#update').click();
+    await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.1/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.2/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0621']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0622']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -117,7 +131,7 @@ async function verifyUpgrade(base,version,oldCache){
       await page.evaluate(()=>openHistoryCycleOneExam());
       assert.equal(await page.locator('#exam-first-histoire-cycle1-examen').inputValue(),'0');
     }
-    if(oldCache==='academia-v0620'){
+    if(recentHistory){
       await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-history-td'));
       assert.ok(await page.locator('#lesson-section-0 + p').evaluate(p=>p.classList.contains('passage-highlight')));
       assert.equal(await page.locator(`[data-history-copy="${originalTd}"]`).inputValue(),original.notes[originalTd]);
@@ -133,6 +147,23 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(await page.evaluate(()=>S.reviews),original.reviews);
       await page.evaluate(()=>openHistoryCycleTwoExam());
       assert.equal(await page.locator('#history-cycle-two-assessment').isVisible(),true);
+    }
+    if(oldCache==='academia-v0621'){
+      await page.evaluate(()=>spaceLesson('histoire','nubie-kerma','lesson-history-td'));
+      assert.equal(await page.locator(`[data-history-copy="${cityTd}:revision"]`).inputValue(),original.notes[cityTd+':revision']);
+      assert.equal(await page.locator(`[data-seminar-grades="${cityTd}"] [name=first]`).inputValue(),'0');
+      assert.equal(await page.locator(`[data-seminar-grades="${cityTd}"] [name=revised]`).inputValue(),'16');
+      assert.deepEqual(await page.evaluate(()=>S.quizEvidence),original.quizEvidence);
+      assert.equal(await page.evaluate(()=>S.quizAttempts),undefined);
+      assert.equal(await page.locator('[aria-label="Parcours universitaire validé"]').count(),0);
+      await page.evaluate(()=>jumpToStudySection('history-quiz'));
+      const quiz=page.locator('#history-quiz');
+      assert.equal(await quiz.locator('input:checked').count(),0);
+      const answer=await page.evaluate(()=>locateLesson('histoire','nubie-kerma').lesson.quiz[2]);
+      await quiz.getByRole('radio').nth(answer).check();
+      await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
+      assert.equal(await page.evaluate(()=>Object.values(S.quizAttempts['histoire:nubie-kerma:principal'])[0].attempts.length),1);
+      assert.equal(await page.locator('[data-learning-path]').getByText('Validation historique',{exact:true}).isVisible(),true);
     }
     const mode=page.getByLabel('Mode d’étude');
     if(await mode.inputValue()==='mecatronique')await page.evaluate(()=>go(12));
@@ -161,7 +192,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.1, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.2, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

@@ -1,5 +1,8 @@
 const {validateEssential}=require('./helpers/lesson-path.cjs');
 const assert=require('node:assert/strict');
+const {mkdtemp,rm}=require('node:fs/promises');
+const {tmpdir}=require('node:os');
+const {join}=require('node:path');
 const {chromium}=require('playwright');
 
 const address=process.env.CAMPUS_URL||'http://localhost:8765/';
@@ -165,6 +168,17 @@ async function editorRecipe(page,context){
   await builder.getByLabel('Dénominateur').fill('2');
   await builder.getByRole('button',{name:'Insérer la formule'}).click();
   assert.match(await field.inputValue(),/\\frac\{x\+1\}\{2\}/);
+  for(const [kind,expected] of [
+    ['Puissance',String.raw`^{n+1}`],['Indice',String.raw`_{n+1}`],['Racine',String.raw`\sqrt{x}`],
+    ['Intégrale',String.raw`\int_{0}^{1}`],['Somme',String.raw`\sum_{i=1}^{n}`],
+    ['Vecteur',String.raw`\vec{v}`],['Matrice',String.raw`\begin{pmatrix}`],['Système',String.raw`\begin{cases}`]
+  ]){
+    await field.evaluate(input=>input.setSelectionRange(input.value.length,input.value.length));
+    await builder.getByLabel('Structure').selectOption({label:kind});
+    assert.equal(await builder.locator('[data-formula-preview] .katex').count(),1,kind);
+    await builder.getByRole('button',{name:'Insérer la formule'}).click();
+    assert.ok((await field.inputValue()).includes(expected),kind);
+  }
   const formula=String.raw`Loi \(\frac{x+1}{2}\) puis \(\int_{0}^{1}t^2\,\mathrm{d}t\), \(x^{n+1}\) et \(\begin{pmatrix}1&0\\0&1\end{pmatrix}\).`;
   await field.fill(formula);
   assert.equal(await editor.locator('[data-text-preview] .katex').count(),4);
@@ -173,6 +187,30 @@ async function editorRecipe(page,context){
   await page.evaluate(()=>openSubjectNotebook('Physique'));
   const note=page.locator('[data-note-key="physique:forces"]');
   assert.equal(await note.locator('.note-text .katex').count(),4);
+  await page.evaluate(()=>spaceLesson('physique','forces','lesson-reading'));
+  const passage=page.locator('.passage-tools').first();
+  await passage.locator(':scope > summary').click();
+  const annotation=passage.getByRole('textbox',{name:'Annotation personnelle'});
+  await annotation.fill('Annotation scientifique ');
+  await annotation.press('End');
+  const annotationTools=passage.locator('.scientific-input');
+  await annotationTools.getByText('Clavier scientifique',{exact:true}).click();
+  await annotationTools.getByText('Construire une formule',{exact:true}).click();
+  await annotationTools.getByRole('button',{name:'Insérer la formule'}).click();
+  await passage.getByRole('button',{name:'Enregistrer l’annotation'}).click();
+  assert.equal(await passage.locator('[data-note-preview] .katex').count(),1);
+  await page.evaluate(()=>go(15));
+  const downloading=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
+  const backup=await downloading;
+  await page.evaluate(()=>auditSave({notes:{},readingTools:{theme:'light',size:100,marks:{}}}));
+  await page.locator('input[onchange="restore(this)"]').setInputFiles(await backup.path());
+  await page.getByText('Sauvegarde restaurée.').waitFor();
+  assert.equal(await page.evaluate(()=>S.notes['physique:forces']),formula);
+  await page.evaluate(()=>spaceLesson('physique','forces','lesson-reading'));
+  await passage.locator(':scope > summary').click();
+  assert.equal(await passage.locator('[data-note-preview] .katex').count(),1);
+
   await page.evaluate(()=>spaceLesson('physique','forces','lesson-exercise'));
   const writing=page.locator('.written-exercise');
   await writing.locator('textarea').fill(formula);
@@ -216,6 +254,36 @@ async function sectionRecipe(page){
   assert.match(await page.evaluate(()=>document.activeElement.id),/^citation-/);
 }
 
+async function restartQuizRecipe(){
+  const profile=await mkdtemp(join(tmpdir(),'academia-quiz-'));
+  const open=()=>chromium.launchPersistentContext(profile,{
+    executablePath:process.env.CHROMIUM_PATH||undefined,viewport:{width:1366,height:768}
+  });
+  const lesson=()=>spaceLesson('histoire','nubie-kerma','history-quiz');
+  let context;
+  try {
+    context=await open();
+    let page=context.pages()[0];
+    await page.goto(address);
+    await page.waitForFunction(()=>navigator.serviceWorker.controller);
+    await page.evaluate(lesson);
+    await page.locator('#history-quiz input').first().check();
+    await page.locator('#history-quiz').getByRole('button',{name:'Vérifier ma réponse'}).click();
+    const previous=await page.locator('#quiz-result').textContent();
+    await context.close();
+    context=await open();
+    page=context.pages()[0];
+    await context.setOffline(true);
+    await page.goto(address);
+    await page.evaluate(lesson);
+    assert.equal(await page.locator('#history-quiz input').first().isChecked(),true);
+    assert.equal(await page.locator('#quiz-result').textContent(),previous);
+  } finally {
+    await context?.close();
+    await rm(profile,{recursive:true,force:true});
+  }
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
@@ -232,5 +300,15 @@ async function sectionRecipe(page){
     console.log("Parcours : validation cumulative et héritage sans niveau inventé.");
     console.log('Tutorat : panneau unique, huit rôles et consignes de mécatronique préservées.');
     console.log('Quiz principaux, complémentaires et mathématiques : navigation, restauration, version, reprise hors ligne.');
+    const desktop=await browser.newContext({viewport:{width:1366,height:768}});
+    try{
+      const desktopPage=await desktop.newPage();
+      desktopPage.on('dialog',dialog=>dialog.accept());
+      await desktopPage.goto(address);
+      await desktopPage.waitForFunction(()=>navigator.serviceWorker.controller);
+      await editorRecipe(desktopPage,desktop);
+    }finally{await desktop.close();}
   }finally{await browser.close();}
+  await restartQuizRecipe();
+  console.log('Saisie scientifique sur ordinateur et reprise d’un quiz hors ligne après arrêt du navigateur.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

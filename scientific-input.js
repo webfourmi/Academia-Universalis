@@ -70,7 +70,7 @@ function installScientificInput(field) {
       <div data-formula-fields></div><div class="scientific-preview" data-formula-preview></div>
       <button type="button" data-formula-insert>Insérer la formule</button>
     </details>
-    <div class="scientific-preview" data-text-preview></div><p role="status" data-keyboard-status></p>`;
+    <div class="scientific-preview" data-text-preview></div><p aria-live="polite" aria-atomic="true" data-keyboard-status></p>`;
   const tools=panel.querySelector('.scientific-tools');
   const builder=panel.querySelector('.scientific-builder');
   const select=builder.querySelector('select');

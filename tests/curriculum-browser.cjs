@@ -76,7 +76,7 @@ async function verifyEngineering(page) {
   await page.getByRole('button',{name:'Hangar robotique',exact:true}).click();
   const missions=page.locator('.engineering-mission');
   assert.equal(await missions.count(),12);
-  await missions.first().locator('summary').click();
+  await missions.first().locator(':scope > summary').click();
   const mission=missions.first().locator('form');
   await mission.getByLabel('Mission documentée').check();
   await mission.getByRole('button',{name:'Enregistrer la mission'}).click();
@@ -161,8 +161,8 @@ async function verifyEngineering(page) {
   await page.evaluate(()=>spaceLesson('informatique','tests'));
   const tutor=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
   await tutor.locator('summary').first().click();
-  assert.equal(await tutor.getByRole('option').count(),8);
-  await tutor.getByRole('combobox').selectOption('Correcteur');
+  assert.equal(await tutor.getByLabel('Rôle').locator('option').count(),8);
+  await tutor.getByLabel('Rôle').selectOption('Correcteur');
   await tutor.getByText('Revue du raisonnement ou du code').waitFor();
   assert.match(await tutor.getByRole('textbox').inputValue(),/tests de frontière/);
 }
@@ -198,7 +198,7 @@ async function verifyPortfolio(page,selector) {
   await page.getByRole('heading',{name:'Mon portfolio'}).waitFor();
   await page.locator('#portfolio-filter').selectOption('projects');
   assert.equal(await page.locator('[data-portfolio-section]:visible').count(),1);
-  await page.locator('[data-portfolio-project="au-01"]').locator('..').locator('summary').click();
+  await page.locator('[data-portfolio-project="au-01"]').locator('..').locator(':scope > summary').click();
   assert.match(await page.getByRole('heading',{name:'Essais physiques'}).locator('+ ul').textContent(),/Détection et freinage · À faire/);
   const downloading=page.waitForEvent('download');
   await page.getByRole('button',{name:'Exporter mon portfolio'}).click();
