@@ -13,12 +13,14 @@ function curriculumLesson(reference) {
   const [key,id] = reference.split(':');
   if (key === 'math') {
     const lesson = mathFoundationLessons.find(item=>item.id===id);
-    return lesson && {lesson, done:Boolean(S.done['math-'+id]), open:()=>showMath(id)};
+    const studyKey='math-'+id;
+    return lesson && {lesson,studyKey,done:studyItemComplete({key:studyKey,legacyMath:true}),open:()=>showMath(id)};
   }
   const target = locateLesson(key,id);
   if (!target) return undefined;
   const {course,lesson,index} = target;
-  return {lesson, done:Boolean(S.history?.[lessonProgressKey(key,id)]), open:()=>showLesson(course,index)};
+  const studyKey=lessonProgressKey(key,id);
+  return {lesson,studyKey,done:Boolean(S.history?.[studyKey]),open:()=>showLesson(course,index)};
 }
 
 function curriculumYearStatus(year, catalog) {
@@ -62,8 +64,8 @@ function showCurriculum(yearIndex) {
         const ready = references.filter(reference=>catalog.has(reference));
         return `<article class="card curriculum-unit"><h4>${curriculumBadge()}${e(name)}</h4>${curriculumUnitProgress(references,catalog)}<p>${e(topics)}${year.workload?.[index]?' · '+year.workload[index].units[unitIndex]+' h indicatives':''}</p>
           ${ready.length?`<ul>${ready.map(reference=>{
-            const {lesson,done}=catalog.get(reference);
-            return `<li data-curriculum-complete="${done}"><button type="button" class="title-action" data-curriculum-lesson="${e(reference)}">${curriculumBadge()}${e(lesson.title)}${done?' <span aria-label="Validée">✓</span>':''}</button></li>`;
+            const {lesson,done,studyKey}=catalog.get(reference);
+            return `<li data-curriculum-complete="${done}"><button type="button" class="title-action" data-curriculum-lesson="${e(reference)}">${curriculumBadge()}${e(lesson.title)}${pathBadge(studyKey,done)}</button></li>`;
           }).join('')}</ul><p class="curriculum-state">Leçons disponibles${year.coverage?'':' · module en développement'}</p>`:'<p class="curriculum-state">À venir</p>'}
         </article>`;
       }).join('')}</div></section>`).join('')}`;
@@ -116,12 +118,15 @@ function openCurriculumYear(index) {
 }
 
 function studyItemComplete(item) {
-  return Boolean(item.legacyMath ? S.done[item.key] : S.history?.[item.key]);
+  return Boolean(Number.isInteger(S.lessonPaths?.[item.key]?.level)||(item.legacyMath?S.done[item.key]:S.history?.[item.key]));
 }
 
 function openStudyItem(item, section) {
   if (item.legacyMath) {
     showMath(item.lesson.id);
+    const anchor={'history-quiz':'math-main-quiz','lesson-reading':'math-section-1',
+      'lesson-exercise':'math-reasoning','history-notes':'math-lesson-note'}[section];
+    if(anchor)jumpToStudySection(anchor);
     return;
   }
   showLesson(item.course,item.index);

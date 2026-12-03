@@ -1,3 +1,4 @@
+const {validateEssential}=require('./helpers/lesson-path.cjs');
 const assert = require('node:assert/strict');
 const {readFile}=require('node:fs/promises');
 const {chromium,devices} = require('playwright');
@@ -24,7 +25,7 @@ async function verifyEngineering(page) {
     assert.equal(await page.getByText('Glossaire',{exact:true}).count(),1);
     assert.equal(await page.getByText('Barème et pistes de réponse',{exact:true}).count(),1);
   }
-  await page.evaluate(()=>spaceLesson('mathematiques-appliquees','equations-calibrage'));
+  await page.evaluate(()=>spaceLesson('mathematiques-appliquees','equations-calibrage','engineering-td-0'));
   const td=page.locator('#engineering-td-0');
   await td.fill('Résidu de −2 mm.');
   await page.locator('#engineering-td-0 + div + button').click();
@@ -75,7 +76,7 @@ async function verifyEngineering(page) {
   await page.getByRole('button',{name:'Hangar robotique',exact:true}).click();
   const missions=page.locator('.engineering-mission');
   assert.equal(await missions.count(),12);
-  await missions.first().locator('summary').click();
+  await missions.first().locator(':scope > summary').click();
   const mission=missions.first().locator('form');
   await mission.getByLabel('Mission documentée').check();
   await mission.getByRole('button',{name:'Enregistrer la mission'}).click();
@@ -149,7 +150,7 @@ async function verifyEngineering(page) {
     },id);
     assert.equal(review.correct,false);
     await page.locator('[data-assessment-item="0"]').click();
-    await page.locator('#history-notes').waitFor();
+    await page.locator('#history-notes').waitFor({state:'attached'});
     await page.goBack();
     await page.getByRole('button',{name:'Refaire le bilan'}).click();
     await answer(0);
@@ -160,8 +161,8 @@ async function verifyEngineering(page) {
   await page.evaluate(()=>spaceLesson('informatique','tests'));
   const tutor=page.locator('details').filter({has:page.locator('[data-local-tutor]')}).last();
   await tutor.locator('summary').first().click();
-  assert.equal(await tutor.getByRole('option').count(),8);
-  await tutor.getByRole('combobox').selectOption('Correcteur');
+  assert.equal(await tutor.getByLabel('Rôle').locator('option').count(),8);
+  await tutor.getByLabel('Rôle').selectOption('Correcteur');
   await tutor.getByText('Revue du raisonnement ou du code').waitFor();
   assert.match(await tutor.getByRole('textbox').inputValue(),/tests de frontière/);
 }
@@ -169,7 +170,7 @@ async function verifyEngineering(page) {
 async function verifyPlanningAndMastery(page) {
   for(const [course,id] of [['physique','moments'],['robotique','mobile-differentiel']]){
     await page.evaluate(([course,id])=>spaceLesson(course,id),[course,id]);
-    await page.locator('#history-done').check();
+    await validateEssential(page);
   }
   await page.evaluate(()=>showSpace('Planning'));
   const planning=page.locator('.personal-planning');
@@ -197,7 +198,7 @@ async function verifyPortfolio(page,selector) {
   await page.getByRole('heading',{name:'Mon portfolio'}).waitFor();
   await page.locator('#portfolio-filter').selectOption('projects');
   assert.equal(await page.locator('[data-portfolio-section]:visible').count(),1);
-  await page.locator('[data-portfolio-project="au-01"]').locator('..').locator('summary').click();
+  await page.locator('[data-portfolio-project="au-01"]').locator('..').locator(':scope > summary').click();
   assert.match(await page.getByRole('heading',{name:'Essais physiques'}).locator('+ ul').textContent(),/Détection et freinage · À faire/);
   const downloading=page.waitForEvent('download');
   await page.getByRole('button',{name:'Exporter mon portfolio'}).click();
@@ -241,21 +242,21 @@ async function verify(browser, options) {
     const math = page.locator('[data-curriculum-lesson="math:fondements-2"]');
     assert.match(await math.textContent(),/✓/);
     await physics.click();
+    await page.evaluate(()=>jumpToStudySection('history-notes'));
     assert.equal(await page.locator('#history-notes').inputValue(),oldBackup.notes['physique:forces']);
     await page.locator('#history-notes + div + button').click();
     await page.locator('#history-notes').fill('Même note dans les deux modes');
     await page.locator('#history-notes + div + button').click();
-    await page.locator('#history-done').uncheck();
     await page.goBack();
     await physics.waitFor();
-    assert.doesNotMatch(await physics.textContent(),/✓/);
+    assert.match(await physics.textContent(),/✓/);
     await selector.selectOption('libre');
     await page.getByRole('button',{name:'Année 1 · Comprendre le monde',exact:true}).click();
     await page.locator('.subject-card').getByRole('button',{name:'Physique',exact:true}).click();
     const title = await page.evaluate(()=>locateLesson('physique','forces').lesson.title);
-    await page.getByRole('button',{name:title,exact:true}).click();
+    await page.locator('.lesson-title').filter({has:page.getByText(title,{exact:true})}).click();
     assert.equal(await page.locator('#history-notes').inputValue(),'Même note dans les deux modes');
-    await page.locator('#history-done').check();
+    await validateEssential(page);
     await selector.selectOption(mode);
     await page.evaluate(()=>showSpace('Planning'));
     const courses=await page.locator('.personal-planning select[name=priority] option').evaluateAll(options=>options.map(option=>option.value));

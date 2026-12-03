@@ -103,10 +103,6 @@ function showMath(space = 'accueil') {
   else if (space === 'demonstration' || space === 'problemes') showMathExercises(content,space);
   else if (space === 'formulaire') showMathFormulas(content);
   else content.innerHTML = '<p>Explore les sécantes, construis une preuve, résous un problème puis consigne ton raisonnement dans le carnet. Les activités couvrent la récurrence, le second degré, la dérivation et les probabilités binomiales.</p><p>Le cycle I est disponible. Les cycles II à VI sont en préparation.</p>';
-  if (lesson?.engineeringExtension) content.append(tutorPanel({key:'math',title:'Mathématiques'},{
-    ...lesson,goal:lesson.objective,activity:lesson.prompt,correction:lesson.solution,seminar:lesson.transfer,
-    sources:[lesson.engineeringExtension[2]]
-  }));
   if (space==='accueil'||space==='cycle-1') {
     const link=document.createElement('button');
     link.type='button';
@@ -182,37 +178,35 @@ function showMathLab(content) {
 }
 
 function storeMathRecord(field,key,value) {
-  const record = {...S[field],[key]:value};
-  try {
-    localStorage.au=JSON.stringify({...S,[field]:record});
-    S[field]=record;
-    return true;
-  } catch {
-    return false;
-  }
+  return auditSave({[field]:{...S[field],[key]:value}});
 }
 
 function showMathExercises(content,group) {
   const items = mathExercises.filter(item=>item.group===group);
-  content.innerHTML = items.map(item=>`<article class="card"><h3>${item.title}</h3><p>${item.level}</p>
+  content.innerHTML = items.map((item,i)=>learningSection('math-exercice-'+item.id,
+    exerciseHeading(i+1,item.title,item.level,S.done['math-'+item.id]?'Réussi':'À faire'),
+    `<article><h3>${item.title}</h3>
     <p>${item.prompt}</p><details><summary>Voir un indice</summary><p>${item.hint}</p></details>
     <form data-math-exercise="${item.id}"><fieldset style="min-inline-size:0"><legend>Ta réponse</legend>
     ${item.options.map((option,i)=>`<p><label><input required type="radio" name="choice" value="${i}"> ${option}</label></p>`).join('')}
     </fieldset><button type="submit">Vérifier ma réponse</button></form><p role="status"></p><div data-math-correction></div>
-    ${mathSource(item.ref || item.id)}</article>`).join('');
+    ${mathSource(item.ref || item.id)}</article>`,{inner:true})).join('');
   items.forEach(item=>{
     const form=content.querySelector(`[data-math-exercise="${item.id}"]`);
     const card=form.closest('article');
     const status=card.querySelector('[role="status"]');
     const correction=card.querySelector('[data-math-correction]');
-    form.onsubmit=event=>{
-      event.preventDefault();
-      const correct=Number(new FormData(form).get('choice'))===item.answer;
-      const saved=!correct || storeMathRecord('done',`math-${item.id}`,true);
-      status.textContent=correct ? (saved?'Réponse correcte.':'Réponse correcte. La progression n’a pas pu être enregistrée.') : 'Réponse à revoir.';
-      correction.innerHTML = `<p>${item.correction}</p><p>${item.transfer}</p>`;
-      v.querySelector('[data-math-progress]').textContent=mathProgress();
-    };
+    bindChoiceQuiz(form,{key:lessonQuizKey('math',item.id,'exercice'),
+      items:[[item.prompt,item.options,item.answer,item.correction+' '+item.transfer]],names:['choice'],feedback:status,
+      fields:(_,score)=>score?{done:{...S.done,['math-'+item.id]:true}}:{},
+      onResult:(_,score)=>{
+        status.textContent=score?'Réponse correcte.':'Réponse à revoir.';
+        correction.innerHTML=`<details><summary>Corrigé commenté</summary><p>${item.correction}</p><p>${item.transfer}</p></details>`;
+        card.closest('.lesson-item').querySelector('[data-exercise-state]').textContent=score?'Réussi · corrigé disponible':'À revoir · corrigé disponible';
+        v.querySelector('[data-math-progress]').textContent=mathProgress();
+      },
+      onReset:()=>correction.replaceChildren()
+    });
   });
 }
 

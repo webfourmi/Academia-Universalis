@@ -14,12 +14,11 @@ function showCivilisations() {
 }
 
 function lessonStatus(courseKey, lesson) {
-  const key = lessonProgressKey(courseKey, lesson.id);
-  if (!S.history?.[key]) return '';
-  // Increment a lesson’s revision when its teaching content changes. Legacy completions use revision 1.
-  const updated = (lesson.revision ?? 1) > (S.lessonRevisions?.[key] ?? 1);
-  const label = updated ? 'Mise à jour depuis la validation' : 'Leçon validée';
-  return `<span class="lesson-status ${updated?'lesson-updated':''}" title="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${updated?'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z':'M5 12l4 4L19 6'}"/></svg><span class="lesson-status-label">${label}</span></span>`;
+  const key=lessonProgressKey(courseKey,lesson.id);
+  if(!S.history?.[key])return '';
+  const attained=pathBadge(key,true);
+  const updated=(lesson.revision??1)>(S.lessonRevisions?.[key]??1);
+  return attained+(updated?'<span class="lesson-status lesson-updated" title="Mise à jour depuis la validation">✦ <span class="lesson-status-label">À réviser</span></span>':'');
 }
 
 const courseIntroductions = {
@@ -122,9 +121,9 @@ return '<h3>Atlas : observer les documents scientifiques</h3><p>Notices consult�
 function evolutionAnatomy(){
 return '<figure class="history-overview"><svg viewBox="0 0 340 150" width="100%" role="img" aria-label="Comparaison schématique de deux formes de boîte crânienne"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 85 Q5 20 85 25 Q145 25 145 75 L125 95 L125 116 L90 116 L70 96 Z"/><path d="M190 85 Q165 12 235 12 Q300 12 305 75 L285 95 L285 116 L250 116 L230 96 Z"/><path d="M82 89 L112 89 M242 89 L272 89"/></g><g fill="currentColor" font-size="10" text-anchor="middle"><text x="83" y="135">Forme allongée</text><text x="247" y="135">Forme plus globulaire</text></g></svg><figcaption>Schéma conceptuel, non métrique, non reproduction de fossiles : évolution en mosaïque de la face et de la boîte crânienne. Voir Hublin et al. [3].</figcaption></figure>';
 }
+const evolutionQuizItems=[['Que date la thermoluminescence du silex ?',['La dernière chauffe suffisante','La naissance du fabricant','La formation de la roche'],0,'Le signal est réinitialisé par une chauffe suffisante.'],['Quel est le recouvrement des deux intervalles publiés ?',['254 000–349 000','281 000–318 000','286 000–315 000'],1,'Le maximum des bornes basses et le minimum des bornes hautes donnent 281 000–318 000.'],['Que signifie évolution en mosaïque ?',['Tous les caractères changent ensemble','Les caractères évoluent à des rythmes différents','Les espèces suivent une échelle'],1,'La face et la boîte crânienne peuvent évoluer différemment.'],['Que démontre le génome étudié par Slon et al. ?',['Une origine unique de Sapiens','Une filiation directe de tous les humains','Une reproduction entre Néandertaliens et Denisoviens'],2,'Cet individu avait une mère néandertalienne et un père denisovien.']];
 function evolutionQuiz(lesson){
-const qs=[['Que date la thermoluminescence du silex ?',['La dernière chauffe suffisante','La naissance du fabricant','La formation de la roche'],0,'Le signal est réinitialisé par une chauffe suffisante.'],['Quel est le recouvrement des deux intervalles publiés ?',['254 000–349 000','281 000–318 000','286 000–315 000'],1,'Le maximum des bornes basses et le minimum des bornes hautes donnent 281 000–318 000.'],['Que signifie évolution en mosaïque ?',['Tous les caractères changent ensemble','Les caractères évoluent à des rythmes différents','Les espèces suivent une échelle'],1,'La face et la boîte crânienne peuvent évoluer différemment.'],['Que démontre le génome étudié par Slon et al. ?',['Une origine unique de Sapiens','Une filiation directe de tous les humains','Une reproduction entre Néandertaliens et Denisoviens'],2,'Cet individu avait une mère néandertalienne et un père denisovien.']];
-return '<h3>Quiz complémentaire</h3>'+qs.map(([q,opts,a,why],i)=>'<fieldset><legend>'+e(q)+'</legend>'+opts.map((o,j)=>'<label class="quiz-option"><input type="radio" name="evo-extra-'+i+'" value="'+j+'"> '+e(o)+'</label>').join('')+'<button type="button" data-evo-answer="'+a+'" data-evo-why="'+e(why)+'">Vérifier</button><p role="status"></p>'+historySectionLinks(lesson, [[4],[4],[3],[5]][i], 'Passage du cours.')+'</fieldset>').join('');
+return '<h3>Quiz complémentaire</h3>'+evolutionQuizItems.map(([q,opts,a,why],i)=>'<fieldset><legend>'+e(q)+'</legend>'+opts.map((o,j)=>'<label class="quiz-option"><input type="radio" name="evo-extra-'+i+'" value="'+j+'"> '+e(o)+'</label>').join('')+'<button type="button" data-evo-answer="'+a+'" data-evo-why="'+e(why)+'">Vérifier</button><p role="status"></p>'+historySectionLinks(lesson, [[4],[4],[3],[5]][i], 'Passage du cours.')+'</fieldset>').join('');
 }
 
 function migrationCardDefinitions(){return [["Que prouve une occupation datée ?","Une présence locale, pas une filiation ni un itinéraire."],["Où se trouve Dmanisi ?","Dans le Caucase, en Géorgie."],["Âge des occupations de Dmanisi selon l’étude de 2022 ?","Environ 1,80–1,76 Ma."],["Volume endocrânien de D4500 ?","546 cm³."],["Que désigne le Sahul ?","Australie et Nouvelle-Guinée réunies lors des bas niveaux marins."],["Quel fossile a été découvert à Misliya ?","Un maxillaire attribué à Homo sapiens."],["Datation proposée de Misliya ?","194–177 ka, estimation discutée."],["Datation proposée de Madjedbebe ?","Environ 65 ka, estimation discutée."],["Que trouve-t-on à White Sands ?","Des empreintes humaines datées vers 23–21 ka."],["Que mesure la luminescence OSL ?","Le temps depuis la dernière exposition lumineuse des grains."],["Quel biais affecte les graines aquatiques ?","Le carbone ancien peut augmenter leur âge apparent."],["1,80 Ma équivaut à combien de ka ?","1 800 ka."]];}
@@ -424,6 +423,7 @@ function bindSeminarAnswers(view) {
       try {
         localStorage.au = JSON.stringify(next);
         S = next;
+        syncLessonPath();
         status.textContent = 'Brouillon enregistré.';
       } catch {
         status.textContent = 'Enregistrement impossible.';
@@ -583,6 +583,22 @@ function cycleOneVisual(lesson){
  return '';
 }
 
+function applyLessonAppearance(view,prefs) {
+  view.querySelectorAll(':scope > .lesson-group, :scope > .lesson-tutor').forEach(section=>{
+    section.dataset.learningTheme=prefs.theme;
+    section.style.setProperty('--learning-scale',prefs.size+'%');
+  });
+}
+
+function learningSection(kind,title,body,{open=false,inner=false}={}) {
+  return `<details class="${inner?'lesson-item':'card lesson-group'}" data-learning-section="${kind}" ${open?'open':''}>
+    <summary>${title}</summary><div class="lesson-group-body">${body}</div></details>`;
+}
+
+function exerciseHeading(number,title,difficulty='',status='À faire') {
+  return `${number}. ${e(title)}${difficulty?' · '+e(difficulty):''} <small data-exercise-state>${e(status)}</small>`;
+}
+
 function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
@@ -593,7 +609,6 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const assessmentGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
   const candidate = key === 'histoire' ? historySeminars[lesson.id] : undefined;
   const seminar = candidate && lesson.sources?.[candidate.source] ? candidate : undefined;
-  const [level, duration, guidance] = studyLevels[studyLevel()];
   let citationIndex = 0;
   const cite = text => text.replace(/\[(\d+(?:, *\d+)*)\]/g, (match, numbers) => {
     const refs = numbers.split(',').map(Number);
@@ -609,21 +624,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
-  v.innerHTML = `
-    ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
-    <button id="history-back">${key === 'histoire' ? 'Retour au cycle d’histoire' : 'Retour au parcours'}</button>
-    <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2><details class="card"><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary><p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p><ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?"Présent":"À vérifier"} : ${e(label)}</li>`).join("")}</ul><a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>
-    <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
-      <button type="button" data-jump="lesson-reading">Cours</button><button type="button" data-jump="lesson-exercise">Exercice</button><button type="button" data-jump="history-quiz">Quiz</button><button type="button" data-jump="history-notes">Notes</button>
-      ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
-    </nav>
-    <article class="card lesson" id="lesson-reading" tabindex="-1">
-      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>
-      <p><strong>Rythme ${level} · ${duration}.</strong> ${guidance}</p>
-      ${prerequisiteDetails(lesson)}
-      ${overview}
+  const reading=`<article class="lesson" id="lesson-reading" tabindex="-1">${overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
-      ${lesson.research ? '<p><strong>Essentiel (30–45 min)</strong> · Cours, dossier et quiz. <strong>Universitaire (1 h 30–2 h)</strong> · Ajouter l’exercice et le séminaire. <strong>Recherche (3–5 h)</strong> · Ajouter l’activité facultative.</p>' : ''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
@@ -631,28 +633,33 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${glossaryMarkup}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
-      ${archaeologyInteractive(lesson)}
       ${key==='histoire'?historyCycleEvidence(lesson)+historyCityFigure(lesson.id):''}
       ${cycleOneVisual(lesson)}
-      ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
-      ${key==='litterature'?literatureExperiment(lesson):''}
-      ${historyCriticalDocuments(lesson)}
       ${lesson.diagram ? `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(caption)}">
         <table><caption>${caption}</caption>
           <thead><tr>${columns.map(column => `<th scope="col">${column}</th>`).join('')}</tr></thead>
           <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>` : ''}
-    </article>
-    <article class="card lesson">
-      <details class="card"><summary>Dossier commenté</summary><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>${lesson.practice?.length?'<p>La bibliographie externe est facultative et s’ouvre avec une connexion.</p>':''}</details>
-      <h3 class="au-activity-heading au-workshop-heading" id="lesson-exercise" tabindex="-1">Exercice</h3><p>${lesson.activity}</p>
-      ${historySectionLinks(lesson, assessmentGuide?.exercise, 'Passages pour préparer l’exercice.')}
-      <div id="written-exercise"></div>
-      ${cityStudy?historyCityStudyMarkup(lesson,noteKey):''}
-      ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
-        ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
-      <details class="card"><summary>Quiz</summary><form id="history-quiz" tabindex="-1">
+  </article>`;
+  const documents=`${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
+    ${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
+      <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
+        <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
+        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
+`:''}`;
+  const application=lesson.activity?learningSection('exercice-1',
+    exerciseHeading(1,lesson.exerciseTitle||'Exercice d’application',lesson.exerciseDifficulty,
+      exercisePracticeLabel(S.exerciseEvidence?.[lessonProgressKey(key,lesson.id)],lesson)),
+    `<h3 id="lesson-exercise" class="au-activity-heading au-workshop-heading" tabindex="-1">Exercice d’application</h3>
+      <p>${lesson.activity}</p>${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
+      <div id="written-exercise"></div>`,{inner:true}):'';
+  const drill=cityStudy?historyCityStudyMarkup(lesson,noteKey):'';
+  const laboratories=`<div id="lesson-labs">
+    ${archaeologyInteractive(lesson)}
+    ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
+    ${key==='litterature'?literatureExperiment(lesson):''}</div>`;
+  const quiz=`<form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
           ${options.map((option, n) => `<label class="quiz-option"><input type="radio" name="answer" value="${n}" required> ${option}</label>`).join('')}
@@ -661,17 +668,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <p role="status" id="quiz-result"></p>
       </form>
       ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
-      ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}</details>
+      ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
+  const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
+        ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire")}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card"><summary>Corrigé indicatif du séminaire</summary><p>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
-      ${lesson.research ? `<details class="card"><summary>Recherche facultative</summary><p>${cite(lesson.research)}</p><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
-      <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
-      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
-      <label for="history-notes">Mes notes</label>
-      <textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
-      <p><label><input type="checkbox" id="history-done" ${S.history?.[lessonProgressKey(key, lesson.id)] ? 'checked' : ''}> Leçon terminée</label></p>
-    </article>
-    ${seminar ? `<article class="card lesson">
-      <details>
+
+    <div data-engineering-practice></div>`;
+  const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
+    ${seminar ? `      <details>
         <summary>Approfondissement universitaire</summary>
         <h3 id="lesson-history-seminar" tabindex="-1">${seminar.title}</h3>
         ${historySectionLinks(lesson, assessmentGuide?.seminar, 'Passages pour préparer le séminaire.')}
@@ -682,13 +686,40 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <h3>Barème sur 20</h3><ul>${seminar.rubric.map(criterion => `<li>${criterion}</li>`).join('')}</ul>
         <details><summary>Consulter le corrigé ou le plan indicatif</summary><p>${seminar.answer}</p></details>
       </details>
-    </article>` : ''}
-    <article class="card lesson">
-      <h3>Bibliographie</h3>
-      <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
-        <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
-    </article>
+` : ''}
+    <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
+      ${key==="histoire"||key==="antiquite"||key==="physique"||key==="philosophie"||key==="litterature"||key==="psychologie"||key==="economie"?historyMasteryPanel(lesson):""}
+`;
+  v.innerHTML=`
+    ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
+    <button id="history-back">${key==='histoire'?'Retour au cycle d’histoire':'Retour au parcours'}</button>
+    <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2>
+    ${learningSection('objectifs','Objectifs, prérequis et parcours',
+      `<p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson)}
+      <section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>`,{open:true})}
+    <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
+      <button type="button" data-jump="lesson-reading">Cours</button>
+      ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':''}
+      ${application?'<button type="button" data-jump="lesson-exercise">Exercice</button>':''}
+      <button type="button" data-jump="history-quiz">Quiz</button>
+      ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
+      <button type="button" data-jump="lesson-tutor">Tuteur</button>
+      <button type="button" data-jump="history-notes">Notes</button>
+    </nav>
+    ${learningSection('cours','Cours et connaissances',reading,{open:true})}
+    ${documents.trim()?learningSection('documents','Documents et sources',documents):''}
+    ${application||drill?learningSection('exercices','Exercices d’application',application+drill):''}
+    ${learningSection('laboratoire','Laboratoire interactif',laboratories)}
+    ${learningSection('quiz','Quiz',quiz)}
+    ${directedWork||lesson.practice?.length||lesson.seminar?learningSection('travaux','Travaux dirigés et séminaires',work):''}
+    ${learningSection('recherche','Approfondissement et recherche',further+`<details><summary>Qualité éditoriale · ${editorialStatus(lesson)}</summary>
+      <p>Contrôle automatique de structure, sans validation scientifique indépendante attestée.</p>
+      <ul>${editorialChecks(lesson).map(([label,ok])=>`<li>${ok?'Présent':'À vérifier'} · ${e(label)}</li>`).join('')}</ul>
+      <a href="docs/controle-editorial.html" target="_blank" rel="noopener">Protocole éditorial</a></details>`)}
+    <div data-lesson-tutor-slot></div>
+    ${learningSection('annotations','Mes annotations',
+      `<label for="history-notes">Mes notes</label><textarea id="history-notes">${e(S.notes[noteKey])}</textarea>
+      <p>Pour annoter un passage, utilisez les commandes placées dans le cours.</p>`)}
     <nav aria-label="Navigation des leçons">
       ${index > 0 ? '<button id="history-prev">Leçon précédente</button>' : ''}
       ${index < lessons.length - 1 ? '<button id="history-next">Leçon suivante</button>' : ''}
@@ -705,7 +736,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       jumpToStudySection(link.hash.slice(1));
     });
   });
-  v.querySelectorAll('[data-evo-answer]').forEach(button=>button.onclick=()=>{const field=button.closest('fieldset');const selected=field.querySelector('input:checked');field.querySelector('[role=status]').textContent=selected?((selected.value===button.dataset.evoAnswer?'Correct. ':'À revoir. ')+button.dataset.evoWhy):'Choisissez une réponse.';});
+  v.querySelectorAll('[data-evo-answer]').forEach((submit,i)=>bindChoiceQuiz(submit.closest('fieldset'),{
+    key:lessonQuizKey(key,lesson.id,'complement-'+i),items:[evolutionQuizItems[i]],names:['evo-extra-'+i],submit
+  }));
   bindSeminarAnswers(v);
   bindSeminarGrades(v);
   bindHistoryWork(v);
@@ -720,10 +753,12 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='psychologie')bindPsychologyWorkshop(v,lesson);
   if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
   if(course.key==='logique')bindLogicLab(v,lesson);
-  if(course.key==='chinois')bindCourseChoiceLab(v,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
-  if(course.key==='methode')bindCourseChoiceLab(v,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
+  if(course.key==='chinois')bindCourseChoiceLab(v,course,lesson,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
+  if(course.key==='methode')bindCourseChoiceLab(v,course,lesson,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
-  if(lesson.lab)exercise.before(inlineEngineeringLab(lesson.lab));
+  const labs=v.querySelector('#lesson-labs');
+  if(lesson.lab)labs.append(inlineEngineeringLab(lesson.lab));
+  if(!labs.childElementCount)labs.closest('[data-learning-section]').remove();
   if(lesson.practice?.length){
     const practice=document.createElement('section');
     practice.className='card engineering-practice';
@@ -732,12 +767,12 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <textarea id="engineering-td-${n}" maxlength="16000">${e(S.notes[noteKey+':td:'+n])}</textarea>
       <details><summary>Corrigé commenté</summary><p>${e(answer)}</p></details></article>`
     ).join('')}`;
-    exercise.after(practice);
+    v.querySelector('[data-engineering-practice]').replaceWith(practice);
     lesson.practice.forEach((_,n)=>installSavedAnswer(practice.querySelector('#engineering-td-'+n),noteKey+':td:'+n));
   }
-  if(lesson.activity&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
+  if(exercise&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
+  v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,lesson));
   installReadingTools(course,lesson);
-  v.append(tutorPanel(course,lesson));
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
     const resume=document.createElement('button');
     resume.textContent='Reprendre la séance guidée';
@@ -756,69 +791,44 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       const back = document.createElement('button');
       back.type = 'button';
       back.textContent = 'Retour au passage';
-      back.onclick = () => {
-        link.focus({preventScroll:true});
-        link.scrollIntoView({block:'center'});
-      };
+      back.onclick = () => jumpToStudySection(link.id);
       container.replaceChildren(back);
-      reference.focus({preventScroll:true});
-      reference.scrollIntoView({block:'center'});
+      jumpToStudySection(reference.id);
     };
   });
   v.querySelector('#history-back').onclick = () => {saveReading();showCourse(course);};
   v.querySelector('#history-prev')?.addEventListener('click', () => showLesson(course, index - 1, {fromNote}));
   v.querySelector('#history-next')?.addEventListener('click', () => showLesson(course, index + 1, {fromNote}));
-  v.querySelector('#history-quiz').onsubmit = event => {
-    event.preventDefault();
-    const selected = Number(new FormData(event.currentTarget).get('answer'));
-    const result = selected === answer ? 'Réponse correcte.' : `Réponse attendue : ${options[answer]}.`;
-    recordReview(course, lesson, selected === answer);
-    captureQuizEvidence(course,lesson,selected,selected===answer);
-    const feedback = v.querySelector('#quiz-result');
-    feedback.textContent = `${result} ${rationale}`;
-    if (selected !== answer) {
-      const link = document.createElement('button');
-      link.type = 'button';
-      link.textContent = 'Relire le passage du cours';
-      link.onclick = ()=>jumpToStudySection(Number.isInteger(assessmentGuide?.quiz) ? `lesson-section-${assessmentGuide.quiz}` : quizReadingTarget(lesson));
-      feedback.append(' ',link);
-      const retry=document.createElement('button');
-      retry.type='button';retry.textContent='Réessayer sans le corrigé';
-      retry.onclick=()=>{const form=v.querySelector('#history-quiz');form.reset();feedback.textContent='Reformulez le raisonnement de mémoire avant de choisir.';form.querySelector('input[type="radio"]')?.focus();};
+  bindChoiceQuiz(v.querySelector('#history-quiz'),{
+    key:lessonQuizKey(key,lesson.id),items:[[question,options,answer,rationale]],names:['answer'],
+    fields:([selected],score)=>lessonQuizEvidenceFields(course,lesson,selected,score===1),
+    onResult:([selected],score,feedback)=>{
+      feedback.textContent=`${score?'Réponse correcte.':'Réponse attendue : '+options[answer]+'.'} ${rationale}`;
+      if(score)return;
+      const link=document.createElement('button');
+      link.type='button';
+      link.textContent='Relire le passage du cours';
+      link.onclick=()=>jumpToStudySection(Number.isInteger(assessmentGuide?.quiz)?`lesson-section-${assessmentGuide.quiz}`:quizReadingTarget(lesson));
       const practice=document.createElement('button');
-      practice.type='button';practice.textContent='Faire un rappel actif';
-      practice.onclick=()=>{const target=v.querySelector('#migration-flashcards');if(target){target.setAttribute('tabindex','-1');jumpToStudySection(target.id);}else{jumpToStudySection('lesson-exercise');}};
-      feedback.append(' ',retry,' ',practice);
-      const prompt=document.createElement('p');prompt.textContent='Avant de réessayer : expliquez pourquoi votre première réponse était insuffisante et quel indice permet de la corriger.';feedback.append(prompt);
-    }
-  };
-  v.querySelector('#lesson-practice-quiz')?.addEventListener('submit', event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const [, choices, correct, explanation] = lesson.practiceQuiz;
-    const selected = Number(new FormData(form).get('practice-answer'));
-    const result = selected === correct ? 'Réponse correcte.' : `Réponse attendue : ${choices[correct]}.`;
-    form.querySelector('[role="status"]').textContent = `${result} ${explanation}`;
-    if(selected!==correct){
-      const feedback=form.querySelector('[role="status"]');
-      const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer';
-      retry.onclick=()=>{form.reset();feedback.textContent='Expliquez votre raisonnement avant de répondre.';form.querySelector('input[type="radio"]')?.focus();};
-      feedback.append(' ',retry);
+      practice.type='button';
+      practice.textContent='Faire un rappel actif';
+      practice.onclick=()=>{
+        const target=v.querySelector('#migration-flashcards');
+        if(target)target.setAttribute('tabindex','-1');
+        jumpToStudySection(target?.id||'lesson-exercise');
+      };
+      feedback.append(' ',link,' ',practice);
+      const prompt=document.createElement('p');
+      prompt.textContent='Avant de réessayer, expliquez quelle notion permet de corriger votre réponse.';
+      feedback.append(prompt);
     }
   });
+  if(lesson.practiceQuiz)bindChoiceQuiz(v.querySelector('#lesson-practice-quiz'),{
+    key:lessonQuizKey(key,lesson.id,'application'),items:[lesson.practiceQuiz],names:['practice-answer']
+  });
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
-  v.querySelector('#history-done').onchange = event => {
-    S.history ??= {};
-    const progressKey = lessonProgressKey(key, lesson.id);
-    S.history[progressKey] = event.target.checked;
-    if (event.target.checked) {
-      S.lessonRevisions ??= {};
-      S.lessonRevisions[progressKey] = lesson.revision ?? 1;
-    } else if (S.lessonRevisions) {
-      delete S.lessonRevisions[progressKey];
-    }
-    save();
-  };
+  bindPathResearch(v,noteKey);
+  bindLessonPath(v,course,lesson);
 }
 
 function guidedJourney() {
@@ -838,8 +848,10 @@ function jumpToStudySection(id) {
   const section = document.getElementById(id);
   if (!section) return;
   for(let parent=section.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
-  section.focus({preventScroll:true});
-  section.scrollIntoView({block:'start'});
+  if(section.tagName==='DETAILS')section.open=true;
+  const target=section.hidden&&section.matches('textarea')?section.nextElementSibling?.nextElementSibling||section:section;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
 }
 
 function quizReadingTarget(lesson) {
@@ -897,10 +909,23 @@ function installReadingTools(course,lesson) {
   const theme=panel.querySelector('[data-theme]'),size=panel.querySelector('[data-size]'),status=panel.querySelector('[role=status]');
   theme.value=prefs.theme;size.value=String(prefs.size);
   function persist(){try{S.readingTools=prefs;save();status.textContent='Préférences enregistrées.';}catch{status.textContent='Enregistrement impossible.';}}
-  function apply(){article.dataset.readingTheme=prefs.theme;article.style.fontSize=prefs.size+'%';}
+  function apply(){
+    article.dataset.readingTheme=prefs.theme;
+    article.style.fontSize=prefs.size+'%';
+    applyLessonAppearance(v,prefs);
+  }
   theme.onchange=()=>{prefs.theme=theme.value;apply();persist();};size.onchange=()=>{prefs.size=Number(size.value);apply();persist();};apply();
   const focus=panel.querySelector('[data-focus]');
-  focus.onclick=()=>{const active=article.classList.toggle('reading-immersive');focus.setAttribute('aria-pressed',String(active));focus.textContent=active?'Quitter la lecture immersive':'Lecture immersive';v.querySelectorAll(':scope > article:not(#lesson-reading), :scope > nav').forEach(el=>{el.hidden=active;});};
+  const immersiveHidden=[];
+  focus.onclick=()=>{
+    const active=article.classList.toggle('reading-immersive');
+    focus.setAttribute('aria-pressed',String(active));
+    focus.textContent=active?'Quitter la lecture immersive':'Lecture immersive';
+    if(active){
+      v.querySelectorAll(':scope > .lesson-group:not([data-learning-section=cours]), :scope > .lesson-jumps, :scope > .lesson-tutor')
+        .forEach(el=>{if(!el.hidden){el.hidden=true;immersiveHidden.push(el);}});
+    }else immersiveHidden.splice(0).forEach(el=>{el.hidden=false;});
+  };
   const speech=window.speechSynthesis;
   const speak=panel.querySelector('[data-speak]'),stop=panel.querySelector('[data-stop]');
   const localVoice=()=>speech?.getVoices().find(voice=>voice.localService&&voice.lang.toLowerCase().startsWith('fr'));
@@ -1029,6 +1054,7 @@ function passageEditor(paragraph,initial,persist) {
     if(mark.rich)preview.append(...cleanAnnotation(mark.rich).childNodes);
     else preview.textContent=mark.note;
     if(editing)editor.replaceChildren(...[...preview.childNodes].map(node=>node.cloneNode(true)));
+    else renderScientificMarkup(preview);
     editorRange=null;
   }
   function renderHighlights(){
@@ -1203,7 +1229,7 @@ function bindPhysicsLab(v,lesson){
  root.append(journal);
  journal.querySelectorAll('textarea').forEach(input=>{const key='physique:'+lesson.id+':laboratoire-'+input.dataset.physicsNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
  }
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const philosophyWorkshopItems={
@@ -1220,10 +1246,11 @@ function bindPhilosophyWorkshop(v,lesson){
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-philosophy-workshop" tabindex="-1">Atelier de raisonnement</h3><p>'+e(scenario)+'</p><fieldset><legend>'+e(question)+'</legend>'+options.map((o,i)=>'<label><input type="radio" name="philosophy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-philosophy-check>Examiner ma réponse</button><p role="status"></p><label>Formuler une objection ou une limite <textarea rows="3" maxlength="4000"></textarea></label><p data-philosophy-save role="status"></p>';
  const key='philosophie:'+lesson.id+':atelier-argumentation',field=root.querySelector('textarea');field.value=S.notes[key]||'';
  field.oninput=()=>{root.querySelector('[data-philosophy-save]').textContent=auditSave({notes:{...S.notes,[key]:field.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};
- root.querySelector('[data-philosophy-check]').onclick=()=>{const choice=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=choice?(Number(choice.value)===correct?'Réponse correcte. ':'À revoir. ')+feedback:'Choisissez une réponse.';};
+ bindChoiceQuiz(root,{key:lessonQuizKey('philosophie',lesson.id,'atelier'),
+   items:[[question,options,correct,feedback]],names:['philosophy-choice'],submit:root.querySelector('[data-philosophy-check]')});
  const reading=document.createElement('details');reading.innerHTML='<summary>Lecture critique du dossier</summary><p>Reprenez le dossier et les références du cours. Distinguez le texte primaire, sa traduction et le commentaire moderne.</p><label>Passage et référence <textarea data-reading="reference" rows="2"></textarea></label><label>Thèse et raisons <textarea data-reading="argument" rows="3"></textarea></label><label>Objection ou limite de la comparaison <textarea data-reading="limit" rows="3"></textarea></label><p data-reading-status role="status"></p>';
  reading.querySelectorAll('textarea').forEach(f=>{const k=key+':'+f.dataset.reading;f.value=S.notes[k]||'';f.oninput=()=>{reading.querySelector('[data-reading-status]').textContent=auditSave({notes:{...S.notes,[k]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});root.append(reading);
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const literatureWorkshopItems={
@@ -1240,7 +1267,7 @@ function bindLiteratureWorkshop(v,lesson){
  const item=literatureWorkshopItems[lesson.id];if(!item)return;
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-literature-workshop" tabindex="-1">Atelier de lecture et d’écriture</h3><p>'+e(item[0])+'</p><p>'+e(item[1])+'</p><label>Passage et référence <textarea data-literature="source" rows="2"></textarea></label><label>Indices et interprétation <textarea data-literature="analysis" rows="4"></textarea></label><p>'+e(item[2])+'</p><label>Contre-lecture ou réécriture <textarea data-literature="transfer" rows="4"></textarea></label><details><summary>Critères de relecture</summary><p>Référence précise, indices observables, lien explicite avec l’interprétation, distinction entre fait et hypothèse, prise en compte d’une autre lecture. Ces critères ne constituent pas une note automatique.</p></details><p role="status"></p>';
  root.querySelectorAll('textarea').forEach(f=>{const key='litterature:'+lesson.id+':atelier:'+f.dataset.literature;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[role=status]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const psychologyWorkshopItems={
@@ -1253,13 +1280,14 @@ const psychologyWorkshopItems={
 function bindPsychologyWorkshop(v,lesson){
  const item=psychologyWorkshopItems[lesson.id];if(!item)return;
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-psychology-workshop" tabindex="-1">Laboratoire de psychologie</h3><p>'+e(item[0])+'</p><fieldset><legend>'+e(item[1])+'</legend>'+item[2].map((o,i)=>'<label><input type="radio" name="psy-choice" value="'+i+'"> '+e(o)+'</label>').join('')+'</fieldset><button type="button" data-psy-check>Examiner le résultat</button><p role="status"></p><label>Hypothèse <textarea data-psy="hypothesis" rows="2"></textarea></label><label>Protocole et mesure <textarea data-psy="protocol" rows="3"></textarea></label><label>Limites et explications concurrentes <textarea data-psy="limits" rows="3"></textarea></label><p data-psy-save role="status"></p><p>Activité pédagogique, sans valeur diagnostique.</p>';
- root.querySelector('[data-psy-check]').onclick=()=>{const c=root.querySelector('input:checked');root.querySelector('[role=status]').textContent=c?(Number(c.value)===item[3]?'Réponse correcte. ':'À revoir. ')+item[4]:'Choisissez une réponse.';};
+ bindChoiceQuiz(root,{key:lessonQuizKey('psychologie',lesson.id,'atelier'),
+   items:[item.slice(1)],names:['psy-choice'],submit:root.querySelector('[data-psy-check]')});
  root.querySelectorAll('textarea').forEach(f=>{const key='psychologie:'+lesson.id+':atelier:'+f.dataset.psy;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-psy-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
  if(lesson.id==='memoire'){
  const sim=document.createElement('section');sim.innerHTML='<h4>Simulation : comparer deux résultats fictifs</h4><label>Rappel actif <input data-psy-a type="range" min="0" max="12" value="7"></label><label>Relecture <input data-psy-b type="range" min="0" max="12" value="5"></label><output data-psy-result></output><p>Écart descriptif uniquement, sans inférence causale.</p>';
  const draw=()=>{const a=Number(sim.querySelector('[data-psy-a]').value),b=Number(sim.querySelector('[data-psy-b]').value);sim.querySelector('output').textContent=a+'/12 contre '+b+'/12 : '+((a-b)/12*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' points de pourcentage';};sim.oninput=draw;draw();root.append(sim);
  }
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const economicsWorkshopItems={
@@ -1275,7 +1303,7 @@ function bindEconomicsWorkshop(v,lesson){
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 id="lesson-economics-workshop" tabindex="-1">Laboratoire économique</h3><p>Modèle simplifié, données fictives. Les résultats ne sont pas des prévisions empiriques.</p><label>'+e(item[0])+' <input data-econ-slider type="range" min="'+item[1]+'" max="'+item[2]+'" value="'+item[3]+'"></label><output data-econ-result role="status"></output><label>Hypothèses et interprétation <textarea data-econ="analysis" rows="3"></textarea></label><label>Limites du modèle et données nécessaires <textarea data-econ="limits" rows="3"></textarea></label><p data-econ-save role="status"></p>';
  const input=root.querySelector('input'),draw=()=>{root.querySelector('output').textContent=input.value+' '+item[4]+' : '+item[5](Number(input.value));};input.oninput=draw;draw();
  root.querySelectorAll('textarea').forEach(f=>{const key='economie:'+lesson.id+':atelier:'+f.dataset.econ;f.value=S.notes[key]||'';f.oninput=()=>{root.querySelector('[data-econ-save]').textContent=auditSave({notes:{...S.notes,[key]:f.value}})?'Brouillon enregistré.':'Enregistrement impossible.';};});
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 const psychologyLabSpecs={
@@ -1294,7 +1322,7 @@ function bindPsychologyLab(v,lesson){
  const select=root.querySelector('select');select.options[1].textContent=s[2];select.options[2].textContent=s[3];
  root.querySelector('[data-compare]').onclick=()=>{root.querySelector('[data-feedback]').textContent=select.value===''?'Choisissez une démarche.':(select.value==='1'?'Démarche pertinente. ':'À revoir. ')+s[4];};
  root.querySelectorAll('textarea').forEach(input=>{const key='psychologie:'+lesson.id+':laboratoire-'+input.dataset.psychologyNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
- v.querySelector('#lesson-reading')?.append(root);
+ v.querySelector('#lesson-labs')?.append(root);
 }
 
 function bindLogicLab(view, lesson) {
@@ -1322,7 +1350,7 @@ function bindLogicLab(view, lesson) {
       +' ; deuxième prémisse : '+label(premise)+' ; conclusion : '+label(conclusion)
       +'. '+(countermodel ? 'Cette ligne est un contre-modèle.' : 'Cette ligne ne fournit pas de contre-modèle.');
   };
-  view.querySelector('#lesson-reading')?.append(panel);
+  view.querySelector('#lesson-labs')?.append(panel);
 }
 
 const mandarinCycleLabs = {
@@ -1409,7 +1437,7 @@ const methodologyCycleLabs = {
     "Décrire les mesures et la portée de chaque résultat évite de confondre deux critères de réussite."
   ]
 };
-function bindCourseChoiceLab(view, item, id, heading) {
+function bindCourseChoiceLab(view, course, lesson, item, id, heading) {
   if (!item) return;
   const [question, options, correct, explanation] = item;
   const panel = document.createElement('section');
@@ -1418,11 +1446,7 @@ function bindCourseChoiceLab(view, item, id, heading) {
     <form><fieldset><legend>${e(question)}</legend>
     ${options.map((option,index)=>`<label class="quiz-option"><input type="radio" name="course-lab-choice" value="${index}" required> ${e(option)}</label>`).join('')}
     </fieldset><button type="submit">Vérifier</button><p role="status"></p></form>`;
-  panel.querySelector('form').onsubmit = event => {
-    event.preventDefault();
-    const selected = panel.querySelector('[name="course-lab-choice"]:checked');
-    if (!selected) return;
-    panel.querySelector('[role=status]').textContent = (Number(selected.value) === correct ? 'Correct. ' : 'À revoir. ')+explanation;
-  };
-  view.querySelector('#lesson-reading')?.append(panel);
+  bindChoiceQuiz(panel.querySelector('form'),{key:lessonQuizKey(course.key,lesson.id,id),
+    items:[item],names:['course-lab-choice'],onResult:(_,score,status)=>{status.textContent=(score?'Correct. ':'À revoir. ')+explanation;}});
+  view.querySelector('#lesson-labs')?.append(panel);
 }

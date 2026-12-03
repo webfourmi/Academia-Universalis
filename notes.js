@@ -67,7 +67,7 @@ async function restore(input) {
   const records = (value,type) => value && typeof value === 'object' &&
     !Array.isArray(value) && Object.values(value).every(entry=>typeof entry === type);
   try {
-    if (!validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
+    if (!validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validQuizAttempts(data.quizAttempts) || !validLessonPaths(data.lessonPaths) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) ||
         !records(data?.done,'boolean') || !records(data.notes,'string') ||
         (data.history !== undefined && !records(data.history,'boolean')) ||
         (data.lessonRevisions !== undefined && (!records(data.lessonRevisions,'number') ||
@@ -207,6 +207,7 @@ function showNotebook() {
   unifyNotebookTimeline();
   for(const card of v.querySelectorAll('.note-entry')){
     const key=card.dataset.noteKey;
+    renderScientificText(card.querySelector('.note-text'),S.notes[key]);
     const target=lessonForNote(key);
     if(!target)continue;
     const button=document.createElement('button');button.type='button';button.textContent='Créer une carte de révision';
@@ -287,7 +288,7 @@ function showNotebook() {
         const next = {...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
         localStorage.au = JSON.stringify(next);
         S = next;
-        preview.textContent = input.value;
+        renderScientificText(preview,input.value);
         closeEditor();
         showNotebook();
         v.querySelector('#notes-import-status').textContent = 'Note enregistrée.';

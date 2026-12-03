@@ -1,0 +1,166 @@
+const learningPaths = [
+  {id:'essentiel',label:'Essentiel',duration:'30 à 45 min',icon:'<path d="M12 5c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V3c-3-1-7-1-10 2v15M12 5v15"/>'},
+  {id:'universitaire',label:'Universitaire',duration:'1 h 30 à 2 h',icon:'<path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/>'},
+  {id:'recherche',label:'Recherche',duration:'3 à 5 h',icon:'<path d="M4 21h16M8 16h6m-2 5c4 0 7-3 7-7 0-3-2-5-5-6M6 17l3-5m1 1-3-2 5-8 3 2-5 8Zm3-10 2 1"/>'}
+];
+
+function learningPathIcon(level) {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${learningPaths[level].icon}</svg>`;
+}
+
+function pathBadge(key, legacy=false) {
+  const level=S.lessonPaths?.[key]?.level;
+  if(Number.isInteger(level)&&learningPaths[level]){
+    const label='Parcours '+learningPaths[level].label.toLowerCase()+' validé';
+    return `<span class="learning-path-badge" title="${label}" aria-label="${label}">${learningPathIcon(level)}<span>${learningPaths[level].label}</span></span>`;
+  }
+  return legacy?`<span class="learning-path-badge path-legacy" title="Validation historique, niveau non renseigné">✓ <span>Validation historique</span></span>`:'';
+}
+
+function validLessonPaths(value) {
+  return value===undefined||Boolean(value&&typeof value==='object'&&!Array.isArray(value)&&
+    Object.entries(value).every(([key,row])=>key.length<=240&&row&&
+      (row.selected===undefined||Number.isInteger(row.selected)&&row.selected>=0&&row.selected<3)&&
+      (row.level===undefined||Number.isInteger(row.level)&&row.level>=0&&row.level<3)&&
+      (row.declared===undefined||row.declared&&typeof row.declared==='object'&&!Array.isArray(row.declared)&&
+        Object.entries(row.declared).every(([id,done])=>id.length<=70&&typeof done==='boolean'))));
+}
+
+function pathRequirements(course,lesson,view,mathQuiz) {
+  const math=course.key==='math';
+  const studyKey=math?'math-'+lesson.id:lessonProgressKey(course.key,lesson.id);
+  const noteKey=math?studyKey:course.key+':'+lesson.id;
+  const evidence=[];
+  const declaration=(level,id,label,anchor,ready=()=>true)=>evidence.push({level,id,label,anchor,ready});
+  const observed=(level,id,label,anchor,status)=>evidence.push({level,id,label,anchor,status});
+  declaration(0,'lecture','Lire le cours',math?'math-section-1':'lesson-reading');
+  if (math||lesson.dossier) declaration(0,'documents','Étudier les documents essentiels',math?'math-documents':'lesson-dossier');
+  const quiz=math?mathQuiz:lesson.quiz?[historyQuiz(lesson)]:null;
+  if(quiz?.length)observed(0,'quiz','Réussir le quiz principal',math?'math-main-quiz':'history-quiz',()=>
+    currentQuizAttempts(lessonQuizKey(course.key,lesson.id),quiz).some(a=>quizResult(quiz,a.choices)===quiz.length)?'Quiz réussi':'');
+  if(math){
+    observed(1,'exercice','Rédiger et autoévaluer la démonstration','math-reasoning',()=>
+      S.done?.[studyKey]&&S.notes?.[studyKey+'-tentative']?'Exercice autoévalué':'');
+    declaration(1,'transfert','Rédiger le transfert et comparer au corrigé','math-transfer',()=>Boolean(S.notes?.[studyKey+'-transfert']?.trim()));
+  }else if(lesson.activity&&lesson.correction){
+    observed(1,'exercice','Enregistrer et autoévaluer l’exercice','lesson-exercise',()=>{
+      const record=S.exerciseEvidence?.[studyKey];
+      return record?.criteria&&record.revision===(lesson.revision??1)?'Exercice autoévalué':'';
+    });
+  }
+  const written=(level,id,label,anchor,key)=>{
+    declaration(level,id,label,anchor,()=>Boolean(S.notes?.[key]?.trim()));
+    evidence.at(-1).grade=()=>S.seminarGrades?.[key];
+  };
+  if(math){
+    const lab=view.querySelector('[data-math-visual] h3');
+    if(lab){lab.id='path-laboratory';lab.tabIndex=-1;declaration(1,'laboratoire','Réaliser l’activité du laboratoire','path-laboratory');}
+  }else{
+    if(historyDirectedWork(course,lesson))written(1,'td','Réaliser le TD et relire le corrigé','lesson-history-td',noteKey+':td:0');
+    for(let i=0;i<(lesson.practice?.length||0);i++){
+      written(1,'td-'+i,'Réaliser et revoir le TD '+(i+1),'engineering-td-'+i,noteKey+':td:'+i);
+    }
+    const lab=view.querySelector('.au-lab-heading,.engineering-lab h3,[data-math-visual] h3');
+    if(lab){
+      lab.id||='path-laboratory';
+      lab.tabIndex=-1;
+      if(lesson.lab)observed(1,'laboratoire','Réaliser le laboratoire et enregistrer un compte rendu',lab.id,()=>S.engineeringLabReports?.[lesson.lab]?.length?'Compte rendu enregistré':'');
+      else declaration(1,'laboratoire','Réaliser l’activité de laboratoire',lab.id);
+    }
+  }
+  if(math||lesson.seminar)written(1,'seminaire','Rédiger le séminaire et comparer sa réponse',math?'math-seminar':'lesson-seminar',noteKey+(math?'-seminaire':':seminaire'));
+  const advanced=view.querySelector('#lesson-history-seminar');
+  const research=view.querySelector('[data-path-research]');
+  if(advanced||research){
+    declaration(2,'sources','Étudier au moins un complément',advanced?.id||'lesson-research');
+    if(advanced)written(2,'avance','Réaliser le séminaire approfondi',advanced.id,noteKey+':seminaire-approfondi');
+    if(research)written(2,'recherche','Produire un travail de recherche','lesson-research',noteKey+':recherche');
+  }
+  return evidence;
+}
+
+function bindLessonPath(view,course,lesson,mathQuiz) {
+  const root=view.querySelector('[data-learning-path]');
+  if(!root)return;
+  const math=course.key==='math';
+  const key=math?'math-'+lesson.id:lessonProgressKey(course.key,lesson.id);
+  const requirements=pathRequirements(course,lesson,view,mathQuiz);
+  const maxLevel=requirements.reduce((max,item)=>Math.max(max,item.level),0);
+  const legacy=()=>math?S.done?.[key]:S.history?.[key];
+  const state=()=>S.lessonPaths?.[key]||{};
+  const update=record=>auditSave({lessonPaths:{...S.lessonPaths,[key]:record}});
+  const picker=document.createElement('label');
+  picker.innerHTML=`Parcours <select>${learningPaths.map(({label},i)=>
+    `<option value="${i}" ${i>maxLevel?'disabled':''}>${label}</option>`).join('')}</select>`;
+  const select=picker.querySelector('select');
+  const content=document.createElement('div');
+  select.value=String(Math.min(state().selected??0,maxLevel));
+  root.replaceChildren(picker,content);
+  const render=()=>{
+    const chosen=Number(select.value);
+    const record=state();
+    const attained=record.level??-1;
+    const rows=requirements.filter(item=>item.level<=chosen).map(item=>{
+      const grade=item.grade?.();
+      const scored=Number.isFinite(grade?.revised)||Number.isFinite(grade?.first);
+      const signal=item.status?.();
+      const ready=item.ready?.()===true;
+      const done=attained>=item.level||scored||Boolean(signal)||Boolean(ready&&record.declared?.[item.id]);
+      const stateLabel=scored?'Note saisie · '+(grade.revised??grade.first):signal||
+        (attained>=item.level?'Exigence déjà validée':done?'Réalisation déclarée':item.ready&&!ready?'Production à enregistrer':'À faire');
+      return {item,ready,done,stateLabel,scored};
+    });
+    const achieved=rows.filter(row=>row.done).length;
+    const canValidate=achieved===rows.length&&attained<chosen;
+    const revisionDue=(attained>=0||legacy())&&(lesson.revision??1)>(S.lessonRevisions?.[key]??1);
+    const {label,duration}=learningPaths[chosen];
+    content.innerHTML=`<h3 tabindex="-1">${learningPathIcon(chosen)} ${label} · ${duration}</h3>
+      ${state().level!==undefined||legacy()?'<p>'+pathBadge(key,legacy())+'</p>':''}
+      ${revisionDue?'<p>La leçon a été mise à jour depuis ta validation. Tu peux conserver ton acquis et revoir les passages modifiés.</p>':''}
+      <p>${achieved} sur ${rows.length} activités requises</p>
+      <progress aria-label="Activités du parcours réalisées" value="${achieved}" max="${rows.length}"></progress>
+      <ul>${rows.map(({item,ready,stateLabel,scored})=>`<li><button type="button" class="title-action" data-path-anchor="${e(item.anchor)}">${e(item.label)}</button>
+        <span class="path-evidence">${e(stateLabel)}</span>
+        ${item.ready&&ready&&attained<item.level&&!scored?
+          `<label class="path-declaration"><input type="checkbox" data-path-declare="${e(item.id)}" ${record.declared?.[item.id]?'checked':''}>
+          Déclarer cette activité réalisée</label>`:''}</li>`).join('')}</ul>
+      ${maxLevel<2?'<p>La leçon ne propose pas de travail de recherche à valider.</p>':''}
+      ${attained>=chosen?'<p>Ce niveau est acquis.</p>':canValidate?
+        '<button type="button" data-path-award>Valider ce parcours</button>':
+        '<p>Pour valider, complète les activités indiquées comme restant à faire.</p>'}`;
+    content.querySelectorAll('[data-path-anchor]').forEach(button=>button.onclick=()=>jumpToStudySection(button.dataset.pathAnchor));
+    content.querySelectorAll('[data-path-declare]').forEach(input=>input.onchange=()=>{
+      const id=input.dataset.pathDeclare;
+      if(update({...state(),declared:{...state().declared,[id]:input.checked}}))
+        content.querySelector('[data-path-declare="'+id+'"]')?.focus({preventScroll:true});
+      else input.checked=!input.checked;
+    });
+    const award=content.querySelector('[data-path-award]');
+    if(award)award.onclick=()=>{
+      const next=S.lessonPaths||{};
+      const fields={lessonPaths:{...next,[key]:{...state(),level:chosen}}};
+      fields.lessonRevisions={...S.lessonRevisions,[key]:lesson.revision??1};
+      if(!math)fields.history={...S.history,[key]:true};
+      if(auditSave(fields))content.querySelector('h3')?.focus();
+    };
+  };
+  select.onchange=()=>{if(!update({...state(),selected:Number(select.value)}))select.value=String(state().selected??0);};
+  lessonPathRefresh=()=>{if(root.isConnected)render();};
+  render();
+}
+
+let lessonPathRefresh;
+
+function syncLessonPath() {
+  lessonPathRefresh?.();
+}
+
+function bindPathResearch(view,key,prompt) {
+  const panel=view.querySelector('[data-path-research]');
+  if(!panel)return;
+  const field=panel.querySelector('textarea');
+  if(prompt)panel.querySelector('[data-research-prompt]').textContent=prompt;
+  field.value=S.notes[key+':recherche']||'';
+  installSavedAnswer(field,key+':recherche');
+}

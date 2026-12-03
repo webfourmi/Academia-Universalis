@@ -47,11 +47,12 @@ function auditSave(fields) {
   try {
     localStorage.au = JSON.stringify(next);
     S = next;
-    return true;
   } catch {
     alert('Enregistrement impossible. Exporte tes données puis vérifie l’espace disponible.');
     return false;
   }
+  if(typeof syncLessonPath==='function')syncLessonPath();
+  return true;
 }
 
 function studyItems() {
@@ -140,7 +141,7 @@ function planningPanel(message='') {
         <label>Au <input type="date" name="to" value="${e(plan.to)}"></label></div></details>
       <button class="active">Enregistrer le planning</button><p role="status">${e(message)}</p>
     </form>
-    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
+    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites,item,lessonId,courseKey},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${item?pathBadge(item.key,studyItemComplete(item)):lessonId?pathBadge(lessonProgressKey(courseKey,lessonId),S.history?.[lessonProgressKey(courseKey,lessonId)]):''}${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
   const form=panel.querySelector('form');
   form.onsubmit=event=>{
     event.preventDefault();
@@ -247,13 +248,16 @@ function showStudySession(key,planned) {
   };
 }
 
-function captureQuizEvidence(course,lesson,selected,correct) {
+function lessonQuizEvidenceFields(course,lesson,selected,correct) {
   const key=lessonProgressKey(course.key,lesson.id);
   const evidence=S.quizEvidence?.[key]||{success:[],error:null};
   const date=localStudyDate();
   const success=correct?[...new Set([...evidence.success,date])].slice(-2):[];
   const error=correct?evidence.error:{date,answer:String(lesson.quiz[1][selected]??'').slice(0,5000)};
-  auditSave({quizEvidence:{...S.quizEvidence,[key]:{success,error}}});
+  return {
+    quizEvidence:{...S.quizEvidence,[key]:{success,error}},
+    reviews:{...S.reviews,[key]:nextMemoryReview(S.reviews?.[key],correct,date)}
+  };
 }
 
 const exerciseCriteria = [
@@ -290,6 +294,8 @@ function writtenExercise(course,lesson) {
   answer.value=saved?.answer||'';
   const redraw=record=>{
     status.textContent=exercisePracticeLabel(record,lesson);
+    const heading=form.closest('.lesson-item')?.querySelector('[data-exercise-state]');
+    if(heading)heading.textContent=status.textContent;
     picks.forEach((pick,index)=>pick.value=record?.revision===revision&&record.criteria?String(record.criteria[index]):'');
   };
   redraw(saved);
@@ -366,11 +372,16 @@ function showPersonalExam(items) {
     const [question,options,answer,rationale]=item.lesson.quiz;
     v.insertAdjacentHTML('beforeend',`<form class="card"><fieldset><legend>${e(question)}</legend>${options.map((label,i)=>`<p><label><input type="radio" name="answer" value="${i}" required> ${e(label)}</label></p>`).join('')}</fieldset><button>Valider</button><p role="status"></p><button type="button" hidden>Continuer</button></form>`);
     const form=v.querySelector('form');
+    let answered=false;
     form.onsubmit=event=>{
       event.preventDefault();
-      const selected=Number(new FormData(form).get('answer'));
-      captureQuizEvidence(item.course,item.lesson,selected,selected===answer);
-      recordReview(item.course,item.lesson,selected===answer);
+      const raw=new FormData(form).get('answer');
+      if(answered||raw===null)return;
+      const selected=Number(raw);
+      const quiz=historyQuiz(item.lesson);
+      if(!auditSave({...quizAttemptFields(lessonQuizKey(item.course.key,item.lesson.id),[quiz],[selected]),
+        ...lessonQuizEvidenceFields(item.course,item.lesson,selected,selected===answer)}))return;
+      answered=true;
       score+=Number(selected===answer);
       form.querySelector('fieldset').disabled=true;
       form.querySelector('button').disabled=true;
@@ -3289,11 +3300,30 @@ function localTutorAnswers(lesson,mode){
 function tutorPanel(course,lesson) {
   const specialization=curriculumContains(course.key,lesson.id)?engineeringTutor:null;
   const panel=document.createElement('details');
-  panel.className='card';
-  panel.innerHTML=`<summary>Tuteur universitaire</summary><label>Mode <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
+  panel.className='card lesson-tutor';
+  panel.dataset.lessonTutor='';
+  panel.innerHTML=`<summary id="lesson-tutor">Mon tuteur</summary><label>Rôle <select>${Object.keys(tutorModes).map(mode=>`<option>${mode}</option>`).join('')}</select></label>
     <p>Consulte les ressources préparées du cours hors connexion, ou copie le prompt pour un dialogue personnalisé dans ChatGPT ou Claude.</p><section data-local-tutor></section>
+    <label data-tutor-work hidden>Joindre au prompt <select><option value="">Aucune production</option></select></label>
     <label>Prompt <textarea readonly rows="7"></textarea></label><button>Copier le prompt</button><p role="status"></p>`;
   const select=panel.querySelector('select'), prompt=panel.querySelector('textarea');
+  const workLabel=panel.querySelector('[data-tutor-work]');
+  const workSelect=workLabel.querySelector('select');
+  const math=course.key==='math';
+  const base=math?'math-'+lesson.id:course.key+':'+lesson.id;
+  const choices=()=>[
+    ['Exercice',math?S.notes[base+'-tentative']:S.exerciseEvidence?.[lessonProgressKey(course.key,lesson.id)]?.answer],
+    ['Premier TD',S.notes[base+':td:0']],
+    ['Séminaire',S.notes[base+(math?'-seminaire':':seminaire')]],
+    ['Recherche',S.notes[base+':recherche']]
+  ].filter(([,text])=>text?.trim());
+  const updateWork=()=>{
+    const chosen=workSelect.value;
+    const data=choices();
+    workSelect.replaceChildren(new Option('Aucune production',''),...data.map(([label])=>new Option(label,label)));
+    workSelect.value=data.some(([label])=>label===chosen)?chosen:'';
+    workLabel.hidden=!data.length;
+  };
   const draw=()=>{
     const local=panel.querySelector('[data-local-tutor]');local.replaceChildren();
     const heading=document.createElement('p');heading.textContent='Ressources locales issues du cours (pas de réponse IA en direct).';local.append(heading);
@@ -3302,10 +3332,13 @@ function tutorPanel(course,lesson) {
     if(guidance)resources.unshift(guidance.slice(0,2),...engineeringTutorEvidence(lesson,select.value));
     for(const [q,a] of resources){const d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent=q;p.textContent=a;d.append(summary,p);local.append(d);}
     const sources=(lesson.sources||[]).slice(0,8).map(([author,title,year,url])=>`- ${author}, ${title} (${year}) · ${url}`);
-    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`;
+    const work=choices().find(([label])=>label===workSelect.value);
+    prompt.value=`Rôle : ${select.value}. ${tutorModes[select.value]}${guidance?" "+guidance[2]:""}\nCours : ${course.title} · ${lesson.title}\nObjectif : ${lesson.goal||''}\nNotions : ${(lesson.sections||[]).map(s=>s[0]).join(', ')}\nRéférences du cours :\n${sources.join('\n')}\nRéponds en français. Signale les incertitudes et distingue les références vérifiées des pistes de recherche.`+(work?'\n\nMa production · '+work[0]+'\n'+work[1]:'');
   };
-  draw();
+  updateWork();draw();
   select.onchange=draw;
+  workSelect.onchange=draw;
+  panel.ontoggle=()=>{if(panel.open){updateWork();draw();}};
   panel.querySelector('button').onclick=async()=>{
     const status=panel.querySelector('[role=status]');
     try{await navigator.clipboard.writeText(prompt.value);status.textContent='Prompt copié.';}
@@ -3525,11 +3558,9 @@ function workshopActivity(item,index) {
     </fieldset><button>Vérifier mon raisonnement</button><p role="status"></p></form>
     <button type="button">Relire la leçon associée</button>`;
   const form=panel.querySelector('form');
-  form.onsubmit=event=>{
-    event.preventDefault();
-    const selected=Number(new FormData(form).get('atelier-'+index));
-    form.querySelector('[role=status]').textContent=(selected===item.answer?'Correct. ':'À revoir. ')+item.feedback;
-  };
+  bindChoiceQuiz(form,{key:lessonQuizKey(item.course,item.lesson,'atelier-'+index),
+    items:[[item.prompt,item.choices,item.answer,item.feedback]],names:['atelier-'+index],
+    onResult:(_,score,status)=>{status.textContent=(score?'Correct. ':'À revoir. ')+item.feedback;}});
   panel.lastElementChild.onclick=()=>spaceLesson(item.course,item.lesson);
   return panel;
 }
