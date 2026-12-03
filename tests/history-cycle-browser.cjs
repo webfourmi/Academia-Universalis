@@ -103,11 +103,113 @@ async function check(browser,width) {
   } finally { await context.close(); }
 }
 
+async function checkCities(browser,width) {
+  const context=await browser.newContext({viewport:{width,height:844},hasTouch:width<500,isMobile:width<500});
+  const page=await context.newPage();
+  const errors=[];
+  page.setDefaultTimeout(12000);
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('dialog',dialog=>dialog.accept());
+  try {
+    await page.goto(url);
+    await page.waitForFunction(()=>navigator.serviceWorker.controller);
+    const ids=await page.evaluate(()=>historyCycleTwoIds);
+    assert.deepEqual(ids,['uruk','nil','nubie-kerma','indus','chine','ameriques']);
+    await page.evaluate(()=>showCivilisations());
+    const comparison=page.getByText('Cycle II · Premières villes et États · 18 h',{exact:true});
+    await comparison.click();
+    assert.equal(await page.getByRole('heading',{name:'Synthèse comparative'}).isVisible(),true);
+    assert.equal(await page.getByRole('region',{name:'Comparer les dossiers par terrain'}).locator('tbody tr').count(),7);
+
+    await page.evaluate(()=>showSpace('Atelier'));
+    const history=page.locator('.au-campus-activities details').filter({has:page.locator('summary').filter({hasText:/La naissance des civilisations.*Année 1/})});
+    await history.locator('summary').click();
+    for(const id of ids){
+      const title=await page.evaluate(id=>historyCycleTwoWork[id].title,id);
+      const button=history.getByRole('button',{name:title,exact:true});
+      assert.equal(await button.count(),1,title);
+    }
+    await history.getByRole('button',{name:/Enquêter sur l’autorité en Nubie/}).click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-history-td');
+
+    for (const id of ids) {
+      await page.evaluate(id=>spaceLesson('histoire',id,'lesson-history-td'),id);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),id);
+      assert.ok(await page.locator('[data-history-evidence] svg[role="img"]').count()>0,id);
+      await page.locator('#history-done').check();
+      const key='histoire:'+id+':td:0';
+      await submitWork(page.locator('#lesson-history-td').locator('..'),key);
+      const citation=page.locator('li[id^=source-] a').first();
+      assert.equal(await citation.getAttribute('target'),'_blank');
+      assert.equal(await citation.getAttribute('rel'),'noopener');
+    }
+    await page.evaluate(()=>{
+      const i=studyItems().find(item=>item.lesson.id==='nubie-kerma');
+      const key='histoire:nubie-kerma:td:0';
+      const first=S.notes[key];
+      delete S.notes[key];
+      const plan={dailyMinutes:Array(7).fill(35),priority:'histoire',from:'',to:''};
+      const eligible=adaptiveSchedule(plan,studyItems()).find(s=>s.kind==='td');
+      const tooShort=adaptiveSchedule({...plan,dailyMinutes:Array(7).fill(34)},[i]).some(s=>s.kind==='td');
+      S.notes[key]=first;
+      save();
+      if(!eligible || eligible.lessonId!==i.lesson.id || tooShort) throw Error('Créneau du TD incorrect');
+      openPlanningActivity(eligible);
+    });
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-history-td');
+
+    const practiceKey='histoire:nubie-kerma:entrainement';
+    await submitCopy(page.locator('[data-history-city-practice]'),practiceKey,'Analyse de deux contextes');
+    await page.evaluate(()=>openSubjectNotebook(notebookCourseSubject(histoire)));
+    const note=page.locator(`[data-note-key="${practiceKey}"]`);
+    await note.getByRole('button',{name:/Entraînement · Nubie/}).click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'history-city-practice');
+    assert.equal(await page.locator(`[data-history-copy="${practiceKey}"]`).inputValue(),'Analyse de deux contextes');
+
+    await page.evaluate(()=>showAdaptiveRevision());
+    await page.getByText('Ma maîtrise des connaissances',{exact:true}).click();
+    await page.getByText('Maîtrise par notion',{exact:true}).click();
+    assert.equal(await page.getByText('Pré-Kerma, habiter et stocker',{exact:true}).count(),1);
+
+    const exam='synthese:histoire-cycle2-villes-etats';
+    await page.evaluate(()=>openHistoryCycleTwoExam());
+    await submitWork(page.locator('#history-cycle-two-assessment').locator('..'),exam);
+    await page.evaluate(()=>openSubjectNotebook('Travaux de synthèse'));
+    const revised=page.locator(`[data-note-key="${exam}:revision"]`);
+    await revised.getByRole('button',{name:/Évaluation du cycle II.*Seconde production/}).click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'history-cycle-two-assessment');
+    assert.equal(await page.locator(`[data-history-copy="${exam}:revision"]`).inputValue(),'Révision '+exam);
+
+    await page.evaluate(()=>go(15));
+    const downloading=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
+    const backup=await downloading;
+    await page.evaluate(()=>{S.notes={};S.seminarGrades={};S.history={};save();});
+    await page.locator('input[onchange="restore(this)"]').setInputFiles(await backup.path());
+    await page.getByText('Sauvegarde restaurée.').waitFor();
+    assert.equal(await page.evaluate(()=>portfolioSnapshot().seminars.filter(s=>s.grades.first===0).length),7);
+    for(const id of ids)assert.equal(await page.evaluate(id=>Boolean(S.history[id]),id),true);
+
+    await context.setOffline(true);
+    await page.reload();
+    await page.evaluate(()=>spaceLesson('histoire','nubie-kerma','lesson-history-td'));
+    const td='histoire:nubie-kerma:td:0';
+    assert.equal(await page.locator(`[data-history-copy="${td}:revision"]`).inputValue(),'Révision '+td);
+    assert.equal(await page.locator('[data-history-evidence] svg').count(),1);
+    await page.evaluate(()=>openHistoryCycleTwoExam());
+    assert.match(await page.locator('#history-cycle-two-assessment').textContent(),/Premières villes et États/);
+    assert.deepEqual(errors,[]);
+  } finally { await context.close(); }
+}
+
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try {
     await check(browser,390);
     await check(browser,1366);
-    console.log('Cycle I · six TD, évaluation, grades, carnet et portfolio, planning, sauvegarde et hors connexion sur deux vues.');
+    console.log('Cycle I · six TD, évaluation, notes, carnet et portfolio, planning, sauvegarde et hors connexion sur deux vues.');
+    await checkCities(browser,390);
+    await checkCities(browser,1366);
+    console.log('Cycle II · six TD uniques, entraînement, examen, révisions, deux notes, carnet, planning, progression et hors connexion sur deux vues.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

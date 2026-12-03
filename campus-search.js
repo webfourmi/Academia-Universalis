@@ -23,7 +23,8 @@ function lessonForNote(key) {
       (rest.length===1 || (courseKey==='histoire' && rest.length===2 && rest[1]==='revision'))) {
     return locateLesson(courseKey,lessonId);
   }
-  if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi')) {
+  if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi' ||
+      (courseKey==='histoire' && kind==='entrainement' && historyCycleTwoIds.includes(lessonId)))) {
     return locateLesson(courseKey,lessonId);
   }
 }

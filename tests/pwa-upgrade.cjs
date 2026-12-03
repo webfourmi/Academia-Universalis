@@ -14,7 +14,8 @@ const releaseBaselines=[
   ['21dc51c79d028cc480726f4f403750fc7cd04daa','V0.60.1','academia-v0601'],
   ['31fab3d9177deadafb275b6f433cf3c2e5c3bb70','V0.60.2','academia-v0602'],
   ['269c65b8076004ad6de2c9dea95bfa8816af5c19','V0.60.3','academia-v0603'],
-  ['2eb57df81c84831119a604fea25a786cf1ec2395','V0.60.4','academia-v0604']
+  ['2eb57df81c84831119a604fea25a786cf1ec2395','V0.60.4','academia-v0604'],
+  ['d492c69e96f31cbfbfdee169909984a2ed7c7e8f','V0.62.0','academia-v0620']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -36,6 +37,23 @@ async function verifyUpgrade(base,version,oldCache){
     original.seminarGrades={'histoire:evolution-humaine:seminaire':{first:8,revised:13}};
     original.readingTools={theme:'sepia',size:115,marks:{'histoire:evolution-humaine:0':{highlight:true,note:'Annotation ancienne'}}};
     original.reviews={'evolution-humaine':{date:'2026-12-01',step:0,correct:false,due:'2026-12-03'}};
+  }
+  const currentCycle='synthese:histoire-cycle1-origines';
+  const originalTd='histoire:evolution-humaine:td:0';
+  if(oldCache==='academia-v0620'){
+    Object.assign(original.history,{'evolution-humaine':true,uruk:true,chine:true});
+    Object.assign(original.notes,{
+      [originalTd]:'TD cycle I original',
+      [originalTd+':revision']:'TD cycle I révisé',
+      [currentCycle]:'Examen cycle I original',
+      [currentCycle+':revision']:'Examen cycle I révisé',
+      'histoire:chine':'Note Shang avant le cycle II'
+    });
+    original.lessonRevisions={'evolution-humaine':2,uruk:1,chine:1};
+    original.seminarGrades={[originalTd]:{first:0,revised:17},[currentCycle]:{first:12,revised:18}};
+    original.readingTools={theme:'sepia',size:115,marks:{'histoire:evolution-humaine:0':{highlight:true,note:'Annotation cycle I témoin'}}};
+    original.reviews={'evolution-humaine':{step:0,last:'2026-12-01',correct:false,due:'2026-12-03'}};
+    original.adaptiveStates={'histoire:evolution-humaine:item:v062-mosa%C3%AFque':{step:0,due:'2026-12-05',history:[{date:'2026-12-02',rating:'hard'}]}};
   }
   let directory=baseline, server, browser;
   try{
@@ -98,6 +116,23 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.locator('[data-seminar-grades="histoire:evolution-humaine:seminaire"] [name=revised]').inputValue(),'13');
       await page.evaluate(()=>openHistoryCycleOneExam());
       assert.equal(await page.locator('#exam-first-histoire-cycle1-examen').inputValue(),'0');
+    }
+    if(oldCache==='academia-v0620'){
+      await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-history-td'));
+      assert.ok(await page.locator('#lesson-section-0 + p').evaluate(p=>p.classList.contains('passage-highlight')));
+      assert.equal(await page.locator(`[data-history-copy="${originalTd}"]`).inputValue(),original.notes[originalTd]);
+      assert.equal(await page.locator(`[data-history-copy="${originalTd}:revision"]`).inputValue(),original.notes[originalTd+':revision']);
+      assert.equal(await page.locator(`[data-seminar-grades="${originalTd}"] [name=first]`).inputValue(),'0');
+      await page.evaluate(()=>openHistoryCycleOneExam());
+      assert.equal(await page.locator(`[data-history-copy="${currentCycle}:revision"]`).inputValue(),original.notes[currentCycle+':revision']);
+      assert.equal(await page.locator(`[data-seminar-grades="${currentCycle}"] [name=revised]`).inputValue(),'18');
+      await page.evaluate(()=>spaceLesson('histoire','chine','lesson-reading'));
+      assert.equal(await page.locator('#history-notes').inputValue(),original.notes['histoire:chine']);
+      assert.equal(await page.locator('#history-done').isChecked(),true);
+      assert.deepEqual(await page.evaluate(()=>S.adaptiveStates),original.adaptiveStates);
+      assert.deepEqual(await page.evaluate(()=>S.reviews),original.reviews);
+      await page.evaluate(()=>openHistoryCycleTwoExam());
+      assert.equal(await page.locator('#history-cycle-two-assessment').isVisible(),true);
     }
     const mode=page.getByLabel('Mode d’étude');
     if(await mode.inputValue()==='mecatronique')await page.evaluate(()=>go(12));

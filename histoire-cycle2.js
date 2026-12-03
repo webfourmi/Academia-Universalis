@@ -104,9 +104,21 @@ const historyCityReviews = {
 function historyCitiesTimeline() {
   return historyRangeFigure('Fenêtres chronologiques · comparer des contextes',
     [['Uruk tardif',-3400,-3100],['Narmer',-3150,-3000],['Kerma',-2500,-1500],
-     ['Indus mature',-2600,-1900],['Yin Xu',-1300,-1046],['Caral',-3000,-1800],['Teotihuacan',0,650]],
+     ['Indus mature',-2600,-1900],['Yin Xu',-1300,-1046],['Caral',-3000,-1800],['Teotihuacan',1,650]],
     {min:-3500,max:700,ticks:[-3500,-2500,-1500,-500,500],unit:'Années · − = avant notre ère',
       caption:'Échelle linéaire et repères arrondis. Phases sélectionnées, distinctes de toute la durée de chaque établissement. Sources des cours : dossier Eanna, OpenStax, Commission soudanaise, Met, Yin Xu et dossiers UNESCO des Amériques. Le passage entre les ères est arrondi dans la figure.'});
+}
+
+function historySiteGrid(title, sites, {latitudes,longitudes,caption}) {
+  const x = value=>42+264*(value-longitudes[0])/(longitudes.at(-1)-longitudes[0]);
+  const y = value=>17+112*(latitudes.at(-1)-value)/(latitudes.at(-1)-latitudes[0]);
+  const angle = (value,negative,positive)=>value===0?'0°':Math.abs(value)+'° '+(value<0?negative:positive);
+  const parallels = latitudes.map(value=>`<path d="M42 ${y(value)}H306" opacity=".22" stroke="currentColor"/><text x="35" y="${y(value)+4}" text-anchor="end">${angle(value,'S','N')}</text>`).join('');
+  const meridians = longitudes.map(value=>`<path d="M${x(value)} 17V129" opacity=".22" stroke="currentColor"/><text x="${x(value)}" y="146" text-anchor="middle">${angle(value,'O','E')}</text>`).join('');
+  const points = sites.map(([name,lat,lon])=>`<circle cx="${x(lon)}" cy="${y(lat)}" r="4"/>
+    <text x="${x(lon)+(x(lon)>220?-8:8)}" y="${y(lat)-7}" text-anchor="${x(lon)>220?'end':'start'}">${e(name)}</text>`).join('');
+  const description = sites.map(([name,lat,lon])=>name+' '+angle(lat,'S','N')+', '+angle(lon,'O','E')).join('. ');
+  return historyEvidenceFigure(title,description,`<g fill="currentColor" font-size="12">${parallels}${meridians}${points}</g>`,154,caption);
 }
 
 function historyCityFigure(id) {
@@ -127,7 +139,10 @@ function historyCityFigure(id) {
     </g><g fill="currentColor" font-size="12"><text x="14" y="22">Sondages dans une emprise</text>
       <text x="198" y="22">États représentés à part</text><text x="209" y="99">Phase A</text><text x="294" y="60">Phase B</text></g>`,
     134,'Schéma fictif du principe de lecture, sans échelle. Les vrais plans 2.2 et 2.3 et leur description se trouvent dans le dossier Iraq–UNESCO [5].');
-  if (id==='indus') return historyEvidenceFigure('Deux échelles de plan pour l’Indus',
+  if (id==='indus') return historySiteGrid('Repères · deux sites de l’Indus',
+    [['Mohenjo-Daro',27.3,68.1],['Harappa',30.6,72.9]],
+    {latitudes:[26,29,32],longitudes:[67,71,75],
+      caption:'Grille de latitude et longitude, nord en haut. Coordonnées arrondies du Département pakistanais d’archéologie et du dossier UNESCO [3]. Cette grille ne montre pas les cours anciens, les routes ni les distances au sol.'})+historyEvidenceFigure('Deux échelles de plan pour l’Indus',
     'À gauche Harappa, un secteur du tertre E avec rue et conduits. À droite Mohenjo-Daro avec un secteur occidental et des zones fouillées de la ville basse vers l’est.',
     `<g stroke="currentColor" fill="none" stroke-width="2">
       <path d="M18 45h143m-143 22h143m-113 0v38h37V67m20-22v-18h46v18"/>
@@ -139,8 +154,11 @@ function historyCityFigure(id) {
     [['Liangzhu',3300,2300],['Zhengzhou',1500,1300],['Yin Xu',1300,1046]],
     {min:1000,max:3500,ticks:[3500,3000,2500,2000,1500,1000],unit:'av. n. è.',oldestFirst:true,
       caption:'Échelle linéaire, d’après les notices et dossiers [5, 6, 9]. Les bornes d’un site ou d’une phase n’indiquent pas un lien institutionnel entre les cas.'});
-  if (id==='ameriques') return historyRangeFigure('Amériques · deux fenêtres éloignées',
-    [['Caral',-3000,-1800],['Teotihuacan',0,650]],
+  if (id==='ameriques') return historySiteGrid('Repères · Mésoamérique et Andes centrales',
+    [['Teotihuacan',19.7,-98.8],['Caral',-10.9,-77.5]],
+    {latitudes:[-20,0,25],longitudes:[-110,-90,-70],
+      caption:'Grille de latitude et longitude, nord en haut. Coordonnées arrondies des dossiers UNESCO [4, 7]. La grille permet de situer les sites de part et d’autre de l’équateur. Elle ne représente aucun trajet.'})+historyRangeFigure('Amériques · deux fenêtres éloignées',
+    [['Caral',-3000,-1800],['Teotihuacan',1,650]],
     {min:-3000,max:700,ticks:[-3000,-2000,-1000,0,500],unit:'Années · − = avant notre ère',
       caption:'Échelle linéaire avec passage des ères arrondi. Caral est dans la vallée de Supe, Teotihuacan dans le bassin de Mexico. Les fenêtres sont des repères patrimoniaux [4, 7].'});
   return '';
