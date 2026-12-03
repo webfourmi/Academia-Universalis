@@ -21,7 +21,8 @@ const releaseBaselines=[
   ['59f93e18a4b648c8abc304766c26a7f16cbd8236','V0.62.3','academia-v0623'],
   ['13de0c985d599f6271f9edaa5bda2d359713280d','V0.62.4','academia-v0624'],
   ['a13fa3cb226cc34dbec7065f2515107ec4e5dae4','V0.62.4.1','academia-v0624-r2'],
-  ['83ff246e59a1ab2779fdb3153e7f7059fc331604','V0.62.5','academia-v0625']
+  ['83ff246e59a1ab2779fdb3153e7f7059fc331604','V0.62.5','academia-v0625'],
+  ['b61ccc32d8d3b88e5d3e1150b556f20930d658c9','V0.62.6','academia-v0626']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -128,9 +129,9 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.6/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.62\.6\.1/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0626']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0626-r2']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -244,7 +245,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.62.6, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.62.6.1, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

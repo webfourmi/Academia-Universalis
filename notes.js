@@ -566,8 +566,10 @@ function showBackup() {
 
 function notebookPassages(){
   return Object.entries(S.readingTools?.marks||{}).filter(([,m])=>m.note?.trim()||m.highlight||m.ranges?.length).map(([key,mark])=>{
-    const parts=key.split(':');const section=Number(parts.pop());const lessonId=parts.pop();const courseKey=parts.join(':');
-    return {key,mark,section,target:locateLesson(courseKey,lessonId)};
+    const parts=key.split(':');const part=parts.pop();const lessonId=parts.pop();const courseKey=parts.join(':');
+    const math=courseKey==='math' && /^([1-9]\d*)-(\d+)$/.exec(part);
+    if(math)return {key,mark,math,target:lessonForNote('math:'+lessonId)};
+    return {key,mark,section:Number(part),target:locateLesson(courseKey,lessonId)};
   }).sort((a,b)=>(b.mark.updatedAt||'').localeCompare(a.mark.updatedAt||''));
 }
 function appendPassageNotebook(){
@@ -577,19 +579,27 @@ function appendPassageNotebook(){
   const list=panel.querySelector('[data-passage-list]');
   const entries=notebookPassages();
   if(!entries.length)list.textContent='Aucune annotation de passage.';
-  for(const {key,mark,section,target} of entries){
-    const lesson=target?.course.lessons[target.index];
+  for(const {key,mark,section,math,target} of entries){
+    const lesson=target?.lesson;
     const card=document.createElement('article');card.className='card';card.dataset.passageEntry='';card.dataset.date=mark.updatedAt||mark.createdAt||'';card.dataset.noteKey=key;card.dataset.year=target?(target.course.year||1):0;card.dataset.subject=target?notebookCourseSubject(target.course):'Autres notes';card.tabIndex=-1;
     const heading=document.createElement('h4');heading.textContent=target?target.course.title+' · '+lesson.title:key;card.append(heading);
     const date=document.createElement('p');date.textContent=mark.createdAt?'Créée le '+new Date(mark.createdAt).toLocaleString('fr-FR'):'Date d’origine inconnue';if(mark.updatedAt)date.textContent+=' · Modifiée le '+new Date(mark.updatedAt).toLocaleString('fr-FR');card.append(date);
-    const label=document.createElement('p');label.textContent=lesson?.sections[section]?.[0]||'Passage non identifié';card.append(label);
+    const label=document.createElement('p');label.textContent=math?'Section '+math[1]+' · passage '+(Number(math[2])+1):lesson?.sections?.[section]?.[0]||'Passage non identifié';card.append(label);
     const note=document.createElement('div');if(mark.rich)note.append(...cleanAnnotation(mark.rich).childNodes);else note.textContent=mark.note;card.append(note);
     for(const range of mark.ranges||[]){const quote=document.createElement('blockquote');const highlight=document.createElement('mark');highlight.textContent=range.text;quote.append(highlight);card.append(quote);}
     if(mark.highlight){const p=document.createElement('p');p.textContent='Passage entier surligné';card.append(p);}
-    if(target){const link=document.createElement('button');link.type='button';link.textContent='Revenir au passage annoté / modifier';link.onclick=()=>{showLesson(target.course,target.index,{fromNote:key});jumpToStudySection('lesson-section-'+section);};card.append(link);}
+    if(target){const link=document.createElement('button');link.type='button';link.textContent='Revenir au passage annoté / modifier';link.onclick=()=>{
+      if(math)showMath(lesson.id,{fromNote:key});
+      else showLesson(target.course,target.index,{fromNote:key});
+      const anchor=math?'math-passage-'+math[0]:'lesson-section-'+section;
+      const destination=document.getElementById(anchor);
+      if(math&&destination)destination.open=true;
+      jumpToStudySection(anchor);
+      if(math)destination?.querySelector('summary')?.focus({preventScroll:true});
+    };card.append(link);}
     if(target&&lesson){
       const excerpts=(mark.ranges||[]).map(r=>r.text).filter(t=>typeof t==='string'&&t.trim());
-      if(mark.highlight&&typeof lesson.sections[section]?.[1]==='string')excerpts.push(lesson.sections[section][1]);
+      if(mark.highlight&&typeof lesson.sections?.[section]?.[1]==='string')excerpts.push(lesson.sections[section][1]);
       for(const excerpt of [...new Set(excerpts)]){
         const create=document.createElement('button');create.type='button';create.textContent='Créer une carte depuis ce surlignage';card.append(create);
         create.onclick=()=>{

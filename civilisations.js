@@ -1022,7 +1022,7 @@ function installReadingTools(course,lesson) {
   panel.append(bookmarkPanel());
   const theme=panel.querySelector('[data-theme]'),size=panel.querySelector('[data-size]'),status=panel.querySelector('[role=status]');
   theme.value=prefs.theme;size.value=String(prefs.size);
-  function persist(){try{S.readingTools=prefs;save();status.textContent='Préférences enregistrées.';}catch{status.textContent='Enregistrement impossible.';}}
+  function persist(){try{S.readingTools={...prefs,marks:S.readingTools?.marks||prefs.marks};save();status.textContent='Préférences enregistrées.';}catch{status.textContent='Enregistrement impossible.';}}
   function apply(){
     article.dataset.readingTheme=prefs.theme;
     article.style.fontSize=prefs.size+'%';
@@ -1049,20 +1049,27 @@ function installReadingTools(course,lesson) {
   article.querySelectorAll('h3[id^="lesson-section-"]').forEach((heading,index)=>{
     const paragraph=heading.nextElementSibling;if(!paragraph||paragraph.tagName!=='P')return;
     const key=course.key+':'+lesson.id+':'+index;
-    const mark=prefs.marks[key]||{highlight:false,note:''};
-    const controls=passageEditor(paragraph,mark,next=>{
-      const now=new Date().toISOString();const previous=prefs.marks[key];next.createdAt=previous?previous.createdAt||null:now;next.updatedAt=now;
-      if(!auditSave({readingTools:{...prefs,marks:{...prefs.marks,[key]:next}}}))return false;
-      prefs.marks=S.readingTools.marks;
-      return true;
-    });
+    const controls=installPassageAnnotation(paragraph,key);
     const bookmark=document.createElement('button');bookmark.type='button';
     const entry={courseKey:course.key,lessonId:lesson.id,section:index,title:heading.textContent};
     function refresh(){const active=(S.bookmarks||[]).some(b=>sameBookmark(b,entry));bookmark.textContent=active?'Retirer le signet':'Ajouter un signet';bookmark.setAttribute('aria-pressed',String(active));}
     bookmark.onclick=()=>{const list=validBookmarks(S.bookmarks)?(S.bookmarks||[]):[];S.bookmarks=list.some(b=>sameBookmark(b,entry))?list.filter(b=>!sameBookmark(b,entry)):[...list,entry];persist();refresh();};
     controls.append(bookmark);refresh();
-    paragraph.after(controls);
   });
+}
+
+function installPassageAnnotation(paragraph,key) {
+  const initial=S.readingTools?.marks?.[key]||{highlight:false,note:''};
+  const controls=passageEditor(paragraph,initial,next=>{
+    const current=S.readingTools||{theme:'light',size:100,marks:{}};
+    const previous=current.marks?.[key];
+    const now=new Date().toISOString();
+    next.createdAt=previous?previous.createdAt||null:now;
+    next.updatedAt=now;
+    return auditSave({readingTools:{...current,marks:{...current.marks,[key]:next}}});
+  });
+  paragraph.after(controls);
+  return controls;
 }
 
 function cleanAnnotation(html) {

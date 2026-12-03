@@ -82,14 +82,14 @@ function mathProgress() {
   return `${count} sur ${mathExercises.length} exercices réussis`;
 }
 
-function showMath(space = 'accueil') {
+function showMath(space = 'accueil', {fromNote} = {}) {
   if(space==='carnet'){openSubjectNotebook('Mathématiques');return;}
   rememberCampusRoute('mathematiques',{space});
   const lesson=mathFoundationLessons.find(item=>item.id===space);
   const foundations=lesson || space==='diagnostic';
   const names=Object.entries({'cycle-1':'Cycle I · Fondements',...mathSpaces});
   const title=lesson?.title || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
-  v.innerHTML = `<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
+  v.innerHTML = `${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
     <h2 tabindex="-1">${curriculumBadge("math",lesson?.id)}${title}</h2>
     <p data-math-progress role="status">${mathProgress()}</p>
     <nav class="lesson-jumps" aria-label="Espaces mathématiques">${names.map(([id,name])=>`<button type="button" data-math-space="${id}" ${id===space?'aria-current="page"':''}>${name}</button>`).join('')}</nav>
@@ -111,6 +111,7 @@ function showMath(space = 'accueil') {
     link.onclick=()=>showCourse(appliedMathCourse);
     content.append(link);
   }
+  v.querySelector('#return-to-note')?.addEventListener('click',()=>returnToNotebookNote(fromNote));
   v.querySelector('h2').focus();
 }
 

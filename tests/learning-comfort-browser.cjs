@@ -266,6 +266,60 @@ async function sectionRecipe(page){
   assert.match(await page.evaluate(()=>document.activeElement.id),/^citation-/);
 }
 
+async function mathAnnotationRecipe(page){
+  await page.goto(address);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  const oldMark={highlight:false,note:'Annotation d’histoire à conserver',ranges:[]};
+  const mathNote='Note générale de maths à conserver';
+  await page.evaluate(({oldMark,mathNote})=>{
+    auditSave({
+      notes:{...S.notes,'math:fondements-1':mathNote},
+      readingTools:{theme:'dark',size:130,marks:{'histoire:evolution-humaine:0':oldMark}}
+    });
+    showMath('fondements-1');
+  },{oldMark,mathNote});
+  const paragraph=page.locator('#math-section-1 ~ p:nth-of-type(2)');
+  const passage=paragraph.locator('xpath=following-sibling::*[1][self::details]');
+  assert.equal(await passage.count(),1,'Un paragraphe de maths doit avoir ses commandes d’annotation.');
+  await passage.locator(':scope > summary').tap();
+  const selected=await paragraph.evaluate(p=>{
+    const range=document.createRange(),node=p.firstChild;
+    range.setStart(node,0);
+    range.setEnd(node,node.textContent.indexOf(' est'));
+    const selection=getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return range.toString();
+  });
+  await passage.getByRole('button',{name:'Surligner la sélection'}).tap();
+  assert.equal(await paragraph.locator('mark').innerText(),selected);
+  const note=passage.getByRole('textbox',{name:'Annotation personnelle'});
+  await note.fill('Commentaire de maths');
+  await passage.getByRole('button',{name:'Enregistrer l’annotation'}).tap();
+  assert.equal(await passage.locator('[data-note-preview]').innerText(),'Commentaire de maths');
+  await page.context().setOffline(true);
+  await page.reload();
+  await page.evaluate(()=>openSubjectNotebook('Mathématiques'));
+  const entry=page.locator('[data-passage-entry]').filter({hasText:'Commentaire de maths'});
+  assert.equal(await entry.isVisible(),true,'Le carnet de maths doit retrouver l’annotation.');
+  await entry.getByRole('button',{name:'Revenir au passage annoté / modifier'}).tap();
+  assert.equal(await passage.locator('[data-note-preview]').isVisible(),true);
+  assert.equal(await paragraph.locator('mark').innerText(),selected);
+  await passage.getByRole('button',{name:'Modifier l’annotation'}).tap();
+  await note.fill('Commentaire révisé');
+  await passage.getByRole('button',{name:'Enregistrer l’annotation'}).tap();
+  await page.getByRole('button',{name:'Retour à la note'}).tap();
+  assert.equal(await page.locator('[data-passage-entry]').filter({hasText:'Commentaire révisé'}).isVisible(),true);
+  assert.deepEqual(await page.evaluate(()=>S.readingTools.marks['histoire:evolution-humaine:0']),oldMark);
+  assert.equal(await page.evaluate(()=>S.notes['math:fondements-1']),mathNote);
+  const uncovered=await page.evaluate(()=>mathFoundationLessons.filter(lesson=>{
+    showMath(lesson.id);
+    return [...document.querySelectorAll('h3[id^="math-section-"]')].some(heading=>
+      [...heading.parentElement.querySelectorAll(':scope > p')].some(p=>!p.nextElementSibling?.matches('.passage-tools')));
+  }).map(lesson=>lesson.id));
+  assert.deepEqual(uncovered,[]);
+}
+
 async function restartQuizRecipe(){
   const profile=await mkdtemp(join(tmpdir(),'academia-quiz-'));
   const open=()=>chromium.launchPersistentContext(profile,{
@@ -302,6 +356,10 @@ async function restartQuizRecipe(){
     const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const page=await context.newPage();
     page.on('dialog',dialog=>dialog.accept());
+    {
+      const mathContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+      try{await mathAnnotationRecipe(await mathContext.newPage());}finally{await mathContext.close();}
+    }
     await quizRecipe(page,context);
     await tutorRecipe(page);
     await pathRecipe(page);
