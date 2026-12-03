@@ -107,6 +107,24 @@ const historyCycleOneWork = {
 const historyCycleTwoIds = ['uruk','nil','nubie-kerma','indus','chine','ameriques'];
 
 const historyCycleTwoWork = {
+  ameriques: {
+    title: 'Caral et Teotihuacan : comparer les chantiers sans rapprocher les époques', minutes: 35,
+    corpusLabel: 'A : paraphrase de Shady Solís et al. et de la notice UNESCO [1, 4]. B : synthèse INAH et Clayton [3, 5]. C : scénario fictif.',
+    documents: [
+      ['A · Supe, Pérou', 'À Caral, des terrasses et plateformes monumentales sont associées à des places circulaires en contrebas. Le rapport de 2001 étudie notamment des matériaux végétaux de sacs employés dans les remblais. Parmi les dates publiées, deux repères sont 2627 et 1977 cal av. n. è.'],
+      ['B · Bassin de Mexico', 'À Teotihuacan, les ensembles monumentaux se déploient le long d’axes et voisinent avec des quartiers. L’INAH décrit à La Ventilla des ensembles à fonctions diverses, dont des habitations et des activités artisanales. Clayton compare des sépultures de plusieurs ensembles résidentiels et d’un site de l’arrière-pays.'],
+      ['C · Faux dossier', 'Un cartel fictif déduit de la présence de constructions monumentales que les villes ont été contemporaines et gouvernées par le même type d’institution. Aucun indice de circulation entre les deux sites n’est fourni.']
+    ],
+    task: 'Situez les sites sur une frise et une carte schématique textuelle. Identifiez un indicateur comparable du travail collectif. Expliquez comment A et B le renseignent, puis rédigez une réponse à C en explicitant la portée et la limite de chaque archive.',
+    rubric: [['Temps, lieu et provenance',4],['Lecture propre à chaque dossier',6],['Critère et comparaison argumentée',6],['Limites et références',4]],
+    correction: [
+      'A relève des Andes centrales et des IIIe et début du IIe millénaires avant notre ère. B concerne le centre du Mexique et la ville des premiers siècles de notre ère. Employer une comparaison indépendante des contacts ou de la contemporanéité.',
+      'Un critère possible est la coordination nécessaire pour maintenir un aménagement collectif. Dans A, volumes et séquences de remblai éclairent un chantier. Un âge organique doit être associé à la phase d’ouvrage. Dans B, axes, accès et structures résidentielles renseignent des usages et aménagements à une autre échelle.',
+      'Un chantier coordonné ne suffit pas à identifier qui décide ni comment le travail est mobilisé. Demander des séquences d’entretien et des indices indépendants d’accès ou de distribution. La comparaison porte sur des questions communes et des résultats propres à chaque site.'
+    ],
+    errors: 'Confondre monumentalité et même régime politique, donner un âge d’inauguration à partir d’une seule fibre, ou généraliser La Ventilla à tous les quartiers.',
+    revised: 'Cas fictif : une analyse montre des réparations dans trois quartiers de Teotihuacan et un seul état conservé à Caral. Reformulez votre comparaison en distinguant conservation et comportements anciens.'
+  },
   chine: {
     title: 'Que nous apprend une inscription oraculaire Shang ?', minutes: 35,
     corpusLabel: 'A : paraphrase de deux notices d’Academia Sinica [7]. B : synthèse archéologique [8]. C : comparaison fictive explicitement indiquée.',

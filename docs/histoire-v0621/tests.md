@@ -21,3 +21,7 @@ Syntaxe, smoke et history-cycle réussis. Les sections et les questions historiq
 ## Phase 5 · Lot 2.5 · Centres Shang et archives oraculaires
 
 Syntaxe, smoke et history-cycle réussis. Positions historiques et ancienne question conservées. Deux notices épigraphiques identifiées séparément et confrontées à un extrait de recherche de la CASS sur les moules. Institutions, production et répertoires documentaires remis à leurs échelles.
+
+## Phase 6 · Lot 2.6 · Andes et Mésoamérique
+
+Syntaxe, smoke et history-cycle réussis. Vérification des six TD sur 20 et de leurs 210 minutes. Les apports de la revue péruvienne et de l’INAH sont distingués des interprétations sur la gouvernance. Suppression de la dépendance pratique aux ressources facultatives inaccessibles.
