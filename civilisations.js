@@ -57,10 +57,22 @@ function showCourse(course) {
   if (course.key!=='methode' || tab!==9) rememberCampusRoute('course',{key:course.key});
   const {title, introduction, key, lessons, links = []} = course;
   const entryResource = courseIntroductions[key];
-  const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.filter((lesson,index)=>key!=='litterature'||index<6||lesson.literatureCycle).map(lesson=>[course,lesson.id]);
+  const physicsIds=key==='physique'?physicsYearCycles.flatMap(c=>c.ids):[];
+  const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.filter((lesson,index)=>
+     (key!=='litterature'||index<6||lesson.literatureCycle) && (key!=='physique'||physicsIds.includes(lesson.id))).map(lesson=>[course,lesson.id]);
   const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
-  const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?`
-      <li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`:'').join('')}</ol>`;
+  const lessonRow=(lesson,index)=>`<li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`;
+  const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?lessonRow(lesson,index):'').join('')}</ol>`;
+  const physicsModules=()=>physicsYearCycles.map(({number,title,ids})=>`
+    <section aria-labelledby="physics-cycle-${number}"><h3 id="physics-cycle-${number}">Cycle ${number} · ${e(title)}</h3>
+      <ol class="lesson-list" start="${(number-1)*6+1}">${ids.map(id=>{
+        const i=lessons.findIndex(lesson=>lesson.id===id);
+        return i<0?'':lessonRow(lessons[i],i);
+      }).join('')}</ol>
+      <p><button class="title-action" type="button" onclick="openPhysicsYearExam(${number})">Évaluation du cycle ${number} · ${e(title)}</button></p></section>`).join('')+`
+      <section class="card"><h3>Épreuve annuelle de physique</h3><p><button type="button" class="title-action" onclick="openPhysicsYearExam('annee1')">Ouvrir l’épreuve finale de physique</button></p>
+      <p><a href="docs/Academia_Universalis_Physique_Annee1.pdf" target="_blank" rel="noopener">Programme de référence (PDF)</a></p></section>
+      <details class="card"><summary>Lectures complémentaires déjà disponibles</summary>${lessonRows(l=>!physicsIds.includes(l.id))}</details>`;
   const literatureModules=()=>`
     <section aria-labelledby="literature-cycle-one"><h3 id="literature-cycle-one">Cycle I · L’art de lire</h3>${lessonRows((_,i)=>i<6)}
       <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(1)">Évaluation du cycle I · L’art de lire</button></p></section>
@@ -103,10 +115,10 @@ function showCourse(course) {
         <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-semester-two-assessment')">Semestre II · Deux politiques impériales</button></p>
         <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-annual-assessment')">Dossier annuel · Comparaison et défense orale</button></p>
       </details>`:''}
-    ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Découverte et fondements : huit leçons disponibles ci-dessous, accessibles dans tout ordre. Les rappels sont facultatifs.</p><p>Approfondissement et spécialisation : futurs modules de mécanique, thermodynamique, ondes, optique, électromagnétisme, relativité et physique quantique. Ces modules ne sont pas encore disponibles dans ce parcours.</p></details>':''}
+    ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Les six cycles sont accessibles dans l’ordre ou séparément. Les rappels sont facultatifs. Les laboratoires virtuels ne demandent ni montage sur secteur ni manipulation de source radioactive.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
-    ${key==='litterature'?literatureModules():lessonRows()}
+    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
@@ -717,6 +729,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   let sequence = lessons.map(item=>[course,item.id]);
   if (['histoire','antiquite'].includes(key)) {
     sequence = historyProgrammeCycles().flatMap(([,entries])=>entries);
+  } else if(key==='physique'){
+    const ordered=physicsYearCycles.flatMap(c=>c.ids);
+    sequence=[...ordered,...lessons.filter(item=>!ordered.includes(item.id)).map(item=>item.id)].map(id=>[course,id]);
   } else if (fromEngineeringYearOne) {
     sequence = curriculumYearReferences(curricula.mecatronique.years[0])
       .filter(reference=>reference.startsWith('robotique:'))
@@ -1332,7 +1347,7 @@ function physicsModel(id,p,t){
  return t+0.5*p*t*t;
 }
 function bindPhysicsLab(v,lesson){
- const s=physicsLabSpecs[lesson.id];if(!s)return;
+ const s=physicsLabSpecs[lesson.id];if(!s){if(lesson.physicsAnnualLab)bindAnnualPhysicsLab(v,lesson);return;}
  const root=document.createElement('section');root.className='card';root.innerHTML='<h3 class="au-activity-heading au-lab-heading" id="lesson-physics-lab" tabindex="-1">Laboratoire virtuel</h3><p></p><p></p><label>'+s[0]+' <input type="range" min="'+s[1]+'" max="'+s[2]+'" step="'+s[3]+'" value="'+s[4]+'"></label><p data-param></p><label>Votre prédiction numérique à t = 3 s (ou résultat indépendant du temps) <input type="number" step="any"></label><button type="button">Comparer au modèle</button><p role="status"></p><figure><svg viewBox="0 0 320 180" width="100%" role="img"></svg><figcaption></figcaption></figure><p>Modèle idéal, données calculées et non mesures expérimentales.</p>';
  root.querySelectorAll('p')[0].textContent=s[6];root.querySelectorAll('p')[1].textContent=s[7];
  const range=root.querySelector('input[type=range]'), guess=root.querySelector('input[type=number]'), status=root.querySelector('[role=status]'), svg=root.querySelector('svg');
@@ -1360,6 +1375,65 @@ function bindPhysicsLab(v,lesson){
  journal.querySelectorAll('textarea').forEach(input=>{const key='physique:'+lesson.id+':laboratoire-'+input.dataset.physicsNote;input.value=S.notes[key]||'';installSavedAnswer(input,key);});
  }
  v.querySelector('#lesson-labs')?.append(root);
+}
+
+function bindAnnualPhysicsLab(view,lesson){
+ const lab=lesson.physicsAnnualLab;
+ const target=view.querySelector('#lesson-labs');
+ if(!target)return;
+ const root=document.createElement('section');
+ root.className='card';root.dataset.physicsAnnualLab=lesson.id;
+ root.innerHTML=`<h3 class="au-activity-heading au-lab-heading" id="lesson-physics-lab" tabindex="-1">Laboratoire virtuel</h3>
+  <p>Choisissez une valeur, écrivez votre prédiction et comparez-la au calcul. Il s’agit d’un modèle, non d’une mesure.</p>
+  <label>${e(lab.variable)} (${e(lab.xUnit)}) <input type="range" min="${lab.low}" max="${lab.high}" step="${lab.step}" value="${lab.start}"></label>
+  <p data-physics-param></p>
+  <label>${e(lab.result)} : ma prédiction (${e(lab.unit)}) <input type="number" step="any"></label>
+  <button type="button" data-physics-compare>Comparer au modèle</button><p role="status" data-physics-result></p>
+  <details data-physics-curve><summary>Courbe et tableau des résultats calculés</summary>
+   <figure><svg viewBox="0 0 320 144" width="100%" role="img"></svg><figcaption></figcaption></figure>
+   <div class="lesson-table" tabindex="0" role="region" aria-label="Valeurs du modèle"><table><thead><tr><th scope="col">${e(lab.variable)} (${e(lab.xUnit)})</th><th scope="col">${e(lab.result)} (${e(lab.unit)})</th></tr></thead><tbody></tbody></table></div>
+  </details>
+  <details><summary>Carnet expérimental</summary><label>Hypothèse, paramètre et unité <textarea rows="3" maxlength="12000" data-physics-note="hypothese"></textarea></label>
+  <label>Écart et limite du modèle <textarea rows="4" maxlength="12000" data-physics-note="interpretation"></textarea></label></details>`;
+ const range=root.querySelector('input[type=range]');
+ const guess=root.querySelector('input[type=number]');
+ const status=root.querySelector('[data-physics-result]');
+ const curve=root.querySelector('[data-physics-curve]');
+ const svg=root.querySelector('svg');
+ const xs=lab.discrete?Array.from({length:lab.high-lab.low+1},(_,i)=>lab.low+i):
+   Array.from({length:31},(_,i)=>lab.low+(lab.high-lab.low)*i/30);
+ const ys=xs.map(lab.model);
+ const lo=Math.min(0,...ys),hi=Math.max(0,...ys),span=hi-lo||1;
+ const points=xs.map((x,i)=>[34+(x-lab.low)*264/(lab.high-lab.low),113-(ys[i]-lo)*93/span]);
+ const segments=lab.jumpAfter===undefined?[points]:
+   [points.filter((_,i)=>xs[i]<=lab.jumpAfter),points.filter((_,i)=>xs[i]>lab.jumpAfter)];
+ svg.setAttribute('aria-label',lab.result+' selon '+lab.variable+'. Valeurs détaillées dans le tableau.');
+ svg.innerHTML='<path d="M34 14V113H302" fill="none" stroke="currentColor"/>'+
+   (lab.discrete?points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="currentColor"/>').join(''):
+    segments.map(segment=>'<polyline fill="none" stroke="currentColor" stroke-width="2" points="'+segment.map(p=>p.join(',')).join(' ')+'"/>').join(''))+
+   '<text x="34" y="130" font-size="10" fill="currentColor">'+e(lab.low)+'</text><text x="275" y="130" font-size="10" fill="currentColor">'+e(lab.high)+'</text>';
+ root.querySelector('figcaption').textContent='Modèle calculé : '+lab.result+' ('+lab.unit+') selon '+lab.variable+' ('+lab.xUnit+'). Pas de mesures expérimentales.';
+ const rows=lab.discrete?xs:xs.filter((_,i)=>i%5===0);
+ root.querySelector('tbody').innerHTML=rows.map(x=>'<tr><td>'+e(auPhysicsNumber(x))+'</td><td>'+e(auPhysicsNumber(lab.model(x)))+'</td></tr>').join('');
+ const update=()=>{
+   const p=Number(range.value);
+   root.querySelector('[data-physics-param]').textContent=lab.variable+' : '+auPhysicsNumber(p)+' '+lab.xUnit;
+   range.setAttribute('aria-valuetext',auPhysicsNumber(p)+' '+lab.xUnit);
+   status.textContent='';
+   if(curve.open)curve.open=false;
+ };
+ range.addEventListener('input',update);update();
+ root.querySelector('[data-physics-compare]').onclick=()=>{
+   if(!guess.value.trim()||!Number.isFinite(Number(guess.value))){status.textContent='Saisis une prédiction numérique dans l’unité indiquée.';return;}
+   const actual=lab.model(Number(range.value));
+   status.textContent=lab.result+' : '+auPhysicsNumber(actual)+' '+lab.unit+
+     '. Écart prédiction − modèle : '+auPhysicsNumber(Number(guess.value)-actual)+' '+lab.unit+'.';
+ };
+ root.querySelectorAll('textarea').forEach(input=>{
+   const key='physique:'+lesson.id+':laboratoire-'+input.dataset.physicsNote;
+   input.value=S.notes[key]||'';installSavedAnswer(input,key);
+ });
+ target.append(root);
 }
 
 const philosophyWorkshopItems={

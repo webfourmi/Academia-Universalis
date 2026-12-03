@@ -25,7 +25,7 @@ function lessonForNote(key) {
     return locateLesson(courseKey,lessonId);
   }
   if (!rest.length && (kind === undefined || kind === 'seminaire' || kind === 'seminaire-approfondi' || kind==='recherche' ||
-      (courseKey==='histoire' && kind==='entrainement' && historyCycleTwoIds.includes(lessonId)))) {
+      (courseKey==='histoire' && kind==='entrainement' && historyCycleTwoIds.includes(lessonId)) || (courseKey==='physique'&&['laboratoire-hypothese','laboratoire-interpretation'].includes(kind)))) {
     return locateLesson(courseKey,lessonId);
   }
 }
@@ -86,6 +86,11 @@ function openNotebookLesson(key) {
   showLesson(target.course,target.index,{fromNote:key});
   if (historyDirectedWork(target.course,target.lesson) && /:td:0(?::revision)?$/.test(key)) jumpToStudySection('lesson-history-td');
   else if (target.course.key==='histoire' && key.endsWith(':entrainement')) jumpToStudySection('history-city-practice');
+  else if (target.course.key==='physique' && /:laboratoire-(hypothese|interpretation)$/.test(key)){
+    jumpToStudySection('lesson-physics-lab');
+    const note=[...v.querySelectorAll('[data-physics-note]')].find(input=>key.endsWith(':laboratoire-'+input.dataset.physicsNote));
+    note?.closest('details')?.setAttribute('open','');
+  }
   else if (key.endsWith(':recherche')) jumpToStudySection('lesson-research');
   else if(key===target.course.key+':'+target.lesson.id)jumpToStudySection('history-notes');
 }
