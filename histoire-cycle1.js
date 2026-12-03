@@ -104,8 +104,28 @@ const historyCycleOneWork = {
   }
 };
 
+const historyCycleTwoWork = {
+  uruk: {
+    title: 'Une tablette peut-elle expliquer le fonctionnement d’une ville ?', minutes: 35,
+    corpusLabel: 'A : notice muséale résumée dans le cours, source [3]. B : scénario fictif, sans attribution à une fouille réelle.',
+    documents: [
+      ['A · Tablette administrative', 'Metropolitan Museum, inventaire 1988.433.3, argile, vers 3100–2900 av. J.-C., provenance probable Uruk. La notice identifie du malt et de l’orge concassée et propose une distribution institutionnelle de céréales. Voir la source [3] du cours.'],
+      ['B · Prospection fictive', 'Trois secteurs livrent des bols de forme semblable. Des scellés et des tablettes sont retrouvés dans le secteur X uniquement. Les secteurs Y et Z ont été moins fouillés. Les bâtiments représentés sur le plan appartiennent à deux phases dont les limites restent incertaines.']
+    ],
+    task: 'Identifiez A et situez-le dans le temps. Séparez les observations, les attributions et les interprétations. Proposez deux modèles de circulation des denrées compatibles avec B et deux observations susceptibles de les départager. Concluez sur les limites du corpus.',
+    rubric: [['Identification et provenance',4],['Contextualisation chronologique',4],['Distinction entre données et interprétations',6],['Modèles et preuves complémentaires',6]],
+    correction: [
+      'A est un compte administratif sur argile, attribué probablement à Uruk et daté approximativement de 3100–2900 av. J.-C. Cette date ne fixe pas celle de l’invention de l’écriture.',
+      'Les catégories de denrées identifiées renseignent une opération comptable. La provenance probable et la distribution par une institution sont des interprétations à distinguer du matériau et des catégories lues. Aucun total de livraisons pour la ville entière ne peut être calculé.',
+      'B est compatible avec une redistribution centralisée ou avec plusieurs réseaux adoptant des formes communes. Comparer les contextes contemporains de stockage et de scellés, puis les lieux de fabrication et les analyses de pâte. La différence de surface fouillée et les phases multiples limitent la comparaison. Une absence de tablette ne prouve pas une absence d’administration.'
+    ],
+    errors: 'Confondre provenance probable et certaine, dater l’invention de l’écriture avec A, traiter un plan multiphasé comme synchrone ou assimiler absence de découverte et absence historique.',
+    revised: 'Reprenez Écrire pour compter et Comparer à bonne échelle. Dans B, supposez que Y livre des scellés de même type que X, mais dans une phase plus récente. Réévaluez les deux modèles et proposez un contrôle chronologique.'
+  }
+};
+
 function historyDirectedWork(course, lesson) {
-  return course.key === 'histoire' ? historyCycleOneWork[lesson.id] : undefined;
+  return course.key === 'histoire' ? (historyCycleOneWork[lesson.id] || historyCycleTwoWork[lesson.id]) : undefined;
 }
 
 function historyWorkMarkup(work, key) {
