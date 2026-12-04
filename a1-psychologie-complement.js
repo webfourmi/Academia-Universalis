@@ -251,6 +251,11 @@ const a1PsychologieExams=[
  a1PsychologieExam
 ];
 
+/* Déclarer le sens du contraste avant de comparer au seuil. Les sections existantes gardent leurs indices. */
+a1PsychIndex('incertitude-psy').sections.push(['Décider avec une marge de tolérance','Deux interfaces A et B sont comparées sur le temps moyen de la même tâche. B − A est positif si B ralentit la tâche. L’équipe accepte au maximum +0,5 s de ralentissement. Données fictives : une première étude estime l’écart à +1,0 s et fournit un intervalle [0,2 ; 1,8] s, au niveau indiqué de 95 %. L’intervalle franchit la marge de +0,5 s : l’étude ne permet ni d’établir que la marge est respectée ni d’établir qu’elle est dépassée. Dans un autre scénario, un intervalle [0,7 ; 1,3] s est entièrement au-dessus de la marge : il soutient un dépassement, sous les hypothèses du plan et de l’intervalle. Ce n’est pas un seuil clinique, ni le temps de chaque personne.']);
+a1PsychIndex('developpement-psy').sources.push(a1PsychSource('The ManyBabies Consortium','Quantifying Sources of Variability in Infancy Research Using the Infant-Directed-Speech Preference','2020','https://doi.org/10.1177/2515245919900809','Article primaire · Méthodes, échantillon final : 2 329 bébés monolingues issus de 67 laboratoires.'));
+a1PsychIndex('memoire').sources.push(a1PsychSource('Henry L. Roediger III et Jeffrey D. Karpicke','Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention','2006','https://doi.org/10.1111/j.1467-9280.2006.01693.x','Article primaire · Résumé consultable : essais sur textes et tests à 5 minutes, 2 jours ou une semaine. Ne pas attribuer à l’étude les valeurs fictives du cours.'));
+
 /* Réception complémentaire : les sujets V0.64.0 ne réaffectent aucune ancienne copie. */
 const psychologyS2Original=a1PsychologieExams.find(exam=>exam.id==='psychologie-s2-examen');
 psychologyS2Original.title+=' · Sujet précédent et copies conservées';
