@@ -144,13 +144,13 @@ const historyAnnualExam = {
   corpusLabel:'Trois dossiers authentiques résumés à partir des cours. Les résumés et les fiches intégrées suffisent. Les éditions externes sont facultatives.',
   documents:[
     ['A · Uruk, tablette d’argile, Met 1988.433.3','La notice attribue probablement la tablette à Uruk, vers 3100–2900 av. n. è. Elle identifie des denrées céréalières et propose une opération de distribution institutionnelle. Dossier Uruk, cycle II.'],
-    ['B · Persépolis, PF 1321 et PF 1322','PF 1321 enregistre 6 QA de farine pour quatre messagers, avec une autorisation mentionnée et une destination. PF 1322 enregistre 2 QA par personne pour deux voyageurs. Dossier Perse, cycle III.'],
+    ['B · Persépolis, PF 1321 et PF 1322','PF 1321 enregistre 6 QA de farine et indique 1,5 QA pour chacun des quatre messagers, avec une autorisation mentionnée et une destination. PF 1322 enregistre 2 QA par personne pour deux voyageurs. Dossier Perse, cycle III.'],
     ['C · Tonga, niveau ancien de Nukuleka','Dans l’étude de Burley et Dickinson, quelques tessons ont des constituants étrangers à Tonga. L’un est rapproché par pétrographie d’un tesson des Santa Cruz. L’étude U–Th est distincte et date des râpes de corail. Dossier Océanie, cycle V.']
   ],
   task:'20 min : formulez une question et un indicateur partagé. 55 min : annotez les trois pièces (producteur, contexte, date, observation, interprétation, limite). 95 min : rédigez un dossier de 900 à 1 200 mots avec un contre-exemple et un test. 35 min : préparez une défense de 5 à 7 minutes et deux réponses aux objections. 35 min : présentez votre défense à voix haute, puis consignez votre plan, une objection et votre réponse dans la copie.',
   rubric:[['Critique des trois preuves et traçabilité',8],['Comparaison et contre-exemple',6],['Défense orale, objection et révision',4],['Clarté du dossier',2]],
   correction:[
-    'A est une trace de compte attribuée avec réserve. B permet un calcul de 1,5 QA dans le premier cas et donne un contre-exemple à une ration de 1,5 QA universelle. C documente une comparaison de matériaux et une provenance possible avec une limite de trajet.',
+    'A est une trace de compte attribuée avec réserve. B distingue une moyenne (6 ÷ 4 = 1,5 QA) des parts égales effectivement indiquées dans PF 1321. PF 1322 fournit un contre-exemple à une ration universelle de 1,5 QA. C documente une comparaison de matériaux et une provenance possible avec une limite de trajet.',
     'Un indicateur recevable porte sur la traçabilité d’un transfert, en précisant que la provenance de C et le compte de B décrivent des phénomènes différents. Le changement de lieu, la distribution et l’étendue d’une institution ne se déduisent pas d’une seule trace.',
     'À l’oral, citer trois preuves et expliciter une limite propre à chaque preuve. Répondre à une objection sur la portée du rapprochement en indiquant un résultat susceptible de changer la conclusion.',
     'Le dossier donne les références précises, distingue les échelles et identifie le statut de chaque conclusion. Les hypothèses restent falsifiables.'

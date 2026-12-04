@@ -105,10 +105,10 @@ registerA1Inquiry({philosophie:{
  'Donne ta prévision et la condition sur laquelle elle repose, puis tente de justifier cette condition.',
  'Une lampe s’est allumée après le même geste toute la semaine. Demain le bâtiment ferme et l’alimentation peut être coupée. Examine l’argument « Cette prévision a marché souvent, donc elle marchera encore ». Précise si cette dernière raison utilise déjà ce qu’elle cherche à prouver.',
  'Les cas observés autorisent un constat ; la prévision ajoute une stabilité du mécanisme et des conditions. Appuyer cette stabilité par le succès ancien des prévisions réemploie le passage du passé au futur. L’Enquête, section IV, n’interdit pas toute pratique : elle distingue l’attente utile d’une démonstration nécessaire.',
- 'Un formulaire a toujours correctement trié les inscriptions d’une ville ; l’association le déploie dans une ville où les adresses suivent une autre convention. Comment éprouver la prévision ?',
- 'Identifier ce qui a changé et prévoir un test sur de nouvelles adresses documentées. Le nombre de succès passés sous une seule convention ne garantit pas la généralisation à une autre. Conserver une conclusion bornée si le contrôle confirme seulement certains formats.',
- 'Pourquoi répéter une observation ne transforme-t-il pas une prévision en démonstration ?',
- 'Même si les prémisses décrivent correctement tous les cas observés, un prochain cas différent reste concevable. La généralisation requiert une hypothèse non contenue dans le constat.'
+ 'Une classe lit dix lettres du même artisan dans un fonds fictif : elles portent toutes la même signature. L’archiviste déclare qu’une onzième lettre non consultée porte sûrement cette signature et assure que sa méthode est fiable parce qu’elle lui a réussi lors de précédents classements. Sépare ce qui est connu, ce qui ne l’est pas et ce qui rend ou non sa justification convaincante. Propose un contrôle.',
+ 'Le relevé des dix signatures ne décrit pas la onzième. La prévision suppose notamment que le fonds n’a pas mélangé les correspondants et que la pratique de signature est stable. Pour fonder cette stabilité par les anciens succès de la méthode, on prévoit déjà sa fiabilité future à partir du passé : le problème philosophique reste. Consulter la lettre, vérifier la provenance et tester d’autres pièces permet de réduire l’incertitude locale ; ne confonds pas ce progrès pratique avec une démonstration générale.',
+ 'Une personne répond à Hume : « Les prévisions basées sur le passé ont réussi jusqu’ici, donc c’est prouvé qu’elles réussiront demain. » Quelle étape emprunte-t-elle à la règle qu’elle cherche à prouver ?',
+ 'Le passage de « jusqu’ici » à « demain » présuppose déjà que la réussite passée est un guide pour la réussite future. Le constat peut être exact et la prévision raisonnable, mais ce raisonnement ne démontre pas la règle sans s’en servir.'
 ],
 'connaissance-scientifique-limites':[
  'Quand deux modèles expliquent tous les faits déjà observés, quel type d’essai apprend quelque chose de plus ?',
@@ -275,8 +275,8 @@ registerA1Inquiry({philosophie:{
  'Propose ta règle et précise quelle information sur toi pourrait te donner envie de la changer.',
  'Deux projets assurent les mêmes libertés et les mêmes chances dans un modèle fictif : A attribue 2 et 10, B attribue 4 et 7. Un troisième projet C augmente les deux nombres mais retire un droit politique à un groupe. Sépare les deux niveaux de comparaison.',
  'Sous les hypothèses, B avantage davantage les moins avantagés que A, malgré un total plus faible. C ne passe pas la condition préalable des libertés de base égales. Chez Rawls, le voile cache les positions particulières, pas tous les faits généraux ; les indices ne suffisent pas à modéliser les réalités institutionnelles.',
- 'Une ville trouve un mode de financement plus rentable si elle réserve le droit de recours aux habitants aisés. Une autre solution coûte plus mais donne le recours à tous. Par quoi commencer l’arbitrage ?',
- 'Examiner d’abord la nature et l’importance de la protection commune ; ne pas échanger un droit politique de base contre un total plus grand. Entre options qui le préservent, comparer opportunités et effets sur ceux qui ont le moins de ressources. Indiquer pourquoi le recours en jeu relève ou non de cette priorité.',
+ 'Un réseau de bibliothèques fictif doit choisir entre deux plans garantissant les mêmes libertés et les mêmes chances d’accès aux postes. Selon un indicateur fictif de ressources municipales par tranche de population, le plan A donne 3 unités à la tranche la moins dotée et 12 à l’autre ; B donne 5 et 8. La directrice préfère A parce qu’il totalise 15 unités. Quel plan défendrais-tu dans le cadre du cours et que voudrais-tu vérifier sur l’indicateur ?',
+ 'Sous les hypothèses, B améliore l’indice de la tranche la moins dotée (5 plutôt que 3), même si le total est plus bas (13 au lieu de 15). Un avantage agrégé ne remplace pas l’examen de la tranche qui dispose du moins. En situation réelle, vérifier par exemple si les unités mesurent des ressources utilisables ou la seule dépense annoncée, et confirmer les conditions de libertés et de chances ; cet exemple ne transforme pas le principe en classement de toutes les politiques municipales.',
  'Le voile d’ignorance interdit-il de savoir que des inégalités existent ?',
  'Non. On peut connaître des faits généraux ; c’est sa propre position et ses avantages particuliers qui sont masqués pour éviter un choix biaisé.'
 ],
@@ -285,8 +285,8 @@ registerA1Inquiry({philosophie:{
  'Distingue ce qu’une règle écrite permet de ce que ton cas demanderait d’observer.',
  'Deux candidats peuvent se présenter au même poste. L’un dispose de temps et d’un réseau ; l’autre reçoit des tâches invisibles qui prennent ce temps, sans possibilité de les refuser. Compare leurs choix possibles et les interventions institutionnelles.',
  'La permission formelle ne mesure pas toutes les options effectives. La notion de situation chez Beauvoir permet d’examiner l’exercice incarné de la liberté et les assignations historiques, sans traiter la personne comme incapable d’action. Les ressources renseignent l’étendue des possibles, pas ce que chacun choisira.',
- 'Une salariée apprécie l’accueil des nouveaux mais refuse que cette tâche lui revienne sans rotation, alors qu’elle ne compte pas dans l’évaluation. Son refus est-il contradictoire ?',
- 'Aimer la tâche ne légitime pas une répartition imposée. Distinguer intérêt pour l’activité, condition de refus, temps disponible et reconnaissance. Une rotation dotée de temps peut ouvrir des possibilités à d’autres. L’analyse ne prédit pas quel choix elle prendra dans ces nouvelles conditions.',
+ 'Un conservatoire fictif ouvre à toutes et tous le choix entre direction de groupe et accompagnement. Les invitations personnelles à essayer la direction ne partent qu’à un groupe ; l’autre peut déposer sa candidature, mais se voit régulièrement confier l’accompagnement sans avoir été consulté. Le registre dit que ces personnes choisissent librement l’accompagnement. Quelle part du constat soutiendrais-tu et quelle autre pièce changerait ta lecture ?',
+ 'Le registre peut constater une répartition, pas la préférence libre de tout le monde. L’ouverture formelle existe, mais les encouragements et l’attribution des rôles façonnent les options effectives. Vérifier qui a effectivement pu tester la direction, qui pouvait décliner l’accompagnement et ce qu’indiquent des entretiens volontaires distincts. Un témoignage attestant une préférence n’annulerait pas automatiquement l’asymétrie pour tout le groupe.',
  'Pourquoi deux choix semblables n’attestent-ils pas des libertés identiques ?',
  'Le même résultat peut suivre un choix entre plusieurs alternatives ou une situation sans solution réaliste de remplacement. Il faut examiner les conditions et les options.'
 ],
@@ -420,6 +420,7 @@ registerA1CharterInstaller(()=>{
   lesson.prerequisite='Repère facultatif : '+prerequisite+' Le cours et son dossier donnent les éléments nécessaires à l’évaluation ; aucun achat ni lecture externe obligatoire.';
   lesson.learningSummary=summary;
   lesson.assessmentGuide={...guide,quiz};
+  if(['platon-connaissance','hume-induction','rawls-equite','beauvoir-liberte-situation'].includes(lesson.id))lesson.revision=(lesson.revision||1)+1;
   // La leçon complémentaire n'avait ni bilan ni guide de séminaire propre.
   if(lesson.id==='nietzsche'){
    lesson.overview='L’histoire d’une règle suffit-elle à décider si elle vaut encore ?';
