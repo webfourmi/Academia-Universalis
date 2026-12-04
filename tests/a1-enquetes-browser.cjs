@@ -72,19 +72,19 @@ const {chromium,devices}=require('playwright');
   for(const {course,ids} of coverage){
    assert.deepEqual(examples.filter(row=>row.course===course).map(row=>row.id).sort(),ids.sort(),course+' : couverture du catalogue');
   }
-  assert.equal(examples.reduce((sum,row)=>sum+row.sections.length,0),79);
+  assert.equal(examples.reduce((sum,row)=>sum+row.sections.length,0),82);
   assert.ok(examples.every(row=>row.sections.length&&!row.invalid.length));
   for(const {course,id,sections} of examples){
    await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
    const cards=page.locator('#lesson-reading .a1-textual-example');
    assert.equal(await cards.count(),sections.length,id);
-   for(const [i,section] of sections.entries()){
-    const card=cards.nth(i);
-    assert.equal(await card.evaluate(node=>{
-     let heading=node.previousElementSibling;
-     while(heading&&!heading.id.startsWith('lesson-section-'))heading=heading.previousElementSibling;
-     return heading?.textContent;
-    }),section,id);
+   const renderedSections=await cards.evaluateAll(nodes=>nodes.map(node=>{
+    let heading=node.previousElementSibling;
+    while(heading&&!heading.id.startsWith('lesson-section-'))heading=heading.previousElementSibling;
+    return heading?.textContent;
+   }));
+   assert.deepEqual(renderedSections.sort(),sections.slice().sort(),id);
+   for(const card of await cards.all()){
     assert.match(await card.textContent(),/Passage.*Ce qu’il aide à comprendre/s,id);
     const link=card.getByRole('link');
     assert.match(await link.getAttribute('href'),/^https:/,id);

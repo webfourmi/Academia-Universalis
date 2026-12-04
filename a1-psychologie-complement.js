@@ -199,7 +199,32 @@ firstYearCourses[4].introduction='Deux semestres : comprendre les mécanismes ps
 
 const a1PsychIndex=id=>firstYearCourses[4].lessons.find(l=>l.id===id);
 a1PsychIndex('prereg-psy').diagram=['Protocole fictif horodaté avant lecture des résultats',['Ordre','Affectés','Paires complètes','Absence B'],[['AB','20','19','1'],['BA','20','16','4'],['Total','40','35','5']]];
-a1PsychIndex('detection-signal-psy').diagram=['Compte des réponses · démonstration fictive',['Consigne','Détections / 20 présents','Fausses alarmes / 20 absents'],[['Stricte','12 / 20','2 / 20'],['Tolérante','16 / 20','5 / 20']]];
+// V0.64.0 : les anciennes sections sont conservées à leurs indices.
+function a1PsychAddWorkedExample(id,title,body){
+ const l=a1PsychIndex(id), index=l.sections.length;
+ l.sections.push([title,body]);
+ l.plan.push([index,title]);
+}
+a1PsychIndex('mesures-psy').diagram=['Même tâche, deux interfaces · données fictives',['Interface','Clics, essais 1 et 2','Omissions, essais 1 et 2'],[['Raccourci','36 puis 35','4/20 puis 4/20'],['Menu','22 puis 21','4/20 puis 4/20']]];
+a1PsychAddWorkedExample('mesures-psy','Suivre un indice indépendant',
+ 'Exemple fictif, deux essais par interface et par personne. Même série équilibrée de signaux, même durée et même consigne ; le menu demande un geste plus long que le raccourci. Avec le raccourci, on compte 36 puis 35 clics ; avec le menu, 22 puis 21. Les nombres sont proches à l’intérieur de chaque interface, signe de répétabilité dans cet exemple. Une mesure séparée comptabilise toutefois 4 omissions sur 20 cibles dans chacun des quatre essais, soit 20 %. L’écart de clics coexiste donc avec la même proportion d’omissions. Il peut dépendre de l’interface et ne suffit pas à conclure à un écart d’attention. Pour tester cette explication, équilibrer l’ordre des interfaces et mesurer le temps du geste sur une tâche simple séparée. Le taux d’omission dépend lui aussi de conditions comme la visibilité : ce n’est pas une preuve parfaite. [1]');
+a1PsychIndex('detection-signal-psy').diagram=['Les quatre cases, par consigne · données fictives',['Consigne','Présent / oui','Présent / non','Absent / oui','Absent / non'],[['Stricte','12 détections','8 omissions','2 fausses alarmes','18 rejets corrects'],['Tolérante','16 détections','4 omissions','5 fausses alarmes','15 rejets corrects']]];
+a1PsychAddWorkedExample('detection-signal-psy','Retrouver les cases manquantes',
+ 'Exemple fictif : 20 sons portent un signal et 20 n’en portent pas sous chaque consigne. En consigne stricte, la ligne « signal présent » contient 12 oui et 20 − 12 = 8 non. La ligne « signal absent » contient 2 oui et 20 − 2 = 18 non. En consigne tolérante, les lignes appariées donnent 16 et 4, puis 5 et 15. Il y a quatre possibilités sous chaque consigne ; les erreurs ne constituent pas une seule case. Les taux de détection et fausses alarmes sont 12/20 = 60 % et 2/20 = 10 %, puis 16/20 = 80 % et 5/20 = 25 %. Compter plus de détections sans regarder les fausses alarmes ne mesure pas une meilleure discrimination. Pour les comparer, il faut d’autres essais contrôlés à plusieurs critères et traiter leur incertitude. [1]');
+a1PsychSources.contrast=a1PsychSource('Andrew Gelman et Hal Stern','The Difference Between “Significant” and “Not Significant” is not Itself Statistically Significant','2006','https://sites.stat.columbia.edu/gelman/surveys.course/GelmanStern2006.pdf','Introduction et exemple chiffré : la différence des seuils ne teste pas le contraste.');
+a1PsychIndex('replication-psy').sources.push(a1PsychSources.contrast);
+a1PsychAddWorkedExample('replication-psy','Lire la différence, puis demander sa précision',
+ 'Sur deux études fictives au même score sur 20 et au même niveau de confiance, les effets sont +3 points, intervalle [1 ; 5], puis +2 points, intervalle [−1 ; 5]. Les largeurs valent 5 − 1 = 4 points et 5 − (−1) = 6 points ; la seconde estimation est moins précise dans ce dossier. La différence descriptive des estimations est 3 − 2 = 1 point. Tester cette différence exige sa propre estimation d’incertitude selon le plan, par exemple en considérant la dépendance si les mêmes personnes sont mesurées deux fois. Soustraire les bornes ou comparer le statut « significatif » de chaque étude n’est pas ce test. [4]');
+const a1PsychNewRecall={
+ 'mesures-psy':['Une lecture de code-barres reste stable mais change lorsqu’on remplace le scanner, alors que le nombre de codes correctement reconnus reste le même. Quel usage du score n’est plus garanti ?','Comparer la performance des lecteurs à partir du compte brut n’est plus garanti : le score dépend peut-être du capteur. Répétabilité du compte et sens du score selon l’usage sont distincts.'],
+ 'prereg-psy':['Un rapport distingue deux analyses prévues d’avance, puis une troisième publiée pour expliquer une anomalie. La troisième doit-elle disparaître ?','Non : la garder en la qualifiant d’exploratoire. Elle peut guider un test sur de nouvelles données, mais ne reçoit pas le même statut que le test prévu.'],
+ 'replication-psy':['On retrouve le même résultat en corrigeant le code de l’équipe, sans mesurer de nouvelles personnes. Quel type de vérification vient d’être fait ?','Une réanalyse ou vérification du calcul sur les mêmes données, pas une réplication avec une nouvelle collecte. Si le nouveau code corrige une erreur, documenter sa modification.'],
+ 'detection-signal-psy':['Sur des lots où la proportion d’essais avec signal change, pourquoi éviter de diviser les fausses alarmes par tous les essais ?','Cela ferait varier la mesure avec la fréquence du signal, même si la tendance à signaler en son absence reste la même. Diviser par les occasions où le signal était absent.']
+};
+for(const [id,[prompt,answer]] of Object.entries(a1PsychNewRecall)){
+ const question=a1PsychIndex(id).revisionQuestions[0];
+ Object.assign(question,{prompt,answer});
+}
 a1PsychIndex('distributions-psy').diagram=['Deux distributions simulées',['Groupe','Scores rangés','Moyenne'],[['A','2 · 4 · 5 · 6 · 8','5'],['B','4 · 6 · 7 · 8 · 10','7']]];
 a1PsychIndex('methodes').sections.push(['Contrôler la portée de l’expérience','Exemple fictif, distinct du dossier du cours : deux séquences sont attribuées au hasard à 40 volontaires recrutés dans une seule filière, 20 par ordre. Il manque 1 paire en AB et 4 en BA. L’analyse retient 35 paires et fournit un écart de +2 points sur 20, intervalle illustratif de −1 à +5. L’affectation limite les confusions d’ordre, mais les pertes peuvent biaiser la comparaison ; la généralisation au-delà des volontaires reste à éprouver. Voir « Préenregistrer une expérience ».']);
 const a1PsychRecognition=firstYearCourses[4].lessons.find(l=>l.id==='mecanismes-memoire');
