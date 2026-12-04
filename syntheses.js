@@ -160,6 +160,7 @@ function historyCycleAssessmentForNote(key) {
 function showWrittenProjects() {
   rememberCampusRoute('projects');
   v.innerHTML = '<button onclick="showAssessments()">Retour aux évaluations</button><h2>Travaux de synthèse · Année 1</h2><p>Prépare les travaux à ton rythme, relis les leçons et compare ton brouillon avec le barème et le plan indicatif. Le Carnet conserve tes brouillons.</p>'+
+    excellenceTransferCards()+
     historyCycleAssessments().map(({key,work,anchor,cycle})=>`<article class="card"><details>
       <summary>${e(work.title)} · ${work.minutes} minutes</summary>
       <h3 id="${anchor}" tabindex="-1">${e(work.title)}</h3>
@@ -179,6 +180,7 @@ function showWrittenProjects() {
   });
   bindHistoryWork(v);
   bindSeminarGrades(v);
+  bindExcellenceTransfers(v);
 }
 
 function openLiteratureCycleExam(cycle) {
@@ -207,6 +209,11 @@ function openInfoExam(annual=false){
 }
 
 function noteTitle(key) {
+  const transfer=/^synthese:v064-transfert-([^:]+)(:tentative)?$/.exec(key);
+  if(transfer){
+    const row=excellenceTransfers.find(r=>r[0]===transfer[1]);
+    if(row)return row[1]+(transfer[2]?' · Première tentative':' · Brouillon');
+  }
   const match=/^synthese:(.+)-(note-initiale|note-revisee|revision)$/.exec(key);
   if(match){
     const annual=writtenProjects.find(project=>project.a1Graded&&project.id===match[1]);
