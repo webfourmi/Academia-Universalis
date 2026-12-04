@@ -3480,7 +3480,8 @@ function offlineCourseDocument(course) {
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
     const sectionText=sections=>sections.map(([title,body])=>`<h3>${text(title)}</h3><p>${text(body)}</p>`).join('');
     const chapter=lesson.physicsExplained;
-    const main=chapter?sectionText(lesson.sections.slice(chapter.start))+
+    const inquiry=chapter?physicsInquiryItem(lesson.id):null;
+    const main=chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3><p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+sectionText(lesson.sections.slice(chapter.start))+
       `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p>
       <h3>Problème inédit</h3><p>${text(physicsPracticeData(lesson,'transfer')[0])}</p>
       <p>Pour enregistrer une tentative, ouvrir le corrigé ou faire le rappel à J+7, utilise le cours dans le campus, même hors connexion.</p>

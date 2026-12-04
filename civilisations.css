@@ -665,3 +665,10 @@ html {
 
 [data-physics-practice] textarea{display:block;width:100%;margin-block:.35rem .7rem}
 [data-physics-practice]{scroll-margin-top:1rem}
+
+.au-physics-inquiry{margin-block:0 1rem}
+.au-physics-inquiry textarea{display:block;width:100%;margin-block:.35rem .7rem}
+.au-inquiry-result{border-inline-start:.2rem solid currentColor;padding-inline-start:.8rem;margin-block:1rem}
+.au-measure-inputs{display:flex;flex-wrap:wrap;gap:.75rem}
+.au-measure-inputs label{flex:1 1 11rem;min-inline-size:0}
+.au-measure-inputs input{display:block;width:100%}
