@@ -1,0 +1,283 @@
+# Charte d’Academia Universalis
+
+Édition consolidée du 4 décembre 2026 · Référence du dépôt.
+
+Charte fondatrice et cahier des charges · 26 novembre 2026
+Sapere aude — Ose savoir. Un monde, mille regards, une quête du savoir.
+Université personnelle indépendante, cosmopolite, sans diplôme officiel. Ambition : une formation
+exigeante, en français, fondée sur les ressources scientifiques et universitaires mondiales.
+Application PWA sans API payante, données locales et sauvegardes exportables.
+## 1. Charte fondatrice
+### 1. Rigueur — Chaque affirmation importante doit être reliée à une source sérieuse et vérifiée.
+Distinguer preuves, hypothèses et controverses.
+### 2. Excellence accessible — Expliquer sans appauvrir ; proposer des objectifs explicites et une
+progression adaptée.
+### 3. Liberté intellectuelle — Développer le raisonnement, la contradiction et la pensée autonome.
+### 4. Universalité — Étudier les traditions intellectuelles de tous les continents dans leur contexte.
+### 5. Dialogue des disciplines — Relier sciences, humanités, arts et technologies.
+### 6. Expérience — Faire observer, expérimenter, résoudre et créer.
+### 7. Apprentissage permanent — Permettre une formation à tout âge et à son rythme.
+### 8. Savoir sans frontières — Sélectionner les ressources pour leur qualité, non pour leur seule
+renommée. Respecter les langues, les droits et la diversité culturelle.
+
+## 2. Programme sur quatre ans
+Année 1 · Comprendre le monde
+Histoire des civilisations ; philosophie ; littérature ; physique ; psychologie ; économie ; logique ;
+chinois et civilisation chinoise.
+Année 2 · Comprendre l’humanité
+Anthropologie ; histoire médiévale ; neurosciences ; géopolitique ; histoire de l’art ; musicologie ;
+religions comparées ; archéologie.
+Année 3 · Comprendre l’avenir
+Intelligence artificielle ; robotique ; génétique et évolution ; médecine du futur ; astronomie ; finance ;
+écologie ; éthique.
+Année 4 · Créer et transmettre
+Écriture créative ; narratologie ; game design ; philosophie du bonheur ; esthétique et savoir-faire ;
+conception d’applications ; pédagogie ; mémoire de recherche.
+Méthodologie transversale
+Lire une publication, vérifier les sources, identifier les biais, argumenter, prendre des notes, utiliser
+l’IA avec discernement et mener une recherche.
+Rythmes
+3, 6 ou 10 heures par semaine sur 40 semaines (120, 240 ou 400 heures). Trois niveaux par leçon :
+essentiel (30–45 min), universitaire (1 h 30–2 h), recherche (3–5 h). Ajuster le volume au rythme
+choisi.
+
+## 3. Bibliothèque cosmopolite
+Institutions à prospecter : aucune affiliation officielle. Vérifier chaque cours avant de le
+recommander, son accès, sa licence et son niveau.
+Europe
+EPFL, ETH Zurich, Genève, Oxford, Cambridge, Collège de France, ENS, Sorbonne, Heidelberg,
+Delft, Leyde, Bologne, Padoue
+Asie
+Tsinghua, Pékin, Fudan, Tokyo, Kyoto, Waseda, KAIST, Seoul National University, NUS, NTU,
+National Taiwan University, IIT, IISc
+Amériques
+Harvard, MIT, Yale, Stanford, Princeton, McGill, Toronto, Montréal, UNAM, São Paulo, Buenos
+Aires
+Afrique
+Cape Town, Cheikh Anta Diop, Université du Caire
+Océanie
+ANU, Melbourne, Auckland, Otago
+Protocole documentaire
+Privilégier publications évaluées par les pairs, universités, organismes de recherche, musées
+scientifiques et sources primaires. Enregistrer auteur, titre, date, URL ou DOI, date de consultation,
+langue, accès, licence et affirmation soutenue. Croiser les sources indépendantes lorsque possible.
+Ne pas reproduire de cours protégés sans autorisation.
+
+## 4. Architecture pédagogique
+Chaque leçon : objectifs, prérequis, cours original en français, documents commentés, conférence
+ou lecture, activité active, quiz corrigé, séminaire, bibliographie et révision espacée. Les médias
+sont choisis pour leur utilité pédagogique et leur exactitude.
+Contrôle qualité avant publication
+### 1. Sources consultées et fiables
+### 2. Bibliographie vérifiable
+### 3. Exactitude des données
+### 4. Distinction faits et hypothèses
+### 5. Objectifs mesurables
+### 6. Progression cohérente
+### 7. Illustrations exactes et utiles
+### 8. Exercices corrigés
+### 9. Évaluation de compréhension
+### 10. Relecture critique (expert indépendant lorsque possible)
+Campus numérique
+Accueil, études, bibliothèque, Atlas des savoirs, carnet, planning, amphithéâtre, séminaires,
+laboratoire, atelier, musée, observatoire et cabinet de recherche. Les espaces spécialisés sont à
+développer progressivement.
+
+## 4 bis. Référentiel pédagogique des leçons
+Complément adopté le 27 novembre 2026. Applicable aux quatre années et à toutes les disciplines, en
+complément de la section 4.
+### 1. Introduction : Problématique, durée, niveau et prérequis.
+### 2. Objectifs : Compétences précises et mesurables.
+### 3. Cours théorique : Cours original en français, progressif et documenté ; documents commentés,
+conférence ou lecture.
+### 4. Supports visuels : Cartes, chronologies, schémas, tableaux ou illustrations exacts et utiles.
+### 5. Recherche scientifique : Publications originales pertinentes, méthodes, résultats, limites et
+incertitudes.
+### 6. Étude de cas : Analyse de données ou de documents authentiques.
+### 7. Activité pratique : Expérience, laboratoire, atelier ou analyse documentaire avec corrigé.
+### 8. Évaluation formative : Quiz et justification des réponses.
+### 9. Séminaire universitaire : Travail approfondi, corrigé indicatif et barème.
+### 10. Glossaire : Définitions rigoureuses des notions essentielles.
+### 11. Révision active : Cartes de mémorisation et rappels espacés.
+### 12. Bibliothèque scientifique : Bibliographie vérifiée et lectures complémentaires.
+### 13. Bilan éditorial : Contrôles effectués, limites et état de validation.
+Règles d’application
+Adapter les supports et les activités à la discipline et aux trois rythmes de la charte. Justifier les
+éléments non pertinents ou indisponibles. Vérifier les sources, les droits et les licences avant
+publication ; distinguer faits, hypothèses et controverses. Ne jamais présenter une relecture
+indépendante comme acquise sans preuve. Le contrôle qualité de la section 4 reste obligatoire.
+
+## 4 ter. Documents scientifiques authentiques et Atlas
+des savoirs
+Complément adopté le 27 novembre 2026. Applicable aux quatre années et à toutes les disciplines,
+en complément des sections 4 et 4 bis.
+### 1. Authenticité et distinction des supports
+Privilégier les documents scientifiques authentiques : photographies de spécimens, archives,
+fac-similés, cartes, données expérimentales, observations instrumentales et numérisations issues
+de collections identifiées. Les accompagner de schémas originaux et de commentaires
+pédagogiques lorsque cela facilite la compréhension.
+Identifier explicitement la nature de chaque support : document original, photographie, moulage,
+numérisation, reconstruction, schéma conceptuel ou illustration générée par IA. Une reconstruction
+ou une image générée ne constitue jamais une preuve scientifique. Signaler les parties restituées,
+les incertitudes et les limites de fidélité ; ne pas inventer d’échelle ou de mesure.
+### 2. Fiche documentaire et droits
+Pour chaque document, renseigner, selon sa nature : titre, auteur ou institution, date, provenance,
+identifiant de collection ou DOI, lien pérenne, date de consultation, licence et attribution, contexte
+scientifique, échelle si connue et limites. Vérifier l’identification, les droits de reproduction et de
+modification avant intégration. En cas de droits incertains, proposer un lien vers la source plutôt
+qu’une copie.
+### 3. Atlas scientifique interactif
+Développer progressivement un atlas transversal, relié aux leçons et à la bibliothèque. Chaque
+fiche peut réunir un document authentique, un schéma annoté, un commentaire scientifique, un
+exercice d’observation corrigé et, si disponible et librement réutilisable, un modèle 3D manipulable.
+Prévoir des recherches par discipline, période, région et type de document.
+### 4. Accessibilité et contrôle éditorial
+Prévoir des légendes lisibles, des descriptions textuelles et une alternative aux interactions 3D.
+Favoriser les ressources librement réutilisables et consultables hors connexion lorsque la licence le
+permet, sans achat, abonnement supplémentaire ni API payante. Justifier les documents
+indisponibles et signaler les liens externes nécessitant une connexion.
+Le contrôle éditorial vérifie la provenance, la fidélité des légendes, les droits et la pertinence
+pédagogique. Une validation scientifique indépendante ne peut être déclarée sans preuve. Les
+exigences de la section 4 bis demeurent applicables.
+
+## 4 quater. Structuration des cours, autonomie
+pédagogique et cohérence des évaluations
+Complément du 28 novembre 2026. Applicable aux quatre années et à toutes les disciplines, en
+complément des sections 4, 4 bis et 4 ter.
+### 1. Structure obligatoire
+Chaque leçon présente une introduction, une problématique, les prérequis, les objectifs mesurables
+et un plan numéroté, hiérarchisé et cliquable. Le cours magistral original en français suit ce plan,
+explique les notions, leurs relations et leurs applications, puis se termine par une synthèse des
+acquis essentiels.
+### 2. Autonomie pédagogique
+Le cours et ses documents intégrés transmettent toutes les connaissances et méthodes nécessaires
+aux évaluations obligatoires. Les articles externes enrichissent et approfondissent le cours ; ils ne
+remplacent pas les explications indispensables. Prévoir trois niveaux de lecture : socle essentiel,
+approfondissement universitaire et recherche, en cohérence avec les rythmes de la charte.
+### 3. Alignement des évaluations
+Relier chaque question de compréhension et chaque item de quiz à un objectif et à une section
+précise du cours. Les séminaires mobilisent des connaissances, méthodes et documents
+préalablement présentés ou fournis dans le dossier de travail. Ils peuvent exiger une argumentation
+originale, sans imposer de connaissances préalables non enseignées. Identifier séparément les
+activités facultatives de recherche.
+### 4. Corrections et navigation
+Fournir des corrections argumentées, des justifications pour les quiz et des critères de réussite pour
+les séminaires, avec renvois vers les sections pertinentes. Conserver un accès direct et
+contextualisé aux articles associés, ouverts dans un nouvel onglet afin de préserver la lecture du
+cours. Signaler les ressources nécessitant une connexion.
+### 5. Adaptation disciplinaire
+En histoire, articuler le récit et l’analyse autour de repères chronologiques, cartes, acteurs, sources
+primaires commentées et débats historiographiques lorsque pertinents. Dans les autres disciplines,
+adapter les exemples, démonstrations, expériences et études de cas sans réduire les exigences
+communes.
+### 6. Contrôle qualité obligatoire
+Avant publication, vérifier le plan, la progression, la couverture de chaque objectif et la
+correspondance entre cours et évaluations. Contrôler les corrections, les renvois, les liens et la
+navigation. Toute lacune bloquante doit être corrigée avant validation. Appliquer ce contrôle
+également aux leçons existantes lors de leur révision.
+
+## 4 quinquies. Comprendre, assimiler et réutiliser
+
+Adopté le 4 décembre 2026. Applicable aux notions essentielles de chaque leçon, toutes années et disciplines confondues.
+
+**Un cours n’est validé que s’il apprend à comprendre, à retenir et à réutiliser.**
+
+1. **Comprendre.** Partir d’un cas concret ou d’une question précise. Expliquer le raisonnement dans le cours, pas à pas, puis montrer un exemple résolu en justifiant la méthode. Les lectures externes servent à approfondir et ne remplacent jamais l’explication nécessaire.
+2. **Assimiler.** Avant de voir la correction, l’étudiant reformule ou retrouve la notion de mémoire. Quelques jours plus tard, une question différente vérifie ce qu’il sait encore expliquer ou reconstruire sans relire le cours.
+3. **Réutiliser.** Proposer une situation nouvelle, sans annoncer la méthode à employer. L’étudiant doit reconnaître quand la notion est utile, s’en servir, justifier sa démarche et en préciser les limites lorsque c’est pertinent. Changer les chiffres ou les noms d’un exemple ne suffit pas.
+4. **Corriger et vérifier.** Rendre le corrigé accessible après une tentative, sans le révéler par défaut. Expliquer les étapes, les erreurs fréquentes et le passage utile à reprendre. En relecture, repérer pour chaque notion essentielle l’explication, l’exemple guidé, le rappel différé et la tâche de transfert. La présence de ces éléments permet une validation éditoriale ; l’apprentissage réellement acquis ne peut être confirmé sans observer des productions d’étudiants.
+
+
+## 5. Feuille de route
+V0.1 : socle, 32 matières et 40 thèmes de première année. V0.2 : charte, atlas documentaire,
+méthode et grille qualité. V0.3 : premier cycle d’histoire. V0.4 : philosophie et littérature. V0.5 :
+sciences et psychologie. V0.6 : économie, logique, chinois. V0.7 : évaluations et révisions. V1.0 :
+première année complète. Puis années 2 à 4.
+Premier cycle d’histoire
+Chasseurs-cueilleurs ; Néolithique ; Mésopotamie ; Égypte ; Indus ; Chine ; Amériques ;
+comparaison des trajectoires. Séminaire : l’apparition des civilisations constitue-t-elle
+nécessairement un progrès ?
+Ressources vérifiées le 26 novembre 2026
+Suisse · EPFL · Catalogue des cours en ligne
+Consulter la ressource officielle
+Suisse · EPFL · Guide : ressources pour l’enseignement et l’apprentissage
+Consulter la ressource officielle
+États-Unis · Metropolitan Museum of Art · Uruk: The First City (2003)
+Consulter la ressource officielle
+États-Unis · Metropolitan Museum of Art · The Origins of Writing, Ira Spar (2004)
+Consulter la ressource officielle
+Limites et validation
+La V0.2 ne constitue pas un cursus complet. Les ressources ci-dessus ont été consultées ; les
+autres institutions sont des pistes. Aucun label d’excellence indépendant, aucune validation
+scientifique externe ni publication en ligne à ce stade.
+
+---
+
+# Complément du 29 novembre 2026 : gouvernance des outils et assurance qualité
+
+## 6. Principes d'utilisation des plugins
+Les outils assistent la recherche, la conception et le développement ; ils ne constituent ni une autorité scientifique ni une validation indépendante. Leur emploi est proportionné à la tâche. Vérifier leur disponibilité, leurs permissions, leurs quotas et leurs résultats. Aucun achat, abonnement supplémentaire, dépassement payant ou API payante. En cas de blocage, utiliser une alternative gratuite ou signaler la limite.
+
+## 7. Répartition des responsabilités
+- **Undermind** : recherche bibliographique multidisciplinaire, lecture des textes accessibles, comparaison des études et organisation des références.
+- **Life Science Literature** : recherche spécialisée en sciences du vivant et biomédecine, sous réserve de vérification de ses capacités et de son accès effectif.
+- **Figma** : maquettes, système de design, ergonomie mobile et accessibilité ; validation des changements importants avant intégration.
+- **Canva** : supports pédagogiques modifiables, dans les limites des crédits gratuits et des droits de réutilisation.
+- **Superpowers** : conception, planification, isolation des changements, tests, débogage méthodique, revue et vérification avant livraison.
+- **Google Drive** : documents de travail, chartes, audits, bibliographies et archives, sous réserve de connexion et de permissions confirmées.
+- **GitHub** : référence du code et des contenus publiés, historique des versions et tests.
+- **ChatGPT** : coordination, rédaction originale, analyse critique et traçabilité des décisions.
+Scite et Firecrawl restent facultatifs, non présumés installés ; vérifier leur accès et leur gratuité avant usage. Aucun plugin n'est une dépendance obligatoire de la PWA étudiante.
+
+## 8. Protocole scientifique et éditorial
+1. Définir les objectifs, la question documentaire et le niveau du cours ; consulter la charte et les audits existants.
+2. Prospecter les sources primaires, publications évaluées par les pairs, synthèses et ressources universitaires internationales adaptées à la discipline. Utiliser Undermind pour les recherches approfondies lorsque pertinent.
+3. Vérifier les références auprès de la publication ou de l'institution d'origine : auteur, titre, date, DOI ou URL, accès, licence, date de consultation et affirmation soutenue. Distinguer texte intégral consulté, résumé consulté et référence non consultée.
+4. Examiner méthodes, limites, biais, incertitudes, corrections et rétractations lorsque pertinents. Croiser les preuves indépendantes ; ne pas assimiler nombre de citations et validité. Ne jamais inventer une référence ou une lecture.
+5. Rédiger en français un cours autonome et original ; conserver les exigences des sections 4 à 4 quinquies. Les ressources externes enrichissent le cours sans conditionner les évaluations obligatoires.
+6. Contrôler l'alignement objectifs, cours, activités et évaluations, ainsi que l'authenticité et les droits des médias. Documenter les limites et l'état réel de validation. Toute expertise indépendante doit être attestée.
+
+## 9. Gestion documentaire et confidentialité
+Google Drive accueille le patrimoine documentaire ; GitHub conserve la version de référence des contenus publiés et du code ; la PWA conserve la progression personnelle localement avec sauvegarde exportable. Ne pas transférer automatiquement de données personnelles, notes étudiantes, secrets ou données médicales vers les plugins ou un dépôt public. Respecter les permissions et ne pas modifier le partage sans autorisation.
+Arborescence proposée : 00 Gouvernance ; 01 Programmes universitaires ; 02 Bibliothèque scientifique ; 03 Cours (discipline et année) ; 04 Ressources pédagogiques ; 05 Audits ; 06 Design ; 07 Développement ; 08 Archives.
+Identifier chaque document par titre, date, version et statut. Archiver les versions remplacées ; ne pas écraser une version validée sans traçabilité. La charte Markdown du dépôt est la référence opérationnelle après validation ; le PDF diffusé doit lui correspondre. En cas de divergence, signaler le conflit avant modification.
+
+## 10. Développement et publication
+1. Définir le périmètre, les critères d'acceptation et les risques ; découper les refontes en phases.
+2. Travailler dans une branche isolée ; préserver les données existantes et prévoir les migrations nécessaires.
+3. Pour les évolutions visuelles importantes, préparer une maquette et contrôler lisibilité, accessibilité, cohérence et navigation mobile.
+4. Écrire les tests pertinents avant les modifications fonctionnelles lorsque possible ; rechercher la cause des bugs avant correction.
+5. Vérifier les contenus, liens, navigation, sauvegarde, progression, installation et fonctionnement hors connexion de la PWA, selon le périmètre. Contrôler les non-régressions et la mise à jour de version.
+6. Relire les changements, consigner les commandes exécutées, résultats et tests non réalisables. Ne jamais déclarer un test réussi sans preuve.
+7. Fusionner dans main uniquement avec autorisation applicable et contrôles bloquants réussis ; sinon conserver la branche et signaler les obstacles. Archiver le rapport de livraison et les décisions.
+
+## 11. Amélioration continue
+Les prérequis sont rappelés ou accompagnés d'une lecture ou conférence introductive pertinente, sans activité préparatoire artificielle. Les séminaires doivent pouvoir conserver séparément la note initiale et la note après correction et révision, avec historique dans la progression ; cette exigence reste à implémenter ou à vérifier dans l'application. Les activités proposées par les cours doivent alimenter les espaces correspondants du campus, sans duplication inutile. Ces dispositions complètent les exigences antérieures sans supprimer les activités actives du cours.
+Réexaminer périodiquement les cours selon les nouvelles preuves, les liens obsolètes, les retours étudiants et les audits. Une veille automatisée n'est déclarée active que si elle a effectivement été configurée. Toute nouvelle règle de gouvernance doit être datée et validée.
+
+## 12. Statut du document
+Proposition consolidée du 29 novembre 2026, soumise à validation du fondateur. Ce statut concerne le complément de gouvernance du 29 novembre. Il ne modifie pas le programme fondateur ni la feuille de route historique. Les connexions, quotas, dossiers Drive et espaces de recherche ne sont pas déclarés opérationnels sans vérification. Source : charte du 28 novembre 2026 fournie au projet et décisions exprimées dans les échanges du projet.
+
+---
+
+## Annexe A. Complément du 1er décembre : correction explicative et formative
+
+Adopté le 1er décembre 2026 par le fondateur. Complète les sections 4 et 4 bis de la charte du 29 novembre 2026, sans remplacer les dispositions antérieures.
+
+## Correction explicative et formative
+
+Toute correction doit permettre de comprendre, reproduire et transférer le raisonnement. La seule indication du résultat est insuffisante. Selon la nature de l’exercice, expliciter :
+
+1. La méthode et sa justification.
+2. Les étapes intermédiaires, formules, opérations et arguments.
+3. Le résultat et ses unités éventuelles.
+4. Son interprétation, sa portée et ses limites.
+5. Les erreurs fréquentes et les raisons pour lesquelles les réponses incorrectes le sont.
+6. La remédiation : notion ou passage du cours à reprendre.
+7. Les références pertinentes, vérifiées et documentées.
+
+En lettres et sciences humaines, reconnaître les interprétations alternatives rigoureusement argumentées. Adapter la profondeur à la complexité de l’exercice. Appliquer aux quatre années, aux quiz, exercices, ateliers, laboratoires, séminaires et révisions actives.
+
+## Contrôle qualité
+
+Toute nouvelle correction doit être relue selon ces critères avant publication. Auditer progressivement les corrections anciennes ; ne pas déclarer leur conformité sans contrôle. Préserver la lisibilité mobile et les étapes du raisonnement hors connexion.
