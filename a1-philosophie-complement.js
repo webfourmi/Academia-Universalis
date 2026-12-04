@@ -16,7 +16,7 @@ const phiA1Sources={
  hume:phiA1Ref('David Hume','Enquête sur l’entendement humain, section IV','1748','https://davidhume.org/texts/e/4','Texte primaire établi par l’édition numérique de Peter Millican et Amyas Merivale.'),
  popper:phiA1Ref('Stanford Encyclopedia of Philosophy','Karl Popper','s. d.','https://plato.stanford.edu/entries/popper/','Synthèse académique : mise à l’épreuve, réfutabilité et limites.'),
  aristote:phiA1Ref('Aristote ; trad. W. D. Ross','Éthique à Nicomaque','IVᵉ s. av. n. è.','https://classics.mit.edu/Aristotle/nicomachaen.html','Texte : livres I et II ; traduction historique.'),
- epicure:phiA1Ref('Épicure, transmis par Diogène Laërce','Lettre à Ménécée','IIIᵉ s. av. n. è.','https://www.attalus.org/old/diogenes10b.html','Texte primaire transmis indirectement : X, §122–135.'),
+ epicure:phiA1Ref('Épicure, transmis par Diogène Laërce','Lettre à Ménécée','IIIᵉ s. av. n. è.','https://www.attalus.org/old/diogenes10c.html','Texte primaire transmis indirectement : X, §122–135.'),
  epictete:phiA1Ref('Épictète, recueilli par Arrien ; trad. E. Carter','Manuel et Entretiens','IIᵉ s.','https://classics.mit.edu/Epictetus/epicench.html','Manuel, §§1 et 5 ; distinguer ce qui dépend de nous.'),
  laozi:phiA1Ref('Laozi ; trad. J. Legge','Dao de jing','datation débattue','https://ctext.org/dao-de-jing','Texte et traduction historique : chap. 37, 48, 57, 64.'),
  bouddha:phiA1Ref('Canon pāli ; trad. et édition SuttaCentral','Dhammacakkappavattana Sutta · SN 56.11','transmission ancienne','https://suttacentral.net/sn56.11','Texte des quatre vérités ; distinguer le texte et les interprétations.'),
