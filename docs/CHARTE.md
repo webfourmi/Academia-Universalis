@@ -239,6 +239,19 @@ Pour vérifier l’application de cette règle, repérer dans la leçon la quest
 
 Inspiration pédagogique : l’usage d’énigmes et le passage entre plusieurs représentations dans le [cours de Mathématiques et Logique de l’ULB, coordonné par Fabrizio Bucella](https://www.ulb.be/fr/programme/math-p1107). Le déroulé ci-dessus est celui d’Academia Universalis ; les ressources externes restent facultatives.
 
+
+### Exemples tirés des œuvres en littérature et en philosophie
+
+Dans chaque leçon de littérature et de philosophie, et pour chaque notion ou raisonnement essentiel, intégrer au cours **au moins un exemple guidé tiré d’une œuvre ou d’un texte de référence**. Un cas fictif peut aider à s’entraîner, mais ne remplace pas ce travail sur le texte. Une bibliographie, un nom d’auteur ou un lien seul ne constituent pas un exemple expliqué.
+
+- **Rendre le passage identifiable.** Donner l’auteur, l’autrice ou l’attribution connue, le titre de l’œuvre, et un repère précis : page de l’édition suivie, chapitre, vers, acte et scène, ou numérotation usuelle. Identifier la traduction ou signaler une traduction de travail. Citer brièvement les mots utiles quand la reproduction est autorisée ; sinon, résumer fidèlement le passage, indiquer qu’il s’agit d’une paraphrase et fournir un accès légitime. Ne jamais présenter une reformulation comme une citation.
+- **Faire le lien avec la notion.** Situer le passage, puis montrer pas à pas ce qu’un mot, une forme ou une étape de l’argument permet de comprendre. En littérature, distinguer la voix qui parle de l’auteur. En philosophie, distinguer la thèse, ses raisons et la portée de l’argument. Le commentaire doit rester compréhensible sans ouvrir le lien.
+- **Vérifier lors de la relecture.** Pour chaque notion essentielle, retrouver dans la leçon le passage, sa référence et l’explication qui les relie. Comparer les citations mot à mot à l’édition indiquée. Si plusieurs interprétations sont plausibles, expliquer ce que le texte permet de départager et ce qui reste ouvert.
+
+**Littérature, exemple guidé :** « La raison du plus fort est toujours la meilleure » ([Jean de La Fontaine, *Fables*, I, 10, « Le Loup et l’Agneau », éd. Bernardin-Béchet, 1874](https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_%28%C3%A9d._1874%29/Le_Loup_et_l%E2%80%99Agneau)). L’agneau montre qu’étant en aval, il ne peut troubler l’eau du loup. Le loup change d’accusation au lieu de répondre. Le récit invite donc à lire la maxime ironiquement : le loup a la force d’imposer sa version, pas le meilleur argument.
+
+**Philosophie, exemple guidé :** Hume demande si le fait qu’un pain nous ait nourris permet de conclure qu’un autre pain semblable nous nourrira aussi (paraphrase de [David Hume, *Enquête sur l’entendement humain*, § 4.16, texte anglais](https://davidhume.org/texts/e/full)). L’observation porte sur le pain déjà mangé ; la conclusion porte sur un autre pain. Pour passer de l’une à l’autre, on suppose que la ressemblance observée s’accompagne d’effets semblables. Ce pas illustre l’induction : le passé motive l’attente, mais n’en fait pas une certitude logique.
+
 ## 5. Feuille de route
 V0.1 : socle, 32 matières et 40 thèmes de première année. V0.2 : charte, atlas documentaire,
 méthode et grille qualité. V0.3 : premier cycle d’histoire. V0.4 : philosophie et littérature. V0.5 :
