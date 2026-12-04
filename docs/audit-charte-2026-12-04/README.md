@@ -15,3 +15,16 @@ Examiner d’abord les disciplines de l’année 1, puis les enseignements appli
 | Correction explicative, annexe A | Refaire des exercices représentatifs. Vérifier méthode, étapes, résultat et unités si utiles, interprétation, erreurs, renvoi et références. |
 
 Notation qualitative : **étayé** (périmètre et preuves nommés), **partiel** (lacune ou échantillon), **non satisfait** (contre-exemple), **non vérifié** (preuve absente), **sans objet** (justification nécessaire). Un champ présent ne garantit pas la qualité du texte. Sans copies ni examen indépendant, ne pas annoncer l’efficacité constatée ou la conformité intégrale. Chaque rapport relève les corrections prioritaires.
+
+## Bilans sur la V0.63.2
+
+**Conclusion : aucune conformité intégrale n’est attestée.** Des contre-exemples démontrent que la présence de quiz, d’une rubrique de révision ou d’un corrigé replié ne suffit pas. Le bilan ne mesure ni les apprentissages réels ni la qualité de chaque assertion publiée. Les rapports indiquent les données inventoriées, les échantillons, les tests effectivement rejoués et les limites.
+
+- **Année 1 :** [Histoire](histoire.md), [Mathématiques](maths.md), [Physique](physique.md), [Philosophie](philosophie.md), [Littérature](litterature.md), [Psychologie](psychologie.md), [Économie](economie.md), [Logique](logique.md), [Informatique](informatique.md), [Chinois](chinois.md), [Méthodologie](methodologie.md).
+- **Ingénierie :** [sept disciplines A1, Automatique A2 et Robotique A3](ingenierie.md).
+- **Année 2 :** [Histoire médiévale](medievale.md) et [sept autres matières](annee2.md).
+- **Année 3 :** [sept matières hors robotique](annee3.md).
+- **Année 4 :** [huit matières](annee4.md).
+- **Ensemble du campus :** [vérifications transversales et priorités](campus.md).
+
+**Ordre de reprise recommandé :** revoir d’abord les énoncés dont le cours révèle la réponse, écrire de véritables rappels différés et vérifier les renvois; ensuite construire une épreuve où l’étudiant reconnaît lui-même la notion à mobiliser. En parallèle, distinguer dans les années supérieures les leçons d’ouverture des programmes annuels. Ce lot ne modifie aucun cours.
