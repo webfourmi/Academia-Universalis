@@ -89,7 +89,7 @@ function showMath(space = 'accueil') {
   const foundations=lesson || space==='diagnostic';
   const names=Object.entries({'cycle-1':'Cycle I · Fondements',...mathSpaces});
   const title=lesson?.title || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
-  v.innerHTML = `<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
+  v.innerHTML = `<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
     <h2 tabindex="-1">${curriculumBadge("math",lesson?.id)}${title}</h2>
     <p data-math-progress role="status">${mathProgress()}</p>
     <nav class="lesson-jumps" aria-label="Espaces mathématiques">${names.map(([id,name])=>`<button type="button" data-math-space="${id}" ${id===space?'aria-current="page"':''}>${name}</button>`).join('')}</nav>
@@ -102,7 +102,8 @@ function showMath(space = 'accueil') {
   else if (space === 'laboratoire') showMathLab(content);
   else if (space === 'demonstration' || space === 'problemes') showMathExercises(content,space);
   else if (space === 'formulaire') showMathFormulas(content);
-  else content.innerHTML = '<p>Explore les sécantes, construis une preuve, résous un problème puis consigne ton raisonnement dans le carnet. Les activités couvrent la récurrence, le second degré, la dérivation et les probabilités binomiales.</p><p>Le cycle I est disponible. Les cycles II à VI sont en préparation.</p>';
+  else if(space==='accueil')showMathAnnualIndex(content);
+  else{showMath('accueil');return;}
   if (space==='accueil'||space==='cycle-1') {
     const link=document.createElement('button');
     link.type='button';

@@ -19,7 +19,7 @@ async function verifyEngineering(page) {
       &&lesson.glossary?.length&&lesson.assessmentGuide)
     .map(lesson=>[course.key,lesson.id])
   ));
-  assert.equal(lessonRefs.length,67);
+  assert.equal(lessonRefs.length,74);
   for(const [course,lesson] of lessonRefs){
     await page.evaluate(([course,lesson])=>spaceLesson(course,lesson),[course,lesson]);
     assert.equal(await page.getByText('Plan du cours',{exact:true}).count(),1);

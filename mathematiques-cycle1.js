@@ -126,8 +126,9 @@ function mathFoundationSource(key) {
 }
 
 function showMathFoundationIndex(content) {
-  const done = mathFoundationLessons.filter(({id})=>S.done['math-'+id]).length;
-  const lessons=mathFoundationLessons.map(({id,title,revision})=>{
+  const foundations=mathFoundationLessons.filter(({id})=>/^fondements-/.test(id));
+  const done = foundations.filter(({id})=>S.done['math-'+id]).length;
+  const lessons=foundations.map(({id,title,revision})=>{
     const review=S.reviews?.['math-'+id+'-rappel'];
     const reminder=review ? (reviewDue(review) ? ' · Rappel à faire' : ' · Rappel le '+e(reviewDate(review))) : '';
     const key='math-'+id;
@@ -139,11 +140,11 @@ function showMathFoundationIndex(content) {
     <p>Choisis librement une notion. Aucun ordre de validation n’est imposé.</p>
     <details open><summary>Domaines disponibles</summary>
     <ul><li><button type="button" data-math-domain="fondements-1">Nature des mathématiques</button></li><li><button type="button" data-math-domain="fondements-2">Nombres et structures</button></li><li><button type="button" data-math-domain="fondements-3">Ensembles et applications</button></li><li><button type="button" data-math-domain="fondements-4">Logique</button> · <button type="button" data-math-domain="fondements-5">Démonstrations</button> · <button type="button" data-math-domain="fondements-6">Récurrence</button></li></ul></details>
-    <details><summary>Horizons à explorer — futurs modules</summary><p>Algèbre, analyse, géométrie, probabilités, statistiques, mathématiques discrètes, calcul numérique. Ces modules restent à rédiger et à valider.</p></details>
+    <p><button type="button" data-math-open="accueil">Voir les six cycles du programme</button></p>
     <details><summary>Quatre profondeurs, au choix</summary><dl><dt>Découverte</dt><dd>Introduction, objectifs et exemples.</dd><dt>Fondements</dt><dd>Cours, quiz et exercice rédigé.</dd><dt>Approfondissement</dt><dd>Transfert, séminaire et recherche facultative.</dd><dt>Spécialisation</dt><dd>Futurs modules autonomes, non encore disponibles.</dd></dl></details>
     <p>Apprendre à formuler un énoncé précis, à vérifier un raisonnement et à rédiger une preuve. Le diagnostic est facultatif. Toutes les leçons sont accessibles.</p>
     <button type="button" data-math-open="diagnostic">Faire le diagnostic</button>
-    <p>${done} / ${mathFoundationLessons.length} leçons autoévaluées</p>
+    <p>${done} / ${foundations.length} leçons autoévaluées</p>
     <ol>${lessons}</ol>
     <p>Pour une séance, lis le cours, fais le quiz puis rédige l’exercice. Le parcours universitaire ajoute le transfert et le séminaire. Chaque leçon propose aussi une recherche facultative.</p></article>`;
   content.querySelectorAll('[data-math-open],[data-math-domain]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathOpen||button.dataset.mathDomain));
