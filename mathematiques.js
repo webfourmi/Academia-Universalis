@@ -42,7 +42,7 @@ const mathExercises = [
     hint:'Calcule s′(t) ou prends la limite de 6 + h lorsque h tend vers 0, en secondes.', answer:2,
     options:['3 m/s','9 m/s','6 m/s'],
     correction:'La dérivée de la position vaut 2t numériquement en m/s. À 3 s, elle vaut donc 6 m/s. Les 9 m représentent la position, dans une autre unité.',
-    transfer:'Compare les vitesses moyenne et instantanée entre t = 3 et t = 4.'},
+    transfer:'Sur l’intervalle de 3 s à 4 s, la vitesse moyenne vaut (16−9) m / 1 s = 7 m/s. La vitesse instantanée vaut 6 m/s à 3 s et 8 m/s à 4 s ; l’égalité avec la moyenne a lieu ici à 3,5 s.'},
   {id:'binomiale', group:'problemes', level:'Application', title:'Un succès en trois essais',
     prompt:'Trois essais indépendants ont la même probabilité de succès p = 0,2. Quelle est la probabilité d’obtenir exactement un succès ?',
     hint:'Compte les positions possibles du succès parmi les trois essais.', answer:1,

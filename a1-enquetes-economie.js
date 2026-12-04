@@ -2,7 +2,7 @@
 registerA1Inquiry({economie:{
  'arbitrages':[
   'Une bibliothécaire bénévole doit choisir une activité pour la prochaine heure. Comparer les recettes affichées suffit-il ?',
-  'Classe les options selon le critère annoncé et indique à quoi elle renonce en choisissant.',
+  'Une seule activité pour la même heure : atelier à 24 € avec 8 € de matériel, permanence à 19 € sans frais, affiches à 14 € sans frais. Classe-les par gain net et indique la meilleure option abandonnée.',
   'Cas fictif : atelier pouvant rapporter 24 € mais nécessitant 8 € de matériel, permanence 19 € sans frais, réalisation d’affiches 14 € sans frais. Une seule activité possible ; même durée et pas d’autre critère dans cet exemple.',
   'Les gains nets sont 16, 19 et 14 €. Au seul critère monétaire, la permanence l’emporte et sa meilleure alternative abandonnée est l’atelier à 16 €. Additionner les deux options abandonnées ne mesure pas ce coût d’opportunité, puisqu’elles ne peuvent être faites ensemble. Si la date ou l’effet éducatif diffèrent, le classement n’est pas garanti.',
   'Une association possède déjà une salle pour une soirée. Un club propose un atelier bénévole, un autre une répétition payante. Quelle information permet d’évaluer ce que coûte l’atelier à l’association, même sans décaissement ?',
@@ -12,7 +12,7 @@ registerA1Inquiry({economie:{
  ],
  'consommateur-budget':[
   'Une baisse du prix d’une entrée au cinéma rend-elle tous les achats plus accessibles de la même façon ?',
-  'Écris les limites de budget dans les deux cas, puis prédis ce qui change aux extrêmes et dans un panier mixte.',
+  'Budget 40 €, BD à 10 €, entrées à 8 € puis 5 €. Les quantités sont entières, sans frais annexes. Écris les deux contraintes, compare les extrêmes, puis vérifie si deux BD et trois entrées sont abordables dans chaque cas.',
   'Cas fictif : budget de 40 €, bandes dessinées à 10 €, entrées à 8 € puis 5 €. Paniers entiers et un seul budget, sans frais annexes.',
   'Les contraintes sont 10B + 8C ≤ 40 puis 10B + 5C ≤ 40. Le maximum de bandes dessinées reste 4 ; celui d’entrées passe de 5 à 8. Deux bandes dessinées et trois entrées coûtent 44 € puis 35 €. La frontière pivote autour de l’extrême des bandes dessinées ; le prix relatif change, mais sans préférence observée on ne peut pas prévoir le panier choisi.',
   'Un service culturel offre un bon utilisable uniquement pour les ateliers, non cessible. Comment sa contrainte diffère-t-elle d’une hausse en euros du budget général ?',
@@ -32,7 +32,7 @@ registerA1Inquiry({economie:{
  ],
  'elasticite':[
   'Une augmentation du prix et une diminution des entrées font-elles toujours monter la recette de la billetterie ?',
-  'Prédis le sens de variation de la recette et précise quels pourcentages tu comparerais sans privilégier une des deux dates.',
+  'Jeu fictif : 120 entrées à 6 €, puis 80 entrées à 9 €, sans autre paiement. Prédis la variation de la recette et précise quels pourcentages tu comparerais sans privilégier une des deux dates.',
   'Données fictives, comparaison d’un même service sous hypothèses constantes : 6 €/entrée pour 120 entrées, puis 9 € pour 80 entrées. Aucun autre paiement.',
   'La recette vaut 6×120 = 720 €, puis 9×80 = 720 €. Entre ces points, la méthode du point milieu donne pour Q −40/100 = −40 % et pour P +3/7,5 = +40 % ; l’élasticité vaut −1. Cela décrit cet intervalle, pas l’ensemble de la demande. Un changement simultané d’horaires ou de clientèle empêcherait d’attribuer l’écart au seul prix.',
   'Après une hausse de tarif, le cinéma ouvre aussi deux nouvelles séances et vend plus de places. Peut-on déduire de ces observations une demande qui augmente avec le prix ?',
@@ -92,7 +92,7 @@ registerA1Inquiry({economie:{
  ],
  'pib-prix-volume':[
   'La valeur des ventes du jour augmente dans un secteur, mais les quantités diminuent. Que peut-on affirmer sur l’activité réelle ?',
-  'Compare la valeur des deux jours et refais la comparaison en gardant un même prix par unité.',
+  'Cas fictif : 100 unités vendues à 3 € le premier jour et 90 à 4 € le second, sans changement de qualité. Compare les recettes, puis compare les quantités valorisées toutes les deux au prix du premier jour.',
   'Cas monobien fictif : 100 unités à 3 € au début, puis 90 unités à 4 €. Pas de variation de qualité, pas de stocks ou intermédiaires dans ce modèle pédagogique.',
   'La valeur passe de 300 à 360 €, soit +20 %. Au prix de la première période, le volume valorisé passe de 300 à 270 €, soit −10 %. Les prix expliquent que les deux sens soient différents. Un vrai système de comptes utilise des agrégats et des indices plus riches ; cet exercice ne justifie pas une conclusion sur le niveau de vie ni une extrapolation à l’économie entière.',
   'Une menuiserie vend une planche à un fabricant, qui la transforme en chaise. Un analyste additionne le prix de la planche et celui de la chaise. Comment corriger son raisonnement sur la production ?',
@@ -107,7 +107,7 @@ registerA1Inquiry({economie:{
   'Avant, 540 actifs et 60 chômeurs : environ 11,1 % de chômage. Après, 520 actifs et 40 chômeurs : environ 7,7 %. Le taux d’emploi reste 480/800 = 60 %, l’activité passe de 67,5 % à 65 %. La baisse de chômage ne prouve donc pas une création d’emploi ; des situations proches de l’activité peuvent être classées différemment selon les conditions de l’enquête.',
   'Un autre territoire gagne de nouveaux habitants en âge de travailler, dont une partie ne travaille pas encore. Le nombre d’emplois augmente. Peut-on dire que l’accès à l’emploi s’améliore à partir du compte brut ?',
   'Non. Comparer les emplois à la population de référence de chaque date, et les personnes sans emploi aux actifs pour le chômage. Examiner la composition et l’évolution des groupes, ainsi que l’incertitude d’enquête ; une hausse du nombre peut coexister avec une baisse du taux.',
-  'Une personne sans emploi qui n’est pas disponible et ne satisfait aucun des critères de recherche est-elle automatiquement chômeuse au sens du BIT ?',
+  'Une personne sans emploi qui n’est pas disponible et n’a ni recherché un travail ni déjà trouvé un emploi qui commence bientôt est-elle automatiquement chômeuse au sens du BIT ?',
   'Non. Le chômage au sens du BIT exige des conditions définies d’absence d’emploi, de disponibilité et de démarche ou de prise d’emploi prochaine. Consulter la classification et les indicateurs proches pour une autre question.'
  ],
  'inflation-indices':[
@@ -152,7 +152,7 @@ registerA1Inquiry({economie:{
  ],
  'budget-stabilisation':[
   'Un déficit grandit pendant un ralentissement. Peut-on conclure qu’une règle de dépense a été modifiée ?',
-  'Calcule les soldes, puis propose au moins deux mécanismes compatibles avec la différence entre les dates.',
+  'Dans ce cas fictif, en millions d’euros, les recettes passent de 120 à 114 et les dépenses de 125 à 127. Calcule les soldes (recettes moins dépenses), puis propose deux mécanismes compatibles avec leur variation.',
   'Données fictives en unités de compte : recettes 120 puis 114, dépenses 125 puis 127. Des recettes fluctuent avec l’activité et certaines prestations avec l’emploi ; le compte ne renseigne pas sur les votes.',
   'Les soldes recettes moins dépenses valent −5 puis −13 : la dégradation de 8 correspond à −6 de recettes et +2 de dépenses. Des règles inchangées avec moindres revenus imposables et davantage de prises en charge suffisent à rendre ce tableau possible. Un vote modifiant les règles pourrait aussi agir. Il faut vérifier législation et postes ; un solde seul ne mesure pas toute l’impulsion ni la variation exacte du stock de dette.',
   'Deux collectivités engagent le même montant, l’une dans des travaux immédiatement réalisables, l’autre dans un projet à démarrer l’année d’après. Peut-on imputer le même effet à la même date ?',
@@ -162,9 +162,9 @@ registerA1Inquiry({economie:{
  ],
  'commerce-avantages':[
   'Un territoire produit plus par heure que son voisin dans deux activités. Cela exclut-il un intérêt commun à échanger ?',
-  'Calcule les renoncements en unités de l’autre bien. Prédis à quel prix d’échange les deux pourraient gagner sous les hypothèses données.',
+  'Par heure, A produit soit 12 paniers soit 6 unités de tissu ; B soit 6 paniers soit 4 unités de tissu. Rendements constants, aucun frais. Calcule le coût d’un panier en tissu pour chacun ; propose un prix d’échange qui permettrait aux deux de gagner.',
   'Cas fictif : par heure, A produit soit 12 paniers soit 6 unités de tissu ; B soit 6 paniers soit 4 unités de tissu. Rendements constants, deux biens et pas de frais de commerce.',
-  'Un panier coûte 6/12 = 0,5 tissu à A, et 4/6 ≈ 0,667 tissu à B. A a l’avantage comparatif en paniers ; B en tissu, puisque le tissu lui coûte 6/4 = 1,5 panier contre 2 à A. Entre 0,5 et 0,667 tissu pour un panier, les deux peuvent améliorer le choix disponible dans le modèle. Cela ne garantit ni distribution uniforme ni disparition des coûts d’adaptation.',
+  'Un panier coûte 6/12 = 0,5 unité de tissu à A, et 4/6 = 2/3 (≈ 0,667) à B. A a l’avantage comparatif en paniers ; B en tissu, puisque le tissu lui coûte 6/4 = 1,5 panier contre 2 à A. À un prix strictement compris entre 0,5 et 2/3 unité de tissu pour un panier, les deux peuvent améliorer le choix disponible dans le modèle. Cela ne garantit ni distribution uniforme ni disparition des coûts d’adaptation.',
   'Deux ateliers doivent produire affiches et cartons. Le meilleur dans les deux a déjà une machine fortement sollicitée la semaine suivante. Comment le délai et la capacité peuvent-ils modifier la comparaison ?',
   'Recalculer les quantités abandonnées, y compris les commandes déjà engagées, dans la fenêtre disponible. À capacité saturée ou délai contraint, un coût constant basé sur une heure moyenne ne décrit pas la prochaine unité. La spécialisation doit être testée avec ces contraintes.',
   'Pourquoi le classement des productivités absolues ne suffit-il pas pour connaître les avantages comparatifs ?',
@@ -172,7 +172,7 @@ registerA1Inquiry({economie:{
  ],
  'changes-economie':[
   'Une association doit payer une facture libellée en devise étrangère. Quand la cotation baisse, le coût dans sa monnaie monte-t-il ou baisse-t-il ?',
-  'Écris d’abord les unités et le sens de cotation. Prédis le sens du changement et vérifie avec un petit calcul.',
+  'La facture reste à 360 unités de devise X ; le cours passe de 1,20 à 1,125 X par euro, sans frais. Donne le sens de la variation du coût en euros, puis vérifie par le calcul aux deux cours.',
   'Cas fictif : la facture reste à 360 unités de devise X ; cotation de 1,20 à 1,125 X par euro. Aucun frais ni couverture dans cet exemple.',
   'Il faut diviser les unités X par la cotation en X/€ : 360/1,20 = 300 €, puis 360/1,125 = 320 €, soit +20 € ou environ +6,67 %. L’euro achète moins de X. Le pourcentage de la cotation et celui de son inverse n’ont pas la même grandeur ; des contrats ou une couverture changeraient l’effet immédiat.',
   'Un exportateur annonce son prix en euros mais vend dans une zone où les acheteurs paient en devise locale. Pourquoi une variation de change ne prédit-elle pas à elle seule une variation des quantités vendues ?',
@@ -245,6 +245,57 @@ function installA1EconomieCharter(){
  c.correction+=' Pour les deux jeux, faire deux colonnes : caisse moins retraits exigibles aujourd’hui, puis actifs (avec la décote annoncée, s’il y en a une) moins engagements totaux. Une insuffisance dans la première colonne n’établit pas à elle seule une insuffisance dans la seconde.';
 }
 registerA1CharterInstaller(installA1EconomieCharter);
+
+/* Données et hypothèses présentes dans l’énoncé, même en accès direct au travail. */
+const a1EconomieStandaloneQuizzes={
+  "arbitrages": "Tutorat (22 € moins 6 € de frais), traduction (18 € sans frais) et saisie (12 € sans frais) occupent la même heure. Quelle recette nette offre la meilleure autre activité si tu renonces au tutorat ?",
+  "equilibre": "Au même prix de 6 €, les vendeurs offrent 12 unités et les acheteurs en demandent 8. De combien l’offre excède-t-elle la demande ?",
+  "firme-couts": "Le coût total de 2 unités est de 150 € et celui de 3 unités vaut 185 €. Quel est le coût additionnel pour produire la troisième unité ?",
+  "commerce-avantages": "Par heure, A produit soit 6 X soit 3 Y et B soit 4 X soit 4 Y. Qui a l’avantage comparatif en Y, à rendements constants ?",
+  "developpement-environnement": "Les émissions territoriales de A sont passées de 8 à 6 tonnes par habitant. Que permet d’affirmer cette donnée ?",
+  "inflation-indices": "Le glissement annuel de l’indice des prix passe de +8 % à +2 %. Que signifie ce ralentissement pour la dernière période comparée à sa propre référence ?"
+};
+const a1EconomieStandaloneExercises={
+  "arbitrages":"Données fictives, une seule activité possible pour la même heure : tutorat 22 € bruts dont 6 € de trajet à payer, traduction 18 € sans frais, saisie 12 € sans frais. Calcule le coût d’opportunité du tutorat, puis choisis sur le seul critère monétaire.\n\nTravail pratique complémentaire : Deux créneaux incompatibles : tutorat à 24 € avec 7 € de trajet, traduction à 19 € sans frais. Que choisir et quel est le coût d’opportunité de ce choix ?",
+  "equilibre":"Marché fictif : P est le prix en euros et Q la quantité par jour. L’offre Qs = 2P ne change pas. La demande Qd passe de 20 − 2P à 24 − 2P. Calcule le nouveau prix et la nouvelle quantité d’équilibre et décris le déplacement de la courbe.\n\nTravail pratique complémentaire : Avec Qd = 28 − 2P et Qs = 2P, calculez l’équilibre, puis recommencez si la constante de demande passe à 32.",
+  "consommateur-budget":"Budget fictif de 30 €. Un livre coûte toujours 10 € et une place passe de 5 à 3 €, sans autre coût. Écris la nouvelle contrainte et dis si deux livres et trois places sont abordables dans chaque scénario.",
+  "firme-couts":"Atelier fictif : coût total de 100 € à 0, 130 € à 1, 150 € à 2 et 185 € à 3 unités. Calcule le coût moyen à deux unités et le coût additionnel de la troisième. Si cette troisième unité rapporte 30 €, comment change-t-elle le résultat ?",
+  "concurrence-economie":"Firme fictive : prix de vente fixe de 30 € par unité ; coûts totaux pour 0, 1, 2 et 3 unités : 40, 50, 65 et 110 €. Le coût à zéro demeure même sans production. Calcule le profit de chaque option et choisis celle qui le maximise.",
+  "externalites-economie":"Trois unités procurent chacune 12 € de bénéfice ; leurs coûts privés successifs sont de 5, 8 et 10 €. Un tiers subit en plus un coût de 5 € par unité. Compare la quantité choisie si on ignore ce coût et si on le prend en compte.",
+  "commerce-avantages":"Modèle fictif à rendements constants, sans frais de transport : A produit par heure soit 6 X soit 3 Y ; B soit 4 X soit 4 Y. A fournit un X à B et reçoit 0,75 Y en échange. Calcule le gain de chaque partie en Y par rapport à une production sans échange.",
+  "pib-prix-volume":"Chaîne fictive sans impôt ni subvention. Un moulin vend 40 € de farine à une boulangerie sans utiliser de consommations intermédiaires. La boulangerie utilise uniquement cette farine pour vendre 100 € de pain. Calcule les deux valeurs ajoutées et leur somme.",
+  "emploi-activite":"Population fictive de référence : 1 000 personnes, dont 600 en emploi, 50 au chômage et 350 hors population active. Calcule les taux de chômage et d’emploi. Recalcule-les si 10 chômeurs sortent de la population active sans travailler et que rien d’autre ne change.",
+  "inflation-indices":"Indice des prix mensuel fictif : 100 au premier mois, 105 au deuxième, 103 au troisième. Calcule la variation du troisième mois par rapport au deuxième, puis celle par rapport au premier. Le revenu nominal est inchangé : qu’arrive-t-il au nombre de paniers achetables depuis le premier mois ?",
+  "taux-transmission":"Prêt fictif d’un an, sans frais : taux nominal 6 %, inflation anticipée 2 %. Calcule le taux réel anticipé, puis le taux réel constaté si l’inflation effective sur l’année est de 6 %.",
+  "budget-stabilisation":"Budget annuel fictif en millions d’euros : dépenses 105 et recettes 100 à la première date ; dépenses 108 et recettes 96 à la seconde. Les règles n’ont pas changé. Calcule les deux soldes, puis distingue variation observée et nouvelle décision publique.",
+  "changes-economie":"Achat fictif à 240 dollars, sans frais. Pour un euro, tu obtiens d’abord 1,20 dollar, puis 1 dollar. Calcule les deux montants en euros et leur variation en pourcentage par rapport au montant initial.",
+  "enquete-economique":"Données fictives : l’inflation annuelle passe de 8 % à 4 % en zone A avec intervention et de 7 % à 5 % en zone B sans intervention. Calcule les deux changements et leur différence (A moins B) ; donne une condition nécessaire à l’interprétation causale.",
+  "travail-inegalites":"Salaires horaires fictifs en euros : A = 12, 14, 14, 16, 44 ; B = 15, 16, 17, 18, 19. Chaque groupe comprend cinq salariés de même poids. Calcule les moyennes et médianes et explique pourquoi elles classent les groupes différemment.",
+  "developpement-environnement":"Sur la même période, indices fictifs de PIB réel par habitant : A de 100 à 110, B de 100 à 105. Émissions territoriales : A de 8 à 6 tonnes par habitant, B de 3 à 3. Calcule les variations relatives, compare les niveaux finaux d’émissions et propose une donnée supplémentaire.",
+  "elasticite":"Atelier fictif : le prix par inscription passe de 20 € à 24 € et le nombre d’inscriptions passe de 60 à 45. La recette est le prix multiplié par les inscriptions. Calcule l’élasticité signée par le point milieu, compare les recettes et propose une explication concurrente à l’effet du prix.\n\nTravail pratique complémentaire : Le prix passe de 8 à 12 et la quantité de 120 à 80. Calculez l’élasticité-prix de la demande par le point milieu et comparez les recettes."
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==='economie')?.lessons||[];
+ const labSetup={
+  arbitrages:'Frais de trajet du tutorat (22 € bruts) ; traduction 18 € nets, saisie 12 € nets, un seul choix pour la même heure',
+  equilibre:'Constante A du modèle Qd = A − 2P, Qs = 2P (prix P en €)',
+  institutions:'Prix plafond en € ; demande Qd = 20 − 2P, offre Qs = 2P',
+  monnaie:'Nouveau prix du panier ; prix initial 50 €, budget inchangé de 110 €',
+  elasticite:'Quantité finale ; prix initial 10 €, prix final 12 €, quantité initiale 100',
+  crises:'Retraits immédiats ; caisse 10, prêts valorisés 100, dettes totales 90 (en unités monétaires)'
+ };
+ for(const [id,label] of Object.entries(labSetup)) if(economicsWorkshopItems[id]) economicsWorkshopItems[id][0]=label;
+ for(const lesson of lessons){
+  if(Object.hasOwn(a1EconomieStandaloneQuizzes,lesson.id)) lesson.quiz[0]=a1EconomieStandaloneQuizzes[lesson.id];
+  if(Object.hasOwn(a1EconomieStandaloneExercises,lesson.id)) lesson.activity=a1EconomieStandaloneExercises[lesson.id];
+  if(lesson.id==='inflation-indices') lesson.quiz[1][1]='L’indice des prix reste supérieur à celui du même mois un an plus tôt, mais de 2 % seulement.';
+  if(lesson.id==='crises'){
+   lesson.quiz[0]='Quel calcul teste directement si une banque peut faire face aux retraits dus aujourd’hui, en l’absence de financement supplémentaire ?';
+   lesson.quiz[1]=['Comparer la caisse aux paiements dus aujourd’hui.','Comparer la valeur de tous les actifs à la totalité des dettes.','Comparer la valeur des actifs à deux dates.'];
+  }
+ }
+});
+
 registerA1CharterCases({economie:{
  'inflation-indices':['Publication statistique originale · Eurostat, 24 février 2025 · tableau IPCH, ligne France','Eurostat · IPCH, données historiques de janvier 2025','https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-24022025-ap','La ligne France indique +1,8 % de janvier 2024 à janvier 2025 et −0,2 % de décembre 2024 à janvier 2025. Nomme les deux périodes de référence et explique pourquoi les signes sont compatibles. Le glissement de janvier 2024, +3,4 %, indique que le rythme annuel a ralenti de 1,6 point de pourcentage.','Extrait de valeurs et commentaire originaux, pas de tableau ou de graphique reproduit. Les chiffres datés ne décrivent pas l’actualité et l’IPCH n’est pas le panier d’un ménage particulier.'],
  'emploi-activite':['Publication statistique originale · Eurostat, 4 mars 2025 · vue d’ensemble et chômage des jeunes','Eurostat · Chômage de la zone euro, janvier 2025','https://ec.europa.eu/eurostat/fr/web/products-euro-indicators/w/3-04032025-ap','Dans ce communiqué, le taux de la zone euro corrigé des variations saisonnières est de 6,2 % en janvier 2025 contre 6,5 % en janvier 2024 : écart −0,3 point. Le taux de chômage des moins de 25 ans atteint 14,1 % en janvier 2025. Son dénominateur est la population active du groupe d’âge ; on ne peut pas appliquer ce taux à tous les jeunes.','Deux populations distinctes, pas d’inférence individuelle ni de création d’emploi déduite des taux seuls. Communiqué daté et susceptible de révision ; lien et quelques valeurs factuelles, pas de reproduction de la visualisation.'],

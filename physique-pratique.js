@@ -124,7 +124,7 @@ const physicsPractice = {
   'Suivre un trajet sonore et distinguer signal et distance',
   'Pourquoi un écho renseigne-t-il sur une distance, mais demande de connaître autre chose que le temps affiché ?',
   'Il faut la vitesse du son dans le milieu et le trajet effectué. Avec émission et réception au même endroit et un obstacle devant, on parcourt un aller-retour : la distance est vΔt/2. Plusieurs obstacles peuvent donner plusieurs retards.',
-  'Deux microphones espacés de 3,4 m enregistrent un claquement aligné avec eux, le premier 10 ms avant le second. Une personne prend 10 ms pour le retour d’un écho. Est-ce justifié ? Que permet vraiment cette mesure ?',
+  'Deux microphones espacés de 3,4 m enregistrent un claquement aligné avec eux, le premier 10 ms avant le second. On prend une vitesse du son de 340 m/s le long de la ligne des microphones. Une personne prend 10 ms pour le retour d’un écho. Est-ce justifié ? Que permet vraiment cette mesure ?',
   'Les 10 ms comparent deux arrivées, pas un aller-retour. À environ 340 m/s, l’écart de trajets est 3,4 m ; avec une source alignée du côté du premier micro, cela est compatible avec l’écartement. On n’en déduit pas la distance absolue du claquement sans une autre mesure.'],
  'interference-diffraction':[
   'Distinguer deux causes d’étalement et de motifs',

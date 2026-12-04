@@ -1,21 +1,21 @@
 /* Applications à des bancs pédagogiques non motorisés ou à des modèles numériques neutres. */
 registerA1Inquiry({'mathematiques-appliquees':{
  'fonctions-vecteurs':[
- 'Une table de lecture avance de 0,50 m sous un angle de 120°. Avance-t-elle ou recule-t-elle suivant l’axe horizontal ?',
+ 'Une table de lecture se déplace de 0,50 m sous un angle de 120° mesuré en sens antihoraire depuis l’axe horizontal positif. Dans quel sens change sa coordonnée horizontale ?',
  'Fais un croquis et annonce le signe des deux coordonnées avant tout calcul.',
  'Décompose le déplacement sur les axes orthonormés avec l’angle mesuré depuis l’axe horizontal positif.',
  'Les coordonnées sont 0,50 cos120°=−0,25 m et 0,50 sin120°≈+0,433 m. La norme reste 0,50 m. Les signes indiquent chacune des directions, pas la norme. Diviser par une durée donnerait des composantes moyennes et non nécessairement instantanées.',
- 'Une sonde est repérée sur un plan par x(t)=0,1t² et y(t)=0,3t en mètres, avec t en secondes. Au temps 2 s, le tracé s’oriente-t-il plus vers l’est ou le nord ? Choisis une grandeur qui distingue la direction instantanée du trajet cumulé.',
- 'Les vitesses sont x′=0,2t et y′=0,3 m/s, soit (0,4;0,3) m/s à 2 s. La direction est davantage vers l’est bien que sa position soit (0,4;0,6), plus au nord depuis l’origine. Distinguer pente locale et position cumulée.',
+ 'Une sonde est repérée sur un plan par x(t)=(0,1 m/s²)t² vers l’est et y(t)=(0,3 m/s)t vers le nord. Au temps 2 s, le tracé s’oriente-t-il plus vers l’est ou le nord ? Choisis une grandeur qui distingue la direction instantanée du trajet cumulé.',
+ 'Les composantes de la vitesse sont x′=(0,2 m/s²)t et y′=0,3 m/s, soit (0,4;0,3) m/s à 2 s. La direction est davantage vers l’est bien que sa position soit (0,4;0,6), plus au nord depuis l’origine. Distinguer pente locale et position cumulée.',
  'Quelle information le signe d’une composante −0,2 m/s donne-t-il ?',
  'Le mouvement va vers les valeurs décroissantes sur cet axe. La norme de la vitesse totale ne peut pas être négative.'
  ],
  'integration-matrices':[
- 'La règle locale d’une maquette indique un déplacement de deux cases vers l’avant, mais ses axes sont tournés. Dans quel repère faut-il lire « avant » ?',
+ 'La règle locale d’une maquette indique un déplacement de deux cases vers l’avant et d’une case selon son axe transversal positif. Ses axes sont tournés de +90° dans le sens antihoraire par rapport au repère global. Quelles sont les composantes globales ?',
  'Dessine les deux repères et prédis la direction globale avant de transformer le vecteur.',
  'Fais tourner le repère local de +90° ; transforme les bases locales (1,0) et (0,1), puis le vecteur (2,1) en cases.',
  'Les deux bases deviennent (0,1) et (−1,0). Le vecteur devient (−1,2). Cette rotation pure conserve la norme ; il faudrait une translation en plus pour transformer une position dont l’origine a changé, non pour un simple déplacement.',
- 'Un chariot virtuel avance 0,4 m/s pendant 2 s le long d’une règle qui fait un angle de −90° avec l’axe global x. Il fait ensuite une rotation sur place. Quelle variation globale de position lire entre début et fin ?',
+ 'Un chariot virtuel avance 0,4 m/s pendant 2 s le long d’une règle qui fait un angle de −90° avec l’axe global x. Il pivote ensuite sur place autour de son centre. Quelle variation globale de position de son centre lit-on entre début et fin ?',
  'Le premier déplacement vaut 0,4×2=0,8 m sur x local, donc (0,−0,8) m dans le repère global. Une rotation sur place ne change pas la position du point défini comme centre. Il faudrait préciser un autre point d’observation s’il était décalé.',
  'Une matrice de rotation pure peut-elle changer la norme d’un déplacement ?',
  'Non. Ses colonnes forment une base orthonormée, ce qui conserve le produit scalaire et la norme. Un changement d’échelle ne serait pas une rotation pure.'
@@ -25,7 +25,7 @@ registerA1Inquiry({'mathematiques-appliquees':{
  'Prévois ce que fait un petit écart positif puis négatif dans deux modèles simples.',
  'Compare xₙ₊₁=5+0,8(xₙ−5) et yₙ₊₁=5−1,1(yₙ−5), tous deux initialisés à 6.',
  'Dans les deux cas 5 est fixe. Les écarts valent 0,8ⁿ et (−1,1)ⁿ : le premier décroît en module, le second alterne et grandit. Le point fixe seul ne garantit pas la convergence ; ces conclusions supposent que les multiplicateurs restent constants.',
- 'Un tableau affiche les valeurs arrondies au dixième d’un calcul. Plusieurs lignes successives valent 4,0 et l’opérateur assure que l’erreur est inférieure à 0,01. Le tableau suffit-il ? Propose un moyen de vérifier le seuil.',
+ 'La valeur cible est 4. Un tableau arrondit les approximations au dixième ; plusieurs lignes successives affichent 4,0. L’opérateur assure que la dernière approximation non arrondie est à moins de 0,01 de la cible. Le tableau suffit-il ? Propose un moyen de vérifier le seuil.',
  'Non : une valeur affichée 4,0 peut être par exemple 4,04 avant arrondi, donc à 0,04 de 4. Une borne d’erreur démontrée depuis la relation d’itération ou un contrôle indépendant plus précis est nécessaire. Le plateau des chiffres affichés n’est pas un seuil sur l’erreur réelle.',
  'Un écart est multiplié par −0,5 à chaque rang. Converge-t-il et, si non nul, que fait son signe ?',
  'Son module est divisé par deux à chaque fois et tend vers zéro. Son signe alterne, ce qui ne contredit pas la convergence.'
@@ -33,7 +33,7 @@ registerA1Inquiry({'mathematiques-appliquees':{
  'rang-projection':[
  'Un tableau de mesures s’approche très bien d’un modèle. Cela suffit-il pour retrouver chaque réglage séparément ?',
  'Distingue l’accord de la prédiction et l’unicité des paramètres qui la produisent.',
- 'Dans un modèle affine sans décalage, deux colonnes valent (1,1) et (3,3). Compare les réglages (3,0) et (0,1).',
+ 'Dans un modèle linéaire sans décalage, deux colonnes valent (1,1) et (3,3). Compare les réglages (3,0) et (0,1).',
  'Les deux réglages produisent (3,3), car les colonnes suivent une même direction et le rang vaut 1. La prédiction est compatible et son résidu peut même être nul sans identifier séparément les paramètres. Un nouveau relevé doit répondre différemment aux réglages.',
  'Deux observateurs donnent pour un signal censé être identique les lectures 4 et 8 unités. Adoptant le modèle des vecteurs (a,a) et des erreurs de même poids, lequel choisir, que représentent les écarts et que changerait une précision différente des capteurs ?',
  'La projection sur (1,1) donne a=(4+8)/2=6 : modèle (6,6), résidu (−2,2) orthogonal à (1,1). Avec des poids différents, le critère du meilleur ajustement change et il faudrait documenter les incertitudes avant de pondérer.',
@@ -65,7 +65,7 @@ registerA1Inquiry({'mathematiques-appliquees':{
  'Identifie les durées que chaque paire d’observations représente.',
  'Débits fictifs 0, 3 et 3 L/min aux instants 0, 1 et 3 min. Interpole linéairement entre points.',
  'Deux trapèzes donnent (0+3)/2×1=1,5 L et (3+3)/2×2=6 L. Total 7,5 L ; moyenne temporelle 2,5 L/min, distincte de la moyenne simple 2 L/min. L’interpolation est une hypothèse : les variations intermédiaires ne sont pas observées.',
- 'Une trace de déplacement de −0,2 à +0,2 m/s au cours d’une seconde est supposée linéaire. Que donnent déplacement et distance ? Une moyenne de zéro suffit-elle à répondre aux deux ?',
+ 'La vitesse signée passe de −0,2 m/s à t=0 à +0,2 m/s à t=1 s ; elle est supposée affine sur l’intervalle. Que donnent déplacement et distance ? Une moyenne de zéro suffit-elle à répondre aux deux ?',
  'Le déplacement signé vaut zéro par symétrie. La distance est la somme des deux triangles de largeur 0,5 s et hauteur 0,2 m/s : 0,10 m. Le signe change au milieu ; prendre la valeur absolue de la moyenne ferait perdre ce trajet.',
  'Que faut-il pour exprimer en joules l’intégrale d’une colonne de puissance en W ?',
  'Multiplier par des durées exprimées en secondes et additionner en respectant la méthode d’intégration ; 1 W·s = 1 J.'
@@ -85,7 +85,7 @@ registerA1Inquiry({'mathematiques-appliquees':{
  'Choisis une observation à temps fixé qui renseigne sur la vitesse de retour.',
  'Compare des modèles d’écart u(t)=6e^(−t/τ) à τ=1 et 3 s. À 1 s, quel écart reste dans chacun ?',
  'Les écarts prévus valent 6e⁻¹≈2,21 et 6e^(−1/3)≈4,30. Même plateau, transitoires différents. La constante indique la durée au bout de laquelle l’écart est multiplié par e⁻¹, dans un modèle du premier ordre à consigne fixe.',
- 'Une pièce thermostatée est à 15 °C et la sonde indique 27 °C au départ. Son écart à la pièce est encore de 6 °C après 2 min. Le modèle du premier ordre permet-il de prévoir la lecture à 8 min ?',
+ 'Une pièce thermostatée est à 15 °C et la sonde indique 27 °C au départ. Son écart à la pièce est encore de 6 °C après 2 min. On suppose une température ambiante fixe et un écart qui suit une exponentielle décroissante à taux constant. Quelle lecture prévoit-on à 8 min ?',
  'Si le taux relatif et l’ambiance sont fixes, tous les deux minutes l’écart est multiplié par 1/2. À 8 min, écart 12/16=0,75 °C ; lecture 15,75 °C. Un changement d’ambiance ou une seconde constante de temps invaliderait cette prédiction simple.',
  'Après une constante de temps, 63,2 % représente-t-il l’écart restant ou la part du changement accompli ?',
  'La part accomplie. L’écart restant vaut e⁻¹≈36,8 % de l’écart initial, en valeur relative.'

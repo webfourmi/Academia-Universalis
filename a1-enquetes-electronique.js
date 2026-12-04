@@ -85,3 +85,48 @@ registerA1CharterInstaller(()=>{
     ];
   }
 });
+
+registerA1CharterInstaller(()=>{
+  const course=campusCatalog().find(c=>c.key==='electronique');
+  const changes={
+    circuits:{
+      activity:'Dans une simulation en courant continu, une source idéale de 6 V alimente deux résistances ohmiques de 100 Ω et 200 Ω montées en parallèle. Calcule le courant de chaque branche, le courant total et la puissance fournie.',
+      seminar:'Une source idéale de 6 V alimente des résistances ohmiques de 100 Ω et 200 Ω. Compare le courant total et la puissance de la source pour un montage série puis pour un montage parallèle. Explique pourquoi le branchement change les résultats.'
+    },
+    'commande-et-protection':{td:[
+      [0,'Modèle papier : moteur de résistance 4 Ω sous 6 V, vitesse nulle une fois le régime électrique établi, sans limitation du courant. Calcule le courant de blocage. Indice : U/R.'],
+      [1,'Au point de service d’un moteur fictif alimenté sous 6 V, en régime établi, R=4 Ω et la force contre-électromotrice opposée à la tension vaut 4 V. Calcule le courant.'],
+      [2,'Moteur fictif en régime établi sous 6 V : courant 0,5 A, résistance 4 Ω et force contre-électromotrice 4 V. Calcule la puissance électrique, les pertes Joule et la puissance électromagnétique convertie.']
+    ]},
+    'composants-rc':{
+      activity:'Dans un RC série idéal en simulation, un échelon de 0 à 5 V est appliqué à t=0. R=4,7 kΩ, C=47 µF, et le condensateur est initialement déchargé. Calcule τ, la tension du condensateur après τ et le courant initial immédiatement après l’échelon.',
+      td:[
+        [0,'Dans un RC idéal, R=2,2 kΩ et C=100 µF. Calcule la constante de temps en secondes ; 1 kΩ=1000 Ω, 1 µF=10⁻⁶ F.'],
+        [2,'Un condensateur idéal se décharge de 5 V vers 0 V à travers une résistance, avec τ=0,22 s. Après combien de secondes sa tension atteint-elle 1 V ?'],
+        [3,'La réponse idéale du premier ordre part de 0 V et doit atteindre 90 % de sa variation finale au bout de 50 ms au plus. Calcule la valeur maximale de τ.'],
+        [4,'Un condensateur idéal initialement à 4 V se décharge vers 0 V à travers une résistance ; la constante de temps vaut 0,5 s. Prédis la tension à 1 s.']
+      ]
+    },
+    'instrumentation-basse-tension':{
+      activity:'Circuit continu fictif en régime stable. Entre la source (5,0 V aux bornes) et la charge (4,6 V aux bornes), un shunt de 0,20 Ω est en série avec les autres éléments du trajet ; sa chute de tension est 0,12 V. Calcule le courant traversant le shunt, sa puissance dissipée et la chute cumulée dans le trajet hors du shunt.',
+      td:[
+        [1,'Sur papier, un diviseur de 10 kΩ + 10 kΩ est alimenté par une source idéale de 5 V. Un voltmètre d’entrée 100 kΩ est en parallèle de la branche basse. Calcule la résistance de cette branche chargée, l’indication et l’écart à la tension en l’absence du voltmètre.'],
+        [2,'En régime continu, la source chargée indique 5,0 V et les bornes du pilote indiquent 4,7 V, avec le même courant de 0,6 A sur un trajet série. En modélisant ce trajet par une résistance, calcule sa valeur et sa puissance dissipée.'],
+        [4,'Aux bornes d’un shunt idéal de 0,20 Ω, la chute vaut 45 mV. Convertis en volts et calcule le courant.']
+      ]
+    },
+    'source-charge-reseau':{
+      activity:'Une source fictive de f.é.m. 5,0 V et de résistance série interne 10 Ω alimente deux résistances de charge de 180 Ω montées en parallèle. Aucun voltmètre ne charge le modèle. Calcule en régime continu le courant total, la tension des charges et le courant dans chaque branche.'
+    }
+  };
+  for(const l of course.lessons){
+    const row=changes[l.id];
+    if(!row)continue;
+    if(row.activity)l.activity=row.activity;
+    if(row.seminar){
+      l.seminar=row.seminar;
+      l.assessmentGuide.answer='En série, R=100+200=300 Ω : I=6/300=20 mA et P=6×0,020=0,12 W. En parallèle, chaque branche reçoit 6 V et prend 60 mA ou 30 mA, soit 90 mA au total et P=0,54 W. Les courants se partagent en parallèle, tandis que le même courant traverse les deux résistances en série. Vérification : les dissipations en parallèle, 0,36 et 0,18 W, s’additionnent à 0,54 W.';
+    }
+    for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
+  }
+});

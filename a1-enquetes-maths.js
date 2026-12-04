@@ -51,7 +51,7 @@ registerA1Inquiry({math:{
  'Un objet appartenant à A qui ne satisfait pas P. Un objet extérieur à A ou un seul exemple favorable ne réfute rien.'
  ],
  'fondements-6':[
- 'Un pavage gagne trois cases à chaque étape. Peut-on justifier la formule 2+3n à tous les rangs ?',
+ 'Un pavage a deux cases au rang 0 et gagne trois cases à chaque étape. Peut-on justifier la formule 2+3n à tous les rangs entiers n≥0 ?',
  'Repère ce qui doit être vrai au départ et ce qui doit rester vrai après un ajout.',
  'Compare les rangs 0 et 1, puis écris la relation entre les rangs n et n+1.',
  'Si A₀=2 et Aₙ₊₁=Aₙ+3, A₀=2+3×0. En supposant Aₙ=2+3n, l’ajout donne 2+3(n+1). Initialisation et passage à tout rang couvrent les entiers n≥0. Observer les premiers rangs sans vérifier la règle ne couvre pas le reste.',
@@ -101,7 +101,7 @@ registerA1Inquiry({math:{
  'Non : ln(1+1)=ln2 et ln1+ln1=0. L’identité avec une somme de logarithmes concerne le produit ab.'
  ],
  'math-a1-11':[
- 'Un cadran tourne de trois quarts de tour. Dans quelle direction pointe-t-il si le départ est l’axe horizontal positif ?',
+ 'Un cadran tourne de trois quarts de tour en sens antihoraire. Dans quelle direction pointe-t-il si le départ est l’axe horizontal positif ?',
  'Fais un croquis et annonce les signes des deux coordonnées après une rotation positive.',
  'Sur le cercle unité, avance de trois quarts de tour et lis l’angle, l’abscisse et l’ordonnée.',
  'Trois quarts de 2π donnent 3π/2 rad. Le point est (0,−1), donc cos=0 et sin=−1. Les signes dépendent du sens de rotation ; le point atteint ne donne pas le nombre complet de tours.',
@@ -121,13 +121,13 @@ registerA1Inquiry({math:{
  'Un angle représente une direction non nulle ; avec un rayon nul, tous les angles donnent le même point 0 et aucun argument n’est défini.'
  ],
  'math-a1-13':[
- 'Deux déplacements identiques dans des directions différentes donnent-ils la même avancée vers l’est ?',
+ 'Deux déplacements de même longueur dans des directions différentes donnent-ils la même avancée vers l’est ?',
  'Distingue longueur totale et composante le long d’une direction.',
  'Compare u=(5,0) et v=(3,4) dans un repère est/nord, en mètres.',
  'Les deux normes valent 5 m ; leurs composantes vers l’est sont 5 et 3 m. Le produit scalaire avec le vecteur unité de l’est extrait cette projection. Avant de comparer des directions, préciser le repère et si les axes sont orthonormés.',
- 'Un capteur doit longer une paroi dont la direction suit (2,1). Une position relative (1,3) est observée. De quel déplacement perpendiculaire faudrait-il corriger la position pour atteindre le point de la paroi le plus proche ?',
- 'Projection : (1×2+3×1)/(2²+1²)=1, donc projeté (2,1). Le déplacement depuis (1,3) est (1,−2) ; son produit scalaire avec (2,1) est nul. Sa longueur √5 est la distance pour une paroi assimilée à la droite entière.',
- 'Deux vecteurs non nuls ont un produit scalaire négatif. Leur angle est-il aigu ou obtus ?',
+ 'Dans un repère orthonormé en mètres, une paroi est modélisée par la droite passant par l’origine et dirigée par (2,1). Un capteur se trouve en (1,3). Donne le déplacement minimal jusqu’à la paroi et sa longueur.',
+ 'Projection : (1×2+3×1)/(2²+1²)=1, donc projeté (2,1). Le déplacement depuis (1,3) est (1,−2) ; son produit scalaire avec (2,1) est nul. Sa longueur √5 m est la distance pour une paroi assimilée à la droite entière.',
+ 'Deux vecteurs non nuls ont un produit scalaire négatif. Dans quel intervalle se trouve l’angle non orienté entre eux ?',
  'Leur norme étant positive, le cosinus est négatif : l’angle est supérieur à 90° et au plus 180°.'
  ],
  'math-a1-14':[
@@ -145,7 +145,7 @@ registerA1Inquiry({math:{
  'Choisis un point test et annonce comment son parcours permettrait de départager les ordres.',
  'Étire x par 2 et fais une rotation de +90° autour de l’origine. Compare les images de (1,0) dans les deux ordres.',
  'Étirement puis rotation : (1,0)→(2,0)→(0,2). Rotation puis étirement : (1,0)→(0,1)→(0,1). Les produits matriciels diffèrent ; leurs déterminants sont pourtant tous deux 2 et l’aire seule ne distingue pas les transformations.',
- 'Une machine transforme deux déplacements de base en (2,1) et (4,2). Une position image permet-elle de retrouver le déplacement d’origine de manière unique ? Justifie sans faire confiance à l’écran.',
+ 'Une transformation linéaire envoie les vecteurs de la base usuelle (1,0) et (0,1) sur (2,1) et (4,2). Un déplacement obtenu en sortie permet-il de retrouver son antécédent de manière unique ? Justifie sans faire confiance à l’écran.',
  'Les colonnes sont dépendantes ; le déterminant vaut 2×2−4×1=0. L’image se trouve sur une droite et l’entrée (−2,1) donne zéro comme l’entrée nulle. L’inversion n’est pas unique.',
  'Une transformation plane linéaire de déterminant −3 conserve-t-elle l’orientation ? Que devient l’aire d’un carré unité ?',
  'Elle inverse l’orientation (signe négatif) et multiplie l’aire par 3 (valeur absolue).'
@@ -165,8 +165,8 @@ registerA1Inquiry({math:{
  'Compare des entrées qui varient d’une même quantité et recherche une différence envoyée sur zéro.',
  'Pour T(x,y)=(x−y,x−y), compare (4,2) et (7,5).',
  'Les deux images valent (2,2). Leur différence (3,3) est dans le noyau, ici la droite x=y ; les sorties forment la diagonale. Le noyau indique les variations non observables dans ce modèle linéaire, pas des erreurs de lecture.',
- 'Deux prises de mesure donnent le total de deux masses inconnues et la différence entre ces masses. Peut-on déduire séparément les deux masses si les mesures sont exactes ?',
- 'Les sorties sont (x+y,x−y). Si elles sont toutes deux nulles, additionner et soustraire donne x=y=0. Le noyau nul établit l’injectivité ; inversement x=(total+différence)/2 et y=(total−différence)/2. Des mesures négatives incohérentes avec des masses non négatives demanderaient un examen.',
+ 'Deux prises de mesure donnent le total x+y de deux masses inconnues et leur différence signée x−y, dans cet ordre. Peut-on déduire séparément les deux masses si les mesures sont exactes ?',
+ 'Notons x la première masse, y la seconde, et prenons la différence dans l’ordre x−y. Les sorties sont (x+y,x−y). Si elles sont toutes deux nulles, additionner et soustraire donne x=y=0. Le noyau nul établit l’injectivité ; inversement x=(total+différence)/2 et y=(total−différence)/2. La différence peut être négative ; les lectures sont incompatibles avec des masses non négatives si le total est inférieur à la valeur absolue de la différence.',
  'Un réglage donne T(0)=(3,0). Peut-il être linéaire ?',
  'Non, une application linéaire envoie zéro sur zéro. Un décalage indépendant des entrées donne éventuellement une transformation affine.'
  ],
@@ -215,7 +215,7 @@ registerA1Inquiry({math:{
  'Prédit ce qui distingue un aplatissement d’un changement de direction des variations.',
  'Compare h(t)=t³ et k(t)=t² près de 0 des deux côtés ; examine signes des dérivées et valeurs.',
  'Les deux dérivées s’annulent en 0. h reste croissante et traverse 0 ; k décroît avant 0 puis croît, ce qui donne un minimum. Une dérivée nulle désigne un candidat. Il faut aussi contrôler les bornes et les contraintes du problème.',
- 'Un atelier modélise son bénéfice en fonction d’une commande par B(q)=−q²+8q, mais sa capacité impose 0≤q≤3. La commande 4, suggérée par un collègue, est-elle utile pour décider ? Quelle commande conseiller dans ce modèle ?',
+ 'Un atelier modélise son bénéfice B en unités monétaires par B(q)=−q²+8q, où q est la quantité commandée et 0≤q≤3. La commande 4, suggérée par un collègue, est-elle utile pour décider ? Quelle commande conseiller dans ce modèle ?',
  'Le sommet sans contrainte est q=4, hors domaine. B′=8−2q reste positive sur [0;3] : le maximum admissible est q=3 et B=15 unités. Tester seulement les points stationnaires aurait manqué la borne.',
  'Dans g(x,y)=3x²+y, que donne le changement infinitésimal selon y à x fixe ?',
  'La dérivée partielle par rapport à y vaut 1 ; le terme en x est constant pendant cette comparaison.'
@@ -224,9 +224,9 @@ registerA1Inquiry({math:{
  'Un tapis avance puis recule. Son déplacement nul à la fin signifie-t-il qu’il n’a parcouru aucune distance ?',
  'Prédit ce qui se compense et ce qui doit au contraire s’additionner.',
  'Prends v=+2 m/s pendant 1 s puis −1 m/s pendant 2 s ; représente les deux rectangles vitesse–temps.',
- 'Les aires signées sont +2 m et −2 m, donc déplacement nul. Leurs normes donnent une distance de 4 m. Cette distinction suppose une vitesse exprimée avec signe sur le même axe et le même référentiel.',
- 'Un débit mesuré dans un tuyau est q(t)=3t² litres par minute de t=1 à t=2 min et ne change pas de sens. Entre deux lectures, de combien le réservoir se remplit-il ?',
- 'Une primitive de 3t² est t³. La quantité est 2³−1³=7 L. Multiplier la valeur finale 12 L/min par 1 min supposerait à tort un débit déjà constant pendant tout l’intervalle.',
+ 'Les aires signées sont +2 m et −2 m, donc le déplacement est nul. Leurs valeurs absolues donnent une distance de 4 m. Cette distinction suppose une vitesse exprimée avec signe sur le même axe et le même référentiel.',
+ 'Un débit mesuré dans un tuyau est q(t)=3(t/(1 min))² litres par minute de t=1 à t=2 min et ne change pas de sens. Entre deux lectures, de combien le réservoir se remplit-il ?',
+ 'En prenant u=t/(1 min), le volume en litres vaut l’intégrale de 3u² entre 1 et 2. Une primitive est u³, donc le volume vaut 7 L. Multiplier la valeur finale 12 L/min par 1 min supposerait à tort un débit déjà constant pendant tout l’intervalle.',
  'Une primitive reçoit une constante +12. Cette constante change-t-elle une intégrale entre deux bornes fixes ?',
  'Non, elle figure dans les deux valeurs de la primitive et disparaît dans leur différence.'
  ],
@@ -235,7 +235,7 @@ registerA1Inquiry({math:{
  'Propose deux trajectoires selon que la valeur initiale se trouve au-dessus ou au-dessous du repos.',
  'Modélise x′=−0,5(x−10), avec x(0)=14 ou 6. Vérifie le signe de x′ au premier instant.',
  'Les écarts au repos valent ±4e^(−0,5t). Dans un cas x diminue, dans l’autre x augmente, mais la norme de l’écart décroît dans les deux. Vérifier la dérivée et la condition initiale ; le coefficient doit avoir l’unité inverse de celle du temps.',
- 'Une sonde dans une pièce à 18 °C est initialement à 26 °C. Deux minutes plus tard, l’écart à la pièce est divisé par deux. Si la vitesse de retour est à chaque instant proportionnelle à l’écart et que la pièce ne varie pas, que lira-t-elle à six minutes ?',
+ 'Une sonde dans une pièce à 18 °C est initialement à 26 °C. Deux minutes plus tard, l’écart à la pièce est divisé par deux. Si la vitesse de retour est à chaque instant proportionnelle à l’écart avec un coefficient constant et que la pièce ne varie pas, que lira-t-elle à six minutes ?',
  'L’écart initial est 8 °C. Le modèle exponentiel et le même facteur chaque deux minutes donnent 8×(1/2)³=1 °C ; lecture prévue 19 °C. La conclusion ne tient que si les conditions et le taux restent fixes.',
  'Une solution vérifie l’équation différentielle mais ne passe pas par la valeur demandée à t=0. Est-ce une réponse au problème posé ?',
  'Non. L’équation impose une famille de trajectoires, la condition initiale sélectionne le bon membre ; il faut contrôler les deux.'
@@ -344,7 +344,7 @@ registerA1Inquiry({math:{
  'Deux modèles collent aux deux premières observations. Leur accord suffit-il à prévoir la troisième ?',
  'Fabrique deux règles plausibles qui partent des mêmes données et donnent ensuite des prévisions différentes.',
  'Mesures fictives 50 à t=0 et 60 à t=1. Compare « +10 chaque période » et « ×1,2 chaque période » à t=2 et t=3.',
- 'L’additif donne 70 puis 80 ; le multiplicatif 72 puis 86,4. Les deux calibrages reposent sur les mêmes points, mais extrapoler suppose que le mécanisme retenu se maintient. Une erreur de mesure pourrait masquer l’écart au début ; réserver des points indépendants pour départager.',
+ 'L’additif donne 70 puis 80 ; le multiplicatif 72 puis 86,4. Les deux modèles sont ajustés aux mêmes points, mais extrapoler suppose que le mécanisme retenu se maintient. Une erreur de mesure pourrait masquer l’écart au début ; réserver des points indépendants pour départager.',
  'Un particulier suit la température d’un contenant au fil de mesures fictives. Les changements observés deviennent plus faibles à l’approche de la pièce. Une règle de baisse de 5 degrés à chaque minute peut-elle convenir longtemps ? Quel essai pourrait départager deux modèles ?',
  'Une baisse absolue constante finirait par traverser la température de la pièce. Un retour proportionnel à l’écart prévoit au contraire un rapprochement. Relever des écarts à pas de temps réguliers, comparer différence constante et rapport constant sur des points qui n’ont pas servi au réglage, tenir compte du bruit et de la stabilité de la pièce.',
  'Pourquoi des résidus calculés sur les seules données de réglage ne valident-ils pas les prédictions futures ?',

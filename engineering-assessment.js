@@ -1,6 +1,6 @@
 const engineeringAssessmentBank=[
   ['semestre1','Bilan de maîtrise · Semestre 1',[
-    ['mathematiques-appliquees','equations-calibrage','Un comparateur suit y = 1,04 x + 3 mm sur l’intervalle de référence de 20 à 100 mm. Quelle valeur de x correspond à y = 75,8 mm ?',
+    ['mathematiques-appliquees','equations-calibrage','Pour un comparateur, x est la référence et y la lecture. Le modèle y = 1,04 x + 3 mm vaut pour x compris entre 20 et 100 mm. Quelle valeur de x correspond à y = 75,8 mm ?',
       ['70,0 mm','72,8 mm','78,8 mm'],0,'Soustrais le décalage puis divise par le gain. (75,8 − 3)/1,04 = 70,0 mm. La valeur se situe dans l’intervalle étalonné.'],
     ['physique','moments','Une force verticale de 8 N vers le bas est appliquée à 75 mm à droite du pivot. Quel moment cette force crée-t-elle si le sens antihoraire est positif ?',
       ['+0,60 N·m','−0,60 N·m','−6,00 N·m'],1,'Le bras perpendiculaire est de 0,075 m. La rotation tend vers le sens horaire. Le moment signé vaut −8 × 0,075 = −0,60 N·m.'],

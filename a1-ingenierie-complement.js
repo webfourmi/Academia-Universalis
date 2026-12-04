@@ -40,10 +40,10 @@ function installEngineeringA1Complement(){
       ['Identifier ce qui peut échouer','Le modèle yₙ₊₁=4+2(yₙ−4) a le même point fixe, mais toute erreur initiale non nulle double. En machine, arrondir les itérations peut créer un plateau : une différence nulle entre valeurs enregistrées ne remplace pas une preuve d’erreur.']
     ],
     dossier:'Dans [1], comparer la convergence de (1/2)ⁿ et la divergence de 2ⁿ ; reconstruire le passage à l’erreur relative au point fixe.',
-    activity:'Pour x₀=20 et xₙ₊₁=(3xₙ+8)/4, trouver la limite et le premier n assurant une erreur ≤1.',
+    activity:'Pour x₀=20 et xₙ₊₁=(3xₙ+8)/4, démontre l’existence de la limite L, calcule-la, puis trouve le premier entier n≥0 tel que |xₙ−L|≤1.',
     correction:'Le point fixe satisfait 4L=3L+8 donc L=8. L’écart suit eₙ=12(3/4)ⁿ. Les indices 8 et 9 donnent respectivement environ 1,201 et 0,901 : n=9. La décroissance de l’erreur justifie que c’est le premier indice ; refaire la récurrence si l’écart a été calculé sur xₙ seul.',
     quiz:['Quelle implication est valide ?',['Un point fixe suffit à prouver la convergence.','Si une suite itérée converge et g est continue à sa limite, sa limite est un point fixe.','Un plateau numérique prouve l’erreur nulle.'],1,'La continuité permet le passage à la limite ; existence et stabilité du point fixe sont distinctes.'],
-    seminar:'Comparer un seuil sur |xₙ₊₁−xₙ| à un seuil sur |xₙ−L| pour le modèle xₙ₊₁=(xₙ+4)/2.',
+    seminar:'Pour xₙ₊₁=(xₙ+4)/2 de limite L=4, quelle borne sur |xₙ₊₁−xₙ| garantit |xₙ−4|≤0,1 ?',
     seminarAnswer:'La différence absolue entre deux termes vaut la moitié de l’erreur en xₙ. Pour garantir une erreur de 0,1 sur xₙ avec les hypothèses du modèle, il faut une différence ≤0,05. Ce facteur n’est pas universel.',
     glossary:[['Point fixe','Valeur L telle que g(L)=L.'],['Erreur','Écart entre une approximation et une valeur de référence.']],
     practice:[['TD · Seuil','Pour une erreur initiale de 8 divisée par 2 à chaque étape, quand passe-t-elle strictement sous 1 ?', 'À n=3 elle vaut exactement 1 ; à n=4 elle vaut 0,5. Le mot strictement change la réponse.']],
@@ -62,7 +62,7 @@ function installEngineeringA1Complement(){
       ['Valider hors de l’ajustement','Un petit résidu sur les données ajustées ne valide ni une prédiction hors domaine ni l’unité des mesures. Déclarer le modèle, préciser la pondération s’il y en a une et vérifier une lecture indépendante. Une corrélation des erreurs ne disparaît pas quand on répète la même observation.']
     ],
     dossier:'Dans la leçon MIT [1], repérer la différence entre le vecteur projeté, les paramètres et le résidu.',
-    activity:'Projeter y=(5,1) sur la droite engendrée par u=(1,2), puis vérifier le résidu.',
+    activity:'Dans le plan muni du produit scalaire euclidien usuel, projette orthogonalement y=(5,1) sur la droite engendrée par u=(1,2). Donne le résidu et vérifie son orthogonalité.',
     correction:'u·y=7 et u·u=5, donc a=7/5. La projection est (7/5,14/5), et le résidu (18/5,−9/5). Son produit scalaire avec u vaut (18−18)/5=0. Si tu as utilisé la norme sans la mettre au carré, reprends la condition d’orthogonalité.',
     quiz:['Deux colonnes colinéaires d’une matrice à deux colonnes et non nulles donnent quel rang ?',['0','1','2'],1,'Une seule direction indépendante est engendrée ; deux colonnes ne garantissent pas deux dimensions.'],
     seminar:'Un réglage A et un réglage B produisent les mêmes lectures dans tous les cas testés. Comment revoir l’expérience ?',
@@ -84,13 +84,13 @@ function installEngineeringA1Complement(){
       ['Ne pas conclure sur toute une série','Indiquer fichier et version, orientation, procédé, positions des prises, instrument et répétitions. Une variante usinée et une variante imprimée peuvent partager les cotes nominales mais pas les déformations ni l’état de surface. Ici il n’y a pas de mesure réelle ; trois coupons ne prouvent pas la capabilité. [2]']
     ],
     dossier:'Lire le périmètre ISO [1], puis distinguer sur un plan original exigence de jeu, cote d’une pièce et tolérance du procédé. [2] sert de contexte de conception, pas de règle de réception.',
-    activity:'Avec une ouverture mesurée 20,20 mm et le patin 19,92 mm, appliquer la marge ±0,03 mm au jeu et qualifier la mesure.',
+    activity:'Ouverture : 20,20 mm ; patin : 19,92 mm. Le jeu est ouverture moins patin, avec une marge de ±0,03 mm appliquée au jeu. La plage admissible est de 0,10 à 0,25 mm inclus. Calcule l’intervalle du jeu et dis si son inclusion dans la plage est démontrée.',
     correction:'J=20,20−19,92=0,28 mm et l’intervalle est 0,25–0,31 mm. L’intervalle touche la limite admissible à 0,25 mais ne reste pas dans la plage : non démontré, pas une preuve que le jeu est strictement hors spécification. Signaler le chevauchement au lieu de déclarer un échec certain.',
     quiz:['Quelle donnée permet de distinguer deux fabrications issues du même modèle ?',['Le titre du fichier seul','Le procédé, l’orientation et la version tracés dans le journal','L’aspect à l’écran'],1,'La traçabilité du procédé permet de relier la différence observée à une hypothèse sans prouver à elle seule une causalité.'],
     seminar:'Proposer une comparaison équitable entre essai imprimé et essai usiné, sans fabriquer de valeurs.',
     seminarAnswer:'Fixer même fonction et exigence, points de mesure et instrument. Pour chaque lot, conserver réglages, observations et répétitions. Rapporter séparément dispersion et marge, défauts de surface et décision. Ne pas attribuer une différence au procédé sans contrôler la matière ou l’outil.',
     glossary:[['Cote fonctionnelle','Dimension dont dépend une exigence de l’assemblage.'],['Règle de décision','Convention liant mesure, marge et conformité.']],
-    practice:[['TD · Frontière','Un jeu de 0,06 mm est accompagné d’une marge ±0,03 mm. Que conclure ?', 'Son intervalle 0,03–0,09 mm reste sous 0,10 mm, donc hors de la plage dans le cadre de la règle annoncée. Vérifier la marge et la face mesurée avant toute décision réelle.']],
+    practice:[['TD · Frontière','Un jeu de 0,06 mm est accompagné d’une marge ±0,03 mm. La plage admissible est de 0,10 à 0,25 mm inclus. Que conclure si tout l’intervalle doit être admissible pour prouver la conformité ?', 'Son intervalle 0,03–0,09 mm reste sous 0,10 mm, donc hors de la plage dans le cadre de la règle annoncée. Vérifier la marge et la face mesurée avant toute décision réelle.']],
     recall:['Quand une mesure démontre-t-elle la conformité selon cette règle ?','Lorsque tout l’intervalle élargi est inclus dans la plage admissible, frontières incluses ici.'],
     sources:['a1Drawing','machineDesign']
   });

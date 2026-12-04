@@ -2,8 +2,8 @@ registerA1Inquiry({robotique:{
  'architecture-interfaces':[
  'Un afficheur peut-il signaler « trajet terminé » alors que le mobile n’a pas bougé ?',
  'Prédis ce que permettent de conclure séparément trois traces fictives : une commande, une consommation et une position.',
- 'Sur un schéma de chariot pédagogique virtuel, relie demande, action et observation par trois flèches. Associe un journal de commandes à un relevé de position indépendant.',
- 'Un ordre est un flux d’information ; il ne prouve ni le transfert d’énergie ni le déplacement. Une interface vérifiable indique quantité, unité, sens et statut. La position observée dans le repère du sol apporte une preuve différente.',
+ 'Sur un chariot virtuel, la commande « avancer » est consignée à t=0 s, le journal électrique indique que le modèle a consommé 2 J sur une seconde et le relevé extérieur donne la même position à t=0 s et t=1 s. Relie demande, énergie et observation, puis identifie ce que chaque trace démontre.',
+ 'Un ordre est un flux d’information ; il ne prouve ni le transfert d’énergie ni le déplacement. Une interface vérifiable indique quantité, unité, sens et statut. Ici le relevé extérieur ne montre aucun déplacement net entre les deux instants ; il ne dit pas ce qui s’est passé entre eux.',
  'Un musée affiche « volet ouvert » dès qu’il envoie une commande. Quelle mesure distincte permettrait de vérifier cette phrase, sans modifier l’appareil ?',
  'Un relevé indépendant de la position réelle du volet au moment annoncé. Le journal de commande sert à dater une demande, pas à certifier une ouverture.',
  'Une mesure sans unité mais avec un identifiant valide suffit-elle pour interpréter une interface ?',

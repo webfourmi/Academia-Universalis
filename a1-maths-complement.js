@@ -177,7 +177,7 @@ const mathAnnualData=[
  ['Théorème fondamental','Pour f continue et F une primitive, ∫aᵇ f(x)dx=F(b)−F(a). L’accumulation G(x)=∫aˣ f(t)dt a pour dérivée f(x). Le choix de la constante de F ne change pas la différence.'],
  ['Découper au changement de signe','L’aire entre graphe et axe est ∫|f| lorsque f est continue. ∫ de −1 à 1 de x vaut 0 par symétrie, tandis que ∫|x| vaut 1. Une aire géométrique ne peut être négative.'],
  ['Calcule l’intégrale de 3x² entre 0 et 2.','Une primitive est x³, donc 8−0=8. Vérifier en dérivant x³ ; les bornes sont dans le domaine.'],
- ['Pour v(t)=t−1 de t=0 à 2, calcule déplacement et distance parcourue.','Primitive t²/2−t : déplacement nul. Le mobile recule de 0,5 m puis avance de 0,5 m, donc distance 1 m (si v en m/s et t en s).'],
+ ['Pour v(t)=(1 m/s²)t−1 m/s de 0 à 2 s, calcule le déplacement et la distance parcourue.','La primitive (0,5 m/s²)t²−(1 m/s)t vaut 0 m, −0,5 m puis 0 m à 0, 1 et 2 s. Déplacement nul ; distance parcourue 0,5+0,5=1 m.'],
  ['Que mesure l’intégrale d’une vitesse signée ?',['Distance parcourue','Déplacement signé','Accélération moyenne'],1,'La distance demande d’intégrer la valeur absolue de la vitesse.'],
  ['Primitive','Fonction dont la dérivée est la fonction donnée.']
 ],
@@ -187,7 +187,7 @@ const mathAnnualData=[
  ['Fixer la condition initiale','Si y(0)=y₀, la constante C vaut y₀. Une solution candidate doit vérifier indépendamment l’équation et la condition initiale. En divisant par y, on doit traiter à part la solution nulle.'],
  ['Approche d’un équilibre','Pour T′=−k(T−Tₐ) avec k>0 constant et ambiance Tₐ fixe, pose u=T−Tₐ. Alors u′=−ku et T=Tₐ+(T₀−Tₐ)exp(−kt). Les variations de Tₐ ou de k sortent de cette hypothèse.'],
  ['Résous y′=−2y, y(0)=5.','y(t)=5 exp(−2t). En dérivant, y′=−10 exp(−2t)=−2y. La valeur initiale vaut 5.'],
- ['Avec Tₐ=20, T₀=80 et k=0,1 min⁻¹, quand T vaut-elle 50 ?','T−20=60exp(−0,1t). Résoudre 30=60exp(−0,1t) : t=10 ln2≈6,93 min. La valeur est au-dessus de l’équilibre.'],
+ ['Le modèle de refroidissement est T′=−k(T−Tₐ) avec Tₐ=20 °C, T(0)=80 °C et k=0,1 min⁻¹. Quand T atteint-elle 50 °C ?','T−20=60exp(−0,1t). Résoudre 30=60exp(−0,1t) : t=10 ln2≈6,93 min. La valeur est au-dessus de l’équilibre.'],
  ['Pour T₀=Tₐ, quelle trajectoire ?',['Oscillation','Croissance indéfinie','Température constante'],2,'Le terme exponentiel est multiplié par zéro.'],
  ['Condition initiale','Valeur imposée à la solution à un instant de référence.']
 ],
@@ -206,8 +206,8 @@ const mathAnnualData=[
  ['Univers et événements','L’univers Ω est l’ensemble des issues. Un événement est un sous-ensemble de Ω. Dans un modèle fini équiprobable, P(A) est nombre de cas favorables divisé par nombre d’issues ; l’équiprobabilité est une hypothèse.'],
  ['Complément et union','P(non A)=1−P(A). Pour A et B, P(A∪B)=P(A)+P(B)−P(A∩B), car l’intersection est comptée deux fois dans la somme. Les événements disjoints ont une intersection vide.'],
  ['Ce que signifie indépendance','A et B sont indépendants si P(A∩B)=P(A)P(B). Deux événements disjoints de probabilités positives ne sont donc pas indépendants. « Ne surviennent pas ensemble » et « ne s’informent pas l’un l’autre » sont différents.'],
- ['Dé équilibré : A=pair, B=multiple de 3. Calcule P(A∪B).','A={2,4,6}, B={3,6}, intersection={6}. P(A∪B)=3/6+2/6−1/6=4/6=2/3.'],
- ['Avec ce dé, A et B sont-ils indépendants ?','P(A)P(B)=(1/2)(1/3)=1/6=P(A∩B), oui. Ils ne sont pas disjoints puisque 6 est commun.'],
+ ['Dé équilibré à six faces numérotées de 1 à 6 : A = « obtenir un nombre pair », B = « obtenir un multiple de 3 ». Calcule P(A∪B).','A={2,4,6}, B={3,6}, intersection={6}. P(A∪B)=3/6+2/6−1/6=4/6=2/3.'],
+ ['Pour un dé équilibré à six faces numérotées de 1 à 6, A = « obtenir un nombre pair » et B = « obtenir un multiple de 3 ». A et B sont-ils indépendants ?','P(A)P(B)=(1/2)(1/3)=1/6=P(A∩B), oui. Ils ne sont pas disjoints puisque 6 est commun.'],
  ['Pour deux événements disjoints de probabilités 0,3 et 0,2, quelle probabilité pour leur union ?',['0,06','0,3','0,5'],2,'L’intersection est vide, donc on additionne directement.'],
  ['Événement','Ensemble d’issues d’une expérience aléatoire.']
 ],
@@ -216,7 +216,7 @@ const mathAnnualData=[
  ['Fixer le dénominateur','Si P(B)>0, P(A|B)=P(A∩B)/P(B). On ne regarde que la population B. P(B|A) conditionne au contraire sur A ; les deux valeurs ne sont pas interchangeables.'],
  ['Bayes et fréquence','On peut réécrire P(A|B)=P(B|A)P(A)/P(B) en utilisant l’intersection. Pour une partition A et non A, P(B)=P(B|A)P(A)+P(B|non A)P(non A). Ces termes correspondent à deux chemins d’un arbre.'],
  ['Exemple hors santé','Sur 1 000 pièces, 20 sont défectueuses. Un contrôle signale 18 des 20 et 49 des 980 autres. Parmi 67 signalements, 18 sont de vrais défauts : environ 26,9 %, même si 90 % des défauts sont signalés.'],
- ['Calcule P(défaut|signal) avec 10 défauts, 8 vrais signaux et 22 faux signaux.','Il y a 30 signaux. Parmi eux 8 défauts : 8/30≈26,7 %. 8/10=80 % répond à la question inverse.'],
+ ['Une pièce est choisie uniformément dans un lot. Le contrôle a signalé 8 des 10 pièces défectueuses et 22 pièces saines, sans doublon. Calcule P(défaut|signal).','Il y a 30 signaux. Parmi eux 8 défauts : 8/30≈26,7 %. 8/10=80 % répond à la question inverse.'],
  ['S’il n’y a aucun signal, que vaut P(défaut|signal) selon la formule ?','Elle n’est pas définie : on conditionne sur un événement de probabilité nulle. Rien n’autorise à la poser à zéro ici.'],
  ['Dans P(A|B), quel événement correspond au dénominateur ?',['A','B','A∩B'],1,'Le dénominateur mesure l’ensemble sur lequel on conditionne.'],
  ['Taux de base','Probabilité de l’événement avant d’observer le résultat utilisé pour conditionner.']
@@ -267,7 +267,7 @@ const mathAnnualData=[
  ['Explorer par couches','Un parcours en largeur utilise une file et marque les sommets avant de les enfiler. Pour un graphe sans poids, il découvre d’abord les sommets à distance un, puis deux, et ainsi de suite. On peut enregistrer un prédécesseur pour reconstruire un chemin.'],
  ['Choisir le coût','Si A vers C est une arête de coût 9, et A→B puis B→C coûtent 2 chacun, le chemin à une arête n’est pas le moins coûteux. Un parcours en largeur ne résout pas ce problème pondéré sans adaptation.'],
  ['Graphe orienté A→B, A→C, B→D, C→D et D→A. Quel nombre minimal d’arêtes entre A et D ?','Distance 2 ; A,B,D et A,C,D sont deux chemins. La file marque D à sa première découverte et n’enfile pas A à nouveau depuis D.'],
- ['Donne une paire où l’ordre des voisins change le chemin retenu, pas la distance.','Dans le graphe précédent, traiter B avant C choisit A,B,D ; traiter C avant B choisit A,C,D. Les deux longueurs sont 2.'],
+ ['Dans le graphe orienté A→B, A→C, B→D, C→D et D→A, compare le premier chemin trouvé par parcours en largeur de A à D en traitant les voisins de A dans l’ordre B puis C, ou C puis B. Compare aussi les longueurs.','Dans le graphe précédent, traiter B avant C choisit A,B,D ; traiter C avant B choisit A,C,D. Les deux longueurs sont 2.'],
  ['Un parcours en largeur minimise directement…',['Le nombre d’arêtes pour un graphe non pondéré','Le coût quelconque d’un réseau','La somme des degrés'],0,'Les couches sont des distances en nombre d’arêtes.'],
  ['Adjacence','Relation entre sommets directement reliés.']
 ],
@@ -286,7 +286,7 @@ const mathAnnualData=[
  ['Capitalisation simple','Pour capital initial C₀, taux r par période et durée n, un intérêt simple calculé sur le capital d’origine donne Cₙ=C₀(1+nr). L’augmentation par période est constante.'],
  ['Capitalisation composée','Si chaque période applique le taux au capital courant, Cₙ=C₀(1+r)ⁿ. Les intérêts antérieurs capitalisent. Assure-toi que n compte la période du taux ; un taux annuel n’est pas un taux mensuel.'],
  ['Limites du modèle','Les deux formules ne tiennent pas compte des frais, de l’inflation ou de taux variables. Avec taux r₁ puis r₂, les facteurs se multiplient. Une hausse de 10 % suivie d’une baisse de 10 % donne 1,10×0,90=0,99.'],
- ['Compare 1 000 € à 5 % pendant deux périodes en simple et en composé.','Simple : 1 000(1+2×0,05)=1 100 €. Composé : 1 000×1,05²=1 102,50 €. L’écart de 2,50 € correspond à l’intérêt de 5 % sur 50 € déjà gagnés.'],
+ ['Un capital initial de 1 000 € est rémunéré à 5 % par période, sans frais ni mouvement. Compare les montants après deux périodes, à intérêt simple puis à intérêt composé.','Simple : 1 000(1+2×0,05)=1 100 €. Composé : 1 000×1,05²=1 102,50 €. L’écart de 2,50 € correspond à l’intérêt de 5 % sur 50 € déjà gagnés.'],
  ['Calcule les effets de deux pourcentages successifs : +20 %, puis −20 %.','Le facteur est 1,2×0,8=0,96, soit une baisse nette de 4 % sur le capital initial. Les bases des deux pourcentages diffèrent.'],
  ['Un taux +10 %, puis −10 % donne…',['Retour exact au départ','−1 %','+1 %'],1,'Le produit des facteurs vaut 0,99 : la seconde variation s’applique à une autre base.'],
  ['Facteur multiplicatif','Nombre par lequel on multiplie le niveau initial, égal à 1+r pour une variation relative r.']
@@ -296,8 +296,8 @@ const mathAnnualData=[
  ['Modèle et observations','Un modèle relie des variables sous hypothèses. Décider de mesurer la taille d’une population à temps fixes transforme le problème en une suite Nₙ. Une croissance relative fixe décrit un cas idéal, pas une loi de toutes les populations.'],
  ['Deux scénarios','Une croissance additive Nₙ₊₁=Nₙ+a ajoute a à chaque période. Une croissance multiplicative Nₙ₊₁=(1+r)Nₙ accroît proportionnellement. Quand N₀=100, a=10 et r=10 %, les deux donnent N₁=110 mais divergent ensuite.'],
  ['Comparer avec le réel','Calcule un écart observé−prédit dans l’unité des mesures. Un résidu peut refléter du bruit, un protocole ou une hypothèse fausse. Tester sur une période non utilisée pour l’ajustement ; ne pas extrapoler sans discuter ressources ou changement de conditions.'],
- ['Calcule les prévisions à n=2 et 3 dans les deux modèles ci-dessus.','Additif : 120 puis 130. Multiplicatif : 121 puis 133,1. Les effectifs décimaux sont des valeurs du modèle, non un comptage observé.'],
- ['Si l’observation est 122 à n=2, compare les erreurs absolues.','L’additif s’écarte de 2 et le multiplicatif de 1. Un seul écart favorable ne prouve pas une loi ; tester d’autres périodes et la précision des données.'],
+ ['Un effectif part de 100 à n=0. Le premier modèle ajoute 10 à chaque période ; le second augmente de 10 % par période. Calcule les prévisions de chacun à n=2 et n=3.','Additif : 120 puis 130. Multiplicatif : 121 puis 133,1. Les effectifs décimaux sont des valeurs du modèle, non un comptage observé.'],
+ ['Un effectif part de 100 au rang 0. Le premier modèle ajoute 10 à chaque période ; le second augmente de 10 % par période. Si l’observation vaut 122 au rang 2, compare les erreurs absolues des deux modèles.','L’additif s’écarte de 2 et le multiplicatif de 1. Un seul écart favorable ne prouve pas une loi ; tester d’autres périodes et la précision des données.'],
  ['Pourquoi séparer données d’ajustement et données de vérification ?',['Pour juger une prédiction hors de la calibration','Pour garantir une extrapolation vraie','Pour supprimer toute mesure'],0,'On limite le risque de seulement reproduire les données déjà utilisées pour régler le modèle.'],
  ['Résidu','Différence signée entre une valeur observée et la valeur prédite.']
 ],
@@ -307,7 +307,7 @@ const mathAnnualData=[
  ['Deux preuves qui se contrôlent','Pour périmètre 2s, l’aire A=x(s−x)=s²/4−(x−s/2)² atteint son maximum en x=s/2. On peut aussi dériver : A′=s−2x. Même résultat, deux vérifications ; les hypothèses sont visibles.'],
  ['Conclusion et limites','Un tableau numérique suggère un maximum, mais ne couvre que ses lignes. La preuve vaut pour tout rectangle admissible ; elle ne traite pas toute autre forme, ni une contrainte différente. Joins données, calculs, source et une question de prolongement.'],
  ['Pour périmètre 24 m, calcule les dimensions d’aire maximale.','s=12 m. Les deux côtés valent 6 m, d’où aire 36 m². Le carré complété montre que tout écart de x diminue l’aire d’un carré positif.'],
- ['Que change un côté contraint à x≤4 m avec le même périmètre ?','A(x)=x(12−x) croît jusqu’à 6, donc sur ]0;4] le maximum est à x=4, largeur restante 8, aire 32 m². La solution non contrainte n’est plus admissible.'],
+ ['Parmi les rectangles de périmètre 24 m dont un côté mesure au plus 4 m, quelles dimensions maximisent l’aire et quelle est cette aire ?','A(x)=x(12−x) croît jusqu’à 6, donc sur ]0;4] le maximum est à x=4, largeur restante 8, aire 32 m². La solution non contrainte n’est plus admissible.'],
  ['Que garantit un tableau de cinq valeurs ?',['Une preuve globale d’optimalité','Une comparaison sur les cinq valeurs','Que toutes les valeurs ont été testées'],1,'Une preuve indépendante couvre les valeurs non testées.'],
  ['Reproductibilité','Possibilité pour un lecteur de suivre les mêmes hypothèses, données et étapes.']
 ]
@@ -399,7 +399,7 @@ const mathAnnualExamData=[
  ['Cycle I · Généralité et preuves','30 min',
   'Démontre que pour tout entier n≥1, 1+2+…+n=n(n+1)/2. Puis nie correctement l’énoncé. Pourquoi vérifier seulement n=1,2,3 ne suffit-il pas ?',
   ['Initialisation et domaine · 4 points','Hérédité avec calcul · 8 points','Négation correcte et justification · 5 points','Limites du contrôle fini · 3 points'],
-  'Au rang 1, 1=1×2/2. Si la formule vaut au rang n, ajouter n+1 donne n(n+1)/2+(n+1)=(n+1)(n+2)/2. Par récurrence, elle vaut pour tout n≥1. La négation est « il existe un entier n≥1 pour lequel les deux membres diffèrent ». Trois contrôles ne prouvent pas le passage de tout rang au suivant.'],
+  'Au rang 1, 1=1×2/2. Si la formule vaut pour un entier n≥1 arbitraire, ajouter n+1 donne n(n+1)/2+(n+1)=(n+1)(n+2)/2. Par récurrence, elle vaut pour tout entier n≥1. La négation est « il existe un entier n≥1 pour lequel les deux membres diffèrent ». Trois contrôles ne prouvent pas le passage de tout rang au suivant.'],
  ['Cycle II · Changer de représentation','40 min',
   'Résous (x²−9)/(x−3)≥7 en donnant le domaine. Résous ensuite e^(−0,1t)=1/4 pour t≥0. Enfin, calcule module et argument d’un complexe z=−1+i et vérifie par ses coordonnées.',
   ['Domaine et inéquation · 7 points','Équation exponentielle · 6 points','Forme polaire justifiée · 7 points'],
@@ -409,21 +409,21 @@ const mathAnnualExamData=[
   ['Matrice, noyau et image · 8 points','Valeurs et vecteurs propres · 8 points','Projection vérifiée · 4 points'],
   'La matrice est [[2,1],[0,1]]. Son déterminant 2 est non nul : noyau {0}, image ℝ². Les valeurs propres sont 2 et 1. Pour 2, prendre (1,0) ; pour 1, prendre (−1,1). Le projeté vaut (3/2,3/2), le résidu (1/2,−1/2) est orthogonal à (1,1).'],
  ['Cycle IV · Évolution et accumulation','45 min',
-  'Un mobile a vitesse v(t)=2t−2 (m/s) pour 0≤t≤3 s et position x(0)=5 m. Calcule x(t), son minimum sur l’intervalle et la distance parcourue. Approxime x(1,1) par la tangente en 1 et vérifie l’erreur.',
+  'Entre 0 et 3 s, un mobile a pour vitesse v(t)=(2 m/s²)t−2 m/s et pour position initiale x(0)=5 m. Calcule x(t), son minimum sur l’intervalle et la distance parcourue. Approxime x(1,1) par la tangente en 1 et vérifie l’erreur.',
   ['Primitive et condition initiale · 6 points','Minimum justifié · 5 points','Distance et unités · 5 points','Tangente et erreur · 4 points'],
   'x(t)=5+t²−2t. v s’annule à 1 et change de négative à positive : minimum x(1)=4 m. Positions 5,4,8 aux instants 0,1,3 ; distance 1+4=5 m. La tangente en 1 est horizontale, approximation 4 m. La valeur exacte est 4,01 m : erreur 0,01 m.'],
  ['Cycle V · Interpréter une incertitude','40 min',
-  'Parmi 500 pièces, 25 sont défectueuses. Un contrôle signale 20 défauts et 19 pièces saines. Calcule P(signal|défaut), P(défaut|signal) et une phrase qui les distingue. Une mesure non biaisée de dispersion σ=8 est répétée 16 fois indépendamment : quelle est l’erreur-type de sa moyenne ? Que change un décalage systématique de +2 ?',
+  'Parmi 500 pièces, 25 sont défectueuses. Un contrôle signale 20 des 25 pièces défectueuses et 19 pièces saines. Choisis ensuite une pièce uniformément dans le lot. Calcule P(signal|défaut), P(défaut|signal) et une phrase qui les distingue. Une mesure non biaisée d’écart-type individuel σ=8 unités est répétée 16 fois indépendamment : quelle est l’erreur-type de sa moyenne ? Que change un décalage systématique de +2 ?',
   ['Tableau de fréquences · 4 points','Calcul conditionnel et interprétation · 8 points','Erreur-type et hypothèses · 4 points','Discussion du biais · 4 points'],
-  'Parmi les 25 défauts, 20 signaux : 80 %. Parmi les 39 signaux, 20 défauts : 20/39≈51,3 %. Le premier conditionne sur les défauts, le second sur les signaux. Sous indépendance, erreur-type 8/√16=2. Un décalage constant de +2 déplace la moyenne attendue de 2 et ne se corrige pas en répétant.'],
+  'Parmi les 25 défauts, 20 signaux : 80 %. Parmi les 39 signaux, 20 défauts : 20/39≈51,3 %. Le premier conditionne sur les défauts, le second sur les signaux. Sous indépendance, erreur-type 8/√16=2 unités. Un décalage constant de +2 déplace la moyenne attendue de 2 et ne se corrige pas en répétant.'],
  ['Cycle VI · Justifier une modélisation','45 min',
   'Une suite de 200 objets croît de 10 par période dans le modèle A et de 5 % dans le modèle B. Compare n=1 et n=4. L’observation à n=4 est 242 : discute le choix de modèle. Enfin, effectue deux divisions dichotomiques pour approcher √5 sur [2;3] et donne une erreur maximale pour le milieu.',
   ['Deux modèles et calculs · 7 points','Comparaison et limites · 6 points','Dichotomie et erreur · 7 points'],
   'n=1 : 210 pour les deux. n=4 : 240 et 200×1,05⁴≈243,10. Les erreurs absolues sont 2 et environ 1,10. Un seul point, sans incertitude ni validation hors calibration, ne suffit pas pour choisir une loi générale. Pour f=x²−5, f(2,5)>0 et f(2,25)>0 ; garde [2;2,25]. Le milieu 2,125 a une erreur ≤0,125.'],
  ['Épreuve intégrée','90 min',
-  'Une distance est modélisée par x(t)=12−6e^(−t/2) en mètres pour t≥0 (t en secondes). A : donne x(0), les variations et le temps où x atteint 9 m. B : justifie une approximation de ce temps à 0,125 s près en partant de [1;2], avec deux divisions et un milieu. C : un contrôle compare deux capteurs pour 1 000 observations : 40 défauts, 32 vrais signaux, 48 faux signaux. Interprète la probabilité d’un défaut sachant le signal. D : justifie l’égalité 1+3+…+(2n−1)=n², et explique pourquoi tes résultats ne prouvent pas la validité physique du modèle.',
+  'La distance en mètres est modélisée par x(t)=(12 m)−(6 m)e^(−t/(2 s)) pour t≥0. A : donne x(0), les variations et le temps où x atteint 9 m. B : justifie une approximation de ce temps à 0,125 s près en partant de [1;2], avec deux divisions et un milieu. C : un capteur donne au plus un signal pour chaque pièce. Parmi 1 000 pièces, 40 sont défectueuses : 32 d’entre elles déclenchent le signal, ainsi que 48 pièces saines. Pour une pièce choisie uniformément dans le lot, interprète P(défaut sachant signal). D : démontre que 1+3+…+(2n−1)=n² pour tout entier n≥1 et propose une vérification par mesures, indépendante du calcul, du modèle de distance.',
   ['Fonction, dérivée, équation · 6 points','Encadrement justifié · 5 points','Conditionnement et interprétation · 4 points','Preuve et limites · 5 points'],
-  'A : x(0)=6 m, x′=3e^(−t/2)>0, donc croissance. x=9 donne e^(−t/2)=1/2 puis t=2ln2≈1,386 s. B : x(1)≈8,36, x(2)≈9,79. x(1,5)≈9,17>9 ; garde [1;1,5]. x(1,25)≈8,79<9 ; garde [1,25;1,5]. Milieu 1,375 et erreur ≤0,125 s. C : 80 signaux dont 32 vrais, donc 40 %. Ce n’est pas 32/40=80 %, probabilité du signal sachant le défaut. D : rang 1 : 1=1² ; ajouter 2(n+1)−1 au total n² donne (n+1)². La preuve vaut dans le modèle des entiers ; la courbe physique exige des observations et un contrôle des écarts.']
+  'A : x(0)=6 m, x′=(3 m/s)e^(−t/(2 s))>0, donc croissance. x=9 donne e^(−t/2)=1/2 puis t=2ln2≈1,386 s. B : x(1)≈8,36, x(2)≈9,79. x(1,5)≈9,17>9 ; garde [1;1,5]. x(1,25)≈8,79<9 ; garde [1,25;1,5]. Milieu 1,375 et erreur ≤0,125 s. C : 80 signaux dont 32 vrais, donc 40 %. Ce n’est pas 32/40=80 %, probabilité du signal sachant le défaut. D : rang 1 : 1=1² ; ajouter 2(n+1)−1 au total n² donne (n+1)². Par récurrence, l’égalité vaut à chaque entier n≥1. Pour vérifier le modèle physique, réserve plusieurs instants non employés pour l’ajuster, relève les distances et compare mesure et prédiction en tenant compte de la précision du dispositif.']
 ];
 const mathAnnualProjects=mathAnnualExamData.map(([label,minutes,question,rubric,correction],i)=>({
  id:i===6?'math-annee1-examen':'math-cycle'+(i+1)+'-examen',
