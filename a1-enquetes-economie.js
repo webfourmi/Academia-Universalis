@@ -43,7 +43,7 @@ registerA1Inquiry({economie:{
  'firme-couts':[
   'Une cuisine collective fabrique des lots. Un lot supplémentaire coûte-t-il le coût moyen des précédents ?',
   'Précise quel montant dépend de la prochaine décision et ce qu’il faudrait comparer pour décider si un lot additionnel est intéressant.',
-  'Données fictives : coûts totaux à 0, 1, 2 et 3 lots : 60 €, 83 €, 102 € et 136 €. À trois lots, le troisième rapporte 28 € ; le coût à zéro est engagé sur ce créneau.',
+  'Données fictives : coûts totaux à 0, 1, 2 et 3 lots : 60 €, 83 €, 102 € et 136 €. Le troisième ajoute 28 € aux recettes sans modifier celles des deux premiers ; le coût à zéro est engagé sur ce créneau.',
   'Le coût moyen de deux lots est 102/2 = 51 €/lot. Passer de deux à trois ajoute seulement 136−102 = 34 €, plus que les 28 € reçus : ce passage dégrade le résultat de 6 €. Cela ne tranche ni les autres quantités ni l’horizon où les dépenses auparavant fixes deviennent évitables.',
   'Une fabrique peut accepter une commande tardive si elle ouvre une deuxième ligne, avec un coût de mise en route. Quel calcul répond au bon choix ?',
   'Comparer les coûts et recettes totaux avec et sans la commande, en incluant la mise en route évitable, le temps et d’éventuelles commandes déplacées. Le coût moyen du mois précédent ne mesure pas le saut ni le coût d’opportunité de cette décision.',
@@ -105,8 +105,8 @@ registerA1Inquiry({economie:{
   'Écris le dénominateur de chaque taux et prédis ce qui se passerait si certains chômeurs sortaient de la population active.',
   'Données fictives, même population de référence de 800 personnes : 480 en emploi et 60 en chômage au sens de l’enquête ; 20 de ces dernières cessent de rechercher et ne satisfont plus les conditions de classement, sans trouver d’emploi.',
   'Avant, 540 actifs et 60 chômeurs : environ 11,1 % de chômage. Après, 520 actifs et 40 chômeurs : environ 7,7 %. Le taux d’emploi reste 480/800 = 60 %, l’activité passe de 67,5 % à 65 %. La baisse de chômage ne prouve donc pas une création d’emploi ; des situations proches de l’activité peuvent être classées différemment selon les conditions de l’enquête.',
-  'Un autre territoire gagne de nouveaux habitants en âge de travailler, dont une partie ne travaille pas encore. Le nombre d’emplois augmente. Peut-on dire que l’accès à l’emploi s’améliore à partir du compte brut ?',
-  'Non. Comparer les emplois à la population de référence de chaque date, et les personnes classées au chômage selon la définition de l’enquête aux actifs pour le taux de chômage. Examiner la composition et l’évolution des groupes, ainsi que l’incertitude d’enquête ; une hausse du nombre peut coexister avec une baisse du taux.',
+  'Un autre territoire gagne de nouveaux habitants en âge de travailler, dont une partie ne travaille pas encore. Le nombre de résidents en emploi augmente. Peut-on dire que le taux d’emploi s’améliore à partir de ce seul nombre ?',
+  'Non. Diviser à chaque date le nombre de résidents en emploi de la tranche d’âge retenue par le nombre total de résidents de cette même tranche. Les postes de travail localisés dans le territoire, éventuellement occupés par des non-résidents, ne sont pas ce numérateur. Pour le taux de chômage, diviser le nombre de chômeurs au sens de l’enquête par le nombre d’actifs de référence. Examiner la composition et l’évolution des groupes, ainsi que l’incertitude d’enquête ; une hausse du nombre peut coexister avec une baisse du taux.',
   'Une personne sans emploi qui n’est pas disponible et n’a ni recherché un travail ni déjà trouvé un emploi qui commence bientôt est-elle automatiquement chômeuse au sens du BIT ?',
   'Non. Le chômage au sens du BIT exige des conditions définies d’absence d’emploi, de disponibilité et de démarche ou de prise d’emploi prochaine. Consulter la classification et les indicateurs proches pour une autre question.'
  ],
@@ -164,7 +164,7 @@ registerA1Inquiry({economie:{
   'Un territoire produit plus par heure que son voisin dans deux activités. Cela exclut-il un intérêt commun à échanger ?',
   'Par heure, A produit soit 12 paniers soit 6 unités de tissu ; B soit 6 paniers soit 4 unités de tissu. Rendements constants, aucun frais. Calcule le coût d’un panier en tissu pour chacun ; propose un prix d’échange qui permettrait aux deux de gagner.',
   'Cas fictif : par heure, A produit soit 12 paniers soit 6 unités de tissu ; B soit 6 paniers soit 4 unités de tissu. Rendements constants, deux biens et pas de frais de commerce.',
-  'Un panier coûte 6/12 = 0,5 unité de tissu à A, et 4/6 = 2/3 (≈ 0,667) à B. A a l’avantage comparatif en paniers ; B en tissu, puisque le tissu lui coûte 6/4 = 1,5 panier contre 2 à A. À un prix strictement compris entre 0,5 et 2/3 unité de tissu pour un panier, les deux peuvent améliorer le choix disponible dans le modèle. Cela ne garantit ni distribution uniforme ni disparition des coûts d’adaptation.',
+  'Un panier coûte 6/12 = 0,5 unité de tissu à A, et 4/6 = 2/3 (≈ 0,667) à B. A a l’avantage comparatif en paniers ; B en tissu, puisque le tissu lui coûte 6/4 = 1,5 panier contre 2 à A. Pour un panier, A veut recevoir plus de 0,5 unité de tissu, qu’il aurait pu produire à la place ; B veut céder moins de 2/3 d’unité, coût de sa production du panier. À un prix strictement compris entre ces bornes, le gain unitaire est positif pour les deux, si l’échange est réalisable dans les capacités disponibles. Cela ne garantit ni distribution uniforme ni disparition des coûts d’adaptation.',
   'Deux ateliers doivent produire affiches et cartons. Le meilleur dans les deux a déjà une machine fortement sollicitée la semaine suivante. Comment le délai et la capacité peuvent-ils modifier la comparaison ?',
   'Recalculer les quantités abandonnées, y compris les commandes déjà engagées, dans la fenêtre disponible. À capacité saturée ou délai contraint, un coût constant basé sur une heure moyenne ne décrit pas la prochaine unité. La spécialisation doit être testée avec ces contraintes.',
   'Pourquoi le classement des productivités absolues ne suffit-il pas pour connaître les avantages comparatifs ?',
@@ -312,3 +312,37 @@ registerA1CharterCases({economie:{
  'taux-transmission':['Document institutionnel original · BCE · schéma des canaux de transmission','BCE · Transmission de la politique monétaire','https://www.ecb.europa.eu/mopo/intro/transmission/html/index.en.html','La BCE présente plusieurs canaux : taux de marché et conditions bancaires, anticipations, prix d’actifs et change. Situe le coût d’un nouveau prêt et celui d’un contrat existant à taux fixe dans cette chaîne. Le premier peut s’ajuster alors que le second ne change pas immédiatement.','Le schéma décrit des canaux, sans fournir ici une mesure causale d’une décision ou un calendrier garanti. Lien institutionnel uniquement ; diagramme non reproduit.'],
  monnaie:['Publication d’une banque centrale · Bank of England, Quarterly Bulletin, 2014 T1','McLeay, Radia et Thomas · Money in the modern economy: an introduction','https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-in-the-modern-economy-an-introduction','Le document explique comment la monnaie peut servir à fixer des unités de comparaison, à régler et à garder un pouvoir d’achat pour plus tard ; il distingue aussi plusieurs formes de monnaie. Pour un bon de paiement à durée limitée, vérifie chacune de ces fonctions séparément au lieu de conclure à partir de sa seule valeur faciale.','Explication ancrée dans un cadre institutionnel britannique documenté ; le transfert au bon est un scénario pédagogique. Lien seulement, sans extrait ni illustration réutilisée.']
 }});
+
+// Cas résolus distincts des transferts enregistrés.
+registerA1WorkedExamples({
+  "economie": {
+    "elasticite": [
+      "Pourquoi diviser par la moyenne des deux prix ?",
+      "Marché fictif, même salle et mêmes horaires : A, 8 € pour 150 billets ; B, 12 € pour 90 billets. On suppose que seule la tarification change et que la capacité ne limite pas les ventes.",
+      "Le prix moyen est 10 € et la quantité moyenne est 120 billets. De A vers B, la variation relative calculée au point milieu vaut 4/10 = 40 % pour le prix et −60/120 = −50 % pour la quantité. L’élasticité vaut −50/40 = −1,25 (valeur absolue : 1,25). De B vers A, les changements de signe se compensent : on retrouve −1,25. Diviser par un prix de départ différent aurait donné deux résultats. Ce calcul compare deux points ; il n’identifie pas la demande si les horaires ou la capacité ont changé.",
+      "OpenStax, Principles of Microeconomics, §5.1",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply"
+    ],
+    "firme-couts": [
+      "Combien coûte la commande de plus ?",
+      "Atelier fictif : à deux lots, recette 130 €, coût total 100 €. À trois lots, recette 158 €, coût total 140 €. La réservation de la machine est déjà incluse dans les deux coûts. Rien d’autre ne varie.",
+      "À deux lots, le résultat est 130 − 100 = 30 €. À trois, il est 158 − 140 = 18 €. On peut retrouver la baisse de 12 € sans recalculer les résultats : la commande apporte 28 € mais ajoute 40 € de coût. Le coût moyen de départ, 100/2 = 50 € par lot, n’est pas le coût de la décision. Une commande additionnelle peut dégrader le résultat même si l’atelier reste bénéficiaire.",
+      "OpenStax, Principles of Economics, §7.3",
+      "https://openstax.org/books/principles-economics-3e/pages/7-3-costs-in-the-short-run"
+    ],
+    "inflation-indices": [
+      "Deux taux opposés, deux dates de référence",
+      "Indice fictif d’un même panier : janvier A = 100 ; décembre A = 110 ; janvier B = 108. Janvier B suit immédiatement décembre A, et vient douze mois après janvier A.",
+      "Pour le mois, la référence est 110 : (108 − 110)/110 ≈ −1,82 %. Pour l’année, la référence est 100 : (108 − 100)/100 = +8 %. Le même indice 108 est en dessous de l’un et au-dessus de l’autre. Avant d’interpréter un taux, écris les deux dates et entoure la valeur de départ : c’est elle qui est au dénominateur. Un panier représentatif n’est pas le budget individuel de chaque ménage.",
+      "Insee, définition de l’indice des prix à la consommation",
+      "https://www.insee.fr/fr/metadonnees/definition/c1557"
+    ],
+    "enquete-economique": [
+      "Construire une comparaison sans inventer la cause",
+      "Cas fictif : à A, la part d’usagers passe de 30 % à 45 % après la mesure. À B, sans mesure, de 35 % à 43 %. Les dates et la définition d’usager sont les mêmes. On ne dispose que de ces deux dates.",
+      "À A, le gain est de 15 points ; à B, de 8. L’écart entre les gains est de 7 points. Si l’on suppose qu’en l’absence de mesure A aurait évolué comme B, le scénario de comparaison pour A est 30 + 8 = 38 %, à comparer aux 45 % observés. Mais un nouvel équipement ouvert seulement à A pourrait aussi expliquer une partie du gain. Le calcul est descriptif ; l’interprétation causale requiert des hypothèses et des vérifications supplémentaires.",
+      "Callaway et Sant’Anna, Difference-in-Differences with Multiple Time Periods, 2021 · hypothèse de tendances parallèles",
+      "https://doi.org/10.1016/j.jeconom.2020.12.001"
+    ]
+  }
+});

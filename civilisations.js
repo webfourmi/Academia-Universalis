@@ -823,6 +823,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
+      ${a1WorkedExample(key,lesson.id)}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
       ${engineeringCode}
       ${glossaryMarkup}

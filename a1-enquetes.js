@@ -3,6 +3,29 @@ const a1InquiryRegistry=new Map();
 const a1InquiryStages=['opening','transfer','recall'];
 const a1CharterCases=new Map();
 const a1CharterInstallers=[];
+const a1WorkedExamples=new Map();
+function registerA1WorkedExamples(courses){
+ for(const [course,lessons] of Object.entries(courses)){
+  for(const [id,row] of Object.entries(lessons)){
+   const key=course+':'+id;
+   if(a1WorkedExamples.has(key)||row.length!==5||row.some(v=>typeof v!=='string'||!v.trim())||!row[4].startsWith('https://')){
+    throw Error('Exemple guidé invalide : '+key);
+   }
+   a1WorkedExamples.set(key,Object.freeze(row.slice()));
+  }
+ }
+}
+function a1WorkedExample(course,id){
+ const row=a1WorkedExamples.get(course+':'+id);
+ if(!row)return '';
+ const [title,caseText,reasoning,reference,url]=row;
+ return `<aside class="card" data-a1-worked-example aria-labelledby="a1-worked-example-title">
+  <h3 id="a1-worked-example-title">${e(title)}</h3>
+  <p><strong>Données du cas.</strong> ${e(caseText)}</p>
+  <p><strong>Raisonnement, étape par étape.</strong> ${e(reasoning)}</p>
+  <p><a href="${e(url)}" target="_blank" rel="noopener">${e(reference)} (approfondissement facultatif)</a></p>
+ </aside>`;
+}
 function registerA1CharterInstaller(install){
  if(typeof install!=='function')throw Error('Installation éditoriale invalide');
  a1CharterInstallers.push(install);

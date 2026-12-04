@@ -36,7 +36,7 @@ registerA1Inquiry({logique:{
  'Compare les quatre cas d’appartenance. Pose explicitement si la règle exige exactement une appartenance ou au moins une.',
  'Si le « ou » est inclusif, une personne dans les deux publics est admissible ; dans le « ou exclusif », elle est exclue. Les deux règles coïncident quand une seule proposition est vraie et divergent quand les deux le sont. Le texte réel doit lever l’ambiguïté s’il a des effets concrets.',
  'Un formulaire doit refuser à la fois les dossiers sans aucune pièce et ceux qui ont fourni deux justificatifs contradictoires. Chaque dossier peut fournir A ou B. Propose une règle sans ambiguïté et deux tests dont au moins un qui la distingue d’une règle « au moins un ». ',
- 'Exiger exactement un des deux : (A∨B)∧¬(A∧B). Avec A et B tous deux fournis, la règle proposée refuse et le « au moins un » accepte. Sans aucune pièce, les deux refusent ; ce contrôle vérifie la première exigence mais ne les sépare pas. Si deux pièces ne sont pas toujours contradictoires, une règle documentaire plus précise est nécessaire.',
+ 'Si A et B sont toujours contradictoires lorsqu’ils sont fournis ensemble, exiger exactement un des deux : (A∨B)∧¬(A∧B). Si certains dossiers ont des pièces compatibles, cette règle est trop stricte : noter C pour « les deux pièces sont incompatibles », et accepter (A∨B)∧¬(A∧B∧C). Tester un dossier vide (refus dans les deux règles) puis un dossier avec A et B incompatibles (refus ici, acceptation avec le simple « au moins un »). Quand les deux sont compatibles, la seconde règle accepte.',
  'Pour que P∧Q soit vraie, la vérité d’une seule proposition suffit-elle ?',
  'Non, la conjonction exige les deux. « Une seule » est une condition d’une alternative exclusive, pas de ET.'
  ],
@@ -95,7 +95,7 @@ registerA1Inquiry({logique:{
  'Marque les occurrences libres avant d’effectuer une moindre substitution.',
  'Compare (∃x F(x))∧G(x) avec ∃x(F(x)∧G(x)). Domaine a,b ; F vaut seulement pour a et G seulement pour b.',
  'Dans la première formule, G(x) conserve un x libre ; avec x=b, la formule est vraie. Dans la seconde, un même objet doit vérifier F et G, impossible dans ce modèle. Déplacer une parenthèse modifie la portée, pas seulement la présentation.',
- 'Un dossier écrit F(u) ∧ ∃v ∀w R(u,v,w) ; u, v, w représentent des variables. Le dossier F doit recevoir la même valeur de v partout où u est libre, tandis que le choix interne d’un témoin ne doit pas changer. Un lecteur propose F(v) ∧ ∃v ∀w R(v,v,w). Diagnostique ce qui ne va pas et corrige l’expression. Pour éprouver les deux lectures, prends deux objets a et b, F vrai pour a seulement et R vrai seulement pour les triplets (a,b,a) et (a,b,b), avec v libre attribué à a.',
+ 'Un dossier écrit F(u) ∧ ∃v ∀w R(u,v,w) ; u, v, w représentent des variables. Remplace chaque occurrence libre de u par la même variable libre v, sans changer le rôle du témoin choisi par le quantificateur. Un lecteur propose F(v) ∧ ∃v ∀w R(v,v,w). Diagnostique ce qui ne va pas et corrige l’expression. Pour éprouver les deux lectures, prends deux objets a et b, F vrai pour a seulement et R vrai seulement pour les triplets (a,b,a) et (a,b,b), avec v libre attribué à a.',
  'Le v substitué à u doit rester libre dans F et dans R. Renomme d’abord le v lié en z (une variable fraîche), puis écris F(v) ∧ ∃z ∀w R(v,z,w). Pour v=a, F(a) est vraie et z=b rend R(a,b,w) vraie pour a et b. La version proposée exige un triplet R(v,v,w) pour tout w ; aucune des seules lignes vraies ne possède ses deux premières places égales. Elle est fausse alors que la formule corrigée est vraie.',
  'Dans ∀x (H(x) ∨ R(x,y)), quelle variable reste libre ?',
  'y reste libre ; chaque occurrence de x se trouve dans la portée de ∀x, et aucun quantificateur ne lie y.'
@@ -227,4 +227,38 @@ registerA1CharterInstaller(()=>{
   lesson.prerequisite=entry;
   lesson.learningSummary=summary;
  }
+});
+
+// Cas résolus distincts des transferts enregistrés.
+registerA1WorkedExamples({
+  "logique": {
+    "validite": [
+      "Un seul cas peut réfuter la forme",
+      "Règle fictive : tous les membres de la chorale entrent par la porte bleue. Lila est entrée par la porte bleue. Peut-on déduire qu’elle est membre ?",
+      "Imagine que Lila soit la régisseuse, que les membres empruntent bien la porte bleue et que la régie l’emprunte aussi. Les deux prémisses sont vraies, mais la conclusion est fausse. Ce cas suffit à réfuter l’inférence. La règle « seules les personnes membres passent par cette porte » irait dans l’autre sens ; elle n’est pas donnée ici.",
+      "forall x: Calgary, logique propositionnelle · conditionnels et validité",
+      "https://forallx.openlogicproject.org/"
+    ],
+    "connecteurs-logiques": [
+      "Tester les quatre cas, surtout celui où les deux options sont vraies",
+      "Règlement fictif d’un concert : la réservation en ligne A ou le billet papier B donnent accès. Les personnes qui ont les deux entrent aussi. Variante : un tirage au sort exige exactement une inscription, par A ou par B.",
+      "Avec ni A ni B, aucune règle n’accepte. Avec A seul ou B seul, elles acceptent toutes deux. Avec A et B, le règlement du concert accepte, le tirage refuse. Cette dernière ligne distingue A ∨ B de (A ∨ B) ∧ ¬(A ∧ B). Ne décide pas que « ou » signifie toujours « exactement un » : il faut une règle écrite ou le cas des deux.",
+      "forall x: Calgary, logique propositionnelle · disjonction et tables de vérité",
+      "https://forallx.openlogicproject.org/"
+    ],
+    "contre-modeles-predicats": [
+      "Une règle de réservation ne crée pas une réservation",
+      "Au départ, un jardin a deux parcelles libres et aucune réservation. Le règlement dit : « Toute parcelle réservée est signalée par un panneau bleu. » Aucun panneau bleu n’est installé.",
+      "Examine les deux parcelles une par une : aucune n’est à la fois réservée et sans panneau. La règle n’a donc pas de contre-exemple et est vraie dans ce modèle. Pourtant, il n’existe aucun panneau bleu. Le domaine n’est pas vide : il contient deux parcelles. C’est la propriété « être réservée » que personne ne vérifie. Il faudrait la prémisse supplémentaire « au moins une parcelle est réservée » pour déduire qu’un panneau existe.",
+      "forall x: Calgary, logique du premier ordre · interprétations et contre-modèles",
+      "https://forallx.openlogicproject.org/"
+    ],
+    "logique-portee-substitution": [
+      "Renommer avant de remplacer",
+      "Domaine fictif : Ana et Bilal. M(x,y) signifie « x peut accompagner y ». Seule M(Ana,Bilal) est vraie. Dans ∃y M(x,y), x est libre et y lié. On veut remplacer x par le y libre qui désignera Ana.",
+      "Écrire directement ∃y M(y,y) demande si quelqu’un s’accompagne lui-même : c’est faux dans ce modèle. Le y inséré a été capturé par ∃y. Renomme d’abord le y lié avec une variable fraîche z : ∃z M(x,z). Remplace ensuite x : ∃z M(y,z). Quand y libre désigne Ana, Bilal est un témoin et la formule est vraie. Un changement de nom cohérent du lié ne change pas la règle ; une capture change ce qu’elle affirme.",
+      "Open Logic Project, logique du premier ordre · variables libres et substitution",
+      "https://builds.openlogicproject.org/open-logic-complete.pdf#page=224"
+    ]
+  }
 });

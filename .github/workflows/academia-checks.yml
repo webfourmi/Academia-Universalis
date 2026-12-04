@@ -48,6 +48,7 @@ jobs:
           node tests/history-cycle-browser.cjs
           node tests/excellence-histoire-enquetes-browser.cjs
           node tests/excellence-humanities-inquiries-browser.cjs
+          node tests/excellence-economics-logic-browser.cjs
           node tests/literature-cycle2-browser.cjs
           node tests/literature-cycle3-browser.cjs
           node tests/literature-year1-browser.cjs
