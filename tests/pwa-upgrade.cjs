@@ -37,7 +37,8 @@ const releaseBaselines=[
   ['214715f8b66c1379bcc682c19b311d522f2d0826','V0.63.6','academia-v0636'],
   ['e1dc1335bee2cc93a22db1b299bd1cfb00a562f7','V0.63.7','academia-v0637'],
   ['870da56a24c2f6ff443d6615930889935099e284','V0.63.8','academia-v0638'],
-  ['3158a0501619538a8e5c9a3164c1fe5c3a44db09','V0.63.9','academia-v0639']
+  ['3158a0501619538a8e5c9a3164c1fe5c3a44db09','V0.63.9','academia-v0639'],
+  ['57cefd310c66343e1b3e2947b95fb2a876bf6f08','V0.63.10','academia-v06310']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -51,11 +52,11 @@ async function verifyUpgrade(base,version,oldCache){
     original.curriculum='mecatronique';
     original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
   }
-  if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639'].includes(oldCache)){
+  if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310'].includes(oldCache)){
     original.readingTools={theme:'light',size:100,marks:{'physique:forces:0':{highlight:true,note:'Ancien repère sur les forces'}}};
     original.bookmarks=[{courseKey:'physique',lessonId:'forces',section:0,title:'Premier passage'}];
   }
-  if(['academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639'].includes(oldCache))original.a1Inquiry={'math:fondements-1':{start:'2026-04-03',opening:{draft:'Ancienne tentative',attempt:'Ancienne tentative'}}};
+  if(['academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310'].includes(oldCache))original.a1Inquiry={'math:fondements-1':{start:'2026-04-03',opening:{draft:'Ancienne tentative',attempt:'Ancienne tentative'}}};
   if(oldCache==='academia-v06211'){
     original.history['informatique:fichiers-csv']=true;
     original.notes['informatique:fichiers-csv']='Ancienne lecture CSV à conserver.';
@@ -175,18 +176,18 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.63\.10/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.63\.11/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
     if(oldCache==='academia-v06211'){
       assert.equal(await page.evaluate(()=>S.history['informatique:fichiers-csv']),true);
       assert.equal(await page.evaluate(()=>S.notes['informatique:fichiers-csv']),'Ancienne lecture CSV à conserver.');
       assert.equal(await page.evaluate(()=>S.notes['synthese:informatique-annuel-examen-revision']),'Ancienne copie révisée.');
     }
-    if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639'].includes(oldCache)){
+    if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310'].includes(oldCache)){
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:forces:0'].note),'Ancien repère sur les forces');
       assert.equal(await page.evaluate(()=>S.bookmarks[0].section),0);
     }
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v06310']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v06311']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -321,7 +322,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.63.10, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.63.11, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

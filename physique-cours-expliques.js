@@ -258,12 +258,15 @@ function installPhysicsExplained(){
 function renderPhysicsExplained(lesson,cite){
  const {start}=lesson.physicsExplained;
  const sections=lesson.sections.slice(start);
+ const methodPilot=lesson.id==='mesures';
  const plan=`<nav class="card lesson-plan physics-reading-plan" aria-label="Plan du cours de physique">
     <strong>Plan du cours</strong><ol>${sections.map(([heading],i)=>`<li><a href="#lesson-section-${start+i}" data-plan-link>${e(heading)}</a></li>`).join('')}
-    <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li></ol></nav>`;
+    <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li>
+    ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>Choisir le bon test</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>Proposer un test sans aide</a></li>`:''}</ol></nav>`;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
     ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3><p>${cite(e(text))}</p>`).join('')}
    ${physicsPracticeCard(lesson,'memory')}
+   ${methodPilot?physicsPracticeCard(lesson,'method-choice')+physicsPracticeCard(lesson,'method-transfer'):''}
    </section>`;
  // Garder les anciennes sections au même indice : notes, sélections et signets restent associés au texte d’origine.
  const old=renderLessonPlan({...lesson,sections:lesson.sections.slice(0,start)},cite);
