@@ -263,7 +263,7 @@ const physicsMixedPractice={
   'A : à fréquence fixe au-dessus du seuil, un flux plus grand de photons peut expliquer le nombre sans modifier hf ; contrôler le rendement et le métal. B : une perte fixe ne caractérise pas une demi-vie constante, qui porte sur une proportion moyenne ; trois points et un échantillon petit ne tranchent pas. C : les arrivées d’images mélangent événements et propagation ; repérer les deux événements, les horloges et le référentiel avant toute conclusion sur une durée propre.']
 };
 
-const physicsPracticeStages=['memory','transfer','delayed','mixed'];
+const physicsPracticeStages=['memory','transfer','delayed','mixed','inquiry'];
 function physicsPracticeDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
   const d=new Date(value+'T12:00:00Z');

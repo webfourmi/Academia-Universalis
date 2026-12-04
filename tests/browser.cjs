@@ -436,7 +436,7 @@ async function verifyHistory(browser, viewport) {
   await page.evaluate(()=>spaceLesson('philosophie','socrate','lesson-philosophy-workshop'));
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-philosophy-workshop');
   const physicsIndices=await page.evaluate(()=>allStudyCourses().find(c=>c.key==='physique').lessons.flatMap((l,i)=>physicsLabSpecs[l.id]?[i]:[]));
-  assert.equal(physicsIndices.length,8);
+  assert.equal(physicsIndices.length,7);
   for(const index of physicsIndices){
     await page.evaluate(index=>showLesson(allStudyCourses().find(c=>c.key==='physique'),index),index);
     await page.evaluate(()=>jumpToStudySection('lesson-physics-lab'));

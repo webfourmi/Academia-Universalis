@@ -51,6 +51,7 @@ jobs:
           node tests/literature-year1-browser.cjs
           node tests/physics-year1-browser.cjs
           node tests/physics-practice-browser.cjs
+          node tests/physics-inquiry-browser.cjs
           node tests/logic-cycle2-browser.cjs
           node tests/informatique-annee1-browser.cjs
           node tests/a1-programmes-browser.cjs
