@@ -101,3 +101,45 @@ registerA1Inquiry({'mathematiques-appliquees':{
  'Non : cette grandeur estime une dispersion de répétabilité sous hypothèses. Une dérive est un autre effet et demande un contrôle ou une correction séparés.'
  ]
 }});
+
+registerA1CharterCases({'mathematiques-appliquees':{
+ 'equations-calibrage':[
+  'Jeu de mesures observées et résultats certifiés · J. Norris / National Institute of Standards and Technology (NIST), Statistical Reference Datasets, étalonnage de moniteurs d’ozone, jeu Norris, 36 paires (date de collecte non indiquée dans la notice). Consulté le 4 décembre 2026.',
+  'Norris : comparer une lecture observée et sa valeur ajustée',
+  'https://itl.nist.gov/div898/strd/lls/data/Norris.shtml',
+  'Le fichier du NIST donne notamment x=337,4 et y=338,8. Avec les coefficients certifiés arrondis a=1,002117 et b=−0,262323, la droite prédit y≈337,85 dans l’unité de la série. L’écart observation moins prédiction vaut ≈+0,95. Ce résidu est réel dans les données, mais le point a contribué à l’ajustement : il ne constitue donc pas une validation indépendante.',
+  'La notice ne justifie pas d’ajouter une unité physique à cette fiche : les chiffres sont repris dans l’unité de la série, pas présentés comme une procédure d’étalonnage. Seuls une paire et deux coefficients documentés sont rappelés ; fichier complet et certifications cités par lien.'
+ ],
+ 'rang-projection':[
+  'Cours universitaire filmé et notes, document d’enseignement d’origine · Gilbert Strang, MIT OpenCourseWare, 18.06, printemps 2010, leçon 15. Consulté le 4 décembre 2026.',
+  'Projections onto Subspaces : interpréter le résidu',
+  'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/',
+  'Dans une projection, l’observation se décompose en un vecteur ajusté dans l’espace des colonnes et un résidu orthogonal à cet espace. Vérifie le problème hors ligne avec observation (5,3), droite engendrée par (1,1) : projection (4,4), résidu (1,−1). Le produit scalaire nul contrôle l’ajustement, pas l’exactitude physique.',
+  'Le petit calcul est original, non une donnée mesurée et non un extrait du cours MIT. Le critère est euclidien ; d’autres poids ou unités changent la notion de meilleure approximation. Lecture facultative par lien extérieur.'
+ ]
+}});
+
+const a1MathAppliedAlignment={
+ 'fonctions-vecteurs':[1,[0,1,2],[1,2,3],'Rappel facultatif : repère orthonormé, cosinus/sinus et pente entre deux points.','Décompose un déplacement dans le repère choisi ; lorsque la trajectoire varie, distingue déplacement moyen et direction instantanée.'],
+ 'integration-matrices':[2,[0,1,2],[1,2,3],'Rappel facultatif : dériver une primitive et lire les colonnes d’une matrice 2 × 2.','Intègre dans le repère où la vitesse est donnée, puis transforme le déplacement. Une orientation et une translation sont des effets différents.'],
+ 'equations-calibrage':[0,[0,3,4],[1,4,5],'Rappel facultatif : droite y=ax+b et différence entre deux abscisses.','Sépare l’ajustement, la vérification à un point indépendant et le domaine où l’inversion reste plausible.'],
+ 'derivees-optimisation':[2,[0,2,3,4],[2,4,5],'Rappel facultatif : taux de variation d’un polynôme, secondes et mètres par seconde.','Interprète les unités et compare les valeurs aux points critiques comme aux bornes de l’intervalle réellement admissible.'],
+ 'integration-numerique':[2,[0,2,3,4],[1,4,5],'Rappel facultatif : aire d’un trapèze, variations de signe et lecture de durées non uniformes.','Pondère chaque intervalle par sa durée et annonce l’interpolation. Pour une distance, ne laisse pas les contributions de signes contraires s’annuler.'],
+ 'complexes-rotation':[4,[2,3,4],[0,1,4,5],'Rappel facultatif : i²=−1, module et signe d’un angle dans le cercle.','Un produit multiplie les modules et additionne les angles ; contrôle ces deux effets plutôt que l’angle seul.'],
+ 'equations-differentielles':[3,[0,2,3],[3,4,5],'Rappel facultatif : exponentielle décroissante et vérification d’une condition initiale par substitution.','Ramène le signal à son écart à l’équilibre, précise la constante de temps et vérifie que la consigne est constante.'],
+ 'statistiques-essais':[3,[1,2,3],[0,4,5,6,7],'Rappel facultatif : moyenne, carré d’une différence et règle de multiplication de probabilités indépendantes.','Les répétitions renseignent la dispersion sous certaines hypothèses ; l’écart à une référence, la dérive et la couverture de l’essai demandent d’autres contrôles.'],
+ 'suites-erreur':[0,[0,1,2,3],[1,2,3],'Rappel facultatif : valeur absolue, puissances géométriques et équation d’un point fixe.','Distingue l’existence d’un point fixe, la convergence prouvée et le seuil numérique qui autorise l’arrêt.'],
+ 'rang-projection':[0,[0,1,2],[0,2,3],'Rappel facultatif : produit scalaire, colonnes indépendantes et système linéaire homogène.','Contrôle d’abord les directions indépendantes, puis l’appartenance de la projection et l’orthogonalité du résidu.']
+};
+
+function applyA1MathAppliedConformity(lessons){
+ for(const lesson of lessons){
+  const a=a1MathAppliedAlignment[lesson.id];
+  if(!a)continue;
+  const [quiz,exercise,seminar,entry,recap]=a;
+  Object.assign(lesson.assessmentGuide,{quiz,exercise,seminar});
+  lesson.prerequisite=entry;
+  lesson.learningSummary=recap;
+ }
+}
+registerA1CharterInstaller(()=>applyA1MathAppliedConformity(appliedMathCourse.lessons));

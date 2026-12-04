@@ -42,3 +42,32 @@ registerA1Inquiry({
   ]
  }
 });
+
+registerA1CharterInstaller(()=>{
+ const cases={
+  'polymeres-structure':[0,'Source fabricant originale · Prusa Research, fiche PETG','La fiche fournit des recommandations pour la matière et le procédé visés. Choisis une caractéristique de la pièce qui peut être mesurée après fabrication (flèche, par exemple), puis explique pourquoi il faut garder les conditions comparables pour l’attribuer à une orientation.','Une fiche de fabricant n’est ni une mesure des coupons inventés de ce cours ni une spécification de toutes les marques ou formulations.',5,[2,4,5],
+   'Rappel : une flèche s’exprime en mm ; la raideur apparente F/δ dans ce montage est un rapport en N/mm. La charge de rupture est une autre grandeur.'],
+  'energie-stockee':[0,'Manuel universitaire · OpenStax Chemistry 2e, §17.5, exemples de batteries documentées','Le manuel sépare des familles de générateurs et leur fonctionnement chimique. Pour un bilan d’énergie, relever les valeurs de capacité et de tension du même composant ; elles représentent charge et énergie par charge. Le dossier fictif ne demande aucun branchement.','La référence explique les mécanismes, pas les performances des deux blocs inventés. Le produit U × Ah suppose une tension de référence et ne garantit pas l’énergie utile réelle.',2,[0,2,3],
+   'Rappel : 1 Ah correspond à 3 600 C ; 1 V à 1 J/C et 1 Wh à 3 600 J. Conserver un même côté du bilan lorsqu’on divise par une puissance.'],
+  'metaux-rigidite':[1,'Manuel universitaire · OpenStax University Physics 1, §12.3, tableau 12.1','Les exemples et le tableau donnent des modules indicatifs : environ 70 GPa pour l’aluminium, 200 GPa pour l’acier. Dans le même modèle axial, à longueur, section et charge égales, compare les allongements : l’acier de ce tableau s’allonge moins dans le domaine linéaire.','Le tableau décrit des ordres de grandeur de matériau ; il ne valide pas une nuance, une pièce imprimée, un effort près d’une entaille ou une charge durable.',3,[0,1,3,4],
+   'Rappel : 1 N/mm² vaut 1 MPa, 1 GPa vaut 1 000 MPa ; si L et ΔL sont en mm, leur rapport n’a pas d’unité.'],
+  'fluage-fatigue':[0,'Ressources universitaires originales de laboratoire et de cours · David Roylance, MIT 3.11','Identifier ce que le protocole maintient et observe. Sous contrainte maintenue, suivre la déformation au cours du temps ; sous déformation maintenue, suivre la contrainte. Un décompte de cycles ne doit être interprété que pour un critère d’endommagement déclaré.','Ce document explique les protocoles ; aucune durée ou série de cette enquête n’est présentée comme une mesure de laboratoire.',0,[0,1,2,3],
+   'Rappel : une charge répétée et une charge maintenue n’imposent pas le même protocole. Préciser le temps, la température et le critère d’arrêt avant de comparer.']
+ };
+ const course=allStudyCourses().find(item=>item.key==='materiaux');
+ const compiled={};
+ for(const [id,[source,nature,reading,limit,quiz,exercise,prerequisite]] of Object.entries(cases)){
+  const lesson=course.lessons.find(item=>item.id===id);
+  if(!lesson||!lesson.sources[source]||!lesson.sections[quiz]||exercise.some(i=>!lesson.sections[i]))throw Error('Document de matériaux hors catalogue : '+id);
+  const [,title,,url]=lesson.sources[source];
+  lesson.assessmentGuide={...lesson.assessmentGuide,quiz,exercise};
+  const summaries={
+   'polymeres-structure':'La propriété utile dépend du service demandé et de la pièce obtenue. Comparer des éprouvettes dans les mêmes conditions avant d’attribuer un écart au matériau plutôt qu’à la forme, à l’orientation ou au montage. Une mesure de flèche ne valide ni la charge de rupture ni la tenue durable.',
+   'energie-stockee':'Une autonomie est un budget : distinguer la charge stockée, l’énergie réellement disponible et la puissance consommée au cours du temps. Raisonner avec des grandeurs du même côté du bilan et nommer les pertes et les conditions d’usage. Une valeur nominale ne garantit pas la durée réelle ; respecter les protections et les limites du fabricant.'
+  };
+  if(summaries[id]&&!lesson.learningSummary&&!lesson.sections.some(([title])=>/^synthèse/i.test(title)))lesson.learningSummary=summaries[id];
+  if(!lesson.prerequisite.includes(prerequisite))lesson.prerequisite=prerequisite+' '+lesson.prerequisite;
+  compiled[id]=[nature,title,url,reading,limit+' Source liée, non reproduite.'];
+ }
+ registerA1CharterCases({materiaux:compiled});
+});

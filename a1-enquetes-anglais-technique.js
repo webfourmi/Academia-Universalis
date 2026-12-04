@@ -31,3 +31,40 @@ registerA1Inquiry({'anglais-technique':{
   'Par exemple « Thank you for the comment. We have limited the claim to the conditions tested. » Conserver effectifs, résultats non disponibles et conditions, ainsi que l’incertitude éventuelle.'
  ]
 }});
+
+registerA1CharterCases({'anglais-technique':{
+ datasheet:['Fiche constructeur, Texas Instruments, SCLS085L, rév. L (février 2025), p. 4, §5.1 et §5.3 ; consultée le 04/12/2026.',
+ 'SNx4HC14 Hex Inverters with Schmitt-Trigger Inputs','https://www.ti.com/lit/ds/symlink/sn74hc14.pdf#page=4',
+ 'Lecture documentaire uniquement : la ligne VCC indique 2–6 V en fonctionnement recommandé et 7 V comme maximum absolu. Traduis puis commente « A supply voltage of 6.5 V is within specification ». Corrigé : « 6.5 V is above the recommended range; 7 V is an absolute limit, not a functional specification. » Ne pas tester ce point en pratique.',
+ 'Document primaire du fabricant pour les références concernées uniquement. Résumé original des valeurs et des conditions ; tableaux sous copyright non reproduits.'],
+ 'rapport-laboratoire':['Référence institutionnelle originale, B. N. Taylor et C. E. Kuyatt, NIST Technical Note 1297, éd. 1994, §7 ; consultée le 04/12/2026.',
+ 'Reporting Uncertainty','https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty',
+ 'La note distingue incertitude-type composée et incertitude élargie. Dans un exemple fictif où uc = 0.3 mm et k = 2, complète : « The expanded uncertainty was … ». Corrigé : « The expanded uncertainty was 0.6 mm (k = 2). » Justifier au besoin l’interprétation du facteur de couverture ; ne pas lui attribuer automatiquement exactement 95 %.',
+ 'Recommandations de rapport, pas preuve de l’étalonnage d’un instrument. Exemple inventé ; lien vers la note, pas de tableau repris.']
+}});
+
+registerA1CharterInstaller(()=>{
+ const lessons=engineeringDisciplines.find(course=>course.key==='anglais-technique').lessons;
+ const details={
+  datasheet:[2,'Lecture et unités : 300 mm est une valeur, mm son unité. Une valeur « typical » n’est pas une borne garantie ; associe chaque valeur au tableau, au modèle et à ses conditions.',
+   'Lire une fiche, c’est publier une valeur avec son unité, son statut et ses conditions. Une limite absolue n’établit pas le fonctionnement normal.'],
+  'rapport-laboratoire':[3,'Rappel : expected est la cible, measured le résultat mesuré ; l’écart signé est la mesure moins la cible. Écris les deux dans la même unité.',
+   'Le rapport distingue une mesure, un critère, la décision selon ce critère et une hypothèse non testée. Indiquer l’instrument, les conditions, l’unité et les incertitudes utiles.'],
+  'revue-bilingue':[0,'Rappel : une lecture, son unité et les conditions du test sont à conserver dans les deux langues. Un essai sans donnée n’est ni un succès ni un échec mesuré.',
+   'Une synthèse bilingue garde le même dénominateur, les mêmes cas manquants et les mêmes limites. La relecture peut demander une preuve nouvelle, non une certitude artificielle.']
+ };
+ for(const lesson of lessons){
+  const [quiz,prerequisite,summary]=details[lesson.id];
+  lesson.prerequisite=prerequisite;
+  lesson.learningSummary=summary;
+  lesson.assessmentGuide={...lesson.assessmentGuide,quiz,rubric:['Valeurs, unités et conditions · 6 points','Formulations anglaises exactes et cohérentes · 8 points','Conclusion proportionnée et vérification suivante · 6 points']};
+  lesson.plan=lesson.sections.map(([title],index)=>[index,title]);
+ }
+ const data=lessons.find(item=>item.id==='datasheet');
+ data.dossier='Cas intégré : un fabricant annonce une plage recommandée et une limite absolue distinctes. Sur la fiche SN74HC14, la tension recommandée est de 2 à 6 V, alors que le maximum absolu est de 7 V. Cette dernière valeur ne promet pas le fonctionnement. Voir la fiche commentée ; les autres liens constructeur sont facultatifs.';
+ const report=lessons.find(item=>item.id==='rapport-laboratoire');
+ report.sections[0][1]+=' Calcul : 100,0 − 0,8 = 99,2 mm et 100,0 + 0,8 = 100,8 mm. L’intervalle [99,2 ; 100,8] dépasse la plage admissible des deux côtés. Le résultat ne démontre ni la conformité ni à lui seul la non-conformité de la pièce ; la règle annonce seulement quand la conformité est démontrée.';
+ const review=lessons.find(item=>item.id==='revue-bilingue');
+ review.sections[0][1]+=' Si trois essais ont été tentés mais seulement deux lectures obtenues, écrire « Two readings met the stated range; one trial produced no reading. » « Two out of three trials passed » classerait la troisième tentative sans observation pertinente.';
+ review.practice=[...(review.practice||[]),['TD · Donnée manquante','Un dossier indique deux lectures dans la plage et une tentative sans lecture. Donne le résultat en français puis en anglais.','Deux lectures sont dans la plage ; un essai n’a donné aucune lecture. « Two readings fell within the stated range; one trial produced no reading. » La tentative manquante n’est ni un succès ni un échec mesuré.']];
+});

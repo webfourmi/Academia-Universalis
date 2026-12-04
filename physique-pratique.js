@@ -304,13 +304,13 @@ function physicsPracticeCorrection(answer,section,label,notion){
 }
 const physicsRemediationLast=new Set(['mesures','maths-physicien','vitesse-acceleration','prevoir-mouvement','forces','frottements-equilibre','conservation-energie','quantite-mouvement','thermodynamique-premier','son-acoustique','interference-diffraction','reflexion-refraction','lentilles-images','courant-resistance','kirchhoff-circuits','relativite','quantique-introduction','questions-contemporaines','puissance','moments','induction-rotation']);
 const physicsQuizOffsets = {
- 'intro-physique':2,mesures:2,'maths-physicien':1,referentiels:0,'vitesse-acceleration':1,'prevoir-mouvement':1,
- forces:0,'gravitation-chute':2,'frottements-equilibre':0,energie:2,'conservation-energie':1,'quantite-mouvement':1,
+ 'intro-physique':2,mesures:1,'maths-physicien':1,referentiels:0,'vitesse-acceleration':1,'prevoir-mouvement':2,
+ forces:2,'gravitation-chute':2,'frottements-equilibre':0,energie:2,'conservation-energie':1,'quantite-mouvement':1,
  'etats-matiere':2,'pression-fluides':2,'agitation-thermique':1,'chaleur-changements':1,'thermodynamique-premier':2,'entropie-second':1,
  'oscillations-pendules':2,ondes:1,'son-acoustique':2,'interference-diffraction':2,'reflexion-refraction':2,'lentilles-images':2,
  'charges-coulomb':2,'champ-potentiel':2,'courant-resistance':2,'kirchhoff-circuits':2,'champs-magnetiques':2,'induction-ondes-em':2,
  'limites-classique':1,relativite:1,'photons-photoelectrique':2,'quantique-introduction':1,'noyaux-radioactivite':1,'questions-contemporaines':1,
- puissance:1,moments:1,'induction-rotation':2,'champs-et-courant':1
+ puissance:1,moments:1,'induction-rotation':1,'champs-et-courant':1
 };
 function physicsQuizSection(lesson){
   return lesson.physicsExplained.start+physicsQuizOffsets[lesson.id];

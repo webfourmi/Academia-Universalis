@@ -386,13 +386,17 @@ function historySectionLinks(lesson, indices, label) {
     `<a href="#lesson-section-${index}" data-plan-link>${e(lesson.sections[index][0])}</a>`).join(' · ')}</p>`;
 }
 
+function seminarModelAnswer(markup) {
+  return `<p data-seminar-need-attempt>Rédige une première réponse pour comparer ton raisonnement au corrigé.</p><div data-seminar-model hidden>${markup}</div>`;
+}
+
 function historySeminarFeedback(lesson, guidance, isHistory) {
   if (!guidance) return '';
   if(!Array.isArray(guidance.rubric))return historySectionLinks(lesson,guidance.seminar,'Passages pour préparer le séminaire.');
   return `${historySectionLinks(lesson, guidance.seminar, 'Passages pour préparer le séminaire.')}
     <details id="seminar-course-guide"><summary>${isHistory?'Corrigé indicatif et barème':'Barème et pistes de réponse'}</summary>
       <h4>Barème sur 20</h4><ul>${guidance.rubric.map(criterion=>`<li>${e(criterion)}</li>`).join('')}</ul>
-      ${String(guidance.answer||'').split('\n\n').filter(Boolean).map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
+      ${seminarModelAnswer(String(guidance.answer||'').split('\n\n').filter(Boolean).map(paragraph=>`<p>${e(paragraph)}</p>`).join(''))}
     </details>`;
 }
 
@@ -493,7 +497,21 @@ function bindSeminarGuides(view) {
     const correction=document.getElementById(guide.dataset.correction);
     const tutor=view.querySelector('[data-lesson-tutor]');
     const request=guide.querySelector('[data-seminar-tutor]');
-    const update=()=>{request.disabled=!field.value.trim();};
+    const associated=new Set([correction]);
+    if(field.id==='seminar-answer')associated.add(view.querySelector('#seminar-course-correction'));
+    const gated=[...associated].filter(Boolean).map(block=>[
+      block.querySelector('[data-seminar-model]'),block.querySelector('[data-seminar-need-attempt]')
+    ]);
+    const archiveKey=field.closest('[data-seminar-key]')?.dataset.seminarKey;
+    const update=()=>{
+      const draft=Boolean(field.value.trim());
+      request.disabled=!draft;
+      const available=draft||Boolean(archiveKey&&S.seminarArchive?.[archiveKey]?.length);
+      for(const [model,note] of gated){
+        if(model)model.hidden=!available;
+        if(note)note.hidden=available;
+      }
+    };
     field.addEventListener('input',update);
     update();
     const compare=guide.querySelector('[data-seminar-correction]');
@@ -792,7 +810,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
   const glossary = lessonGlossaryEntries(course,lesson);
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
-  const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
+  const hasAnnualInquiry=Boolean(a1InquiryFor(key,lesson.id));
+  const charterDocument=a1CharterDocument(key,lesson.id);
+  const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || hasAnnualInquiry || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
@@ -815,7 +835,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       </div>` : ''}
   </article>`;
   const documents=`${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
-    ${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
+    ${charterDocument}${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
       <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
         <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
@@ -845,7 +865,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
-      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide,key==='histoire')}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary><p data-seminar-rubric>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
+      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide,key==='histoire')}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary>${seminarModelAnswer(`<p data-seminar-rubric>${e(seminarCorrection)}</p>`)}<p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
 
     <div data-engineering-practice></div>`;
   const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
@@ -857,7 +877,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         ${seminar.method.map(paragraph => `<p>${cite(paragraph)}</p>`).join('')}
         <p><a href="${e(historyReferenceUrl(lesson.sources[seminar.source][3]))}" target="_blank" rel="noopener">Lecture guidée · ${lesson.sources[seminar.source][1]}</a></p>
         <h3>Travail écrit</h3><p>${seminar.task}</p>${seminarAnswer("advanced-seminar-answer", noteKey+":seminaire-approfondi",{question:seminarQuestionText(seminar.task),correction:"advanced-seminar-correction"})}
-        <details id="advanced-seminar-correction"><summary>Corrigé indicatif et barème sur 20</summary><ul>${seminar.rubric.map(criterion => `<li>${criterion}</li>`).join('')}</ul><p>${seminar.answer}</p></details>
+        <details id="advanced-seminar-correction"><summary>Corrigé indicatif et barème sur 20</summary><ul>${seminar.rubric.map(criterion => `<li>${criterion}</li>`).join('')}</ul>${seminarModelAnswer(`<p>${seminar.answer}</p>`)}</details>
       </details>
 ` : ''}
     <h3>Révision espacée</h3><p>${lesson.review}</p>${migrationFlashcards(lesson)}
@@ -869,12 +889,12 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2>
     ${learningSection('objectifs','Objectifs, prérequis et parcours',
       `<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
-      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${prerequisiteDetails(lesson,key)}`,{open:true})}
+      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${(hasAnnualInquiry||lesson.physicsExplained)?a1CharterStudyTiming():''}${prerequisiteDetails(lesson,key)}`,{open:true})}
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
       <button type="button" data-jump="lesson-reading">Cours</button>
-      ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':''}
+      ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':charterDocument?'<button type="button" data-jump="a1-charter-document">Documents</button>':''}
       ${application?'<button type="button" data-jump="lesson-exercise">Exercice</button>':''}
-      ${physicsTasks?'<button type="button" data-jump="physics-practice-transfer">Problème inédit</button><button type="button" data-jump="physics-practice-delayed">Rappel J+7</button>':''}
+      ${physicsTasks?'<button type="button" data-jump="physics-practice-transfer">Problème inédit</button><button type="button" data-jump="physics-practice-delayed">Rappel J+7</button>':hasAnnualInquiry?'<button type="button" data-jump="a1-inquiry-transfer">Problème inédit</button><button type="button" data-jump="a1-inquiry-recall">Rappel J+7</button>':''}
       <button type="button" data-jump="history-quiz">Quiz</button>
       ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
       <button type="button" data-jump="lesson-tutor">Tuteur</button>
@@ -1039,7 +1059,7 @@ function jumpToStudySection(id) {
 }
 
 function quizReadingTarget(lesson) {
-  const index = historyAssessmentGuidance[lesson.id]?.quiz;
+  const index = lesson.physicsExplained ? physicsQuizSection(lesson) : (lesson.assessmentGuide || historyAssessmentGuidance[lesson.id])?.quiz;
   if (Number.isInteger(index) && lesson.sections[index]) return 'lesson-section-'+index;
   const words = text=>[...new Set(searchableText(text).match(/[a-z]{5,}/g)||[])];
   const [question,options,answer,rationale] = lesson.quiz;

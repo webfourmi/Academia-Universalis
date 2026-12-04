@@ -41,3 +41,42 @@ registerA1Inquiry({'genie-mecanique':{
   'Non dans le modèle statiquement déterminé, poids propre inchangé ou négligé : les réactions viennent de l’équilibre. La géométrie peut en revanche changer rigidité et flèche.'
  ]
 }});
+
+const a1MechanicalCharterRows={
+ transmissions:[3,[3,4],[3,4,5],'Un couple autour d’un axe multiplie une force tangentielle par un bras de levier. Avant de calculer la puissance, convertir n tr/min en ω = 2πn/60 rad/s.','Une paire extérieure inverse le sens et impose le rapport des vitesses. La puissance en sortie ne dépasse pas celle d’entrée pour une transmission passive ; le couple utile dépend du rendement.','Écrire rapport, sens et unités avant de multiplier','Comparer vitesse, couple et puissance, puis discuter une limite'],
+ 'axes-roulements':[4,[0,3,4],[2,3,5],'Isoler l’axe, dessiner les actions et fixer un sens positif, puis écrire les bras de levier en mètres. Un moment de force s’exprime en N·m.','L’appui peut devoir reprendre une action dans le sens opposé au signe supposé au départ. En cas de perte de contact, revoir le schéma plutôt que conserver une réaction impossible.','Séparer action axiale, action radiale et maintien','Vérifier forces, moments et compatibilité avec les appuis'],
+ 'moteurs-et-point-de-service':[4,[2,3,4],[1,4,5],'La rotation d’une roue de rayon r est liée à sa vitesse périphérique par v = rω si elle roule sans glisser. Pour comparer deux régimes, utiliser ensemble le couple en N·m et ω en rad/s.','Un besoin mécanique est un couple et une vitesse atteignables ensemble. Une caractéristique à vitesse nulle ne garantit ni la puissance utile ni la tenue durable dans une autre condition.','Définir un point complet, pas seulement un couple maximum','Comparer la puissance, les conditions et le domaine de validité'],
+ 'statique-flexion':[1,[0,1,2],[0,2,3],'Pour un ensemble immobile, choisir une convention et équilibrer les forces verticales ainsi que les moments autour d’un point. Une rotation empêchée peut faire apparaître un moment d’appui.','Les réactions d’une poutre simplement appuyée découlent du bilan statique. La flèche et les contraintes dépendent d’autres propriétés du matériau et de la section : ne pas confondre équilibre et justification d’une tenue.','Isoler le système et écrire les deux bilans','Distinguer réaction, déformée et données nécessaires']
+};
+
+function installA1MechanicalCharter(){
+ const course=campusCatalog().find(c=>c.key==='genie-mecanique');
+ for(const lesson of course.lessons){
+  const row=a1MechanicalCharterRows[lesson.id];if(!row)continue;
+  const [quiz,exercise,seminar,prerequisite,summary,definition,application]=row;
+  const previous=lesson.assessmentGuide||{},inquiry=a1InquiryFor('genie-mecanique',lesson.id);
+  lesson.prerequisite=prerequisite;
+  lesson.plan=lesson.sections.map(([heading],i)=>[i,heading]);
+  lesson.overview=lesson.overview||'<p>Utilise l’enquête virtuelle pour fixer un repère et les conditions du modèle, puis vérifier si le calcul répond à la bonne question.</p>';
+  lesson.learningSummary=summary;
+  lesson.assessmentGuide={...previous,quiz,exercise,seminar,rubric:[definition+' · 6 points',application+' · 8 points','Nommer hypothèses et limites du modèle · 6 points'],answer:(previous.answer||inquiry[5])+' À reprendre : '+lesson.sections[seminar.at(-1)][0]+'.'};
+  lesson.quiz=[...lesson.quiz.slice(0,3),lesson.quiz[3]+' À reprendre : '+lesson.sections[quiz][0]+'.'];
+  lesson.correction+=' Vérification : distinguer une égalité du modèle et une mesure. À reprendre : '+lesson.sections[exercise[0]][0]+'.';
+ }
+ const transmission=course.lessons.find(l=>l.id==='transmissions');
+ transmission.activity='Sur un présentoir virtuel, un pignon de 12 dents entraîne une roue de 48 dents dans un modèle régulier. L’entrée tourne à 800 tr/min avec 0,040 N·m ; le rendement supposé vaut 0,80. Compare vitesses, couples et puissances sans réaliser de montage.';
+ transmission.correction='Rapport 48/12 = 4 : la sortie tourne à 200 tr/min en sens opposé et transmet 0,80×4×0,040 = 0,128 N·m. Avec ω = 2πn/60, la puissance d’entrée vaut environ 0,040×83,78 = 3,35 W et celle de sortie 0,128×20,94 = 2,68 W. Le rapport 2,68/3,35 ≈ 0,80 vérifie le modèle. Additionner les couples ou multiplier la puissance par quatre confond des grandeurs différentes. Le résultat ne mesure ni pertes réelles ni jeu. À reprendre : Rapports ; Couple et rendement.';
+ transmission.seminar='Pour deux présentoirs virtuels, compare une réduction de 2 et une de 4 à vitesse et couple d’entrée fixés. Attends-toi à quoi si leurs rendements diffèrent aussi ?';
+ transmission.assessmentGuide.answer='À rendement égal, la réduction 4 tourne deux fois plus lentement que la réduction 2 et restitue deux fois plus de couple ; leurs puissances utiles sont égales. Si les rendements diffèrent, le rapport des couples vaut 2×η₄/η₂ ; la géométrie seule ne donne plus le rapport des couples utiles. Le modèle est établi en régime fixe, pas pendant un départ. Reprends Rapports et Couple et rendement.';
+ const support=course.lessons.find(l=>l.id==='axes-roulements');
+ support.seminar='Sur deux schémas de présentoir non construit, un axe repose sur des cales ou est retenu par un guidage. Explique comment tester sur papier une réaction vers le bas sans présumer que les deux appuis la reprennent.';
+ support.assessmentGuide.answer='Dessiner actions et sens autorisés. L’équation des moments donne la réaction dont le modèle a besoin. Une cale sous l’axe ne peut pas le tirer : si la réaction trouvée est vers le bas, les deux contacts ne sont plus possibles avec cette hypothèse. Comparer à un modèle de guidage autorisant ce signe sans en déduire une capacité mécanique. Reprends Prendre le bon corps libre et Dimensionnement à compléter.';
+ const motor=course.lessons.find(l=>l.id==='moteurs-et-point-de-service');
+ motor.seminar='Deux entraînements fictifs pour un plateau d’exposition ont la même puissance maximale annoncée. Explique à partir des modèles couple–vitesse ce que cette seule valeur permet de comparer.';
+ motor.assessmentGuide.answer='Placer sur chaque courbe le couple requis à la vitesse voulue. Deux points différents peuvent avoir le même produit τω ; savoir quel point est disponible et pour quelle durée apporte une information que le maximum de puissance ne donne pas. Une courbe fictive ne certifie ni alimentation, ni chauffe, ni fonctionnement final. Reprends Couple, vitesse et puissance utile et Relier au moteur.';
+}
+registerA1CharterInstaller(installA1MechanicalCharter);
+registerA1CharterCases({'genie-mecanique':{
+ 'statique-flexion':['Document universitaire d’origine · MIT 2.080J · note 5, §5.1, équations 5.3–5.9','MIT OpenCourseWare · Solution Method for Beam Deflections','https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/3533c046dafcc488f1432e92d05ec210_MIT2_080JF13_Lecture5.pdf','Les notes posent séparément les équations d’équilibre de la poutre et la relation M = EIκ qui lie moment et courbure. Pour une planche idéale à deux appuis, compare deux orientations de la même section sous la même charge : les réactions du modèle viennent du bilan statique, mais changer I modifie la courbure. Repère ce que chaque groupe d’équations explique.','Modèle de petite déformation, ce support n’est ni un essai de charge ni une preuve de tenue réelle. Ressource d’enseignement citée par lien ; pas de schéma ou passage reproduit.'],
+ transmissions:['Document universitaire de référence · OpenStax University Physics, §10.8, équation 10.31','OpenStax · Travail et puissance en rotation','https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion','La relation P = τω relie couple et vitesse angulaire pour une rotation autour d’un axe fixe. À puissance égale, une vitesse divisée par trois demande un couple trois fois supérieur. Dans le modèle de l’enquête, la puissance diminue aussi avec le rendement : ne pas conclure de la seule réduction à un triplement du couple réel.','Commentaire original d’un passage d’enseignement. Ni courbe constructeur ni mesure : le rendement est une hypothèse. Lien seulement, pas de figure reproduite.']
+}});

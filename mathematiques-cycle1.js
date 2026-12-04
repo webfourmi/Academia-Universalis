@@ -220,18 +220,25 @@ function bindMathExploration(content,lesson){
    items:[[item[2],item[3],item[4],item[5]]],names:['math-explore'],submit:root.querySelector('[data-explore-check]'),feedback:status,
    onResult:(_,score)=>{status.textContent=(score?'Correct. ':'À revoir. ')+item[5];}});
 }
+function mathTransferFeedback(lesson) {
+  const relevant=lesson.id==='fondements-1'?[2,3]:mathFoundationGuides[lesson.id].exercise;
+  return `<details><summary>Consulter le corrigé du transfert</summary><p>${lesson.transferSolution}</p>
+    <p>Pour comprendre une erreur, reprends la méthode dans ${mathSectionLinks(relevant)}.</p></details>`;
+}
+
 function showMathFoundationLesson(content,lesson) {
   const key='math-'+lesson.id;
   const model=lesson.id==='fondements-1';
   const guide=mathFoundationGuides[lesson.id];
   const quiz=model ? mathModelQuiz : guide.quiz;
   const cards=mathFoundationCards(lesson);
+  const lab=mathVisualLab(lesson)+mathExplorationPanel(lesson);
   const initial=S.notes[key+'-tentative'] || '';
   const reading=`<div id="a1-inquiry-reading" tabindex="-1">${a1InquiryCard('math',lesson.id,'opening')}</div>
     <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
 `;
-  const documents=`    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
+  const documents=`    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}${a1CharterDocument('math',lesson.id)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
     ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
       <p>${e(lesson.engineeringExtension[1])}</p><p><a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
@@ -249,11 +256,12 @@ function showMathFoundationLesson(content,lesson) {
     <label><input type="checkbox" data-math-assessed ${S.done[key]?'checked':''}> ${lesson.criterion}</label>
     <p data-math-assessment-status role="status"></p></details>
 `,{inner:true});
+  const transferFirst=S.notes[key+'-transfert-tentative'] || '';
   const transferSection=learningSection('exercice-2',exerciseHeading(2,'Problème de transfert','',
     S.notes[key+'-transfert']?'Brouillon enregistré':'À faire'),`    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
     <label for="math-transfer">Mon essai de transfert</label><textarea id="math-transfer" data-math-transfer maxlength="12000">${e(S.notes[key+'-transfert'])}</textarea>
-    <p data-math-transfer-status role="status"></p>
-    <details><summary>Consulter le corrigé du transfert</summary><p>${lesson.transferSolution}</p></details>
+    <button type="button" data-math-transfer-submit>Enregistrer mon essai et comparer</button><p data-math-transfer-status role="status"></p>
+    <div data-math-transfer-feedback>${transferFirst?mathTransferFeedback(lesson):''}</div>
 `,{inner:true});
   const further=`    <h3>Révision espacée</h3>
     ${cards.map(({key:cardKey,question,answer},i)=>{
@@ -270,11 +278,11 @@ function showMathFoundationLesson(content,lesson) {
 `;
   content.innerHTML=`
     ${learningSection('objectifs','Objectifs, prérequis et parcours',`<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
-      <p>${e(lesson.objective)}</p>${prerequisiteDetails(lesson)}`,{open:true})}
+      <p>${e(lesson.objective)}</p>${a1CharterStudyTiming()}${prerequisiteDetails(lesson)}`,{open:true})}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${learningSection('documents','Documents et sources',documents)}
     ${learningSection('exercices','Exercices d’application',proof+transferSection+a1InquiryTransfer('math',lesson.id))}
-    ${learningSection('laboratoire','Laboratoire interactif',mathVisualLab(lesson)+mathExplorationPanel(lesson))}
+    ${lab?learningSection('laboratoire','Laboratoire interactif',lab):''}
     ${learningSection('quiz','Quiz',mathModelQuizMarkup(quiz))}
     ${learningSection('travaux','Séminaire',model?mathModelSeminar():mathFoundationSeminar(key,guide))}
     ${learningSection('recherche','Approfondissement et recherche',further)}
@@ -346,7 +354,20 @@ function showMathFoundationLesson(content,lesson) {
   };
   const transfer=content.querySelector('[data-math-transfer]');
   transfer.oninput=()=>{
-    content.querySelector('[data-math-transfer-status]').textContent=storeMathRecord('notes',key+'-transfert',transfer.value)?'Essai enregistré.':'Enregistrement impossible.';
+    const saved=storeMathRecord('notes',key+'-transfert',transfer.value);
+    content.querySelector('[data-math-transfer-status]').textContent=saved?'Brouillon enregistré.':'Enregistrement impossible.';
+  };
+  const transferFeedback=content.querySelector('[data-math-transfer-feedback]');
+  content.querySelector('[data-math-transfer-submit]').onclick=()=>{
+    const report=content.querySelector('[data-math-transfer-status]');
+    const attempt=transfer.value.trim();
+    if(!attempt){report.textContent='Propose une démarche avant de consulter le corrigé.';return;}
+    const stored=S.notes[key+'-transfert-tentative'] || attempt;
+    if(!storeMathRecord('notes',key+'-transfert-tentative',stored)){report.textContent='La tentative n’a pas pu être enregistrée.';return;}
+    transferFeedback.innerHTML=mathTransferFeedback(lesson);
+    transferFeedback.querySelector('details').open=true;
+    transferFeedback.querySelectorAll('[data-math-jump]').forEach(link=>link.onclick=event=>{event.preventDefault();jumpToStudySection(link.hash.slice(1));});
+    report.textContent='Tentative enregistrée. Compare maintenant au corrigé.';
   };
   content.querySelectorAll('[data-math-recall]').forEach(button=>button.onclick=()=>{
     const card=button.closest('[data-math-card]');

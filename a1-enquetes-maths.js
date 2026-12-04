@@ -361,3 +361,27 @@ registerA1Inquiry({math:{
  'Retrouver question, domaine, données, hypothèses, calcul et contrôle, puis vérifier la portée et les limites de la conclusion.'
  ]
 }});
+
+registerA1CharterCases({math:{
+ 'math-a1-07':[
+  'Témoin manuscrit numérisé, en arabe · Bodleian Libraries, University of Oxford, MS. Huntington 214. Traité attribué à Muḥammad ibn Mūsā al-Khwārizmī, rédigé au IXe siècle ; la numérisation est celle d’une copie postérieure. Consulté le 4 décembre 2026.',
+  'Al-jabr : comparer une résolution géométrique et l’écriture moderne',
+  'https://digital.bodleian.ox.ac.uk/inquire/p/279c00b0-6f7e-49a1-ab39-9d6296260a18',
+  'Le traité classe notamment les problèmes associant carrés, racines et nombres. Dans le problème historique modernisé x²+10x=39, ajouter 25 permet de former le carré (x+5)²=64. La longueur positive attendue est x=3. Compare avec la lecture sur ℝ : x=−13 vérifie aussi l’équation, mais ne représente pas cette longueur.',
+  'Ce calcul est notre reformulation en notation moderne, non une transcription et non une image d’origine. Le cadre géométrique et la sélection de longueurs ne sont pas un défaut de la méthode. Notice et numérisation citées par lien, sans reproduction.'
+ ],
+ 'math-a1-31':[
+  'Texte ancien en édition digitale commentée · Euclide, Éléments, livre IX, proposition 20, v. 300 av. notre ère. Traduction et présentation en anglais : David E. Joyce, Clark University. Consulté le 4 décembre 2026.',
+  'Éléments : une quantité de nombres premiers sans borne finie',
+  'https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html',
+  'Euclide prend un multiple commun des nombres premiers donnés puis lui ajoute une unité. Aucun des premiers donnés ne divise ce nouveau nombre puisque chacun laisse un reste 1. S’il n’est pas premier, un de ses diviseurs premiers fournit un nouvel élément. Teste le piège sur le produit de 2, 3, 5, 7, 11 et 13 : son successeur 30 031 est composé (59×509) mais ses facteurs sont nouveaux.',
+  'Exemple numérique moderne, non présent dans le texte ancien ; le raisonnement s’appuie sur divisibilité et existence d’un facteur premier. Traduction et version numérique citées par lien, sans recopie.'
+ ],
+ 'math-a1-32':[
+  'Publication d’origine en latin · Leonhard Euler, mémoire E53 écrit en 1735, publié en 1741 dans les Commentarii de l’Académie de Saint-Pétersbourg, volume 8, p. 128–140. Archive : University of the Pacific. Consultée le 4 décembre 2026.',
+  'Les sept ponts de Königsberg : déplacer la question de la longueur vers les connexions',
+  'https://scholarlycommons.pacific.edu/euler-works/53/',
+  'Observe que les longueurs des ponts ne comptent pas quand le problème exige de traverser chacun une seule fois. À chaque territoire intérieur au parcours, une arrivée doit s’apparier à un départ. Le modèle a quatre territoires de degrés 5, 3, 3 et 3 : plus de deux degrés impairs rendent impossible le trajet demandé ; au plus deux peuvent être des extrémités.',
+  'Le graphe est une lecture moderne du problème historique. Ce test n’est ni une carte actuelle ni une recherche du chemin le plus court ; la source est citée sans reproduction du plan.'
+ ]
+}});

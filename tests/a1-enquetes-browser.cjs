@@ -27,6 +27,25 @@ const {chromium,devices}=require('playwright');
   assert.deepEqual(stats.missing,[]);
   assert.deepEqual(stats.duplicatePrompts,[]);
   assert.equal(stats.physics,false);
+  const editorial=await page.evaluate(()=>{
+   const scope=[...a1InquiryRegistry.keys(),...glossaryCourses().find(c=>c.key==='physique').lessons.filter(l=>l.physicsExplained).map(l=>'physique:'+l.id)];
+   const missing=scope.flatMap(key=>{
+    const [course,id]=key.split(':');
+    if(course==='math'){
+     const lesson=mathFoundationLessons.find(l=>l.id===id);
+     return lesson?.objective&&lesson?.prerequisite&&lesson?.source?[]:[key];
+    }
+    const l=locateLesson(course,id)?.lesson;
+    if(!l)return [key];
+    const assessment=l.assessmentGuide||historyAssessmentGuidance[id];
+    const quiz=l.physicsExplained?physicsQuizSection(l):assessment?.quiz;
+    return l.goal&&l.prerequisite?.trim()&&l.sources?.length&&l.dossier&&Number.isInteger(quiz)&&l.sections[quiz]&&assessment?.rubric?.length
+     &&(l.learningSummary||l.sections.some(([title])=>/synthèse/i.test(title)))?[]:[key];
+   });
+   return {total:scope.length,missing};
+  });
+  assert.equal(editorial.total,342);
+  assert.deepEqual(editorial.missing,[],'structure éditoriale manquante');
   const opening=page.locator('#a1-inquiry-opening'),recall=page.locator('#a1-inquiry-recall'),transfer=page.locator('#a1-inquiry-transfer');
   const cycle=await page.evaluate(()=>[...a1InquiryRegistry.keys()]);
   for(const key of cycle){
@@ -34,10 +53,39 @@ const {chromium,devices}=require('playwright');
    await page.evaluate(([course,id])=>course==='math'?showMath(id):spaceLesson(course,id),parts);
    assert.equal(await opening.count(),1,key);
    assert.equal(await transfer.count(),1,key);
+   if(parts[0]!=='math')assert.equal(await page.locator('#lesson-plan').count(),1,key);
    assert.equal(await recall.locator('textarea').count(),0,key);
    assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),0,key);
   }
+  const cases=await page.evaluate(()=>[...a1CharterCases.keys()]);
+  assert.ok(cases.length>=10,'documents commentés attendus');
+  for(const key of cases){
+   const parts=key.split(':');
+   await page.evaluate(([course,id])=>course==='math'?showMath(id):spaceLesson(course,id),parts);
+   const doc=page.locator('#a1-charter-document');
+   assert.equal(await doc.count(),1,key);
+   await page.evaluate(()=>jumpToStudySection('a1-charter-document'));
+   assert.match(await doc.getByRole('link').getAttribute('href'),/^https:\/\//,key);
+   assert.equal(await doc.getByRole('link').getAttribute('target'),'_blank',key);
+   assert.match(await doc.textContent(),/Limites et droits/);
+  }
+  await page.evaluate(()=>spaceLesson('informatique','sql-integrite'));
+  assert.ok(await page.locator('#lesson-plan').count());
+  await page.getByRole('button',{name:'Problème inédit',exact:true}).click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'a1-inquiry-transfer');
+  await page.getByRole('button',{name:'Rappel J+7',exact:true}).click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'a1-inquiry-recall');
+  assert.match(await page.locator('#history-quiz a[data-plan-link]').getAttribute('href'),/#lesson-section-1$/);
   await page.evaluate(()=>showMath('fondements-1'));
+  const oldTransfer=page.locator('[data-math-transfer-feedback]');
+  await page.evaluate(()=>jumpToStudySection('math-transfer'));
+  await page.locator('[data-math-transfer]').fill('   ');
+  await page.locator('[data-math-transfer-submit]').click();
+  assert.equal(await oldTransfer.locator('details').count(),0);
+  await page.locator('[data-math-transfer]').fill('Ma justification écrite.');
+  assert.equal(await oldTransfer.locator('details').count(),0);
+  await page.locator('[data-math-transfer-submit]').click();
+  assert.equal(await oldTransfer.locator('details').count(),1);
   const field=opening.locator('textarea');
   await field.fill('  ');
   await opening.getByRole('button',{name:'Mettre ma réponse à l’épreuve'}).click();
@@ -77,6 +125,9 @@ const {chromium,devices}=require('playwright');
   await page.waitForFunction(()=>S.a1Inquiry?.['math:fondements-1']?.recall?.attempt);
   assert.match(await page.evaluate(()=>S.a1Inquiry['math:fondements-1'].recall.attempt),/hypothèses/);
 
+  await page.evaluate(()=>{spaceLesson('informatique','sql-integrite');jumpToStudySection('a1-charter-document');});
+  await page.locator('#a1-charter-document').getByRole('heading',{name:'Document de référence commenté'}).waitFor();
+  assert.match(await page.locator('#a1-charter-document').textContent(),/SQLite/);
   assert.equal(await page.evaluate(()=>validA1InquiryState({'math:fondements-1':{start:'2026-02-31'}})),false);
   assert.deepEqual(errors,[]);
   console.log('Première année : 260 entrées du tronc commun + 42 du cursus ingénieur, aucune duplication de physique, enquête et délai local J+7 sur mobile, état conservé hors connexion.');

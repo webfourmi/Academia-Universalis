@@ -318,6 +318,42 @@ const mathAnnualTitles=[
  'Analyse et calcul infinitésimal','Probabilités et statistiques','Modélisation et mathématiques appliquées'
 ];
 const mathAnnualCycleLessons=[mathFoundationLessons.slice(0,6)];
+// Numéros de sections tels qu’affichés dans le cours : chaque quiz renvoie à la notion interrogée.
+const mathAnnualQuizSections=[
+ 2,2,2,2,2,2, 2,2,1,2,3,1, 2,1,3,2,1,3, 2,2,1,2,1,2, 3,2,2,3,3,3
+];
+const mathAnnualEntryChecks=[
+ 'Savoir isoler un terme dans une égalité et repérer un dénominateur nul.',
+ 'Vérifier si une racine carrée réelle accepte une entrée négative.',
+ 'Développer (x−a)(x+a) et retrouver les zéros de ses facteurs.',
+ 'Manipuler un produit de puissances de même base et lire une inégalité stricte.',
+ 'Lire le signe des coordonnées d’un point dans les quatre quadrants.',
+ 'Calculer √(a²+b²) et se repérer sur le cercle unité.',
+ 'Lire deux coordonnées dans un repère orthonormé et calculer la norme d’un vecteur.',
+ 'Résoudre une égalité linéaire en une inconnue et vérifier par substitution.',
+ 'Compter les lignes et les colonnes d’un tableau, puis effectuer un produit scalaire.',
+ 'Former une combinaison de deux vecteurs et reconnaître deux vecteurs colinéaires.',
+ 'Vérifier les images des vecteurs de la base usuelle et résoudre un système homogène.',
+ 'Calculer un déterminant de taille 2 et résoudre un système homogène.',
+ 'Distinguer terme d’une suite et somme de plusieurs termes.',
+ 'Factoriser une différence de deux carrés et lire une limite latérale sur un croquis.',
+ 'Calculer un taux de variation entre deux points et en donner l’unité.',
+ 'Lire le signe d’une dérivée et distinguer un intervalle ouvert d’un intervalle fermé.',
+ 'Vérifier une primitive en la dérivant et lire une aire signée sur un dessin.',
+ 'Dériver une exponentielle et appliquer une condition à t=0.',
+ 'Distinguer choix ordonné, répétition et choix sans remise.',
+ 'Construire une union et une intersection de deux petits ensembles.',
+ 'Former une fréquence comme nombre favorable divisé par taille du groupe.',
+ 'Calculer une moyenne pondérée et mettre une unité au carré.',
+ 'Ordonner une série de nombres et calculer une moyenne.',
+ 'Calculer une moyenne et reconnaître à quoi correspond la population visée.',
+ 'Calculer un reste pour un entier négatif ou positif.',
+ 'Distinguer une correspondance orientée et une relation symétrique.',
+ 'Vérifier la continuité d’une fonction sur un segment où elle change de signe.',
+ 'Traduire une variation relative en facteur multiplicatif.',
+ 'Distinguer augmentation constante et maintien d’un taux relatif.',
+ 'Contrôler le domaine admissible d’un optimum et vérifier un résultat dans le problème posé.'
+];
 const mathAnnualMarkup=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 for(const [i,d] of mathAnnualData.entries()){
  const [title,source,objective,notion,technique,example,[prompt,solution],[transfer,transferSolution],quiz,term]=d;
@@ -326,7 +362,7 @@ for(const [i,d] of mathAnnualData.entries()){
  const t=mathAnnualMarkup;
  const sections=[notion,technique,example].map(row=>row.map(t));
  const question='Comment justifier la méthode dans ce cas : '+t(prompt);
- const lesson={id,title,source,objective,cycle,revision:1,prerequisite:'Rappel facultatif : '+(cycle===2?'calcul numérique, ensembles et fonctions.':cycle===3?'équations et géométrie analytique.':cycle===4?'fonctions et lecture de graphique.':cycle===5?'fractions et comptage.':'preuves, fonctions et contrôles numériques.'),
+ const lesson={id,title,source,objective,cycle,revision:1,prerequisite:'Rappel facultatif : '+mathAnnualEntryChecks[i],
    sections,prompt:t(prompt),solution:t(solution),transfer:t(transfer),transferSolution:t(transferSolution),
    criterion:'J’ai explicité les hypothèses, justifié la transformation et vérifié la conclusion.',
    recall:[t(quiz[0]),t(quiz[3])],
@@ -335,15 +371,14 @@ for(const [i,d] of mathAnnualData.entries()){
  (mathAnnualCycleLessons[cycle-1]??=[]).push(lesson);
  mathFoundationGuides[id]={
   question,objectives:[objective,'Vérifier la réponse sur un cas inédit.'],exercise:[1,2,3],
-  method:['Cas de contrôle et vérification',t(transferSolution)],
-  table:[[t('Cas initial'),t(prompt),t(solution)],[t('Transfert'),t(transfer),t(transferSolution)]],
-  quiz:[[0,2,t(quiz[0]),quiz[1].map(t),quiz[2],t(quiz[3])]],
+  method:['Contrôles avant de conclure','Reprends l’exemple guidé de la section 3 en repérant le domaine, la transformation autorisée et la vérification. Pour le problème rédigé, conserve ces trois étapes sans reprendre automatiquement les hypothèses de l’exemple.'],
+  table:[['Départ','Hypothèses et domaine',t(notion[0])],['Démarche','Choisir une opération et la justifier',t(technique[0])],['Contrôle','Comparer au modèle de la situation',t(example[0])]],
+  quiz:[[0,mathAnnualQuizSections[i],t(quiz[0]),quiz[1].map(t),quiz[2],t(quiz[3])]],
   seminar:[t('Compare les deux cas suivants, annonce les conditions nécessaires et donne les résultats contrôlés. Cas A : '+prompt+' Cas B : '+transfer),
     ['Contrat : '+t(notion[1]),'Cas A : '+t(solution),'Cas B : '+t(transferSolution)]],
   terms:[term.map(t)],
   research:t('Fais varier une hypothèse utilisée dans le cas de transfert. Donne un exemple calculé où le résultat reste vrai, puis un cas où la démarche ne s’applique plus. Explique la différence et relie-la à la lecture facultative.')
  };
- mathExplorationItems.push([id,'Vérifier un cas',t(quiz[0]),quiz[1].map(t),quiz[2],t(quiz[3])]);
 }
 
 function showMathAnnualIndex(content){

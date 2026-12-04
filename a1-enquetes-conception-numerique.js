@@ -42,3 +42,30 @@ registerA1Inquiry({
   ]
  }
 });
+
+registerA1CharterInstaller(()=>{
+ const cases={
+  chassis:[0,'Documentation originale du logiciel · FreeCAD, objet Sketch','Dans une esquisse, les degrés de liberté qui restent indiquent les déplacements encore possibles. Fais d’abord varier la largeur, puis vérifie la cote fonctionnelle de l’entraxe : le contrôle du paramétrage et le contrôle de fabrication restent distincts.','La documentation décrit la fonction du logiciel ; les cotes de la boîte de l’enquête sont construites, pas imprimées.',3,[2,3],
+   'Rappel : cote une distance entre deux surfaces ou centres explicitement identifiés. La mesure d’une pièce réelle et la modification d’une esquisse sont deux contrôles différents.'],
+  'cao-cotation':[2,'Documentation originale du logiciel · FreeCAD, TechDraw Length Dimension','Une cote de longueur sur le dessin est calculée à partir des éléments sélectionnés. Vérifie que le bord choisi et la mesure d’interface correspondent à la fonction ; fais ensuite varier le paramètre dans l’esquisse du fichier source.','Un plan coté ou un export isolé ne démontre ni l’historique paramétrique ni la précision de la pièce fabriquée.',1,[0,1,3,5],
+   'Rappel : sépare le repère du dessin et l’élément appelé par la cote. Un changement de largeur ne doit modifier que les dimensions que la fonction autorise.'],
+  'fabrication-coupon':[1,'Guide institutionnel · NIOSH, Approaches to Safe 3D Printing','Le guide décrit la réduction d’exposition aux émissions et les précautions adaptées au poste. Avant un éventuel essai, distinguer la règle de mesure sur coupon et les conditions d’usage du matériel : aucune fabrication n’est imposée pour résoudre l’enquête.','C’est un guide de prévention, pas un résultat de coupon ni une prescription de réglage universelle. Les mesures de l’exercice sont fictives.',1,[1,5,6],
+   'Rappel : calculer le jeu global en soustrayant la plus grande pièce du plus petit logement pour chercher le minimum. Les bornes de mesure et les tolérances de fabrication sont distinctes.'],
+  'reception-coupons':[0,'Notice de norme · ISO 129-1:2018, présentation des dimensions et tolérances','La notice identifie le domaine de présentation des cotes. Dans le dossier intégré, le jeu fonctionnel admissible et la règle conservatrice de décision sont explicitement définis à part : repère l’exigence, la valeur mesurée et sa marge.','Seul le périmètre public de la norme est cité ; le texte complet n’est ni reproduit ni nécessaire. La règle de réception de l’enquête est pédagogique, pas attribuée à ISO 129-1.',3,[0,1,2,3],
+   'Rappel : la conformité selon une règle d’intervalle dépend des deux bornes ; chevaucher une exigence ne démontre ni conformité ni échec certain.']
+ };
+ const course=allStudyCourses().find(item=>item.key==='conception-numerique');
+ const compiled={};
+ for(const [id,[source,nature,reading,limit,quiz,exercise,prerequisite]] of Object.entries(cases)){
+  const lesson=course.lessons.find(item=>item.id===id);
+  if(!lesson||!lesson.sources[source]||!lesson.sections[quiz]||exercise.some(i=>!lesson.sections[i]))throw Error('Document de conception hors catalogue : '+id);
+  const [,title,,url]=lesson.sources[source];
+  lesson.assessmentGuide={...lesson.assessmentGuide,quiz,exercise};
+  if(id==='chassis'&&!lesson.learningSummary&&!lesson.sections.some(([title])=>/^synthèse/i.test(title))){
+   lesson.learningSummary='Sur un dessin, choisir des références qui expriment la fonction de la pièce et vérifier que les cotes voulues résistent à une modification du modèle. En fabrication, contrôler séparément les dimensions obtenues puis l’assemblage. Un modèle correctement contraint ne remplace ni la mesure du coupon ni le contrôle du jeu.';
+  }
+  if(!lesson.prerequisite.includes(prerequisite))lesson.prerequisite=prerequisite+' '+lesson.prerequisite;
+  compiled[id]=[nature,title,url,reading,limit+' Source liée, non reproduite.'];
+ }
+ registerA1CharterCases({'conception-numerique':compiled});
+});

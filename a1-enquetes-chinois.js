@@ -171,3 +171,72 @@ registerA1Inquiry({chinois:{
   'Une pratique peut survivre à un changement de pouvoir. Des actes datés identifiant les agents, autorités ou circuits de décision aideraient à suivre la continuité d’autorité au-delà des ressemblances.'
  ]
 }});
+
+/* Fiches primaires et rappels de la charte ; aucune reproduction de musée. */
+registerA1CharterCases({chinois:{
+ qin:['Objet ancien : alliage de cuivre, Chine, probablement Qin (221–206 av. n. è.). Notice National Museums Scotland A.1911.506.2990, consultée le 04/12/2026.',
+ 'Pièce banliang, ou « demi-liang »','https://www.nms.ac.uk/collections/search/object?entry=293978&object-name=Coin%2C+ban+liang+piece+%2F+half+liang+piece&page=1&view=cards',
+ 'Relève le mot qui signale le degré de certitude de la datation. Corrigé : « probablement » porte sur l’attribution dynastique ; banliang désigne le type de pièce. Par contraste, un poids mesuré serait une donnée quantitative distincte, non fournie dans ce dossier. Pour établir une diffusion, comparer plusieurs pièces issues de contextes datés.',
+ 'Notice moderne et objet ancien ne sont pas la même source : provenance de fouille et masse non établies ici. Lien externe vers la notice ; aucune photographie copiée.'],
+ han:['Modèle ancien en terre cuite à glaçure verte, Chine, daté des Ier–IIe siècles de n. è. par le Metropolitan Museum of Art, 93.1.247 ; notice consultée le 04/12/2026.',
+ 'Model of a granary','https://www.metmuseum.org/art/collection/search/51229',
+ 'Classe trois propositions : matière de l’objet, dimensions du bâtiment réel et date politique. Corrigé : le catalogue donne le matériau du modèle et ses dimensions (23,8 cm de haut ; diamètre 19,1 cm) ; les dimensions du bâtiment réel ne se déduisent pas sans échelle et les jalons politiques exigent une autre source (Bielenstein pour 206/202).',
+ 'La notice décrit un modèle et non le bâtiment lui-même. Image marquée domaine public par le Met ; lien uniquement ici.']
+}});
+
+registerA1CharterInstaller(()=>{
+ const lessons=firstYearCourses[7].lessons;
+ const basics={
+  tons:[1,'Aucun prérequis. Une marque au-dessus d’une voyelle indique un ton lexical ; le contour entendu peut varier dans une phrase.'],
+  saluer:[1,'Rappel : nǐ = tu, wǒ = je. Ces marques indiquent les tons lexicaux, même lorsque nǐ hǎo se réalise avec une première syllabe montante.'],
+  caracteres:[0,'Rappel facultatif : le pinyin note la lecture ; le caractère la représente par une graphie. Les deux écritures ne se déduisent pas mécaniquement.'],
+  qin:[1,'Rappel : un objet est une trace, son contexte est le lieu et la couche de découverte quand ils sont connus, l’interprétation est l’hypothèse qu’on teste.'],
+  han:[2,'Rappel Qin : de 221 à 206 avant notre ère selon les repères dynastiques usuels. Le changement de dynastie est un événement distinct de la disparition d’une pratique.']
+ };
+ const refresh={
+  'a1-questions':'Rappel : 我 signifie « je », 你 « tu » ; 你叫什么名字？ place 什么 à la position de l’information cherchée.',
+  'a1-nombres':'Rappel : 吗 marque une question fermée ; 几 demande une petite quantité dans le modèle introduit ici.',
+  'a1-temps':'Rappel : 三 vaut 3 et 十 vaut 10 ; la question 可以吗？ demande de confirmer une proposition.',
+  'a1-famille':'Rappel : 我叫… introduit un prénom ; 一 yī veut dire un en citation et peut se réaliser yí devant 个.',
+  'a1-commerce':'Rappel : 两杯水 est « deux verres d’eau » ; 杯 se place entre quantité et nom.',
+  'a1-itineraire':'Rappel : 请问 sert à demander poliment une information ; 图书馆 désigne la bibliothèque.',
+  'a1-traits':'Rappel : un caractère combine des traits ; un composant peut être réutilisé sans fixer la prononciation du tout.',
+  'a1-ecrit-fonctionnel':'Rappel : 明天 indique demain, 下午三点 donne 15 h, 门口 signifie à l’entrée.',
+  'a1-ecoute-reparation':'Rappel : 上午 = matin, 下午 = après-midi ; 点 annonce une heure et 半 la demi-heure.',
+  'a1-aspect-le':'Rappel : 明天 signifie demain ; 我 ne change pas selon le repère temporel ; 不 peut nier une habitude ou un projet.',
+  'a1-civilisation-objets':'Rappel : dans une notice, lire séparément les dates de l’objet, de son acquisition et de sa description.',
+  'a1-civilisation-continuite':'Rappel : 206 av. n. è. ouvre le repère dynastique Han retenu ici ; 202 marque l’unification du nouvel empire dans la lecture de Bielenstein.'
+ };
+ const summaries={
+  tons:'Le pinyin permet d’anticiper les contours tonals, mais une phrase fait entendre des réalisations qui dépendent de l’enchaînement. Distingue la marque écrite, le contour de citation et la réalisation en contexte.',
+  saluer:'Un échange bref a des fonctions distinctes : entrer en contact, demander le nom, puis se présenter. Pour adapter un dialogue, préserve la fonction de chaque réplique plutôt que de traduire mot à mot.',
+  caracteres:'Apprends un caractère sous trois angles : sa structure graphique, sa lecture et un emploi attesté. Une ressemblance visuelle permet de classer et de mémoriser ; elle ne dispense pas de vérifier la lecture.',
+  qin:'Une norme donne une référence commune à des administrations dispersées. L’étude de sa mise en œuvre demande de confronter ce que le pouvoir prescrit aux traces datées et localisées qu’il a laissées.',
+  han:'Une date dynastique donne un repère, pas le rythme de toutes les transformations. Une continuité précise se discute en comparant des pratiques et des contextes, non en prolongeant l’histoire d’un seul objet.'
+ };
+ const seminars={
+  tons:[[1,2],['Tons lexicaux correctement nommés · 6 points','Règle d’enchaînement appliquée à nǐ hǎo · 8 points','Limite : distinguer écoute, graphie et voix de synthèse · 6 points'],
+   'Nǐ et hǎo portent la marque du troisième ton. Quand ils s’enchaînent, le contour de la première syllabe devient normalement montant. Les marques indiquent les tons lexicaux : le changement entendu ne transforme pas le premier mot en mot de deuxième ton. Une réalisation enregistrée ou synthétique illustre le contexte ; elle ne mesure pas ta prononciation.'],
+  saluer:[[1,2],['Identifier sujet, prédicat et information demandée · 7 points','Comparer l’ordre en mandarin et dans deux traductions françaises · 8 points','Formuler une réponse cohérente · 5 points'],
+   'Dans 你叫什么名字？, le sujet 你 précède 叫, et 什么名字 se trouve après le verbe, à la place du nom demandé. « Quel est ton nom ? » met l’interrogatif en tête ; « Tu t’appelles comment ? » montre que le français offre aussi un ordre plus proche du mandarin. Réponse possible : 我叫安娜。'],
+  caracteres:[[0,1],['Deux graphies, pinyins et tons exacts · 7 points','Composant commun et usages correctement observés · 7 points','Objection et méthode de vérification · 6 points'],
+   '好 hǎo et 妈 mā ont 女 à gauche, mais des composants droits différents et des tons différents. La ressemblance n’autorise pas à déduire une lecture identique. 你好 et 妈妈 vérifient deux usages distincts ; en cas de doute, consulter l’entrée exacte avec sa graphie, sa lecture et un exemple.'],
+  qin:[[0,1],['Identifier avantage administratif et distinction norme/pratique · 7 points','Construire une comparaison située des traces · 8 points','Expliquer ce qu’un seul objet ne prouve pas · 5 points'],
+   'Une norme commune peut rendre des prélèvements comparables sans garantir un contrôle uniforme. Une pièce banliang probablement Qin soutient l’existence d’un type, pas l’ensemble de la circulation. Comparer des séries datées de plusieurs localités et des archives d’application, en distinguant leurs usages et les lacunes de conservation.'],
+  han:[[0,1,2],['Nommer une pratique et une période précise · 6 points','Décrire les documents à comparer et leurs contextes · 8 points','Formuler un scénario concurrent ou une limite · 6 points'],
+   'Pour tester une continuité de stockage, comparer des traces ou registres de fonction comparable dans des lieux datés avant et après la transition. Le modèle de grenier des Ier–IIe siècles documente une représentation tardive : il ne suffit ni à établir les dimensions réelles ni à relier la pratique aux Qin. Une absence de traces peut refléter la conservation, pas un changement effectif.']
+ };
+ for(const lesson of lessons){
+  if(basics[lesson.id]){
+   const [quiz,prerequisite]=basics[lesson.id];
+   lesson.prerequisite=prerequisite;
+   lesson.learningSummary ||= summaries[lesson.id];
+   const [seminar,rubric,answer]=seminars[lesson.id];
+   lesson.assessmentGuide={...lesson.assessmentGuide,quiz,exercise:[quiz],seminar,rubric,answer};
+  }else if(refresh[lesson.id]) lesson.prerequisite+=' '+refresh[lesson.id];
+ }
+ const tones=lessons.find(item=>item.id==='tons');
+ tones.sections[1][1]+=' Exercice écrit sans prérequis audio : la marque de nǐ est la même que celle de hǎo. Dans la suite de deux troisièmes tons, le premier se réalise généralement montant ; garde les marques lexicales et indique séparément la réalisation. Une synthèse vocale donne un modèle à comparer, pas une mesure de ta prononciation.';
+ const qin=lessons.find(item=>item.id==='qin');
+ qin.dossier='Cas intégré : National Museums Scotland A.1911.506.2990 catalogue une pièce banliang en alliage de cuivre comme probablement Qin. Cet objet documente un type monétaire ; ni la masse du spécimen ni son contexte de fouille ne sont fournis dans le dossier. Pour tester une diffusion, comparer des pièces issues de contextes datés. L’article du musée [1] reste un prolongement.';
+});
