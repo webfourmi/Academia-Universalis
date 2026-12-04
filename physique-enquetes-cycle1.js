@@ -11,14 +11,16 @@ const physicsInquiryCycle1={
   source:['OpenStax (Rice University) · University Physics 1, §15.4 « Pendulums »','https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums']
  },
  mesures:{
-  question:'Deux instruments virtuels de mesure de longueur affichent les dixièmes de centimètre. Laquelle te paraît plus fiable : celle qui répète toujours 15,3 cm ou celle qui hésite entre 14,9 cm et 15,1 cm ?',
-  prediction:'Donne un premier avis, puis précise ce qu’il te faudrait connaître pour juger la proximité à la bonne longueur. Est-ce la même question que juger la régularité des lectures ?',
-  test:'Compare deux séries de lectures fictives à une pièce étalon de valeur assignée 15,0 cm. La série A donne 15,3 ; 15,3 ; 15,3 cm. La série B donne 14,9 ; 15,0 ; 15,1 cm. Relève le plus petit pas d’affichage, puis calcule l’écart entre plus grande et plus petite lecture et la différence entre moyenne et valeur assignée.',
-  result:'Données simulées : pas d’affichage 0,1 cm dans les deux cas. Étendues A : 0,0 cm, B : 0,2 cm. Moyennes A : 15,3 cm, B : 15,0 cm. Écarts moyens à l’étalon A : +0,3 cm, B : 0,0 cm sur cet essai. Ces données ne suffisent pas à chiffrer une incertitude complète.',
-  explanation:'Le pas d’affichage de 0,1 cm renseigne sur la résolution de l’afficheur : il ne garantit pas que la mesure soit juste à 0,1 cm près. La dispersion décrit les différences entre répétitions ; ici, 15,1 − 14,9 = 0,2 cm pour B. Le biais estimé est un écart systématique évalué par comparaison, ici 15,3 − 15,0 = +0,3 cm pour A. Répéter ne retire pas ce décalage. L’incertitude de mesure décrit le doute sur les valeurs qu’on peut attribuer à la longueur ; on l’évalue en tenant compte, entre autres, de la répétabilité, de la résolution et de l’incertitude de l’étalon. Une étendue n’est donc pas une incertitude complète, et trois lectures ne suffisent pas à juger toute la plage d’un appareil.',
-  trap:'Dire « A est exacte parce qu’elle donne toujours le même chiffre » ou assimiler 0,1 cm d’affichage à l’incertitude totale.',
-  prerequisite:'Savoir faire une moyenne et soustraire la plus petite valeur de la plus grande ; 0,1 cm = 1 mm.',
-  source:['BIPM/JCGM · Vocabulaire international de métrologie, entrées 2.18, 2.26 et 4.14–4.15','https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf']
+  question:'Deux appareils mesurent la même pièce : lequel est le plus régulier, et lequel se rapproche le plus de la référence ?',
+  setup:'La pièce fait 15,0 cm d’après une mesure de référence indépendante. On mesure cette même pièce trois fois avec chaque appareil. Les données ci-dessous sont simulées, toutes en centimètres.',
+  readings:[['Appareil A','15,3','15,3','15,3'],['Appareil B','14,9','15,0','15,1']],
+  prediction:'Regarde d’abord si les trois chiffres de chaque appareil se ressemblent. Puis compare-les à 15,0 cm. Donne un appareil pour chaque question et explique ton choix en une phrase. Pas besoin de connaître le mot « biais » pour répondre.',
+  test:'Fais deux comparaisons. 1. Pour chaque appareil, soustrais la plus petite lecture de la plus grande : tu obtiens l’étendue. 2. Additionne ses trois lectures et divise par trois. Soustrais ensuite la référence (15,0 cm) à cette moyenne.',
+  result:'Appareil A : les lectures ne bougent pas (étendue 0,0 cm). Leur moyenne est 15,3 cm, soit 15,3 − 15,0 = +0,3 cm. Appareil B : les lectures bougent (étendue 15,1 − 14,9 = 0,2 cm). Leur moyenne est 15,0 cm, donc l’écart moyen est nul dans cet exemple.',
+  explanation:'Un biais, c’est un décalage qu’on estime par rapport à une valeur connue. Imagine une règle qui ajoute toujours 3 mm : mesurer dix fois ne fera pas disparaître ces 3 mm. C’est le cas de A dans l’exemple : son biais vaut +0,3 cm ici, le signe + veut dire qu’il indique trop. La dispersion, elle, dit seulement si les lectures se tiennent ou s’éparpillent. A est donc plus régulier, et B plus proche de la référence en moyenne sur ces trois mesures. Une mesure isolée ne suffit pas à séparer les deux effets. Trois lectures ne prouvent pas non plus que B est sans biais à toutes les longueurs.',
+  trap:'Confondre « toujours le même résultat » et « le bon résultat ». Le pas d’affichage de 0,1 cm ne garantit pas non plus une erreur inférieure à 0,1 cm.',
+  prerequisite:'Pour une moyenne de trois lectures, additionne les trois nombres et divise par trois. 0,1 cm vaut 1 mm.',
+  source:['BIPM/JCGM · Vocabulaire international de métrologie, §2.18 « Biais de mesure »','https://jcgm.bipm.org/vim/fr/2.18.html']
  },
  'maths-physicien':{
   question:'À la troisième seconde, deux patins passent devant la même marque à 5 m. Leurs traces se croisent sur le graphe. Ce croisement signifie-t-il qu’ils se déplacent à la même allure et dans le même sens ?',

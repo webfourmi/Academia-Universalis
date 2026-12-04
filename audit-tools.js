@@ -3482,7 +3482,7 @@ function offlineCourseDocument(course) {
     const chapter=lesson.physicsExplained;
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);
-    const main=chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3><p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+sectionText(lesson.sections.slice(chapter.start))+
+    const main=chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3>${physicsInquirySetup(inquiry)}<p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+sectionText(lesson.sections.slice(chapter.start))+
       `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p>
       <h3>Problème inédit</h3><p>${text(physicsPracticeData(lesson,'transfer')[0])}</p>
       <p>Pour enregistrer une tentative, ouvrir le corrigé ou faire le rappel à J+7, utilise le cours dans le campus, même hors connexion.</p>

@@ -14,7 +14,7 @@ function installPhysicsInquiry(){
    'Le flux par spire augmente, puis revient à sa valeur initiale. Que peut-on affirmer sur l’intervalle complet ?',
    ['La tension est nulle à chaque instant.','La moyenne des valeurs absolues est nécessairement nulle.','La tension moyenne signée est nulle, mais des tensions non nulles peuvent apparaître.'],
    2,'La variation totale de flux vaut zéro. Une variation pendant l’intervalle peut néanmoins produire une tension ; les deux signes peuvent se compenser dans la moyenne signée.'];
- for(const lesson of physique)if(physicsInquiryItem(lesson.id))lesson.revision=(lesson.revision??1)+1;
+ for(const lesson of physique)if(physicsInquiryItem(lesson.id))lesson.revision=(lesson.revision??1)+(lesson.id==='mesures'?2:1);
  installPhysicsCharterReading();
  if(typeof registerA1CharterCases==='function')registerA1CharterCases({physique:physicsCharterCases});
 }
@@ -33,11 +33,19 @@ function physicsInquiryFeedback(item,lesson){
       · <a href="${e(item.source[1])}" target="_blank" rel="noopener">Vérifier la référence : ${e(item.source[0])}</a> <small>(connexion requise)</small></p>
   </div>`;
 }
+function physicsInquirySetup(item){
+ if(!item.setup)return '';
+ return `<p><strong>Données du problème.</strong> ${e(item.setup)}</p>${item.readings?.length?`<table class="physics-inquiry-readings">
+  <caption>Les trois lectures de chaque appareil (en cm)</caption>
+  <thead><tr><th scope="col">Appareil</th><th scope="col">Lecture 1</th><th scope="col">Lecture 2</th><th scope="col">Lecture 3</th></tr></thead>
+  <tbody>${item.readings.map(([label,...row])=>`<tr><th scope="row">${e(label)}</th>${row.map(value=>`<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}`;
+}
 function physicsInquiryOpening(lesson){
  const item=physicsInquiryItem(lesson.id);if(!item)return '';
  const saved=physicsStudyRecord(lesson.id).inquiry||{};
  return `<section class="card au-physics-inquiry" id="physics-inquiry" data-physics-inquiry tabindex="-1" aria-labelledby="physics-inquiry-title">
    <h3 id="physics-inquiry-title">Avant la théorie : ${e(item.question)}</h3>
+   ${physicsInquirySetup(item)}
    <p>${e(item.prediction)}</p>
    <details><summary>Un prérequis, si tu en as besoin</summary><p>${e(item.prerequisite)}</p></details>
    <form>
@@ -82,7 +90,7 @@ function physicsMeasurementExample(delta){
 function bindPhysicsMeasurementLab(view){
  const section=document.createElement('section');section.className='card';
  section.innerHTML=`<h3 id="lesson-physics-lab" class="au-activity-heading au-lab-heading" tabindex="-1">Laboratoire virtuel · Un décalage se cache dans les mesures</h3>
-   <p>Série simulée de départ : 15,0 cm ; 15,1 cm ; 15,2 cm. Le curseur ajoute exactement le même décalage à chaque lecture.</p>
+   <p>Nouvel exemple simulé : la référence est de 15,0 cm. Avant de bouger le curseur, la série de départ est 15,0 ; 15,1 ; 15,2 cm : sa moyenne est déjà de 15,1 cm. Le curseur ajoute le même décalage aux trois lectures. Il ne représente donc pas à lui seul l’écart à la référence.</p>
    <form>
      <label for="physics-m-offset">Décalage ajouté (cm)</label>
      <input id="physics-m-offset" type="range" min="-0.5" max="0.5" step="0.1" value="0.2">
@@ -110,7 +118,7 @@ function bindPhysicsMeasurementLab(view){
   if(!Number.isFinite(meanGuess)||!Number.isFinite(halfGuess))return;
   const delta=offset.valueAsNumber;
   const {readings,mean,halfRange:half}=physicsMeasurementExample(delta);
-  status.textContent='Lectures calculées : '+readings.map(x=>fmt.format(x)).join(' ; ')+' cm. Moyenne : '+fmt.format(mean)+' cm (écart : '+fmt.format(meanGuess-mean)+' cm). Demi-étendue : '+fmt.format(half)+' cm (écart : '+fmt.format(halfGuess-half)+' cm). Une translation commune déplace la moyenne, pas les écarts entre lectures.';
+  status.textContent='Lectures calculées : '+readings.map(x=>fmt.format(x)).join(' ; ')+' cm. Moyenne : '+fmt.format(mean)+' cm (écart : '+fmt.format(meanGuess-mean)+' cm). Demi-étendue : '+fmt.format(half)+' cm (écart : '+fmt.format(halfGuess-half)+' cm). Biais estimé (moyenne moins la référence de 15,0 cm) : '+fmt.format(Math.round((mean-15)*10)/10)+' cm. Ajouter la même valeur déplace la moyenne, pas les écarts entre lectures.';
  };
  section.querySelectorAll('textarea').forEach(input=>{
    const key='physique:mesures:laboratoire-'+input.dataset.physicsNote;
