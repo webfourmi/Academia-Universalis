@@ -3477,8 +3477,13 @@ function offlineCourseDocument(course) {
     const table=lesson.diagram?`<table><caption>${text(caption)}</caption><thead><tr>${columns.map(col=>`<th scope="col">${text(col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${text(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
     const quiz=lesson.quiz?`<h3>Quiz</h3><p>${text(lesson.quiz[0])}</p><ol>${lesson.quiz[1].map(option=>`<li>${text(option)}</li>`).join('')}</ol><details><summary>Réponse</summary><p>${text(lesson.quiz[1][lesson.quiz[2]])} · ${text(lesson.quiz[3])}</p></details>`:'';
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
+    const sectionText=sections=>sections.map(([title,body])=>`<h3>${text(title)}</h3><p>${text(body)}</p>`).join('');
+    const chapter=lesson.physicsExplained;
+    const main=chapter?sectionText(lesson.sections.slice(chapter.start))+
+      `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p><details><summary>Voir le raisonnement</summary><p>${text(chapter.check[1])}</p></details>
+      <details><summary>Fiche de révision</summary>${sectionText(lesson.sections.slice(0,chapter.start))}</details>`:sectionText(lesson.sections);
     return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2><p>${text(lesson.goal)}</p><p>${text(lesson.overview)}</p>
-      ${lesson.sections.map(([title,body])=>`<h3>${text(title)}</h3><p>${text(body)}</p>`).join('')}${table}
+      ${main}${table}
       ${lesson.dossier?`<h3>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}
       ${lesson.activity?`<h3>Exercice</h3><p>${text(lesson.activity)}</p><details><summary>Corrigé</summary><p>${text(lesson.correction)}</p></details>`:''}
       ${quiz}${sources?`<h3>Références</h3><ol>${sources}</ol>`:''}

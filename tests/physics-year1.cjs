@@ -25,6 +25,24 @@ for(const id of annual){
   assert.equal(lesson.assessmentGuide.rubric.reduce((sum,c)=>sum+parseInt(c,10),0),20,id);
  }
 }
+const before=new Map(physique.map(lesson=>[lesson.id,{sections:lesson.sections.slice(),lab:lesson.physicsAnnualLab,quiz:lesson.quiz,revision:lesson.revision}]));
+vm.runInContext(fs.readFileSync('physique-cours-expliques.js','utf8'),ctx);
+vm.runInContext('installPhysicsExplained()',ctx);
+for(const id of [...annual,'puissance']){
+ const lesson=physique.find(l=>l.id===id),original=before.get(id);
+ assert.ok(lesson.physicsExplained,id);
+ const {start,check}=lesson.physicsExplained;
+ assert.equal(start,original.sections.length,id);
+ const core=lesson.sections.slice(start);
+ assert.equal(core.length,3,id);
+ assert.ok(core.every(([,paragraph])=>paragraph.trim().split(/\s+/).length>=40),id);
+ assert.ok(check[0].length>=24&&check[1].length>=35,id);
+ assert.ok(core.every(([,paragraph])=>!paragraph.includes('https://')),id+' : autonome');
+ assert.deepEqual(lesson.sections.slice(0,start),original.sections,id+' : textes annotables historiques inchangés');
+ assert.equal(lesson.quiz,original.quiz,id);
+ assert.equal(lesson.physicsAnnualLab,original.lab,id);
+ assert.equal(lesson.revision,(original.revision??1)+1,id);
+}
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);

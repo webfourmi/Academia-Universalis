@@ -645,3 +645,11 @@ html {
 }
 /* Avoid a second sticky toolbar covering the target of an in-course jump. */
 #view nav.lesson-jumps[aria-label="Espaces mathématiques"] { position: static; }
+
+/* Physique : le cours se distingue de la fiche de révision et des sources. */
+.physics-explained > p { line-height: 1.65; max-width: 72ch; }
+.physics-explained > h3 { margin-block-start: 1.5rem; }
+.physics-reading-plan ol { padding-inline-start: 1.35rem; }
+.physics-reading-plan li + li { margin-block-start: .35rem; }
+.physics-concept-check { margin-block: 1.25rem; }
+.physics-reference-notes { margin-block: 1.25rem; }
