@@ -73,6 +73,7 @@ const {chromium,devices}=require('playwright');
   await page.evaluate(()=>jumpToStudySection('physics-check'));
   await thirdRule.locator('textarea').fill('Identiques. La règle indique trop peu.');
   await thirdRule.getByRole('button',{name:'Enregistrer ma reformulation'}).click();
+  await thirdRule.getByText('Voir le raisonnement',{exact:true}).click();
   assert.ok(await thirdRule.getByText(/Dispersion .* : 0,0 cm/).isVisible());
   assert.ok(await thirdRule.getByText(/Biais estimé : −0,2 cm/).isVisible());
   await page.evaluate(()=>jumpToStudySection('lesson-physics-lab'));
