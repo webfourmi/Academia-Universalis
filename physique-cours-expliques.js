@@ -222,6 +222,25 @@ const physicsExplainedLessons={
  ['Comparer deux situations avec les mêmes frontières','À un instant donné, pour une force et la vitesse de son point d’application, la puissance mécanique est leur produit scalaire. Quand force et vitesse sont dans le même sens, P = Fv. Il faut préciser quel système reçoit ou fournit l’énergie. Un appareil peut absorber plus de puissance électrique qu’il n’en transmet mécaniquement.'],
  ['À essayer avant le corrigé','Si on fournit le même travail dans la moitié du temps, que devient la puissance moyenne ?','Elle double : le travail est inchangé, mais il est réparti sur deux fois moins de secondes.']
  ]
+,
+ moments:[
+  ['Pourquoi un même poids ne fait pas toujours le même effet','Une pile de livres au centre d’une tablette et la même pile près du bord ont le même poids. Pourtant, autour d’un appui donné, la pile ne tend pas à faire tourner la tablette de la même façon. Pour décider si l’ensemble reste immobile, il faut vérifier à la fois les forces et leurs effets de rotation.'],
+  ['Mesurer l’effet de rotation','Le moment d’une force autour d’un point vaut ici la force multipliée par la distance perpendiculaire entre ce point et la ligne de la force. Un poids de 10 N qui agit perpendiculairement à 0,30 m produit une norme de 3,0 N·m. Le signe dépend du sens de rotation choisi ; une force dont la ligne passe par le point a un moment nul autour de ce point.'],
+  ['Additionner sans perdre de vue les appuis','Pour une tablette idéale reposant sur deux appuis distants de 0,50 m, un poids supplémentaire de 10 N à 0,30 m de gauche donne 3,0 N·m autour de l’appui gauche. La réaction supplémentaire de droite vaut 3,0/0,50 = 6,0 N ; celle de gauche doit apporter les 4,0 N restants. Ce calcul ne comprend pas le poids propre de la tablette et suppose les deux contacts actifs.'],
+  ['À essayer avant le corrigé','Pourquoi les deux réactions ne valent-elles pas 5 N dans cet exemple ?','Elles doivent totaliser 10 N, mais aussi annuler le moment du poids décentré. Deux réactions égales ne conviendraient qu’au poids au milieu dans ce modèle.']
+ ],
+ 'induction-rotation':[
+  ['Tourner ne suffit pas','Imagine une boucle dessinée sur une carte que l’on tourne au milieu de lignes de champ. Pour savoir si elle donne un signal électrique, on ne compte pas les tours en premier. On regarde quelle quantité de champ traverse la surface de la boucle, et surtout si cette quantité change.'],
+  ['Du champ au flux','Avec une boucle plane dans un champ uniforme, le flux vaut BA cos θ, où θ est l’angle entre le champ et la normale à la surface. Le flux s’exprime en webers. Une surface perpendiculaire au champ voit sa normale parallèle au champ et le flux est maximal. L’équation de Faraday relie la tension induite à la vitesse de changement du flux.'],
+  ['Lire un exemple en valeurs moyennes','Dans une simulation avec une spire, si le flux passe de +0,004 Wb à 0 en 0,02 s, la tension induite moyenne vaut −(0 − 0,004)/0,02 = +0,20 V selon l’orientation fixée. À flux constant en revanche, la tension est nulle dans ce modèle. Le signe s’inverse si le flux varie dans le sens opposé.'],
+  ['À essayer avant le corrigé','Si le champ et l’orientation restent fixes, la présence du champ garantit-elle une tension ?','Non. Le flux peut être non nul et pourtant constant ; c’est sa variation qui produit une tension dans ce modèle.']
+ ],
+ 'champs-et-courant':[
+  ['Pourquoi la géométrie change l’action du champ','Dans une simulation, le même conducteur parcouru par le même courant peut être poussé dans un sens, dans l’autre ou pas du tout, selon son orientation. Le champ n’agit donc pas comme une poussée de direction fixe. Pour comprendre la mesure, il faut suivre à la fois le courant et le champ.'],
+  ['Lire direction et norme','Pour un segment droit dans un champ uniforme, la norme vaut B I L sin θ, où θ est l’angle entre le courant et le champ. La direction est perpendiculaire au plan formé par les deux directions. L’effet est nul dans l’alignement et maximal à angle droit. Inverser le courant seul inverse la force dans le modèle.'],
+  ['Comparer deux orientations dans la simulation','Avec B = 0,02 T, I = 0,10 A et L = 0,05 m, la norme à angle droit vaut 0,00010 N, soit 0,10 mN. À 30°, sin θ vaut 0,5 et la norme vaut 0,05 mN. Cela décrit un segment idéal ; pour un circuit entier, il faut considérer les autres portions du conducteur.'],
+  ['À essayer avant le corrigé','Si le segment est parallèle au champ, augmenter seulement le courant suffit-il à créer une force sur lui ?','Non : l’angle reste nul et sin θ vaut zéro. Changer l’orientation permet de tester l’effet à courant fixé.']
+ ]
 };
 
 function installPhysicsExplained(){
@@ -237,17 +256,14 @@ function installPhysicsExplained(){
 }
 
 function renderPhysicsExplained(lesson,cite){
- const {start,check}=lesson.physicsExplained;
+ const {start}=lesson.physicsExplained;
  const sections=lesson.sections.slice(start);
  const plan=`<nav class="card lesson-plan physics-reading-plan" aria-label="Plan du cours de physique">
     <strong>Plan du cours</strong><ol>${sections.map(([heading],i)=>`<li><a href="#lesson-section-${start+i}" data-plan-link>${e(heading)}</a></li>`).join('')}
     <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li></ol></nav>`;
- const [question,answer]=check;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
     ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3><p>${cite(e(text))}</p>`).join('')}
-   <section class="card physics-concept-check" id="physics-check" tabindex="-1"><h3>Vérifier que j’ai compris</h3>
-     <p>${e(question)}</p><details data-physics-check><summary>Voir le raisonnement</summary><p>${e(answer)}</p></details>
-     <p>Puis passe à l’exercice ou au laboratoire. Les sources sont facultatives pour suivre le cours.</p></section>
+   ${physicsPracticeCard(lesson,'memory')}
    </section>`;
  // Garder les anciennes sections au même indice : notes, sélections et signets restent associés au texte d’origine.
  const old=renderLessonPlan({...lesson,sections:lesson.sections.slice(0,start)},cite);

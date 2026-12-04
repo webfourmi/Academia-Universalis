@@ -662,3 +662,6 @@ html {
 .au-university-glossary dd{margin-inline-start:.5rem}
 .au-glossary-sources{font-size:.9em;padding-inline-start:1.2rem}
 .au-glossary-sources button{white-space:normal;text-align:start}
+
+[data-physics-practice] textarea{display:block;width:100%;margin-block:.35rem .7rem}
+[data-physics-practice]{scroll-margin-top:1rem}

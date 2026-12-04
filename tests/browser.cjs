@@ -588,7 +588,7 @@ async function verifyPhysics(browser, viewport) {
   await quiz.getByRole('radio').first().check();
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
-  assert.equal(await page.evaluate(()=>document.activeElement.id),await page.locator('[data-physics-explained] h3[id^=lesson-section-]').nth(1).getAttribute('id'));
+  assert.equal(await page.evaluate(()=>document.activeElement.id),await page.evaluate(()=>{const l=firstYearCourses[3].lessons[7];return 'lesson-section-'+physicsQuizSection(l);}));
   await validateEssential(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);

@@ -296,6 +296,7 @@ function writtenExercise(course,lesson) {
   const picks=exerciseCriteria.map((_,index)=>form.elements['criterion-'+index]);
   answer.value=saved?.answer||'';
   const redraw=record=>{
+    if(course.key==='physique')form.querySelector('details').hidden=!record?.answer?.trim();
     status.textContent=exercisePracticeLabel(record,lesson);
     const heading=form.closest('.lesson-item')?.querySelector('[data-exercise-state]');
     if(heading)heading.textContent=status.textContent;
@@ -3480,7 +3481,9 @@ function offlineCourseDocument(course) {
     const sectionText=sections=>sections.map(([title,body])=>`<h3>${text(title)}</h3><p>${text(body)}</p>`).join('');
     const chapter=lesson.physicsExplained;
     const main=chapter?sectionText(lesson.sections.slice(chapter.start))+
-      `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p><details><summary>Voir le raisonnement</summary><p>${text(chapter.check[1])}</p></details>
+      `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p>
+      <h3>Problème inédit</h3><p>${text(physicsPracticeData(lesson,'transfer')[0])}</p>
+      <p>Pour enregistrer une tentative, ouvrir le corrigé ou faire le rappel à J+7, utilise le cours dans le campus, même hors connexion.</p>
       <details><summary>Fiche de révision</summary>${sectionText(lesson.sections.slice(0,chapter.start))}</details>`:sectionText(lesson.sections);
     return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2><p>${text(lesson.goal)}</p><p>${text(lesson.overview)}</p>
       ${main}${table}

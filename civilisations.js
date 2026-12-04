@@ -94,6 +94,7 @@ function showCourse(course) {
         const i=lessons.findIndex(lesson=>lesson.id===id);
         return i<0?'':lessonRow(lessons[i],i);
       }).join('')}</ol>
+      <p><button class="title-action" type="button" data-physics-bilan="${e(ids.at(-1))}">Bilan inédit du cycle ${number}</button></p>
       <p><button class="title-action" type="button" onclick="openPhysicsYearExam(${number})">Évaluation du cycle ${number} · ${e(title)}</button></p></section>`).join('')+`
       <section class="card"><h3>Épreuve annuelle de physique</h3><p><button type="button" class="title-action" onclick="openPhysicsYearExam('annee1')">Ouvrir l’épreuve finale de physique</button></p>
       <p><a href="docs/Academia_Universalis_Physique_Annee1.pdf" target="_blank" rel="noopener">Programme de référence (PDF)</a></p></section>
@@ -143,6 +144,7 @@ function showCourse(course) {
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Chaque leçon commence par une situation concrète, le raisonnement, un exemple résolu et une question de compréhension. Tu n’as pas besoin d’ouvrir les articles pour apprendre. Les six cycles sont accessibles dans l’ordre ou séparément. Les laboratoires restent virtuels.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les six cycles de première année sont accessibles librement. Les exercices et les évaluations permettent de travailler les acquis de chaque cycle.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
+    ${key==='physique'?physicsPracticeList():''}
     ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():a1Blocks?a1Modules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
@@ -151,6 +153,7 @@ function showCourse(course) {
     </details>` : ''}
     ${links.map(([url, label]) => `<p><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`).join('')}`;
   v.querySelector('.lesson-list')?.before(offlineCourseControls(course));
+  if(key==='physique')bindPhysicsPracticeList(v);
   bindA1Projects(v);
   v.querySelectorAll('[data-lesson]').forEach(button => {
     button.addEventListener('click', () => showLesson(course, Number(button.dataset.lesson)));
@@ -774,7 +777,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const baseGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
   const explained = lesson.physicsExplained?.start;
   const assessmentGuide = Number.isInteger(explained)?{
-    ...baseGuide,quiz:explained+1,exercise:[explained,explained+1,explained+2],seminar:[explained+1,explained+2]
+    ...baseGuide,quiz:physicsQuizSection(lesson),exercise:[explained,explained+1,explained+2],seminar:[explained+1,explained+2]
   }:baseGuide;
   const candidate = key === 'histoire' ? historySeminars[lesson.id] : undefined;
   const seminar = candidate && lesson.sources?.[candidate.source] ? candidate : undefined;
@@ -823,6 +826,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     `<h3 id="lesson-exercise" class="au-activity-heading au-workshop-heading" tabindex="-1">Exercice d’application</h3>
       <p>${lesson.activity}</p>${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>`,{inner:true}):'';
+  const physicsTasks=lesson.physicsExplained?['transfer','delayed',...(physicsMixedPractice[lesson.id]?['mixed']:[])].map(stage=>physicsPracticeCard(lesson,stage)).join(''):'';
   const drill=cityStudy?historyCityStudyMarkup(lesson,noteKey):'';
   const laboratories=`<div id="lesson-labs">
     ${archaeologyInteractive(lesson)}
@@ -869,6 +873,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <button type="button" data-jump="lesson-reading">Cours</button>
       ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':''}
       ${application?'<button type="button" data-jump="lesson-exercise">Exercice</button>':''}
+      ${physicsTasks?'<button type="button" data-jump="physics-practice-transfer">Problème inédit</button><button type="button" data-jump="physics-practice-delayed">Rappel J+7</button>':''}
       <button type="button" data-jump="history-quiz">Quiz</button>
       ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
       <button type="button" data-jump="lesson-tutor">Tuteur</button>
@@ -876,7 +881,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     </nav>
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${documents.trim()?learningSection('documents','Documents et sources',documents):''}
-    ${application||drill?learningSection('exercices','Exercices d’application',application+drill):''}
+    ${application||drill?learningSection('exercices','Exercices d’application',application+drill+physicsTasks):''}
     ${learningSection('laboratoire','Laboratoire interactif',laboratories)}
     ${learningSection('quiz','Quiz',quiz)}
     ${directedWork||lesson.practice?.length||lesson.seminar?learningSection('travaux','Travaux dirigés et séminaires',work):''}
@@ -914,7 +919,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindHistoryBridges(v);
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
-  if(course.key==='physique')bindPhysicsLab(v,lesson);
+  if(course.key==='physique'){bindPhysicsLab(v,lesson);if(lesson.physicsExplained)bindPhysicsPractice(v,lesson);}
   if(course.key==='psychologie')bindPsychologyLab(v,lesson);
   if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);
