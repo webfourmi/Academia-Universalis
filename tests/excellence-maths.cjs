@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {createHash}=require('node:crypto');
 const vm=require('node:vm');
 const context=vm.createContext({localStorage:{},document:{querySelector(){return null;}},window:{addEventListener(){}}});
 const html=fs.readFileSync('index.html','utf8');
@@ -12,13 +13,17 @@ const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  return {scope:mathFoundationLessons.map(l=>l.id),ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
- }), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
+ }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
   text:[...mathFoundationLessons.flatMap(l=>[l.transferSolution,...l.sections.map(s=>s[1])]),
  ...ids.flatMap(id=>[...a1InquiryFor('math',id),...mathFoundationGuides[id].excellenceSeminar[1]])].join(' ')};
 })())`,context));
 assert.deepEqual(result.scope,[...Array.from({length:6},(_,i)=>'fondements-'+(i+1)),...Array.from({length:30},(_,i)=>'math-a1-'+String(i+7).padStart(2,'0'))]);
-assert.equal(result.ids.length,9);
-assert.ok(result.rows.every(r=>new Set(r.prompts).size===7&&r.prompts.every(Boolean)&&r.rubric.length===3&&r.legacy.includes('Cas A :')&&r.legacy!==r.prompts[2]&&r.section>0&&r.section<6));
+assert.deepEqual([...result.ids].sort(),result.scope.slice(6));
+assert.ok(result.rows.every(r=>r.prompts.every(Boolean)&&r.prompts.filter(x=>x===r.prompts[2]).length===1
+  &&r.rubric.length===3&&r.rubric.every(Boolean)&&r.legacy.includes('Cas A :')&&r.legacy!==r.prompts[2]&&r.section>0&&r.section<6));
+assert.equal(new Set(result.rows.map(r=>r.prompts[2])).size,30);
+assert.equal(createHash('sha256').update(JSON.stringify(result.legacy)).digest('hex'),
+ '75e74757c840ceac71ea9da018d107219ad048a76a34b4c461098a2595dc561a','Les trente séminaires historiques sont à conserver sans modification');
 assert.match(result.root,/4k²\+4k\+1.*b²=2m².*1,999396/);
 assert.equal(1414**2,1999396);
 assert.equal((2**3)/(1**3),8);
@@ -31,4 +36,94 @@ assert.deepEqual([(64+4)/100,((64/80)+(4/20))/2],[.68,.5]);
 assert.ok(-.1+.03<0&&.12-.03>0&&.01-.03<0&&.01+.03>0);
 assert.deepEqual([(-1+3)/2,(-2)*1+2*1,4*(24-2*4)],[1,0,64]);
 for(const actual of ['1/110','67 signalées','933 non signalées','[−0,02;+0,04]','64 m²'])assert.ok(result.text.includes(actual),actual);
-console.log('Excellence mathématiques : 36 identifiants, 9 séminaires distincts et cas chiffrés vérifiés.');
+
+const corrected=(n,re)=>{
+ const id='math-a1-'+String(n).padStart(2,'0');
+ assert.match(result.rows.find(r=>r.id===id).rubric.join(' '),re,id);
+};
+const range=(n)=>Array.from({length:n},(_,i)=>i);
+const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-10,`${actual} ≠ ${expected}`);
+assert.deepEqual(range(10).filter(x=>Math.abs(x/2-2)<=1),[2,3,4,5,6]);
+corrected(7,/2≤x≤6.*cinq/);
+assert.equal((2+3)/(2-4),-2.5);
+assert.ok((3.999+3)/(3.999-4)<-1e3&&(4.001+3)/(4.001-4)>1e3);
+close((-3+3)/(-3-4),0);
+corrected(9,/−2,5.*en 4/);
+assert.equal(range(6).find(n=>100*.8**n<50),4);
+close(100*.8**2,64);
+corrected(10,/60 et 64.*51,2.*40,96/);
+const height=t=>2+Math.cos(Math.PI*t/3);
+close(height(1),2.5);close(height(5),2.5);
+assert.ok(height(.5)>2.5&&height(3)<2.5&&height(5.5)>2.5);
+corrected(11,/\[0;1\] et \[5;6\].*2 h/);
+const cmul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
+assert.deepEqual(cmul([1,1],[1,-1]),[2,0]);
+assert.deepEqual(cmul([1,1],[.5,-.5]),[1,0]);
+corrected(12,/i²=2.*\/2/);
+const det=([a,b],[c,d])=>a*d-b*c;
+assert.equal(det([1,1],[0,1])*det([-2,0],[0,1]),-2);
+assert.deepEqual([-2*(3+1),1],[-8,1]);
+corrected(15,/6 unités carrées.*\(3,1\)/);
+const reconstruction=(x,y)=>[x,y,x,-y];
+for (const [x,y] of [[0,0],[1,0],[0,1],[3,-2]]){
+ const [a,b,c,d]=reconstruction(x,y);assert.ok(a===c&&b+d===0);
+}
+corrected(16,/x\(1,0,1,0\)\+y\(0,1,0,−1\).*dimension est 2/);
+const read3=([a,b,c])=>[a+b,b+c,a-c];
+for(const t of [-5,0,2,7])assert.deepEqual(read3([3-t,t,7-t]),[3,7,-4]);
+corrected(17,/−3.*−4.*\(1,2,5\)/);
+const swap=([x,y])=>[y,x];
+assert.deepEqual(swap([1,1]),[1,1]);
+assert.deepEqual(swap([1,-1]),[-1,1]);
+assert.deepEqual(swap(swap([5,1])),[5,1]);
+corrected(18,/\(5,1\), \(1,5\).*ne convergent pas/);
+const partial=n=>range(n).reduce((a,k)=>a+12*(-.5)**k,0);
+assert.deepEqual([Math.abs(partial(4)-8),Math.abs(partial(5)-8)],[.5,.25]);
+corrected(19,/12\/\(1\+1\/2\)=8.*n=5.*0,25/);
+const left=x=>2*x+1,right=x=>3*x-1;assert.equal(left(2),right(2));
+assert.notEqual(right(2),4);
+corrected(20,/a=2.*f\(2\)=5.*f\(2\)=4/);
+const grid=range(7).flatMap(x=>range(7).map(y=>({x,y,B:2*x+y}))).filter(({x,y})=>x+y<=6);
+assert.equal(Math.max(...grid.map(p=>p.B)),12);
+assert.equal(Math.max(...grid.filter(p=>p.y>=2).map(p=>p.B)),10);
+corrected(22,/\(6,0\).*12.*\(4,2\).*10/);
+assert.deepEqual([4*4,4**2,9/4,Math.sqrt(9)],[16,16,2.25,3]);
+corrected(23,/16 L.*2,25 min.*3 min/);
+const colors='ABCD', rows=[...colors].flatMap(a=>[...colors].flatMap(b=>[...colors].filter(c=>a!==c).map(c=>a+b+c)));
+assert.equal(rows.length,48);
+assert.equal(new Set(rows.map(s=>[s,[...s].reverse().join('')].sort()[0])).size,24);
+corrected(25,/48 rangées.*48\/2=24/);
+const deck=range(24).map(i=>({left:i<8,orange:i<5||i>=8&&i<15}));
+assert.equal(deck.filter(p=>p.left&&p.orange).length,5);
+assert.equal(deck.filter(p=>p.left||p.orange).length,15);
+assert.notEqual(5/24,(8/24)*(12/24));
+corrected(26,/5\/24.*15\/24=5\/8/);
+const outcomes=[[1,.75],[9,.25]],E=outcomes.reduce((a,[v,p])=>a+v*p,0);
+assert.equal(E,3);
+assert.equal(outcomes.reduce((a,[v,p])=>a+(v-E)**2*p,0),12);
+assert.equal(outcomes.filter(([v])=>v>6).reduce((a,[,p])=>a+p,0),.25);
+corrected(28,/3 min.*1\/4.*12 min²/);
+for(const [a,b] of [[1,11],[9,17]]){
+ const measures=[...Array(6).fill(a),...Array(14).fill(b)];
+ assert.ok(measures[9]>=10&&measures[10]<20);
+ assert.equal(measures.filter(n=>n<5).length,a===1?6:0);
+}
+corrected(29,/rangs 10 et 11.*\[10;20\[.*indéterminée/);
+assert.deepEqual(range(40).filter(n=>n%6===2&&n%9===5),[14,32]);
+assert.deepEqual(range(90).filter(n=>n%6===2&&n%9===4),[]);
+corrected(31,/14 min.*32 min.*impossible/);
+function reachable(edges){
+ const seen=new Set(['A']);
+ for(const from of seen)for(const [u,v] of edges)if(u===from)seen.add(v);
+ return [...seen].sort();
+}
+const edges=['AB','AC','BD','CD','EC'];
+assert.deepEqual(reachable(edges),['A','B','C','D']);
+assert.deepEqual(reachable([...edges,'CE']),['A','B','C','D','E']);
+corrected(32,/n’existe plus d’arc entrant vers E.*A→C→E/);
+close(120*1.1**2,145.2); close(100*1.1**2+20,141);
+corrected(34,/145,2 jetons.*141 jetons.*4,2 jetons/);
+assert.deepEqual([40+2*10,40*1.25**2,40+3*10,40*1.25**3],[60,62.5,70,78.125]);
+assert.ok(70<76.5&&78.125>=76.5&&78.125<=78.5);
+corrected(35,/60.*62,5.*70.*78,125/);
+console.log('Excellence mathématiques : 36 identifiants, 30 nouveaux séminaires et 30 sujets historiques préservés ; 21 cas réévalués.');

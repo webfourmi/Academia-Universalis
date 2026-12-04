@@ -66,7 +66,28 @@ const {chromium,devices}=require('playwright');
   assert.match(await note.inputValue(),/dénominateur/);
   assert.match(await page.evaluate(()=>S.notes['math-fondements-2-transfert-v064-tentative']),/divisible/);
   assert.equal(await page.locator('#view').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
+  for(const id of await page.evaluate(()=>mathFoundationLessons.slice(6).map(l=>l.id))){
+   await page.evaluate(id=>showMath(id),id);
+   assert.equal(await freshSeminar.count(),1,id);
+   assert.equal(await priorSeminar.count(),1,id);
+   assert.equal(await freshSeminar.locator('..').getAttribute('data-seminar-key'),'math-'+id+'-seminaire-v064');
+   assert.equal(await priorSeminar.locator('..').getAttribute('data-seminar-key'),'math-'+id+'-seminaire');
+   assert.equal(await newModel.locator('ol > li').count(),3,id);
+   if(id!=='math-a1-27')assert.equal(await newModel.getAttribute('hidden'),'',id);
+  }
+  await page.evaluate(()=>showMath('math-a1-25'));
+  await page.evaluate(()=>jumpToStudySection('math-seminar-v064'));
+  assert.match(await freshSeminar.locator('..').textContent(),/quatre couleurs distinctes/);
+  await freshSeminar.fill('Il y a 48 rangées orientées, puis des paires sans point fixe.');
+  await freshSeminar.locator('..').locator('[data-archive]').click();
+  assert.match(await page.evaluate(()=>S.seminarArchive['math-math-a1-25-seminaire-v064'][0].text),/48 rangées/);
+  assert.equal(await page.evaluate(()=>S.seminarArchive['math-math-a1-25-seminaire']),undefined);
+  await page.reload();
+  await page.evaluate(()=>showMath('math-a1-25'));
+  assert.match(await freshSeminar.inputValue(),/point fixe/);
+  assert.equal(await priorSeminar.inputValue(),'');
+  assert.match(await newModel.textContent(),/24 motifs/);
   assert.deepEqual(errors,[]);
-  console.log('Excellence mathématiques : rendu sur Pixel 7 simulé, corrigés, notes et J+7 hors connexion.');
+  console.log('Excellence mathématiques : 30 séminaires nouveaux et historiques rendus, sauvegarde et J+7 hors ligne sur mobile simulé.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

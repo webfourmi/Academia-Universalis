@@ -418,6 +418,132 @@ const mathExcellenceCases={
    'La dérivée 24−4x est positive sur ce domaine. Le maximum est donc à x=4, y=16, aire 64 m².',
    'Le carré d’un rectangle à périmètre librement réparti ne résout pas ce problème : un côté n’est pas clôturé et la longueur minimale impose un domaine différent.'],
   review:['Un tableau de cinq valeurs donne un maximum à x=3. Quelle preuve manque pour annoncer un maximum de tout le domaine ?','Il faut montrer que tous les autres x admissibles ne donnent pas mieux, par une borne algébrique, une comparaison exhaustive si le domaine est fini, ou une étude justifiée des variations.']
+ },
+ 'math-a1-07':{
+  seminar:['Dans un décor pédagogique, un curseur prend une valeur entière x entre 0 et 9. Deux graduations donnent 2 et x/2. Le montage est accepté si leur écart ne dépasse pas 1, bornes comprises. Quelles positions satisfont exactement la règle ? Compare avec le raisonnement qui impose seulement que x/2−2 ne dépasse pas 1.',
+   'La distance entre deux nombres ne dépend pas de leur ordre. Il faut donc imposer −1≤x/2−2≤1, et pas seulement sa moitié droite.',
+   'Ajouter 2 aux trois membres puis multiplier par 2 donne 2≤x≤6. Les cinq positions sont 2, 3, 4, 5 et 6 ; les deux extrémités sont admises.',
+   'Par exemple x=0 respecte l’inégalité seule car −2≤1, mais l’écart vaut 2 et la position échoue. La seconde borne élimine les faux positifs.']
+ },
+ 'math-a1-09':{
+  seminar:['Un écran trace R(t)=((t−2)(t+3))/((t−2)(t−4)), pour t réel. Il présente t=2 comme une asymptote et t=−3 comme un point manquant. Contrôle les deux affirmations, désigne l’autre valeur interdite et explique le comportement de la courbe là-bas.',
+   'Le domaine exclut 2 et 4. Pour toutes les entrées autorisées, la fraction se réduit à (t+3)/(t−4), sans rétablir les points exclus.',
+   'La limite en 2 vaut 5/(−2)=−2,5 : point manquant, pas asymptote. À −3 le dénominateur est non nul et le résultat vaut zéro : c’est un zéro du graphe.',
+   'Au voisinage de 4, le numérateur réduit tend vers 7. Le dénominateur tend vers 0 avec signe négatif à gauche et positif à droite : divergence vers −∞ et +∞, donc asymptote verticale en 4.']
+ },
+ 'math-a1-10':{
+  seminar:['Une simulation de lumière part de 100 unités et indique 80 unités après un pas. Deux modèles idéaux sont possibles : diminution constante de 20 unités par pas ou perte constante de 20 % du niveau courant. Les mesures ne se font qu’aux pas entiers. Comment les départager dès le pas 2, et à quel premier pas le modèle proportionnel passe-t-il strictement sous 50 ?',
+   'Le premier modèle donne 100−20n ; le second 100×0,8ⁿ. Les deux coïncident pour n=0 et n=1.',
+   'Au pas 2, ils donnent respectivement 60 et 64. Avec une lecture assez précise, cette mesure indépendante départage ces prédictions.',
+   'Le modèle proportionnel est décroissant : au pas 3, 51,2≥50, au pas 4, 40,96<50. Le premier pas demandé est donc 4. On discute un modèle, pas la fiabilité réelle de l’instrument.']
+ },
+ 'math-a1-11':{
+  seminar:['Un niveau fictif H, en mètres, suit H(t)=2+cos(πt/3) pour un temps t en heures entre 0 et 6. Le passage est ouvert uniquement quand H≥2,5 m. Décris toutes les plages d’ouverture sur cet intervalle et leur durée totale. Justifie pourquoi on ne compte pas tout le temps entre les deux franchissements.',
+   'L’angle πt/3 parcourt exactement [0;2π]. Le seuil H≥2,5 équivaut à cos(πt/3)≥1/2.',
+   'Sur ce tour, l’abscisse du cercle vaut au moins 1/2 pour les angles de 0 à π/3, puis de 5π/3 à 2π : les plages sont [0;1] et [5;6] heures.',
+   'La durée totale est 2 h. Entre 1 h et 5 h, le niveau est inférieur au seuil (par exemple à 3 h, H=1 m) ; les bornes où le niveau égale 2,5 sont admises.']
+ },
+ 'math-a1-12':{
+  seminar:['Deux modules d’un dessin complexe transforment successivement tout point z du plan : le premier multiplie par 1+i, le second par 1−i. Un graphiste affirme qu’ils se neutralisent complètement car les rotations sont opposées. Vérifie le produit, décris la transformation obtenue et propose une correction unique qui rendrait la composition identique.',
+   'Les deux facteurs sont conjugués et (1+i)(1−i)=1−i²=2. L’image finale de z est donc 2z.',
+   'Les rotations +π/4 et −π/4 se compensent, mais chaque module vaut √2 : les distances à l’origine doublent, et le sens des rayons est inchangé.',
+   'Appliquer ensuite la multiplication par 1/2 inverse l’agrandissement. On peut aussi remplacer le second facteur par (1−i)/2. Le point 0 reste fixe, sans avoir à lui attribuer un argument.']
+ },
+ 'math-a1-15':{
+  seminar:['Sur un dessin, on applique dans cet ordre T(x,y)=(x+y,y), puis U(x,y)=(−2x,y). Un triangle avait une aire de 3 unités carrées et était orienté dans le sens positif. Donne son aire et son orientation finales. Peut-on retrouver l’entrée d’un point de sortie (−8,1) ?',
+   'T a pour déterminant 1, U pour déterminant −2. Le produit vaut −2 : l’aire est multipliée par 2 et l’orientation est renversée.',
+   'Le triangle a donc une aire de 6 unités carrées. Une aire ne peut pas valoir −6 ; le signe décrit l’orientation.',
+   'Le point sortant (−8,1) vient, avant U, de (4,1), puis avant T de (3,1). La composition est inversible, ce que confirme le déterminant non nul.']
+ },
+ 'math-a1-16':{
+  seminar:['Un dossier décrit quatre réglages réels (x,y,z,w), avec les contraintes z=x et y+w=0. Quel nombre minimal de coordonnées libres faut-il transmettre pour reconstruire tous les réglages admissibles ? Donne deux réglages élémentaires et justifie qu’aucun des deux n’est redondant.',
+   'Toute solution est (x,y,x,−y), donc vaut x(1,0,1,0)+y(0,1,0,−1). Ces deux vecteurs satisfont les contraintes.',
+   'Dans une combinaison nulle, la première coordonnée impose que le coefficient du premier vecteur soit nul ; la deuxième impose que l’autre le soit aussi. La famille est indépendante.',
+   'La dimension est 2 : deux coordonnées linéaires libres suffisent et une seule ne génère pas toutes les solutions. Cette conclusion concerne un encodage par coordonnées linéaires, pas n’importe quel codage.']
+ },
+ 'math-a1-17':{
+  seminar:['Un montage de lecture idéal associe à trois grandeurs réelles (a,b,c) les sorties (u,v,w)=(a+b,b+c,a−c). Il annonce successivement les fiches (3,7,−3) et (3,7,−4). Lesquelles sont possibles ? À quoi servirait une lecture indépendante b=2 pour une fiche possible ?',
+   'On a u−v=a−c=w. La première fiche exigerait 3−7=−3, alors que 3−7=−4 ; elle est impossible.',
+   'La deuxième est possible : pour tout réel t=b, on obtient (a,b,c)=(3−t,t,7−t). La troisième sortie était déjà imposée par les deux autres, donc non informative à elle seule.',
+   'La lecture indépendante b=2 donne (1,2,5). Vérification : les deux sommes valent 3 et 7, et a−c vaut −4.']
+ },
+ 'math-a1-18':{
+  seminar:['Une règle de simulation transforme un couple (x,y) en (y,x) au pas suivant. Le départ est (5,1). Une personne pense que répéter la règle conduit vers (3,3). Identifie deux vecteurs propres qui permettent d’analyser la situation, puis décide si la prédiction est juste.',
+   'Le vecteur (1,1) est conservé : valeur propre 1. Le vecteur (1,−1) devient (−1,1) : valeur propre −1.',
+   'Le point initial se décompose en 3(1,1)+2(1,−1). Après n pas, la seconde composante vectorielle est multipliée par (−1)ⁿ et ne s’amortit pas.',
+   'Les couples alternent (5,1), (1,5), (5,1)… et ne convergent pas. (3,3) est le milieu entre eux, pas la limite du processus.']
+ },
+ 'math-a1-19':{
+  seminar:['Un modèle ajoute des corrections successives signées 12, −6, +3, −1,5, etc. Chaque correction vaut −1/2 fois la précédente. Quelle valeur l’addition cumulée approche-t-elle ? Quel est le plus petit nombre de corrections à prendre pour avoir une erreur strictement inférieure à 0,5 ?',
+   'C’est une série géométrique de premier terme 12 et de raison −1/2. La limite vaut 12/(1+1/2)=8.',
+   'Après n corrections, la somme s’écrit 8(1−(−1/2)ⁿ). La différence absolue à 8 vaut 8/2ⁿ.',
+   'Pour n=4, l’erreur vaut exactement 0,5 et ne satisfait pas le seuil strict. Pour n=5, elle vaut 0,25 : cinq est le minimum. Le signe alterné explique qu’une somme partielle puisse être au-dessus ou au-dessous de 8.']
+ },
+ 'math-a1-20':{
+  seminar:['Un affichage est réglé par f(x)=ax+1 pour x<2 et f(x)=3x−1 pour x>2. Au point x=2, une valeur est réglée séparément. Trouve a et cette valeur pour ne pas avoir de rupture. Si l’affichage au point doit absolument rester à 4, est-ce encore possible sans modifier la règle pour x>2 ?',
+   'La limite à droite vaut 3×2−1=5. La limite à gauche vaut 2a+1 : l’égalité impose a=2.',
+   'Les deux limites valent alors 5, il faut donc fixer f(2)=5. L’accord des côtés ne suffit pas sans cette dernière comparaison.',
+   'Si f(2)=4 mais que la règle à droite est inchangée, la limite à droite reste 5. Aucune valeur de a ne rend la fonction continue en 2 dans ces conditions.']
+ },
+ 'math-a1-22':{
+  seminar:['Un atelier fictif choisit deux quantités réelles x et y, chacune non négative. Une contrainte impose x+y≤6. Le score à maximiser vaut B=2x+y. Trouve un choix maximal et justifie qu’il bat tous les autres sans se contenter d’essayer des points. Que change l’obligation supplémentaire y≥2 ?',
+   'B=2(x+y)−y≤12−y≤12. Le point (6,0) est autorisé et atteint 12 : maximum global.',
+   'Si y≥2, la même borne donne B≤10 et (4,2) atteint 10. Les conditions d’égalité imposent x+y=6 et y=2.',
+   'Un maximum peut donc se trouver au bord sans dérivée partielle nulle. L’ancienne solution (6,0) est exclue par la nouvelle contrainte.']
+ },
+ 'math-a1-23':{
+  seminar:['Deux débits idéaux remplissent un réservoir vide. Avec t en minutes, les valeurs numériques en litres par minute sont q₁(t)=4 et q₂(t)=2t, pour 0≤t≤4. Les deux atteignent-ils le même volume à 4 minutes ? À quels instants atteignent-ils le niveau de 9 L, et qu’apprend la comparaison ?',
+   'Intégrer de 0 à t donne V₁(t)=4t et V₂(t)=t², en litres. À t=4 les deux donnent 16 L.',
+   'Le premier atteint 9 L à 9/4=2,25 min. Dans le second modèle, t²=9 donne t=3 min puisque t≥0.',
+   'Un volume final égal ne signifie pas une évolution identique ; à 2 min, on lirait 8 L contre 4 L. Les deux modèles sont croissants sur l’intervalle.']
+ },
+ 'math-a1-25':{
+  seminar:['Un atelier utilise quatre couleurs distinctes pour trois perles alignées. Une couleur peut se répéter sauf que les deux perles d’extrémité doivent être différentes. Combien de rangées quand on distingue les deux sens de lecture ? Et combien de motifs si retourner une rangée donne le même motif ?',
+   'Il y a 4 choix pour la première perle, 4 pour la centrale et 3 pour la dernière : 48 rangées orientées.',
+   'Le retournement échange les extrémités, qui sont différentes. Aucune rangée autorisée ne se confond donc avec sa propre inverse.',
+   'Les rangées se répartissent en paires, d’où 48/2=24 motifs. Diviser par deux sans contrôler les motifs fixes aurait été injustifié.']
+ },
+ 'math-a1-26':{
+  seminar:['Une carte est tirée uniformément parmi 24 cartes. Huit sont dans une pile gauche, dont cinq orange ; seize dans une pile droite, dont sept orange. La couleur orange est-elle indépendante de la pile gauche ? Calcule aussi la probabilité d’obtenir une carte orange ou de la pile gauche, en comptant les cartes communes une seule fois.',
+   'La probabilité orange vaut 12/24=1/2 ; celle de gauche 8/24=1/3. L’intersection vaut 5/24 et non 1/6=4/24. Les événements ne sont pas indépendants.',
+   'On peut vérifier aussi que, sachant que la carte est à gauche, la probabilité orange vaut 5/8 au lieu de 1/2.',
+   'L’union compte 12+8−5=15 cartes, soit 15/24=5/8. Le « ou » inclut les cartes qui appartiennent aux deux événements.']
+ },
+ 'math-a1-28':{
+  seminar:['Deux services fictifs sont comparés sur un seul passage. A prend toujours 5 min. B prend 1 min avec probabilité 3/4 et 9 min avec probabilité 1/4. Un responsable veut minimiser le temps moyen ; un autre veut minimiser la probabilité de dépasser 6 min. Quels choix conseiller dans chaque modèle ? Calcule aussi l’écart-type.',
+   'L’espérance est 5 min pour A et (3/4)×1+(1/4)×9=3 min pour B : B est préférable pour le critère de moyenne.',
+   'P(durée>6 min) vaut 0 pour A et 1/4 pour B : A est préférable pour le critère de seuil.',
+   'Pour B, la variance vaut (3/4)(1−3)²+(1/4)(9−3)²=12 min², écart-type √12≈3,46 min ; A a un écart-type nul. La moyenne ne garantit pas la durée d’un passage.']
+ },
+ 'math-a1-29':{
+  seminar:['Un tableur a perdu ses 20 mesures brutes et ne garde que cet histogramme : [0;10[ contient 6 valeurs ; [10;20[ en contient 14. Peut-on placer la médiane dans une classe ? Peut-on retrouver sa valeur exacte ou refaire avec certitude un histogramme pour [0;5[ et [5;20[ ? Justifie les limites.',
+   'En triant les 20 mesures, seules les six premières sont strictement inférieures à 10. Les rangs 10 et 11 sont tous deux dans [10;20[, et leur moyenne aussi : c’est la classe médiane.',
+   'On ne connaît ni les deux valeurs centrales ni leur répartition dans la classe : la médiane exacte est indéterminée.',
+   'On ne sait pas combien des six premières mesures sont inférieures à 5. Le nouveau découpage ne peut donc être déterminé. Deux jeux bruts compatibles peuvent donner des effectifs et des hauteurs différents.']
+ },
+ 'math-a1-31':{
+  seminar:['Sur un affichage fictif, un signal revient toutes les six minutes aux instants n≡2 (mod 6) et un autre revient toutes les neuf minutes aux instants n≡5 (mod 9), pour n entier non négatif. Trouve leur première rencontre puis la suivante. Serait-elle possible si le deuxième signal revenait plutôt aux instants n≡4 (mod 9) ?',
+   'Les premiers candidats du premier signal sont 2, 8 et 14. Seul 14 vérifie la deuxième condition parmi eux : première rencontre à 14 min.',
+   'Deux instants communs diffèrent d’un multiple de 6 et de 9 ; le plus petit multiple positif commun est 18. Le suivant est donc à 32 min.',
+   'Avec le reste 4 modulo 9, l’instant serait congru à 1 modulo 3 ; la première condition impose au contraire 2 modulo 3. La rencontre serait impossible.']
+ },
+ 'math-a1-32':{
+  seminar:['Le plan orienté d’une exposition comporte les liaisons A→B, A→C, B→D, C→D, D→E et E→C. La liaison D→E ferme. Quelles salles restent accessibles depuis A ? Propose une seule liaison dirigée à ajouter parmi les salles avant la réouverture, et justifie qu’une liaison dans le sens inverse ne suffit pas.',
+   'A rejoint directement B et C, puis D par B ou C. Après fermeture, il n’existe plus d’arc entrant vers E : E n’est pas accessible depuis A.',
+   'On peut ajouter C→E ; A→C→E donne un chemin. Plus généralement, un arc d’une des salles déjà accessibles vers E rétablit l’accès.',
+   'L’arc inverse E→C existe déjà et permet seulement de quitter E. Il ne rend pas E accessible depuis A. Le sens de l’arc compte, même si les mêmes salles sont reliées.']
+ },
+ 'math-a1-34':{
+  seminar:['Dans un jeu fictif, on a 100 jetons. La réserve augmente de 10 % à chacun de deux tours. On peut ajouter un bonus unique de 20 jetons avant le premier tour ou après le deuxième, sans arrondi ni autre règle. Compare les montants finaux et isole l’effet exact de la date du bonus.',
+   'Bonus avant les deux tours : (100+20)×1,1²=145,2 jetons. Bonus après : 100×1,1²+20=141 jetons.',
+   'L’écart vaut 4,2 jetons. Le capital initial suit la même évolution ; seule la valorisation du bonus diffère.',
+   'Les 20 jetons précoces deviennent 20×1,1²=24,2. Déplacer une variation additive après une croissance multiplicative ne conserve donc pas le résultat. Ce modèle est un calcul de jeu.']
+ },
+ 'math-a1-35':{
+  seminar:['Une simulation a 40 unités au rang 0 et 50 au rang 1. Deux modèles ajustés à ces deux valeurs sont proposés : ajouter toujours 10, ou multiplier toujours par 1,25. Au rang 2, la mesure indépendante est dans [60;64]. Au rang 3, un relevé plus précis donne 77,5 unités, avec une erreur absolue au plus de 1. Quelle comparaison est permise à chaque rang ?',
+   'Au rang 2, l’additif donne 60, le multiplicatif 62,5. Les deux sont compatibles avec la précision annoncée.',
+   'Au rang 3, ils donnent 70 et 78,125. La mesure autorise [76,5;78,5] : le modèle multiplicatif seul parmi ces deux-là reste compatible.',
+   'Le contrôle porte sur des points qui n’ont pas servi à l’ajustement. La compatibilité ne prouve ni le mécanisme causal ni la validité aux rangs suivants.']
  }
 };
 
