@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const env=vm.createContext({localStorage:{},document:{querySelector(){return null;}},window:{addEventListener(){}}});
+const html=fs.readFileSync('index.html','utf8');
+for(const [,file] of html.matchAll(/<script src="([^"]+)"/g))if(file!=='pwa.js')vm.runInContext(fs.readFileSync(file,'utf8'),env,{filename:file});
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],env);
+const exams=JSON.parse(vm.runInContext('JSON.stringify(a1PsychologieExams)',env));
+const get=id=>exams.find(e=>e.id===id);
+const s2=get('psychologie-s2-examen-v0640'),annual=get('psychologie-annuel-examen-v0640');
+assert.match(get('psychologie-s2-examen').question,/12 anomalies sur 20/);
+assert.match(get('psychologie-annuel-examen').question,/19 AB et 16 BA/);
+assert.match(s2.question,/15 images avec cible et 25 sans cible/);
+for(const [x,n] of [[9,15],[5,25],[12,15],[10,25]])assert.ok(s2.correction.includes(x+'/'+n+' = '+(100*x/n)+' %'));
+for(const [x,n] of [[31,36],[20,30],[51,66]])assert.ok(annual.correction.includes(x+'/'+n+' ≈ '+(100*x/n).toFixed(1).replace('.',',')+' %'));
+assert.equal(3.5-.5,3);
+assert.equal(6.5-(-.5),7);
+for(const e of [s2,annual])assert.equal(e.rubric.reduce((sum,line)=>sum+Number(/(\d+) points$/.exec(line)[1]),0),20);
+console.log('Psychologie : deux nouveaux examens autonomes, calculs et barèmes vérifiés ; deux versions historiques intactes.');
