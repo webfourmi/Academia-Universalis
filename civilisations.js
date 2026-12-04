@@ -140,7 +140,7 @@ function showCourse(course) {
         <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-semester-two-assessment')">Semestre II · Deux politiques impériales</button></p>
         <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-annual-assessment')">Dossier annuel · Comparaison et défense orale</button></p>
       </details>`:''}
-    ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Les six cycles sont accessibles dans l’ordre ou séparément. Les rappels sont facultatifs. Les laboratoires virtuels ne demandent ni montage sur secteur ni manipulation de source radioactive.</p></details>':''}
+    ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Chaque leçon commence par une situation concrète, le raisonnement, un exemple résolu et une question de compréhension. Tu n’as pas besoin d’ouvrir les articles pour apprendre. Les six cycles sont accessibles dans l’ordre ou séparément. Les laboratoires restent virtuels.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les six cycles de première année sont accessibles librement. Les exercices et les évaluations permettent de travailler les acquis de chaque cycle.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
     ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():a1Blocks?a1Modules():lessonRows()}
@@ -385,6 +385,7 @@ function historySectionLinks(lesson, indices, label) {
 
 function historySeminarFeedback(lesson, guidance) {
   if (!guidance) return '';
+  if(!Array.isArray(guidance.rubric))return historySectionLinks(lesson,guidance.seminar,'Passages pour préparer le séminaire.');
   return `${historySectionLinks(lesson, guidance.seminar, 'Passages pour préparer le séminaire.')}
     <details id="seminar-course-guide"><summary>Barème et pistes de réponse</summary>
       <h4>Barème sur 20</h4><ul>${guidance.rubric.map(criterion=>`<li>${e(criterion)}</li>`).join('')}</ul>
@@ -770,7 +771,11 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   rememberCampusRoute('lesson',{key,id:lesson.id,...(fromNote?{fromNote}:{})});
   const [caption, columns, rows] = lesson.diagram || [];
   const [question, options, answer, rationale] = historyQuiz(lesson);
-  const assessmentGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
+  const baseGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
+  const explained = lesson.physicsExplained?.start;
+  const assessmentGuide = Number.isInteger(explained)?{
+    ...baseGuide,quiz:explained+1,exercise:[explained,explained+1,explained+2],seminar:[explained+1,explained+2]
+  }:baseGuide;
   const candidate = key === 'histoire' ? historySeminars[lesson.id] : undefined;
   const seminar = candidate && lesson.sources?.[candidate.source] ? candidate : undefined;
   let citationIndex = 0;
@@ -784,7 +789,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
   const glossary = lesson.glossary || cityStudy?.glossary;
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
-  const lessonPlan = lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
+  const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
@@ -835,7 +840,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
-      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary><p data-seminar-rubric>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
+      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary><p data-seminar-rubric>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
 
     <div data-engineering-practice></div>`;
   const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
@@ -1104,7 +1109,9 @@ function installReadingTools(course,lesson) {
   speak.disabled=!speech;stop.disabled=!speech;
   speak.onclick=()=>{const voice=localVoice();if(!voice){status.textContent='Aucune voix française locale disponible sur cet appareil.';return;}speech.cancel();const text=[...article.querySelectorAll('p,h3')].map(el=>el.textContent).join('. ');const utterance=new SpeechSynthesisUtterance(text);utterance.voice=voice;utterance.lang='fr-FR';speech.speak(utterance);};
   stop.onclick=()=>speech?.cancel();
-  article.querySelectorAll('h3[id^="lesson-section-"]').forEach((heading,index)=>{
+  article.querySelectorAll('h3[id^="lesson-section-"]').forEach(heading=>{
+    const index=Number(heading.id.slice('lesson-section-'.length));
+    if(!Number.isInteger(index))return;
     const paragraph=heading.nextElementSibling;if(!paragraph||paragraph.tagName!=='P')return;
     const key=course.key+':'+lesson.id+':'+index;
     const mark=prefs.marks[key]||{highlight:false,note:''};

@@ -573,9 +573,11 @@ async function verifyPhysics(browser, viewport) {
   const openLesson = index => page.evaluate(i => showLesson(firstYearCourses[3], i), index);
   for (let index=0; index<11; index++) {
     await openLesson(index);
-    const plan=page.locator('.lesson-plan');
-    await plan.locator('a[href="#lesson-section-0"]').click();
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
+    const plan=page.getByRole('navigation',{name:'Plan du cours de physique'});
+    const first=plan.locator('a[href^="#lesson-section-"]').first();
+    const id=(await first.getAttribute('href')).slice(1);
+    await first.click();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),id);
     await page.evaluate(()=>jumpToStudySection('lesson-seminar'));
     await page.getByText('Barème et pistes de réponse',{exact:true}).click();
     await page.getByRole('heading',{name:'Barème sur 20'}).waitFor();
@@ -586,7 +588,7 @@ async function verifyPhysics(browser, viewport) {
   await quiz.getByRole('radio').first().check();
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),await page.locator('[data-physics-explained] h3[id^=lesson-section-]').nth(1).getAttribute('id'));
   await validateEssential(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);

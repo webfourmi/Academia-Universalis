@@ -22,6 +22,12 @@ const {chromium,devices}=require('playwright');
     await cycle.getByRole('button',{name,exact:false}).click();
     assert.equal(await page.locator('#lesson-physics-lab').count(),1,name);
     assert.ok(await page.locator('li[id^=source-] a').count(),name);
+    const core=page.locator('[data-physics-explained]');
+    assert.equal(await core.locator('h3[id^=lesson-section-]').count(),3,name);
+    assert.ok((await core.locator('p').first().innerText()).length>180,name);
+    assert.equal(await core.locator('a[href^="http"]').count(),0,name);
+    assert.equal(await page.locator('details.physics-reference-notes').getAttribute('open'),null,name);
+
     assert.equal(await page.locator('#lesson-reading').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,name);
     await page.locator('#history-back').click();
    }
@@ -30,7 +36,31 @@ const {chromium,devices}=require('playwright');
    await open();
   }
   assert.equal(new Set(titles).size,36);
+  await page.evaluate(()=>spaceLesson('physique','puissance'));
+  assert.ok(await page.locator('[data-physics-explained]').getByText(/Monter le même escalier/).isVisible());
+  await page.locator('#history-back').click();
+  await page.evaluate(()=>{
+    S.readingTools={theme:'light',size:100,marks:{'physique:forces:0':{highlight:true,note:'Ancien repère sur les forces'}}};
+    S.bookmarks=[{courseKey:'physique',lessonId:'forces',section:0,title:'Premier passage'}];
+    save();
+  });
   await page.locator('section[aria-labelledby=physics-cycle-2] [data-lesson]').first().click();
+  const explained=page.locator('[data-physics-explained]');
+  await page.getByRole('navigation',{name:'Plan du cours de physique'}).getByRole('link',{name:/action et réaction/}).click();
+  assert.match(await page.evaluate(()=>document.activeElement.textContent),/action et réaction/i);
+  await explained.getByText('Voir le raisonnement',{exact:true}).click();
+  assert.match(await explained.locator('[data-physics-check] p').innerText(),/accélération nulle/);
+  const old=page.locator('#lesson-section-0 + p + details.passage-tools');
+  await page.evaluate(()=>jumpToStudySection('lesson-section-0'));
+  await old.locator(':scope > summary').click();
+  assert.match(await old.locator('[data-note-preview]').innerText(),/Ancien repère sur les forces/);
+  const sectionIndex=await page.evaluate(()=>firstYearCourses[3].lessons.find(l=>l.id==='forces').physicsExplained.start);
+  const passage=page.locator('#lesson-section-'+sectionIndex+' + p + details.passage-tools');
+  await passage.locator(':scope > summary').click();
+  await passage.getByRole('textbox',{name:'Annotation personnelle'}).fill('La table et le livre agissent sur des objets différents.');
+  await passage.getByRole('button',{name:'Enregistrer l’annotation'}).click();
+  assert.equal(await page.evaluate(i=>S.readingTools.marks['physique:forces:'+i].note,sectionIndex),'La table et le livre agissent sur des objets différents.');
+
   await page.locator('#history-next').click();
   assert.match(await page.locator('#view h2').innerText(),/Gravitation et chute des corps/);
   await page.evaluate(()=>jumpToStudySection('lesson-physics-lab'));
@@ -62,6 +92,13 @@ const {chromium,devices}=require('playwright');
   await score.fill('18');await save.tap();
   await context.setOffline(true);
   await page.reload();await open();
+  await page.locator('section[aria-labelledby=physics-cycle-2] [data-lesson]').first().click();
+  const copy=await page.evaluate(()=>offlineCourseDocument(firstYearCourses[3]));
+  assert.match(copy,/Pourquoi le livre ne traverse pas la table/);
+  assert.match(copy,/Vérifier que j’ai compris/);
+  await page.getByText('Voir le raisonnement',{exact:true}).click();
+  assert.match(await page.locator('[data-physics-check] p').innerText(),/accélération nulle/);
+  await page.locator('#history-back').click();
   await page.getByRole('button',{name:'Ouvrir l’épreuve finale de physique'}).tap();
   assert.equal(await page.locator('#project-'+exam+' + div').innerText(),'Bilan d’énergie et contrôle virtuel.');
   assert.equal(await page.locator('#exam-revised-'+exam+' + div').innerText(),'Bilan révisé avec unités.');
