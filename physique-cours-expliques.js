@@ -255,16 +255,40 @@ function installPhysicsExplained(){
  }
 }
 
+function renderPhysicsForceDiagram(lesson){
+ if(lesson.id!=='forces')return '';
+ return `<section class="card" aria-labelledby="physics-force-projection" data-physics-force-diagram>
+   <h3 id="physics-force-projection" tabindex="-1">Séparer le mouvement des forces</h3>
+   <svg viewBox="0 0 360 160" width="360" height="160" style="max-width:100%;height:auto" role="img" aria-labelledby="au-freebody-title au-freebody-desc">
+     <title id="au-freebody-title">Quatre forces sur le même chariot</title>
+     <desc id="au-freebody-desc">La traction de 5 newtons vers la droite et la résistance de 5 newtons vers la gauche se compensent. La force normale vers le haut et le poids vers le bas se compensent aussi.</desc>
+     <g stroke="currentColor" stroke-width="2" fill="none">
+       <rect x="163" y="67" width="34" height="24" rx="4"/>
+       <path d="M197 79H266l-8-5m8 5-8 5 M163 79H94l8-5m-8 5 8 5 M180 67V37l-5 8m5-8 5 8 M180 91v30l-5-8m5 8 5-8"/>
+     </g>
+     <g fill="currentColor" font-size="12">
+       <text x="275" y="83">traction</text><text x="20" y="83">résistance</text>
+       <text x="180" y="28" text-anchor="middle">réaction du sol</text><text x="180" y="140" text-anchor="middle">poids</text>
+     </g>
+   </svg>
+   <p>Système : le chariot seul. La corde exerce 5 N vers la droite ; la résistance vaut 5 N vers la gauche. Leur somme horizontale vaut 5 − 5 = 0 N. Le poids et la réaction du sol se compensent verticalement dans ce modèle horizontal sans accélération verticale. Les quatre flèches décrivent des forces sur le chariot : aucune ne représente sa vitesse.</p>
+   <p>Dans le référentiel inertiel du sol, la résultante nulle donne une accélération nulle. Si le chariot avançait déjà, il continue à la même vitesse ; s’il était immobile, il le reste. Pour distinguer des forces qui se compensent de l’absence de forces horizontales, il faut rechercher une force individuelle, pas seulement mesurer le mouvement.</p>
+ </section>`;
+}
+
 function renderPhysicsExplained(lesson,cite){
  const {start}=lesson.physicsExplained;
  const sections=lesson.sections.slice(start);
  const methodPilot=Object.hasOwn(physicsMethodCases,lesson.id)?physicsMethodCases[lesson.id]:null;
  const plan=`<nav class="card lesson-plan physics-reading-plan" aria-label="Plan du cours de physique">
     <strong>Plan du cours</strong><ol>${sections.map(([heading],i)=>`<li><a href="#lesson-section-${start+i}" data-plan-link>${e(heading)}</a></li>`).join('')}
+    ${lesson.id==='forces'?'<li><a href="#physics-force-projection" data-plan-link>Séparer le mouvement des forces</a></li>':''}
     <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li>
-    ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}</ol></nav>`;
+    ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}
+    ${Object.hasOwn(physicsExcellenceSeminars,lesson.id)?'<li><a href="#physics-excellence-seminar" data-plan-link>Nouveau séminaire de transfert</a></li>':''}</ol></nav>`;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
     ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3><p>${cite(e(text))}</p>`).join('')}
+   ${renderPhysicsForceDiagram(lesson)}
    ${physicsPracticeCard(lesson,'memory')}
    ${methodPilot?physicsPracticeCard(lesson,'method-choice')+physicsPracticeCard(lesson,'method-transfer'):''}
    </section>`;

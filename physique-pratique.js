@@ -302,6 +302,25 @@ const physicsMethodCases={
     'Les durées ne sont pas égales : 1, 2 et 3 s. Les variations de hauteur sont 20 − 24 = −4 m, 14 − 20 = −6 m et 8 − 14 = −6 m. Comparer les mètres seuls serait trompeur. En divisant chaque déplacement par sa durée, on obtient −4/1 = −4 m/s, −6/2 = −3 m/s et −6/3 = −2 m/s. Le signe négatif indique que la cabine descend. Leurs valeurs absolues (4, 3 puis 2 m/s) diminuent.\nMais la vitesse orientée augmente : −3 − (−4) = +1 m/s, puis −2 − (−3) = +1 m/s. La variation entre ces vitesses moyennes est positive, donc dirigée vers le haut. Un mouvement vers le bas n’impose pas une accélération vers le bas. Ces relevés montrent la tendance entre intervalles, pas l’accélération exacte à chaque instant. Le +1 m/s est une variation de vitesse, pas une accélération.'
    ]
   }
+ },
+ forces:{
+  choices:[
+    ['A','Ajouter des repères de position sur la même durée et vérifier encore que la vitesse reste constante.'],
+    ['B','Lire le dynamomètre placé entre la corde et le chariot pendant que le chariot avance à vitesse constante.'],
+    ['C','Poser le chariot immobile sur une balance et noter l’indication.']
+  ],
+  titles:['Quelle mesure distingue les deux bilans de forces ?','À toi de tester le bilan d’une malle sur une rampe'],
+  links:['Choisir une mesure qui tranche','Analyser une rampe sans aide'],
+  tasks:{
+   'method-choice':[
+    'Données fictives : sur une piste horizontale, un chariot avance en ligne droite à vitesse constante. Le sol est supposé inertiel et le chariot garde la même masse. On veut trancher entre « aucune force horizontale sur le chariot » et « la corde le tire vers l’avant et d’autres forces compensent ». Quel test choisis-tu ? Explique aussi ce que la vitesse a déjà permis de conclure.',
+    'A. Plus de positions confirment la vitesse constante mais ne distinguent pas deux systèmes dont la résultante horizontale est nulle.\nB. Une traction mesurée vaut ici +2,4 N vers la droite. Elle écarte l’absence de forces horizontales. Puisque a = 0 dans le référentiel du sol, la somme des autres forces horizontales vaut −2,4 N. On ne peut pas attribuer toute cette valeur à un frottement particulier sans observation de plus. Si la lecture était compatible avec zéro à la résolution de l’appareil, elle ne prouverait pas à elle seule qu’aucune autre force horizontale n’agit.\nC. La pesée du chariot au repos renseigne sur une force verticale dans cet autre état ; elle ne tranche pas le bilan horizontal du chariot qui roule.'
+   ],
+   'method-transfer':[
+    'Sur une rampe virtuelle, une malle remonte en ligne droite à vitesse constante sans perdre contact. Le sol est supposé inertiel. On compte positivement vers le haut de la rampe ; la composante du poids le long de la rampe vaut −7 N. Le câble exerce +10 N le long de la rampe. La réaction normale est perpendiculaire à la rampe. Dessine ou décris les forces sur la malle, trouve la somme des forces parallèles restantes, puis décide ce que ferait d’abord la malle si l’on coupe la traction, en supposant que les autres forces gardent leurs valeurs à cet instant.',
+    'Dans le bilan de la malle, l’accélération tangentielle est nulle avant coupure. La normale ne contribue pas le long de la rampe. Donc 10 − 7 + F_restantes = 0, d’où F_restantes = −3 N : effet total de résistance le long de la rampe, pas une identification de chaque force.\nAprès coupure, la résultante tangentielle devient −7 − 3 = −10 N. La malle monte encore au tout début, avec une accélération vers le bas de la rampe : sa rapidité diminue. On ne peut pas prolonger ce calcul au-delà d’un éventuel arrêt sans examiner le modèle de contact.'
+   ]
+  }
  }
 };
 const physicsMethodStages=['method-choice','method-transfer'];
@@ -460,4 +479,158 @@ function bindPhysicsPracticeList(view){
   view.querySelectorAll('[data-physics-bilan]').forEach(button=>button.onclick=()=>{
     spaceLesson('physique',button.dataset.physicsBilan,'physics-practice-mixed');
   });
+}
+/* V0.64 · nouveaux sujets, distincts des anciens brouillons et barèmes. */
+const physicsExcellenceSeminars={
+ 'gravitation-chute':[
+  'Données simulées : deux objets sont lâchés sans vitesse de la même hauteur de 1,80 m. La bille arrive en 0,61 s et la feuille plate en 0,96 s. Un chronomètre permet de distinguer des écarts supérieurs à 0,03 s. Avec g = 9,81 m/s², quel contrôle sépare le mieux un effet de l’air d’une prétendue dépendance du temps à la masse ? Donne d’abord la référence calculée, puis ce que ces deux mesures permettent et ne permettent pas de conclure.',
+  'Sans résistance de l’air, 1,80 = ½ × 9,81 × t² : t = √(3,60/9,81) ≈ 0,606 s. La bille est compatible à cette résolution ; le retard d’environ 0,35 s de la feuille est bien plus grand que le seuil. Cela invalide l’application indistincte du modèle aux deux formes, pas la loi de chute libre.\n\nGarde masse et hauteur de la feuille, change sa forme en la froissant, et refais la comparaison dans la simulation. Une baisse du délai soutient l’explication par la traînée, sans mesurer g ni identifier une loi de résistance.',
+  'Calculer la référence de chute libre|Comparer les écarts au seuil fourni|Isoler la forme ou la résistance de l’air|Limiter l’interprétation du contraste'
+ ],
+ 'frottements-equilibre':[
+  'Simulation : un tiroir de 2 kg est initialement immobile. À cet instant son poids est compensé verticalement. Le frottement horizontal statique peut atteindre 10 N ; une fois le tiroir en glissement, le frottement cinétique vaut 7 N. On tire à droite à 8 N puis à 12 N. Un opérateur suppose que le frottement vaut 10 N pendant toute la manœuvre. Teste son modèle en précisant l’état, la force de frottement et l’accélération de chacune des deux phases, puis propose une observation qui distingue les deux types de frottement.',
+  'À 8 N, le frottement statique s’ajuste à 8 N vers la gauche, en dessous de 10 N. La résultante est nulle et le tiroir initialement immobile le reste. À 12 N, l’adhérence ne suffit plus ; en glissement le frottement vaut 7 N à gauche, la résultante vaut +5 N et a = +2,5 m/s².\n\nRepère dans la simulation la traction juste avant le départ, puis, sur le même support, celle qui maintient une vitesse constante en glissement : ce second effort équilibre 7 N. Le seuil statique n’est pas le frottement subi par tout objet immobile.',
+  'Distinguer seuil et force réellement subie|Établir les deux bilans et les unités|Proposer deux observations discriminantes|Justifier le choix du modèle par phase'
+ ],
+ 'conservation-energie':[
+  'Sur une piste virtuelle, un palet de 0,50 kg est lâché sans vitesse à 0,80 m au-dessus d’une zone horizontale. Dans la zone, sa vitesse vaut 3,0 m/s. Prends g = 9,81 m/s² ; aucune énergie n’est fournie de l’extérieur. Deux groupes affirment : « toute l’énergie potentielle est devenue cinétique » et « l’énergie totale a disparu ». Calcule ce que les données permettent d’écarter et propose un moyen de distinguer échauffement et transfert au son ou au support.',
+  'La baisse de mgh vaut 0,50 × 9,81 × 0,80 = 3,924 J. L’énergie cinétique gagnée vaut ½ × 0,50 × 3,0² = 2,25 J. L’écart d’environ 1,67 J ne se trouve pas dans ces deux formes mécaniques du palet. La première affirmation est donc incompatible avec les données.\n\nEn élargissant le système au palet et à son environnement, on compte les autres formes et échanges au lieu de parler de disparition. Des comparaisons des températures et du signal acoustique à protocole identique peuvent soutenir certaines pistes ; les deux mesures initiales ne répartissent pas les 1,67 J.',
+  'Définir les énergies et le système étudié|Refaire bilan et conversions|Interpréter l’écart sans conclure à une disparition|Proposer un test et sa limite'
+ ],
+ 'quantite-mouvement':[
+  'Sur un rail virtuel, une capsule A de 0,40 kg roule vers la droite à 1,5 m/s. Une capsule B de 0,60 kg arrive vers la gauche à 0,50 m/s. Après le choc, A repart à −0,30 m/s pour l’axe positif vers la droite. L’impulsion extérieure horizontale pendant le choc est négligeable. Un seul capteur peut vérifier la vitesse finale de B. Quelle lecture orientée faut-il prédire ? L’énergie cinétique est-elle conservée dans ce scénario ?',
+  'Avant, p = 0,40 × 1,5 − 0,60 × 0,50 = 0,30 kg·m/s. Après, A a p = −0,12 kg·m/s ; B doit avoir +0,42 kg·m/s, d’où vB = +0,70 m/s. L’impulsion extérieure est supposée négligeable pour les deux capsules ensemble, pas pour A seule.\n\nL’énergie cinétique passe de ½ × 0,40 × 1,5² + ½ × 0,60 × 0,50² = 0,525 J à ½ × 0,40 × 0,30² + ½ × 0,60 × 0,70² = 0,165 J. La différence de 0,360 J ne disparaît pas ; seul le bilan cinétique n’est pas conservé.',
+  'Choisir le système qui rend la conservation applicable|Établir la prévision signée pour B|Comparer les deux énergies cinétiques|Distinguer résultante interne et impulsion extérieure'
+ ],
+ 'etats-matiere':[
+  'Deux récipients virtuels étanches contiennent le même nombre de moles d’un gaz idéal, initialement sous 100 kPa, à 300 K dans 2,0 L. A est refroidi à 240 K sans changer de volume ; B reste à 300 K mais son volume passe à 2,5 L. Un manomètre retrouve la même pression dans A et B. Vérifie que le modèle l’autorise et propose une mesure indépendante qui distinguerait les deux mécanismes.',
+  'Pour une quantité n fixée, P₂/P₁ = (T₂/T₁)(V₁/V₂). Dans A : 240/300 × 2,0/2,0 = 0,80. Dans B : 300/300 × 2,0/2,5 = 0,80. Chaque pression finale vaut 80 kPa : la pression seule ne distingue pas les transformations.\n\nUn relevé de température discrimine 240 K et 300 K ; un relevé de volume discrimine aussi 2,0 et 2,5 L. Les rapports de température utilisent les kelvins. On suppose n fixe et le gaz idéal ; des fuites ou un changement d’état introduiraient d’autres hypothèses.',
+  'Identifier la quantité de matière conservée|Comparer les deux pressions absolues|Choisir une mesure discriminante|Indiquer une limite du modèle'
+ ],
+ 'pression-fluides':[
+  'Dans un réservoir virtuel, deux petits capteurs verticaux sont à 0,50 m et 1,50 m sous la même surface d’eau immobile. Chaque capteur mesure la différence de pression entre l’eau et l’air extérieur de même pression qu’à la surface. Leurs surfaces valent 12 cm² (haut) et 4 cm² (bas) ; on assimile chaque pression à sa valeur au centre du capteur. Prends ρ = 1000 kg/m³ et g = 9,81 m/s². Quel capteur subit la plus grande poussée nette ? Dis ce que changerait une mesure en pascals plutôt qu’en newtons.',
+  'Les surpressions valent 4905 Pa et 14 715 Pa. Les aires converties valent 0,0012 m² et 0,0004 m². Dans les deux cas, Δp × A = 5,886 N. Les effets de l’aire et de la profondeur se compensent ici dans le produit, pas dans la pression.\n\nUn capteur de pression indiquerait en revanche trois fois plus en bas. Le rapprochement pression-force suppose de préciser les deux faces et des capteurs assez petits pour utiliser la valeur au centre.',
+  'Identifier pression relative et aire|Convertir et comparer pressions et forces|Choisir la grandeur qui départage les capteurs|Justifier les hypothèses géométriques'
+ ],
+ 'agitation-thermique':[
+  'Dans deux simulations, des particules de même masse suivent des distributions de vitesses différentes. Chaque liste contient quatre valeurs également pondérées. A : 1, 1, 3 et 3 m/s. B : 2, 2, 2 et 2 m/s. La température est ici estimée par l’énergie moyenne de translation ; la liste ne prouve pas l’équilibre d’un vrai gaz. Les deux ensembles ont-ils la même énergie moyenne ? Quelle statistique permet de choisir ?',
+  'La moyenne des vitesses vaut 2 m/s dans les deux séries. Mais l’énergie moyenne est ½m fois la moyenne des carrés. Dans A, (1+1+9+9)/4 = 5 (m/s)² ; dans B, (4+4+4+4)/4 = 4 (m/s)². À masse égale, A a 25 % d’énergie moyenne en plus.\n\nLa moyenne du carré n’est pas le carré de la moyenne. On ne conclut pas d’un seul échantillon de quatre valeurs qu’un gaz réel est à l’équilibre, ni que chaque particule de A est plus rapide.',
+  'Identifier la moyenne qui entre dans l’énergie|Calculer et comparer les moyennes des carrés|Expliquer pourquoi la moyenne simple ne tranche pas|Distinguer illustration et thermométrie réelle'
+ ],
+ 'chaleur-changements':[
+  'Deux éprouvettes virtuelles contiennent de l’eau pure à pression atmosphérique. Toutes deux restent à 0 °C pendant cinq minutes. A contient 50 g de glace en train de fondre et reçoit 8,35 kJ sans pertes. B est maintenue à 0 °C sans apport ; de l’eau liquide y est seule présente. Chaleur latente massique de fusion : 334 kJ/kg. Montre pourquoi le seul thermomètre est insuffisant, calcule la masse fondue dans A et propose une seconde observation.',
+  'Pour A, m = Q/L = 8,35/334 kg = 0,025 kg, soit 25 g ; les 50 g initiaux permettent ce changement sans atteindre toute la fusion. L’énergie apportée change la phase sans changer la température. Dans B, aucun changement de phase n’est indiqué.\n\nLe plateau seul ne prouve ni apport ni fusion. Vérifier la puissance intégrée, ou peser/observer séparément les phases dans la simulation, distingue les situations. Sans hypothèse de pertes négligeables, toute l’énergie fournie ne va pas à la fusion.',
+  'Définir le transfert de chaleur latente|Calculer et valider la masse fondue|Sélectionner un deuxième observable|Expliquer la limite du plateau'
+ ],
+ 'thermodynamique-premier':[
+  'Dans un piston virtuel, deux transformations font gagner 40 J d’énergie interne au même gaz. Dans A, il reçoit 90 J de chaleur et déplace le piston. Dans B, il perd 20 J de chaleur et est comprimé. En prenant positifs la chaleur reçue et le travail fourni par le gaz, calcule le travail dans chaque cas et explique quelle donnée expérimentale supplémentaire aiderait à distinguer les transformations si seule ΔU était connue.',
+  'Avec ΔU = Q − W, A donne W = 90 − 40 = +50 J : travail fourni. B donne W = −20 − 40 = −60 J : le gaz reçoit 60 J de travail, ce qui compense la chaleur perdue.\n\nLe même ΔU ne fixe pas Q et W séparément. Un relevé du transfert thermique ou un bilan de force du piston au long de son déplacement peut distinguer les deux. Identifier le système gaz avant d’attribuer un signe.',
+  'Définir système et convention des signes|Reconstituer les deux travaux|Relier signe à la transformation|Choisir un observable indépendant de ΔU'
+ ],
+ 'entropie-second':[
+  'Deux réservoirs idéaux sont maintenus à températures constantes, 400 K et 250 K. Le scénario A fait passer 200 J du froid vers le chaud, sans autre échange d’énergie ni travail ; le scénario B inverse ce transfert. Le premier principe seul ne départage pas ces bilans. Lequel est possible spontanément pour le système des deux réservoirs ? Évalue ce que cette réponse signifie pour une pompe à chaleur réelle.',
+  'Dans B, le chaud perd 200/400 = 0,50 J/K et le froid gagne 200/250 = 0,80 J/K : ΔS = +0,30 J/K. Dans A, les signes s’inversent et ΔS = −0,30 J/K, impossible comme unique changement spontané du système isolé.\n\nUne pompe rend possible un transfert du froid vers le chaud en fournissant du travail et en impliquant d’autres échanges. On ne peut pas appliquer le résultat d’un transfert isolé à deux thermostats en ignorant ces contributions.',
+  'Choisir le système de deux thermostats|Calculer les signes entropiques des deux transferts|Départager conservation et possibilité spontanée|Limiter l’analogie avec une machine réelle'
+ ],
+ 'oscillations-pendules':[
+  'Sur une animation de pendule simple, une petite oscillation de durée 1,5 s correspond à une longueur de 0,56 m. La gravité ne change pas. On souhaite passer à 3,0 s sans changer de modèle. Deux équipes proposent respectivement d’alourdir le pendule et de doubler sa longueur. Calcule la modification utile et explique quelle observation signalerait que le modèle de faible amplitude ne suffit plus.',
+  'Pour faible amplitude, T = 2π√(L/g). On veut T₂/T₁ = 2, donc L₂/L₁ = 4. La longueur requise dans le modèle est 2,24 m ; doubler ne donne que le facteur √2. Modifier la masse n’agit pas dans ce modèle.\n\nÀ longueur et gravité fixes, compare des chronométrages à deux amplitudes bien différentes. Une différence au-delà de la résolution invaliderait le modèle qui traite la période comme indépendante de l’amplitude ; elle ne prouverait pas un effet de masse.',
+  'Poser une comparaison à g fixé|Calculer le rapport de longueurs|Écarter les deux propositions telles quelles|Proposer un contrôle de faible amplitude'
+ ],
+ 'son-acoustique':[
+  'Dans une salle imaginaire, un émetteur E et un récepteur R sont séparés de 2,0 m sur une ligne droite perpendiculaire au mur. R est plus près du mur. À partir de l’émission, le signal réfléchi arrive après 24,0 ms. Le trajet réfléchi suit cette même ligne et la célérité est 340 m/s. Déduis la distance R–mur. Pourquoi diviser simplement le trajet par deux répond-il à une autre question ?',
+  'Le trajet réfléchi mesure 340 × 0,0240 = 8,16 m. Si d est la distance R–mur, E–mur vaut d+2,0 m, donc 2d+2,0 = 8,16 et d = 3,08 m. Le trajet direct mesurerait 2,0 m, soit environ 5,9 ms ; le distinguer de l’écho évite de prendre le mauvais pic.\n\nDiviser 8,16 par deux donne 4,08 m, la distance du point médian entre E et R au mur dans cette géométrie, pas celle de R.',
+  'Tracer l’aller et le retour|Convertir le temps et calculer la distance|Identifier l’erreur du facteur deux aveugle|Expliquer la distinction avec l’arrivée directe'
+ ],
+ 'interference-diffraction':[
+  'Données synthétiques d’un écran : avec deux fentes identiques, les franges visibles sont à y = −4, −2, 0, +2 et +4 mm ; au voisinage de ±6 mm une frange attendue est indiscernable dans l’obscurité. On remplace les fentes par des fentes plus étroites sans changer l’écart des centres, la longueur d’onde ni l’écran. Un système calcule l’interfrange en prenant la distance entre deux bandes visibles quelconques. Propose une méthode plus robuste et prédis ce qui peut changer.',
+  'Près du centre, les différences de voisins successifs donnent 2 mm. Des bandes non adjacentes pourraient donner un multiple de 2 mm. Une frange d’interférence attendue peut être très faible si elle coïncide avec un minimum de l’enveloppe de diffraction.\n\nÀ D, d et λ fixes, le pas prévu par i ≈ λD/d près du centre reste le même. Des fentes plus étroites élargissent l’enveloppe centrale : la visibilité des ordres et les minima peuvent changer. Il faut relever des positions et une intensité, pas assimiler largeur éclairée et interfrange.',
+  'Repérer les données qui fixent le pas|Estimer le pas près du centre|Distinguer enveloppe et ordre d’interférence|Proposer une mesure robuste aux bandes invisibles'
+ ],
+ 'reflexion-refraction':[
+  'Une animation fait passer un rayon du verre (indice 1,50) vers l’air (indice 1,00). Deux tracés annoncent un rayon transmis pour une incidence de 50° par rapport à la normale. Pour le premier, l’angle est reporté depuis la surface ; pour le second, il est calculé avec n_air sin i = n_verre sin r. Avec sin 50° ≈ 0,766, montre comment contrôler les deux propositions, et dis ce que la réflexion permet de prévoir.',
+  'Les angles se mesurent depuis la normale. Dans le sens verre vers air, n_verre sin 50° = n_air sin r exige sin r ≈ 1,50 × 0,766 = 1,149, hors des valeurs possibles. Au-delà de l’incidence critique, ici environ 41,8°, le rayon ne se transmet pas comme rayon réfracté en propagation : réflexion totale dans le modèle.\n\nLe rayon réfléchi forme 50° avec la normale, dans le verre. Mesurer l’angle à la surface ou inverser les indices fait prédire un rayon inexistant.',
+  'Fixer normale et sens du passage|Tester si la relation admet un angle réel|Prédire le rayon réfléchi|Identifier les deux erreurs de méthode'
+ ],
+ 'lentilles-images':[
+  'Dans une simulation paraxiale, une lentille mince convergente a une focale de 12 cm. Un objet lumineux non intense de hauteur 1 cm est posé à 8 cm à gauche de la lentille. Une élève déplace un écran du côté droit pour voir une image nette, sans y arriver. En regardant à travers la lentille depuis la droite, elle voit cependant une figure droite. Choisis s’il faut continuer de déplacer l’écran ou modifier la position de l’objet, puis justifie avec deux rayons et un calcul signé.',
+  'Avec dₒ = +8 cm et f = +12 cm, 1/dᵢ = 1/12 − 1/8 = −1/24 cm⁻¹, donc dᵢ = −24 cm : image virtuelle du côté objet. Le grandissement m = −dᵢ/dₒ = +3 donne une image droite de 3 cm. Un rayon incident parallèle à l’axe ressort vers le foyer image ; celui passant au centre continue sans déviation dans le modèle. Leurs prolongements arrière seuls se croisent.\n\nAucun écran à droite ne reçoit une image nette dans cette configuration. Il faut placer l’objet au-delà de f, puis rechercher la convergence réelle. Le caractère virtuel n’empêche pas d’observer l’image à travers la lentille ; l’œil est à droite, l’image est localisée à gauche.',
+  'Appliquer la convention et choisir le modèle|Calculer image et grandissement signés|Expliquer deux rayons et la décision sur l’écran|Distinguer observation visuelle et projection'
+ ],
+ 'charges-coulomb':[
+  'Dans un modèle ponctuel dans le vide, A vaut +2 µC et se trouve à x = 0 ; B vaut +1 µC à x = 0,30 m. C vaut −1 µC à x = −0,30 m. Quelle est la force résultante sur A (axe positif vers la droite) ? Une étudiante dit que les deux interactions s’annulent grâce à la symétrie des distances. Vérifie en donnant sens et norme de chaque force, avec k = 9,0 × 10⁹ N·m²/C².',
+  'La norme de chaque interaction vaut 9,0 × 10⁹ × 2 × 10⁻¹² / 0,30² = 0,20 N. B repousse A vers la gauche. C attire A, aussi vers la gauche. Donc Fₓ = −0,40 N.\n\nLa symétrie des distances ne garantit pas la symétrie des sens. Si C était positive, elle repousserait A vers la droite ; alors, à normes égales, les forces s’annuleraient. Calcul en charge ponctuelle et avec superposition des forces électrostatiques.',
+  'Isoler A et définir l’axe|Calculer les deux normes|Orienter les interactions et sommer|Donner le changement qui crée une compensation'
+ ],
+ 'champ-potentiel':[
+  'Dans un modèle électrostatique, une charge q = −3 µC passe de A, à 2 V, à B, à −4 V. Une collègue redéfinit le zéro de potentiel et ajoute +10 V à chaque point. Calcule ΔEₚ et le travail de la force électrostatique pour les deux références. Le signe indique-t-il ici que la charge gagne ou perd de l’énergie potentielle ?',
+  'Le changement de référence transforme 2 et −4 V en 12 et 6 V, mais la différence V_B − V_A reste −6 V. Dans les deux références, ΔEₚ = qΔV = (−3 µC)(−6 V) = +18 µJ : l’énergie potentielle augmente. Le travail de la force électrostatique vaut −18 µJ.\n\nLe potentiel peut baisser pendant que l’énergie potentielle augmente, pour une charge négative. Une différence de potentiel seule ne donne pas une carte complète du champ vectoriel entre A et B.',
+  'Distinguer zéro choisi et différence mesurable|Calculer le bilan signé dans les deux références|Donner le travail et son interprétation|Distinguer variation scalaire et champ local'
+ ],
+ 'courant-resistance':[
+  'Dans une simulation, deux dipôles U et V laissent chacun passer 20 mA sous 4 V. Sous 8 V, U indique 40 mA, V 30 mA, dans les mêmes conditions thermiques. Un premier groupe prétend que tous deux sont ohmiques ; un second affirme que U l’est à toute tension. Examine ces deux affirmations. Indique les rapports nécessaires et une mesure qui préciserait l’intervalle de validité.',
+  'Sous 4 V chaque rapport U/I vaut 4/0,020 = 200 Ω. Sous 8 V : pour le dipôle U, 8/0,040 = 200 Ω ; pour V, 8/0,030 ≈ 267 Ω. Ces deux points sont incompatibles avec une résistance constante pour V. Pour U ils sont compatibles, mais ne démontrent pas la proportionnalité à toute tension.\n\nRelever des couples supplémentaires, dans le même état thermique, puis chercher une droite passant par l’origine sur un domaine défini. Noter résolution et limites avant d’interpréter un changement de pente.',
+  'Établir le critère de proportionnalité|Vérifier rapports et conversions|Réfuter les conclusions qui dépassent les données|Proposer une exploration contrôlée'
+ ],
+ 'kirchhoff-circuits':[
+  'Une alimentation virtuelle est représentée par une force électromotrice idéale de 6,0 V en série avec une résistance interne de 100 Ω. Deux résistances externes identiques de 200 Ω sont en parallèle. Dans le modèle stationnaire, on ouvre une seule branche. Calcule la tension aux bornes de la branche intacte et son courant avant et après. Quelle mesure distingue cette alimentation de la source idéale de tension du cours ?',
+  'Avant, la résistance équivalente externe vaut 100 Ω, en série avec 100 Ω. La maille donne un courant total de 6/200 = 30 mA ; il reste 3,0 V aux bornes du parallèle et 15 mA dans la branche conservée. Après, l’externe vaut 200 Ω : le total vaut 6/300 = 20 mA, la chute dans la résistance interne 2,0 V, la tension de branche 4,0 V et le courant 20 mA.\n\nLe total diminue alors que le courant de la branche conservée augmente : sa tension n’est plus imposée à 6 V. Relever la tension aux bornes de la branche avant et après discrimine ce modèle de la source idéale (tension inchangée). Cela reste un schéma virtuel.',
+  'Choisir les résistances équivalentes|Calculer les deux bilans de maille et de nœud|Interpréter courant de branche et total|Choisir une mesure discriminante, sans montage réel'
+ ],
+ 'champs-magnetiques':[
+  'Dans une animation avec un champ uniforme de 0,40 T vers le haut, une charge positive de 2,0 µC se déplace à 250 m/s. Dans l’essai A elle va vers le haut, dans B elle va horizontalement. Aucune autre force n’agit. Prédis la force dans les deux essais et dis quelle observation (sens ou valeur de la vitesse) peut faire apparaître l’effet sans tester seulement la norme.',
+  'Dans A, v et B sont parallèles : sin 0° = 0 et la force magnétique est nulle. Dans B, sin 90° = 1 et F = 2,0 × 10⁻⁶ × 250 × 0,40 = 2,0 × 10⁻⁴ N = 200 µN. Elle est perpendiculaire à la vitesse instantanée et au champ.\n\nCompare le changement de direction des trajectoires : la force magnétique seule ne fait pas de travail et n’augmente pas la rapidité. Une vitesse affichée identique ne signifie pas absence de champ. Un changement de signe de q renverserait le sens de déviation.',
+  'Établir les deux orientations utiles|Calculer forces, conversions et statuts|Distinguer déviation et changement de rapidité|Proposer une comparaison discriminante'
+ ],
+ 'induction-ondes-em':[
+  'Un relevé virtuel concerne une bobine de 50 spires identiquement orientées. Le flux par spire passe linéairement de 1 à 3 mWb en 0,20 s, puis reste à 3 mWb pendant 0,10 s, puis revient linéairement à 1 mWb en 0,10 s. Le voltmètre global annonce une moyenne signée nulle. Dessine ou décris les trois niveaux de tension induite avec E = −N ΔΦ/Δt et dis quel relevé distingue cet enregistrement d’une tension constamment nulle.',
+  'Montée : ΔΦ = +0,002 Wb et E = −50 × 0,002/0,20 = −0,50 V. Palier : ΔΦ = 0 donc E = 0. Descente : ΔΦ = −0,002 Wb et E = +1,0 V. La moyenne signée vaut [−0,50×0,20+0×0,10+1,0×0,10]/0,40 = 0 V.\n\nUn relevé temporel ou une moyenne de |E| distingue les enregistrements (ici 0,20/0,40 = 0,50 V pour |E|). Une grandeur moyenne nulle ne garantit pas chaque valeur instantanée nulle ; le signe suppose l’orientation fixée.',
+  'Identifier le sens de variation du flux par phase|Calculer les trois niveaux et la moyenne pondérée|Choisir un relevé qui discrimine les scénarios|Expliquer l’effet de convention et de durée'
+ ],
+ 'limites-classique':[
+  'Deux horloges idéales se déplacent à vitesse constante de 0,10 c et de 0,30 c, par rapport au même laboratoire inertiel. Chaque horloge indique 100 s entre ses deux impulsions, émises au même endroit dans son propre repère. Le modèle classique est accepté si sa sous-estimation ne dépasse pas 2,0 % du temps propre. À partir de γ = 1/√(1−v²/c²), décide pour quels relevés il faut la correction et explique pourquoi le seuil dépend de l’usage.',
+  'Pour 0,10 c, γ ≈ 1,00504, donc Δt ≈ 100,50 s et l’écart relatif au temps propre ≈ 0,50 %. Pour 0,30 c, γ ≈ 1,04828, donc Δt ≈ 104,83 s et écart ≈ 4,83 %. Le premier respecte le seuil de 2,0 %, le second non.\n\nLe seuil est un choix de mesure, pas une frontière physique. Les événements comparés sont les émissions, pas les réceptions, dont les délais de propagation peuvent changer.',
+  'Identifier temps propre et événement|Calculer les deux écarts avec le bon dénominateur|Appliquer le critère d’acceptabilité|Distinguer modèle physique et besoin de mesure'
+ ],
+ 'photons-photoelectrique':[
+  'Dans un modèle à un photon et à éclairement faible, un métal a un travail d’extraction de 2,4 eV. Une source A fournit beaucoup de photons à 2,1 eV ; une source B fournit des photons à 3,0 eV. Un étudiant augmente le nombre de photons de A pour essayer d’obtenir la même vitesse maximale d’électrons qu’avec B. Prédit les observations et propose quelle variable modifier pour tester l’explication.',
+  'Un photon de A n’a pas les 2,4 eV nécessaires : augmenter seulement le nombre ne change pas cette énergie individuelle et n’émet pas d’électron dans le modèle à un photon. Avec B : K_max = 3,0−2,4 = 0,6 eV.\n\nÀ intensité faible, balayer l’énergie par photon de part et d’autre du seuil puis, au-dessus du seuil, varier séparément le flux. Le flux ne joue pas le rôle de l’énergie par photon. Le modèle n’affirme rien ici sur des processus multiphotoniques hors de ce régime.',
+  'Repérer seuil individuel et régime considéré|Calculer l’énergie cinétique maximale|Distinguer flux et énergie individuelle|Concevoir un balayage contrôlé'
+ ],
+ 'quantique-introduction':[
+  'Dans une boîte unidimensionnelle idéale de largeur L aux parois infinies, les trois premiers niveaux valent Eₙ = n² × 0,30 eV pour n = 1, 2, 3. Trois raies sont proposées : 0,60 eV ; 0,90 eV ; 1,50 eV. En ne considérant que l’énergie dans le modèle (sans garantir une transition observable), indique lesquelles sont compatibles avec une descente entre deux niveaux et donne une autre raison qui pourrait empêcher une raie réelle.',
+  'E₁ = 0,30 eV, E₂ = 1,20 eV, E₃ = 2,70 eV. Les trois différences positives valent 0,90 (2→1), 1,50 (3→2) et 2,40 eV (3→1). Ainsi 0,90 et 1,50 eV sont compatibles énergétiquement ; 0,60 eV ne l’est pas dans ces trois niveaux.\n\nIl faut prendre une différence d’énergies, pas l’énergie d’un niveau. Compatibilité énergétique ne garantit ni le couplage autorisé ni la population de l’état initial ni la détection.',
+  'Lister niveaux et transitions admissibles|Calculer et trier les différences d’énergie|Expliquer le piège du niveau isolé|Distinguer possibilité énergétique et détection'
+ ],
+ 'noyaux-radioactivite':[
+  'Deux tirages virtuels indépendants illustrent une même décroissance, chaque noyau parent ayant une probabilité 1/2 de rester parent pendant chaque pas et les tirages étant indépendants d’un noyau à l’autre. A commence avec 8 noyaux, B avec 800, et on répète deux pas. Prévois le nombre moyen restant dans chaque série. Peut-on certifier qu’il en reste exactement autant au prochain essai ? Propose comment comparer l’irrégularité relative.',
+  'La probabilité de rester parent deux pas vaut 1/4. Les nombres moyens sont 8×1/4 = 2 et 800×1/4 = 200. Un essai ne doit pas obligatoirement égaler sa moyenne : le modèle ne prédit pas quel noyau particulier reste parent.\n\nRefais plusieurs essais et compare les distributions de la fraction restante plutôt que les écarts bruts. Sous indépendance, la fluctuation relative décroît avec la taille de l’ensemble. Ici, les données sont simulées, sans mesure ni source radioactive réelle.',
+  'Relier deux pas à une probabilité de survie|Calculer les attentes pour les deux effectifs|Distinguer une répétition et la moyenne|Comparer les fractions et limiter la simulation'
+ ],
+ 'questions-contemporaines':[
+  'Dans un exercice de géométrie d’onde, deux capteurs synchronisés sont séparés par 900 km. Deux algorithmes proposent pour le même front plan des retards de 5,0 ms et de 2,0 ms. On suppose une propagation à 300 km/ms, et des incertitudes de délais négligeables pour cette comparaison. Quel résultat le modèle exclut-il ? Celui qui reste donne-t-il une distance à la source ou même une direction unique ? Distingue données synthétiques et résultat de LIGO.',
+  'La projection d’une séparation de 900 km sur n’importe quelle direction ne dépasse pas 900 km en valeur absolue. Un délai de 5,0 ms donnerait une projection de 1500 km, impossible dans ce modèle ; 2,0 ms donne 600 km, compatible mais non garanti.\n\nLe délai n’est pas le temps de trajet depuis l’émission. Cette projection laisse plusieurs directions possibles dans l’espace, et ne fixe pas la distance à la source. Un autre capteur ou les formes de signaux peuvent apporter des contraintes indépendantes. Les deux délais ici sont inventés ; ce ne sont pas ceux de GW150914.',
+  'Traduire la géométrie en borne observable|Faire les deux conversions de délai|Distinguer compatible, établi et exclu|Expliquer la portée et l’usage d’une autre station'
+ ]
+};
+
+function renderPhysicsExcellenceSeminar(lesson,noteKey){
+ const row=Object.hasOwn(physicsExcellenceSeminars,lesson.id)?physicsExcellenceSeminars[lesson.id]:undefined;
+ if(!row)return '';
+ const [question,answer,criteria]=row;
+ const start=lesson.physicsExplained?.start;
+ const marks=[4,6,6,4];
+ const guide=Number.isInteger(start)?historySectionLinks(lesson,[start+1,start+2],'Passages à revoir si nécessaire.'):'';
+ return `<section class="card" data-physics-excellence-seminar aria-labelledby="physics-excellence-seminar">
+   <h3 id="physics-excellence-seminar" tabindex="-1">Séminaire de transfert · nouveau sujet</h3>
+   <p>Le sujet et les réponses du séminaire précédent restent disponibles ci-dessus. Ce nouveau sujet a son propre brouillon, son barème et ses archives.</p>
+   <p>${e(question)}</p>
+   ${seminarAnswer('physics-excellence-answer',noteKey+':seminaire-v064',{question,correction:'physics-excellence-correction'})}
+   ${guide}
+   <details id="physics-excellence-correction"><summary>Barème et corrigé argumenté du nouveau sujet</summary>
+     <h4>Barème sur 20</h4>
+     <ul data-seminar-rubric>${criteria.split('|').map((item,i)=>`<li>${marks[i]} points · ${e(item)}</li>`).join('')}</ul>
+     ${seminarModelAnswer(answer.split('\n\n').map(paragraph=>`<p>${e(paragraph)}</p>`).join(''))}
+   </details>
+ </section>`;
 }

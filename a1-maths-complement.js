@@ -25,9 +25,9 @@ const mathAnnualData=[
  'Fonctions, domaines et composition','precalculus','Déterminer les entrées admissibles avant de composer des fonctions.',
  ['Deux contraintes','Pour g∘f, x doit appartenir au domaine de f et f(x) au domaine de g. On ne peut pas supposer que les domaines restent inchangés quand on compose.'],
  ['Parcourir de droite à gauche','Si f(x)=x−1 et g(x)=√x, alors (g∘f)(x)=√(x−1) pour x≥1. Dans l’autre sens, (f∘g)(x)=√x−1 pour x≥0. Les deux expressions et domaines diffèrent.'],
- ['Image et arrivée','L’image est l’ensemble des sorties effectivement obtenues. Ici √(x−1) atteint tous les réels non négatifs : pour y≥0, prendre x=y²+1. Une restriction de domaine peut réduire l’image.'],
+ ['Image et arrivée','L’image est l’ensemble des sorties effectivement obtenues. Ici √(x−1) atteint tous les réels non négatifs : pour viser y≥0, poser √(x−1)=y. On peut élever au carré car les deux membres sont non négatifs, puis obtenir x=y²+1. Cette entrée est bien ≥1. Si on ne permet que 1≤x≤5, la même méthode impose 0≤y≤2. Distingue les entrées autorisées des sorties atteintes.'],
  ['Pour f(x)=x² et g(x)=1/(x−1), donne g∘f et son domaine.','g(f(x))=1/(x²−1), donc x≠−1 et x≠1. f étant partout définie, ce sont les seules exclusions.'],
- ['Détermine l’image de x↦√(x−1) sur [1;5].','La racine est croissante sur [0;4] et tous les y∈[0;2] s’obtiennent avec x=y²+1. Image [0;2].'],
+ ['Une borne de lecture accepte uniquement x dans [0;6]. Elle calcule d’abord f(x)=4−x, puis g(y)=√y, réelle seulement pour y≥0. Un client affirme que le seul fait que x soit accepté par la borne garantit une sortie et demande s’il peut obtenir 3. Donne le domaine effectif et justifie ta réponse.','Il faut simultanément 0≤x≤6 et 4−x≥0 : domaine [0;4]. Une sortie égale à 3 demanderait 4−x=9, donc x=−5, interdit. Les sorties vont de 0 à 2 ; le domaine de la borne n’est pas à lui seul celui du calcul composé.'],
  ['Comment lit-on g∘f ?',['Appliquer g puis f','Appliquer f puis g','Multiplier f et g'],1,'L’expression g(f(x)) applique d’abord la fonction intérieure.'],
  ['Domaine de composition','Entrées x admissibles pour f dont l’image est admissible pour g.']
 ],
@@ -75,19 +75,19 @@ const mathAnnualData=[
  'Géométrie analytique et vecteurs','lineaire','Traduire angles, projections et distances en calcul coordonné.',
  ['Vecteurs et points','Soustraire A de B donne le déplacement AB. La norme euclidienne de (x,y) est √(x²+y²). Un point représente une position ; un déplacement représente une différence de positions.'],
  ['Produit scalaire','u·v=uxvx+uyvy. Pour deux vecteurs non nuls, ce produit vaut ‖u‖‖v‖ cosθ. Deux vecteurs non nuls sont perpendiculaires lorsque le produit vaut zéro.'],
- ['Projection','Le projeté de u sur la droite engendrée par v≠0 vaut (u·v)/(v·v) fois v. Le résidu est orthogonal à v, comme le montre la substitution. Le coefficient peut être négatif.'],
+ ['Projection','On cherche un point cv sur la droite engendrée par v≠0, où c est un nombre réel. Pour que le reste u−cv soit perpendiculaire à la droite, il faut (u−cv)·v=0. En développant : u·v−c(v·v)=0, donc c=(u·v)/(v·v). Le dénominateur est positif car v est non nul. Si c est négatif, le projeté est dans le sens opposé à v ; ce n’est pas sa distance à la droite.'],
  ['Pour u=(3,1) et v=(1,1), calcule le projeté de u et le résidu.','u·v=4, v·v=2. Projeté 2v=(2,2), résidu (1,−1). Produit scalaire du résidu avec v : zéro.'],
- ['Distance du point (3,1) à la droite y=x.','Le résidu entre u et son projeté (2,2) vaut (1,−1), de norme √2.'],
+ ['Sur un plan en mètres, un véhicule est en P=(1,3). Une voie rectiligne est décrite par Q=(2,0)+t(1,1), pour t réel. Quel point de cette voie est le plus proche de P ? Vérifie ta réponse puis donne la distance.','La voie ne passe pas par l’origine. À partir de Q₀=(2,0), le déplacement utile vers P vaut (−1,3). Projeté sur (1,1), il vaut (1,1), car le coefficient est (−1+3)/2=1. Le point de la voie est donc (3,1). Le reste P−(3,1)=(−2,2) est perpendiculaire à (1,1), de norme 2√2 m. Le théorème de Pythagore montre que tout déplacement supplémentaire le long de la voie augmente le carré de la distance.'],
  ['Quel produit scalaire pour u=(2,1) et v=(1,−2) ?',['0','1','4'],0,'2×1+1×(−2)=0.'],
  ['Projection orthogonale','Décomposition d’un vecteur avec un résidu perpendiculaire au sous-espace cible.']
 ],
 [
  'Systèmes linéaires et méthode de Gauss','lineaire','Échelonner un système et lire son nombre de solutions.',
  ['Transformations autorisées','Permuter deux lignes, multiplier une ligne par un scalaire non nul, lui ajouter un multiple d’une autre ne change pas les solutions. Chaque opération possède une inverse.'],
- ['Éliminer sous les pivots','Le pivot permet d’annuler les coefficients d’une variable dans les lignes suivantes. Travaille avec la colonne des constantes incluse. Une ligne 0=1 signale une incompatibilité.'],
+ ['Éliminer sous les pivots','Le pivot permet d’annuler les coefficients d’une variable dans les lignes suivantes. Pour x+y=5 et 2x−y=1, soustrais deux fois la première ligne à la seconde, y compris au terme constant : −3y=1−2×5=−9. On lit y=3 puis x=2. En appliquant l’opération inverse, on retrouve la seconde équation d’origine. Si une telle opération donne 0=1, aucune paire ne peut satisfaire les deux équations.'],
  ['Paramétrer plutôt que choisir','Si aucune contradiction n’apparaît mais qu’une variable ne correspond pas à un pivot, elle peut être libre. Donne alors toutes les solutions en fonction d’un paramètre et vérifie-les dans les équations d’origine.'],
  ['Résous x+y=5 et 2x−y=1.','Additionne : 3x=6, donc x=2 puis y=3. La substitution donne 5 et 1, ce qui vérifie les deux équations.'],
- ['Résous x+2y=3 et 2x+4y=6.','La seconde est le double de la première. Avec y=t, x=3−2t, t réel. Il ne faut pas conclure qu’il n’y a pas de solution.'],
+ ['Un logiciel tente de retrouver deux valeurs réelles x et y à partir de x+2y=3 et 2x+4y=c. Une note dit « quelle que soit c, deux équations suffisent ». Pour quelles valeurs de c l’affirmation échoue-t-elle et que faudrait-il mesurer pour lever l’ambiguïté s’il existe des solutions ?','Pour c≠6, enlever deux fois la première équation de la seconde donne 0=c−6, contradiction. Pour c=6, la seconde n’apporte aucune information : (3−2t,t) convient pour tout réel t. L’affirmation échoue pour toute valeur de c. Pour c=6, une mesure telle que y=1, indépendante de la première combinaison et cohérente, fixerait une solution (1,1).'],
  ['Quelle ligne échelonnée prouve une incompatibilité ?',['0=0','0=3','x+2y=3'],1,'Aucune valeur des inconnues ne peut rendre 0 égal à 3.'],
  ['Pivot','Coefficient non nul utilisé pour éliminer une inconnue.']
 ],
@@ -154,10 +154,10 @@ const mathAnnualData=[
 [
  'Dérivation et approximation locale','analyse','Passer d’un taux de variation à une tangente puis estimer l’erreur locale.',
  ['Dérivée comme limite','f′(a) est la limite de [f(a+h)−f(a)]/h quand h→0, si elle existe. Pour x², ce quotient vaut 2a+h, donc f′(a)=2a. Une pente s’exprime en unité verticale par unité horizontale.'],
- ['Tangente et approximation','La tangente en a a pour équation y=f(a)+f′(a)(x−a). Si x² est approché près de a par cette expression, l’erreur exacte est (x−a)² ; diviser le déplacement par deux divise cette erreur par quatre.'],
+ ['Tangente et approximation','La tangente en a a pour équation y=f(a)+f′(a)(x−a). Pose h=x−a. Pour f(x)=x², (a+h)²=a²+2ah+h² : la tangente conserve a²+2ah, et f(a+h) moins cette approximation vaut h². Ici la tangente sous-estime, et diviser |h| par deux divise l’erreur par quatre. Pour f(x)=−x², la différence vaut −h² : la tangente surestime. Ces propriétés viennent de ces calculs, pas de la seule existence d’une dérivée.'],
  ['Coin et contrainte','La fonction |x| est continue en 0 mais a une pente −1 à gauche et +1 à droite. Continuité ne garantit donc pas dérivabilité. L’approximation affine est locale, pas une règle globale.'],
  ['Approxime 3,02² avec la tangente en 3, puis donne l’erreur.','La tangente donne 9+6×0,02=9,12. L’erreur positive vaut 0,02²=0,0004 ; valeur exacte 9,1204.'],
- ['Approxime (2,1)² autour de 2 et compare à la vraie valeur.','4+4×0,1=4,4 ; valeur 4,41, erreur 0,01. Le terme carré est négligé, pas nul.'],
+ ['Une courbe est donnée par f(x)=x³. Un logiciel remplace f par sa tangente en 0. Quelle valeur prédit-il à x=0,2 puis x=0,1 ? De quel facteur l’effort de se rapprocher améliore-t-il ici l’erreur absolue ?','Le taux de variation entre 0 et h, h≠0, vaut h³/h=h² et tend vers 0. La tangente est donc y=0. Les deux erreurs absolues valent 0,008 et 0,001 : diviser la distance par deux divise ici l’erreur par huit, non par quatre.'],
  ['La dérivée de |x| en 0 vaut…',['0','1','Elle n’existe pas'],2,'Les quotients de part et d’autre tendent vers deux valeurs différentes.'],
  ['Tangente','Droite passant par le point étudié dont la pente est la dérivée, si elle existe.']
 ],
@@ -185,9 +185,9 @@ const mathAnnualData=[
  'Introduction aux équations différentielles','analyse2','Résoudre et vérifier un modèle différentiel à une condition initiale.',
  ['Inconnue fonction','Une équation différentielle relie une fonction à ses dérivées. y′=ky impose une vitesse de changement proportionnelle à y. Quand k est constant, y(t)=C exp(kt) vérifie l’équation, y=0 compris.'],
  ['Fixer la condition initiale','Si y(0)=y₀, la constante C vaut y₀. Une solution candidate doit vérifier indépendamment l’équation et la condition initiale. En divisant par y, on doit traiter à part la solution nulle.'],
- ['Approche d’un équilibre','Pour T′=−k(T−Tₐ) avec k>0 constant et ambiance Tₐ fixe, pose u=T−Tₐ. Alors u′=−ku et T=Tₐ+(T₀−Tₐ)exp(−kt). Les variations de Tₐ ou de k sortent de cette hypothèse.'],
+ ['Approche d’un équilibre','Pour T′=−k(T−Tₐ) avec k>0 constant et ambiance Tₐ fixe, pose u=T−Tₐ. Comme Tₐ est constant, le soustraire ne change pas la dérivée : u′=T′=−ku. La fonction u=(T₀−Tₐ)exp(−kt) a la bonne valeur à t=0 ; la dériver redonne −ku. En revenant à T, on obtient T=Tₐ+(T₀−Tₐ)exp(−kt). Au-dessus de Tₐ, T′ est négative ; au-dessous, T′ est positive. Dans les deux cas, la distance à Tₐ diminue. Les variations de Tₐ ou de k sortent de cette hypothèse.'],
  ['Résous y′=−2y, y(0)=5.','y(t)=5 exp(−2t). En dérivant, y′=−10 exp(−2t)=−2y. La valeur initiale vaut 5.'],
- ['Le modèle de refroidissement est T′=−k(T−Tₐ) avec Tₐ=20 °C, T(0)=80 °C et k=0,1 min⁻¹. Quand T atteint-elle 50 °C ?','T−20=60exp(−0,1t). Résoudre 30=60exp(−0,1t) : t=10 ln2≈6,93 min. La valeur est au-dessus de l’équilibre.'],
+ ['Un signal sans unité doit satisfaire x′=−(x−10) et x(0)=7 (temps exprimé en minutes, coefficient 1 min⁻¹). On propose u(t)=10−3 exp(−t), v(t)=10+3 exp(−t) et w(t)=7. Quel candidat est valable et pourquoi les autres échouent-ils ?','u et v ont la bonne forme : leur dérivée égale −(x−10). Mais u(0)=7 et v(0)=13 : seul u respecte l’état initial. w(0)=7, mais w′=0 alors que −(7−10)=3 par minute. La vérification comporte bien deux contrôles indépendants.'],
  ['Pour T₀=Tₐ, quelle trajectoire ?',['Oscillation','Croissance indéfinie','Température constante'],2,'Le terme exponentiel est multiplié par zéro.'],
  ['Condition initiale','Valeur imposée à la solution à un instant de référence.']
 ],
@@ -215,9 +215,9 @@ const mathAnnualData=[
  'Probabilités conditionnelles et théorème de Bayes','probabilites','Mettre à jour une probabilité en tenant compte du taux de base.',
  ['Fixer le dénominateur','Si P(B)>0, P(A|B)=P(A∩B)/P(B). On ne regarde que la population B. P(B|A) conditionne au contraire sur A ; les deux valeurs ne sont pas interchangeables.'],
  ['Bayes et fréquence','On peut réécrire P(A|B)=P(B|A)P(A)/P(B) en utilisant l’intersection. Pour une partition A et non A, P(B)=P(B|A)P(A)+P(B|non A)P(non A). Ces termes correspondent à deux chemins d’un arbre.'],
- ['Exemple hors santé','Sur 1 000 pièces, 20 sont défectueuses. Un contrôle signale 18 des 20 et 49 des 980 autres. Parmi 67 signalements, 18 sont de vrais défauts : environ 26,9 %, même si 90 % des défauts sont signalés.'],
+ ['Exemple hors santé','Sur 1 000 pièces, 20 sont défectueuses. Un contrôle signale 18 des 20 et 49 des 980 autres. Écris les quatre cases du tableau : défectueuses 18 signalées et 2 non signalées ; saines 49 signalées et 931 non signalées. Les colonnes totalisent 67 signalées et 933 non signalées. Sachant le signal, le dénominateur est 67 : 18/67≈26,9 %. Sachant le défaut, le dénominateur est 20 : 18/20=90 %. Le numérateur est le même, la question et le dénominateur changent.'],
  ['Une pièce est choisie uniformément dans un lot. Le contrôle a signalé 8 des 10 pièces défectueuses et 22 pièces saines, sans doublon. Calcule P(défaut|signal).','Il y a 30 signaux. Parmi eux 8 défauts : 8/30≈26,7 %. 8/10=80 % répond à la question inverse.'],
- ['S’il n’y a aucun signal, que vaut P(défaut|signal) selon la formule ?','Elle n’est pas définie : on conditionne sur un événement de probabilité nulle. Rien n’autorise à la poser à zéro ici.'],
+ ['Un tri d’archives signale 6 fiches mal classées et 14 bien classées. Parmi les fiches non signalées, 4 sont mal classées et 76 bien classées. Un collègue dit : « 60 % des fiches signalées sont mal classées. » Quel rapport a-t-il probablement calculé et quel est le bon ?','6/(6+4)=60 % est la fraction signalée parmi les fiches mal classées. Parmi les signalées, c’est 6/(6+14)=30 %. La différence tient au groupe que le mot « parmi » impose au dénominateur.'],
  ['Dans P(A|B), quel événement correspond au dénominateur ?',['A','B','A∩B'],1,'Le dénominateur mesure l’ensemble sur lequel on conditionne.'],
  ['Taux de base','Probabilité de l’événement avant d’observer le résultat utilisé pour conditionner.']
 ],
@@ -274,7 +274,7 @@ const mathAnnualData=[
 [
  'Méthodes numériques et erreurs d’approximation','numerique','Encadrer une racine et produire une borne d’erreur.',
  ['Erreur absolue et relative','Pour x vrai et x̃ calculé, l’erreur absolue est |x̃−x|. L’erreur relative divise ce nombre par |x| si x≠0. Une petite erreur absolue peut être considérable près de zéro.'],
- ['Dichotomie pour une racine','Si f est continue et f(a), f(b) sont de signes opposés, il existe au moins une racine entre a et b. Calcule m=(a+b)/2, conserve une moitié présentant les deux signes, ou arrête-toi si f(m)=0. L’existence n’implique pas l’unicité.'],
+ ['Dichotomie pour une racine','Si f est continue et f(a), f(b) sont de signes opposés, il existe au moins une racine entre a et b. Exemple : f(x)=x²−2 sur [1;2]. Les valeurs des bornes sont −1 et +2. Au milieu 1,5, f vaut +0,25 : garde [1;1,5] (signes − et +). Au milieu 1,25 du nouvel intervalle, f vaut −0,4375 : garde [1,25;1,5] (signes − et +). À chaque fois on garde des signes contraires, pas le côté où la valeur absolue est la plus faible. Si f(m)=0 exactement, on s’arrête. L’existence n’implique pas l’unicité.'],
  ['Contrôler l’arrêt','Après k divisions l’intervalle a pour longueur initiale divisée par 2ᵏ. Son milieu approche une racine du nouvel intervalle avec une erreur au plus égale à la moitié de sa longueur. Dans un logiciel, penser aussi aux arrondis flottants.'],
  ['Deux divisions pour x²−2 sur [1;2] : donne un intervalle et le milieu.','f(1,5)=0,25>0 : garde [1;1,5]. f(1,25)=−0,4375 : garde [1,25;1,5]. Milieu 1,375 et erreur ≤0,125.'],
  ['Combien de divisions pour une longueur ≤0,01 à partir d’une longueur 1 ?','Il faut 2ᵏ≥100. Comme 2⁶=64 et 2⁷=128, sept divisions suffisent. Le milieu est alors à distance au plus 1/256 de la racine.'],
@@ -304,7 +304,7 @@ const mathAnnualData=[
 [
  'Projet de recherche et synthèse mathématique','discretes','Formuler une question vérifiable, présenter une méthode et défendre ses limites.',
  ['Énoncé et hypothèses','Un bon projet part d’une question précise. Par exemple : « le rectangle d’un jardin à périmètre fixé offrant la plus grande aire est-il un carré ? » Précise géométrie plane, périmètre fixé et dimensions positives.'],
- ['Deux preuves qui se contrôlent','Pour périmètre 2s, l’aire A=x(s−x)=s²/4−(x−s/2)² atteint son maximum en x=s/2. On peut aussi dériver : A′=s−2x. Même résultat, deux vérifications ; les hypothèses sont visibles.'],
+ ['Deux preuves qui se contrôlent','Pour un périmètre 2s, le deuxième côté vaut s−x et 0<x<s. Ainsi A=x(s−x)=−(x²−sx). Comme (x−s/2)²=x²−sx+s²/4, ajouter puis retirer s²/4 donne A=s²/4−(x−s/2)². Le carré retranché est au moins nul, et nul exactement à x=s/2 : maximum à ce point admissible. Autre contrôle : A′=s−2x est positive avant s/2 et négative après. Les deux méthodes portent sur le même domaine.'],
  ['Conclusion et limites','Un tableau numérique suggère un maximum, mais ne couvre que ses lignes. La preuve vaut pour tout rectangle admissible ; elle ne traite pas toute autre forme, ni une contrainte différente. Joins données, calculs, source et une question de prolongement.'],
  ['Pour périmètre 24 m, calcule les dimensions d’aire maximale.','s=12 m. Les deux côtés valent 6 m, d’où aire 36 m². Le carré complété montre que tout écart de x diminue l’aire d’un carré positif.'],
  ['Parmi les rectangles de périmètre 24 m dont un côté mesure au plus 4 m, quelles dimensions maximisent l’aire et quelle est cette aire ?','A(x)=x(12−x) croît jusqu’à 6, donc sur ]0;4] le maximum est à x=4, largeur restante 8, aire 32 m². La solution non contrainte n’est plus admissible.'],
@@ -354,28 +354,106 @@ const mathAnnualEntryChecks=[
  'Distinguer augmentation constante et maintien d’un taux relatif.',
  'Contrôler le domaine admissible d’un optimum et vérifier un résultat dans le problème posé.'
 ];
+/* Cas A1 distincts des exercices écrits et des transferts de la même leçon. */
+const mathExcellenceCases={
+ 'math-a1-08':{
+  seminar:['Un fichier accepte x dans [0;16]. Le traitement A effectue x↦√x puis soustrait 4 ; le traitement B soustrait 4 puis prend la racine carrée réelle. Pour quels x les deux traitements produisent-ils chacun une sortie ? Choisis une entrée autorisée qui distingue nettement les deux traitements.',
+   'A est défini sur [0;16] ; B exige x−4≥0, donc [4;16].',
+   'À x=9, A produit 3−4=−1 et B produit √5, et à x=0 seul A produit une sortie. Les traitements ne sont donc pas interchangeables.',
+   'Expliquer que dans A la soustraction porte sur une sortie et dans B elle détermine l’entrée du second calcul.'],
+  review:['Pour composer deux traitements f puis g, quelle information sur f dois-tu vérifier au-delà de son propre domaine ?','Vérifie que f(x) appartient au domaine de g pour chaque entrée envisagée.']
+ },
+ 'math-a1-13':{
+  seminar:['Deux signaux fictifs sont représentés par u=(−2,4) et v=(2,0), dans un repère orthonormé. Une mesure conserve uniquement la composante le long de la droite engendrée par v. Quel vecteur conserve-t-elle ? Quel autre signal, distinct de u, donnerait exactement la même mesure ?',
+   'Le coefficient vaut (−4)/4=−1, donc le projeté est (−2,0), dans le sens opposé à v.',
+   'Le reste (0,4) est perpendiculaire à v. Par exemple (−2,7) a le même projeté.',
+   'Le signe donne un sens, non une longueur négative. Une mesure le long d’une seule droite ne permet pas de retrouver la composante perpendiculaire.'],
+  review:['Pourquoi un coefficient de projection négatif ne signifie-t-il pas une erreur ?','Le projeté se trouve dans le sens opposé au vecteur de direction choisi. Sa norme n’est jamais négative.']
+ },
+ 'math-a1-14':{
+  seminar:['Deux compteurs fournissent x+y=10 et x−y=2, mais leur journal ne garantit pas que le second signe « − » soit correct. Compare ce que les données permettent de conclure si ce signe est exact, puis si la deuxième relation était x+y=2.',
+   'Avec le signe moins, additionner les équations donne 2x=12, puis x=6 et y=4.',
+   'Si le signe est plus, soustraire la première équation de la seconde donne 0=−8 : aucune solution.',
+   'La solution est conditionnelle à la lecture du signe ; contrôler le journal ou relever de nouveau la deuxième relation plutôt que de présenter x=6 comme une mesure.'],
+  review:['En réduisant un système, est-ce que 0=0 ou 0=5 indique une ligne redondante ?','0=0 n’ajoute aucune condition ; 0=5 est une contradiction qui exclut toutes les solutions.']
+ },
+ 'math-a1-21':{
+  seminar:['Une simulation propose f(x)=x−x² et g(x)=x+x² près de 0. Un opérateur a retenu la même approximation y=x pour les deux. À x=0,15, donne pour chacune le sens de l’écart, l’erreur absolue et la décision pour une tolérance de 0,03.',
+   'Les deux taux de variation entre 0 et h sont 1−h et 1+h : même tangente y=x en 0.',
+   'Les différences exact moins approximation sont −0,0225 et +0,0225. L’approximation surestime f et sous-estime g.',
+   'Dans les deux cas l’erreur absolue 0,0225 est inférieure à 0,03. Même tangente et même grandeur d’erreur ne signifient pas même sens.'],
+  review:['Peut-on déduire du seul signe de la pente que la tangente sous-estime la courbe ?','Non. Par exemple x−x² et x+x² ont même pente en 0 mais sont de part et d’autre de la droite y=x.']
+ },
+ 'math-a1-24':{
+  seminar:['Un signal fictif z(t)=5+4 exp(−2t) est donné pour t en secondes. Deux modèles proposés sont z′=−2z et z′=−2(z−5), coefficients en s⁻¹. Le protocole attend z(0)=9. Quel modèle est compatible avec cette courbe et cette condition ? Prononce-toi aussi sur la valeur d’équilibre.',
+   'z(0)=9. La dérivée est −8 exp(−2t).',
+   '−2(z−5)=−8 exp(−2t) concorde ; −2z contient en plus −10 et ne concorde donc pas.',
+   'L’équilibre vaut 5, pour lequel la dérivée imposée par le bon modèle est nulle. Ce constat concerne cette courbe et ne valide pas un modèle expérimental.'],
+  review:['Si T′=−k(T−Tₐ) avec k>0 constant et Tₐ fixe, que fait une température initiale inférieure à Tₐ ?','Elle augmente, puisque T−Tₐ est négatif et T′ positif ; l’écart en valeur absolue diminue.']
+ },
+ 'math-a1-27':{
+  seminar:['Une bibliothèque contrôle des codes d’inventaire par un tirage uniforme. Ancienne série : 12 codes erronés signalés et 28 codes corrects signalés ; 40 des 400 codes étaient erronés au total. Nouvelle série : 12 codes erronés signalés et 8 codes corrects signalés ; 40 des 400 codes étaient erronés aussi. Le contrôle a-t-il amélioré la détection des erreurs, la valeur d’un signal, ou les deux ?',
+   'Le groupe de référence pour détecter les erreurs est l’ensemble des 40 codes erronés : 12/40=30 % dans les deux séries.',
+   'Parmi les codes signalés, la part d’erreurs passe de 12/(12+28)=30 % à 12/(12+8)=60 %.',
+   'Seule la valeur descriptive d’un signal augmente ; moins de codes corrects sont signalés. Ces deux séries fictives ne garantissent pas la performance future.'],
+  review:['Pour estimer la part de faux signaux parmi tous les signaux, quel ensemble faut-il compter au dénominateur ?','Tous les signalements, y compris les signalements justifiés. Exclure les vrais signaux reviendrait à changer la question.']
+ },
+ 'math-a1-30':{
+  seminar:['Une bibliothèque veut connaître la satisfaction de toutes les personnes inscrites. Un lien publié sur sa page d’accueil a recueilli 800 réponses spontanées. Un sondage séparé a invité 160 personnes par tirage dans le fichier complet des inscriptions ; 80 ont répondu. Le comité affirme que le premier résultat est forcément moins biaisé. Discute les deux dispositifs et propose une vérification concrète.',
+   'Les 800 répondants spontanés ne représentent pas nécessairement les personnes qui n’accèdent pas à la page ou qui ne souhaitent pas répondre.',
+   'Le tirage dans le fichier complet améliore la couverture de la population inscrite, mais la moitié des invités n’a pas répondu ; la sélection peut revenir à ce stade.',
+   'Proposer par exemple une relance par téléphone d’un sous-échantillon aléatoire de non-répondants et comparer les profils. Aucun effectif seul ne permet de classer les biais.'],
+  review:['Pourquoi augmenter l’effectif n’efface-t-il pas à lui seul un biais dû à des personnes exclues du recrutement ?','Les nouveaux répondants proviennent toujours du groupe accessible. La moyenne peut devenir plus stable pour ce groupe sans mieux représenter la population cible.']
+ },
+ 'math-a1-33':{
+  seminar:['On recherche une racine d’une fonction continue sur [1;9]. Ses valeurs aux bornes sont −3 et +1. Un outil a mesuré exactement f(5)=−0,5, puis f(7)=+0,2. Donne l’encadrement préservé, l’estimation par le milieu et une borne d’erreur. Peut-on promettre une seule racine dans [1;9] ?',
+   'Conserver [5;9] puis [5;7] : les signes sont opposés à chaque étape.',
+   'Le milieu 6 se trouve à distance d’au plus 1 d’au moins une racine de [5;7].',
+   'Le changement de signe et la continuité garantissent une existence, pas l’unicité. Il faudrait une hypothèse supplémentaire, par exemple la stricte monotonie.'],
+  review:['Qu’est-ce qu’une largeur d’encadrement de 0,2 garantit si on annonce le milieu et si l’on a bien une racine dans cet intervalle ?','Le milieu se trouve à distance d’au plus 0,1 de cette racine, la moitié de la largeur.']
+ },
+ 'math-a1-36':{
+  seminar:['Une équipe choisit la largeur x d’un abri rectangulaire contre un mur rectiligne. Il faut trois côtés de clôture : deux largeurs x et une longueur y, toutes deux strictement positives. La clôture disponible mesure 24 m et doit être utilisée entièrement ; la longueur parallèle au mur doit être d’au moins 16 m. Quelles dimensions maximisent l’aire, et pourquoi une règle « choisir un carré » ne s’applique-t-elle pas ?',
+   '2x+y=24 et y≥16 donnent 0<x≤4 ; l’aire vaut x(24−2x).',
+   'La dérivée 24−4x est positive sur ce domaine. Le maximum est donc à x=4, y=16, aire 64 m².',
+   'Le carré d’un rectangle à périmètre librement réparti ne résout pas ce problème : un côté n’est pas clôturé et la longueur minimale impose un domaine différent.'],
+  review:['Un tableau de cinq valeurs donne un maximum à x=3. Quelle preuve manque pour annoncer un maximum de tout le domaine ?','Il faut montrer que tous les autres x admissibles ne donnent pas mieux, par une borne algébrique, une comparaison exhaustive si le domaine est fini, ou une étude justifiée des variations.']
+ }
+};
+
+const mathExcellenceTables={
+ 'math-a1-27':{section:3,caption:'Tableau des 1 000 pièces : effectifs, non probabilités',
+  columns:['État de la pièce','Signalée','Non signalée','Total'],
+  rows:[['Défectueuse','18','2','20'],['Saine','49','931','980'],['Total','67','933','1 000']]},
+ 'math-a1-33':{section:2,caption:'Dichotomie de x²−2 : maintenir un changement de signe',
+  columns:['Étape','Milieu testé','Valeur au milieu','Intervalle gardé'],
+  rows:[['Départ','–','–','[1 ; 2]'],['1','1,5','+0,25','[1 ; 1,5]'],['2','1,25','−0,4375','[1,25 ; 1,5]']]}
+};
 const mathAnnualMarkup=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 for(const [i,d] of mathAnnualData.entries()){
  const [title,source,objective,notion,technique,example,[prompt,solution],[transfer,transferSolution],quiz,term]=d;
  const rank=i+7,cycle=Math.floor((rank-1)/6)+1;
  const id='math-a1-'+String(rank).padStart(2,'0');
  const t=mathAnnualMarkup;
+ const differentiated=mathExcellenceCases[id];
+ const [reviewPrompt,reviewAnswer]=differentiated?.review||[prompt,solution];
  const sections=[notion,technique,example].map(row=>row.map(t));
  const question='Comment justifier la méthode dans ce cas : '+t(prompt);
  const lesson={id,title,source,objective,cycle,revision:1,prerequisite:'Rappel facultatif : '+mathAnnualEntryChecks[i],
    sections,prompt:t(prompt),solution:t(solution),transfer:t(transfer),transferSolution:t(transferSolution),
    criterion:'J’ai explicité les hypothèses, justifié la transformation et vérifié la conclusion.',
    recall:[t(quiz[0]),t(quiz[3])],
-   revisionQuestions:[{kind:'recall',prompt,answer:solution,notionIds:[term[0]],difficulty:'application',remediation:notion[0]}]};
+   revisionQuestions:[{kind:'recall',prompt:reviewPrompt,answer:reviewAnswer,notionIds:[term[0]],difficulty:'application',remediation:notion[0]}]};
  mathFoundationLessons.push(lesson);
  (mathAnnualCycleLessons[cycle-1]??=[]).push(lesson);
  mathFoundationGuides[id]={
-  question,objectives:[objective,'Vérifier la réponse sur un cas inédit.'],exercise:[1,2,3],
+  question,excellenceTable:mathExcellenceTables[id],objectives:[objective,'Vérifier la réponse sur un cas inédit.'],exercise:[1,2,3],
   method:['Contrôles avant de conclure','Reprends l’exemple guidé de la section 3 en repérant le domaine, la transformation autorisée et la vérification. Pour le problème rédigé, conserve ces trois étapes sans reprendre automatiquement les hypothèses de l’exemple.'],
   table:[['Départ','Hypothèses et domaine',t(notion[0])],['Démarche','Choisir une opération et la justifier',t(technique[0])],['Contrôle','Comparer au modèle de la situation',t(example[0])]],
   quiz:[[0,mathAnnualQuizSections[i],t(quiz[0]),quiz[1].map(t),quiz[2],t(quiz[3])]],
-  seminar:[t('Compare les deux cas suivants, annonce les conditions nécessaires et donne les résultats contrôlés. Cas A : '+prompt+' Cas B : '+transfer),
-    ['Contrat : '+t(notion[1]),'Cas A : '+t(solution),'Cas B : '+t(transferSolution)]],
+  excellenceSeminar:differentiated?[t(differentiated.seminar[0]),differentiated.seminar.slice(1).map(t)]:null,
+  seminar:[t('Compare les deux cas suivants, annonce les conditions nécessaires et donne les résultats contrôlés. Cas A : '+prompt+' Cas B : '+(mathLegacyTransfer[id]?.[0]??transfer)),
+    ['Contrat : '+t(notion[1]),'Cas A : '+t(solution),'Cas B : '+t(mathLegacyTransfer[id]?.[1]??transferSolution)]],
   terms:[term.map(t)],
   research:t('Fais varier une hypothèse utilisée dans le cas de transfert. Donne un exemple calculé où le résultat reste vrai, puis un cas où la démarche ne s’applique plus. Explique la différence et relie-la à la lecture facultative.')
  };

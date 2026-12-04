@@ -867,6 +867,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide,key==='histoire')}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary>${seminarModelAnswer(`<p data-seminar-rubric>${e(seminarCorrection)}</p>`)}<p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
 
+    ${key==='physique'&&typeof renderPhysicsExcellenceSeminar==='function'?renderPhysicsExcellenceSeminar(lesson,noteKey):''}
     <div data-engineering-practice></div>`;
   const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
     ${seminar ? `      <details>

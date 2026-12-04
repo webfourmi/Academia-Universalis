@@ -28,7 +28,7 @@ const mathFoundationLessons = [
     revisionQuestions: [{"kind":"recall","prompt":"Prouvez que la somme de deux rationnels est rationnelle.","answer":"1. Écrire x=a/b et y=c/d avec a,b,c,d entiers et b,d non nuls.\n2. Mettre au même dénominateur : x+y=(ad+bc)/(bd).\n3. ad+bc et bd sont entiers et bd est non nul.\n4. Par définition, x+y est rationnel.","notionIds":["Stabilité de ℚ"],"difficulty":"application","remediation":"Stabilité d’une opération"}], title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Rappel facultatif : Savoir comparer et simplifier des fractions.',
     objective: 'Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.',
     sections: [
-      ["Irrationalité et approximation","Si √2=a/b avec a,b premiers entre eux, a²=2b² impose a pair, puis b pair, contradiction. √2 est donc irrationnel. Une approximation décimale reste rationnelle ; préciser son erreur plutôt que la confondre avec la valeur exacte."],
+      ["Irrationalité et approximation","Supposons que √2 s’écrive a/b. On peut simplifier la fraction jusqu’à ce que a et b n’aient plus de diviseur commun supérieur à 1 (b>0). En élevant au carré, a²=2b² est pair. Un entier impair s’écrit 2k+1 et son carré, 4k²+4k+1, est impair : a doit donc être pair. Posons a=2m. Alors 4m²=2b² donne b²=2m² ; le même argument rend b pair. Le diviseur 2 serait commun aux deux termes de la fraction supposée simplifiée : contradiction. √2 n’est pas rationnel, même si 1,414=1414/1000 en est une approximation rationnelle. En effet, 1,414²=1,999396, pas 2."],
       ['Des ensembles emboîtés', 'On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2.'],
       ['Stabilité d’une opération', 'Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul.'],
       ['Propriétés de calcul', 'La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ.']
@@ -36,8 +36,8 @@ const mathFoundationLessons = [
     prompt: 'Donne le plus petit ensemble parmi ℕ, ℤ, ℚ et ℝ contenant chacun de ces nombres. −15/3, 0, √9 et 0,125. Explique ensuite pourquoi ℤ n’est pas stable par division de deux entiers dont le diviseur est non nul.',
     solution: '−15/3 = −5 relève de ℤ. 0 et √9 = 3 relèvent de ℕ. 0,125 = 1/8 relève de ℚ. Enfin, 1 et 2 appartiennent à ℤ et 1/2 n’y appartient pas.',
     criterion: 'J’ai simplifié chaque écriture et donné un contre-exemple avec un diviseur autorisé.',
-    transfer: 'Justifie que la somme de deux rationnels est rationnelle, même si les dénominateurs diffèrent.',
-    transferSolution: 'Si b et d sont non nuls, a/b + c/d = (ad + bc)/(bd), quotient de deux entiers dont le dénominateur est non nul.',
+    transfer: 'Une brochure prétend que √3 est rationnel : « Si √3=a/b en fraction simplifiée, alors 3 divise a, ce qui contredit l’hypothèse. » On admet ici : si 3 divise le carré d’un entier, alors 3 divise cet entier. Quelle étape manque ? Rétablis le raisonnement.',
+    transferSolution: 'La divisibilité de a seule n’est pas contradictoire : 3/2 est déjà simplifiée. De a²=3b², le lemme donne a=3m. En remplaçant, 9m²=3b², donc b²=3m². Le lemme donne que 3 divise aussi b. Ce facteur commun contredit la forme simplifiée : √3 est irrationnel.',
     recall: ['Que signifie « stable par multiplication » ?', 'Le produit de deux éléments de l’ensemble appartient encore à cet ensemble.']
   },
   {
@@ -226,6 +226,81 @@ function mathTransferFeedback(lesson) {
     <p>Pour comprendre une erreur, reprends la méthode dans ${mathSectionLinks(relevant)}.</p></details>`;
 }
 
+/* Maintient les anciennes tentatives attachées au texte qui les a suscitées. */
+const mathLegacyTransfer={
+ "fondements-2": [
+  "Justifie que la somme de deux rationnels est rationnelle, même si les dénominateurs diffèrent.",
+  "Si b et d sont non nuls, a/b + c/d = (ad + bc)/(bd), quotient de deux entiers dont le dénominateur est non nul."
+ ],
+ "math-a1-08": [
+  "Détermine l’image de x↦√(x−1) sur [1;5].",
+  "La racine est croissante sur [0;4] et tous les y∈[0;2] s’obtiennent avec x=y²+1. Image [0;2]."
+ ],
+ "math-a1-13": [
+  "Distance du point (3,1) à la droite y=x.",
+  "Le résidu entre u et son projeté (2,2) vaut (1,−1), de norme √2."
+ ],
+ "math-a1-14": [
+  "Résous x+2y=3 et 2x+4y=6.",
+  "La seconde est le double de la première. Avec y=t, x=3−2t, t réel. Il ne faut pas conclure qu’il n’y a pas de solution."
+ ],
+ "math-a1-21": [
+  "Approxime (2,1)² autour de 2 et compare à la vraie valeur.",
+  "4+4×0,1=4,4 ; valeur 4,41, erreur 0,01. Le terme carré est négligé, pas nul."
+ ],
+ "math-a1-24": [
+  "Le modèle de refroidissement est T′=−k(T−Tₐ) avec Tₐ=20 °C, T(0)=80 °C et k=0,1 min⁻¹. Quand T atteint-elle 50 °C ?",
+  "T−20=60exp(−0,1t). Résoudre 30=60exp(−0,1t) : t=10 ln2≈6,93 min. La valeur est au-dessus de l’équilibre."
+ ],
+ "math-a1-27": [
+  "S’il n’y a aucun signal, que vaut P(défaut|signal) selon la formule ?",
+  "Elle n’est pas définie : on conditionne sur un événement de probabilité nulle. Rien n’autorise à la poser à zéro ici."
+ ]
+};
+const mathLegacyInquiry={
+ "math-a1-21": [
+  "transfer",
+  "Un fabricant veut estimer la surface d’une plaque carrée de côté proche de 20 cm grâce à une règle locale. Pour 20,3 cm, quel résultat rapide peut-il annoncer et est-il sûr de sous-estimer ?",
+  "Surface de référence 400 cm² ; la pente locale vaut 2×20=40 cm² par cm. Approximation 412 cm². L’écart exact est le terme (0,3)²=0,09 cm² positif, donc le résultat rapide sous-estime dans ce modèle."
+ ],
+ "math-a1-27": [
+  "recall",
+  "Quand la probabilité conditionnelle P(A sachant B) est-elle ici non définie ?",
+  "Si P(B)=0 : le quotient P(A∩B)/P(B) divise par zéro dans ce modèle élémentaire."
+ ],
+ "math-a1-30": [
+  "transfer",
+  "Un atelier double chaque lecture à l’aide du même instrument et observe moins d’écart entre ses moyennes. Pourtant l’étalon est systématiquement mesuré 2 g trop haut. Comment séparer les deux constats et améliorer le protocole ?",
+  "La répétition peut réduire le bruit d’une moyenne, mais ne supprime pas le décalage. Vérifier plusieurs mesures d’étalons, recalibrer ou corriger et annoncer l’incertitude résiduelle ; la précision d’une moyenne ne démontre pas son exactitude."
+ ],
+ "math-a1-33": [
+  "transfer",
+  "Une table doit trouver à quelle valeur un capteur continu traverse une consigne. Les deux valeurs d’entrée 2 et 6 encadrent un changement de signe ; l’erreur maximale souhaitée pour le milieu est 0,25 en unité d’entrée. Combien de coups de division suffisent sans connaître la loi exacte ?",
+  "Largeur initiale 4. Chaque bisection divise par deux en conservant le changement de signe, sauf si la racine est trouvée avant. Après trois divisions largeur 0,5, donc erreur du milieu ≤0,25. La continuité et la fiabilité des signes sont essentielles."
+ ]
+};
+function mathLegacyInquiryArchive(lesson){
+  const pair=mathLegacyInquiry[lesson.id];
+  if(!pair)return '';
+  const [stage,prompt,answer]=pair;
+  const previous=a1InquiryRecord('math:'+lesson.id)[stage];
+  if(!previous?.attempt&&!previous?.draft)return '';
+  return `<details class="card"><summary>Consulter l’ancienne question de cette activité</summary>
+    <p>Cette activité a été remaniée. Si ta réponse conservée porte sur l’ancien sujet, le voici pour la relire dans son contexte.</p>
+    <p>${e(prompt)}</p>${previous.attempt?`<p><strong>Ancien corrigé :</strong> ${e(answer)}</p>`:''}</details>`;
+}
+
+function mathLegacyTransferArchive(lesson,key){
+  const pair=mathLegacyTransfer[lesson.id];
+  if(!pair)return '';
+  const draft=S.notes[key+'-transfert'], attempt=S.notes[key+'-transfert-tentative'];
+  if(!(draft||attempt))return '';
+  return `<details class="card"><summary>Relire l’ancien exercice et ta réponse conservée</summary>
+    <p>${e(pair[0])}</p>${attempt?`<p><strong>Première tentative :</strong> ${e(attempt)}</p>`:''}
+    ${draft&&draft!==attempt?`<p><strong>Dernier brouillon :</strong> ${e(draft)}</p>`:''}
+    ${attempt?`<p><strong>Ancien corrigé :</strong> ${e(pair[1])}</p>`:''}</details>`;
+}
+
 function showMathFoundationLesson(content,lesson) {
   const key='math-'+lesson.id;
   const model=lesson.id==='fondements-1';
@@ -256,12 +331,14 @@ function showMathFoundationLesson(content,lesson) {
     <label><input type="checkbox" data-math-assessed ${S.done[key]?'checked':''}> ${lesson.criterion}</label>
     <p data-math-assessment-status role="status"></p></details>
 `,{inner:true});
-  const transferFirst=S.notes[key+'-transfert-tentative'] || '';
+  const transferKey=key+(mathLegacyTransfer[lesson.id]?'-transfert-v064':'-transfert');
+  const transferFirst=S.notes[transferKey+'-tentative'] || '';
   const transferSection=learningSection('exercice-2',exerciseHeading(2,'Problème de transfert','',
-    S.notes[key+'-transfert']?'Brouillon enregistré':'À faire'),`    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
-    <label for="math-transfer">Mon essai de transfert</label><textarea id="math-transfer" data-math-transfer maxlength="12000">${e(S.notes[key+'-transfert'])}</textarea>
+    S.notes[transferKey]?'Brouillon enregistré':'À faire'),`    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
+    <label for="math-transfer">Mon essai de transfert</label><textarea id="math-transfer" data-math-transfer maxlength="12000">${e(S.notes[transferKey])}</textarea>
     <button type="button" data-math-transfer-submit>Enregistrer mon essai et comparer</button><p data-math-transfer-status role="status"></p>
     <div data-math-transfer-feedback>${transferFirst?mathTransferFeedback(lesson):''}</div>
+    ${mathLegacyTransferArchive(lesson,key)}
 `,{inner:true});
   const further=`    <h3>Révision espacée</h3>
     ${cards.map(({key:cardKey,question,answer},i)=>{
@@ -281,10 +358,10 @@ function showMathFoundationLesson(content,lesson) {
       <p>${e(lesson.objective)}</p>${a1CharterStudyTiming()}${prerequisiteDetails(lesson)}`,{open:true})}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${learningSection('documents','Documents et sources',documents)}
-    ${learningSection('exercices','Exercices d’application',proof+transferSection+a1InquiryTransfer('math',lesson.id))}
+    ${learningSection('exercices','Exercices d’application',proof+transferSection+a1InquiryTransfer('math',lesson.id)+mathLegacyInquiryArchive(lesson))}
     ${lab?learningSection('laboratoire','Laboratoire interactif',lab):''}
     ${learningSection('quiz','Quiz',mathModelQuizMarkup(quiz))}
-    ${learningSection('travaux','Séminaire',model?mathModelSeminar():mathFoundationSeminar(key,guide))}
+    ${learningSection('travaux','Séminaire',model?mathModelSeminar():guide.excellenceSeminar?mathFoundationSeminar(key,guide,true)+'<details class="card"><summary>Sujet précédent, réponses et notes conservées</summary>'+mathFoundationSeminar(key,guide)+'</details>':mathFoundationSeminar(key,guide))}
     ${learningSection('recherche','Approfondissement et recherche',further)}
     <div data-lesson-tutor-slot></div>
     ${learningSection('annotations','Mes annotations',`<label for="math-lesson-note">Mes notes</label>
@@ -309,17 +386,18 @@ function showMathFoundationLesson(content,lesson) {
   bindPathResearch(content,key,model?'Comparez la proposition d’Euclide et les conditions du cours. Expliquez dans quels cas la construction de C demande une justification supplémentaire.':guide.research);
   bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
   if(validReadingTools(S.readingTools)&&S.readingTools)applyLessonAppearance(content,S.readingTools);
-  const seminarField=content.querySelector('#math-seminar');
   bindSeminarGuides(content);
+  for(const seminarField of content.querySelectorAll('#math-seminar,#math-seminar-v064')){
   const archive=document.createElement('section');
   archive.className='card';
   archive.innerHTML='<h3>Historique du séminaire</h3><label>Étape du rendu <select data-stage><option value="first">Premier rendu</option><option value="revised">Après révision</option></select></label><label>Retour reçu ou mes remarques (facultatif) <textarea data-feedback maxlength="12000"></textarea></label><button type="button" data-archive>Archiver cette version</button><p role="status"></p><div data-entries></div>';
   seminarField.parentElement.append(archive);
-  const archiveKey=key+'-seminaire';
+  const archiveKey=seminarField.closest('[data-seminar-key]')?.dataset.seminarKey||key+'-seminaire';
   const entries=()=>Array.isArray(S.seminarArchive?.[archiveKey])?S.seminarArchive[archiveKey]:[];
   const renderArchive=()=>{archive.querySelector('[data-entries]').innerHTML=entries().map(x=>'<details><summary>'+e(x.stage==='first'?'Initiale':'Révisée')+' · '+e(x.date.slice(0,10))+' · '+e(x.grade===null?'Non noté':String(x.grade)+'/6')+'</summary><p style="white-space:pre-wrap">'+e(x.text)+'</p><p style="white-space:pre-wrap">'+e(x.feedback)+'</p></details>').join('');};
   archive.querySelector('[data-archive]').onclick=()=>{const stage=archive.querySelector('[data-stage]').value,text=seminarField.value,feedback=archive.querySelector('[data-feedback]').value,grade=S.seminarGrades?.[archiveKey]?.[stage]??null,status=archive.querySelector('[role="status"]');if(!text.trim()){status.textContent='Rédige une réponse avant de l’archiver.';return;}const prior=entries(),last=prior[prior.length-1];if(last&&last.stage===stage&&last.text===text&&last.feedback===feedback&&last.grade===grade){status.textContent='Cette version est déjà archivée.';return;}if(auditSave({seminarArchive:{...S.seminarArchive,[archiveKey]:[...prior,{date:new Date().toISOString(),stage,text,feedback,grade}]}})){renderArchive();status.textContent='Version archivée.';}else status.textContent='Enregistrement impossible.';};
   renderArchive();
+  }
   const form=content.querySelector('[data-math-proof]');
   const reasoning=form.elements.reasoning;
   const status=form.querySelector('[role="status"]');
@@ -354,7 +432,7 @@ function showMathFoundationLesson(content,lesson) {
   };
   const transfer=content.querySelector('[data-math-transfer]');
   transfer.oninput=()=>{
-    const saved=storeMathRecord('notes',key+'-transfert',transfer.value);
+    const saved=storeMathRecord('notes',transferKey,transfer.value);
     content.querySelector('[data-math-transfer-status]').textContent=saved?'Brouillon enregistré.':'Enregistrement impossible.';
   };
   const transferFeedback=content.querySelector('[data-math-transfer-feedback]');
@@ -362,8 +440,8 @@ function showMathFoundationLesson(content,lesson) {
     const report=content.querySelector('[data-math-transfer-status]');
     const attempt=transfer.value.trim();
     if(!attempt){report.textContent='Propose une démarche avant de consulter le corrigé.';return;}
-    const stored=S.notes[key+'-transfert-tentative'] || attempt;
-    if(!storeMathRecord('notes',key+'-transfert-tentative',stored)){report.textContent='La tentative n’a pas pu être enregistrée.';return;}
+    const stored=S.notes[transferKey+'-tentative'] || attempt;
+    if(!storeMathRecord('notes',transferKey+'-tentative',stored)){report.textContent='La tentative n’a pas pu être enregistrée.';return;}
     transferFeedback.innerHTML=mathTransferFeedback(lesson);
     transferFeedback.querySelector('details').open=true;
     transferFeedback.querySelectorAll('[data-math-jump]').forEach(link=>link.onclick=event=>{event.preventDefault();jumpToStudySection(link.hash.slice(1));});
@@ -501,13 +579,15 @@ function bindMathAssessments(content,quiz,key) {
     },
     onReset:()=>feedback.forEach(node=>node.replaceChildren())
   });
-  const seminar=content.querySelector('#math-seminar');
-  updateSeminarWordCount(seminar);
-  seminar.oninput=()=>{
+  for(const seminar of content.querySelectorAll('#math-seminar,#math-seminar-v064')){
+    const storage=seminar.closest('[data-seminar-key]')?.dataset.seminarKey||key+'-seminaire';
     updateSeminarWordCount(seminar);
-    content.querySelector('[data-math-seminar-status]').textContent=storeMathRecord('notes',key+'-seminaire',seminar.value)
-      ? 'Brouillon enregistré.' : 'Enregistrement impossible.';
-  };
+    seminar.oninput=()=>{
+      updateSeminarWordCount(seminar);
+      seminar.parentElement.querySelector('[data-math-seminar-status]').textContent=storeMathRecord('notes',storage,seminar.value)
+        ? 'Brouillon enregistré.' : 'Enregistrement impossible.';
+    };
+  }
 }
 
 const mathFoundationGuides = {
@@ -592,11 +672,19 @@ function mathSectionLinks(sections) {
   return sections.map(section=>`<a href="#math-section-${section}" data-math-jump>Section ${section}</a>`).join(' · ');
 }
 
+function mathExcellenceTable(table,section){
+  if(table?.section!==section)return '';
+  return `<div class="lesson-table" tabindex="0" role="region" aria-label="${e(table.caption)}">
+    <table><caption>${e(table.caption)}</caption><thead><tr>${table.columns.map(label=>`<th scope="col">${e(label)}</th>`).join('')}</tr></thead>
+    <tbody>${table.rows.map(([label,...cells])=>`<tr><th scope="row">${e(label)}</th>${cells.map(cell=>`<td>${e(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  </div>`;
+}
+
 function mathFoundationCourse(lesson,guide) {
   const synthese = ['Synthèse et glossaire',lesson.objective];
   const sections = [...lesson.sections,guide.method,synthese];
   const renderSection = ([title,body],index)=>`<section><h3 id="math-section-${index+1}" tabindex="-1">${index+1}. ${title}</h3>
-    <p>${body}</p>${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
+    <p>${body}</p>${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
       <table><caption>Tableau pédagogique original</caption><thead><tr><th scope="col">Cas</th><th scope="col">Repère</th><th scope="col">Interprétation</th></tr></thead>
       <tbody>${guide.table.map(([label,example,meaning])=>`<tr><th scope="row">${label}</th><td>${example}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`:''}
     ${index===4?`<dl>${guide.terms.map(([term,definition])=>`<dt>${term}</dt><dd>${definition}</dd>`).join('')}</dl>`:''}</section>`;
@@ -613,16 +701,21 @@ function mathFoundationCourse(lesson,guide) {
     <details><summary>Recherche facultative · 3 à 5 h au total</summary><p>${guide.research}</p></details>`;
 }
 
-function mathFoundationSeminar(key,guide) {
-  const [prompt,rubric]=guide.seminar;
-  return `<section><h3>Séminaire · Justifier une démarche</h3>
+function mathFoundationSeminar(key,guide,excellence=false) {
+  const [prompt,rubric]=excellence?guide.excellenceSeminar:guide.seminar;
+  const id=excellence?'math-seminar-v064':'math-seminar';
+  const storage=key+(excellence?'-seminaire-v064':'-seminaire');
+  const correction=id+'-correction';
+  return `<section data-seminar-key="${e(storage)}"><h3>Séminaire · ${excellence?'Résoudre un dossier inédit':'Justifier une démarche'}</h3>
     <p><strong>Dossier intégré</strong> · ${prompt}</p><p>Repères · ${mathSectionLinks([1,2,3,4])}</p>
-    <label for="math-seminar">Ma réponse au séminaire</label><textarea id="math-seminar" aria-describedby="math-seminar-count" maxlength="12000">${e(S.notes[key+'-seminaire'])}</textarea>
-    <p id="math-seminar-count"></p>
+    <label for="${id}">Ma réponse au séminaire</label><textarea id="${id}" aria-describedby="${id}-count" maxlength="12000">${e(S.notes[storage])}</textarea>
+    <p id="${id}-count"></p>
     <p data-math-seminar-status role="status"></p>
-    ${seminarNextSteps('math-seminar',{question:seminarQuestionText(prompt),correction:'math-seminar-correction',max:6})}
-    ${seminarGradeForm(key+'-seminaire', 6)}
-    <details id="math-seminar-correction"><summary>Corrigé indicatif et barème sur 6</summary><ol>
+    ${seminarNextSteps(id,{question:seminarQuestionText(prompt),correction,max:6})}
+    ${seminarGradeForm(storage, 6)}
+    <details id="${correction}"><summary>Corrigé indicatif et barème sur 6</summary>
+      ${excellence?'<p data-seminar-need-attempt>Rédige ta réponse pour consulter la démarche commentée.</p>':''}
+      <div ${excellence?'data-seminar-model hidden':''}><ol data-seminar-rubric>
       ${rubric.map(item=>`<li>2 points · ${item}</li>`).join('')}
-    </ol><p>Toute démarche équivalente, explicitement justifiée, vaut les mêmes points.</p></details></section>`;
+    </ol><p>Toute démarche équivalente, explicitement justifiée, vaut les mêmes points.</p></div></details></section>`;
 }

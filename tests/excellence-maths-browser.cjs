@@ -1,0 +1,72 @@
+const assert=require('node:assert/strict');
+const {chromium,devices}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ try{
+  const context=await browser.newContext({...devices['Pixel 7'],timezoneId:'Europe/Paris'});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  await page.clock.setFixedTime(new Date('2026-03-26T14:00:00Z'));
+  await page.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
+  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  await page.evaluate(()=>{
+    auditSave({notes:{...S.notes,'math-fondements-2-transfert-tentative':'Mon ancienne somme de rationnels.','math-math-a1-27-seminaire':'Ancienne réponse sur P(B)=0.'},
+      seminarGrades:{...S.seminarGrades,'math-math-a1-27-seminaire':{first:4}},
+      seminarArchive:{...S.seminarArchive,'math-math-a1-27-seminaire':[{date:new Date().toISOString(),stage:'first',text:'Mon archive sur P(B)=0.',feedback:'',grade:4}]}});
+    showMath('fondements-2');
+  });
+  assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);
+  const oldTransfer=page.locator('[data-math-transfer-feedback]');
+  await page.evaluate(()=>jumpToStudySection('math-transfer'));
+  assert.equal(await oldTransfer.locator('details').count(),0);
+  assert.match(await page.getByText('Relire l’ancien exercice et ta réponse conservée').locator('..').textContent(),/somme de deux rationnels.*Mon ancienne somme/);
+  await page.locator('[data-math-transfer]').fill('Il reste à prouver que b est aussi divisible.');
+  await page.locator('[data-math-transfer-submit]').click();
+  assert.match(await oldTransfer.textContent(),/9m²=3b²/);
+  const note=page.locator('#math-lesson-note');
+  await note.evaluate(el=>{for(let node=el.parentElement;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}});
+  await note.fill('Ne pas oublier la contradiction sur le dénominateur.');
+  await page.locator('#math-lesson-note ~ button').click();
+  await page.waitForFunction(()=>S.notes['math:fondements-2']?.includes('dénominateur'));
+  await page.evaluate(()=>showMath('math-a1-27'));
+  assert.equal(await page.getByRole('table',{name:/Tableau des 1 000 pièces/}).count(),1);
+  const priorSeminar=page.locator('#math-seminar'), freshSeminar=page.locator('#math-seminar-v064');
+  assert.match(await priorSeminar.inputValue(),/P\(B\)=0/);
+  const oldSeminarBlock=priorSeminar.locator('..');
+  assert.match(await oldSeminarBlock.textContent(),/S’il n’y a aucun signal/);
+  assert.equal(await oldSeminarBlock.locator('input[name=first]').inputValue(),'4');
+  assert.equal(await freshSeminar.inputValue(),'');
+  await page.evaluate(()=>jumpToStudySection('math-seminar-v064'));
+  const newModel=page.locator('#math-seminar-v064-correction [data-seminar-model]');
+  assert.equal(await newModel.getAttribute('hidden'),'');
+  await freshSeminar.fill('Je compare 12 erreurs signalées aux nombres totaux de signaux.');
+  assert.equal(await newModel.getAttribute('hidden'),null);
+  assert.match(await page.evaluate(()=>S.notes['math-math-a1-27-seminaire-v064']),/12 erreurs/);
+  assert.match(await page.evaluate(()=>S.notes['math-math-a1-27-seminaire']),/P\(B\)=0/);
+  const transfer=page.locator('#a1-inquiry-transfer'),recall=page.locator('#a1-inquiry-recall');
+  await page.evaluate(()=>jumpToStudySection('a1-inquiry-transfer'));
+  assert.equal(await transfer.locator('[data-a1-inquiry-feedback] details').count(),0);
+  await transfer.locator('textarea').fill('Je compte les deux catégories de signalement.');
+  await transfer.getByRole('button',{name:'Enregistrer ma tentative'}).click();
+  assert.match(await transfer.locator('[data-a1-inquiry-feedback]').textContent(),/90 vrais et 90 faux/);
+  assert.equal(await recall.locator('form').count(),0);
+  await context.setOffline(true);
+  await page.clock.setFixedTime(new Date('2026-04-04T14:00:00Z'));
+  await page.reload();
+  await page.evaluate(()=>showMath('math-a1-27'));
+  assert.equal(await page.getByRole('table',{name:/Tableau des 1 000 pièces/}).count(),1);
+  await page.evaluate(()=>jumpToStudySection('a1-inquiry-recall'));
+  assert.match(await recall.textContent(),/40 affiches restaurées/);
+  assert.equal(await recall.locator('[data-a1-inquiry-feedback] details').count(),0);
+  await recall.locator('textarea').fill('Le dénominateur est le nombre d’affiches exposées.');
+  await recall.getByRole('button',{name:'Enregistrer ma tentative'}).click();
+  assert.match(await recall.locator('[data-a1-inquiry-feedback]').textContent(),/12\/30=40 %/);
+  assert.match(await page.evaluate(()=>S.a1Inquiry['math:math-a1-27'].transfer.attempt),/catégories/);
+  await page.evaluate(()=>showMath('fondements-2'));
+  assert.match(await note.inputValue(),/dénominateur/);
+  assert.match(await page.evaluate(()=>S.notes['math-fondements-2-transfert-v064-tentative']),/divisible/);
+  assert.equal(await page.locator('#view').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
+  assert.deepEqual(errors,[]);
+  console.log('Excellence mathématiques : rendu sur Pixel 7 simulé, corrigés, notes et J+7 hors connexion.');
+ }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

@@ -13,6 +13,7 @@ function gradedSeminars(catalog) {
       const directedWork=historyDirectedWork(course,lesson);
       if (directedWork) add(':td:0',directedWork.title,'lesson-history-td');
       if (lesson.seminar) add(':seminaire', lesson.title, 'lesson-seminar');
+      if(course.key==='physique'&&typeof physicsExcellenceSeminars!=='undefined'&&Object.hasOwn(physicsExcellenceSeminars,lesson.id))add(':seminaire-v064',lesson.title+' · Nouveau sujet','physics-excellence-seminar');
       const advanced = course.key === 'histoire' && historySeminars[lesson.id];
       if (advanced && lesson.sources?.[advanced.source]) {
         add(':seminaire-approfondi', advanced.title, 'lesson-history-seminar');
@@ -20,11 +21,14 @@ function gradedSeminars(catalog) {
     });
   }
   for (const lesson of mathFoundationLessons) {
-    const grades = S.seminarGrades?.[`math-${lesson.id}-seminaire`];
-    if (grades) seminars.push({title:lesson.title, course:'Mathématiques', grades, max:6, open:() => {
-      showMath(lesson.id);
-      jumpToStudySection('math-seminar');
-    }});
+    for(const [suffix,anchor,label] of [['','math-seminar',''],['-v064','math-seminar-v064',' · Nouveau sujet']]){
+      if(suffix&&!mathFoundationGuides[lesson.id]?.excellenceSeminar)continue;
+      const grades=S.seminarGrades?.[`math-${lesson.id}-seminaire${suffix}`];
+      if(grades)seminars.push({title:lesson.title+label,course:'Mathématiques',grades,max:6,open:()=>{
+        showMath(lesson.id);
+        jumpToStudySection(anchor);
+      }});
+    }
   }
   for (const {key,work,open} of historyCycleAssessments()) {
     const grades=S.seminarGrades?.[key];

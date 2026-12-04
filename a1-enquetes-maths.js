@@ -203,10 +203,10 @@ registerA1Inquiry({math:{
  'math-a1-21':[
  'Une approximation affine devient-elle toujours quatre fois meilleure quand l’écart au point de référence est divisé par deux ?',
  'Compare deux calculs voisins puis formule une limite à cette régularité.',
- 'Pour f(t)=t³, développe f(1+h) et compare à la tangente en 1 pour h=0,2 et 0,1.',
- 'La tangente vaut 1+3h ; le reste vaut 3h²+h³. À 0,2 il est 0,128, puis 0,031 à 0,1 : rapport ≈4,13 et non exactement 4. Le comportement quadratique domine pour h petit dans cet exemple ; aucune loi universelle ne suit sans hypothèses.',
- 'Un fabricant veut estimer la surface d’une plaque carrée de côté proche de 20 cm grâce à une règle locale. Pour 20,3 cm, quel résultat rapide peut-il annoncer et est-il sûr de sous-estimer ?',
- 'Surface de référence 400 cm² ; la pente locale vaut 2×20=40 cm² par cm. Approximation 412 cm². L’écart exact est le terme (0,3)²=0,09 cm² positif, donc le résultat rapide sous-estime dans ce modèle.',
+ 'Pour f(t)=t³, compare la courbe à sa tangente en 1 d’abord pour h=0,2, puis pour h=0,1. Développe (1+h)³ si nécessaire et cherche d’où vient l’écart.',
+ 'Comme (1+h)³=1+3h+3h²+h³, le taux de variation vaut 3+3h+h² et tend vers 3. La tangente donne 1+3h : elle écarte 3h²+h³. Le reste vaut 0,128 pour h=0,2 et 0,031 pour h=0,1 : rapport ≈4,13, non 4 exactement. Le terme quadratique domine ici près de 1, mais il peut être absent ailleurs.',
+ 'Une commande convertit un réglage u en une valeur f(u)=1/(1+u), les deux sans unité. On veut annoncer f(0,1) à partir de la tangente au réglage u=0. Donne l’estimation puis décide si elle est suffisante pour une tolérance d’erreur absolue de 0,005.',
+ 'f(0)=1. Pour h non nul près de zéro, le taux de variation vaut ((1/(1+h))−1)/h=−1/(1+h), qui tend vers −1. La tangente donne 1−0,1=0,9. La valeur exacte est 10/11 et l’erreur vaut 10/11−9/10=1/110≈0,00909. Elle dépasse 0,005 ; l’estimation sous-estime et ne suffit pas.',
  'Une courbe continue fait un angle net en un point. Quel contrôle indique si une pente unique y existe ?',
  'Comparer les limites des taux de variation à gauche et à droite. Des limites différentes empêchent la dérivée, même si la fonction est continue.'
  ],
@@ -267,8 +267,8 @@ registerA1Inquiry({math:{
  'Le signal regroupe 45 objets dont 5 abîmés, donc environ 11,1 % sont abîmés sachant la sonnerie. La sensibilité est 5/5 = 100 %, pas la valeur recherchée. Les quantités décrivent le lot synthétique ; un autre taux de base change le résultat.',
  'Deux ateliers utilisent un même contrôle qui signale 9 défauts sur 10 et 1 pièce saine sur 10. Les vrais défauts sont beaucoup plus courants dans l’un des ateliers. Dans lequel un signal est-il plus convaincant ? Illustre par 1000 pièces contenant 10 ou 100 défauts.',
  'Pour 10 défauts : 9 vrais et 99 faux signaux, donc 9/108≈8,3 %. Pour 100 défauts : 90 vrais et 90 faux, soit 50 %. Le contrôle a le même comportement par catégorie mais la composition des catégories et donc la valeur du signal changent.',
- 'Quand la probabilité conditionnelle P(A sachant B) est-elle ici non définie ?',
- 'Si P(B)=0 : le quotient P(A∩B)/P(B) divise par zéro dans ce modèle élémentaire.'
+ 'Lors d’un classement fictif, 12 des 40 affiches restaurées sont exposées. Il y a 30 affiches exposées en tout. Une affiche est choisie au hasard parmi les exposées : quelle fraction a été restaurée ? Explique pourquoi tu ne divises pas par 40.',
+ 'Restaurées et exposées : 12 ; exposées : 30. La probabilité est 12/30=40 %. Le rapport 12/40=30 % répond à la question inverse, la proportion d’exposées parmi les restaurées.'
  ],
  'math-a1-28':[
  'Deux jeux donnant le même bénéfice moyen ont-ils le même niveau de risque ?',
@@ -295,8 +295,8 @@ registerA1Inquiry({math:{
  'Nomme d’abord la population visée et les personnes réellement joignables.',
  'Propose deux plans fictifs : 1000 réponses d’un seul quartier et 200 invitations réparties selon une règle explicite entre quartiers.',
  'Le grand effectif peut rendre une moyenne plus stable pour le quartier observé sans décrire la ville. Répartir les invitations peut traiter la couverture mais il faut contrôler la non-réponse et la sélection. Aucun effectif seul ne donne un échantillon représentatif.',
- 'Un atelier double chaque lecture à l’aide du même instrument et observe moins d’écart entre ses moyennes. Pourtant l’étalon est systématiquement mesuré 2 g trop haut. Comment séparer les deux constats et améliorer le protocole ?',
- 'La répétition peut réduire le bruit d’une moyenne, mais ne supprime pas le décalage. Vérifier plusieurs mesures d’étalons, recalibrer ou corriger et annoncer l’incertitude résiduelle ; la précision d’une moyenne ne démontre pas son exactitude.',
+ 'Une commune veut estimer la part de tous ses ménages favorables à de nouveaux horaires. Les deux quartiers comptent chacun 1 000 ménages. Elle invite 100 ménages tirés au hasard dans chaque quartier. Parmi les réponses, on compte 64 oui sur 80 dans le Nord et 4 oui sur 20 dans le Sud. Compare la proportion brute et une moyenne donnant le même poids aux deux quartiers. Pourquoi aucune des deux ne suffit-elle à elle seule ? Propose un contrôle.',
+ 'Proportion brute : (64+4)/(80+20)=68 %, dominée par le Nord qui répond davantage. Les quartiers ont le même effectif, donc la moyenne des deux proportions de répondants vaut (80 % + 20 %)/2=50 %. Mais elle suppose, sans preuve, que dans chaque quartier les répondants ressemblent aux non-répondants. Relancer par un autre canal un sous-échantillon tiré au hasard parmi les non-répondants, puis comparer, permet de vérifier en partie cette limite.',
  'Sous indépendance et variance commune, combien de fois plus d’observations pour diviser l’erreur-type par trois ?',
  'Neuf fois plus, car elle est proportionnelle à 1/√n. Ce calcul ne corrige ni biais ni dépendance.'
  ],
@@ -325,8 +325,8 @@ registerA1Inquiry({math:{
  'Propose deux courbes de mêmes signes aux extrémités, dont une saute la valeur zéro.',
  'Compare f(x)=x et g(x)=−1 pour x<0, +1 sinon, sur [−1;1].',
  'Les deux vont d’un signe négatif à un signe positif, mais seule f est continue et atteint zéro. Pour g, le saut contredit l’hypothèse du théorème des valeurs intermédiaires. Réduire la largeur d’un intervalle autour d’un saut ne fabrique pas une racine.',
- 'Une table doit trouver à quelle valeur un capteur continu traverse une consigne. Les deux valeurs d’entrée 2 et 6 encadrent un changement de signe ; l’erreur maximale souhaitée pour le milieu est 0,25 en unité d’entrée. Combien de coups de division suffisent sans connaître la loi exacte ?',
- 'Largeur initiale 4. Chaque bisection divise par deux en conservant le changement de signe, sauf si la racine est trouvée avant. Après trois divisions largeur 0,5, donc erreur du milieu ≤0,25. La continuité et la fiabilité des signes sont essentielles.',
+ 'Une fonction continue f est comparée à zéro par un appareil dont chaque indication a une erreur absolue au plus de 0,03. Aux entrées 2 et 6, il affiche −0,10 et +0,12. À l’entrée 4, il affiche +0,01. Quelle existence peut-on garantir, et peut-on réduire l’intervalle grâce à cette troisième indication ?',
+ 'Aux bornes les vraies valeurs sont dans [−0,13;−0,07] et [+0,09;+0,15] : signes certains et racine garantie dans [2;6] par continuité. Au milieu, l’intervalle [−0,02;+0,04] contient les deux signes et zéro. On ne peut pas garantir la conservation d’une racine dans une moitié en se fondant sur ce seul signe affiché. Il faut une meilleure précision ou une autre indication dont le signe soit certain.',
  'Pourquoi une erreur absolue de 0,01 peut-elle être faible dans un problème et forte dans un autre ?',
  'Elle doit être comparée à l’échelle de la quantité : près de zéro une même erreur absolue représente une fraction beaucoup plus grande, si la valeur n’est pas nulle.'
  ],
@@ -363,6 +363,55 @@ registerA1Inquiry({math:{
 }});
 
 registerA1CharterCases({math:{
+ 'fondements-2':[
+  'Albert R. Meyer et Ronitt Rubinfeld · MIT, 6.042J/18.062J, exercice de cours du 12 septembre 2005, p. 1 · anglais. Consulté le 4 décembre 2026.',
+  'Lire une preuve d’irrationalité',
+  'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/da284f811125570135690a010a7f528e_cp2m.pdf#page=1',
+  'Observe où intervient l’hypothèse que la fraction est déjà simplifiée : rendre seulement le numérateur pair ne suffirait pas. Il faut établir le même facteur dans le dénominateur.',
+  'Le cours donne sa propre démonstration ; le PDF de référence est proposé par lien, sans reproduction. La preuve concerne une valeur exacte et non ses approximations.'
+ ],
+ 'math-a1-08':[
+  'Jay Abramson · OpenStax, Precalculus 2e, §1.4 « Composition of Functions », 2021 · anglais. Consulté le 4 décembre 2026.',
+  'Lire le domaine d’une composition',
+  'https://openstax.org/books/precalculus-2e/pages/1-4-composition-of-functions',
+  'En composant deux fonctions, contrôle d’abord l’entrée de la fonction intérieure puis sa sortie, qui sera l’entrée de la seconde. L’ordre intervient jusque dans le domaine, indépendamment de la présentation graphique.',
+  'Exercices et cas dans Academia originaux ; lecture facultative en ligne, proposée sans reproduction.'
+ ],
+ 'math-a1-21':[
+  'Gilbert Strang et Edwin Hermann · OpenStax, Calculus Volume 1, §4.2 « Linear Approximations and Differentials », 2016 · anglais. Consulté le 4 décembre 2026.',
+  'Distinguer tangente et valeur exacte',
+  'https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials',
+  'Au voisinage d’un point de référence, la tangente reproduit la valeur et la pente. Pour une tolérance demandée, ce ne sont pourtant pas ces seules données qui suffisent : il faut comparer l’approximation et la courbe, ou borner l’erreur.',
+  'Exemples originaux étalonnés par calcul exact dans le cours ; la source est proposée par lien, sans reproduction.'
+ ],
+ 'math-a1-24':[
+  'Gilbert Strang et Edwin Hermann · OpenStax, Calculus Volume 2, §4.3 « Separable Equations », 2016 · anglais. Consulté le 4 décembre 2026.',
+  'Deux vérifications pour une solution différentielle',
+  'https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations',
+  'Dans la méthode de séparation, repérer d’abord les éventuelles solutions constantes. La condition initiale sert ensuite à choisir la constante d’intégration : elle ne remplace pas l’équation satisfaite par la dérivée.',
+  'Le modèle exponentiel étudié porte sur un coefficient et un niveau d’équilibre constants. La ressource est proposée par lien sans reproduction.'
+ ],
+ 'math-a1-27':[
+  'OpenStax · Principles of Data Science, §3.4 « Probability Theory », édition publique · anglais. Consulté le 4 décembre 2026.',
+  'Justifier le dénominateur d’une probabilité conditionnelle',
+  'https://openstax.org/books/principles-data-science/pages/3-4-probability-theory',
+  'La formule de Bayes change le sens du conditionnement. Un tableau d’effectifs rend visibles le groupe où l’on compte et les deux types de signal, au lieu de confondre probabilité d’un signal et valeur du signal.',
+  'Les effectifs du cours sont construits pour apprendre. Aucune inférence sur un véritable système de contrôle ; source proposée par lien, sans reproduction.'
+ ],
+ 'math-a1-30':[
+  'Barbara Illowsky et Susan Dean · OpenStax, Introductory Statistics 2e, §1.2 « Data, Sampling, and Variation », 2023 · anglais. Consulté le 4 décembre 2026.',
+  'Biais de couverture et non-réponse',
+  'https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling',
+  'Compare la population cible, les personnes invitées et celles qui répondent réellement. Un plan de tirage peut répondre au premier problème sans résoudre le second.',
+  'Les proportions affichées dans la leçon sont fictives. Pondérer la réponse par quartier ne vérifie pas la ressemblance entre répondants et non-répondants. Source proposée par lien, sans reproduction.'
+ ],
+ 'math-a1-33':[
+  'Gilbert Strang et Edwin Hermann · OpenStax, Calculus Volume 1, §2.4 « Continuity », exemple 2.36, 2016 · anglais. Consulté le 4 décembre 2026.',
+  'Un changement de signe fiable borne une racine',
+  'https://openstax.org/books/calculus-volume-1/pages/2-4-continuity',
+  'Avec une fonction continue sur l’intervalle et des signes opposés aux bornes, le théorème des valeurs intermédiaires garantit au moins un zéro. Les calculs de dichotomie du cours exploitent cette garantie, à chaque étape où les deux signes restent certains.',
+  'L’existence n’est pas l’unicité. L’incertitude de mesure du cas de transfert est fictive, distincte du théorème. Source proposée par lien, sans reproduction.'
+ ],
  'math-a1-07':[
   'Témoin manuscrit numérisé, en arabe · Bodleian Libraries, University of Oxford, MS. Huntington 214. Traité attribué à Muḥammad ibn Mūsā al-Khwārizmī, rédigé au IXe siècle ; la numérisation est celle d’une copie postérieure. Consulté le 4 décembre 2026.',
   'Al-jabr : comparer une résolution géométrique et l’écriture moderne',
