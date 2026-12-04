@@ -474,8 +474,8 @@ registerA1CharterInstaller(()=>{
   const course=key==='histoire'?histoire:antiquite;
   for(const [id,section] of Object.entries(cases)){
    const lesson=course.lessons.find(l=>l.id===id);
-   if(!lesson||lesson.sections.some(([name])=>name===section[0]))throw Error('Exemple historique incompatible : '+key+':'+id);
-   lesson.sections.push(section.slice());
+   if(!lesson||lesson.historyProofReading||lesson.sections.at(-1)?.[0]!=='Synthèse')throw Error('Exemple historique incompatible : '+key+':'+id);
+   lesson.historyProofReading=section.slice();
    lesson.revision=(lesson.revision||1)+1;
   }
  }

@@ -54,4 +54,6 @@ La relecture n’établit pas l’exactitude scientifique ou philologique de cha
 
 **Tests exécutés :** `history-cycle.cjs`, `refonte-smoke.cjs`, vérification des 342 identifiants et `git diff --check` réussis. En Chromium Pixel 7 simulé, `excellence-histoire-enquetes-browser.cjs` confirme les 36 enquêtes, les huit ajouts réellement rendus et la conservation d’une tentative existant après rechargement hors connexion. Le parcours du premier cycle a également été rejoué. Les anciennes questions, notes et reprises ne sont pas remplacées.
 
+**Rectificatif après CI :** le contrôle général du navigateur a repéré que le premier montage plaçait une section numérotée après « Synthèse ». Les huit exemples sont désormais des encadrés non numérotés avant la synthèse. Ils ne créent ni entrée dans le plan ni clé de section, et laissent les indices, textes annotés et liens d’origine en place. Le test ciblé vérifie l’ordre et la correspondance avec le plan, et il fait partie des contrôles GitHub.
+
 **Reprise :** appliquer la même lecture, par enquête et sans modifier la clé des sujets, aux cours de philosophie et de littérature. Vérifier les sources facultatives restantes séparément. Ne pas fusionner.

@@ -25,6 +25,10 @@ const {chromium,devices}=require('playwright');
    const heading=page.getByRole('heading',{name:title,exact:true});
    await heading.waitFor({state:'visible'});
    assert.ok((await heading.evaluate(h=>h.nextElementSibling.textContent)).includes(text.split(' ').slice(0,5).join(' ')),id);
+   assert.equal(await heading.evaluate(h=>h.closest('aside').nextElementSibling.textContent),'Synthèse',id);
+   assert.equal(await heading.evaluate(h=>h.closest('aside').nextElementSibling.id),
+     await page.locator('.lesson-plan a[href^="#lesson-section-"]').last().getAttribute('href').then(anchor=>anchor.slice(1)),id);
+   assert.equal(await page.locator('.lesson-plan').getByText(title,{exact:true}).count(),0,id);
   }
   await page.evaluate(()=>spaceLesson('histoire','qin-administration'));
   await page.evaluate(()=>jumpToStudySection('a1-inquiry-transfer'));
