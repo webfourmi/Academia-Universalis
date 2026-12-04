@@ -439,6 +439,8 @@ function studentDesk() {
   </div></div><section class="card au-desk-links"><h3>Mon espace personnel</h3><div class="au-desk-links-grid"><button type="button" onclick="go(12)">Mes enseignements</button><button type="button" onclick="go(6)">Mon carnet</button><button type="button" onclick="go(13)">Mon suivi et mes révisions</button><button type="button" onclick="go(5)">Bibliothèque</button><button type="button" onclick="go(11)">Campus</button><button type="button" onclick="showSpace(\'Planning\')">Mon planning</button></div></section></div>`;
   const session=v.querySelector('#desk-session');
   if(session)session.onclick=()=>showStudySession(session.dataset.sessionKey,Number(session.dataset.sessionMinutes));
+  const physicsDue=physicsPracticeList({dueOnly:true});
+  if(physicsDue){v.querySelector('.au-desk-heading').insertAdjacentHTML('afterend',physicsDue);bindPhysicsPracticeList(v);}
   v.append(memoryPanel(),bookmarkPanel(),glossaryPanel());
   v.querySelectorAll('[data-desk-review]').forEach(button=>button.onclick=()=>{const item=due[Number(button.dataset.deskReview)];showQuickReview(item.course,item.index);});
   v.querySelector('#desk-hours').onchange=event=>{S.hours=Number(event.target.value);save();studentDesk();};

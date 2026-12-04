@@ -36,6 +36,11 @@ const {chromium,devices}=require('playwright');
    await open();
   }
   assert.equal(new Set(titles).size,36);
+  for(const id of ['moments','induction-rotation','champs-et-courant']){
+    await page.evaluate(id=>spaceLesson('physique',id),id);
+    assert.equal(await page.getByText('Plan du cours',{exact:true}).count(),1,id);
+    assert.equal(await page.getByText('Plan des anciens passages',{exact:true}).count(),1,id);
+  }
   await page.evaluate(()=>spaceLesson('physique','puissance'));
   assert.ok(await page.locator('[data-physics-explained]').getByText(/Monter le même escalier/).isVisible());
   await page.locator('#history-back').click();
@@ -48,8 +53,10 @@ const {chromium,devices}=require('playwright');
   const explained=page.locator('[data-physics-explained]');
   await page.getByRole('navigation',{name:'Plan du cours de physique'}).getByRole('link',{name:/action et réaction/}).click();
   assert.match(await page.evaluate(()=>document.activeElement.textContent),/action et réaction/i);
+  await explained.locator('#physics-check textarea').fill('La force nette et donc l’accélération sont nulles.');
+  await explained.getByRole('button',{name:'Enregistrer ma reformulation'}).click();
   await explained.getByText('Voir le raisonnement',{exact:true}).click();
-  assert.match(await explained.locator('[data-physics-check] p').innerText(),/accélération nulle/);
+  assert.match(await explained.locator('[data-physics-check] p').first().innerText(),/accélération nulle/);
   const old=page.locator('#lesson-section-0 + p + details.passage-tools');
   await page.evaluate(()=>jumpToStudySection('lesson-section-0'));
   await old.locator(':scope > summary').click();
@@ -97,7 +104,7 @@ const {chromium,devices}=require('playwright');
   assert.match(copy,/Pourquoi le livre ne traverse pas la table/);
   assert.match(copy,/Vérifier que j’ai compris/);
   await page.getByText('Voir le raisonnement',{exact:true}).click();
-  assert.match(await page.locator('[data-physics-check] p').innerText(),/accélération nulle/);
+  assert.match(await page.locator('[data-physics-check] p').first().innerText(),/accélération nulle/);
   await page.locator('#history-back').click();
   await page.getByRole('button',{name:'Ouvrir l’épreuve finale de physique'}).tap();
   assert.equal(await page.locator('#project-'+exam+' + div').innerText(),'Bilan d’énergie et contrôle virtuel.');
