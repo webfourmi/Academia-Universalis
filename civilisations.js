@@ -346,7 +346,7 @@ const historyLessonPlans = {
   auguste: [[0, 'La transformation des institutions'], [2, 'La continuité dans les discours']],
 };
 
-function renderLessonPlan(lesson, cite) {
+function renderLessonPlan(lesson, cite, courseKey) {
   const starts = lesson.plan || historyLessonPlans[lesson.id] || [[0, 'Cours']];
   const parts = starts.map(([start, title], part) => ({
     title,
@@ -367,7 +367,7 @@ function renderLessonPlan(lesson, cite) {
 
   const body = parts.map(({title, sections}, part) => `<section aria-labelledby="lesson-part-${part}">
     <h3 id="lesson-part-${part}" tabindex="-1">${part + 1}. ${e(title)}</h3>
-    ${sections.map(({heading, paragraph, index}) => `<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
+    ${sections.map(({heading, paragraph, index}) => `<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
     <p><a href="#lesson-plan" data-plan-link>Retour au plan du cours</a></p>
   </section>`).join('');
 
@@ -812,14 +812,14 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const hasAnnualInquiry=Boolean(a1InquiryFor(key,lesson.id));
   const charterDocument=a1CharterDocument(key,lesson.id);
-  const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || hasAnnualInquiry || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
+  const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || hasAnnualInquiry || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite, key) : null;
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
   const reading=`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening')}${overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
-      ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
+      ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
       ${engineeringCode}
       ${glossaryMarkup}

@@ -57,6 +57,27 @@ const {chromium,devices}=require('playwright');
    assert.equal(await recall.locator('textarea').count(),0,key);
    assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),0,key);
   }
+  const examples=await page.evaluate(()=>Object.entries(a1TextualExamples).flatMap(([course,lessons])=>
+   Object.entries(lessons).map(([id,rows])=>({course,id,sections:rows.map(([section])=>section)}))));
+  assert.equal(examples.length,14);
+  assert.equal(examples.reduce((sum,row)=>sum+row.sections.length,0),16);
+  for(const {course,id,sections} of examples){
+   await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
+   const cards=page.locator('#lesson-reading .a1-textual-example');
+   assert.equal(await cards.count(),sections.length,id);
+   for(const [i,section] of sections.entries()){
+    const card=cards.nth(i);
+    assert.equal(await card.evaluate(node=>{
+     let heading=node.previousElementSibling;
+     while(heading&&!heading.id.startsWith('lesson-section-'))heading=heading.previousElementSibling;
+     return heading?.textContent;
+    }),section,id);
+    assert.match(await card.textContent(),/Passage.*Ce qu’il aide à comprendre/s,id);
+    const link=card.getByRole('link');
+    assert.match(await link.getAttribute('href'),/^https:/,id);
+    assert.equal(await link.getAttribute('target'),'_blank',id);
+   }
+  }
   const cases=await page.evaluate(()=>[...a1CharterCases.keys()]);
   assert.ok(cases.length>=10,'documents commentés attendus');
   for(const key of cases){
@@ -125,6 +146,10 @@ const {chromium,devices}=require('playwright');
   await page.waitForFunction(()=>S.a1Inquiry?.['math:fondements-1']?.recall?.attempt);
   assert.match(await page.evaluate(()=>S.a1Inquiry['math:fondements-1'].recall.attempt),/hypothèses/);
 
+  await page.evaluate(()=>spaceLesson('litterature','odyssee'));
+  assert.match(await page.locator('#lesson-reading .a1-textual-example').textContent(),/Mon nom est Personne/);
+  await page.evaluate(()=>spaceLesson('philosophie','doute-argumentation'));
+  assert.match(await page.locator('#lesson-reading .a1-textual-example').textContent(),/Méditations métaphysiques/);
   await page.evaluate(()=>{spaceLesson('informatique','sql-integrite');jumpToStudySection('a1-charter-document');});
   await page.locator('#a1-charter-document').getByRole('heading',{name:'Document de référence commenté'}).waitFor();
   assert.match(await page.locator('#a1-charter-document').textContent(),/SQLite/);
