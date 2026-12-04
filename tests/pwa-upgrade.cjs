@@ -177,7 +177,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:forces:0'].note),'Ancien repère sur les forces');
       assert.equal(await page.evaluate(()=>S.bookmarks[0].section),0);
     }
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0631']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0632']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -312,7 +312,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.63.1, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.63.2, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));
