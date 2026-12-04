@@ -21,7 +21,7 @@ function installPhysicsInquiry(){
 function physicsInquiryFeedback(item,lesson){
  return `<div class="au-inquiry-result" tabindex="-1">
    <h4>Mettre la prédiction à l’épreuve</h4><p>${e(item.test)}</p>
-   <h4>Ce que montre le cas</h4><p>${e(item.result)}</p>
+   <h4>Ce que montre le cas</h4>${item.result.split('\n').map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
    <h4>Pourquoi ?</h4><p>${e(item.explanation)}</p>
    <p><strong>Piège à éviter :</strong> ${e(item.trap)}</p>
    ${lesson.id==='mesures'?`<details class="card"><summary>Aller plus loin : de la dispersion à l’incertitude de la moyenne</summary>
