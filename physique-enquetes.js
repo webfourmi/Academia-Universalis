@@ -14,14 +14,14 @@ function installPhysicsInquiry(){
    'Le flux par spire augmente, puis revient à sa valeur initiale. Que peut-on affirmer sur l’intervalle complet ?',
    ['La tension est nulle à chaque instant.','La moyenne des valeurs absolues est nécessairement nulle.','La tension moyenne signée est nulle, mais des tensions non nulles peuvent apparaître.'],
    2,'La variation totale de flux vaut zéro. Une variation pendant l’intervalle peut néanmoins produire une tension ; les deux signes peuvent se compenser dans la moyenne signée.'];
- for(const lesson of physique)if(physicsInquiryItem(lesson.id))lesson.revision=(lesson.revision??1)+(lesson.id==='mesures'?2:1);
+ for(const lesson of physique)if(physicsInquiryItem(lesson.id))lesson.revision=(lesson.revision??1)+(lesson.id==='mesures'?3:1);
  installPhysicsCharterReading();
  if(typeof registerA1CharterCases==='function')registerA1CharterCases({physique:physicsCharterCases});
 }
 function physicsInquiryFeedback(item,lesson){
  return `<div class="au-inquiry-result" tabindex="-1">
    <h4>Mettre la prédiction à l’épreuve</h4><p>${e(item.test)}</p>
-   <h4>Ce que montre le cas</h4><p>${e(item.result)}</p>
+   <h4>Ce que montre le cas</h4>${item.result.split('\n').map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
    <h4>Pourquoi ?</h4><p>${e(item.explanation)}</p>
    <p><strong>Piège à éviter :</strong> ${e(item.trap)}</p>
    ${lesson.id==='mesures'?`<details class="card"><summary>Aller plus loin : de la dispersion à l’incertitude de la moyenne</summary>
@@ -38,7 +38,8 @@ function physicsInquirySetup(item){
  return `<p><strong>Données du problème.</strong> ${e(item.setup)}</p>${item.readings?.length?`<table class="physics-inquiry-readings">
   <caption>Les trois lectures de chaque appareil (en cm)</caption>
   <thead><tr><th scope="col">Appareil</th><th scope="col">Lecture 1</th><th scope="col">Lecture 2</th><th scope="col">Lecture 3</th></tr></thead>
-  <tbody>${item.readings.map(([label,...row])=>`<tr><th scope="row">${e(label)}</th>${row.map(value=>`<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}`;
+  <tbody>${item.readings.map(([label,...row])=>`<tr><th scope="row">${e(label)}</th>${row.map(value=>`<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+  ${item.prompts?.length?`<ol data-inquiry-prompts>${item.prompts.map(prompt=>`<li>${e(prompt)}</li>`).join('')}</ol>`:''}`;
 }
 function physicsInquiryOpening(lesson){
  const item=physicsInquiryItem(lesson.id);if(!item)return '';
@@ -49,7 +50,7 @@ function physicsInquiryOpening(lesson){
    <p>${e(item.prediction)}</p>
    <details><summary>Un prérequis, si tu en as besoin</summary><p>${e(item.prerequisite)}</p></details>
    <form>
-     <label for="physics-inquiry-draft">Ma prédiction et sa raison</label>
+     <label for="physics-inquiry-draft">${item.prompts?'Mes réponses 1 et 2, avec mes raisons':'Ma prédiction et sa raison'}</label>
      <textarea id="physics-inquiry-draft" rows="4" maxlength="6000" required>${e(saved.draft||'')}</textarea>
      <button type="submit">Mettre ma prédiction à l’épreuve</button>
      <p role="status">${saved.attempt?'Prédiction enregistrée.':''}</p>

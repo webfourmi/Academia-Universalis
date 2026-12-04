@@ -298,7 +298,7 @@ function physicsPracticeData(lesson,stage){
   return physicsMixedPractice[lesson.id];
 }
 function physicsPracticeCorrection(answer,section,label,notion){
-  return `<details data-physics-check><summary>${label}</summary><p>${e(answer)}</p>
+  return `<details data-physics-check><summary>${label}</summary>${answer.split('\n').map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
     <p><strong>Notion travaillée :</strong> ${e(notion)}</p>
     <p><a href="#lesson-section-${section}" data-physics-remediation>Relire le passage du cours</a></p></details>`;
 }
