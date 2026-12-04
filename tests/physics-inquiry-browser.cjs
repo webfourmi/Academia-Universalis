@@ -56,6 +56,13 @@ const {chromium,devices}=require('playwright');
   assert.ok(await feedback.getByText(/15,3 − 15,0 = \+0,3 cm/).isVisible());
   assert.ok(await feedback.getByText(/mesurer dix fois ne fera pas disparaître ces 3 mm/).isVisible());
   assert.match(await page.locator('#lesson-reading').textContent(),/la dispersion est la largeur du groupe de lectures/);
+  const thirdRule=page.locator('#physics-check');
+  assert.match(await thirdRule.textContent(),/La pièce de référence mesure 15,0 cm/);
+  assert.match(await thirdRule.textContent(),/14,8 cm ; 14,8 cm ; 14,8 cm/);
+  assert.match(await thirdRule.textContent(),/identiques ou différentes/);
+  assert.match(await thirdRule.textContent(),/trop grande ou trop petite/);
+  assert.equal(await thirdRule.getByText(/2 mm.*trop peu/).count(),0);
+
   assert.equal(await page.evaluate(()=>Boolean(S.physicsStudy.mesures.start)),false);
   assert.equal(await page.evaluate(()=>validPhysicsStudy(S.physicsStudy)),true);
   assert.match(await feedback.getByRole('link',{name:/Vérifier la référence/}).getAttribute('href'),/^https:\/\//);
