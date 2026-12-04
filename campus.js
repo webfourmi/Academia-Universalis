@@ -174,6 +174,9 @@ function courseCampusActivities(course, name) {
     }
     if(name==='Laboratoire'&&course.key==='methode'&&methodologyCycleLabs[lesson.id]) add(lesson.title,'lesson-method-lab');
     if(name==='Laboratoire'&&course.key==='chinois'&&mandarinCycleLabs[lesson.id]) add(lesson.title,'lesson-mandarin-lab');
+    if(name==='Laboratoire'&&course.key==='informatique'&&lesson.lab&&Object.hasOwn(engineeringLabs,lesson.lab)){
+      add('Atelier informatique · '+engineeringLabs[lesson.lab].title,'engineering-lab-'+lesson.lab);
+    }
     if(name==='Laboratoire'&&course.key==='logique'&&(lesson.id==='validite'||lesson.logicLab)) add(lesson.logicLab?'Laboratoire · '+lesson.title:'Tester un contre-modèle','lesson-logic-lab');
     if(name==='Laboratoire'&&course.key==='physique'&&(physicsLabSpecs[lesson.id]||lesson.physicsAnnualLab)) {
       add('Laboratoire virtuel · '+lesson.title,'lesson-physics-lab');

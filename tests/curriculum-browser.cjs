@@ -19,7 +19,7 @@ async function verifyEngineering(page) {
       &&lesson.glossary?.length&&lesson.assessmentGuide)
     .map(lesson=>[course.key,lesson.id])
   ));
-  assert.equal(lessonRefs.length,55);
+  assert.equal(lessonRefs.length,67);
   for(const [course,lesson] of lessonRefs){
     await page.evaluate(([course,lesson])=>spaceLesson(course,lesson),[course,lesson]);
     assert.equal(await page.getByText('Plan du cours',{exact:true}).count(),1);
@@ -41,7 +41,7 @@ async function verifyEngineering(page) {
   await spaceSearch.fill('');
   await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
   const labIds=await page.locator('[data-engineering-lab]').evaluateAll(buttons=>buttons.map(button=>button.dataset.engineeringLab));
-  assert.equal(labIds.length,40);
+  assert.equal(labIds.length,45);
   for(const id of labIds){
     await page.locator(`[data-engineering-lab="${id}"]`).click();
     const lab=page.locator('#engineering-lab-'+id);

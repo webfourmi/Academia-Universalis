@@ -1,5 +1,12 @@
 const writtenProjects = [
   {
+    id:'informatique-annuel-examen',
+    title:'Informatique · Épreuve annuelle (120 min)',
+    question:'A (25 min) : dans la liste triée 0, 258, 258, 4000, trace une recherche de 258 puis de 300. Explique l’invariant, la terminaison et le coût. <br><br>B (35 min) : un journal synthétique contient les événements M(1,1,2,4), O, M(1,0,0,1), M(1,0,10,10), M(1,16,0,17), F, M(1,1,2,4). O ouvre, F ferme et M transporte une trame (version 1, distance en mm, poids fort puis faible, contrôle modulo 256). Au repos les mesures sont ignorées sans décodage. En activité sont admises les distances de 0 à 4000. Dresse le tableau états, valeurs, rejets et ignorés. <br><br>C (25 min) : définis des tables pour les deux capteurs A et B ; seule une mesure issue de B serait associée à B, et toutes les trames de ce lot sont issues de A. Écris une requête paramétrée ramenant effectif et moyenne pour chaque capteur interrogé. <br><br>D (35 min) : donne quatre tests indépendants, dont un autour de l’enroulement d’une horloge 32 bits, et le mode de reproduction. La copie peut contenir du pseudocode précis. Aucun matériel requis.',
+    rubric:['Recherche et justification · 4 points','Automate, décodage et comptage traçable · 7 points','Schéma et agrégation SQL · 4 points','Tests reproductibles, limites et horloge · 5 points'],
+    correction:'A : 258 donne l’indice 1 (présent), 300 donne l’indice 3 (absent). Pour 258 les milieux 2,1,0 réduisent la droite à 2 puis 1 et portent la gauche à 1. Pour 300 les milieux 2 puis 3 portent la gauche à 3 et ramènent la droite à 3. L’intervalle est semi-ouvert, décroît strictement et exige au pire O(log n) comparaisons si l’accès par indice est constant. <br><br>B : événements 1 et 7 ignorés, 2 et 6 changent l’état ; 3 donne 0 mm ; 4 a une somme attendue 11 et est rejeté ; 5 passe le contrôle mais code 4096 mm, hors plage. Cinq lectures = 2 ignorées + 2 rejets + 1 acceptée. <br><br>C : capteur(id primaire), mesure(id primaire, capteur_id référencé, mm entier borné). Avec WHERE capteur_id = ?, COUNT(*) et AVG(mm) donnent A : 1 et 0 mm, B : 0 et NULL ; ne pas convertir NULL en zéro. <br><br>D : tester une trame tronquée, le zéro valide, une lecture valide après fermeture et une échéance autour du retour à zéro. De 0xFFFFFFF0 à 0x00000014, 36 tops se sont écoulés si moins d’un tour : dû pour période 36, pas pour 37. Conserver fixture et commande ou trace, et ne pas en déduire une garantie matérielle. Revoir la décision de filtrage si le compte ne se réconcilie pas.'
+  },
+  {
     id:'informatique-python-examen',
     title:'Informatique · Dossier pratique Python (90 min)',
     question:'Un journal synthétique contient l’en-tête capteur,distance_mm puis les cinq enregistrements A,4000 ; A,0 ; B, ; C,nan ; C,4001. Rédige le contrat, écris un programme qui lit les enregistrements et renvoie la liste des mesures en mètres ainsi que les rejets numérotés. Explique comment tester automatiquement 4000 mm, zéro, absence et NaN. Compare une recherche ponctuelle dans le journal et cent recherches récurrentes par capteur. Le navigateur conserve ta copie mais n’exécute pas ton code : utilise Python 3 local si disponible ou trace les exemples à la main.',
@@ -163,9 +170,9 @@ function showWrittenProjects() {
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
       <details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
+      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
     installSavedAnswer(input,'synthese:'+input.dataset.project);
@@ -194,14 +201,14 @@ function openLogicCycleExam(cycle){
   jumpToStudySection('project-logique-cycle'+cycle+'-examen');
 }
 
-function openInfoExam(){
+function openInfoExam(annual=false){
   showWrittenProjects();
-  jumpToStudySection('project-informatique-python-examen');
+  jumpToStudySection('project-informatique-'+(annual?'annuel':'python')+'-examen');
 }
 
 function noteTitle(key) {
-  const info=/^synthese:informatique-python-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
-  if(info)return 'Informatique · Dossier pratique Python'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[info[1]]||'');
+  const info=/^synthese:informatique-(python|annuel)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
+  if(info)return 'Informatique · '+(info[1]==='annuel'?'Épreuve annuelle':'Dossier pratique Python')+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[info[2]]||'');
   const logicTwo=/^synthese:logique-cycle2-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
   if(logicTwo)return 'Logique · Évaluation du cycle II'+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[logicTwo[1]]||'');
   const phys=/^synthese:physique-(cycle[2-6]|annee1)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
@@ -249,7 +256,7 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2|informatique-python)-examen-note-(initiale|revisee)$/.test(key);
+ const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2|informatique-(?:python|annuel))-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();

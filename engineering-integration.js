@@ -30,7 +30,8 @@ function installEngineeringCurriculum() {
   const yearOneCourses=[appliedMathCourse,physics,logic,studyMethods,...engineeringDisciplines];
   for (const {key,lessons} of yearOneCourses) lessons.push(...(engineeringYearOneLessons[key]||[]));
   const informatique=engineeringDisciplines.find(course=>course.key==='informatique');
-  informatique.lessons.push(...infoLessons);
+  informatique.lessons.push(...infoLessons,...infoAnnualLessons);
+  completeInfoCourseStructure(informatique.lessons);
   const journal=informatique.lessons.find(lesson=>lesson.id==='python-journal');
   journal.sources.push(engineeringSources.infoSorting);
   journal.revision=(journal.revision??1)+1;

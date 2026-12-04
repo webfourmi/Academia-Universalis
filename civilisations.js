@@ -64,12 +64,13 @@ function showCourse(course) {
   const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
   const lessonRow=(lesson,index)=>`<li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`;
   const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?lessonRow(lesson,index):'').join('')}</ol>`;
-  const infoModules=()=>`
-    <section aria-labelledby="info-python"><h3 id="info-python">Semestre I · Programmer, analyser, tester</h3>
-      <ol class="lesson-list">${infoPythonIds.map(id=>{const i=lessons.findIndex(lesson=>lesson.id===id);return lessonRow(lessons[i],i);}).join('')}</ol>
-      <p><button class="title-action" type="button" onclick="openInfoExam()">Dossier pratique d’informatique · sur 20</button></p></section>
-    <section aria-labelledby="info-embarque"><h3 id="info-embarque">Semestre II · Introduction à l’embarqué</h3>
-      ${lessonRows(l=>infoEmbeddedIds.includes(l.id))}</section>`;
+  const infoModules=()=>infoAnnualBlocks.map(([label,heading,ids],block)=>`
+    <section aria-labelledby="info-${label}"><h3 id="info-${label}">${e(heading)}</h3>
+      <ol class="lesson-list" start="${1+infoAnnualBlocks.slice(0,block).reduce((sum,entry)=>sum+entry[2].length,0)}">${ids.map(id=>{const i=lessons.findIndex(lesson=>lesson.id===id);return lessonRow(lessons[i],i);}).join('')}</ol>
+      ${block===1?'<p><button class="title-action" type="button" onclick="openInfoExam()">Dossier pratique d’informatique · sur 20</button></p>':''}</section>`).join('')+`
+    <section class="card" aria-labelledby="info-annual-heading"><h3 id="info-annual-heading">Évaluation de fin d’année</h3>
+      <p><button class="title-action" type="button" onclick="openInfoExam(true)">Épreuve annuelle d’informatique · sur 20</button></p>
+      <p><a href="docs/programme-informatique-annee1.html" target="_blank" rel="noopener">Programme et objectifs des deux semestres</a></p></section>`;
   const logicModules=()=>`
     <section aria-labelledby="logic-cycle-1"><h3 id="logic-cycle-1">Cycle I · Évaluer les raisons</h3>${lessonRows(l=>logicCycleOneIds.includes(l.id))}
       <p><button class="title-action" type="button" onclick="openLogicCycleExam(1)">Évaluation du cycle I · Évaluer les raisons</button></p></section>
