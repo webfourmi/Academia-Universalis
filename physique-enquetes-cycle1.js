@@ -11,10 +11,11 @@ const physicsInquiryCycle1={
   source:['OpenStax (Rice University) · University Physics 1, §15.4 « Pendulums »','https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums']
  },
  mesures:{
-  question:'Deux appareils mesurent la même pièce : lequel est le plus régulier, et lequel se rapproche le plus de la référence ?',
+  question:'Comparer les mesures des appareils A et B',
   setup:'La pièce fait 15,0 cm d’après une mesure de référence indépendante. On mesure cette même pièce trois fois avec chaque appareil. Les données ci-dessous sont simulées, toutes en centimètres.',
   readings:[['Appareil A','15,3','15,3','15,3'],['Appareil B','14,9','15,0','15,1']],
-  prediction:'Regarde d’abord si les trois chiffres de chaque appareil se ressemblent. Puis compare-les à 15,0 cm. Donne un appareil pour chaque question et explique ton choix en une phrase. Pas besoin de connaître le mot « biais » pour répondre.',
+  prompts:['Quel appareil donne les lectures les plus régulières ? Réponds A ou B.','Pour quel appareil la moyenne des trois lectures est-elle la plus proche de 15,0 cm ? Réponds A ou B.'],
+  prediction:'Écris tes deux réponses dans la même case, en les numérotant 1 et 2. Explique chaque choix en une phrase. Tu peux choisir le même appareil deux fois.',
   test:'Fais deux comparaisons. 1. Pour chaque appareil, soustrais la plus petite lecture de la plus grande : tu obtiens l’étendue. 2. Additionne ses trois lectures et divise par trois. Soustrais ensuite la référence (15,0 cm) à cette moyenne.',
   result:'Appareil A : les lectures ne bougent pas (étendue 0,0 cm). Leur moyenne est 15,3 cm, soit 15,3 − 15,0 = +0,3 cm. Appareil B : les lectures bougent (étendue 15,1 − 14,9 = 0,2 cm). Leur moyenne est 15,0 cm, donc l’écart moyen est nul dans cet exemple.',
   explanation:'Un biais, c’est un décalage qu’on estime par rapport à une valeur connue. Imagine une règle qui ajoute toujours 3 mm : mesurer dix fois ne fera pas disparaître ces 3 mm. C’est le cas de A dans l’exemple : son biais vaut +0,3 cm ici, le signe + veut dire qu’il indique trop. La dispersion, elle, dit seulement si les lectures se tiennent ou s’éparpillent. A est donc plus régulier, et B plus proche de la référence en moyenne sur ces trois mesures. Une mesure isolée ne suffit pas à séparer les deux effets. Trois lectures ne prouvent pas non plus que B est sans biais à toutes les longueurs.',

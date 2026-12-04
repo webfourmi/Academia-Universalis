@@ -36,6 +36,11 @@ const {chromium,devices}=require('playwright');
   const readings=panel.getByRole('table',{name:'Les trois lectures de chaque appareil (en cm)'});
   assert.deepEqual(await readings.getByRole('row').nth(1).getByRole('cell').allTextContents(),['15,3','15,3','15,3']);
   assert.deepEqual(await readings.getByRole('row').nth(2).getByRole('cell').allTextContents(),['14,9','15,0','15,1']);
+  assert.deepEqual(await panel.locator('[data-inquiry-prompts] > li').allTextContents(),[
+    'Quel appareil donne les lectures les plus régulières ? Réponds A ou B.',
+    'Pour quel appareil la moyenne des trois lectures est-elle la plus proche de 15,0 cm ? Réponds A ou B.'
+  ]);
+  assert.equal(await panel.getByLabel('Mes réponses 1 et 2, avec mes raisons').count(),1);
   assert.equal(await panel.getByText(/son biais vaut/).count(),0);
   await response.fill('  ');
   await reveal.click();
@@ -83,6 +88,8 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Avant la théorie/);
   assert.match(dump.copy,/Données du problème.*La pièce fait 15,0 cm/);
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
+  assert.match(dump.copy,/plus régulières/);
+  assert.match(dump.copy,/plus proche de 15,0 cm/);
   assert.deepEqual(errors,[]);
   console.log('Physique : 40 ouvertures, six cycles, prédiction d’abord, laboratoire de mesures cohérent, données préservées hors connexion.');
  }finally{await browser.close();}
