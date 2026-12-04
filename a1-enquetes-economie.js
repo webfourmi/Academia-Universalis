@@ -1,0 +1,203 @@
+/* Enquêtes d’économie A1 : calculs pédagogiques, aucune recommandation financière. */
+registerA1Inquiry({economie:{
+ 'arbitrages':[
+  'Une bibliothécaire bénévole doit choisir une activité pour la prochaine heure. Comparer les recettes affichées suffit-il ?',
+  'Classe les options selon le critère annoncé et indique à quoi elle renonce en choisissant.',
+  'Cas fictif : atelier pouvant rapporter 24 € mais nécessitant 8 € de matériel, permanence 19 € sans frais, réalisation d’affiches 14 € sans frais. Une seule activité possible ; même durée et pas d’autre critère dans cet exemple.',
+  'Les gains nets sont 16, 19 et 14 €. Au seul critère monétaire, la permanence l’emporte et sa meilleure alternative abandonnée est l’atelier à 16 €. Additionner les deux options abandonnées ne mesure pas ce coût d’opportunité, puisqu’elles ne peuvent être faites ensemble. Si la date ou l’effet éducatif diffèrent, le classement n’est pas garanti.',
+  'Une association possède déjà une salle pour une soirée. Un club propose un atelier bénévole, un autre une répétition payante. Quelle information permet d’évaluer ce que coûte l’atelier à l’association, même sans décaissement ?',
+  'Identifier le meilleur usage réellement accessible à la même date et ce qu’il apporterait net des dépenses évitées ; tenir compte des objectifs associatifs et d’éventuelles contraintes de réservation. Une dépense passée pour la salle n’est pas, seule, le coût de la décision actuelle.',
+  'Pourquoi le coût d’opportunité peut-il augmenter alors que le prix de l’option choisie ne change pas ?',
+  'Parce que la meilleure possibilité abandonnée peut prendre de la valeur. Le coût d’opportunité compare des alternatives faisables, pas le seul paiement.'
+ ],
+ 'consommateur-budget':[
+  'Une baisse du prix d’une entrée au cinéma rend-elle tous les achats plus accessibles de la même façon ?',
+  'Écris les limites de budget dans les deux cas, puis prédis ce qui change aux extrêmes et dans un panier mixte.',
+  'Cas fictif : budget de 40 €, bandes dessinées à 10 €, entrées à 8 € puis 5 €. Paniers entiers et un seul budget, sans frais annexes.',
+  'Les contraintes sont 10B + 8C ≤ 40 puis 10B + 5C ≤ 40. Le maximum de bandes dessinées reste 4 ; celui d’entrées passe de 5 à 8. Deux bandes dessinées et trois entrées coûtent 44 € puis 35 €. La frontière pivote autour de l’extrême des bandes dessinées ; le prix relatif change, mais sans préférence observée on ne peut pas prévoir le panier choisi.',
+  'Un service culturel offre un bon utilisable uniquement pour les ateliers, non cessible. Comment sa contrainte diffère-t-elle d’une hausse en euros du budget général ?',
+  'Le bon augmente les ateliers accessibles sans libérer automatiquement la même somme pour les autres biens : s’il n’est pas intégralement utilisé, le reliquat est perdu. Écrire séparément le coût des ateliers couvert par le bon et celui payé avec le budget ; comparer avec une hausse pleinement fongible.',
+  'Qu’est-ce qui peut déplacer les deux extrêmes d’une frontière sans modifier la pente ?',
+  'Une variation de revenu à prix inchangés déplace les intercepts. La pente dépend du rapport des prix et ne change pas dans ce cas.'
+ ],
+ 'equilibre':[
+  'Après l’arrivée d’habitants, un marché vend plus et à un prix plus élevé. Est-ce forcément un déplacement sur la courbe de demande inchangée ?',
+  'Prédis quels comportements sont maintenus et lequel peut changer à chaque prix.',
+  'Modèle fictif : offre Qs = 2P ; demande initiale Qd = 24 − P, puis Qd = 30 − P. P en euros, quantités par jour.',
+  'Égaliser offre et demande donne 3P = 24 puis 3P = 30 : prix 8 puis 10 €, quantités 16 puis 20. La demande change à chaque prix ; du côté de l’offre, c’est un mouvement le long de la courbe inchangée. Un prix et une quantité observés ne suffisent pas à identifier le mécanisme sans les hypothèses du modèle.',
+  'Du gel abîme une récolte ; le prix augmente et les ventes baissent. Dessine deux courbes plausibles et explique pourquoi une variation sur la seule courbe d’offre initiale ne décrit pas le choc.',
+  'Moins de produit disponible à prix donné déplace l’offre vers le bas en quantité, ou vers le haut en prix à quantité donnée. Si la demande reste stable, l’équilibre se déplace le long de cette demande vers prix plus haut et quantité plus basse. D’autres chocs simultanés rendraient ce diagnostic empirique moins sûr.',
+  'Pourquoi ne doit-on pas déduire une courbe entière de demande d’un unique couple prix–quantité observé ?',
+  'Il s’agit d’un résultat d’intersection, pas de la quantité demandée pour plusieurs prix toutes choses égales. Plusieurs courbes distinctes passent par le même point.'
+ ],
+ 'elasticite':[
+  'Une augmentation du prix et une diminution des entrées font-elles toujours monter la recette de la billetterie ?',
+  'Prédis le sens de variation de la recette et précise quels pourcentages tu comparerais sans privilégier une des deux dates.',
+  'Données fictives, comparaison d’un même service sous hypothèses constantes : 6 €/entrée pour 120 entrées, puis 9 € pour 80 entrées. Aucun autre paiement.',
+  'La recette vaut 6×120 = 720 €, puis 9×80 = 720 €. Entre ces points, la méthode du point milieu donne pour Q −40/100 = −40 % et pour P +3/7,5 = +40 % ; l’élasticité vaut −1. Cela décrit cet intervalle, pas l’ensemble de la demande. Un changement simultané d’horaires ou de clientèle empêcherait d’attribuer l’écart au seul prix.',
+  'Après une hausse de tarif, le cinéma ouvre aussi deux nouvelles séances et vend plus de places. Peut-on déduire de ces observations une demande qui augmente avec le prix ?',
+  'Non. La disponibilité et le prix varient ensemble ; l’observation n’isole pas la quantité demandée à prix différent dans des conditions comparables. Établir des séances analogues, mêmes heures et capacité, puis mesurer aussi places invendues ou ventes plafonnées avant d’estimer une élasticité.',
+  'L’élasticité a-t-elle la même unité que la pente d’une demande exprimée en places par euro ?',
+  'Non. L’élasticité rapporte des variations relatives et n’a pas d’unité ; la pente Q/P a l’unité des quantités par monnaie dans cette représentation.'
+ ],
+ 'firme-couts':[
+  'Une cuisine collective fabrique des lots. Un lot supplémentaire coûte-t-il le coût moyen des précédents ?',
+  'Précise quel montant dépend de la prochaine décision et ce qu’il faudrait comparer pour décider si un lot additionnel est intéressant.',
+  'Données fictives : coûts totaux à 0, 1, 2 et 3 lots : 60 €, 83 €, 102 € et 136 €. À trois lots, le troisième rapporte 28 € ; le coût à zéro est engagé sur ce créneau.',
+  'Le coût moyen de deux lots est 102/2 = 51 €/lot. Passer de deux à trois ajoute seulement 136−102 = 34 €, plus que les 28 € reçus : ce passage dégrade le résultat de 6 €. Cela ne tranche ni les autres quantités ni l’horizon où les dépenses auparavant fixes deviennent évitables.',
+  'Une fabrique peut accepter une commande tardive si elle ouvre une deuxième ligne, avec un coût de mise en route. Quel calcul répond au bon choix ?',
+  'Comparer les coûts et recettes totaux avec et sans la commande, en incluant la mise en route évitable, le temps et d’éventuelles commandes déplacées. Le coût moyen du mois précédent ne mesure pas le saut ni le coût d’opportunité de cette décision.',
+  'Dans un même horizon, pourquoi ajouter un loyer forfaitaire à toutes les quantités change-t-il les moyennes mais pas le coût du passage de q à q+1 ?',
+  'La même somme est présente dans les deux coûts totaux et s’annule à la soustraction ; elle reste dans chaque coût moyen et se répartit sur un nombre d’unités différent.'
+ ],
+ 'concurrence-economie':[
+  'Deux vendeurs considèrent une unité de plus. L’un peut vendre au prix courant ; l’autre doit baisser son prix sur toutes les unités. Ont-ils le même calcul à faire ?',
+  'Prédis comment comparer le gain de l’unité supplémentaire dans chacun des deux modèles.',
+  'Cas fictif : premier vendeur, prix pris comme donné 27 €. Second vendeur, 39 € pour une unité ou 27 € chacune pour deux. Dans les deux cas, coût additionnel pour la deuxième unité : 20 €.',
+  'Pour le premier, la recette additionnelle vaut 27 €, supérieure au coût de 20 €, à prix inchangé. Pour le second, elle vaut 2×27−39 = 15 € : la baisse sur la première unité compte, donc le deuxième vendeur ne choisit pas ce passage dans ce modèle. Cela suppose un prix uniforme et n’établit ni position de marché réelle ni optimum parmi toutes les quantités possibles.',
+  'Un atelier conserve le prix des réservations déjà payées tout en proposant une réduction sur les places encore libres. L’argument de baisse sur toutes les places vaut-il tel quel ?',
+  'Non si les premières ventes sont réellement fixées sans remboursement : le prix promotionnel affecte directement les places restantes. Examiner possibilités de report ou remboursement, coûts additionnels et effets sur la demande ; il s’agit d’autres conditions de prix.',
+  'Une entreprise peut-elle produire à perte sur un créneau et pourtant améliorer son résultat par rapport à l’arrêt ?',
+  'Oui si les recettes couvrent les coûts évitables supplémentaires et une partie des coûts fixes déjà engagés. Comparer les deux résultats, pas le signe du profit seul.'
+ ],
+ 'externalites-economie':[
+  'Une firme et ses clients gagnent à une commande supplémentaire. Quel coût la transaction peut-elle laisser à d’autres ?',
+  'Indique qui pourrait supporter un effet absent du prix et compare deux façons de le prendre en compte, sans choisir d’emblée la meilleure.',
+  'Cas fictif : trois lots donnent chacun 11 € de bénéfice ; coûts privés 4, 7, 9 € ; bruit évalué à 4 € par lot pour des tiers. Le bruit n’est pas déjà compensé.',
+  'En privé, les trois lots passent ; en comptant les tiers, les coûts deviennent 8, 11 et 13 €. Le premier lot apporte un surplus strictement positif, le second laisse le surplus inchangé, le troisième le réduit. Le choix social peut donc inclure un ou deux lots. Une règle de quantité et une taxe peuvent changer les incitations, mais leur ciblage et la répartition des recettes restent à étudier.',
+  'Plusieurs villages voudraient financer une sirène commune : son alerte est reçue même par ceux qui ne paient pas et une personne ne réduit pas l’audibilité d’une autre. Pourquoi le financement volontaire peut-il être faible ?',
+  'Dans les conditions posées, bénéfice non excluable et non rival : une personne peut espérer le service sans contribuer. Comparer financement collectif et contributions volontaires, en vérifiant couverture, coûts d’entretien et participation, sans confondre bien public au sens économique et propriété publique.',
+  'Pourquoi une variation du prix payé par l’acheteur n’est-elle pas automatiquement une externalité ?',
+  'Le prix entre déjà dans la transaction et dans le choix de l’acheteur. L’externalité vise un effet non internalisé qui touche un tiers.'
+ ],
+ 'institutions':[
+  'Deux logements équivalents sont attribués, l’un au plus offrant et l’autre par tirage au sort. Est-ce que l’accès se distribue de la même façon ?',
+  'Prédis ce que chaque procédure favorise ; sépare un effet observé du choix de ce qui paraît juste.',
+  'Situation fictive : quatre dossiers éligibles, offres de 400, 460, 520, 600 €. Premier cas : les deux plus hautes offres sont retenues ; second : tirage équitable de deux dossiers, avant tout paiement.',
+  'Au premier dispositif les offres de 520 et 600 € gagnent ; au second, chacun aurait une probabilité 2/4, soit 50 %, avant tirage. Cela compare les procédures parmi les dossiers déjà éligibles, pas l’accès au dépôt de candidature ni la qualité du logement. « Plus juste » n’est pas un résultat du calcul ; il faut annoncer le critère, par exemple égalité des chances ou priorité au besoin.',
+  'Une bibliothèque doit répartir trois créneaux rares entre habitués et nouveaux lecteurs. Elle envisage une file et une priorité au besoin. Quelles données permettent de comparer leurs effets ?',
+  'Observer délais de connexion, capacité à se présenter, demande par public, et bénéficiaires avec chaque règle. Dire qui risque d’être écarté et selon quel objectif on juge ces écarts. La procédure la plus rapide n’est pas nécessairement celle qui rejoint les publics visés.',
+  'Pourquoi ne suffit-il pas de constater un rationnement pour juger qu’une règle est injuste ?',
+  'Le rationnement décrit une quantité insuffisante par rapport aux demandes. La justice dépend du critère de répartition et de l’accès effectif, pas du constat seul.'
+ ],
+ 'travail-inegalites':[
+  'Un groupe gagne davantage en moyenne par mois et moins par heure. Les deux affirmations peuvent-elles être vraies ?',
+  'Choisis l’unité selon la question posée. Prédis un mécanisme qui rendrait les comparaisons différentes.',
+  'Cas fictif simplifié : au groupe A, 130 h à 18 €/h pour chacun ; au groupe B, 90 h à 21 €/h. Même périmètre et même convention brut/net, pas de primes.',
+  'Les revenus mensuels sont 2 340 € et 1 890 €, donc plus élevés pour A ; les taux horaires sont inversement classés. Les heures expliquent cet écart mécanique dans le cas. Dans des données hétérogènes, comparer distribution et médiane autant que moyenne, et vérifier composition et temps partiel. Le tableau ne démontre ni mécanisme discriminatoire ni son absence.',
+  'Deux métiers affichent le même salaire horaire moyen. L’un comporte des contrats très courts et l’autre des contrats toute l’année. Comment vérifier si la continuité d’emploi change le revenu ?',
+  'Prendre une même période, relever heures et mois travaillés ainsi que primes et interruptions ; comparer séparément distribution horaire et revenu salarial annuel. Des taux horaires égaux n’impliquent pas une égalité des revenus annuels, et ceux-ci ne résument pas le revenu total du ménage.',
+  'La moyenne peut-elle monter alors que le salaire de la personne médiane ne bouge pas ?',
+  'Oui : une hausse concentrée en haut augmente la moyenne si le reste ne change pas, et le rang central peut garder exactement le même montant.'
+ ],
+ 'pib-prix-volume':[
+  'La valeur des ventes du jour augmente dans un secteur, mais les quantités diminuent. Que peut-on affirmer sur l’activité réelle ?',
+  'Compare la valeur des deux jours et refais la comparaison en gardant un même prix par unité.',
+  'Cas monobien fictif : 100 unités à 3 € au début, puis 90 unités à 4 €. Pas de variation de qualité, pas de stocks ou intermédiaires dans ce modèle pédagogique.',
+  'La valeur passe de 300 à 360 €, soit +20 %. Au prix de la première période, le volume valorisé passe de 300 à 270 €, soit −10 %. Les prix expliquent que les deux sens soient différents. Un vrai système de comptes utilise des agrégats et des indices plus riches ; cet exercice ne justifie pas une conclusion sur le niveau de vie ni une extrapolation à l’économie entière.',
+  'Une menuiserie vend une planche à un fabricant, qui la transforme en chaise. Un analyste additionne le prix de la planche et celui de la chaise. Comment corriger son raisonnement sur la production ?',
+  'La planche est une consommation intermédiaire du fabricant ; inclure sa valeur ajoutée chez son producteur, puis ajouter seulement valeur de la chaise moins consommations intermédiaires chez le fabricant. Dans ce cas simplifié, la somme évite de compter deux fois la planche. Préciser périmètre et traitement fiscal dans les comptes réels.',
+  'Qu’est-ce qu’une hausse du PIB nominal ne permet pas de déduire, même si les montants sont donnés dans la même monnaie ?',
+  'Elle ne prouve pas une hausse en volume ; prix, quantités et composition peuvent changer. Elle ne dit pas non plus comment le revenu est réparti.'
+ ],
+ 'emploi-activite':[
+  'Un territoire annonce moins de chômage mais le nombre d’emplois ne change pas. Comment ces chiffres peuvent-ils coexister ?',
+  'Écris le dénominateur de chaque taux et prédis ce qui se passerait si certains chômeurs sortaient de la population active.',
+  'Données fictives, même population de référence de 800 personnes : 480 en emploi et 60 en chômage au sens de l’enquête ; 20 de ces dernières cessent de rechercher et ne satisfont plus les conditions de classement, sans trouver d’emploi.',
+  'Avant, 540 actifs et 60 chômeurs : environ 11,1 % de chômage. Après, 520 actifs et 40 chômeurs : environ 7,7 %. Le taux d’emploi reste 480/800 = 60 %, l’activité passe de 67,5 % à 65 %. La baisse de chômage ne prouve donc pas une création d’emploi ; des situations proches de l’activité peuvent être classées différemment selon les conditions de l’enquête.',
+  'Un autre territoire gagne de nouveaux habitants en âge de travailler, dont une partie ne travaille pas encore. Le nombre d’emplois augmente. Peut-on dire que l’accès à l’emploi s’améliore à partir du compte brut ?',
+  'Non. Comparer les emplois à la population de référence de chaque date, et les personnes sans emploi aux actifs pour le chômage. Examiner la composition et l’évolution des groupes, ainsi que l’incertitude d’enquête ; une hausse du nombre peut coexister avec une baisse du taux.',
+  'Une personne sans emploi qui n’est pas disponible et ne satisfait aucun des critères de recherche est-elle automatiquement chômeuse au sens du BIT ?',
+  'Non. Le chômage au sens du BIT exige des conditions définies d’absence d’emploi, de disponibilité et de démarche ou de prise d’emploi prochaine. Consulter la classification et les indicateurs proches pour une autre question.'
+ ],
+ 'inflation-indices':[
+  'Peut-on avoir une inflation sur un an positive et un recul des prix entre les deux derniers mois ?',
+  'Indique quels moments comparer pour chaque taux. Prédis si les deux signes doivent forcément être les mêmes.',
+  'Données authentiques et historiques : Eurostat, IPCH, communiqué du 24 février 2025. En France, janvier 2025 : +1,8 % sur un an et −0,2 % sur un mois ; janvier 2024 : +3,4 % sur un an. Ces taux ne décrivent pas la situation actuelle.',
+  'Les références diffèrent : janvier 2025 contre janvier 2024 pour le glissement annuel, contre décembre 2024 pour le taux mensuel. Les deux signes sont compatibles. Le glissement annuel a ralenti de 1,6 point de pourcentage de janvier à janvier ; cela ne signifie pas une baisse du niveau des prix sur douze mois. L’IPCH porte sur un panier harmonisé, pas sur les dépenses précises de chaque ménage.',
+  'Un journal compare une série locale en base 100 en 2010 à une autre en base 100 en 2020 et affirme que la plus haute correspond à une vie plus chère. Que faut-il corriger ?',
+  'Le niveau d’un indice normalisé dépend de sa base et ne donne pas directement le niveau absolu des prix. Pour comparer des évolutions, prendre les mêmes dates, vérifier couverture et rebaser si utile ; pour comparer des niveaux, chercher des paniers en unités monétaires réellement comparables ou un autre indice de niveau.',
+  'Qu’est-ce qui distingue une baisse d’un taux d’inflation encore positif d’un taux négatif ?',
+  'Le premier cas décrit une hausse des prix plus lente sur la période comparable ; le second une diminution de l’indice sur sa période de référence.'
+ ],
+ 'monnaie':[
+  'Un système affiche des prix en unités nationales, mais certains achats passent par des bons locaux utilisables seulement un mois. Les fonctions de la monnaie sont-elles toutes reportées sur le bon ?',
+  'Examine séparément ce qui sert à compter, à régler aujourd’hui et à transférer du pouvoir d’achat dans le temps.',
+  'Cas fictif : catalogue en euros ; dans trois magasins, un bon de 10 € permet de régler aujourd’hui jusqu’à 10 € mais expire fin du mois et n’est pas réutilisable ailleurs.',
+  'L’euro reste l’unité de compte du catalogue. Le bon sert d’instrument de paiement limité au réseau et à la durée ; il ne joue qu’imparfaitement le rôle de réserve dans le temps. La valeur faciale n’est pas un pouvoir d’achat uniforme si certains achats sont exclus, si les prix changent ou si l’on ne peut pas employer le bon.',
+  'Une communauté de jeux cote les objets dans une même unité mais déduit des points qui ne peuvent sortir du réseau. Comment décrire sans les appeler d’emblée une monnaie nationale ?',
+  'Distinguer ce qui exprime les prix, ce que les participants acceptent en paiement, et la possibilité de garder ou transférer le solde. Les conventions peuvent remplir certains rôles dans un périmètre, sans interchangeabilité hors de ce périmètre ni statut juridique général.',
+  'Une somme nominale inchangée conserve-t-elle nécessairement le même pouvoir d’achat ?',
+  'Non ; si le prix d’un panier augmente, la même somme en achète moins. Le pouvoir d’achat dépend du panier et de la période.'
+ ],
+ 'crises':[
+  'Une banque fictive possède des actifs de valeur supérieure à ses dettes, mais peut-elle manquer de trésorerie aujourd’hui ?',
+  'Distingue ce qu’il faut comparer pour répondre au paiement immédiat et pour juger la position d’ensemble.',
+  'Bilan fictif : caisse 15, prêts valant 110 s’ils peuvent être gardés selon le modèle, dettes totales 100 dont 40 réclamés aujourd’hui. Pour obtenir des liquidités, vendre tous les prêts immédiatement ne donnerait que 80.',
+  'Sans vente et à ces valeurs, actifs 125 et dettes 100 : valeur nette positive de 25, mais la caisse laisse un écart immédiat de 25 contre les retraits. Vendre tous les prêts au prix pressé donnerait actifs 95, sous les dettes 100 : des ventes forcées peuvent détériorer la solvabilité. Les valeurs sont supposées ; une perte intrinsèque sur les prêts serait un autre scénario.',
+  'Une coopérative a des recettes futures crédibles, mais plusieurs créanciers imposent simultanément un paiement. Comment distinguer un décalage d’échéances d’un manque durable de valeur ?',
+  'Faire un plan de trésorerie par date et, séparément, comparer la valeur plausible des actifs à toutes les obligations. Tester des scénarios de recettes plus faibles et de ventes rapides ; une trésorerie momentanément insuffisante ne signifie pas la même chose qu’une valeur totale déficitaire.',
+  'Pourquoi une ruée fondée sur une anticipation peut-elle elle-même modifier ce qu’elle anticipait ?',
+  'Les paiements réclamés tout de suite peuvent forcer des ventes à perte ou faire tomber la caisse sous les besoins, détériorant réellement le bilan. L’effet dépend des échéances et de la liquidité des actifs.'
+ ],
+ 'taux-transmission':[
+  'Une variation de taux monétaire atteint-elle en même temps un nouveau prêt et un contrat ancien à taux fixe ?',
+  'Trace une chaîne plausible et indique à quel maillon tu retiendrais une conclusion si les contrats ne sont pas comparables.',
+  'Cas fictif : un nouveau taux nominal annuel passe de 4 % à 6 %, un ancien contrat reste à 4 %, inflation attendue 3 % dans les deux cas. Frais exclus, horizon d’un an.',
+  'En termes de pouvoir d’achat attendu, le nouveau taux réel passe d’environ 1,04/1,03−1 = 0,97 % à 1,06/1,03−1 = 2,91 %. L’ancien contrat ne s’ajuste pas immédiatement. Demande de crédit, investissement, change et anticipations sont d’autres maillons avec effets et délais variables ; le calcul supposé ne prédit pas l’évolution actuelle des prix.',
+  'Des entreprises réduisent les dépenses après une hausse de taux, mais les anticipations de demande avaient aussi baissé. Quels éléments comparatifs rechercheraient des analystes pour distinguer ces canaux ?',
+  'Comparer entreprises exposées aux nouveaux financements et entreprises surtout financées à taux fixé, documenter demande anticipée, contrats, calendrier et position initiale. Un écart différentiel renseigne sous hypothèses ; la coïncidence de dates ne suffit pas à isoler la politique monétaire.',
+  'Pourquoi un taux réel prévu n’est-il pas forcément celui constaté après l’année ?',
+  'Le calcul anticipé emploie l’inflation attendue ; le réalisé dépend des prix effectivement observés. L’écart d’anticipation fait varier le coût réel.'
+ ],
+ 'budget-stabilisation':[
+  'Un déficit grandit pendant un ralentissement. Peut-on conclure qu’une règle de dépense a été modifiée ?',
+  'Calcule les soldes, puis propose au moins deux mécanismes compatibles avec la différence entre les dates.',
+  'Données fictives en unités de compte : recettes 120 puis 114, dépenses 125 puis 127. Des recettes fluctuent avec l’activité et certaines prestations avec l’emploi ; le compte ne renseigne pas sur les votes.',
+  'Les soldes recettes moins dépenses valent −5 puis −13 : la dégradation de 8 correspond à −6 de recettes et +2 de dépenses. Des règles inchangées avec moindres revenus imposables et davantage de prises en charge suffisent à rendre ce tableau possible. Un vote modifiant les règles pourrait aussi agir. Il faut vérifier législation et postes ; un solde seul ne mesure pas toute l’impulsion ni la variation exacte du stock de dette.',
+  'Deux collectivités engagent le même montant, l’une dans des travaux immédiatement réalisables, l’autre dans un projet à démarrer l’année d’après. Peut-on imputer le même effet à la même date ?',
+  'Non. Comparer calendrier de décaissement, réaction des bénéficiaires, importations ou sous-traitance, capacité disponible et autre contexte conjoncturel. Le montant voté n’est pas la dépense réalisée et l’effet dépend du calendrier et des comportements.',
+  'Quel terme correspond à une mesure sur une période : déficit annuel ou dette à la fin de l’année ?',
+  'Le déficit est un flux durant la période ; la dette à une date est un stock. D’autres opérations peuvent faire différer leurs évolutions.'
+ ],
+ 'commerce-avantages':[
+  'Un territoire produit plus par heure que son voisin dans deux activités. Cela exclut-il un intérêt commun à échanger ?',
+  'Calcule les renoncements en unités de l’autre bien. Prédis à quel prix d’échange les deux pourraient gagner sous les hypothèses données.',
+  'Cas fictif : par heure, A produit soit 12 paniers soit 6 unités de tissu ; B soit 6 paniers soit 4 unités de tissu. Rendements constants, deux biens et pas de frais de commerce.',
+  'Un panier coûte 6/12 = 0,5 tissu à A, et 4/6 ≈ 0,667 tissu à B. A a l’avantage comparatif en paniers ; B en tissu, puisque le tissu lui coûte 6/4 = 1,5 panier contre 2 à A. Entre 0,5 et 0,667 tissu pour un panier, les deux peuvent améliorer le choix disponible dans le modèle. Cela ne garantit ni distribution uniforme ni disparition des coûts d’adaptation.',
+  'Deux ateliers doivent produire affiches et cartons. Le meilleur dans les deux a déjà une machine fortement sollicitée la semaine suivante. Comment le délai et la capacité peuvent-ils modifier la comparaison ?',
+  'Recalculer les quantités abandonnées, y compris les commandes déjà engagées, dans la fenêtre disponible. À capacité saturée ou délai contraint, un coût constant basé sur une heure moyenne ne décrit pas la prochaine unité. La spécialisation doit être testée avec ces contraintes.',
+  'Pourquoi le classement des productivités absolues ne suffit-il pas pour connaître les avantages comparatifs ?',
+  'Parce que ceux-ci comparent ce qui est sacrifié en produisant l’autre bien. Un producteur peut être meilleur absolument partout mais relativement mieux placé dans une seule activité.'
+ ],
+ 'changes-economie':[
+  'Une association doit payer une facture libellée en devise étrangère. Quand la cotation baisse, le coût dans sa monnaie monte-t-il ou baisse-t-il ?',
+  'Écris d’abord les unités et le sens de cotation. Prédis le sens du changement et vérifie avec un petit calcul.',
+  'Cas fictif : la facture reste à 360 unités de devise X ; cotation de 1,20 à 1,125 X par euro. Aucun frais ni couverture dans cet exemple.',
+  'Il faut diviser les unités X par la cotation en X/€ : 360/1,20 = 300 €, puis 360/1,125 = 320 €, soit +20 € ou environ +6,67 %. L’euro achète moins de X. Le pourcentage de la cotation et celui de son inverse n’ont pas la même grandeur ; des contrats ou une couverture changeraient l’effet immédiat.',
+  'Un exportateur annonce son prix en euros mais vend dans une zone où les acheteurs paient en devise locale. Pourquoi une variation de change ne prédit-elle pas à elle seule une variation des quantités vendues ?',
+  'Traduire d’abord le prix pour les acheteurs et vérifier la devise réellement fixée par le contrat. La demande peut réagir selon ses substituts et son délai ; prix de vente, couverture, marges et quantités s’ajustent différemment. Observer volumes et valeurs séparément.',
+  'Si une cotation est écrite en unités étrangères par euro, que signifie une hausse de cette cotation ?',
+  'Un euro achète davantage de cette devise ; il s’apprécie par rapport à elle dans cette convention. La cotation inverse baisse.'
+ ],
+ 'developpement-environnement':[
+  'Un territoire produit davantage par personne et émet moins par personne sur son sol. A-t-on établi à lui seul un progrès environnemental complet ?',
+  'Annonce quelles grandeurs et quels périmètres tu veux comparer. Distingue taux d’évolution et niveaux.',
+  'Cas fictif sur cinq ans : A, PIB réel par habitant 100→115 en indice et émissions territoriales 9→6 t/hab ; B, 100→106 et 4→4 t/hab. La population et les émissions incorporées dans les importations ne sont pas données.',
+  'A croît de 15 %, B de 6 %. Les émissions territoriales par personne de A baissent d’un tiers, celles de B restent stables. Mais le niveau final de A, 6 t/hab, est encore supérieur à B, 4. Sans population, on ne déduit pas le tonnage total ; sans comptabilité de consommation, on ne déduit pas l’empreinte des échanges. Le PIB moyen ne décrit ni la répartition des revenus ni tous les effets sociaux.',
+  'Une ville investit dans un service collectif qui réduit le trafic du centre mais accroît des trajets en périphérie. Comment vérifier que le résultat environnemental ne dépend pas seulement de l’endroit où l’on compte ?',
+  'Définir centre, périphérie et total, mesurer les déplacements et leurs émissions dans un périmètre constant, puis comparer avant/après en documentant des causes concurrentes. Présenter aussi l’accès au service selon publics ; un gain dans une zone peut déplacer plutôt qu’éviter une nuisance.',
+  'Une baisse des émissions par personne impose-t-elle une baisse du total si la population augmente ?',
+  'Non. Le total est le produit du niveau par personne et de la population ; l’évolution du produit dépend des deux variations.'
+ ],
+ 'enquete-economique':[
+  'Un territoire connaît une amélioration juste après une mesure publique. Comment savoir si ce résultat serait arrivé sans elle ?',
+  'Choisis un point de comparaison et indique une raison pour laquelle il pourrait ne pas jouer le rôle de témoin.',
+  'Cas fictif : zone A, politique mise en place, part d’usagers d’un service 40 % puis 52 % ; zone B sans mesure, 42 % puis 49 %. Aucun point précédent et aucun choc local documenté.',
+  'Les changements sont +12 et +7 points ; la différence des différences descriptive vaut +5 points. Une attribution causale exigerait notamment des tendances comparables sans la mesure et l’absence de choc différentiel pertinent ou d’effet de la politique sur B. Une période initiale ne valide pas ces conditions. Documenter définitions, provenance, effectifs et plusieurs mesures avant intervention.',
+  'Deux villes envisagent des tarifs solidaires ; seule la première ouvre aussi une ligne gratuite qui traverse la seconde. Comment améliorer l’évaluation si la zone de comparaison peut être touchée ?',
+  'Cartographier réellement exposition et calendrier, chercher un comparateur non exposé et plusieurs mesures précédentes ; distinguer la réforme de l’ouverture de ligne ou reconnaître qu’elles ne sont pas isolables. Vérifier si les usagers changent de ville et présenter les estimations sous hypothèses, sans attribuer automatiquement l’écart au seul tarif.',
+  'La différence des évolutions prouve-t-elle une cause si les taux initiaux des deux entités étaient semblables ?',
+  'Non. Des niveaux initiaux proches ne garantissent pas des trajectoires parallèles hors intervention ni l’absence d’interférences. Il faut des preuves de comparabilité sur la durée.'
+ ]
+}});

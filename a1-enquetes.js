@@ -1,0 +1,132 @@
+/* Ouvertures pédagogiques de l’année 1. Sans dépendance réseau, y compris pour les corrigés. */
+const a1InquiryRegistry=new Map();
+const a1InquiryStages=['opening','transfer','recall'];
+function registerA1Inquiry(courses){
+  for(const [course,lessons] of Object.entries(courses)){
+    for(const [lesson,row] of Object.entries(lessons)){
+      const key=course+':'+lesson;
+      if(a1InquiryRegistry.has(key)||!Array.isArray(row)||row.length!==8||row.some(x=>typeof x!=='string'||!x.trim())){
+        throw Error('Enquête éditoriale invalide : '+key);
+      }
+      a1InquiryRegistry.set(key,Object.freeze(row.slice()));
+    }
+  }
+}
+function a1InquiryFor(course,lesson){return a1InquiryRegistry.get(course+':'+lesson);}
+function a1InquiryDate(s){
+  if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+  const d=new Date(s+'T12:00:00Z');
+  return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;
+}
+function a1InquiryDue(s){
+  if(!a1InquiryDate(s))return '';
+  const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+7);
+  return localStudyDate(d);
+}
+function a1InquiryDateLabel(s){
+  return new Date(s+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+}
+function validA1InquiryState(state){
+  if(state===undefined)return true;
+  const record=o=>o&&typeof o==='object'&&!Array.isArray(o);
+  const optionalText=t=>t===undefined||(typeof t==='string'&&t.length<=6000);
+  return Boolean(record(state)&&Object.keys(state).length<=2500&&Object.entries(state).every(([key,row])=>
+    /^[a-z0-9-]+:[a-z0-9-]+$/.test(key)&&key.length<=150&&record(row)&&
+    Object.entries(row).every(([stage,value])=>stage==='start'?a1InquiryDate(value):
+      a1InquiryStages.includes(stage)&&record(value)&&Object.keys(value).every(k=>k==='draft'||k==='attempt')&&
+      optionalText(value.draft)&&optionalText(value.attempt)&&(value.attempt===undefined||value.attempt.trim()))&&
+    (!(row.opening?.attempt||row.transfer?.attempt||row.recall?.attempt)||a1InquiryDate(row.start))
+  ));
+}
+function a1InquiryRecord(key){return S.a1Inquiry?.[key]||{};}
+function a1InquiryTitle(stage){
+  return {opening:'Une question avant la théorie',transfer:'Réutiliser la notion',recall:'Rappel à J+7'}[stage];
+}
+function a1InquiryFeedback(data,stage,course){
+  if(stage==='opening')return `<h4>Mise à l’épreuve</h4><p>${e(data[2])}</p><h4>Conclusion et limites</h4><p>${e(data[3])}</p>
+    <p>Pour approfondir, poursuis dans le cours ci-dessous.</p>`;
+  const target=course==='math'?'a1-inquiry-reading':'lesson-reading';
+  return `<p>${e(data[stage==='transfer'?5:7])}</p><p><a href="#${target}" data-a1-inquiry-reading>Revenir à la leçon</a></p>`;
+}
+function a1InquiryCard(course,id,stage){
+ const data=a1InquiryFor(course,id);if(!data)return '';
+ const saved=a1InquiryRecord(course+':'+id);
+ const due=a1InquiryDue(saved.start),open=stage!=='recall'||due&&due<=localStudyDate();
+ const prompt=data[stage==='opening'?0:stage==='transfer'?4:6];
+ const focus='a1-inquiry-'+stage;
+ const title=a1InquiryTitle(stage);
+ const attempt=saved[stage]||{};
+ const summary=stage==='opening'?'Relire la mise à l’épreuve':'Voir le corrigé';
+ const submit=stage==='opening'?'Mettre ma réponse à l’épreuve':'Enregistrer ma tentative';
+ return `<section class="card au-a1-inquiry" id="${focus}" data-a1-inquiry="${stage}" tabindex="-1" aria-labelledby="${focus}-title">
+   <h3 id="${focus}-title">${title}</h3>
+   ${!open?`<p>${due?'Disponible le '+e(a1InquiryDateLabel(due))+'.':'Le rappel sera disponible sept jours après ta première tentative.'} Ne relis pas le cours avant d’essayer.</p>`:
+     `<p${stage==='opening'?' class="a1-inquiry-question"':''}>${e(prompt)}</p>
+     ${stage==='opening'?'<p>'+e(data[1])+'</p>':''}
+     <form>
+     <label for="${focus}-draft">${stage==='opening'?'Ma première idée, et pourquoi':'Ma réponse et son raisonnement'}</label>
+     <textarea id="${focus}-draft" rows="4" maxlength="6000" required>${e(attempt.draft||'')}</textarea>
+     <button type="submit">${submit}</button>
+     <p role="status">${attempt.attempt?'Tentative enregistrée.':''}</p>
+     </form>
+     <div data-a1-inquiry-feedback>${attempt.attempt?`<details><summary>${summary}</summary>${a1InquiryFeedback(data,stage,course)}</details>`:''}</div>`}
+ </section>`;
+}
+function a1InquiryTransfer(course,id){
+ return a1InquiryCard(course,id,'transfer')+a1InquiryCard(course,id,'recall');
+}
+function bindA1Inquiry(view,course,id){
+ const data=a1InquiryFor(course,id);if(!data)return;
+ const key=course+':'+id;
+ function bind(card){
+  const stage=card.dataset.a1Inquiry,form=card.querySelector('form');if(!form)return;
+  const textarea=form.querySelector('textarea'),status=form.querySelector('[role=status]'),feedback=card.querySelector('[data-a1-inquiry-feedback]');
+  function persist(submit=false){
+    const row=a1InquiryRecord(key),draft=textarea.value;
+    if(submit&&!draft.trim()){status.textContent='Écris une réponse et sa raison avant de continuer.';return false;}
+    const now=localStudyDate(),due=a1InquiryDue(row.start);
+    if(stage==='recall'&&(!due||due>now))return false;
+    const start=row.start||(submit&&stage!=='recall'?now:'');
+    const next={...row,...(start?{start}:{}),[stage]:{...row[stage],draft,...(submit?{attempt:draft.trim()}:{} )}};
+    return auditSave({a1Inquiry:{...S.a1Inquiry,[key]:next}});
+  }
+  textarea.oninput=()=>persist();
+  form.onsubmit=event=>{
+   event.preventDefault();if(!persist(true))return;
+   status.textContent='Tentative enregistrée. Compare-la avec le retour.';
+   feedback.innerHTML=`<details open><summary>${stage==='opening'?'Relire la mise à l’épreuve':'Voir le corrigé'}</summary>${a1InquiryFeedback(data,stage,course)}</details>`;
+   feedback.querySelector('summary').focus();
+   const reminder=view.querySelector('[data-a1-inquiry=recall]');
+   if(reminder&&!reminder.querySelector('form')){
+     reminder.outerHTML=a1InquiryCard(course,id,'recall');
+     bind(view.querySelector('[data-a1-inquiry=recall]'));
+   }
+  };
+ }
+ view.querySelectorAll('[data-a1-inquiry]').forEach(bind);
+ view.querySelectorAll('[data-a1-inquiry]').forEach(card=>card.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-a1-inquiry-reading]');
+  if(!link||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+  event.preventDefault();jumpToStudySection(link.hash.slice(1));
+ }));
+}
+function a1InquiryDashboard(){
+ const due=Object.entries(S.a1Inquiry||{}).flatMap(([key,row])=>{
+   const due=a1InquiryDue(row.start);
+   if(!a1InquiryRegistry.has(key)||!due||due>localStudyDate()||row.recall?.attempt)return [];
+   const [course,id]=key.split(':');
+   const lesson=course==='math'?mathFoundationLessons.find(x=>x.id===id):locateLesson(course,id)?.lesson;
+   return lesson?[[course,id,lesson.title,due]]:[];
+ });
+ if(!due.length)return '';
+ due.sort((a,b)=>a[3].localeCompare(b[3]));
+ return `<details class="card" data-a1-inquiry-dashboard><summary>Rappels à J+7 · ${due.length} à faire</summary>
+   <ul>${due.map(([course,id,title,date])=>`<li><button type="button" class="title-action" data-a1-due="${e(course+':'+id)}">${e(title)}</button> · ${e(a1InquiryDateLabel(date))}</li>`).join('')}</ul></details>`;
+}
+function bindA1InquiryDashboard(view){
+ view.querySelectorAll('[data-a1-due]').forEach(btn=>btn.onclick=()=>{
+   const [course,id]=btn.dataset.a1Due.split(':');
+   if(course==='math'){showMath(id);jumpToStudySection('a1-inquiry-recall');}
+   else spaceLesson(course,id,'a1-inquiry-recall');
+ });
+}

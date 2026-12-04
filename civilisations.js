@@ -796,7 +796,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
-  const reading=`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):''}${overview}
+  const reading=`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening')}${overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>`).join('')}
@@ -827,6 +827,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <p>${lesson.activity}</p>${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>`,{inner:true}):'';
   const physicsTasks=lesson.physicsExplained?['transfer','delayed',...(physicsMixedPractice[lesson.id]?['mixed']:[])].map(stage=>physicsPracticeCard(lesson,stage)).join(''):'';
+  const a1Tasks=a1InquiryTransfer(key,lesson.id);
   const drill=cityStudy?historyCityStudyMarkup(lesson,noteKey):'';
   const laboratories=`<div id="lesson-labs">
     ${archaeologyInteractive(lesson)}
@@ -881,7 +882,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     </nav>
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${documents.trim()?learningSection('documents','Documents et sources',documents):''}
-    ${application||drill?learningSection('exercices','Exercices d’application',application+drill+physicsTasks):''}
+    ${application||drill||a1Tasks?learningSection('exercices','Exercices d’application',application+drill+physicsTasks+a1Tasks):''}
     ${learningSection('laboratoire','Laboratoire interactif',laboratories)}
     ${learningSection('quiz','Quiz',quiz)}
     ${directedWork||lesson.practice?.length||lesson.seminar?learningSection('travaux','Travaux dirigés et séminaires',work):''}
@@ -920,6 +921,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   bindMigrationMap(v);
   bindMigrationFlashcards(v,course,lesson);
   if(course.key==='physique'){bindPhysicsLab(v,lesson);if(lesson.physicsExplained){bindPhysicsPractice(v,lesson);bindPhysicsInquiry(v,lesson);}}
+  bindA1Inquiry(v,key,lesson.id);
   if(course.key==='psychologie')bindPsychologyLab(v,lesson);
   if(course.key==='philosophie')bindPhilosophyWorkshop(v,lesson);
   if(course.key==='litterature')bindLiteratureWorkshop(v,lesson);

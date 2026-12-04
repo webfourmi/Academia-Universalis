@@ -1,0 +1,103 @@
+/* Applications à des bancs pédagogiques non motorisés ou à des modèles numériques neutres. */
+registerA1Inquiry({'mathematiques-appliquees':{
+ 'fonctions-vecteurs':[
+ 'Une table de lecture avance de 0,50 m sous un angle de 120°. Avance-t-elle ou recule-t-elle suivant l’axe horizontal ?',
+ 'Fais un croquis et annonce le signe des deux coordonnées avant tout calcul.',
+ 'Décompose le déplacement sur les axes orthonormés avec l’angle mesuré depuis l’axe horizontal positif.',
+ 'Les coordonnées sont 0,50 cos120°=−0,25 m et 0,50 sin120°≈+0,433 m. La norme reste 0,50 m. Les signes indiquent chacune des directions, pas la norme. Diviser par une durée donnerait des composantes moyennes et non nécessairement instantanées.',
+ 'Une sonde est repérée sur un plan par x(t)=0,1t² et y(t)=0,3t en mètres, avec t en secondes. Au temps 2 s, le tracé s’oriente-t-il plus vers l’est ou le nord ? Choisis une grandeur qui distingue la direction instantanée du trajet cumulé.',
+ 'Les vitesses sont x′=0,2t et y′=0,3 m/s, soit (0,4;0,3) m/s à 2 s. La direction est davantage vers l’est bien que sa position soit (0,4;0,6), plus au nord depuis l’origine. Distinguer pente locale et position cumulée.',
+ 'Quelle information le signe d’une composante −0,2 m/s donne-t-il ?',
+ 'Le mouvement va vers les valeurs décroissantes sur cet axe. La norme de la vitesse totale ne peut pas être négative.'
+ ],
+ 'integration-matrices':[
+ 'La règle locale d’une maquette indique un déplacement de deux cases vers l’avant, mais ses axes sont tournés. Dans quel repère faut-il lire « avant » ?',
+ 'Dessine les deux repères et prédis la direction globale avant de transformer le vecteur.',
+ 'Fais tourner le repère local de +90° ; transforme les bases locales (1,0) et (0,1), puis le vecteur (2,1) en cases.',
+ 'Les deux bases deviennent (0,1) et (−1,0). Le vecteur devient (−1,2). Cette rotation pure conserve la norme ; il faudrait une translation en plus pour transformer une position dont l’origine a changé, non pour un simple déplacement.',
+ 'Un chariot virtuel avance 0,4 m/s pendant 2 s le long d’une règle qui fait un angle de −90° avec l’axe global x. Il fait ensuite une rotation sur place. Quelle variation globale de position lire entre début et fin ?',
+ 'Le premier déplacement vaut 0,4×2=0,8 m sur x local, donc (0,−0,8) m dans le repère global. Une rotation sur place ne change pas la position du point défini comme centre. Il faudrait préciser un autre point d’observation s’il était décalé.',
+ 'Une matrice de rotation pure peut-elle changer la norme d’un déplacement ?',
+ 'Non. Ses colonnes forment une base orthonormée, ce qui conserve le produit scalaire et la norme. Un changement d’échelle ne serait pas une rotation pure.'
+ ],
+ 'suites-erreur':[
+ 'Deux réglages ont le même point fixe. Peuvent-ils pourtant éloigner ou rapprocher la mesure de la cible ?',
+ 'Prévois ce que fait un petit écart positif puis négatif dans deux modèles simples.',
+ 'Compare xₙ₊₁=5+0,8(xₙ−5) et yₙ₊₁=5−1,1(yₙ−5), tous deux initialisés à 6.',
+ 'Dans les deux cas 5 est fixe. Les écarts valent 0,8ⁿ et (−1,1)ⁿ : le premier décroît en module, le second alterne et grandit. Le point fixe seul ne garantit pas la convergence ; ces conclusions supposent que les multiplicateurs restent constants.',
+ 'Un tableau affiche les valeurs arrondies au dixième d’un calcul. Plusieurs lignes successives valent 4,0 et l’opérateur assure que l’erreur est inférieure à 0,01. Le tableau suffit-il ? Propose un moyen de vérifier le seuil.',
+ 'Non : une valeur affichée 4,0 peut être par exemple 4,04 avant arrondi, donc à 0,04 de 4. Une borne d’erreur démontrée depuis la relation d’itération ou un contrôle indépendant plus précis est nécessaire. Le plateau des chiffres affichés n’est pas un seuil sur l’erreur réelle.',
+ 'Un écart est multiplié par −0,5 à chaque rang. Converge-t-il et, si non nul, que fait son signe ?',
+ 'Son module est divisé par deux à chaque fois et tend vers zéro. Son signe alterne, ce qui ne contredit pas la convergence.'
+ ],
+ 'rang-projection':[
+ 'Un tableau de mesures s’approche très bien d’un modèle. Cela suffit-il pour retrouver chaque réglage séparément ?',
+ 'Distingue l’accord de la prédiction et l’unicité des paramètres qui la produisent.',
+ 'Dans un modèle affine sans décalage, deux colonnes valent (1,1) et (3,3). Compare les réglages (3,0) et (0,1).',
+ 'Les deux réglages produisent (3,3), car les colonnes suivent une même direction et le rang vaut 1. La prédiction est compatible et son résidu peut même être nul sans identifier séparément les paramètres. Un nouveau relevé doit répondre différemment aux réglages.',
+ 'Deux observateurs donnent pour un signal censé être identique les lectures 4 et 8 unités. Adoptant le modèle des vecteurs (a,a) et des erreurs de même poids, lequel choisir, que représentent les écarts et que changerait une précision différente des capteurs ?',
+ 'La projection sur (1,1) donne a=(4+8)/2=6 : modèle (6,6), résidu (−2,2) orthogonal à (1,1). Avec des poids différents, le critère du meilleur ajustement change et il faudrait documenter les incertitudes avant de pondérer.',
+ 'Comment vérifier une projection orthogonale sans refaire toute la minimisation ?',
+ 'Vérifier que le résultat appartient au sous-espace et que le vecteur observation moins résultat est orthogonal à chaque vecteur d’une base de ce sous-espace.'
+ ],
+ 'equations-calibrage':[
+ 'Deux lectures à la même référence suffisent-elles à estimer simultanément un gain et un décalage ?',
+ 'Écris ce que les deux observations apportent à deux paramètres inconnus.',
+ 'Compare deux lectures identiques à x=10 mm avec une lecture à 10 mm et une à 30 mm.',
+ 'Deux lectures au même point peuvent renseigner la répétabilité mais ne donnent qu’une seule contrainte indépendante si elles sont égales. Deux références distinctes déterminent une droite idéale y=ax+b. Il faut ensuite tester à une référence non utilisée pour l’ajustement.',
+ 'Un afficheur donne 13 mm pour 10 mm et 53 mm pour 50 mm. Un point de contrôle à 30 mm donne 36 mm. Peut-on défendre un modèle au simple décalage sans expliquer ce résultat ?',
+ 'L’ajustement donne a=(53−13)/(50−10)=1 et b=3 mm ; il prédit 33 mm à 30 mm. L’écart de +3 mm au contrôle demande d’examiner l’incertitude, la stabilité ou la forme du modèle. Il n’établit pas à lui seul quel paramètre physique est fautif.',
+ 'Si un modèle ajusté donne un gain exactement nul, peut-on retrouver une entrée unique à partir de la sortie ?',
+ 'Non, la sortie est constante, donc plusieurs entrées donnent la même valeur. L’inversion affine demande un gain non nul.'
+ ],
+ 'derivees-optimisation':[
+ 'Un modèle atteint son point stationnaire après la fin de l’essai. Quel maximum choisir pour la phase effectivement observée ?',
+ 'Dessine la portion admissible et prévois si une borne peut être optimale.',
+ 'Sur [0;2] s, prends v(t)=3t−0,5t² en m/s, puis repère le zéro de v′.',
+ 'v′=3−t en m/s² est positive sur l’essai. Le zéro à 3 s n’est pas admis ; la vitesse maximale observée dans le modèle vaut v(2)=4 m/s. Une optimisation doit vérifier le domaine, pas prolonger automatiquement une formule au-delà.',
+ 'Une série synthétique donne une température T(t)=20+t−t² en °C de t=0 à 2 min. L’essai dont on veut le pic n’a commencé qu’à t=1 min. Où chercher le maximum de cette portion ?',
+ 'T′=1−2t est négative pour tout t∈[1;2]. Le maximum sur la portion est donc au début accessible, T(1)=20 °C ; le sommet à 0,5 min n’en fait pas partie. On n’extrapole pas la valeur à un intervalle hors modèle.',
+ 'Si v′ est nulle à un instant sans changement de signe, quelle conclusion d’optimalité manque ?',
+ 'Il faut vérifier les valeurs autour, les bornes et le domaine. Une dérivée nulle désigne un candidat, non un maximum automatique.'
+ ],
+ 'integration-numerique':[
+ 'Si les capteurs n’échantillonnent pas régulièrement, leur moyenne brute représente-t-elle nécessairement le débit moyen ?',
+ 'Identifie les durées que chaque paire d’observations représente.',
+ 'Débits fictifs 0, 3 et 3 L/min aux instants 0, 1 et 3 min. Interpole linéairement entre points.',
+ 'Deux trapèzes donnent (0+3)/2×1=1,5 L et (3+3)/2×2=6 L. Total 7,5 L ; moyenne temporelle 2,5 L/min, distincte de la moyenne simple 2 L/min. L’interpolation est une hypothèse : les variations intermédiaires ne sont pas observées.',
+ 'Une trace de déplacement de −0,2 à +0,2 m/s au cours d’une seconde est supposée linéaire. Que donnent déplacement et distance ? Une moyenne de zéro suffit-elle à répondre aux deux ?',
+ 'Le déplacement signé vaut zéro par symétrie. La distance est la somme des deux triangles de largeur 0,5 s et hauteur 0,2 m/s : 0,10 m. Le signe change au milieu ; prendre la valeur absolue de la moyenne ferait perdre ce trajet.',
+ 'Que faut-il pour exprimer en joules l’intégrale d’une colonne de puissance en W ?',
+ 'Multiplier par des durées exprimées en secondes et additionner en respectant la méthode d’intégration ; 1 W·s = 1 J.'
+ ],
+ 'complexes-rotation':[
+ 'Deux déphasages successifs peuvent-ils donner une orientation qui paraît initiale même si chacun est non nul ?',
+ 'Annonce ce qui arrive à la direction et au module lorsque deux quarts de tour sont opposés.',
+ 'Sur un nombre complexe non nul, compare le produit i·(−i) et i·i.',
+ 'i·(−i)=1 : déphasages +90° et −90° s’annulent et préservent le module. i²=−1 : deux quarts positifs donnent un demi-tour. Avec des facteurs de module différent de 1, l’échelle se compose aussi.',
+ 'Une transformation virtuelle d’image applique d’abord le facteur 2i puis le facteur 1+i. Quel facteur équivalent retrouve le même résultat et dans quel rapport les longueurs changent-elles ?',
+ 'Le facteur global vaut 2i(1+i)=−2+2i. Son module est √8=2√2 (aussi 2×√2) et l’argument principal vaut 3π/4. Les longueurs mesurées depuis l’origine sont multipliées par 2√2 ; le modèle n’inclut pas de translation.',
+ 'Pourquoi calculer le module du produit peut-il vérifier un calcul cartésien ?',
+ 'Le module du produit vaut le produit des modules. Un écart réfute le calcul, mais une norme correcte ne garantit pas l’argument correct.'
+ ],
+ 'equations-differentielles':[
+ 'Deux signaux reviennent à la même valeur finale. Peut-on comparer leurs constantes de temps en lisant seulement leur plateau ?',
+ 'Choisis une observation à temps fixé qui renseigne sur la vitesse de retour.',
+ 'Compare des modèles d’écart u(t)=6e^(−t/τ) à τ=1 et 3 s. À 1 s, quel écart reste dans chacun ?',
+ 'Les écarts prévus valent 6e⁻¹≈2,21 et 6e^(−1/3)≈4,30. Même plateau, transitoires différents. La constante indique la durée au bout de laquelle l’écart est multiplié par e⁻¹, dans un modèle du premier ordre à consigne fixe.',
+ 'Une pièce thermostatée est à 15 °C et la sonde indique 27 °C au départ. Son écart à la pièce est encore de 6 °C après 2 min. Le modèle du premier ordre permet-il de prévoir la lecture à 8 min ?',
+ 'Si le taux relatif et l’ambiance sont fixes, tous les deux minutes l’écart est multiplié par 1/2. À 8 min, écart 12/16=0,75 °C ; lecture 15,75 °C. Un changement d’ambiance ou une seconde constante de temps invaliderait cette prédiction simple.',
+ 'Après une constante de temps, 63,2 % représente-t-il l’écart restant ou la part du changement accompli ?',
+ 'La part accomplie. L’écart restant vaut e⁻¹≈36,8 % de l’écart initial, en valeur relative.'
+ ],
+ 'statistiques-essais':[
+ 'Une série est très répétable mais centrée loin de l’étalon. Est-ce une bonne nouvelle sur l’exactitude ?',
+ 'Distingue l’accord entre les mesures et l’accord avec la référence.',
+ 'À une référence de 20 mm, compare 24, 24, 24 mm et 19, 20, 21 mm.',
+ 'La première série a moyenne 24 mm, dispersion nulle dans ce petit jeu et écart à l’étalon de +4 mm. La seconde a moyenne 20 mm et écart-type d’échantillon de 1 mm. Ni une série courte ni l’accord d’une moyenne ne prouvent seuls l’absence de biais.',
+ 'Un test fictif annonce 8 succès sur 8 et assure qu’il n’y aura jamais d’échec. Quel argument de contrôle donnerais-tu, et quel complément rendrait l’essai plus informatif ?',
+ 'Même avec une probabilité de succès p=0,9 et des essais indépendants, 8 succès de suite arrivent avec probabilité 0,9⁸≈43 %. Cette série n’écarte pas un risque d’échec. Fixer un plan plus large couvrant les conditions visées et rapporter incertitude et mode de sélection.',
+ 'Est-ce que s/√n incorpore automatiquement une dérive d’étalonnage ?',
+ 'Non : cette grandeur estime une dispersion de répétabilité sous hypothèses. Une dérive est un autre effet et demande un contrôle ou une correction séparés.'
+ ]
+}});
