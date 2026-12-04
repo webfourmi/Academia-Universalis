@@ -8,6 +8,31 @@ async function seminarFlow(){
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
+    const historyCorrections=[
+      ['evolution-humaine','Une coexistence chronologique'],
+      ['migrations-humaines','Éviter les conclusions causales sans preuve'],
+      ['mobilites','architecture durable n’exclut pas les déplacements'],
+      ['neolithiques','les indicateurs, chronologies et populations diffèrent'],
+      ['villages-neolithiques','Discuter les biais funéraires'],
+      ['methodes-archeologiques','Citer les publications effectivement utilisées']
+    ];
+    for (const [id,answer] of historyCorrections) {
+      await page.evaluate(id=>spaceLesson('histoire',id,'lesson-seminar'),id);
+      const prompt=page.locator('#lesson-seminar + p');
+      assert.doesNotMatch(await prompt.textContent(),/Corrigé indicatif|Plan indicatif|Plan corrigé|Attendus\s*:/,id);
+      assert.match(await prompt.textContent(),/Barème/,id);
+      const correction=page.locator('#seminar-course-guide');
+      assert.equal(await correction.evaluate(el=>el.open),false,id);
+      const solution=correction.getByText(answer,{exact:false});
+      assert.equal(await solution.count(),1,id);
+      assert.equal(await solution.isVisible(),false,id);
+      const summary=correction.locator('summary');
+      assert.equal(await summary.textContent(),'Corrigé indicatif et barème',id);
+      await summary.click();
+      assert.equal(await solution.isVisible(),true,id);
+      await summary.click();
+      assert.equal(await solution.isVisible(),false,id);
+    }
     const scenarios=[
       [()=>spaceLesson('histoire','evolution-humaine','lesson-seminar'),'#seminar-answer',20],
       [()=>spaceLesson('histoire','nubie-kerma','lesson-history-seminar'),'#advanced-seminar-answer',20],

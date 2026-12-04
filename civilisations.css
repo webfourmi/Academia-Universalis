@@ -653,3 +653,12 @@ html {
 .physics-reading-plan li + li { margin-block-start: .35rem; }
 .physics-concept-check { margin-block: 1.25rem; }
 .physics-reference-notes { margin-block: 1.25rem; }
+
+.au-glossary-filters{display:flex;flex-wrap:wrap;gap:.75rem}
+.au-glossary-filters label{flex:1 1 11rem;min-inline-size:0}
+.au-glossary-filters :is(input,select){display:block;width:100%;margin-top:.25rem}
+.au-university-glossary dl{overflow-wrap:anywhere}
+.au-university-glossary dt{font-weight:700;margin-block:1rem .25rem}
+.au-university-glossary dd{margin-inline-start:.5rem}
+.au-glossary-sources{font-size:.9em;padding-inline-start:1.2rem}
+.au-glossary-sources button{white-space:normal;text-align:start}
