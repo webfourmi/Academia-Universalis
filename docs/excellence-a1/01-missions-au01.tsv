@@ -1,0 +1,13 @@
+mission	itre	leçon liée	consigne présente	preuve demandée
+1	Cahier des charges	methode:protocole-robotique	oui	oui
+2	Dimensionnement	robotique:mobile-differentiel	oui	oui
+3	Forces et frottements	physique:forces	oui	oui
+4	Modélisation du châssis	conception-numerique:cao-cotation	oui	oui
+5	Fabrication du châssis	conception-numerique:fabrication-coupon	oui	oui
+6	Choix des moteurs	genie-mecanique:moteurs-et-point-de-service	oui	oui
+7	Circuit électrique	electronique:commande-et-protection	oui	oui
+8	Programmation du microcontrôleur	informatique:cpp-boucle-embarquee	oui	oui
+9	Installation et étalonnage des capteurs	methode:protocole-robotique	oui	oui
+10	Programmation des déplacements	robotique:mobile-differentiel	oui	oui
+11	Évitement des obstacles	robotique:capteurs-obstacles	oui	oui
+12	Tests et documentation	methode:validation-experimentale	oui	oui

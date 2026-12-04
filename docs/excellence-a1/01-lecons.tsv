@@ -1,0 +1,343 @@
+ref	title	track	sections	objectives	prereq	readingSourceCount	document	textExamples	namedExample	namedVisual	quiz	quizAnchor	rubric	criterion	glossary	opening	transfer	recall	distinctPrompts	authenticCheck	qualitative
+histoire:evolution-humaine	L’évolution humaine : un arbre, non une échelle	commun	8	oui	oui	10	oui	0	non repéré	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+histoire:migrations-humaines	Les premières migrations humaines	commun	9	oui	oui	10	oui	0	non repéré	oui	oui	oui	oui	non repéré	7	oui	oui	oui	oui	à vérifier	à relire
+histoire:mobilites	Chasseurs-cueilleurs et mobilités	commun	10	oui	oui	4	oui	0	non repéré	oui	oui	oui	oui	non repéré	8	oui	oui	oui	oui	à vérifier	à relire
+histoire:neolithiques	Néolithiques et domestications	commun	11	oui	oui	8	oui	0	non repéré	oui	oui	oui	oui	non repéré	8	oui	oui	oui	oui	à vérifier	à relire
+histoire:villages-neolithiques	Villages et premières sociétés agricoles	commun	9	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+histoire:methodes-archeologiques	Méthodes archéologiques : de la trace à la preuve	commun	12	oui	oui	4	oui	0	non repéré	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+histoire:uruk	Mésopotamie : Uruk et les premiers comptes	commun	5	oui	oui	5	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:nil	Égypte ancienne : le Nil, la royauté et la Nubie	commun	5	oui	oui	5	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:nubie-kerma	Nubie et premiers États du Nil : de Qustul à Kerma	commun	7	oui	oui	5	oui	0	non repéré	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+histoire:indus	Indus : villes et pouvoirs sans textes déchiffrés	commun	5	oui	oui	9	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:chine	Chine ancienne : du riz aux archives des Shang	commun	5	oui	oui	9	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:ameriques	Amériques : Caral et Teotihuacan	commun	5	oui	oui	7	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:comparaison	Comparer les civilisations et débattre du progrès	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:perse-achemenide	Perse achéménide : gouverner par les mots et par les comptes	commun	7	oui	oui	5	oui	0	non repéré	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+histoire:inde-vedique	Inde védique : dater une tradition orale	commun	5	oui	oui	4	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:maurya-ashoka	Maurya : Ashoka et les publics de l’édit	commun	5	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:zhou-bronzes	Les Zhou : le pouvoir et la mémoire dans le bronze	commun	5	oui	oui	4	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:qin-administration	Qin : écrire et faire circuler une décision	commun	5	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:han-xuanquan	Han : les archives d’un relais à Xuanquan	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+histoire:pheniciens-carthage	Phéniciens et Carthage : du port à la cité	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:alexandre-royaumes-hellenistiques	Alexandre et ses successeurs : deux monnaies, deux légitimités	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:koush-meroe	Koush : deux traces de pouvoir à Méroé	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:aksoum-monnaie	Aksoum : lire les échanges dans les monnaies	commun	5	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:nok-contextes	Nok : dater une terre cuite et son contexte	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:mesoamerique-tikal	Mésoamérique : Tikal et Teotihuacan	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:andes-moche-nasca	Andes : comparer les centres de Moche et de Nasca	commun	5	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:oceanie-lapita	Océanie : dater et comparer les traversées lapita	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:routes-terrestres	Routes terrestres : reconnaître des réseaux en mouvement	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:reseaux-maritimes	Réseaux maritimes : lire des ports dans le Périple	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:religions-circulation	Religions en circulation : du savoir oral au manuscrit	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:techniques-matieres	Techniques et matières : deux enquêtes sur la fabrication	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+histoire:transformations-imperiales	Transformations impériales : que change une fin de règne ?	commun	5	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+antiquite:athenes	Athènes · Délibérer dans une cité inégalitaire	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+antiquite:empire-athenien	La mer Égée · D’une alliance à un empire	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+antiquite:republique-romaine	République romaine · Citoyenneté, compétition et conquête	commun	5	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+antiquite:auguste	Auguste · Justifier un pouvoir nouveau	commun	5	oui	oui	4	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+philosophie:introduction-philosophie	Qu’est-ce que la philosophie ?	commun	18	oui	oui	4	oui	1	oui	oui	oui	oui	oui	non repéré	8	oui	oui	oui	oui	à vérifier	à relire
+philosophie:socrate	Socrate · Examiner une conviction	commun	12	oui	oui	4	oui	1	oui	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+philosophie:confucius	Confucius · Apprendre et réfléchir	commun	13	oui	oui	3	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:conditions	Philosophie bouddhique ancienne · Penser les conditions	commun	15	oui	oui	5	oui	1	oui	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+philosophie:aristote-raisonnement	Aristote · Raisonner et démontrer	commun	13	oui	oui	3	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:doute-argumentation	Douter, argumenter et construire son jugement	commun	13	oui	oui	3	non repéré	1	oui	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+philosophie:aristote	Aristote · Bonheur et vertu	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:descartes	Descartes · Le doute méthodique	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:kant	Kant · Devoir et dignité	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:nietzsche	Nietzsche · Interroger la généalogie des valeurs	commun	3	oui	oui	1	non repéré	1	oui	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+philosophie:platon-connaissance	Platon · Opinion, connaissance et vérité	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:nyaya-pramana	Nyāya · Les moyens de connaissance	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:zhuangzi-perspective	Zhuangzi · Illusion, perspective et certitude	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:hume-induction	Hume · Expérience, causalité et induction	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:connaissance-scientifique-limites	La connaissance scientifique et les limites du savoir	commun	4	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:epicure-plaisir	Épicure · Plaisir, désir et tranquillité	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:epictete-maitrise	Épictète et les stoïciens · La maîtrise de soi	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:laozi-non-agir	Laozi · Le Dao et le non-agir	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:bouddhisme-attachement	Philosophies bouddhiques · Souffrance et attachement	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:sens-existence	Le sens de l’existence	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:fondements-morale	Les fondements de la morale	commun	4	oui	oui	3	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:bentham-mill-utilite	Bentham et Mill · Les conséquences de nos actes	commun	4	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:mencius-xunzi-nature	Mencius et Xunzi · La nature humaine	commun	4	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:care-responsabilite	L’éthique du care · La responsabilité envers autrui	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:bioethique-dilemmes	Bioéthique · Dilemmes moraux et consentement	commun	4	oui	oui	3	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:cite-justice-anciens	Platon et Aristote · La cité et la justice	commun	4	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:contrat-social	Hobbes, Locke et Rousseau · Le contrat social	commun	4	oui	oui	3	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:personne-communaute-afrique	Philosophies africaines · La personne et la communauté	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:rawls-equite	Rawls · La justice et l’équité	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:beauvoir-liberte-situation	Simone de Beauvoir · Liberté et situation	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:droits-desobeissance	Droits, pouvoir et désobéissance civile	commun	4	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:etre-metaphysique	L’être et la réalité · Introduction à la métaphysique	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:corps-esprit	Le corps et l’esprit	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:identite-conscience	L’identité personnelle et la conscience	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:liberte-determinisme	Liberté, déterminisme et responsabilité	commun	4	oui	oui	1	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:dieu-religions	L’existence de Dieu · Philosophie des religions	commun	4	oui	oui	1	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+philosophie:ia-conscience-humanite	Intelligence artificielle, conscience et humanité	commun	4	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:intro-litterature	Qu’est-ce que la littérature ?	commun	14	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+litterature:genres-litteraires	Les genres et les formes littéraires du monde	commun	13	oui	oui	2	non repéré	3	oui	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+litterature:odyssee	L’Odyssée · Ulysse raconte sa propre ruse	commun	13	oui	oui	5	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:fable	La Fontaine · La fable comme procès	commun	12	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:japon-heian	Sei Shōnagon et Murasaki Shikibu : observer et raconter	commun	14	oui	oui	4	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:commentaire-litteraire	Interpréter un texte et construire un commentaire	commun	14	oui	oui	4	non repéré	1	oui	oui	oui	oui	oui	non repéré	6	oui	oui	oui	oui	à vérifier	à relire
+litterature:achebe	Chinua Achebe · Qui a le dernier mot ?	commun	5	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+litterature:tragedie	Tragédie · Antigone face à Créon	commun	3	oui	oui	1	non repéré	1	oui	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+litterature:heian	Textes asiatiques · Lire une voix de la cour de Heian	commun	3	oui	oui	1	non repéré	1	oui	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+litterature:gilgamesh-enheduanna	Gilgamesh et Enheduanna : premières écritures littéraires	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:mahabharata-ramayana	Le Mahābhārata et le Rāmāyaṇa : deux épreuves épiques	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:ovide-marie-france	Ovide et Marie de France : métamorphoses et merveilleux	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:nuits-recit-cadre	Les Mille et Une Nuits : raconter pour vivre	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:soundiata-oralite	Soundiata : épopée, performance et transmission	commun	6	oui	oui	2	non repéré	2	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:popol-vuh-oceanie	Popol Vuh et traditions narratives océaniennes	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:langage-poetique	Comprendre le langage poétique	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:sappho-sor-juana	Sappho et Sor Juana : les voix lyriques	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:li-bai-du-fu	Li Bai et Du Fu : la poésie chinoise des Tang	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:rumi-hafez-darwich	Rūmī, Hāfez et Mahmoud Darwich : trois adresses	commun	6	oui	oui	3	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:basho-hwang-jini	Bashō et Hwang Jini : haïku et sijo	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:baudelaire-harjo-bacon	Baudelaire, Joy Harjo et Joséphine Bacon : mémoire et voix	commun	6	oui	oui	3	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:antigone-conflit	Sophocle : Antigone et le conflit tragique	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:hamlet-monologue	Shakespeare : Hamlet, monologue et ambiguïté	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:tartuffe-table	Molière : Tartuffe et les ressorts comiques	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:zeami-no-atsumori	Zeami et le théâtre nô : Atsumori	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:kalidasa-pansori	Kālidāsa et le pansori : texte, voix et spectacle	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:soyinka-dramaturgies	Wole Soyinka et les dramaturgies contemporaines	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:cervantes-quichotte	Cervantès : Don Quichotte et les lecteurs du héros	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:austen-sand	Jane Austen et George Sand : ironie et société	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:cao-xueqin-pavillon	Cao Xueqin : Le Rêve dans le pavillon rouge	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:mahfouz-el-saadawi	Naguib Mahfouz et Nawal El Saadawi : voix et rapports sociaux	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:dostoievski-woolf	Dostoïevski et Virginia Woolf : la conscience en récit	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:grace-wendt	Patricia Grace et Albert Wendt : sociétés du Pacifique	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:han-kang-memoire	Han Kang : la littérature de la mémoire	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:luxun-cho	Lu Xun et Cho Nam-joo : formes de la critique sociale	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:achebe-salih	Chinua Achebe et Tayeb Salih : regards postcoloniaux	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:borges-marquez-morrison	Borges, García Márquez et Toni Morrison : mémoire et dispositifs narratifs	commun	6	oui	oui	3	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:shelley-tolkien	Mary Shelley et Tolkien : créer un monde, créer une créature	commun	6	oui	oui	2	oui	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+litterature:leguin-wright	Ursula K. Le Guin et Alexis Wright : mondes possibles	commun	6	oui	oui	2	non repéré	1	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:intro-physique	Qu’est-ce que la physique ?	commun	16	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	7	oui	oui	oui	oui	à vérifier	à relire
+physique:mesures	Grandeurs, unités et incertitudes	commun	19	oui	oui	7	oui	0	non repéré	oui	oui	oui	oui	non repéré	6	oui	oui	oui	oui	à vérifier	à relire
+physique:maths-physicien	Les mathématiques du physicien	commun	16	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	8	oui	oui	oui	oui	à vérifier	à relire
+physique:referentiels	Espace, temps et référentiels	commun	17	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+physique:vitesse-acceleration	Vitesse et accélération	commun	18	oui	oui	4	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	6	oui	oui	oui	oui	à vérifier	à relire
+physique:prevoir-mouvement	Décrire et prévoir un mouvement	commun	18	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	8	oui	oui	oui	oui	à vérifier	à relire
+physique:forces	Forces · Prévoir une accélération	commun	10	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+physique:energie	Énergie · Relier travail et variation de vitesse	commun	10	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+physique:ondes	Ondes · Mesurer la propagation	commun	8	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+physique:relativite	Relativité · Comparer les durées mesurées	commun	8	oui	oui	1	oui	0	oui	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+physique:puissance	Physique · Travail et puissance	commun	8	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+physique:gravitation-chute	Gravitation et chute des corps	commun	9	oui	oui	1	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:frottements-equilibre	Frottements et équilibre	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:conservation-energie	Conservation de l’énergie	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:quantite-mouvement	Quantité de mouvement et collisions	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:etats-matiere	Atomes et états de la matière	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:pression-fluides	Pression et mécanique des fluides	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:agitation-thermique	Température et agitation thermique	commun	9	oui	oui	1	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:chaleur-changements	Chaleur et changements d’état	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:thermodynamique-premier	Premier principe de la thermodynamique	commun	9	oui	oui	1	non repéré	0	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:entropie-second	Entropie et second principe	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:oscillations-pendules	Oscillations et pendules	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:son-acoustique	Le son et l’acoustique	commun	9	oui	oui	1	non repéré	0	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:interference-diffraction	Interférences et diffraction	commun	9	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:reflexion-refraction	Réflexion et réfraction	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:lentilles-images	Lentilles et formation des images	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:charges-coulomb	Charges électriques et loi de Coulomb	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:champ-potentiel	Champ et potentiel électriques	commun	9	oui	oui	1	non repéré	0	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:courant-resistance	Courant, résistance et tension	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:kirchhoff-circuits	Circuits et lois de Kirchhoff	commun	9	oui	oui	1	non repéré	0	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:champs-magnetiques	Champs magnétiques	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:induction-ondes-em	Induction et ondes électromagnétiques	commun	9	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:limites-classique	Les limites de la physique classique	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:photons-photoelectrique	Photons et effet photoélectrique	commun	9	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:quantique-introduction	Introduction à la physique quantique	commun	9	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:noyaux-radioactivite	Noyaux, radioactivité et particules	commun	9	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:questions-contemporaines	Les grandes questions de la physique contemporaine	commun	9	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+physique:moments	Forces et moments sur un châssis	commun	7	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+physique:induction-rotation	Flux magnétique, induction et rotation	commun	7	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+physique:champs-et-courant	Champ magnétique, courant et action mécanique	commun	7	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+psychologie:intro-psychologie	La psychologie comme science	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+psychologie:methodes	Méthodes · D’une association à un test causal	commun	10	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+psychologie:perception	Perception · Interpréter un signal en contexte	commun	8	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+psychologie:mecanismes-memoire	Mémoire · Encodage et récupération	commun	5	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+psychologie:attention	Attention et ressources cognitives	commun	7	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	4	oui	oui	oui	oui	à vérifier	à relire
+psychologie:memoire	Mémoire · Apprendre en se testant	commun	8	oui	oui	1	oui	0	non repéré	oui	oui	oui	oui	non repéré	5	oui	oui	oui	oui	à vérifier	à relire
+psychologie:apprentissage	Apprentissage et stratégies de mémorisation	commun	5	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+psychologie:emotions	Émotions · Séparer indices et expérience	commun	5	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+psychologie:sociale	Psychologie sociale · Comprendre le conformisme	commun	5	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+psychologie:mesures-psy	Mesurer un construit : fidélité, validité et équité	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:incertitude-psy	Taille d’effet, incertitude et puissance	commun	3	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:cerveau-comportement	Bases biologiques : du signal au comportement	commun	3	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:conditionnement-psy	Apprentissages associatifs et extinction	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:developpement-psy	Développement : trajectoires, cohortes et contextes	commun	3	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:culture-psy	Culture, contexte et portée d’une étude	commun	3	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:ethique-psy	Éthique : consentement, confidentialité et justice	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:prereg-psy	Préenregistrer une expérience et analyser les absences	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:replication-psy	Réplication et rapport de résultats	commun	3	oui	oui	3	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:distributions-psy	Différences individuelles : distributions et recouvrement	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+psychologie:detection-signal-psy	Détection du signal : sensibilité et tendance à répondre	commun	3	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:arbitrages	Choisir sous contrainte	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:equilibre	Offre, demande et équilibre	commun	5	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:institutions	Règles de marché et accès aux biens	commun	5	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:monnaie	Monnaie · Payer, compter et conserver	commun	6	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:crises	Crises · Décrire une panique bancaire	commun	5	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+economie:consommateur-budget	Le consommateur : prix relatifs et contrainte	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:firme-couts	Firme : coûts fixes, variables et marginaux	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:concurrence-economie	Concurrence, prix reçu et quantité	commun	3	oui	oui	3	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:externalites-economie	Externalités : coûts privés et sociaux	commun	4	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:commerce-avantages	Commerce : avantage comparatif et répartition	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:pib-prix-volume	PIB : valeur ajoutée, prix et volume	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:emploi-activite	Emploi, chômage et participation	commun	3	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:inflation-indices	Inflation : panier, base et pouvoir d’achat	commun	3	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:taux-transmission	Politique monétaire : taux et transmission	commun	3	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:budget-stabilisation	Budget public : soldes, cycle et répartition	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:changes-economie	Économie ouverte : lire une cotation de change	commun	3	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:enquete-economique	Enquête : comparer des séries et des politiques	commun	3	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:travail-inegalites	Marchés du travail : salaires et distributions	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:developpement-environnement	Développement et environnement : lire deux trajectoires	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+economie:elasticite	Économie · Élasticité et recettes	commun	5	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:premisses	Reconstruire un argument	commun	6	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+logique:validite	Validité, vérité et contre-exemple	commun	6	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+logique:induction	Induction et qualité des preuves	commun	5	oui	oui	1	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+logique:connecteurs-logiques	Propositions et connecteurs : et, ou, non, si	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+logique:tables-equivalences	Tables de vérité, équivalences et lois de De Morgan	commun	6	oui	oui	2	non repéré	0	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+logique:deduction-naturelle	Déduction naturelle : justifier chaque ligne	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+logique:quantificateurs	Quantificateurs : tous, certains et ordre des témoins	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+logique:contre-modeles-predicats	Contre-modèles et vérité par vacuité	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+logique:russell-ensembles	Le paradoxe de Russell : le barbier, le catalogue et les ensembles	commun	6	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-portee-substitution	Portée, variables libres et substitution	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-identite	Identité, unicité et descriptions	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-preuves-quantifiees	Preuves quantifiées : témoin et arbitraire	commun	4	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-normalisation	Formes normales et simplifications	commun	4	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-satisfaisabilite	Satisfaisabilité, conséquence et résolution	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-induction-donnees	Induction, échantillons et limites d’une inférence	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-raisonner-par-cas	Contradiction, absurde et preuve par cas	commun	4	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:logique-invariants-synthese	Invariants et synthèse : preuve, modèle, décision	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+logique:boole	Algèbre de Boole et décision du robot	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+logique:algorithmes-etats	Algorithmes, invariants et machine à états du robot	commun	8	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+chinois:tons	Mandarin · Lire les tons en pinyin	commun	5	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+chinois:saluer	Mandarin · Saluer et se présenter	commun	5	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+chinois:qin	Civilisation chinoise · Qin et l’échelle impériale	commun	5	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+chinois:han	Civilisation chinoise · Des Qin aux Han	commun	6	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+chinois:caracteres	Mandarin · Reconnaître des composants de caractères	commun	5	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-questions	Mandarin · Questions, négation et réponse courte	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-nombres	Mandarin · Nombres, quantités et classificateurs	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-temps	Mandarin · Jours, heures et rendez-vous	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-famille	Mandarin · Famille, possession et description	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-commerce	Mandarin · Commander, demander le prix et préciser	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-itineraire	Mandarin · Se repérer et suivre un itinéraire	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-traits	Mandarin · Ordre des traits et lecture graphique	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-ecrit-fonctionnel	Mandarin · Lire et écrire un message bref	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-ecoute-reparation	Mandarin · Écouter en deux passes et demander une répétition	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-aspect-le	Mandarin · Raconter une action terminée et une intention	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-civilisation-objets	Civilisation chinoise · Biographie d’un miroir impérial	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+chinois:a1-civilisation-continuite	Civilisation chinoise · Continuités et ruptures entre Qin et Han	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+methode:verification	Vérifier une affirmation	commun	6	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+methode:lecture	Lire une publication par les preuves	commun	5	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+methode:synthese-documentee	Rédiger une synthèse documentée	commun	6	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	1	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-citation-licence	Citer, attribuer et vérifier les droits	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-notes-preuves	Notes, vocabulaire et cartes de preuve	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-revision-ia	Réviser un texte et déclarer l’usage d’une IA	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-donnees-reproductibles	Données brutes, transformations et reproductibilité	commun	3	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-planifier-dossier	Planifier un dossier et ses critères de sortie	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-comparer-methodes	Comparer deux méthodes avec une règle de décision	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:a1-relecture	Répondre à une relecture et archiver les changements	commun	3	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:protocole-robotique	Cahier des charges, protocole et incertitudes	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+methode:validation-experimentale	Planifier et documenter une campagne de validation	commun	6	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:fonctions-vecteurs	Vecteurs, trigonométrie et vitesse instantanée	ingénieur	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:integration-matrices	Intégrer une vitesse et changer de repère	ingénieur	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:equations-calibrage	Équations, systèmes et calibrage affine	ingénieur	7	oui	oui	1	oui	0	oui	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:derivees-optimisation	Dériver, résoudre un extremum et vérifier les bornes	ingénieur	6	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:integration-numerique	Intégrer des données mesurées et contrôler l’erreur	ingénieur	6	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:complexes-rotation	Nombres complexes, phases et rotations planes	ingénieur	6	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:equations-differentielles	Équations différentielles : démarrage, arrêt et constante de temps	ingénieur	7	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:statistiques-essais	Statistiques de mesures et fiabilité d’une série d’essais	ingénieur	8	oui	oui	5	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:suites-erreur	Suites, continuité et seuil d’arrêt	ingénieur	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+mathematiques-appliquees:rang-projection	Rang, projection et résidu	ingénieur	4	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:python	Python : calculs, conditions et fonctions	commun	4	oui	oui	1	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:tests	Décomposer, tester et diagnostiquer un programme	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:embarque	Microcontrôleur : entrées, PWM et boucle d’essai	commun	4	oui	oui	3	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:python-journal	Python : structurer et trier un journal de mesures	commun	6	oui	oui	3	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:c-types-echantillons	C : types, tableaux bornés et conversion entière	commun	6	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+informatique:cpp-boucle-embarquee	C++ embarqué : horodatage, fraîcheur et journal série	commun	6	oui	oui	3	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+informatique:modules-purs	Décomposer un programme et organiser ses modules	commun	4	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:exceptions-contrats	Contrats, exceptions et messages d’erreur	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:structures-index	Choisir une liste, un ensemble ou un dictionnaire	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:fichiers-csv	Lire un CSV et rendre les rejets vérifiables	commun	4	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:cout-algorithmes	Mesurer le coût d’une recherche et d’un tri	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:tests-contrat	Automatiser les tests et prévenir les régressions	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:recherche-dichotomique	Recherche dichotomique : trouver la première occurrence	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:tris-invariants	Tri par insertion et stabilité	commun	4	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:piles-files	Piles, files et capacité finie	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:graphes-bfs	Graphes et parcours en largeur	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:sql-integrite	SQLite : relier et vérifier des données	commun	4	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:projet-reproductible	Rendre un traitement reproductible	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:octets-formats	Bits, entiers et ordre des octets	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:c-memoire	C : tableaux, pointeurs et durée de vie	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:automates-evenements	Automates et événements : un enregistreur simulé	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:temps-sans-blocage	Cadencer une boucle sans la bloquer	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:trames-telemetrie	Décoder une trame de télémétrie documentée	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+informatique:integration-relecture	Relier acquisition simulée, validation et rapport	commun	4	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+conception-numerique:chassis	Du dessin coté à un châssis paramétrique	ingénieur	4	oui	oui	3	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+conception-numerique:cao-cotation	Dessiner, coter et modifier une pièce dans FreeCAD	ingénieur	7	oui	oui	3	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+conception-numerique:fabrication-coupon	Fabriquer un coupon sur Ender‑3 V3 Plus et vérifier la tolérance	ingénieur	7	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+conception-numerique:reception-coupons	Dessin fonctionnel et réception de coupons	ingénieur	4	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+materiaux:polymeres-structure	Métaux, PLA et PETG : choisir par essais	ingénieur	6	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+materiaux:energie-stockee	Batteries : capacité, énergie et autonomie	ingénieur	5	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+materiaux:metaux-rigidite	Métaux, polymères et tenue mécanique d’une interface	ingénieur	6	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+materiaux:fluage-fatigue	Fluage, fatigue et choix de matériaux	ingénieur	4	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+electronique:circuits	Courant continu, résistance et réseaux simples	ingénieur	6	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+electronique:commande-et-protection	Transistors, pont en H et protections du banc	ingénieur	6	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+electronique:composants-rc	Diodes, condensateurs et réponse RC	ingénieur	6	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+electronique:instrumentation-basse-tension	Instrumenter un circuit basse tension et interpréter la lecture	ingénieur	5	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+electronique:source-charge-reseau	Source réelle, réseau et charge de mesure	ingénieur	4	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+genie-mecanique:transmissions	Liaisons, axes, roulements et engrenages	ingénieur	6	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+genie-mecanique:axes-roulements	Guider un axe et répartir les charges aux appuis	ingénieur	6	oui	oui	2	non repéré	0	oui	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+genie-mecanique:moteurs-et-point-de-service	Choisir moteur et réducteur à partir d’un point de service	ingénieur	6	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+genie-mecanique:statique-flexion	Liaisons, équilibre et flexion en première approche	ingénieur	4	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+anglais-technique:datasheet	Lire une fiche technique et rédiger un rapport d’essai	ingénieur	5	oui	oui	2	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+anglais-technique:rapport-laboratoire	Technical English : méthode, résultat et diagnostic	ingénieur	5	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+anglais-technique:revue-bilingue	Rendre compte d’un essai et répondre à une relecture	ingénieur	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+robotique:mobile-differentiel	Robot différentiel : roues, vitesse et trajectoire	ingénieur	6	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+robotique:capteurs-obstacles	Détecter un obstacle et maîtriser l’arrêt	ingénieur	5	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+robotique:actionneurs-integration	Intégrer capteur, pilote et actionneurs au banc du robot	ingénieur	5	oui	oui	2	non repéré	0	non repéré	non repéré	oui	oui	oui	non repéré	2	oui	oui	oui	oui	à vérifier	à relire
+robotique:architecture-interfaces	Architecture fonctionnelle et interfaces d’AU-01	ingénieur	4	oui	oui	2	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:reperes-odometrie	Repères et odométrie du robot différentiel	ingénieur	4	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:cycle-validation	Du critère à la preuve : construire un cycle de validation	ingénieur	4	oui	oui	3	oui	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:etalonnage-transformations	Étalonner un capteur et transformer ses mesures	ingénieur	4	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:automate-latence	Automate, fraîcheur et latence de la boucle	ingénieur	4	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:modeles-essais	Confronter un modèle au mouvement observé	ingénieur	4	oui	oui	3	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:essais-banc-sol	Préparer les essais sur banc et au sol	ingénieur	4	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:diagnostic-iteration	Analyser un écart et préparer une itération	ingénieur	4	oui	oui	2	non repéré	0	non repéré	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+robotique:portfolio-reception	Construire le portfolio de réception d’AU-01	ingénieur	5	oui	oui	2	oui	0	oui	oui	oui	oui	oui	non repéré	3	oui	oui	oui	oui	à vérifier	à relire
+math:fondements-1	Qu’est-ce que les mathématiques ?	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	3	oui	oui	oui	oui	à vérifier	à relire
+math:fondements-2	Nombres, opérations et structures numériques	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	3	oui	oui	oui	oui	à vérifier	à relire
+math:fondements-3	Ensembles, relations et applications	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	3	oui	oui	oui	oui	à vérifier	à relire
+math:fondements-4	Logique et quantificateurs	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	3	oui	oui	oui	oui	à vérifier	à relire
+math:fondements-5	Démonstrations et contre-exemples	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	3	oui	oui	oui	oui	à vérifier	à relire
+math:fondements-6	Récurrence, conjectures et résolution de problèmes	commun	4	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	3	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-07	Calcul algébrique, équations et inéquations	commun	3	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-08	Fonctions, domaines et composition	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-09	Polynômes et fonctions rationnelles	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-10	Exponentielles et logarithmes	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-11	Trigonométrie et géométrie du cercle	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-12	Nombres complexes	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-13	Géométrie analytique et vecteurs	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-14	Systèmes linéaires et méthode de Gauss	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-15	Matrices et déterminants	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-16	Espaces vectoriels, bases et dimension	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-17	Applications linéaires	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-18	Valeurs propres et transformations	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-19	Suites, limites et introduction aux séries	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-20	Limites des fonctions et continuité	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-21	Dérivation et approximation locale	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-22	Variations, optimisation et plusieurs variables	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-23	Intégration et théorème fondamental	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-24	Introduction aux équations différentielles	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-25	Dénombrement et combinatoire	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-26	Événements et probabilités	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-27	Probabilités conditionnelles et théorème de Bayes	commun	3	oui	oui	1	non repéré	0	oui	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-28	Variables aléatoires et distributions	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-29	Statistiques descriptives et visualisation	commun	3	oui	oui	1	non repéré	0	non repéré	oui	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-30	Échantillonnage, estimation et biais	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-31	Arithmétique, divisibilité et cryptographie	commun	3	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-32	Graphes, réseaux et algorithmes	commun	3	oui	oui	1	oui	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-33	Méthodes numériques et erreurs d’approximation	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-34	Modèles économiques et financiers	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-35	Modélisation du vivant et des phénomènes physiques	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
+math:math-a1-36	Projet de recherche et synthèse mathématique	commun	3	oui	oui	1	non repéré	0	non repéré	non repéré	oui	oui	non repéré	oui	1	oui	oui	oui	oui	à vérifier	à relire
