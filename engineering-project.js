@@ -11,7 +11,7 @@ const engineeringMissions = [
   ['Fabrication du châssis','Prépare un coupon avec l’Ender-3 V3 Plus, vérifie l’échelle et les jeux, puis imprime le châssis si le coupon est conforme.','Profil du trancheur, orientation, cotes du coupon et anomalies.', 'conception-numerique:fabrication-coupon'],
   ['Choix des moteurs','Vérifie régime après réduction, couple utile et courant au démarrage sous la tension disponible.','Une comparaison chiffrée des options accessibles.', 'genie-mecanique:moteurs-et-point-de-service'],
   ['Circuit électrique','Dessine l’alimentation basse tension, la coupure, le pilote et le retour commun lorsque nécessaire. Vérifie la documentation avant le montage.','Schéma avec tensions, courants et limites. Relevés de continuité et polarité hors mouvement.', 'electronique:commande-et-protection'],
-  ['Programmation du microcontrôleur','Teste la boucle lecture, validité, décision, commande et journal. Pour le premier essai, remplace la commande des moteurs par un message série.','Code commenté, référence de version et tests de branchement.', 'informatique:cpp-boucle-embarquee'],
+  ['Programmation du microcontrôleur','Teste la boucle lecture, validité, décision, commande et journal. Pour le premier essai, remplace la commande des moteurs par un message série.','Code commenté, référence de version et tests des branches logiques sur traces fictives.', 'informatique:cpp-boucle-embarquee'],
   ['Installation et étalonnage des capteurs','Aligne le capteur et compare plusieurs lectures à des distances de référence. Identifie les cibles et éclairages difficiles.','Tableau des lectures, unité, correction du biais éventuel et dispersion.', 'methode:protocole-robotique'],
   ['Programmation des déplacements','Simule ligne droite, rotation sur place et arc. Vérifie les signes gauche et droite avant un essai roues levées.','Prévisions, code et comparaison avec mesures indépendantes au sol.', 'robotique:mobile-differentiel'],
   ['Évitement des obstacles','Teste une lecture normale, une lecture périmée et un obstacle proche. Arrête sur lecture invalide. Vérifie le seuil d’arrêt en zone dégagée.','Seuil calculé, cas limites et relevés de freinage.', 'robotique:capteurs-obstacles'],
@@ -186,7 +186,7 @@ function engineeringAcceptancePanel(projectId=engineeringProjectKey) {
   panel.tabIndex=-1;
   const recorded=engineeringProject(projectId).acceptance||{};
   panel.innerHTML=`<h3>Exigences F01–F12</h3>
-    <p>Consigne la version, les conditions, le résultat et la décision pour chaque type de preuve.</p>
+    <p>Consigne la version, les conditions, le résultat et la décision pour chaque type de preuve. Exemple : une trace simulée peut confirmer une décision dans le modèle ; elle ne décrit pas un mouvement observé. Si tu travailles uniquement sur le dossier ou la simulation, conserve la preuve physique « À faire ».</p>
     ${definition.requirements.map(([id,label,required,criterion,modes])=>`
       <details data-engineering-requirement="${id}" class="engineering-trial">
         <summary>${id} · ${e(label)} <small data-requirement-summary>${e(engineeringAcceptanceSummary(modes,recorded[id]))}</small></summary>
@@ -391,7 +391,7 @@ function engineeringTechnicalDossier(office) {
   panel.innerHTML=`<h3>Dossier technique AU-01 · Révision D</h3>
     <p>Le plateau, les supports et leur dégagement nominal sont vérifiés dans FreeCAD. Le diagnostic du capteur a été compilé pour Arduino Uno avec des sorties moteur maintenues à LOW. La réception mécanique, électrique et logicielle du robot reste à effectuer.</p>
     <ul>${docs.map(([label,path,download])=>`<li><a href="docs/${path}" ${download?'download':'target="_blank" rel="noopener"'}>${e(label)}</a></li>`).join('')}</ul>
-    <p>Après la mise en cache de l’application, les documents intégrés sont accessibles hors connexion. Les essais physiques sont renseignés dans le hangar.</p>
+    <p>Après la mise en cache de l’application, les documents intégrés sont accessibles hors connexion. Tu peux étudier sur dossier, sans fabrication ni achat : justifie le calcul, identifie son domaine puis consigne la trace de simulation séparément. Les essais physiques ne sont renseignés dans le hangar que s’ils ont réellement été effectués ; sinon leur verdict reste ouvert.</p>
     <p><strong>Travail attendu :</strong> ${office?'justifier les hypothèses, comparer les composants, contrôler les interfaces et consigner les décisions dans le dossier de conception.':'suivre les portes de validation du guide, conserver les résultats négatifs et distinguer simulation et mesures physiques dans les missions et le journal.'}</p>`;
   return panel;
 }

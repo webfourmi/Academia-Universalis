@@ -86,6 +86,10 @@ const {chromium,devices}=require('playwright');
     return [r.ok,(await r.text()).includes('Semestre II')];
   });
   assert.deepEqual(fromCache,[true,true]);
+  await page.evaluate(()=>spaceLesson('informatique','sql-integrite'));
+  assert.ok(await page.getByText(/COUNT\(m.mm\)=0 mesure non nulle/).filter({visible:true}).first().isVisible());
+  assert.equal(await page.locator('#lesson-reading').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
+  assert.match(await page.evaluate(()=>locateLesson('informatique','sql-integrite').lesson.correction),/B a zéro mesure non nulle/);
   assert.deepEqual(errors,[]);
   console.log('Informatique A1 : navigation mobile, atelier, épreuve et reprise des données hors connexion.');
  }finally{await browser.close();}

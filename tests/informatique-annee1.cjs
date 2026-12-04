@@ -34,6 +34,20 @@ for(const lesson of added){
 }
 const definitions=ev('infoAnnualDefinitions');
 assert.equal(definitions.length,12);
+assert.equal(ev('Object.keys(infoAnnualRecall).length'),12);
+for(const def of definitions){
+ const lesson=course.lessons.find(l=>l.id===def.id);
+ const [prompt,answer]=ev('infoAnnualRecall')[def.id];
+ assert.notEqual(prompt,def.td[0],def.id);
+ assert.notEqual(answer,def.td[1],def.id);
+ assert.equal(lesson.revisionQuestions[0].prompt,prompt,def.id);
+ assert.equal(lesson.practice[0][1],def.td[0],def.id);
+ assert.ok(ev(`a1InquiryFor('informatique','${def.id}')`));
+}
+const sql=course.lessons.find(l=>l.id==='sql-integrite');
+assert.match(sql.correction,/B a zéro mesure non nulle, moyenne NULL/);
+assert.match(sql.code,/\("B", 0, None, 1\)/);
+assert.match(course.lessons.find(l=>l.id==='c-memoire').sections[3][1],/ne prouve ni la durée de vie ni la taille/);
 const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'academia-info-a1-'));
 try{
  for(const def of definitions){
