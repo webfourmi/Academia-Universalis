@@ -227,7 +227,8 @@ function showMathFoundationLesson(content,lesson) {
   const quiz=model ? mathModelQuiz : guide.quiz;
   const cards=mathFoundationCards(lesson);
   const initial=S.notes[key+'-tentative'] || '';
-  const reading=`    <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
+  const reading=`<div id="a1-inquiry-reading" tabindex="-1">${a1InquiryCard('math',lesson.id,'opening')}</div>
+    <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
 `;
   const documents=`    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}
@@ -272,7 +273,7 @@ function showMathFoundationLesson(content,lesson) {
       <p>${e(lesson.objective)}</p>${prerequisiteDetails(lesson)}`,{open:true})}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${learningSection('documents','Documents et sources',documents)}
-    ${learningSection('exercices','Exercices d’application',proof+transferSection)}
+    ${learningSection('exercices','Exercices d’application',proof+transferSection+a1InquiryTransfer('math',lesson.id))}
     ${learningSection('laboratoire','Laboratoire interactif',mathVisualLab(lesson)+mathExplorationPanel(lesson))}
     ${learningSection('quiz','Quiz',mathModelQuizMarkup(quiz))}
     ${learningSection('travaux','Séminaire',model?mathModelSeminar():mathFoundationSeminar(key,guide))}
@@ -280,6 +281,7 @@ function showMathFoundationLesson(content,lesson) {
     <div data-lesson-tutor-slot></div>
     ${learningSection('annotations','Mes annotations',`<label for="math-lesson-note">Mes notes</label>
       <textarea id="math-lesson-note" rows="6" maxlength="12000">${e(S.notes['math:'+lesson.id])}</textarea>`)}`;
+  bindA1Inquiry(content,'math',lesson.id);
   content.append(glossaryPanel({courseKey:'math'}));
   installSavedAnswer(content.querySelector('#math-lesson-note'),'math:'+lesson.id);
 
