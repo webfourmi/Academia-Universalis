@@ -95,8 +95,8 @@ registerA1Inquiry({logique:{
  'Marque les occurrences libres avant d’effectuer une moindre substitution.',
  'Compare (∃x F(x))∧G(x) avec ∃x(F(x)∧G(x)). Domaine a,b ; F vaut seulement pour a et G seulement pour b.',
  'Dans la première formule, G(x) conserve un x libre ; avec x=b, la formule est vraie. Dans la seconde, un même objet doit vérifier F et G, impossible dans ce modèle. Déplacer une parenthèse modifie la portée, pas seulement la présentation.',
- 'Un modèleur veut remplacer l’entrée libre a par y dans ∃y K(a,y), en traitant a comme une place de variable. Il obtient ∃y K(y,y). Pourquoi son résultat peut-il changer les décisions ? Reconstruis l’écriture voulue.',
- 'Le y introduit a été capturé par ∃y. Renommer d’abord le y lié en z, puis écrire ∃z K(y,z). Sur un domaine {p,q} où seul K(p,q) est vrai, la nouvelle formule est vraie pour y=p, tandis que ∃y K(y,y) est fausse.',
+ 'Un dossier écrit F(u) ∧ ∃v ∀w R(u,v,w) ; u, v, w représentent des variables. Le dossier F doit recevoir la même valeur de v partout où u est libre, tandis que le choix interne d’un témoin ne doit pas changer. Un lecteur propose F(v) ∧ ∃v ∀w R(v,v,w). Diagnostique ce qui ne va pas et corrige l’expression. Pour éprouver les deux lectures, prends deux objets a et b, F vrai pour a seulement et R vrai seulement pour les triplets (a,b,a) et (a,b,b), avec v libre attribué à a.',
+ 'Le v substitué à u doit rester libre dans F et dans R. Renomme d’abord le v lié en z (une variable fraîche), puis écris F(v) ∧ ∃z ∀w R(v,z,w). Pour v=a, F(a) est vraie et z=b rend R(a,b,w) vraie pour a et b. La version proposée exige un triplet R(v,v,w) pour tout w ; aucune des seules lignes vraies ne possède ses deux premières places égales. Elle est fausse alors que la formule corrigée est vraie.',
  'Dans ∀x (H(x) ∨ R(x,y)), quelle variable reste libre ?',
  'y reste libre ; chaque occurrence de x se trouve dans la portée de ∀x, et aucun quantificateur ne lie y.'
  ],
@@ -135,7 +135,7 @@ registerA1Inquiry({logique:{
  'Choisis d’abord une situation candidate, puis cherche une contradiction si elle échoue.',
  'Teste les clauses A∨B, ¬A∨B, ¬B.',
  'Les deux premières se résolvent sur A en B ; ajoutée à ¬B, cette conséquence donne la clause vide. Aucun modèle n’existe. En retirant ¬B, B vrai suffit pour satisfaire les autres, quelle que soit la valeur de A.',
- 'Un règlement autorise P si Q est vrai et impose Q si P est vrai. Une contrainte supplémentaire interdit P. Le système est-il incohérent ? Que peut-on déduire sur Q ?',
+ 'Un modèle n’admet que des situations où Q vrai impose P vrai et où P vrai impose Q vrai. Une troisième contrainte impose P faux. Le système est-il incohérent ? Que peut-on déduire sur Q ?',
  'Interpréter les deux conditions comme Q→P et P→Q. Avec ¬P, la première implique ¬Q. Le modèle P faux, Q faux satisfait le tout : le système est donc cohérent. Il ne faut pas lire une implication comme si elle obligeait son antécédent.',
  'Pour vérifier si des prémisses donnent nécessairement A, que cherche-t-on exactement ?',
  'Un modèle des prémisses avec A fausse. S’il en existe un, la conséquence échoue ; si leur réunion avec ¬A est insatisfaisable, la conséquence est valide.'
@@ -210,6 +210,12 @@ registerA1CharterCases({logique:{
 }});
 
 registerA1CharterInstaller(()=>{
+ const russell=logicLessons.find(l=>l.id==='russell-ensembles');
+ if(russell){
+  const example=russell.sections.find(([title])=>title==='Exercice guidé');
+  if(example)example[1]+=' Pour avancer : première candidate, ∅. L’ensemble vide n’a aucun membre, donc ∅ ∉ ∅. Deuxième candidate, {∅}. Son seul membre est ∅ : {∅}, qui contient un élément, n’est pas ∅ et ne figure pas parmi ses propres membres. Les deux passent le filtre, donc Rₐ = {∅, {∅}} = A dans ce cas. Relis maintenant la liste des deux candidats : elle ne contient pas A lui-même. Écrire « toutes les fiches retenues faisaient partie du dossier » (Rₐ ⊆ A) n’affirme pas « le dossier des fiches retenues était l’une des fiches de départ » (Rₐ ∈ A). L’exemple n’est pas la preuve générale : celle-ci suppose Rₐ ∈ A et en tire une contradiction.';
+ }
+
  const applied=[
   ['boole',1,[0,1,2],[1,2,3],'Rappel facultatif : savoir construire la table de vérité de ET et distinguer un booléen d’une mesure physique.','Une condition de permission s’évalue avec tous ses drapeaux et son éventuel veto ; elle n’est pas à elle seule une preuve sur l’état physique.'],
   ['algorithmes-etats',5,[1,4,5,6],[1,2,6,7],'Rappel facultatif : lire une condition booléenne et distinguer l’état présent de l’événement qui survient.','Déclare les priorités avant d’exécuter une transition ; vérifie séparément état initial, maintien et portée de l’invariant.']

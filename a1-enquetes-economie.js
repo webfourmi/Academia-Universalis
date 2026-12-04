@@ -106,7 +106,7 @@ registerA1Inquiry({economie:{
   'Données fictives, même population de référence de 800 personnes : 480 en emploi et 60 en chômage au sens de l’enquête ; 20 de ces dernières cessent de rechercher et ne satisfont plus les conditions de classement, sans trouver d’emploi.',
   'Avant, 540 actifs et 60 chômeurs : environ 11,1 % de chômage. Après, 520 actifs et 40 chômeurs : environ 7,7 %. Le taux d’emploi reste 480/800 = 60 %, l’activité passe de 67,5 % à 65 %. La baisse de chômage ne prouve donc pas une création d’emploi ; des situations proches de l’activité peuvent être classées différemment selon les conditions de l’enquête.',
   'Un autre territoire gagne de nouveaux habitants en âge de travailler, dont une partie ne travaille pas encore. Le nombre d’emplois augmente. Peut-on dire que l’accès à l’emploi s’améliore à partir du compte brut ?',
-  'Non. Comparer les emplois à la population de référence de chaque date, et les personnes sans emploi aux actifs pour le chômage. Examiner la composition et l’évolution des groupes, ainsi que l’incertitude d’enquête ; une hausse du nombre peut coexister avec une baisse du taux.',
+  'Non. Comparer les emplois à la population de référence de chaque date, et les personnes classées au chômage selon la définition de l’enquête aux actifs pour le taux de chômage. Examiner la composition et l’évolution des groupes, ainsi que l’incertitude d’enquête ; une hausse du nombre peut coexister avec une baisse du taux.',
   'Une personne sans emploi qui n’est pas disponible et n’a ni recherché un travail ni déjà trouvé un emploi qui commence bientôt est-elle automatiquement chômeuse au sens du BIT ?',
   'Non. Le chômage au sens du BIT exige des conditions définies d’absence d’emploi, de disponibilité et de démarche ou de prise d’emploi prochaine. Consulter la classification et les indicateurs proches pour une autre question.'
  ],
@@ -235,9 +235,19 @@ function installA1EconomieCharter(){
   lesson.plan=lesson.plan||lesson.sections.map(([heading],i)=>[i,heading]);
   lesson.overview=lesson.overview||'<p>La leçon part d’une comparaison économique sous hypothèses. L’enquête d’ouverture permet de les examiner avant de passer au modèle.</p>';
   lesson.learningSummary=summary;
-  lesson.assessmentGuide={...previous,quiz,exercise,seminar,rubric:[definition+' · 6 points',application+' · 8 points','Interpréter avec une unité et une limite justifiées · 6 points'],answer:(previous.answer||lesson.seminarCorrection||inquiry[5])+' À reprendre : '+lesson.sections[seminar.at(-1)][0]+'.'};
+  const answer=(previous.answer||lesson.seminarCorrection||inquiry[5]).replace(/^Critères : [^.]*\. /,'');
+  if(lesson.seminarCorrection)lesson.seminarCorrection=lesson.seminarCorrection.replace(/^Critères : [^.]*\. /,'');
+  lesson.assessmentGuide={...previous,quiz,exercise,seminar,rubric:[definition+' · 6 points',application+' · 8 points','Interpréter avec une unité et une limite justifiées · 6 points'],answer:answer+' À reprendre : '+lesson.sections[seminar.at(-1)][0]+'.'};
   lesson.quiz=[...lesson.quiz.slice(0,3),lesson.quiz[3]+' À reprendre : '+lesson.sections[quiz][0]+'.'];
   lesson.correction+=' Vérification : nommer l’unité ou le critère, puis distinguer le résultat du modèle et la portée de son interprétation. À reprendre : '+lesson.sections[exercise[0]][0]+'.';
+ }
+ const worked={
+  arbitrages:[3,' Raisonne d’abord à durée et possibilités identiques : le tutorat rapporte 24 − 7 = 17 €, la traduction 19 €. Si le seul objectif est le gain net, choisis la traduction. Le coût d’opportunité vaut 17 € (l’alternative sacrifiée) et non 2 € (le gain supplémentaire obtenu). Le classement peut changer si les deux activités n’occupent plus la même durée.'],
+  'emploi-activite':[2,' Exemple fictif : sur 100 personnes, 60 sont en emploi, 10 au chômage et 30 inactives. Cinq chômeurs cessent de rechercher et deviennent inactifs, sans autre changement. Actifs avant : 70 ; après : 65. Chômage : 10/70 ≈ 14,3 %, puis 5/65 ≈ 7,7 %. Emploi : 60/100 = 60 % aux deux dates. Activité : 70/100, puis 65/100. Compare les fractions et leurs dénominateurs avant de parler d’une amélioration.']
+ };
+ for(const [id,[section,addition]] of Object.entries(worked)){
+  const lesson=firstYearCourses[5].lessons.find(l=>l.id===id);
+  if(lesson)lesson.sections[section][1]+=addition;
  }
  const institutions=firstYearCourses[5].lessons.find(l=>l.id==='institutions');
  institutions.quiz=['Si un prix plafond limite les ventes, quelle observation indique directement une demande non satisfaite ?', ['Le nombre de demandes restées sans place au prix plafond.','Le prix annoncé sans relevé de demandes.','Le montant dépensé par un acheteur servi.'],0,'Observer les demandes non servies renseigne sur le rationnement ; un prix affiché ou le paiement d’un seul acheteur ne décrit pas l’accès effectif. À reprendre : Décrire l’allocation.'];
