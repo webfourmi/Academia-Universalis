@@ -21,6 +21,7 @@ jobs:
       - run: node tests/literature-year1.cjs
       - run: node tests/physics-year1.cjs
       - run: node tests/logic-cycle2.cjs
+      - run: node tests/informatique-annee1.cjs
       - run: node tests/engineering.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
@@ -49,6 +50,7 @@ jobs:
           node tests/literature-year1-browser.cjs
           node tests/physics-year1-browser.cjs
           node tests/logic-cycle2-browser.cjs
+          node tests/informatique-annee1-browser.cjs
           node tests/catalog-layout.cjs
           node tests/learning-comfort-browser.cjs
           node tests/backup-folder-browser.cjs
