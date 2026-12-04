@@ -72,7 +72,9 @@ const {chromium,devices}=require('playwright');
   for(const {course,ids} of coverage){
    assert.deepEqual(examples.filter(row=>row.course===course).map(row=>row.id).sort(),ids.sort(),course+' : couverture du catalogue');
   }
-  assert.equal(examples.reduce((sum,row)=>sum+row.sections.length,0),82);
+  const counts=Object.fromEntries(coverage.map(({course})=>
+   [course,examples.filter(row=>row.course===course).reduce((sum,row)=>sum+row.sections.length,0)]));
+  assert.deepEqual(counts,{litterature:49,philosophie:41});
   assert.ok(examples.every(row=>row.sections.length&&!row.invalid.length));
   for(const {course,id,sections} of examples){
    await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
