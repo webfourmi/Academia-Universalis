@@ -7,16 +7,25 @@ Sapere aude — Ose savoir. Un monde, mille regards, une quête du savoir.
 Université personnelle indépendante, cosmopolite, sans diplôme officiel. Ambition : une formation
 exigeante, en français, fondée sur les ressources scientifiques et universitaires mondiales.
 Application PWA sans API payante, données locales et sauvegardes exportables.
+
 ## 1. Charte fondatrice
+
 ### 1. Rigueur — Chaque affirmation importante doit être reliée à une source sérieuse et vérifiée.
 Distinguer preuves, hypothèses et controverses.
+
 ### 2. Excellence accessible — Expliquer sans appauvrir ; proposer des objectifs explicites et une
 progression adaptée.
+
 ### 3. Liberté intellectuelle — Développer le raisonnement, la contradiction et la pensée autonome.
+
 ### 4. Universalité — Étudier les traditions intellectuelles de tous les continents dans leur contexte.
+
 ### 5. Dialogue des disciplines — Relier sciences, humanités, arts et technologies.
+
 ### 6. Expérience — Faire observer, expérimenter, résoudre et créer.
+
 ### 7. Apprentissage permanent — Permettre une formation à tout âge et à son rythme.
+
 ### 8. Savoir sans frontières — Sélectionner les ressources pour leur qualité, non pour leur seule
 renommée. Respecter les langues, les droits et la diversité culturelle.
 
@@ -68,15 +77,25 @@ Chaque leçon : objectifs, prérequis, cours original en français, documents co
 ou lecture, activité active, quiz corrigé, séminaire, bibliographie et révision espacée. Les médias
 sont choisis pour leur utilité pédagogique et leur exactitude.
 Contrôle qualité avant publication
+
 ### 1. Sources consultées et fiables
+
 ### 2. Bibliographie vérifiable
+
 ### 3. Exactitude des données
+
 ### 4. Distinction faits et hypothèses
+
 ### 5. Objectifs mesurables
+
 ### 6. Progression cohérente
+
 ### 7. Illustrations exactes et utiles
+
 ### 8. Exercices corrigés
+
 ### 9. Évaluation de compréhension
+
 ### 10. Relecture critique (expert indépendant lorsque possible)
 Campus numérique
 Accueil, études, bibliothèque, Atlas des savoirs, carnet, planning, amphithéâtre, séminaires,
@@ -86,20 +105,33 @@ développer progressivement.
 ## 4 bis. Référentiel pédagogique des leçons
 Complément adopté le 27 novembre 2026. Applicable aux quatre années et à toutes les disciplines, en
 complément de la section 4.
+
 ### 1. Introduction : Problématique, durée, niveau et prérequis.
+
 ### 2. Objectifs : Compétences précises et mesurables.
+
 ### 3. Cours théorique : Cours original en français, progressif et documenté ; documents commentés,
 conférence ou lecture.
+
 ### 4. Supports visuels : Cartes, chronologies, schémas, tableaux ou illustrations exacts et utiles.
+
 ### 5. Recherche scientifique : Publications originales pertinentes, méthodes, résultats, limites et
 incertitudes.
+
 ### 6. Étude de cas : Analyse de données ou de documents authentiques.
+
 ### 7. Activité pratique : Expérience, laboratoire, atelier ou analyse documentaire avec corrigé.
+
 ### 8. Évaluation formative : Quiz et justification des réponses.
+
 ### 9. Séminaire universitaire : Travail approfondi, corrigé indicatif et barème.
+
 ### 10. Glossaire : Définitions rigoureuses des notions essentielles.
+
 ### 11. Révision active : Cartes de mémorisation et rappels espacés.
+
 ### 12. Bibliothèque scientifique : Bibliographie vérifiée et lectures complémentaires.
+
 ### 13. Bilan éditorial : Contrôles effectués, limites et état de validation.
 Règles d’application
 Adapter les supports et les activités à la discipline et aux trois rythmes de la charte. Justifier les
@@ -111,6 +143,7 @@ indépendante comme acquise sans preuve. Le contrôle qualité de la section 4 r
 des savoirs
 Complément adopté le 27 novembre 2026. Applicable aux quatre années et à toutes les disciplines,
 en complément des sections 4 et 4 bis.
+
 ### 1. Authenticité et distinction des supports
 Privilégier les documents scientifiques authentiques : photographies de spécimens, archives,
 fac-similés, cartes, données expérimentales, observations instrumentales et numérisations issues
@@ -120,17 +153,20 @@ Identifier explicitement la nature de chaque support : document original, photog
 numérisation, reconstruction, schéma conceptuel ou illustration générée par IA. Une reconstruction
 ou une image générée ne constitue jamais une preuve scientifique. Signaler les parties restituées,
 les incertitudes et les limites de fidélité ; ne pas inventer d’échelle ou de mesure.
+
 ### 2. Fiche documentaire et droits
 Pour chaque document, renseigner, selon sa nature : titre, auteur ou institution, date, provenance,
 identifiant de collection ou DOI, lien pérenne, date de consultation, licence et attribution, contexte
 scientifique, échelle si connue et limites. Vérifier l’identification, les droits de reproduction et de
 modification avant intégration. En cas de droits incertains, proposer un lien vers la source plutôt
 qu’une copie.
+
 ### 3. Atlas scientifique interactif
 Développer progressivement un atlas transversal, relié aux leçons et à la bibliothèque. Chaque
 fiche peut réunir un document authentique, un schéma annoté, un commentaire scientifique, un
 exercice d’observation corrigé et, si disponible et librement réutilisable, un modèle 3D manipulable.
 Prévoir des recherches par discipline, période, région et type de document.
+
 ### 4. Accessibilité et contrôle éditorial
 Prévoir des légendes lisibles, des descriptions textuelles et une alternative aux interactions 3D.
 Favoriser les ressources librement réutilisables et consultables hors connexion lorsque la licence le
@@ -144,32 +180,38 @@ exigences de la section 4 bis demeurent applicables.
 pédagogique et cohérence des évaluations
 Complément du 28 novembre 2026. Applicable aux quatre années et à toutes les disciplines, en
 complément des sections 4, 4 bis et 4 ter.
+
 ### 1. Structure obligatoire
 Chaque leçon présente une introduction, une problématique, les prérequis, les objectifs mesurables
 et un plan numéroté, hiérarchisé et cliquable. Le cours magistral original en français suit ce plan,
 explique les notions, leurs relations et leurs applications, puis se termine par une synthèse des
 acquis essentiels.
+
 ### 2. Autonomie pédagogique
 Le cours et ses documents intégrés transmettent toutes les connaissances et méthodes nécessaires
 aux évaluations obligatoires. Les articles externes enrichissent et approfondissent le cours ; ils ne
 remplacent pas les explications indispensables. Prévoir trois niveaux de lecture : socle essentiel,
 approfondissement universitaire et recherche, en cohérence avec les rythmes de la charte.
+
 ### 3. Alignement des évaluations
 Relier chaque question de compréhension et chaque item de quiz à un objectif et à une section
 précise du cours. Les séminaires mobilisent des connaissances, méthodes et documents
 préalablement présentés ou fournis dans le dossier de travail. Ils peuvent exiger une argumentation
 originale, sans imposer de connaissances préalables non enseignées. Identifier séparément les
 activités facultatives de recherche.
+
 ### 4. Corrections et navigation
 Fournir des corrections argumentées, des justifications pour les quiz et des critères de réussite pour
 les séminaires, avec renvois vers les sections pertinentes. Conserver un accès direct et
 contextualisé aux articles associés, ouverts dans un nouvel onglet afin de préserver la lecture du
 cours. Signaler les ressources nécessitant une connexion.
+
 ### 5. Adaptation disciplinaire
 En histoire, articuler le récit et l’analyse autour de repères chronologiques, cartes, acteurs, sources
 primaires commentées et débats historiographiques lorsque pertinents. Dans les autres disciplines,
 adapter les exemples, démonstrations, expériences et études de cas sans réduire les exigences
 communes.
+
 ### 6. Contrôle qualité obligatoire
 Avant publication, vérifier le plan, la progression, la couverture de chaque objectif et la
 correspondance entre cours et évaluations. Contrôler les corrections, les renvois, les liens et la
@@ -187,6 +229,15 @@ Adopté le 4 décembre 2026. Applicable aux notions essentielles de chaque leço
 3. **Réutiliser.** Proposer une situation nouvelle, sans annoncer la méthode à employer. L’étudiant doit reconnaître quand la notion est utile, s’en servir, justifier sa démarche et en préciser les limites lorsque c’est pertinent. Changer les chiffres ou les noms d’un exemple ne suffit pas.
 4. **Corriger et vérifier.** Rendre le corrigé accessible après une tentative, sans le révéler par défaut. Expliquer les étapes, les erreurs fréquentes et le passage utile à reprendre. En relecture, repérer pour chaque notion essentielle l’explication, l’exemple guidé, le rappel différé et la tâche de transfert. La présence de ces éléments permet une validation éditoriale ; l’apprentissage réellement acquis ne peut être confirmé sans observer des productions d’étudiants.
 
+### Une question avant la théorie
+
+Chaque leçon commence par une question, une énigme ou un cas concret qui donne une raison de chercher. Avant d’introduire les définitions ou les formules, inviter l’étudiant à faire une prédiction, à proposer une interprétation ou à prendre position et à dire pourquoi.
+
+Mettre cette première réponse à l’épreuve par une expérience simple et sûre, une simulation, des données, des documents commentés ou un contre-exemple, selon la discipline. Distinguer ce qui est observé, simulé ou supposé. Expliquer ensuite ce que la mise à l’épreuve permet de conclure, et ce qu’elle ne permet pas de trancher. Passer des mots au schéma, au graphique ou aux symboles lorsque cela aide à comprendre, puis revenir à la situation de départ. Terminer par un cas réellement nouveau à résoudre seul, puis un rappel différé.
+
+Pour vérifier l’application de cette règle, repérer dans la leçon la question initiale, l’occasion de répondre avant l’explication, la mise à l’épreuve et le retour sur le raisonnement. Une anecdote décorative, une réponse révélée d’emblée ou une activité imposée sans utilité ne répondent pas à cette exigence.
+
+Inspiration pédagogique : l’usage d’énigmes et le passage entre plusieurs représentations dans le [cours de Mathématiques et Logique de l’ULB, coordonné par Fabrizio Bucella](https://www.ulb.be/fr/programme/math-p1107). Le déroulé ci-dessus est celui d’Academia Universalis ; les ressources externes restent facultatives.
 
 ## 5. Feuille de route
 V0.1 : socle, 32 matières et 40 thèmes de première année. V0.2 : charte, atlas documentaire,

@@ -2,6 +2,8 @@
 
 Charte : [édition consolidée du 4 décembre 2026](../CHARTE.md). Les règles de 2026-11-29 et du 1er décembre restent applicables. Situation de référence : application V0.63.2, commit publié `55d903c6a10c57e28668ba40eb8dddc51c351649`.
 
+La règle « Une question avant la théorie » a été ajoutée après cet audit. Les rapports existants ne certifient pas son application : les prochaines relectures vérifieront la question d’entrée, la réponse avant explication, la mise à l’épreuve et le retour sur le raisonnement.
+
 Examiner d’abord les disciplines de l’année 1, puis les enseignements appliqués et les cours publiés des années 2 à 4. Séparer programme prévu, contenu publié et preuves observées. Les rapports de l’audit V0.61 donnent un point de comparaison historique ; leurs scores ne sont pas ceux de la version actuelle.
 
 | Famille d’exigences | Vérification à consigner |
