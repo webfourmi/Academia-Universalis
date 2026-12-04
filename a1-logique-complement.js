@@ -144,14 +144,26 @@ const logicCycleThreeData=[
 
 ];
 
+// Sections à base zéro : retenir la règle réellement mobilisée, non un numéro de gabarit.
+const logicCycleThreeAlignment=[
+ [0,[0,1,2,3],[0,1,3],'Reconnaître une occurrence liée et une occurrence libre dans une formule simple.','Repère la portée avant de remplacer ; un nom frais évite qu’une occurrence libre devienne liée.'],
+ [2,[0,1,2],[0,2,3],'Reconnaître les symboles ∃ et ∀ et dire quand deux noms peuvent désigner le même objet.','Déclare si tu veux l’existence, la distinction entre témoins ou l’unicité : les trois ne se confondent pas.'],
+ [2,[0,1,2,3],[0,2,3],'Appliquer modus ponens et identifier une hypothèse non déchargée.','Précise ce que la preuve peut faire sous un nom provisoire et la forme qu’elle peut conclure en le déchargeant.'],
+ [0,[0,1,2,3],[1,2,3],'Établir la table de vérité de P→Q et rappeler une équivalence de De Morgan.','Vérifie qu’une transformation conserve la vérité pour tous les choix, pas seulement sur une ligne favorable.'],
+ [0,[0,1,2],[0,1,3],'Lire un littéral, une clause et une valuation qui satisfait une disjonction.','Un modèle établit une compatibilité ; une dérivation de contradiction peut établir qu’il n’en existe aucun.'],
+ [3,[0,1,3],[1,2,3],'Distinguer une proposition universelle d’une observation dans un échantillon.','Énonce séparément ce qui a été observé, la population et les limites de la généralisation.'],
+ [1,[0,1,3],[0,2,3],'Distinguer une hypothèse locale d’une prémisse admise pendant toute la preuve.','Pour conclure par cas, vérifie que les branches couvrent les possibilités et conduisent à la même conclusion.'],
+ [1,[0,1,2],[1,2,3],'Lire une table de transitions et distinguer un cas testé d’une propriété préservée.','Contrôle l’état initial, puis chaque transition. Une égalité préservée n’exprime que la propriété annoncée.']
+];
 for(const [i,d] of logicCycleThreeData.entries()){
  const [title,goal,overview,sections,term,activity,correction,quiz,seminar,answer,research]=d;
  const id=logicCycleThreeIds[i];
- logicLessons.push({id,title,goal,overview,logicCycle:3,revision:1,prerequisite:'Rappel facultatif : connecteurs, déduction naturelle et quantificateurs (cycle II).',
-  sections,plan:sections.map(([heading],j)=>[j,heading]),sources:[...(i===5?[logicSecondary]:[logicTextbook,logicSecondary])],
+ const [quizSection,exerciseSections,seminarSections,entry,summary]=logicCycleThreeAlignment[i];
+ logicLessons.push({id,title,goal,overview,logicCycle:3,revision:1,prerequisite:'Rappel facultatif : '+entry,
+  sections,plan:sections.map(([heading],j)=>[j,heading]),sources:i===5?[[ 'Barbara Illowsky et Susan Dean · OpenStax','Introductory Statistics 2e · Data, Sampling, and Variation in Data and Sampling','2023','https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling','Échantillonnage, variations entre échantillons et biais de sélection.','anglais','04/12/2026' ]]:[logicTextbook,logicSecondary],
   dossier:sections[3][1]+' Les lectures externes [1] approfondissent le cadre. Le cas est pédagogique et inventé.',
-  glossary:[term],activity,correction,quiz,seminar,research,learningSummary:correction,
-  assessmentGuide:{quiz:1,exercise:[0,1,2],seminar:[2,3],rubric:['Traduction ou définition · 5 points','Étapes ou modèle justifiés · 10 points','Vérification et limites · 5 points'],answer},
+  glossary:[term],activity,correction,quiz,seminar,research,learningSummary:summary,
+  assessmentGuide:{quiz:quizSection,exercise:exerciseSections,seminar:seminarSections,rubric:['Traduction ou définition · 5 points','Étapes ou modèle justifiés · 10 points','Vérification et limites · 5 points'],answer},
   flashcards:[term,[activity,correction]],review:'À J+2, refais l’exercice ; à J+7, change une hypothèse et donne un modèle de contrôle ; à J+30, applique la méthode à un nouvel exemple.',
   revisionQuestions:[{kind:'recall',prompt:activity,answer:correction,notionIds:[term[0]],difficulty:'application',remediation:sections[2][0]}]});
 }

@@ -216,3 +216,52 @@ registerA1Inquiry({informatique:{
  'Pourquoi conserver aussi un test de bout en bout quand chaque transformation est déjà testée ?',
  'Il vérifie le passage effectif des données et conventions entre modules, pas seulement la correction interne des modules.']
 }});
+
+/* Le quiz renvoie au raisonnement qui le justifie, pas à une section fixe. */
+registerA1CharterInstaller(()=>{
+ const quizTargets={python:1,tests:1,embarque:0,'python-journal':0,'c-types-echantillons':3,
+  'cpp-boucle-embarquee':3,'modules-purs':3,'exceptions-contrats':1,'structures-index':2,
+  'fichiers-csv':1,'cout-algorithmes':0,'tests-contrat':1,'recherche-dichotomique':1,
+  'tris-invariants':1,'piles-files':0,'graphes-bfs':3,'sql-integrite':1,
+  'projet-reproductible':3,'octets-formats':0,'c-memoire':1,'automates-evenements':2,
+  'temps-sans-blocage':1,'trames-telemetrie':1,'integration-relecture':2};
+ const prerequisites={
+  'recherche-dichotomique':'Lire une liste triée et savoir que les indices de n éléments vont de 0 à n−1. Ici [g, d[ signifie que g est inclus et d exclu.',
+  'graphes-bfs':'Savoir ajouter en fin et retirer en tête dans une file. Une arête est une liaison entre deux sommets ; le cours précise quand compter chaque arête pour une unité.',
+  'sql-integrite':'Lire un tableau avec en-têtes et distinguer un identifiant unique d’une valeur mesurée. Aucune syntaxe SQL à mémoriser avant le cours.',
+  'octets-formats':'Savoir multiplier par 2 et lire un entier naturel. Un bit a deux valeurs ; un octet du dossier en regroupe huit. L’hexadécimal est introduit dans le cours.',
+  'c-memoire':'Savoir qu’un tableau de n éléments est indexé de 0 à n−1. Un pointeur est une valeur qui désigne un objet ; un pointeur non nul n’est pas à lui seul une taille.'
+ };
+ for(const [id,index] of Object.entries(quizTargets)){
+  const lesson=locateLesson('informatique',id)?.lesson;
+  if(!lesson?.sections[index])throw Error('Renvoi manquant Informatique : '+id);
+  lesson.assessmentGuide.quiz=index;
+  if(prerequisites[id])lesson.prerequisite=prerequisites[id];
+ }
+});
+registerA1CharterCases({informatique:{
+ 'modules-purs':[
+  'Tutoriel officiel Python Software Foundation, §6.1.1, consulté le 4 décembre 2026',
+  'Modules · Executing modules as scripts','https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts',
+  'Le tutoriel distingue l’exécution directe et l’import. Pour le vérifier sans fichier de mesures, place un appel d’affichage dans une fonction main gardée par le test du nom du module. Compare l’import dans un processus neuf et le lancement du même module comme script : seul le second doit appeler main.',
+  'L’import peut tout de même exécuter des instructions de niveau supérieur hors de cette garde. Paraphrase et exemple original ; lien vers la documentation, aucun extrait reproduit.'
+ ],
+ 'fichiers-csv':[
+  'Documentation de référence Python Software Foundation, module csv, consultée le 4 décembre 2026',
+  'csv.reader et DictReader','https://docs.python.org/3/library/csv.html#csv.reader',
+  'La documentation traite séparément le dialecte, les guillemets et la lecture. Dans notre ligne fictive « Hall, nord » suivie d’une mesure, la virgule dans le nom appartient au champ si celui-ci est cité correctement. La virgule après le guillemet ferme le premier champ. Une conversion numérique vient ensuite.',
+  'Une ligne correctement découpée ne prouve ni la présence du bon en-tête, ni la validité de la mesure. Paraphrase et cas inventé ; lien, sans reproduction.'
+ ],
+ 'sql-integrite':[
+  'Documentation officielle de SQLite, sections 1 et 2, consultée le 4 décembre 2026',
+  'SQLite Foreign Key Support','https://www.sqlite.org/foreignkeys.html',
+  'La documentation illustre le lien entre un morceau et son artiste. Transpose-le à un relevé et son capteur : dans notre tableau fictif, un relevé du capteur A17 ne peut être rattaché à un capteur absent. Si la colonne accepte NULL, l’absence explicite reste distincte d’un identifiant inconnu ; ajoute une obligation de valeur si ton contrat l’exige.',
+  'Dans SQLite, vérifier l’activation des clés étrangères pour la connexion ; ne pas supposer que le comportement d’un autre moteur est le même. Paraphrase et cas inventé ; lien, sans reproduction.'
+ ],
+ 'tris-invariants':[
+  'Guide officiel Python Software Foundation, « Sort Stability and Complex Sorts », consulté le 4 décembre 2026',
+  'Sorting Techniques · Stabilité','https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts',
+  'Le tri Python documente la stabilité : deux éléments de clé égale gardent leur ordre relatif. Sur trois fiches fictives F1(7), F2(3), F3(7), demande ce que l’on peut conclure en triant par note : F2 arrive en tête et F1 doit rester avant F3. Explique pourquoi regarder seulement les notes ne détecterait pas leur inversion.',
+  'C’est une garantie de l’outil documenté, pas de tout algorithme de tri. Paraphrase et données fictives ; lien, sans reproduction.'
+ ]
+}});

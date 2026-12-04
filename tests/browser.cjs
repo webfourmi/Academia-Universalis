@@ -638,7 +638,8 @@ async function verifyPsychology(browser, viewport) {
   await quiz.getByRole('radio').first().check();
   await quiz.getByRole('button',{name:'Vérifier ma réponse'}).click();
   await quiz.getByRole('button',{name:'Relire le passage du cours'}).click();
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-0');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-3');
+  assert.match(await page.locator('#lesson-section-3').textContent(),/Rétention et performance immédiate/);
   await validateEssential(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);

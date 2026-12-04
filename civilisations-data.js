@@ -1309,7 +1309,17 @@ const civilisations = [
     ]
   },
   {
-    id: 'nubie-kerma', title: 'Nubie et premiers États du Nil : de Qustul à Kerma',
+    id: 'nubie-kerma', revision: 2, title: 'Nubie et premiers États du Nil : de Qustul à Kerma',
+    plan:[[0,'Identifier un dossier funéraire'],[2,'Comparer les habitats et les réserves'],[4,'Tester les hypothèses de continuité et d’échanges']],
+    assessmentGuide:{
+      quiz:2, exercise:[2,3], seminar:[1,3,6],
+      rubric:['Identifier et dater les deux contextes · 6 points','Construire un indicateur comparable · 6 points','Distinguer ce que les traces appuient de ce qu’elles ne prouvent pas · 6 points','Citer les dossiers · 2 points'],
+      answer:'Comparer l’investissement et les accès par phase. Le brûle-parfum E24069 de la tombe L24, fragmentaire et restitué pour une partie du décor, éclaire la représentation funéraire d’élites. La Deffufa occidentale documente un chantier urbain transformé, non la même activité ou période. Ne pas traiter ces deux pièces comme des signes équivalents de centralisation. Pour tester une continuité, rechercher des séquences intermédiaires datées et des traces comparables de transmission.'
+    },
+    criticalDocuments:[
+      [5,'Qustul · Identifier l’objet et la restitution','Dans le résumé intégré, distinguez ce qui est assurément conservé de ce qui relève de la restitution du décor.','La notice E24069 identifie le brûle-parfum fragmentaire de la tombe L24. La couronne blanche relève d’une lecture du décor reconstitué ; le dépôt funéraire est enregistré, mais ne fixe ni la priorité d’une royauté ni la limite de son territoire.'],
+      [2,'Pré-Kerma · Lire la relation entre habitat et nécropole','Les fosses sous les tombes et les céramiques apparentées à d’autres sites établissent-elles une continuité avec Kerma ?','La relation physique établit un ordre local entre occupations et tombes. La comparaison de céramiques aide à situer des horizons ; la continuité d’occupation exigerait des séquences intermédiaires et des usages reliés.']
+    ],
     goal: 'Comparer les preuves funéraires, domestiques et urbaines, puis tester deux modèles d’organisation politique en Nubie.',
     prerequisite: 'Repères facultatifs : Nil et royauté ; méthodes archéologiques. Une sépulture, un habitat et une inscription renseignent des pratiques et des échelles différentes. Les dates av. n. è. décroissent vers le présent.',
     overview: "<p><strong>Question directrice.</strong> Comment reconstruire des pouvoirs nubiens sans faire de la documentation égyptienne le cadre de toute l’enquête ? Nous partirons des objets et habitats de la vallée, puis suivrons les transformations de Kerma et les échanges entre plusieurs régions.</p><p><strong>Repères.</strong> Basse-Nubie désigne ici les régions d’aval proches des deux premières cataractes. La région de Kerma est en Haute-Nubie, au sud de la troisième. Ce sont des repères géographiques souples, distincts des frontières politiques. [2, 4]</p>",
@@ -1326,7 +1336,7 @@ const civilisations = [
       [['Qustul', 'Cimetière L, E24069', 'Quels réseaux diffusent les codes visuels ?'],
        ['Pré-Kerma', 'Fosses et céramiques sous une nécropole', 'Quelles unités stockent et à quelle date ?'],
        ['Kerma', 'Habitats, réserves, Deffufa', 'Qui finance, décide et accède ?']]],
-    dossier: 'Les paragraphes intégrés sur les tombes pillées, la céramique de Saï et les secteurs de Kerma fournissent trois archives comparables. Pour chacune, écrivez une preuve employable et une question qu’elle laisse ouverte.',
+    dossier: 'Utilisez les résumés intégrés (tombes pillées, céramiques associées aux fosses et secteurs de Kerma). Pour chaque trace, écrivez ce qui est observé, quelle hypothèse peut être mise à l’épreuve et ce qui manque encore. Les publications liées servent à vérifier les descriptions ou approfondir ; elles ne sont pas nécessaires pour répondre.',
     activity: 'Dossier fictif. Une parcelle livre douze fosses. Sept sont comblées avant la construction du mur qui borde les cinq autres. Comparez deux hypothèses sur la gestion du stockage et le rôle du contexte.',
     correction: 'Il faut distinguer au minimum deux états. Le total de douze n’est pas le nombre de stocks simultanés. Des unités domestiques successives et un stockage partagé restent plausibles ; comparer la distribution des volumes, les accès et des datations de dépôts primaires.',
     quiz: ['Quelle preuve renforcerait le mieux l’hypothèse de continuité entre deux habitats ?', ['Un nom donné tardivement', 'Des occupations rapprochées, des contextes datés et des continuités techniques contrôlées', 'Deux objets de forme vaguement semblable'], 1, 'Une suite de contextes rapproche les occupations dans le temps et permet de tester les ressemblances et les ruptures.'],

@@ -97,17 +97,26 @@ function logicFormalModel(id){
  throw new Error('Atelier logique inconnu');
 }
 
+const logicCycleTwoAlignment={
+ 'connecteurs-logiques':{quiz:1,exercise:[1,2],seminar:[1,2,3],recap:'Pour relire une règle, identifie les propositions et vérifie chaque valuation qui distingue ET, OU et les conditions.'},
+ 'tables-equivalences':{quiz:2,exercise:[0,1,2],seminar:[1,2,3],recap:'Une équivalence exige l’accord sur toutes les valuations ; pour la réfuter, une seule divergence suffit.'},
+ 'deduction-naturelle':{quiz:2,exercise:[1,2,3],seminar:[0,2,3],recap:'Vérifie quelles hypothèses sont ouvertes à chaque ligne, puis ce qui reste après une décharge.'},
+ 'quantificateurs':{quiz:3,exercise:[1,2,3],seminar:[0,1,2],recap:'Annonce le domaine et l’ordre des quantificateurs ; le témoin peut dépendre de l’objet choisi.'},
+ 'contre-modeles-predicats':{quiz:2,exercise:[0,1,2],seminar:[0,2,3],recap:'Une classe sans élément peut rendre une règle universelle vraie sans établir la moindre existence.'},
+ 'russell-ensembles':{quiz:2,exercise:[0,2,3],seminar:[1,2,3],recap:'Distingue appartenance et inclusion, puis limite explicitement le domaine dans lequel on filtre.'}
+};
 function logicLessonFrom(d){
  const [id,title,goal,overview,sections,dossier,terms,activity,correction,quiz,transfer,seminar,answer,research]=d;
  const model=logicFormalModel(id);
+ const {recap,...alignment}=logicCycleTwoAlignment[id];
  return {id,title,goal,overview,revision:1,logicCycle:2,logicLab:model,
   prerequisite:'Rappels facultatifs : reconnaître une prémisse et une conclusion. Les symboles sont expliqués dans le cours.',
   sections:[...sections,['Exercice guidé',activity],['Glossaire',terms.map(([n,x])=>n+' : '+x).join(' ')]],
   plan:[[0,'Définir et distinguer'],[2,'Vérifier sur un exemple'],[4,'S’exercer et réviser']],
   diagram:['Un cas du laboratoire (résultat calculé)',model.headers,model.models[0].rows],
   sources:id==='russell-ensembles'?[logicRussellSource,logicSecondary]:[logicTextbook,logicSecondary],
-  dossier,glossary:terms,activity,correction,quiz,practiceQuiz:transfer,seminar,research,
-  assessmentGuide:{quiz:0,exercise:[1,2,4],seminar:[0,2,3],rubric:[
+  dossier,glossary:terms,activity,correction,quiz,practiceQuiz:transfer,seminar,research,learningSummary:recap,
+  assessmentGuide:{...alignment,rubric:[
     '4 points · Définir les propositions, symboles ou objets.',
     '6 points · Justifier la traduction ou chaque étape de l’inférence.',
     '6 points · Construire une vérification, un témoin ou un contre-modèle.',
@@ -230,4 +239,37 @@ for(const d of logicCycleTwoContent)logicLessons.push(logicLessonFrom(d));
 if(typeof firstYearCourses!=='undefined'&&firstYearCourses[6]){
  firstYearCourses[6].title='Logique · Des arguments aux preuves';
  firstYearCourses[6].introduction='Deux cycles : évaluer un raisonnement, puis apprendre à le formaliser, le prouver ou le réfuter. Les compléments de mécatronique restent disponibles séparément.';
+}
+
+/* Leçons historiques : on garde l’identité, les réponses et le texte du cours
+   installé, et on explicite la question de départ, le remède et le corrigé. */
+const logicCycleOneConformity={
+ premisses:{
+  opening:'Comment distinguer ce qu’un texte cherche à faire admettre du fait qui sert de raison ?',
+  recap:'Distingue la raison donnée, la conclusion défendue et la règle qui permet de passer de l’une à l’autre.',
+  quiz:0,exercise:[0,1,2],seminar:[1,2],
+  rubric:['Restituer fidèlement les deux énoncés · 6 points','Expliciter une prémisse plausible et une trop forte · 8 points','Indiquer quelle preuve départagerait les deux · 6 points'],
+  answer:'Une interprétation charitable explicite la contrainte de financement déjà suggérée par le passage. Ajouter une obligation de conserver toutes les dépenses est défendable seulement si le contexte le montre ; la présenter comme certaine renforcerait indûment l’argument. Distinguer « l’auteur affirme » de « l’argument serait solide si… » et demander le détail des autres sources ou réductions possibles.'
+ },
+ validite:{
+  opening:'Un document satisfait la conséquence d’une règle. Est-ce suffisant pour connaître son origine ?',
+  recap:'Teste la forme avec des prémisses vraies et une conclusion éventuellement fausse ; examine séparément la vérité des prémisses dans le cas réel.',
+  quiz:0,exercise:[0,2],seminar:[0,1,2],
+  rubric:['Définir forme valide et vérité · 6 points','Donner un cas où une prémisse reste douteuse · 8 points','Expliquer l’information manquante · 6 points'],
+  answer:'La forme « P implique Q ; P ; donc Q » est valide. Supposer que tous les locaux autorisés sont inspectés et que ce local est autorisé suffit formellement à conclure qu’il est inspecté ; l’argument est mauvais en pratique si l’autorisation n’est pas établie ou si la première règle n’est pas fiable. Un document d’autorisation daté et le registre d’inspection sont des contrôles pertinents, pas des conditions de la validité formelle.'
+ },
+ induction:{
+  opening:'Quelles observations hésiterais-tu à généraliser, même si leur proportion est élevée ?',
+  recap:'Énonce le résultat pour le groupe observé, distingue la population visée et cherche ce que le recrutement laisse hors champ.',
+  quiz:1,exercise:[0,1],seminar:[0,1,2],
+  rubric:['Préciser population et question · 6 points','Identifier l’effet possible du volontariat · 8 points','Proposer un contrôle et limiter la conclusion · 6 points'],
+  answer:'Les membres volontaires d’un groupe peuvent être exactement le public visé si la question porte explicitement sur eux ; ils ne représentent pas d’office l’ensemble des usagers. Indiquer qui ne répond pas, comparer des invités sélectionnés selon une règle indépendante et limiter, si nécessaire, la conclusion aux répondants. Une taille croissante ne corrige pas automatiquement l’exclusion.'
+ }
+};
+for(const [id,d] of Object.entries(logicCycleOneConformity)){
+ const l=logicLessons.find(x=>x.id===id);
+ if(!l)continue;
+ l.overview=d.opening;l.learningSummary=d.recap;
+ l.plan=l.sections.map(([heading],i)=>[i,heading]);
+ l.assessmentGuide={quiz:d.quiz,exercise:d.exercise,seminar:d.seminar,rubric:d.rubric,answer:d.answer};
 }

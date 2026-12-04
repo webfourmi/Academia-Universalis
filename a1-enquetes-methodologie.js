@@ -121,3 +121,62 @@ registerA1Inquiry({methode:{
   'Identifiant de remarque, décision motivée, version et emplacement modifiés, preuve de contrôle ou raison d’un refus, anciennes valeurs encore consultables.'
  ]
 }});
+
+registerA1CharterCases({methode:{
+ verification:['Publication originale : S. Wineburg et S. McGrew, 2019, DOI 10.1177/016146811912101102. Résumé de l’article consulté le 04/12/2026.',
+ 'Lateral Reading and the Nature of Expertise','https://doi.org/10.1177/016146811912101102',
+ 'Les auteurs ont comparé 45 personnes : 10 historiens, 10 professionnels de la vérification et 25 étudiants de Stanford, en observant leur raisonnement pendant des tâches en ligne. Deux articles réutilisent ces 45 cas : quelle indépendance ? Corrigé : une seule collecte. Elle renseigne sur des stratégies observées dans cet échantillon, pas sur l’efficacité universelle d’une formation.',
+ 'Étude comparative, pas un essai d’intervention attribuant les stratégies au hasard. Paraphrase ; lien éditeur uniquement, aucun tableau reproduit.'],
+ 'a1-donnees-reproductibles':['Document de cadrage original : comité des National Academies of Sciences, Engineering, and Medicine, 2019, conclusion 3-1, DOI 10.17226/25303. Rapport consulté le 04/12/2026.',
+ 'Reproducibility and Replicability in Science','https://www.nationalacademies.org/read/25303/chapter/6',
+ 'Classe deux démarches : rejouer un calcul avec les mêmes données et procédures, puis répondre à la même question avec des observations nouvelles. Corrigé : reproduction computationnelle dans le premier cas ; tentative de réplication dans le second. Un code qui s’exécute ne démontre pas à lui seul que le résultat publié se reproduit.',
+ 'Terminologie propre à ce rapport, pas nécessairement celle de toutes les disciplines. Reformulation ; aucun extrait ou schéma reproduit.']
+}});
+
+registerA1CharterInstaller(()=>{
+ const core={
+  verification:[2,'Aucun : pour tester une affirmation, réécris-la en précisant lieu, date et observation qui pourrait la contredire.'],
+  lecture:[0,'Rappel : un résumé oriente la lecture ; relève dans la méthode ce qui a été réellement mesuré ou comparé.'],
+  'synthese-documentee':[2,'Rappel : une synthèse relie des propositions à des traces localisables ; une juxtaposition de deux résumés ne suffit pas.'],
+  'protocole-robotique':[1,'Rappel : fixe le critère avant l’essai. Distingue la valeur de référence, la grandeur lue et l’intervalle d’acceptation.'],
+  'validation-experimentale':[4,'Rappel : le seuil et la marge sont deux quantités distinctes. Pour une limite supérieure, la règle peut comparer le maximum augmenté de la marge au seuil ; indique la convention.']
+ };
+ const reminders={
+  'a1-citation-licence':'Un passage vérifiable a une adresse (publication + emplacement), mais son adresse ne confère pas d’autorisation de le reproduire.',
+  'a1-notes-preuves':'Sépare dans une note citation exacte, paraphrase attribuée et commentaire personnel.',
+  'a1-revision-ia':'Un DOI identifie une publication : ouvrir la méthode ou le tableau avant d’attribuer un résultat à ses auteurs.',
+  'a1-donnees-reproductibles':'La moyenne additionne les valeurs retenues et les divise par leur nombre. Une valeur manquante n’est pas nulle.',
+  'a1-planifier-dossier':'La carte de preuves relie chaque proposition à une trace vérifiable. Un jalon fixe le moment où cette trace doit être disponible.',
+  'a1-comparer-methodes':'Calcule un écart comme mesure − référence ; la valeur absolue retire son signe. Compare des grandeurs dans la même unité.',
+  'a1-relecture':'Un changement est vérifiable si l’on conserve sa version, sa raison et la pièce qui permet de le contrôler.'
+ };
+ const summaries={
+  verification:'Partir d’une affirmation testable, remonter jusqu’à la pièce qui la soutient et noter ce qu’elle permet réellement de conclure. Une vérification doit laisser une trace qu’une autre personne peut reprendre.',
+  lecture:'Pour lire un résultat, associer la question à la méthode qui produit les observations. La fiche de lecture doit séparer le résultat, l’interprétation et la limite qui empêche d’aller plus loin.',
+  'synthese-documentee':'Construire la synthèse autour de la question, et non autour d’une suite d’auteurs. Associer chaque proposition à sa preuve et dire quelle nouvelle observation permettrait de départager deux interprétations.',
+  'protocole-robotique':'Transformer une demande en critère observable, décrire les conditions et prévoir ce qui fera échouer l’essai. La décision appartient à une configuration et à une règle annoncées ; elle n’est pas une garantie générale.'
+ };
+ const rubrics={
+  verification:[[0,1,2],['Question vérifiable · 4 points','Provenance et indépendance · 6 points','Comparer tâche, délai et population · 6 points','Conclusion proportionnée · 4 points']],
+  lecture:[[0,1,2],['Écart en points et mesure définie · 5 points','Au moins deux explications possibles · 6 points','Contrôles ou informations à demander · 5 points','Conclusion descriptive · 4 points']],
+  'synthese-documentee':[[0,1,2],['Contextes et délais rapportés avec exactitude · 6 points','Reconnaissance distinguée du rappel libre · 6 points','Références reliées à deux propositions · 4 points','Conclusion conditionnelle et donnée manquante · 4 points']]
+ };
+ for(const lesson of studyMethods.lessons){
+  if(core[lesson.id]){
+   const [quiz,prerequisite]=core[lesson.id];
+   lesson.prerequisite=prerequisite;
+   if(summaries[lesson.id])lesson.learningSummary ||= summaries[lesson.id];
+   lesson.assessmentGuide={...lesson.assessmentGuide,quiz};
+   if(rubrics[lesson.id]){
+    const [seminar,rubric]=rubrics[lesson.id];
+    const record=methodologyCycleOneCases.find(item=>item[0]===lesson.id);
+    Object.assign(lesson.assessmentGuide,{exercise:[0,1,2],seminar,rubric,answer:record[3]});
+    delete lesson.seminarCorrection; // déjà présenté avec le barème dans le même encadré
+   }
+  }else if(reminders[lesson.id]) lesson.prerequisite+=' Rappel : '+reminders[lesson.id];
+ }
+ const verification=studyMethods.lessons.find(item=>item.id==='verification');
+ verification.sections[2][1]+=' Cas publié : Wineburg et McGrew ont comparé les stratégies de 45 personnes issues de trois groupes (historiens, professionnels de la vérification et étudiants). Deux résumés de cette étude reprennent le même échantillon. Le contraste entre groupes aide à décrire des stratégies, mais ne mesure pas l’effet d’une formation assignée à ces participants.';
+ const compar=studyMethods.lessons.find(item=>item.id==='a1-comparer-methodes');
+ compar.sections[1][1]+=' L’annulation des écarts de signes opposés concerne la moyenne signée. La valeur absolue traite la taille de chaque erreur, même négative ; calculer d’abord l’erreur absolue de chaque observation puis faire leur moyenne.';
+});

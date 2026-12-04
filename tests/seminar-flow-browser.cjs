@@ -29,7 +29,12 @@ async function seminarFlow(){
       const summary=correction.locator('summary');
       assert.equal(await summary.textContent(),'Corrigé indicatif et barème',id);
       await summary.click();
+      assert.equal(await solution.isVisible(),false,id);
+      assert.equal(await correction.locator('ul').isVisible(),true,id);
+      const draft=page.locator('#seminar-answer');
+      await draft.fill('Je propose une première interprétation.');
       assert.equal(await solution.isVisible(),true,id);
+      await draft.fill('');
       await summary.click();
       assert.equal(await solution.isVisible(),false,id);
     }

@@ -191,3 +191,34 @@ registerA1Inquiry({logique:{
  'Un modèle testable doit indiquer la réaction dans chaque état pertinent : ignorer, rejeter, signaler ou changer d’état. Sinon la garantie dépend d’un choix implicite.'
  ]
 }});
+
+registerA1CharterCases({logique:{
+ 'induction':[
+  'Texte sanskrit en transcription savante · Nyāyasūtra 1.1.5, attribué à Gautama, et commentaire de Vātsyāyana. Tradition philosophique ancienne de l’Asie du Sud, datation discutée ; dépôt GRETIL, Université de Göttingen. Consulté le 4 décembre 2026.',
+  'Le signe observé et ce qui n’est pas vu : deux inférences dans le Nyāya',
+  'https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/nyaya/nysvbh1u.htm',
+  'Repère NyS 1.1.5 puis son commentaire : l’élévation des nuages sert d’indice d’une pluie à venir, tandis qu’un cours d’eau gonflé et rapide sert d’indice de pluie passée en amont. Dans chaque cas, sépare le signe perceptible, l’événement inféré et le lien supposé. Un rejet d’eau en amont peut imiter le second signe : c’est un contre-scénario moderne pour discuter le lien, non un exemple du texte.',
+  'Ces exemples éclairent une tradition d’analyse des moyens de connaissance ; ce ne sont ni un sondage statistique moderne ni toute la théorie du Nyāya. Texte et commentaire distincts, paraphrase pédagogique originale, lien sans reproduction.'
+ ],
+ 'russell-ensembles':[
+  'Texte d’auteur · Bertrand Russell, Introduction to Mathematical Philosophy (1919), chapitre XIII, autour de la p. 136. Édition numérique de Kevin C. Klement (University of Massachusetts Amherst). Consultée le 4 décembre 2026.',
+  'La classe supposée de toutes les classes qui ne se contiennent pas',
+  'https://courses.umass.edu/klement/imp/imp.html#page136',
+  'Russell raconte comment l’argument sur une collection supposée de tous les objets mène à la classe des classes qui ne se contiennent pas. Teste les deux cas : si elle est membre d’elle-même, elle échoue à son critère ; si elle ne l’est pas, elle y satisfait. Compare avec le filtre de la leçon qui ne porte que sur un ensemble de départ fixé.',
+  'Le récit historique de découverte et le cadre des types ne se confondent pas avec l’axiome moderne de séparation. Pas de traduction présentée comme originale ni de reproduction de la mise en page.'
+ ]
+}});
+
+registerA1CharterInstaller(()=>{
+ const applied=[
+  ['boole',1,[0,1,2],[1,2,3],'Rappel facultatif : savoir construire la table de vérité de ET et distinguer un booléen d’une mesure physique.','Une condition de permission s’évalue avec tous ses drapeaux et son éventuel veto ; elle n’est pas à elle seule une preuve sur l’état physique.'],
+  ['algorithmes-etats',5,[1,4,5,6],[1,2,6,7],'Rappel facultatif : lire une condition booléenne et distinguer l’état présent de l’événement qui survient.','Déclare les priorités avant d’exécuter une transition ; vérifie séparément état initial, maintien et portée de l’invariant.']
+ ];
+ for(const [id,quiz,exercise,seminar,entry,summary] of applied){
+  const lesson=logicLessons.find(l=>l.id===id);
+  if(!lesson)continue;
+  Object.assign(lesson.assessmentGuide,{quiz,exercise,seminar});
+  lesson.prerequisite=entry;
+  lesson.learningSummary=summary;
+ }
+});

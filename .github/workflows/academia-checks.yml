@@ -56,6 +56,7 @@ jobs:
           node tests/informatique-annee1-browser.cjs
           node tests/a1-programmes-browser.cjs
           node tests/a1-enquetes-browser.cjs
+          node tests/seminar-flow-browser.cjs
           node tests/catalog-layout.cjs
           node tests/learning-comfort-browser.cjs
           node tests/glossary-browser.cjs

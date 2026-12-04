@@ -108,3 +108,37 @@ registerA1Inquiry({robotique:{
  'Pourquoi « non vérifié » est-il parfois le seul verdict défendable malgré beaucoup de documents ?',
  'Le volume de documents ne démontre pas une exigence si aucun ne couvre son critère et ses conditions.']
 }});
+
+registerA1CharterInstaller(()=>{
+ const quizTargets={'mobile-differentiel':4,'capteurs-obstacles':3,'actionneurs-integration':2,
+  'architecture-interfaces':3,'reperes-odometrie':1,'cycle-validation':1,
+  'etalonnage-transformations':0,'automate-latence':1,'modeles-essais':1,
+  'essais-banc-sol':3,'diagnostic-iteration':1,'portfolio-reception':2};
+ for(const [id,index] of Object.entries(quizTargets)){
+  const lesson=locateLesson('robotique',id)?.lesson;
+  if(!lesson?.sections[index])throw Error('Renvoi manquant Robotique : '+id);
+  lesson.assessmentGuide.quiz=index;
+  if(id==='mobile-differentiel')lesson.learningSummary='Dans le modèle de roulement, la moyenne des vitesses des roues gouverne l’avancée et leur différence la rotation. Une pose issue des roues est une estimation, à comparer à une observation extérieure.';
+  if(id==='capteurs-obstacles')lesson.learningSummary='Une mesure se lit avec son statut et son âge. La décision et le mouvement observé ne sont pas la même preuve ; un modèle sur papier ne qualifie pas le comportement du prototype.';
+ }
+});
+registerA1CharterCases({robotique:{
+ 'architecture-interfaces':[
+  'NASA, Systems Engineering Handbook, annexe D, révision 2, consulté le 4 décembre 2026',
+  'Verification Requirements Matrix','https://www.nasa.gov/reference/system-engineering-handbook-appendix/',
+  'L’annexe relie l’identifiant d’une exigence à la manière de la vérifier. Applique ce principe à deux sorties de notre exemple fictif : journaliser la décision renseigne la commande ; une observation indépendante renseigne le mouvement. Une case pour « journal » ne peut pas servir de preuve pour les deux.',
+  'La méthode est réelle ; elle ne qualifie pas le prototype pédagogique et n’atteste aucun essai effectué. Analyse reformulée, lien seul.'
+ ],
+ 'cycle-validation':[
+  'NASA, Systems Engineering Handbook, section 5.3, consulté le 4 décembre 2026',
+  'Product Verification','https://www.nasa.gov/reference/5-3-product-verification/',
+  'Le manuel distingue inspection, analyse, démonstration et essai. Dans notre exemple fictif, la lecture d’un schéma constate la présence d’un connecteur ; un calcul évalue si une largeur nominale est compatible avec un gabarit ; une mesure documentée renseigne la largeur d’une pièce réelle. Identifie à laquelle de ces trois conclusions chaque trace donne droit.',
+  'Les méthodes ne sont interchangeables que si le critère le permet. Elles ne constituent pas ici une réception physique. Analyse reformulée, lien seul.'
+ ],
+ 'portfolio-reception':[
+  'NASA, Systems Engineering Handbook, annexes D et E, consulté le 4 décembre 2026',
+  'Matrices de vérification et de validation','https://www.nasa.gov/reference/system-engineering-handbook-appendix/',
+  'Une preuve doit pouvoir être retrouvée à partir de la ligne qui l’invoque. Pour un portfolio pédagogique fictif, compare deux lignes : « fonctionnement démontré » avec seulement un calcul, et « calcul vérifié dans ce scénario » avec le fichier d’entrée, la version et le résultat. La seconde permet de reproduire un périmètre défini ; la première prétend démontrer davantage.',
+  'L’absence de mesure dans un dossier signifie que l’essai n’est pas documenté, non que le dispositif a réussi ou échoué. Analyse reformulée, lien seul.'
+ ]
+}});

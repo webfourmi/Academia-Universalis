@@ -51,3 +51,37 @@ registerA1Inquiry({electronique:{
     'À courant nul, la chute rI est nulle quelle que soit r. Il faut au moins un point sous charge au courant connu, puis d’autres pour éprouver la constance de la pente.'
   ]
 }});
+
+registerA1CharterCases({electronique:{
+  'circuits':['Document explicatif de référence · OpenStax, University Physics, vol. 2, §10.3, fig. 10.20 · consulté le 4 décembre 2026','Kirchhoff’s Rules : courant entrant et courant sortant','https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules','Trace un nœud en dessinant une flèche entrante à 4 mA et deux sortantes, dont l’une à 1 mA. Dans le modèle stationnaire sans accumulation, l’autre porte 3 mA ; sinon il faut réexaminer les signes ou le modèle. La figure du manuel permet de contrôler le bilan, sans montage.','Schéma pédagogique de manuel, pas un relevé expérimental ; la version intégrée est une description originale. Lien vers l’édition et ses droits.'],
+  'composants-rc':['Document explicatif de référence · OpenStax, University Physics, vol. 2, §10.5 · consulté le 4 décembre 2026','RC Circuits : lire un seuil sur une courbe théorique','https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits','Sur la courbe de charge du modèle, marque le départ et le plateau. La différence entre ces niveaux définit l’amplitude ; à une constante de temps, la courbe a parcouru environ 63 % de cette différence. Indique séparément sur le graphe la coordonnée verticale du seuil et son temps.','Courbes théoriques et non mesures ; les hypothèses du premier ordre valent pour le modèle étudié uniquement. Lien vers le manuel, aucun graphique copié.'],
+  'instrumentation-basse-tension':['Document explicatif de référence · OpenStax, University Physics, vol. 2, §10.4 · consulté le 4 décembre 2026','Electrical Measuring Instruments : vérifier une branche en parallèle','https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments','Compare les nœuds du voltmètre et de la résistance mesurée dans un diviseur sur papier. Puis augmente par la pensée la résistance d’entrée du voltmètre : sa branche laisse passer moins de courant, et la perturbation se réduit. La résolution d’affichage n’a pas changé.','Le schéma générique n’est ni une mesure ni la spécification d’un appareil. Aucun montage réel ne découle de cet exercice. Lien sans copie.'],
+  'source-charge-reseau':['Document explicatif de référence · OpenStax, University Physics, vol. 2, §10.3, fig. 10.31 · consulté le 4 décembre 2026','Kirchhoff’s Rules : repérer la résistance interne d’un modèle','https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules','Sur le schéma, distingue la f.é.m. idéale et les bornes accessibles après la résistance interne. Pour une seule source en décharge dans le modèle de la leçon, la tension aux bornes suit E−rI ; à courant nul la chute interne s’efface. N’explique pas la source réelle entière par ce seul paramètre.','Figure de manuel, pas une mesure de pile. Valeur de r et plage de validité dépendent du modèle ; lien sans copie.']
+}});
+
+registerA1CharterInstaller(()=>{
+  const course=engineeringDisciplines.find(c=>c.key==='electronique');
+  const guides={
+    'circuits':[3,'Tension : différence de potentiel (V). Courant : débit de charge (A). Une résistance ohmique vérifie U=RI ; 1 mA vaut 0,001 A.','Pour reconnaître un parallèle, suis les deux nœuds communs ; la tension est commune, puis la somme des courants s’établit à la source. Vérifie sur un second élément indépendant : le bilan de puissance.'],
+    'commande-et-protection':[0,'Sépare demande de commande, état observé et période effectivement mesurée. Dans une résistance idéale, un courant non nul dissipe une puissance. Dans ce cours, aucun montage à réaliser.','Ne pas confondre état commandé, courant instantané et régime établi. Pour vérifier une hypothèse, compare des données prises au même instant ou dans une période bien délimitée ; les observations de la maquette ne valident pas un dispositif de protection.'],
+    'composants-rc':[3,'1 kΩ = 1000 Ω, 1 µF = 0,000001 F. Pour une évolution exponentielle, compare le départ et le plateau avant de convertir une fraction du changement en tension.','Dans le modèle RC, R×C donne une durée. À une constante de temps, la courbe a parcouru environ 63 % de sa variation totale ; le seuil absolu dépend aussi de la condition initiale.'],
+    'instrumentation-basse-tension':[1,'Deux composants sont en parallèle s’ils partagent leurs deux nœuds. Dans un modèle résistif, ajouter une branche modifie la résistance équivalente.','L’appareil peut modifier ce qu’il observe : distingue perturbation de mesure, résolution de l’affichage et cause réelle d’une chute. Compare sur papier des lectures obtenues dans les mêmes conditions.'],
+    'source-charge-reseau':[0,'Sur une maille idéale, écris les écarts de potentiel signés. Pour un élément ohmique traversé par I, la chute dans le sens du courant vaut RI.','Dans le modèle local d’une source en décharge, la chute interne vaut rI. À vide elle ne renseigne pas sur r ; un troisième point indépendant teste si la pente reste constante.']
+  };
+  for(const lesson of course.lessons){
+    const row=guides[lesson.id];
+    if(!row)continue;
+    const [quiz,prerequisite,summary]=row;
+    const existing=lesson.assessmentGuide||{};
+    lesson.prerequisite=prerequisite;
+    lesson.learningSummary=summary;
+    lesson.assessmentGuide={...existing,quiz};
+    if(!existing.answer&&lesson.seminarAnswer)lesson.assessmentGuide.answer=lesson.seminarAnswer;
+    if(!existing.rubric&&lesson.seminar)lesson.assessmentGuide.rubric=[
+      'Schéma ou description du modèle et conditions · 5 points',
+      'Calculs ou comparaisons vérifiables, unités cohérentes · 7 points',
+      'Conclusion rapportée aux indices et limites · 5 points',
+      'Vérification complémentaire sur papier ou par simulation · 3 points'
+    ];
+  }
+});

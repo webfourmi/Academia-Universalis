@@ -1,6 +1,40 @@
 /* Ouvertures pédagogiques de l’année 1. Sans dépendance réseau, y compris pour les corrigés. */
 const a1InquiryRegistry=new Map();
 const a1InquiryStages=['opening','transfer','recall'];
+const a1CharterCases=new Map();
+const a1CharterInstallers=[];
+function registerA1CharterInstaller(install){
+ if(typeof install!=='function')throw Error('Installation éditoriale invalide');
+ a1CharterInstallers.push(install);
+}
+function installA1Charter(){
+ for(const install of a1CharterInstallers.splice(0))install();
+}
+function registerA1CharterCases(courses){
+ for(const [course,lessons] of Object.entries(courses)){
+  for(const [lesson,row] of Object.entries(lessons)){
+   const key=course+':'+lesson;
+   if(a1CharterCases.has(key)||!Array.isArray(row)||row.length!==5||row.some(x=>typeof x!=='string'||!x.trim())||!/^https:\/\/[^\s]+$/.test(row[2])){
+    throw Error('Document A1 invalide : '+key);
+   }
+   a1CharterCases.set(key,Object.freeze(row.slice()));
+  }
+ }
+}
+function a1CharterStudyTiming(){
+ return '<details class="card"><summary>Durées indicatives des trois parcours</summary><ul><li>Essentiel : 30 à 45 min.</li><li>Universitaire : 1 h 30 à 2 h.</li><li>Recherche : 3 à 5 h.</li></ul><p>Repères de la charte, non des durées obligatoires ni des temps mesurés. Les sources externes servent à approfondir.</p></details>';
+}
+function a1CharterDocument(course,lesson){
+ const row=a1CharterCases.get(course+':'+lesson);if(!row)return '';
+ const [provenance,title,url,comment,limit]=row;
+ return `<section class="card" id="a1-charter-document" tabindex="-1" aria-labelledby="a1-charter-document-title">
+  <h3 id="a1-charter-document-title">Document de référence commenté</h3>
+  <p><strong>${e(title)}</strong> · ${e(provenance)}</p>
+  <p>${e(comment)}</p><p><strong>Limites et droits.</strong> ${e(limit)}</p>
+  <p><a href="${e(url)}" target="_blank" rel="noopener">Ouvrir la source (connexion nécessaire, nouvel onglet)</a></p>
+ </section>`;
+}
+
 function registerA1Inquiry(courses){
   for(const [course,lessons] of Object.entries(courses)){
     for(const [lesson,row] of Object.entries(lessons)){
@@ -99,16 +133,18 @@ function bindA1Inquiry(view,course,id){
    const reminder=view.querySelector('[data-a1-inquiry=recall]');
    if(reminder&&!reminder.querySelector('form')){
      reminder.outerHTML=a1InquiryCard(course,id,'recall');
-     bind(view.querySelector('[data-a1-inquiry=recall]'));
+     const updated=view.querySelector('[data-a1-inquiry=recall]');
+     bind(updated);bindReading(updated);
    }
   };
  }
  view.querySelectorAll('[data-a1-inquiry]').forEach(bind);
- view.querySelectorAll('[data-a1-inquiry]').forEach(card=>card.addEventListener('click',event=>{
+ view.querySelectorAll('[data-a1-inquiry]').forEach(bindReading);
+ function bindReading(card){card.addEventListener('click',event=>{
   const link=event.target.closest('a[data-a1-inquiry-reading]');
   if(!link||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
   event.preventDefault();jumpToStudySection(link.hash.slice(1));
- }));
+ });}
 }
 function a1InquiryDashboard(){
  const due=Object.entries(S.a1Inquiry||{}).flatMap(([key,row])=>{
