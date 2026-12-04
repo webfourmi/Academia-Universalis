@@ -170,9 +170,9 @@ function showWrittenProjects() {
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
+      ${project.a1Graded||['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
       <details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>
-      ${['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
+      ${project.a1Graded||['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
     installSavedAnswer(input,'synthese:'+input.dataset.project);
@@ -207,6 +207,11 @@ function openInfoExam(annual=false){
 }
 
 function noteTitle(key) {
+  const match=/^synthese:(.+)-(note-initiale|note-revisee|revision)$/.exec(key);
+  if(match){
+    const annual=writtenProjects.find(project=>project.a1Graded&&project.id===match[1]);
+    if(annual)return annual.title+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[match[2]]);
+  }
   const info=/^synthese:informatique-(python|annuel)-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
   if(info)return 'Informatique · '+(info[1]==='annuel'?'Épreuve annuelle':'Dossier pratique Python')+({'note-initiale':' · Note initiale','note-revisee':' · Note révisée','revision':' · Copie révisée'}[info[2]]||'');
   const logicTwo=/^synthese:logique-cycle2-examen(?:-(note-initiale|note-revisee|revision))?$/.exec(key);
@@ -256,7 +261,8 @@ function installSavedAnswer(input,key){
  let editing=!input.value.trim();
  function render(){input.hidden=!editing;preview.hidden=editing;renderScientificText(preview,S.notes[key]||'');button.textContent=editing?'Enregistrer':'Modifier';}
  button.onclick=()=>{if(!editing){editing=true;render();input.focus();return;}
- const isExamGrade=/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2|informatique-(?:python|annuel))-examen-note-(initiale|revisee)$/.test(key);
+ const a1Grade=/^synthese:(.+)-note-(initiale|revisee)$/.exec(key);
+ const isExamGrade=Boolean(a1Grade&&writtenProjects.some(project=>project.a1Graded&&project.id===a1Grade[1]))||/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2|informatique-(?:python|annuel))-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
  try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();

@@ -81,6 +81,7 @@ function showProgress() {
     <section class="card"><h3>Examen écrit · Logique cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:logique-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:logique-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
     <section class="card"><h3>Examen écrit · Chinois cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:chinois-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:chinois-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
     <section class="card"><h3>Examen écrit · Méthodologie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:methode-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:methode-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
+    ${a1ProgressPanel(score)}
     <section class="card"><h3>Notes des séminaires</h3>
       ${seminars.length ? `<div class="lesson-table"><table>
         <thead><tr><th scope="col">Séminaire</th><th scope="col">Premier rendu</th><th scope="col">Après révision</th></tr></thead>
@@ -94,6 +95,7 @@ function showProgress() {
     <section class="card"><h3><button class="title-action" type="button" onclick="showMath()">Mathématiques</button></h3><p>${mathProgress()}</p></section>
     <h3>Leçons terminées</h3><div class="grid">${yearCards}</div>
     ${assessmentSection(options)}`;
+  bindA1Projects(v);
   v.querySelectorAll('[data-path-lesson]').forEach(button=>button.onclick=()=>{
     const item=acquisitions.find(item=>item.key===button.dataset.pathLesson);
     if(item)openStudyItem(item);

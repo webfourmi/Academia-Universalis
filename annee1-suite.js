@@ -63,20 +63,23 @@ economicsLessons.push({
 
 mandarinLessons.push({
   id:'han', title:'Civilisation chinoise · Des Qin aux Han',
-  goal:'Comparer une continuité administrative et un changement politique en lisant deux notices de musée.',
+  goal:'Distinguer transition politique, repères chronologiques et interprétation d’une notice d’objet.',
   prerequisite:'Avoir suivi « Qin et l’échelle impériale ».',
   sections:[
-    ['Situer la transition','Le Smithsonian situe la dynastie Qin entre 221 et 206 avant notre ère, puis les Han de 206 avant notre ère à 220 de notre ère. Ces bornes servent à classer les périodes. La transition politique comprend des conflits après la mort du premier empereur Qin, et la dynastie Han connaît elle-même une interruption. [1, 2]'],
+    ['Situer la transition','Les notices situent généralement les Qin de 221 à 206 avant notre ère et les Han de 206 avant notre ère à 220 de notre ère [1, 2]. La date de 206 ouvre un repère dynastique traditionnel ; l’unification du nouvel empire intervient en 202 d’après l’historien Hans Bielenstein [3]. La transition politique comprend des conflits après la mort du premier empereur Qin, et la dynastie Han connaît elle-même une interruption. [1, 2]'],
     ['Examiner continuités et ruptures','L’unification sous Qin donne à voir une nouvelle échelle d’administration. Étudier la succession Han suppose de distinguer cette échelle, les pratiques retenues et les décisions propres au nouveau pouvoir. Une dynastie change de nom alors que certains agents, règles ou équipements peuvent être conservés. Toute continuité précise demande un exemple attesté. [1, 2]'],
     ['Lire un objet funéraire','Une pièce associée à une sépulture renseigne d’abord sur le contexte dans lequel elle a été déposée. Pour étudier la société Han, comparez ce contexte à des ensembles de provenance et de statuts différents. Une tombe richement dotée peut montrer des possibilités techniques et des pratiques funéraires, avec une portée plus limitée pour le quotidien ordinaire. [2]'],
     ['Retenir deux expressions','秦朝 Qíncháo désigne la dynastie Qin et 汉朝 Hàncháo la dynastie Han. 朝 cháo garde ici le sens de dynastie. Comparez les tons de Qín et Hàn et associez chaque graphie à son repère chronologique.']
   ],
   diagram:['Deux jalons à comparer',['Dynastie','Repère et question'],[['Qin','221–206 avant notre ère : comment administrer le territoire unifié ?'],['Han','206 avant notre ère–220 de notre ère : quels usages se transforment dans la durée ?']]],
-  dossier:'Comparez [1] et [2]. Relevez une phrase sur l’administration et sélectionnez un objet de la page Han. Distinguez ce que montre l’objet, ce que précise la notice et ce que vous inférez.',
-  activity:'Rédigez une notice de 200 mots. Situez l’objet, donnez une hypothèse sur sa fonction et formulez une limite à l’interprétation.',
-  correction:'Reprenez la date et la provenance selon l’institution, puis décrivez deux traits observables. Si vous interprétez la fonction à partir du contexte funéraire, expliquez le lien. Une généralisation aux pratiques ordinaires exigerait des objets trouvés dans d’autres types de sites.',
+  dossier:'Dossier intégré : une notice du Metropolitan Museum identifie un modèle de grenier en terre cuite à glaçure verte, daté des Ier–IIe siècles de notre ère [2]. La forme est une représentation, pas un grenier grandeur nature. L’entrée du musée aide à lire le matériau et la date ; elle ne permet pas de déduire la capacité des greniers de toute la période. Comparez au repère politique [3].',
+  activity:'Rédigez une notice de 200 mots sur le modèle de grenier du dossier. Situez l’objet, donnez une hypothèse sur sa fonction et formulez une limite à l’interprétation.',
+  correction:'Distinguez le classement Han, la date plus précise des Ier–IIe siècles et le lieu indiqué (Chine, pas un site archéologique précis). Relevez la terre cuite et la glaçure verte. Un modèle peut évoquer un bâtiment ou un bien dont on souhaite conserver la représentation : justifiez cette hypothèse, sans déduire du seul objet sa fonction funéraire ni les dimensions d’un vrai grenier.',
   quiz:['Quelle conclusion une tombe bien documentée permet-elle de soutenir en priorité ?',['Une pratique attestée dans ce contexte.', 'Une règle identique pour tous les Han.','L’absence de différences sociales.'],0,'La source donne un exemple situé. La généralisation appelle une comparaison entre sites et statuts.'],
   seminar:'Comment démontrer une continuité à partir de deux objets distants dans le temps et l’espace ?',
   review:'À J+2, lisez 秦朝 et 汉朝. À J+7, restituez les deux chronologies et les limites d’un objet funéraire.',
-  sources:[qin,['Smithsonian National Museum of Asian Art','Han Dynasty (206 BCE–220 CE)','s. d.','https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-dynasty/han-dynasty/','Chronologie, contexte politique et ressources sur les objets Han.']]
+  sources:[qin,
+    ['The Metropolitan Museum of Art','Model of a granary · Han dynasty','Ier–IIe siècles','https://www.metmuseum.org/art/collection/search/51229','Notice en accès public : matériau, datation, identification du modèle.'],
+    ['Hans Bielenstein · Cambridge University Press','The Bureaucracy of Han Times · Preface','1980','https://www.cambridge.org/core/books/abs/bureaucracy-of-han-times/preface/C85EE6FB5D6DEDB59AC3006FBD3ABDF4','Préface consultable : datation traditionnelle en 206 et début de l’Empire Han en 202.']]
+
 });

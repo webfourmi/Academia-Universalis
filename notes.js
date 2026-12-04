@@ -379,6 +379,12 @@ function notebookCourseSubject(course) {
 function notebookCategory(key) {
   const lesson = lessonForNote(key);
   if (lesson) return [lesson.course.year || 1,notebookCourseSubject(lesson.course)];
+  const annual=typeof a1WrittenEvidence==='function'?a1WrittenEvidence(key):null;
+  if(annual){
+    if(annual.project.course==='math')return [1,'Mathématiques'];
+    const target=campusCatalog().find(course=>course.key===annual.project.course);
+    if(target)return [1,notebookCourseSubject(target)];
+  }
   const archive = /^(\d+)-(\d+)-\d+$/.exec(key);
   if (archive && raw[archive[1]]?.[archive[2]]) return [Number(archive[1])+1,raw[archive[1]][archive[2]][0]];
   return key.startsWith('synthese:') ? [1,'Travaux de synthèse'] : [0,'Autres notes'];
@@ -418,7 +424,7 @@ function showNotebook() {
     </label><label for="note-search">Rechercher dans les notes de cours
       <input type="search" id="note-search"></label></div><p id="note-count" role="status"></p>
     <div id="notebook-entries">${entries.map(([key,note],index)=>`
-      <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key)||engineeringExamAnswer(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
+      <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key)||engineeringExamAnswer(key)||a1WrittenEvidence(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
       <p class="note-text">${e(note)}</p><button type="button" data-edit-note="${index}">Modifier</button></article>`).join('')}</div>
     </div></section>${backupControls()}`;
   refreshBackupFolder();
@@ -503,6 +509,10 @@ function showNotebook() {
         form.querySelector('[role="status"]').textContent = 'Écris une note avant de l’enregistrer.';
         input.focus();
         return;
+      }
+      if(a1WrittenEvidence(key)?.isGrade&&examGrade(input.value)===undefined){
+        form.querySelector('[role="status"]').textContent='Saisir une note comprise entre 0 et 20.';
+        input.focus();return;
       }
       try {
         const next = {...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};

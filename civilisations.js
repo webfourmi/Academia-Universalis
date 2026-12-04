@@ -58,9 +58,11 @@ function showCourse(course) {
   const {title, introduction, key, lessons, links = []} = course;
   const entryResource = courseIntroductions[key];
   const physicsIds=key==='physique'?physicsYearCycles.flatMap(c=>c.ids):[];
-  const logicIds=key==='logique'?[...logicCycleOneIds,...logicCycleTwoIds]:[];
+  const a1Blocks=a1SubjectBlocks(key);
+  const a1Ids=a1Blocks?new Set(a1Blocks.flatMap(([, ,ids])=>ids)):null;
+  const logicIds=key==='logique'?[...logicCycleOneIds,...logicCycleTwoIds,...logicCycleThreeIds]:[];
   const progressLessons = key==='histoire' ? historyProgrammeCycles().flatMap(([,entries])=>entries) : lessons.filter((lesson,index)=>
-     (key!=='litterature'||index<6||lesson.literatureCycle) && (key!=='physique'||physicsIds.includes(lesson.id)) && (key!=='logique'||logicIds.includes(lesson.id))).map(lesson=>[course,lesson.id]);
+     (!a1Ids||a1Ids.has(lesson.id)) && (key!=='litterature'||index<6||lesson.literatureCycle) && (key!=='physique'||physicsIds.includes(lesson.id)) && (key!=='logique'||logicIds.includes(lesson.id))).map(lesson=>[course,lesson.id]);
   const complete = progressLessons.filter(([item,id])=>S.history?.[lessonProgressKey(item.key,id)]).length;
   const lessonRow=(lesson,index)=>`<li class="card lesson-card"><h3><button class="title-action lesson-title" type="button" data-lesson="${index}"><span class="lesson-name" title="${e(lesson.title)}">${e(lesson.title)}</span>${curriculumBadge(key,lesson.id)}${lessonStatus(key,lesson)}</button></h3><p>${e(lesson.goal)}</p></li>`;
   const lessonRows=(include=()=>true)=>`<ol class="lesson-list">${lessons.map((lesson,index)=>include(lesson,index)?lessonRow(lesson,index):'').join('')}</ol>`;
@@ -71,11 +73,20 @@ function showCourse(course) {
     <section class="card" aria-labelledby="info-annual-heading"><h3 id="info-annual-heading">Évaluation de fin d’année</h3>
       <p><button class="title-action" type="button" onclick="openInfoExam(true)">Épreuve annuelle d’informatique · sur 20</button></p>
       <p><a href="docs/programme-informatique-annee1.html" target="_blank" rel="noopener">Programme et objectifs des deux semestres</a></p></section>`;
+  const a1Modules=()=>a1Blocks.map(([slug,heading,ids],block)=>`
+    <section aria-labelledby="annual-${key}-${e(slug)}"><h3 id="annual-${key}-${e(slug)}">${e(heading)}</h3>
+      <ol class="lesson-list" start="${1+a1Blocks.slice(0,block).reduce((sum,entry)=>sum+entry[2].length,0)}">${ids.map(id=>{
+        const i=lessons.findIndex(lesson=>lesson.id===id);
+        return i<0?'':lessonRow(lessons[i],i);
+      }).join('')}</ol></section>`).join('')+a1WrittenLinks(key)+
+      (lessons.some(l=>!a1Ids.has(l.id))?`<details class="card"><summary>Compléments et lectures déjà disponibles</summary>${lessonRows(l=>!a1Ids.has(l.id))}</details>`:'');
   const logicModules=()=>`
     <section aria-labelledby="logic-cycle-1"><h3 id="logic-cycle-1">Cycle I · Évaluer les raisons</h3>${lessonRows(l=>logicCycleOneIds.includes(l.id))}
       <p><button class="title-action" type="button" onclick="openLogicCycleExam(1)">Évaluation du cycle I · Évaluer les raisons</button></p></section>
     <section aria-labelledby="logic-cycle-2"><h3 id="logic-cycle-2">Cycle II · De la formule au contre-modèle</h3>${lessonRows(l=>logicCycleTwoIds.includes(l.id))}
       <p><button class="title-action" type="button" onclick="openLogicCycleExam(2)">Évaluation du cycle II · De la formule au contre-modèle</button></p></section>
+    <section aria-labelledby="logic-cycle-3"><h3 id="logic-cycle-3">Cycle III · Modèles, preuve et synthèse</h3>${lessonRows(l=>logicCycleThreeIds.includes(l.id))}</section>
+    ${a1WrittenLinks(key)}
     <details class="card"><summary>Applications et compléments de mécatronique</summary>${lessonRows(l=>!logicIds.includes(l.id))}</details>`;
   const physicsModules=()=>physicsYearCycles.map(({number,title,ids})=>`
     <section aria-labelledby="physics-cycle-${number}"><h3 id="physics-cycle-${number}">Cycle ${number} · ${e(title)}</h3>
@@ -130,16 +141,17 @@ function showCourse(course) {
         <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-annual-assessment')">Dossier annuel · Comparaison et défense orale</button></p>
       </details>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Les six cycles sont accessibles dans l’ordre ou séparément. Les rappels sont facultatifs. Les laboratoires virtuels ne demandent ni montage sur secteur ni manipulation de source radioactive.</p></details>':''}
-    ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les leçons disponibles constituent les fondements ; les approfondissements et spécialisations restent à développer.</p></details>':''}
+    ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les six cycles de première année sont accessibles librement. Les exercices et les évaluations permettent de travailler les acquis de chaque cycle.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
-    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():lessonRows()}
+    ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():a1Blocks?a1Modules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
       <p><a href="${e(entryResource[1])}" target="_blank" rel="noopener">${e(entryResource[0])}</a> · Connexion requise.</p>
     </details>` : ''}
     ${links.map(([url, label]) => `<p><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`).join('')}`;
-  v.querySelector('.lesson-list').before(offlineCourseControls(course));
+  v.querySelector('.lesson-list')?.before(offlineCourseControls(course));
+  bindA1Projects(v);
   v.querySelectorAll('[data-lesson]').forEach(button => {
     button.addEventListener('click', () => showLesson(course, Number(button.dataset.lesson)));
   });
@@ -905,6 +917,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='economie')bindEconomicsWorkshop(v,lesson);
   if(course.key==='logique')bindLogicLab(v,lesson);
   if(course.key==='chinois')bindCourseChoiceLab(v,course,lesson,mandarinCycleLabs[lesson.id],'lesson-mandarin-lab','Laboratoire · Langue et civilisation');
+  if(course.key==='chinois'){mountA1MandarinListening(v,lesson);mountA1CachedMandarin(v,lesson);}
   if(course.key==='methode')bindCourseChoiceLab(v,course,lesson,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
   const labs=v.querySelector('#lesson-labs');

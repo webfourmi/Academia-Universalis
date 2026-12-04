@@ -64,6 +64,12 @@ function resumeReading() {
 }
 
 function openNotebookLesson(key) {
+  const annual=a1WrittenEvidence(key);
+  if(annual){
+    showWrittenProjects();
+    jumpToStudySection(annual.field+'-'+annual.project.id);
+    return;
+  }
   const engineeringAnswer=engineeringExamAnswer(key);
   if(engineeringAnswer){
     showEngineeringExam(engineeringAnswer.id);
