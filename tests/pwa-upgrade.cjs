@@ -43,7 +43,7 @@ async function verifyUpgrade(base,version,oldCache){
     original.curriculum='mecatronique';
     original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
   }
-  if(oldCache==='academia-v0630'){
+  if(['academia-v0630','academia-v0631'].includes(oldCache)){
     original.readingTools={theme:'light',size:100,marks:{'physique:forces:0':{highlight:true,note:'Ancien repère sur les forces'}}};
     original.bookmarks=[{courseKey:'physique',lessonId:'forces',section:0,title:'Premier passage'}];
   }
@@ -166,14 +166,14 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.63\.1/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.63\.2/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
     if(oldCache==='academia-v06211'){
       assert.equal(await page.evaluate(()=>S.history['informatique:fichiers-csv']),true);
       assert.equal(await page.evaluate(()=>S.notes['informatique:fichiers-csv']),'Ancienne lecture CSV à conserver.');
       assert.equal(await page.evaluate(()=>S.notes['synthese:informatique-annuel-examen-revision']),'Ancienne copie révisée.');
     }
-    if(oldCache==='academia-v0630'){
+    if(['academia-v0630','academia-v0631'].includes(oldCache)){
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:forces:0'].note),'Ancien repère sur les forces');
       assert.equal(await page.evaluate(()=>S.bookmarks[0].section),0);
     }
