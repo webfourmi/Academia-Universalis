@@ -267,6 +267,6 @@ function renderPhysicsExplained(lesson,cite){
    </section>`;
  // Garder les anciennes sections au même indice : notes, sélections et signets restent associés au texte d’origine.
  const old=renderLessonPlan({...lesson,sections:lesson.sections.slice(0,start)},cite);
- const previous=`<details class="card physics-reference-notes"><summary>Fiche de révision et anciens passages annotés</summary>${old.plan}${old.body}</details>`;
+ const previous=`<details class="card physics-reference-notes"><summary>Fiche de révision et anciens passages annotés</summary>${old.plan.replace('>Plan du cours<','>Plan des anciens passages<')}${old.body.replaceAll('>Retour au plan du cours<','>Retour au plan des anciens passages<')}</details>`;
  return {plan,body:intro+previous};
 }

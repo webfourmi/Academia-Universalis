@@ -36,6 +36,11 @@ const {chromium,devices}=require('playwright');
    await open();
   }
   assert.equal(new Set(titles).size,36);
+  for(const id of ['moments','induction-rotation','champs-et-courant']){
+    await page.evaluate(id=>spaceLesson('physique',id),id);
+    assert.equal(await page.getByText('Plan du cours',{exact:true}).count(),1,id);
+    assert.equal(await page.getByText('Plan des anciens passages',{exact:true}).count(),1,id);
+  }
   await page.evaluate(()=>spaceLesson('physique','puissance'));
   assert.ok(await page.locator('[data-physics-explained]').getByText(/Monter le même escalier/).isVisible());
   await page.locator('#history-back').click();
