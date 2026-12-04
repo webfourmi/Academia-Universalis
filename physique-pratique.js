@@ -263,7 +263,26 @@ const physicsMixedPractice={
   'A : à fréquence fixe au-dessus du seuil, un flux plus grand de photons peut expliquer le nombre sans modifier hf ; contrôler le rendement et le métal. B : une perte fixe ne caractérise pas une demi-vie constante, qui porte sur une proportion moyenne ; trois points et un échantillon petit ne tranchent pas. C : les arrivées d’images mélangent événements et propagation ; repérer les deux événements, les horloges et le référentiel avant toute conclusion sur une durée propre.']
 };
 
-const physicsPracticeStages=['memory','transfer','delayed','mixed','inquiry'];
+/* Pilote : choisir ce qui répond à la question, puis inventer le protocole dans un autre contexte. */
+const physicsMethodChoices=[
+  ['A','Répéter trois fois avec le même thermomètre, dans cette même eau.'],
+  ['B','Sortir le thermomètre et prendre trois mesures dans l’air.'],
+  ['C','Comparer les deux thermomètres côte à côte dans cette même eau et attendre que les lectures se stabilisent.']
+];
+const physicsMethodPractice={
+  'method-choice':[
+    'Données simulées : dans un même bain d’eau à température stable, un thermomètre indique trois fois 37,2 °C. Tu disposes aussi d’un thermomètre de référence, plus fiable dans cette plage. Tu cherches à savoir si le premier indique trop haut ou trop bas dans ce bain. Quel test te permet de répondre ? Explique pourquoi.',
+    'A. Une série supplémentaire peut mieux décrire la dispersion des lectures dans l’eau. Mais si l’appareil ajoute toujours le même décalage, le résultat restera décalé à chaque essai.\nB. Tu mesures maintenant la température de l’air, pas celle de l’eau. Même si les trois lectures dans l’air sont identiques, elles ne disent pas si 37,2 °C est juste dans l’eau.\nC. Tu gardes la même température à mesurer et changes l’instrument qui l’observe. Attends que les deux indications se stabilisent au même endroit dans l’eau. Si la référence indique 37,0 °C alors que l’autre indique encore 37,2 °C, le biais estimé vaut +0,2 °C (37,2 − 37,0) dans ce bain : le premier indique trop haut.\nUn écart observé une fois ne garantit pas le même décalage à d’autres températures. En pratique, vérifie aussi que l’incertitude de la comparaison est assez petite pour interpréter l’écart.'
+  ],
+  'method-transfer':[
+    'À l’atelier, une balance vide indique zéro. Quand tu pèses trois fois le même colis, elle affiche chaque fois 480 g. La masse réelle du colis est inconnue. Tu as aussi un objet étalon de 500 g, dont la masse a été vérifiée indépendamment. Les valeurs sont fictives. Quel test ferais-tu pour savoir si la balance sous-estime les masses proches de celle du colis ? Explique ce que le zéro et les trois lectures te disent déjà, puis comment tu interpréterais le résultat de ton test.',
+    'Utilise l’objet de référence à la place du colis. Sur une surface stable, dans les mêmes conditions, pèse cet objet de 500 g et répète pour comparer la moyenne à sa masse connue. Par exemple, si la moyenne indiquée vaut 490 g, le biais estimé près de 500 g vaut 490 − 500 = −10 g : la balance indique trop peu dans cet essai. Si la moyenne vaut 500 g, on n’observe pas d’écart à ce point, dans les limites de la comparaison.\nLe zéro vérifie un point, sans charge. Trois lectures à 480 g montrent des indications régulières pour ce colis, pas que sa masse vaut 480 g. Même une comparaison à 500 g ne démontre ni l’absence d’erreur à toutes les masses ni le biais exact à 480 g.'
+  ],
+};
+const physicsPracticeStages=['memory','transfer','delayed','mixed','inquiry',...Object.keys(physicsMethodPractice)];
+const physicsStartsRecall = new Set(['memory','transfer','method-transfer']);
+function validPhysicsMethodChoice(value){return physicsMethodChoices.some(([id])=>id===value);}
+
 function physicsPracticeDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
   const d=new Date(value+'T12:00:00Z');
@@ -275,10 +294,14 @@ function validPhysicsStudy(state){
   if(!record(state))return false;
   return Object.entries(state).every(([id,item])=>Object.hasOwn(physicsPractice,id)&&record(item)&&
     Object.entries(item).every(([key,data])=>key==='start'?physicsPracticeDate(data):
-      physicsPracticeStages.includes(key)&&record(data)&&Object.keys(data).every(k=>k==='draft'||k==='attempt')&&
+      physicsPracticeStages.includes(key)&&record(data)&&
+      (!Object.hasOwn(physicsMethodPractice,key)||id==='mesures')&&
+      Object.keys(data).every(k=>k==='draft'||k==='attempt'||(key==='method-choice'&&(k==='choice'||k==='attemptChoice')))&&
+      (key!=='method-choice'||((data.choice===undefined||validPhysicsMethodChoice(data.choice))&&
+        (data.attempt ? validPhysicsMethodChoice(data.attemptChoice) : data.attemptChoice===undefined)))&&
       (data.draft===undefined||typeof data.draft==='string'&&data.draft.length<=6000)&&
       (data.attempt===undefined||typeof data.attempt==='string'&&data.attempt.trim()&&data.attempt.length<=6000))&&
-    (!(item.memory?.attempt||item.transfer?.attempt||item.delayed?.attempt)||physicsPracticeDate(item.start)));
+    (![...physicsStartsRecall,'delayed'].some(stage=>item[stage]?.attempt)||physicsPracticeDate(item.start)));
 }
 function physicsStudyRecord(id){return Object.hasOwn(S.physicsStudy||{},id)?S.physicsStudy[id]:{};}
 function physicsDueDate(start){
@@ -292,6 +315,7 @@ function physicsFormatDate(date){
 }
 function physicsPracticeData(lesson,stage){
   const [,retrieval,recall,transfer,solution]=physicsPractice[lesson.id];
+  if(Object.hasOwn(physicsMethodPractice,stage))return physicsMethodPractice[stage];
   if(stage==='memory')return lesson.physicsExplained.check;
   if(stage==='delayed')return [retrieval,recall];
   if(stage==='transfer')return [transfer,solution];
@@ -316,11 +340,12 @@ function physicsQuizSection(lesson){
   return lesson.physicsExplained.start+physicsQuizOffsets[lesson.id];
 }
 function physicsRemediationIndex(lesson,stage){
+  if(Object.hasOwn(physicsMethodPractice,stage))return lesson.physicsExplained.start+1;
   return lesson.physicsExplained.start+(stage==='mixed'||physicsRemediationLast.has(lesson.id)?2:1);
 }
 function physicsPracticeCard(lesson,stage){
   const [prompt,answer]=physicsPracticeData(lesson,stage);
-  const title={memory:'Vérifier que j’ai compris',transfer:'Problème inédit',delayed:'Rappel à J+7',mixed:'Bilan inédit du cycle'}[stage];
+  const title={memory:'Vérifier que j’ai compris',transfer:'Problème inédit',delayed:'Rappel à J+7',mixed:'Bilan inédit du cycle','method-choice':'Choisir le bon test','method-transfer':'À toi de proposer un test : le colis'}[stage];
   const submit=stage==='memory'?'Enregistrer ma reformulation':'Enregistrer ma tentative';
   const label=stage==='memory'?'Voir le raisonnement':'Voir le corrigé commenté';
   const id=stage==='memory'?'physics-check':'physics-practice-'+stage;
@@ -334,9 +359,12 @@ function physicsPracticeCard(lesson,stage){
     <h3>${title}</h3>
     ${!unlocked?`<p>${e(status)} Rouvre cette leçon le jour indiqué, sans relire le cours avant d’essayer.</p>`:
      `<p>${e(prompt)}</p><form>
+       ${stage==='method-choice'?`<fieldset><legend>Choisis un test</legend>
+         ${physicsMethodChoices.map(([value,text])=>`<p><label><input type="radio" name="physics-method" value="${value}" required ${task.choice===value?'checked':''}> ${value}. ${e(text)}</label></p>`).join('')}
+       </fieldset>`:''}
        <label for="${id}-draft">${stage==='memory'?'Explique avec tes mots, sans regarder le cours':'Mon raisonnement'}</label>
        <textarea id="${id}-draft" rows="4" maxlength="6000" required>${e(task.draft||'')}</textarea>
-       <button type="submit">${submit}</button><p role="status">${task.attempt?'Tentative enregistrée.':''}</p>
+       <button type="submit">${submit}</button><p role="status">${task.attemptChoice?'Tentative enregistrée pour le choix '+e(task.attemptChoice)+'.':task.attempt?'Tentative enregistrée.':''}</p>
        </form><div data-physics-correction>${task.attempt?physicsPracticeCorrection(answer,section,label,stage==='mixed'?'Choisir et justifier plusieurs modèles':physicsPractice[lesson.id][0]):''}</div>`}
     </section>`;
 }
@@ -350,10 +378,12 @@ function bindPhysicsPractice(view,lesson){
       const id=lesson.id, record=physicsStudyRecord(id), previous=record[stage]||{};
       const draft=input.value;
       if(attempt&&!draft.trim()){status.textContent='Écris d’abord ton raisonnement.';return false;}
+      const selected=stage==='method-choice'?form.querySelector('input[name="physics-method"]:checked')?.value:undefined;
+      if(attempt&&stage==='method-choice'&&!validPhysicsMethodChoice(selected)){status.textContent='Choisis d’abord un test.';return false;}
       const due=physicsDueDate(record.start);
       if(stage==='delayed'&&(!due||due>localStudyDate()))return false;
-      const start=record.start || (attempt&&(stage==='memory'||stage==='transfer')?localStudyDate():'');
-      const next={...record,...(start?{start}:{}),[stage]:{...previous,draft,...(attempt?{attempt:draft.trim()}:{} )}};
+      const start=record.start || (attempt&&physicsStartsRecall.has(stage)?localStudyDate():'');
+      const next={...record,...(start?{start}:{}),[stage]:{...previous,draft,...(selected?{choice:selected}:{}),...(attempt?{attempt:draft.trim(),...(selected?{attemptChoice:selected}:{})}:{} )}};
       return auditSave({physicsStudy:{...S.physicsStudy,[id]:next}});
     }
     result.addEventListener('click',event=>{
@@ -362,10 +392,12 @@ function bindPhysicsPractice(view,lesson){
       event.preventDefault();jumpToStudySection(link.hash.slice(1));
     });
     input.oninput=()=>saveTask();
+    if(stage==='method-choice')form.querySelectorAll('input[name="physics-method"]').forEach(radio=>radio.onchange=()=>saveTask());
     form.onsubmit=event=>{
       event.preventDefault();
       if(!saveTask(true))return;
-      status.textContent='Tentative enregistrée. Compare avec le corrigé, puis reprends si nécessaire.';
+      const choice=physicsStudyRecord(lesson.id)[stage].attemptChoice;
+      status.textContent=choice?'Tentative enregistrée pour le choix '+choice+'. Compare les trois tests dans le corrigé.':'Tentative enregistrée. Compare avec le corrigé, puis reprends si nécessaire.';
       if(!result.firstElementChild){
         const [,answer]=physicsPracticeData(lesson,stage);
         result.innerHTML=physicsPracticeCorrection(answer,physicsRemediationIndex(lesson,stage),stage==='memory'?'Voir le raisonnement':'Voir le corrigé commenté',stage==='mixed'?'Choisir et justifier plusieurs modèles':physicsPractice[lesson.id][0]);

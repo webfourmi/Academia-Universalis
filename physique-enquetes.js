@@ -14,7 +14,7 @@ function installPhysicsInquiry(){
    'Le flux par spire augmente, puis revient à sa valeur initiale. Que peut-on affirmer sur l’intervalle complet ?',
    ['La tension est nulle à chaque instant.','La moyenne des valeurs absolues est nécessairement nulle.','La tension moyenne signée est nulle, mais des tensions non nulles peuvent apparaître.'],
    2,'La variation totale de flux vaut zéro. Une variation pendant l’intervalle peut néanmoins produire une tension ; les deux signes peuvent se compenser dans la moyenne signée.'];
- for(const lesson of physique)if(physicsInquiryItem(lesson.id))lesson.revision=(lesson.revision??1)+(lesson.id==='mesures'?3:1);
+ for(const lesson of physique)if(physicsInquiryItem(lesson.id))lesson.revision=(lesson.revision??1)+(lesson.id==='mesures'?4:1);
  installPhysicsCharterReading();
  if(typeof registerA1CharterCases==='function')registerA1CharterCases({physique:physicsCharterCases});
 }
