@@ -383,13 +383,13 @@ function historySectionLinks(lesson, indices, label) {
     `<a href="#lesson-section-${index}" data-plan-link>${e(lesson.sections[index][0])}</a>`).join(' · ')}</p>`;
 }
 
-function historySeminarFeedback(lesson, guidance) {
+function historySeminarFeedback(lesson, guidance, isHistory) {
   if (!guidance) return '';
   if(!Array.isArray(guidance.rubric))return historySectionLinks(lesson,guidance.seminar,'Passages pour préparer le séminaire.');
   return `${historySectionLinks(lesson, guidance.seminar, 'Passages pour préparer le séminaire.')}
-    <details id="seminar-course-guide"><summary>Barème et pistes de réponse</summary>
+    <details id="seminar-course-guide"><summary>${isHistory?'Corrigé indicatif et barème':'Barème et pistes de réponse'}</summary>
       <h4>Barème sur 20</h4><ul>${guidance.rubric.map(criterion=>`<li>${e(criterion)}</li>`).join('')}</ul>
-      <p>${e(guidance.answer)}</p>
+      ${String(guidance.answer||'').split('\n\n').filter(Boolean).map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
     </details>`;
 }
 
@@ -787,7 +787,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const overview = lesson.overview ? cite(lesson.overview) : '';
   const engineeringCode = lesson.code ? `<details class="card"><summary>Programme commenté</summary><pre><code>${e(lesson.code)}</code></pre></details>` : '';
   const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
-  const glossary = lesson.glossary || cityStudy?.glossary;
+  const glossary = lessonGlossaryEntries(course,lesson);
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite) : null;
   const noteKey = `${key}:${lesson.id}`;
@@ -840,7 +840,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
-      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide)}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary><p data-seminar-rubric>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
+      ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide,key==='histoire')}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary><p data-seminar-rubric>${e(seminarCorrection)}</p><p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
 
     <div data-engineering-practice></div>`;
   const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
@@ -1081,7 +1081,7 @@ function installReadingTools(course,lesson) {
   const panel=document.createElement('details');panel.className='card reading-tools';
   panel.innerHTML=`<summary>Outils de lecture</summary><div class="reading-controls"><label>Thème <select data-theme><option value="light">Jour</option><option value="sepia">Papier</option><option value="dark">Nuit</option></select></label><label>Taille <select data-size>${[100,115,130,150].map(n=>`<option value="${n}">${n} %</option>`).join('')}</select></label><button type="button" data-focus aria-pressed="false">Lecture immersive</button><button type="button" data-speak>Écouter</button><button type="button" data-stop>Arrêter</button></div><p role="status"></p>`;
   article.before(panel);
-  panel.append(glossaryPanel());
+  panel.append(glossaryPanel({courseKey:course.key}));
   panel.append(bookmarkPanel());
   const theme=panel.querySelector('[data-theme]'),size=panel.querySelector('[data-size]'),status=panel.querySelector('[role=status]');
   theme.value=prefs.theme;size.value=String(prefs.size);
@@ -1340,25 +1340,6 @@ function bookmarkPanel(){
  };
  return panel;
 }
-const universityGlossary=[
- ['Hypothèse','Proposition explicative provisoire dont on peut confronter les conséquences aux observations.'],
- ['Corrélation','Association entre variables, qui ne suffit pas à établir un lien causal.'],
- ['Biais de confirmation','Tendance à privilégier les éléments favorables à une conviction et à négliger ceux qui la contredisent.'],
- ['Variable indépendante','Facteur manipulé dans une expérience pour étudier ses effets.'],
- ['Variable dépendante','Résultat mesuré pour apprécier les effets du facteur étudié.'],
- ['Échantillon','Sous-ensemble de la population étudiée.'],
- ['Réfutabilité','Possibilité de mettre une proposition en défaut par des observations incompatibles avec elle.'],
- ['Théorie','Ensemble structuré de propositions expliquant des phénomènes observés.'],
- ['Validité','Degré auquel une mesure saisit effectivement ce qu’elle vise à mesurer.'],
- ['Réplication','Nouvelle réalisation d’une étude afin de vérifier si ses résultats se retrouvent.']
-];
-function glossaryPanel(){
- const panel=document.createElement('details');panel.className='card';panel.innerHTML='<summary>Glossaire universitaire</summary><label>Rechercher une notion <input type="search"></label><p role="status"></p><dl></dl><p><a href="https://openstax.org/books/psychology-2e/pages/2-key-terms" target="_blank" rel="noopener">Source : OpenStax, Psychology 2e, chapitre 2</a> · Définitions reformulées en français.</p>';
- const input=panel.querySelector('input'),list=panel.querySelector('dl');
- function draw(){const q=searchableText(input.value.trim());const terms=universityGlossary.filter(([term,def])=>searchableText(term+' '+def).includes(q));list.replaceChildren();terms.forEach(([term,def])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=term;dd.textContent=def;list.append(dt,dd);});panel.querySelector('[role=status]').textContent=terms.length+' notions';}
- input.oninput=draw;draw();return panel;
-}
-
 const physicsLabSpecs={
  'energie':['Hauteur initiale (m)',0,10,0.5,4,'Énergie potentielle (J)','Prévoir l’énergie potentielle d’une masse de 2 kg par rapport au sol.','Eₚ = mgh ; m = 2 kg, g = 9,81 m/s². Sans dissipation, la perte d’énergie potentielle égale le gain d’énergie cinétique.'],
  'intro-physique':['Longueur du pendule (m)',0.2,0.8,0.1,0.4,'Période (s)','À petite amplitude, prévoir l’effet d’une longueur quadruplée.','T = 2π√(L/g) ; g = 9,81 m/s².'],

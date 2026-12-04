@@ -280,6 +280,7 @@ function showMathFoundationLesson(content,lesson) {
     <div data-lesson-tutor-slot></div>
     ${learningSection('annotations','Mes annotations',`<label for="math-lesson-note">Mes notes</label>
       <textarea id="math-lesson-note" rows="6" maxlength="12000">${e(S.notes['math:'+lesson.id])}</textarea>`)}`;
+  content.append(glossaryPanel({courseKey:'math'}));
   installSavedAnswer(content.querySelector('#math-lesson-note'),'math:'+lesson.id);
 
   content.querySelectorAll("[data-math-bridge]").forEach(button=>button.onclick=()=>showMath(button.dataset.mathBridge));

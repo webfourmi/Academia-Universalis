@@ -28,7 +28,8 @@ const releaseBaselines=[
   ['e1bb0d5b586b69ba673e80f2ef58c56bc2b83f08','V0.62.9','academia-v0629'],
   ['f00e76080da3eb3c362d7eb7b0f21325ac1c052e','V0.62.10','academia-v06210'],
   ['73040c92ef73e1855e6859bf79129da0db823bff','V0.62.11','academia-v06211'],
-  ['eef6a93fdbfb1685e42d249a6ca9f2de05567fb9','V0.63.0','academia-v0630']
+  ['eef6a93fdbfb1685e42d249a6ca9f2de05567fb9','V0.63.0','academia-v0630'],
+  ['5ac8420ac0165f8b7503a4ca267d40e4462a3da3','V0.63.1','academia-v0631']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
