@@ -53,7 +53,7 @@ const mathFoundationLessons = [
     prompt: 'Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?',
     solution: 'A ∩ B = {2, 3} et A ∪ B = {1, 2, 3, 4}. Chaque élément de A a une image unique dans B. L’application n’est pas injective puisque 1 et 2 ont la même image. Elle n’est pas surjective puisque 3 dans B n’a pas d’antécédent.',
     criterion: 'J’ai contrôlé chaque élément de départ, puis identifié une collision et un élément d’arrivée non atteint.',
-    transfer: 'Change un seul des trois couples pour rendre l’application bijective.',
+    transfer: 'Soit l’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2 et 3↦4. Change l’image d’un seul élément pour la rendre bijective.',
     transferSolution: 'Remplace (2, 2) par (2, 3). Les trois images sont alors distinctes et couvrent B.',
     recall: ['Quelles conditions distinguent une relation et une application ?', 'Chaque élément de départ a une image, et cette image est unique.']
   },
@@ -104,7 +104,7 @@ const mathFoundationLessons = [
     prompt: 'Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.',
     solution: 'Pour n = 1, 2 = 1 × 2. Supposons l’égalité vraie au rang n. En ajoutant 2(n + 1), on obtient n(n + 1) + 2(n + 1) = (n + 1)(n + 2). C’est exactement l’égalité au rang n + 1. On conclut par récurrence.',
     criterion: 'J’ai donné le premier rang, annoncé l’hypothèse au rang n et obtenu exactement la formule au rang n + 1.',
-    transfer: 'Démontre que 3ⁿ ≥ 1 + 2n pour tout n ≥ 0.',
+    transfer: 'Démontre que 3ⁿ ≥ 1 + 2n pour tout entier n ≥ 0.',
     transferSolution: 'Pour n = 0, les deux membres valent 1. Si 3ⁿ ≥ 1 + 2n, alors 3ⁿ⁺¹ ≥ 3 + 6n ≥ 3 + 2n = 1 + 2(n + 1), car n ≥ 0.',
     recall: ['Quelles sont les deux vérifications d’une récurrence simple ?', 'Prouver le premier rang, puis établir P(n) ⇒ P(n + 1) pour un n arbitraire à partir de ce rang.']
   }

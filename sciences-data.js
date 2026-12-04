@@ -70,7 +70,7 @@ const physique = [
       ]
     ],
     "dossier": "Lire la section de référence [1], relever les hypothèses, les unités et les limites. Les documents externes nécessitent une connexion. Document institutionnel [2] : Observer l’appareil à pendules, inventaire 982. Pourquoi comparer plusieurs longueurs ? Corrigé : isoler l’influence de la longueur sur la période ; l’objet du XVIIIe siècle ne constitue pas un appareil original de Galilée. Consultation : 27 novembre 2026. Images et manuscrits accessibles par lien externe ; droits de reproduction non établis, aucune copie intégrée.",
-    "activity": "Suspendre un petit objet léger à un fil solidement fixé, loin des personnes et objets fragiles. Comparer dix oscillations à 20 et 80 cm, faible amplitude. Ne pas utiliser de charge lourde.",
+    "activity": "Suspendre un petit objet léger à un fil solidement fixé, loin des personnes et objets fragiles. Comparer dix oscillations pour des longueurs de fil de 20 et 80 cm, à faible amplitude ; prendre g = 9,81 m/s² pour les prédictions. Sans matériel, utilise les durées simulées de 9,2 et 17,8 s pour dix oscillations, respectivement. Ne pas utiliser de charge lourde.",
     "correction": "Avec g = 9,81 m/s², T ≈ 0,90 s puis 1,79 s. Dix oscillations durent environ 9 et 18 s. Comparer les mesures et expliquer les écarts ; ces valeurs sont des prédictions, pas des données observées.",
     "quiz": [
       "Que signifie un accord expérimental ?",
@@ -231,7 +231,7 @@ const physique = [
       ]
     ],
     "dossier": "Lire la section de référence [1], relever les hypothèses, les unités et les limites. Les documents externes nécessitent une connexion. Document institutionnel [3] : Lire la section 3 et la figure 1 : identifier le trajet de référence et le trajet de mesure. Calculer le temps de vol aller simple sur 1 m dans le vide : 1/c ≈ 3,34 ns. L’air modifie la propagation. Consultation : 27 novembre 2026. Images et manuscrits accessibles par lien externe ; droits de reproduction non établis, aucune copie intégrée.",
-    "activity": "Mesurer cinq fois une largeur en repositionnant la règle. Noter les lectures brutes, calculer moyenne et demi-étendue, identifier un biais et convertir en mètres.",
+    "activity": "Mesurer cinq fois une largeur en repositionnant la règle. Noter les lectures brutes et calculer la moyenne et la demi-étendue en mètres. Sans matériel, utilise cinq lectures fictives : 15,0 ; 15,1 ; 15,2 ; 15,1 ; 15,1 cm. Discute si ces lectures seules révèlent un éventuel décalage de zéro de +0,2 cm.",
     "correction": "Exemple fictif 15,0 ; 15,1 ; 15,2 ; 15,1 ; 15,1 cm : moyenne 15,1 cm, demi-étendue 0,1 cm, soit 0,151 m et 0,001 m. Un zéro décalé de 0,2 cm ne serait pas détecté par la seule dispersion.",
     "quiz": [
       "Quel contrôle cible un biais de zéro ?",
@@ -416,7 +416,7 @@ const physique = [
       ]
     ],
     "dossier": "Lire la section de référence [1], relever les hypothèses, les unités et les limites. Les documents externes nécessitent une connexion. Document institutionnel [3] : Repérer dans les archives les calculs et diagrammes. Distinguer une table calculée d’un relevé expérimental ; la seule présence de chiffres ne permet pas de trancher. Consultation : 27 novembre 2026. Images et manuscrits accessibles par lien externe ; droits de reproduction non établis, aucune copie intégrée.",
-    "activity": "Tracer x(t)=2+3t pour t=0,1,2,3 s ; calculer pente et déplacement. Puis comparer à x(t)=2+t².",
+    "activity": "Avec x en mètres et t en secondes, trace les deux modèles x(t)=2+3t et x(t)=2+t² pour t = 0 ; 1 ; 2 ; 3 s. Calcule le déplacement de 0 à 3 s et compare les pentes moyennes sur ces trois secondes ; dis si les pentes instantanées restent constantes.",
     "correction": "Positions 2,5,8,11 m ; pente 3 m/s ; déplacement 9 m. Pour le second modèle : 2,3,6,11 m, pente moyenne 3 m/s mais pente instantanée variable.",
     "quiz": [
       "Quelle unité pour la pente de x(t) ?",
@@ -577,7 +577,7 @@ const physique = [
       ]
     ],
     "dossier": "Lire la section de référence [1], relever les hypothèses, les unités et les limites. Les documents externes nécessitent une connexion. Document institutionnel [2] : En lisant le commentaire sur la relativité du mouvement, expliquer pourquoi une description exige un référentiel. Corrigé : positions et vitesses dépendent du cadre choisi. Consultation : 27 novembre 2026. Images et manuscrits accessibles par lien externe ; droits de reproduction non établis, aucune copie intégrée.",
-    "activity": "Faire glisser une feuille portant un repère sous un petit objet posé sur une table. Comparer ses positions dans les deux repères. Calculer xB si xA=8 m, U=2 m/s, t=3 s.",
+    "activity": "Faire glisser une feuille portant un repère sous un petit objet posé sur une table. Comparer ses positions dans les deux repères. Dans le modèle calculable : les axes parallèles A et B sont orientés dans le sens de translation de B, leurs origines coïncident à t = 0, et B avance uniformément à 2 m/s dans A. Calculer xB à t = 3 s si xA vaut alors 8 m.",
     "correction": "xB=8−6=2 m. L'objet peut être immobile dans un repère et mobile dans l'autre. Documenter les origines et les sens positifs.",
     "quiz": [
       "Un passager assis dans un train est-il immobile ?",
@@ -734,7 +734,7 @@ const physique = [
       ]
     ],
     "dossier": "Lire la section de référence [1], relever les hypothèses, les unités et les limites. Les documents externes nécessitent une connexion. Document institutionnel [2] : Observer le plan incliné, inventaire 1041. Pourquoi ralentir la chute ? Corrigé : augmenter la durée observable facilite la mesure ; le roulement n’est pas identique à la chute libre. Consultation : 27 novembre 2026. Images et manuscrits accessibles par lien externe ; droits de reproduction non établis, aucune copie intégrée.",
-    "activity": "À partir de positions fictives 0,1,4,9 m aux temps 0,1,2,3 s, calculer les vitesses moyennes par intervalle et interpréter.",
+    "activity": "À partir de positions fictives 0 ; 1 ; 4 ; 9 m aux temps respectifs 0 ; 1 ; 2 ; 3 s, calculez les vitesses moyennes sur les trois intervalles d’une seconde et interprétez.",
     "correction": "1,3,5 m/s. Leur augmentation régulière est compatible avec une accélération constante de 2 m/s² ; quatre points ne prouvent pas à eux seuls le modèle entre les mesures.",
     "quiz": [
       "v négative et a négative : que devient la norme de v ?",
@@ -1048,7 +1048,7 @@ const physique = [
       ]
     ],
     "dossier": "Dans [1], identifiez le système étudié dans un exemple résolu et dessinez les seules forces qui agissent sur lui.",
-    "activity": "Un chariot de 3 kg avance à droite. Sur une portion, il reçoit 5 N à droite et 11 N à gauche. Calculez l’accélération et décrivez l’effet immédiat sur sa vitesse.",
+    "activity": "Dans le référentiel inertiel du sol, un chariot de 3 kg avance vers la droite. Il reçoit horizontalement 5 N à droite et 11 N à gauche, sans autre force horizontale. Axe positif à droite : calculez l’accélération horizontale et décrivez l’effet immédiat sur sa vitesse.",
     "correction": "La résultante vaut 5 − 11 = −6 N, d’où −2 m/s². Comme la vitesse initiale est positive, sa norme diminue d’abord.",
     "quiz": [
       "Une résultante nulle implique…",
@@ -1114,7 +1114,7 @@ const physique = [
       ]
     ],
     "dossier": "Dans l’exemple sur le ralentissement de [1], suivez le signe du travail et le choix des états initial et final.",
-    "activity": "Une caisse de 2 kg avance à 4 m/s. Une force opposée constante de 2 N agit sur 3 m. Les autres forces ont un travail nul. Calculez K finale et la vitesse finale.",
+    "activity": "Une caisse de 2 kg avance à 4 m/s. Une force opposée constante de 2 N agit sur 3 m. Les autres forces ont un travail nul. Calculez l’énergie cinétique finale et la rapidité correspondante.",
     "correction": "K initiale vaut 16 J. Le travail total vaut −6 J, donc K finale vaut 10 J. La vitesse finale vaut √10 ≈ 3,16 m/s. Le mouvement n’a pas cessé sur cette portion.",
     "quiz": [
       "À masse constante, si la vitesse double, K est multipliée par…",
@@ -1211,7 +1211,7 @@ const physicsGuides = {
     parts: [[0,'Observer et formuler un modèle'],[4,'Mettre le modèle à l’épreuve']],
     quiz: 3, exercise: [2,3,4], seminar: [3,4,5],
     caseText: 'Données fictives pour dix oscillations à faible amplitude : 9,2 s pour un fil de 20 cm et 17,8 s pour 80 cm. Les périodes correspondantes, 0,92 et 1,78 s, se comparent aux prédictions 0,90 et 1,79 s. Le chronométrage manuel et le repérage du centre de l’objet peuvent contribuer aux écarts. [1]',
-    task: 'Comparez les périodes du dossier à la prévision. Expliquez le choix de chronométrer dix oscillations et proposez un contrôle qui distinguerait un effet de longueur d’un effet d’amplitude.',
+    task: 'Un pendule oscille à faible amplitude. Dix oscillations durent 9,2 s avec un fil de 20 cm, et 17,8 s avec un fil de 80 cm (mesures simulées). Le modèle prédit des périodes respectives de 0,90 s et 1,79 s. Calculez les périodes mesurées et les écarts, mesure moins prévision. Expliquez le choix de chronométrer dix oscillations et proposez un contrôle qui distinguerait un effet de longueur d’un effet d’amplitude.',
     answer: 'Les écarts sont +0,02 s et −0,01 s par période. Chronométrer dix périodes réduit l’effet d’un même décalage absolu des instants de départ et d’arrêt sur une période estimée. Il faut comparer les longueurs avec une amplitude similaire, puis varier l’amplitude à longueur fixe. Sans estimation des incertitudes, ces écarts ne quantifient pas à eux seuls la qualité de l’accord.',
     synthesis: 'Un modèle formule une prédiction sous des hypothèses. Une mesure a un protocole et une incertitude. L’accord s’apprécie dans les conditions testées.'
   },
@@ -1220,8 +1220,8 @@ const physicsGuides = {
     parts: [[0,'Unités et dimensions'],[3,'Dispersion, résolution et biais'],[7,'Documents et mesures de gravité']],
     quiz: 4, exercise: [1,3,4,5], seminar: [3,4,9],
     caseText: 'Exemple fictif de cinq lectures en centimètres : 15,0 ; 15,1 ; 15,2 ; 15,1 ; 15,1. La demi-étendue décrit leur dispersion. Une règle dont le zéro ajoute 0,2 cm à chaque lecture déplacerait la moyenne sans modifier cette dispersion. Le tableau de Tate intégré au cours permet ensuite de comparer ce cas à des données authentiques. [4]',
-    task: 'Calculez la moyenne et la demi-étendue en mètres. Corrigez les lectures si la règle ajoute 0,2 cm, puis expliquez comment un étalon permettrait de détecter ce biais.',
-    answer: 'La moyenne brute vaut 0,151 m et la demi-étendue 0,001 m. Après correction, la moyenne vaut 0,149 m et la demi-étendue reste 0,001 m. La comparaison à une longueur de référence teste un décalage commun que les répétitions seules ne révèlent pas.',
+    task: 'Une même largeur donne cinq lectures simulées : 15,0 ; 15,1 ; 15,2 ; 15,1 ; 15,1 cm. 1. Calculez la moyenne et la demi-étendue (la moitié de l’écart entre le maximum et le minimum), en mètres. 2. La règle ajoute 0,2 cm à chaque mesure, indépendamment de la longueur : donnez les cinq lectures corrigées, puis leur moyenne et leur demi-étendue en mètres. 3. Expliquez comment un étalon de longueur connue permettrait de déceler ce biais.',
+    answer: 'Moyenne brute : 75,5 cm ÷ 5 = 15,1 cm = 0,151 m. Demi-étendue : (15,2 − 15,0) ÷ 2 = 0,1 cm = 0,001 m. On soustrait 0,2 cm à chaque lecture : 14,8 ; 14,9 ; 15,0 ; 14,9 ; 14,9 cm. La moyenne corrigée vaut 14,9 cm = 0,149 m et la demi-étendue reste 0,1 cm = 0,001 m. Pour déceler le biais, mesurez avec cette règle un étalon de longueur connue et soustrayez sa longueur de référence à la lecture : le modèle donné prédit un écart de +0,2 cm. Les répétitions seules ne le révèlent pas.',
     synthesis: 'Exprimer le résultat dans une unité connue, quantifier la dispersion et rechercher séparément les biais. La demi-étendue n’est pas un bilan complet d’incertitude.'
   },
   'maths-physicien': {
@@ -1229,7 +1229,7 @@ const physicsGuides = {
     parts: [[0,'Échelles, proportions et vecteurs'],[4,'Lire une pente et une aire']],
     quiz: 4, exercise: [1,2,4], seminar: [3,4,5],
     caseText: 'Pour t = 0, 1, 2 et 3 s, le modèle A donne 2, 5, 8 et 11 m et le modèle B donne 2, 3, 6 et 11 m. Ces valeurs sont calculées, pas mesurées. Dans A, chaque seconde ajoute 3 m. Dans B, les déplacements successifs sont 1, 3 et 5 m. [2]',
-    task: 'Comparez les pentes sur chaque intervalle puis sur l’ensemble du dossier. Proposez un instant de mesure permettant de distinguer les modèles et expliquez pourquoi les extrémités seules ne suffisent pas.',
+    task: 'À t = 0, 1, 2 et 3 s, le modèle A donne x = 2, 5, 8 et 11 m ; le modèle B donne 2, 3, 6 et 11 m, respectivement. Comparez les pentes sur les trois intervalles d’une seconde puis entre 0 et 3 s. Proposez un instant de mesure permettant de distinguer les modèles et expliquez pourquoi les extrémités seules ne suffisent pas.',
     answer: 'Les pentes de A sont 3, 3 et 3 m/s. Celles de B sont 1, 3 et 5 m/s. L’intervalle total donne 9/3 = 3 m/s dans les deux cas. À 1 s, les positions prédites diffèrent de 2 m. Une mesure suffisamment précise à cet instant peut départager les modèles.',
     synthesis: 'La pente de x(t) est une variation de position par durée. Une pente moyenne peut cacher des changements locaux que des points intermédiaires révèlent.'
   },
@@ -1238,7 +1238,7 @@ const physicsGuides = {
     parts: [[0,'Choisir un système et un point de vue'],[4,'Transformer les coordonnées']],
     quiz: 2, exercise: [2,3,4], seminar: [2,4,5],
     caseText: 'On choisit les axes du quai A et du train B parallèles et positifs dans le sens du train. Les origines coïncident à t = 0. À t = 3 s, le train roulant uniformément à 2 m/s a déplacé son origine de +6 m dans A. Pour un objet repéré à xA = 8 m, xB = 8 − 6 = 2 m. [1]',
-    task: 'Dans le modèle du dossier, un sac reste à xB = 2 m. Donnez xA à 0 et 3 s puis les vitesses dans les deux référentiels. Précisez ce qui changerait si les origines ne coïncidaient pas au départ.',
+    task: 'Un train B avance uniformément à 2 m/s par rapport au quai A. Axes parallèles orientés dans le sens du train, origines confondues à t = 0. Un sac reste à xB = 2 m. Donnez xA à 0 et 3 s puis les vitesses dans les deux référentiels. Précisez ce qui changerait si les origines ne coïncidaient pas au départ.',
     answer: 'Le sac est à 2 puis 8 m dans A, et reste à 2 m dans B. Les vitesses valent +2 m/s dans A et 0 dans B. Si B était initialement décalé, on ajouterait ce décalage lors du passage de B vers A. La différence des vitesses ne changerait pas.',
     synthesis: 'Une position dépend de l’origine et de l’orientation. Dans le modèle de translation, on retranche la position de l’origine mobile avant de lire la coordonnée relative.'
   },
@@ -1247,7 +1247,7 @@ const physicsGuides = {
     parts: [[0,'Mesurer les variations de position'],[3,'Lire les signes et les graphiques'],[7,'Documents et gravimétrie']],
     quiz: 3, exercise: [1,3,4,5], seminar: [1,3,4,5],
     caseText: 'Sur un axe orienté vers la droite, un mobile a v = −2 m/s à t = 0 et une accélération constante a = −1 m/s². Sa vitesse après 2 s vaut −4 m/s. Il se déplace vers les abscisses décroissantes et sa rapidité passe de 2 à 4 m/s. [1]',
-    task: 'Comparez le cas intégré à un mobile qui commence à +2 m/s avec la même accélération. Décrivez signes, rapidité et sens du mouvement juste avant puis juste après 2 s.',
+    task: 'Sur un axe orienté vers la droite, le mobile A démarre à −2 m/s et le mobile B à +2 m/s à t = 0. Les deux ont une accélération constante de −1 m/s². Comparez leurs évolutions. Décrivez signes, rapidité et sens du mouvement juste avant puis juste après 2 s.',
     answer: 'Dans le second cas, v = 2 − t en m/s pour t en secondes. Avant 2 s, le mobile avance dans le sens positif en ralentissant. À 2 s sa vitesse s’annule. Après, elle devient négative et sa rapidité augmente. Dans le premier cas, vitesse et accélération négatives font croître la rapidité dès le début.',
     synthesis: 'La rapidité est la norme de la vitesse. Sur un axe, tant que v ne s’annule pas, le signe de v par rapport à celui de a indique si la rapidité croît ou décroît.'
   },
@@ -1256,7 +1256,7 @@ const physicsGuides = {
     parts: [[0,'Choisir un modèle de mouvement'],[3,'Prédire, tester et interpréter'],[7,'Documents et mesure expérimentale']],
     quiz: 2, exercise: [1,2,3,4], seminar: [2,3,4,5],
     caseText: 'Série fictive pour t = 0, 1, 2 et 3 s : x = 0, 0,10, 0,40 et 0,90 m. Le modèle x = 0,10 t² conduit à a = 0,20 m/s². À 4 s, la mesure réservée vaut fictivement 1,55 m avec une tolérance illustrative de ±0,06 m. [1]',
-    task: 'Expliquez pourquoi un mouvement uniforme ne convient pas aux quatre points d’ajustement. Calculez la prévision à 4 s et le résidu mesure moins prévision, puis interprétez avec la tolérance fournie.',
+    task: 'Aux temps t = 0, 1, 2 et 3 s, on relève x = 0, 0,10, 0,40 et 0,90 m (données simulées). Le modèle candidat est x(t) = (0,10 m/s²)t². À t = 4 s, le relevé indépendant donne 1,55 m, avec un seuil de compatibilité de ±0,06 m pour le résidu. Expliquez pourquoi un mouvement uniforme ne convient pas aux quatre premiers points. Calculez la prévision à 4 s et le résidu mesure moins prévision, puis interprétez avec la tolérance fournie.',
     answer: 'Les déplacements sur des durées égales, 0,10, 0,30 et 0,50 m, varient. La prévision vaut 1,60 m et le résidu vaut −0,05 m. Il reste dans la tolérance illustrative. Le test soutient la compatibilité de ce modèle avec ce point et ne permet pas une extrapolation illimitée.',
     synthesis: 'Expliciter le domaine du modèle, séparer ajustement et test, puis interpréter le résidu en fonction de la précision des mesures.'
   },
@@ -1266,7 +1266,7 @@ const physicsGuides = {
     quiz: 2, exercise: [0,1,2], seminar: [0,1,2,3],
     extension: ['Appliquer la deuxième loi dans un référentiel inertiel','La relation ΣF = ma vaut pour un système de masse constante dans un référentiel inertiel. On représente les forces extérieures sur le système, puis on les projette sur un axe orienté. Si un chariot de 3 kg reçoit 5 N à droite et 11 N à gauche, la résultante horizontale vaut −6 N en prenant la droite positive. L’accélération vaut −2 m/s². Un chariot avançant vers la droite ralentit tant que sa vitesse reste positive. Une résultante nulle conserve la vitesse, qui peut être non nulle. [1]'],
     caseText: 'Deux chariots isolés des autres forces horizontales se repoussent. Pendant un instant du contact, la force sur A, de 2 kg, vaut +6 N et celle sur B, de 3 kg, vaut −6 N. Les valeurs sont fictives. Chaque force agit sur un système distinct. [1]',
-    task: 'Effectuez un bilan horizontal pour chacun des chariots, calculez les accélérations, puis expliquez en quoi changer la masse changerait le résultat pour une force donnée.',
+    task: 'Dans le référentiel inertiel du sol, deux chariots se repoussent. À l’instant étudié, la force horizontale sur A (2 kg) vaut +6 N et celle sur B (3 kg) −6 N ; aucune autre force horizontale. Faites le bilan pour chacun, calculez les accélérations, puis expliquez en quoi changer la masse changerait le résultat pour une force donnée.',
     answer: 'A : +6/2 = +3 m/s². B : −6/3 = −2 m/s². Les forces de contact de sens opposés agissent sur deux systèmes distincts et ne s’annulent pas dans le bilan d’un chariot isolé. À force donnée, la norme de l’accélération diminue quand la masse augmente.',
     synthesis: 'Système — objet ou ensemble étudié. Résultante — somme vectorielle des forces extérieures. Dans un référentiel inertiel, l’accélération est orientée comme la résultante.'
   },
@@ -1276,7 +1276,7 @@ const physicsGuides = {
     quiz: 0, exercise: [0,1,2], seminar: [0,1,2,3],
     extension: ['Retrouver le résultat par deux méthodes','Pour une force constante parallèle au déplacement, son travail vaut +Fd si elle est dans le même sens, −Fd si elle est opposée et zéro si elle est perpendiculaire. Le théorème de l’énergie cinétique donne Kf = Ki + ΣW, avec K = mv²/2. Pour une accélération constante en ligne droite, le bilan des forces donne a et l’équation vf² = vi² + 2aΔx donne la même norme finale. Le travail s’exprime en joules, avec 1 J = 1 N·m. [1]'],
     caseText: 'Cas calculé : une caisse de 2 kg se déplace à 4 m/s et subit une force de 2 N opposée au déplacement sur 3 m. Les autres forces sont perpendiculaires à la trajectoire ou de travail nul. Le déplacement reste dans le même sens. [1]',
-    task: 'Trouvez la rapidité finale par bilan d’énergie puis par bilan des forces et cinématique à accélération constante. Expliquez la signification du travail négatif.',
+    task: 'Une caisse de 2 kg se déplace à 4 m/s en ligne droite. Sur 3 m, une force constante de 2 N s’oppose au mouvement ; les autres forces sont perpendiculaires au déplacement et se compensent. Trouvez la rapidité finale par bilan d’énergie puis par bilan des forces et cinématique à accélération constante. Expliquez la signification du travail négatif.',
     answer: 'Ki = 16 J, le travail vaut −6 J et Kf = 10 J, donc la rapidité vaut √10 ≈ 3,16 m/s. La force horizontale nette donne a = −1 m/s². Alors vf² = 16 + 2(−1)×3 = 10 m²/s². Le travail net négatif traduit une baisse d’énergie cinétique.',
     synthesis: 'Travail — contribution d’une force sur un déplacement. Énergie cinétique — mv²/2. Le bilan énergétique fournit une norme de vitesse. Le sens demande une information supplémentaire.'
   },
@@ -1285,7 +1285,7 @@ const physicsGuides = {
     parts: [[0,'Mesurer l’onde dans le temps et l’espace'],[2,'Distinguer et prévoir les mouvements']],
     quiz: 0, exercise: [0,1], seminar: [0,1,2,3],
     caseText: 'Exemple calculé : une crête parcourt 1,2 m en 0,4 s. Deux crêtes passent devant le même repère à 0,25 s d’intervalle. Un flotteur oscille localement au passage de la vague. [1]',
-    task: 'Calculez la vitesse de la crête, la fréquence et la longueur d’onde, puis expliquez ce que mesure le flotteur.',
+    task: 'Une crête parcourt 1,2 m en 0,4 s à vitesse constante. À un point fixe, deux crêtes consécutives passent à 0,25 s d’intervalle. Ce point est équipé d’un flotteur oscillant verticalement. Calculez la vitesse de la crête, la fréquence et la longueur d’onde, puis expliquez ce que mesure le flotteur.',
     answer: 'La célérité vaut 3 m/s, la fréquence 4 Hz et la longueur d’onde 0,75 m. Le passage périodique renseigne sur l’oscillation locale, tandis que suivre une crête renseigne sur la propagation.',
     synthesis: 'La période se mesure à position fixe. La longueur d’onde se mesure à instant fixe. La célérité vaut λ/T.'
   },
@@ -1294,7 +1294,7 @@ const physicsGuides = {
     parts: [[0,'Choisir les événements et les horloges'],[2,'Calculer et interpréter une durée']],
     quiz: 0, exercise: [0,1,2], seminar: [0,2,3],
     caseText: 'Exemple idéalisé : deux émissions au même endroit dans un véhicule sont séparées par 8 s sur son horloge. Le véhicule se déplace à 0,60 c par rapport à un référentiel inertiel extérieur. [1]',
-    task: 'Calculez l’intervalle extérieur entre les émissions et expliquez pourquoi ce calcul ne prédit pas la durée séparant les réceptions à distance.',
+    task: 'Deux émissions au même endroit dans un véhicule sont séparées de 8 s sur son horloge. Le véhicule se déplace uniformément à 0,60 c par rapport au référentiel inertiel extérieur. Calculez l’intervalle extérieur entre les émissions et expliquez pourquoi ce calcul ne prédit pas la durée séparant les réceptions à distance.',
     answer: 'Le facteur γ vaut 1,25 et l’intervalle extérieur vaut 10 s. Les durées de propagation peuvent différer entre les deux émissions et leurs réceptions. Ce sont des paires d’événements distinctes.',
     synthesis: 'Une horloge au repos au lieu commun des deux événements mesure leur temps propre. Le calcul dépend des événements choisis et du référentiel.'
   },
@@ -1303,7 +1303,7 @@ const physicsGuides = {
     parts: [[0,'Calculer la puissance moyenne'],[2,'Préciser le système et les transferts']],
     quiz: 0, exercise: [0,1,2], seminar: [0,1,2],
     caseText: 'Deux appareils fournissent chacun un travail mécanique utile de 900 J. Le premier opère en 15 s, le second en 30 s. Les valeurs sont fictives. [1]',
-    task: 'Comparez leurs puissances moyennes utiles et expliquez si vous pouvez déduire des données le pic de puissance ou la consommation électrique.',
+    task: 'Deux appareils fournissent chacun 900 J de travail mécanique utile ; le premier en 15 s, le second en 30 s. Comparez leurs puissances moyennes utiles et expliquez si vous pouvez déduire des données le pic de puissance ou la consommation électrique.',
     answer: 'Les puissances moyennes sont 60 et 30 W. Une moyenne ne détermine pas la puissance maximale. La consommation électrique exige de connaître la puissance absorbée au cours de l’opération ou de disposer d’un bilan des pertes.',
     synthesis: 'La puissance moyenne rapporte un travail à une durée. Préciser le transfert étudié et distinguer moyenne, maximum et puissance absorbée.'
   }
@@ -1369,12 +1369,12 @@ const physicsCycleOnePracticals=[
   ],
   [
     "maths-physicien",
-    "Données fictives : x=2, 5, 8 m aux instants 0, 1, 2 s. Déterminer pente, ordonnée à l’origine et position à 4 s. Vérifier les dimensions.",
+    "Données fictives : x = 2 ; 5 ; 8 m aux instants respectifs 0 ; 1 ; 2 s. On suppose le mouvement uniforme jusqu’à 4 s. Détermine pente, ordonnée à l’origine et position à 4 s. Vérifie les dimensions.",
     "Pente (8−2)/(2−0)=3 m/s ; origine 2 m ; x=2 m+(3 m/s)t ; à 4 s, x=14 m. Chaque terme est en mètres. L’extrapolation suppose que le mouvement uniforme se poursuit."
   ],
   [
     "referentiels",
-    "Un objet se déplace à 5 m/s dans A. B se déplace à 3 m/s dans le même sens, origines confondues à t=0. L’objet part de x=2 m. Calculer les positions à 4 s.",
+    "Un objet se déplace à 5 m/s dans A. B se déplace à 3 m/s dans le même sens. Les axes parallèles sont positifs dans le sens du mouvement, les origines coïncident à t=0 et l’objet part de x=2 m dans A. Calculer les positions à 4 s.",
     "Dans A : x=2+5×4=22 m. Origine B dans A : 3×4=12 m. Dans B : x′=22−12=10 m, v′=2 m/s. Vérification x′=2+2×4. Hypothèses : axes parallèles, vitesses classiques et constantes."
   ],
   [
@@ -1418,7 +1418,7 @@ const physicsCycleOneTransfer=[
   [
     "referentiels",
     "Transformation galiléenne",
-    "Dans A, v=−2 m/s ; B avance à +4 m/s. Calculer v′.",
+    "Sur des axes parallèles de même orientation, un objet a une vitesse de −2 m/s dans A, et le repère B se déplace dans A à +4 m/s. Calculer la vitesse de l’objet dans B avec le modèle classique.",
     "v′=v−U=−6 m/s. Les axes sont parallèles et les vitesses classiques.",
     "Pourquoi l’accélération est-elle identique dans deux référentiels en translation uniforme ?",
     "En dérivant v′=v−U, on obtient a′=a car U est constante. Cela ne vaut pas pour un repère accéléré."

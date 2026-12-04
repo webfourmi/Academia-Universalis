@@ -102,7 +102,7 @@ registerA1Inquiry({psychologie:{
  ],
  'conditionnement-psy':[
   'Une lampe annonçait toujours le début d’un jeu. L’anticipation faiblit quand elle cesse de l’annoncer. L’apprentissage initial a-t-il nécessairement disparu ?',
-  'Prédit ce qui distinguerait un changement de réponse d’une disparition de l’apprentissage, en précisant quand observer.',
+  'Prédis ce qui distinguerait un changement de réponse d’une disparition de l’apprentissage, en précisant quand observer.',
   'Cas fictif : lumière suivie du jeu dans un premier bloc. Dans un deuxième bloc sans jeu, l’orientation chute. Le lendemain, dans le premier décor, un bref retour de l’orientation apparaît alors que la lumière ne déclenche toujours rien.',
   'La répétition seule du signal a diminué la réponse anticipée ; le retour partiel est compatible avec une extinction dépendante du contexte ou du délai, et ne prouve pas l’effacement complet. Le décor et le délai changent ensemble dans ce cas : pour départager ces deux hypothèses, faire varier chacun séparément et prévoir un signal témoin non prédictif.',
   'Un bouton est pressé plus souvent lorsqu’il produit des points. Puis un son annonce un écran sans que le joueur agisse. Distingue les régularités qui sont apprises.',
@@ -142,7 +142,7 @@ registerA1Inquiry({psychologie:{
  ],
  'distributions-psy':[
   'Un groupe obtient une meilleure moyenne mais les scores se mélangent. Peut-on deviner le groupe d’une personne à partir de sa seule valeur ?',
-  'Prédit ce qui arrivera au classement si une observation très haute est remplacée, puis si l’on regarde la médiane plutôt que la moyenne.',
+  'Scores fictifs : atelier A = 4, 5, 6, 8, 17 ; B = 5, 6, 7, 8, 9. Quel groupe est devant selon la moyenne et selon la médiane ? Recommence après avoir remplacé 17 par 10 dans A.',
   'Scores fictifs : atelier A = 4, 5, 6, 8, 17 ; B = 5, 6, 7, 8, 9. Dans A, on examine aussi le scénario où 17 est remplacé par 10. Aucun score individuel réel.',
   'A a une moyenne de 8 et une médiane de 6 ; B, une moyenne et une médiane de 7. Remplacer 17 par 10 ramène la moyenne de A à 6,6 sans déplacer sa médiane. Le score 8 est compatible avec les deux groupes. Une moyenne de cinq observations renseigne peu sur la distribution de population et ne classe pas une personne de façon sûre.',
   'Une médiathèque veut réserver un accompagnement à tout public jugé « lent » parce qu’un de ses créneaux a une moyenne élevée. Que doit-elle vérifier avant d’étiqueter les visiteurs ?',
@@ -162,7 +162,7 @@ registerA1Inquiry({psychologie:{
  ],
  'detection-signal-psy':[
   'Un lecteur signale plus d’anomalies dans un tableau après une consigne de vigilance. Les détecte-t-il mieux ou ose-t-il simplement signaler plus souvent ?',
-  'Prédit quelle information manque au seul nombre de détections, et comment l’utiliser dans une comparaison.',
+  'Prédis quelle information manque au seul nombre de détections, et comment l’utiliser dans une comparaison.',
   'Essais fictifs : 40 tableaux, 20 avec anomalie. Avant nouvelle consigne, 11 anomalies détectées et 3 fausses alertes ; après, 15 et 7. Le nombre d’essais par type reste le même.',
   'Les détections passent de 55 à 75 %, les fausses alarmes de 15 à 35 %. Comme les deux taux augmentent, une règle de réponse plus libérale pourrait expliquer le changement sans amélioration de discrimination. Fausses alarmes et détections n’ont pas le même événement de référence ; comparer plusieurs critères apporterait plus d’information que ce seul point par consigne.',
   'Un bibliothécaire reçoit plus de signalements de doublons après avoir simplifié son formulaire. Avant de dire que le contrôle s’est amélioré, quel petit jeu de vérification construit-il ?',
@@ -247,6 +247,50 @@ function installA1PsychologieCharter(){
  old.correction='Comparer rappel libre (produire le mot) et reconnaissance (identifier le mot parmi des options). Garder listes, durée d’encodage et délai comparables, et équilibrer l’ordre. Le score de reconnaissance doit être lu avec le nombre de faux positifs : une bonne proportion de réponses « oui » ne suffit pas. Si deux scores diffèrent, le format ou les indices peuvent en être la cause, sans prouver une différence de rétention. À reprendre : Mesures et Interprétation.';
 }
 registerA1CharterInstaller(installA1PsychologieCharter);
+
+/* Données et hypothèses présentes dans l’énoncé, même en accès direct au travail. */
+const a1PsychologieStandaloneQuizzes={
+  "conditionnement-psy": "Dans un jeu, un son annonçait auparavant un changement d’écran. Le son est désormais répété seul. Que décrit l’extinction dans cette situation ?",
+  "incertitude-psy": "Deux études estiment le même écart avec la même méthode et le même niveau de confiance. Laquelle donne l’estimation la plus précise ?"
+};
+const a1PsychologieStandaloneExercises={
+  "methodes":"Relevé fictif : des étudiants qui choisissent de fréquenter souvent la bibliothèque réussissent en moyenne 8 items sur 10, les autres 6 sur 10. Les étudiants choisissent eux-mêmes leur lieu d’étude. Propose une explication concurrente à un effet du lieu, puis un test volontaire à faible enjeu.\n\nTravail pratique complémentaire : Données fictives : 18/30 réussites en silence, 12/30 avec bruit. Calculer le contraste et proposer un protocole.",
+  "perception":"Dans une expérience fictive, un même symbole ambigu apparaît entre A et C ou entre 12 et 14. Chaque personne voit les deux contextes. Écris deux versions de l’expérience avec des ordres opposés et indique quel résultat rendrait plausible un effet du contexte.\n\nTravail pratique complémentaire : Données fictives : 24/30 lectures comme lettre en contexte alphabétique, 9/30 en contexte numérique. Calculer et interpréter.",
+  "attention":"Cas fictif : une personne détecte 18 cibles sur 20 quand elle fait une seule tâche, puis 14 sur 20 quand elle doit en faire une deuxième en même temps. Calcule les taux et l’écart en points de pourcentage. Propose un moyen de vérifier que la différence ne vient pas simplement de l’ordre des tâches.\n\nTravail pratique complémentaire : Données fictives : 18/20 cibles détectées seul et 14/20 en double tâche. Proposer un contrôle supplémentaire.",
+  "emotions":"Cas fictif : deux personnes ont la même accélération cardiaque avant de parler en public. La première décrit de l’appréhension, la seconde de l’enthousiasme. Propose une observation complémentaire et explique pourquoi le rythme cardiaque ne départage pas ces expériences.",
+  "sociale":"Cas fictif : face à un même avis majoritaire erroné, 12 personnes sur 20 s’alignent en public et 5 sur 20 en réponse anonyme. Les questions sont identiques, mais la confiance dans le groupe n’a pas été mesurée. Propose un test contrôlé, une prédiction et un facteur qui pourrait la brouiller.",
+  "cerveau-comportement":"Étude fictive : le signal mesuré augmente lors d’un calcul difficile comparé à un calcul facile. Difficulté et stress peuvent varier ensemble. Donne deux explications concurrentes à la hausse du signal et une observation qui aide à les examiner.",
+  "conditionnement-psy":"Jeu fictif : un son annonce un changement d’écran pendant huit essais. Lors des six essais suivants, le son n’annonce plus rien. Identifie le signal et l’événement. Décris un contrôle où chacun arrive aussi souvent, mais sans qu’ils soient liés.",
+  "developpement-psy":"En 2030, dans un scénario fictif, des adultes de 30 et 65 ans exécutent la même tâche sur une tablette. On ne connaît pas leurs habitudes numériques. Propose une comparaison plus informative, puis précise un biais qui pourrait demeurer.",
+  "culture-psy":"Dans deux classes fictives, le nombre de prises de parole diffère. Dans la première, les élèves lèvent la main ; dans la seconde, ils sont appelés par l’enseignant. Réécris la conclusion « les élèves de l’une de ces classes ont une personnalité plus extravertie » sans dépasser ce que montrent les observations.",
+  "ethique-psy":"Un enseignant envisage de demander à ses étudiants une information intime dont il n’a pas besoin pour analyser leurs scores. La participation est facultative en principe, mais il note ces mêmes étudiants. Propose trois modifications, sans collecter de données réelles.",
+  "prereg-psy":"Protocole fictif : 20 adultes sont affectés à l’ordre AB et 20 à l’ordre BA. Le protocole prévoit d’utiliser seulement les paires A et B complètes. Il manque le score B à 1 personne en AB et à 4 en BA. Combien de paires sont analysables ? Pourquoi le résultat sur ces paires peut-il être biaisé ?",
+  "replication-psy":"Deux campus utilisent la même tâche mais des supports différents. Écarts fictifs sur le même score : +3 points, intervalle [1 ; 5], puis +2, intervalle [−1 ; 5], calculés avec la même méthode et au même niveau de confiance. Écris une conclusion qui sépare comparaison des estimations, contexte et information manquante.",
+  "distributions-psy":"Deux séries fictives de scores sur la même échelle : A = 2, 4, 5, 6, 8 ; B = 4, 6, 7, 8, 10. Calcule les deux moyennes et dis si un score de 8 permet de distinguer les groupes.",
+  "detection-signal-psy":"Pour chacune des deux consignes fictives, 20 sons contiennent le signal et 20 n’en contiennent pas. Consigne stricte : 12 détections et 2 fausses alarmes. Consigne tolérante : 16 détections et 5 fausses alarmes. Donne les omissions et rejets corrects dans chaque cas, puis interprète prudemment le contraste."
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==='psychologie')?.lessons||[];
+ for(const lesson of lessons){
+  if(Object.hasOwn(a1PsychologieStandaloneQuizzes,lesson.id)) lesson.quiz[0]=a1PsychologieStandaloneQuizzes[lesson.id];
+  if(Object.hasOwn(a1PsychologieStandaloneExercises,lesson.id)) lesson.activity=a1PsychologieStandaloneExercises[lesson.id];
+  if(lesson.id==='emotions'){
+   lesson.quiz[0]='Deux personnes ont la même hausse de fréquence cardiaque avant de parler, mais déclarent des ressentis différents. La mesure seule permet-elle de trancher ?';
+   lesson.quiz[1]=['Oui, elle indique certainement de l’appréhension.','Non, elle est compatible avec plusieurs ressentis.','Oui, si elle indique la même hausse chez les deux personnes.'];
+   lesson.seminar='Cas fictif : avant une prise de parole, un même accroissement du rythme cardiaque est mesuré chez deux volontaires. L’un dit appréhender la situation, l’autre dit être enthousiaste. Construis un tableau de trois observations : pour chacune, décris ce qu’elle renseigne et ce qu’elle ne permet pas de trancher.';
+   lesson.seminarCorrection='Fréquence cardiaque : renseigne sur une variation corporelle, pas sur l’émotion précise. Réponse à une question ouverte puis échelle identique de ressenti : informe sur l’expérience déclarée, sans effacer les effets du vocabulaire et du contexte. Observer les conditions de la prise de parole (volontaire ou imposée, préparation, enjeu) aide à tester une interprétation, mais ne permet pas d’attribuer avec certitude un ressenti. Conserver les conditions comparables et ne pas poser de diagnostic.';
+   lesson.assessmentGuide.answer=lesson.seminarCorrection;
+  }
+  if(lesson.id==='sociale'){
+   lesson.quiz[0]='Quel contraste entre conditions comparables est le plus compatible avec une pression liée au jugement des autres ?';
+   lesson.quiz[1]=['Plus d’alignement sur le groupe en public qu’en privé.','Plus d’alignement quand le groupe apporte une preuve indépendante, même en privé.','Les mêmes réponses en public et en privé.'];
+   lesson.seminar='Comparaison fictive : face au même avis majoritaire erroné et aux mêmes questions, 12 personnes sur 20 s’alignent en public, contre 5 sur 20 anonymement. Calcule l’écart en points de pourcentage. Propose un moyen de départager le poids du regard des autres et la confiance dans leur avis ; limite ta conclusion.';
+   lesson.seminarCorrection='12/20 = 60 % et 5/20 = 25 %, soit 35 points d’écart. Ce contraste est compatible avec la crainte du jugement, sans la prouver. Comparer réponse publique et privée chez des groupes comparables et faire varier indépendamment la crédibilité de la source ; une influence qui persiste en privé et quand la source paraît fiable est compatible avec un mécanisme informationnel. Vérifier la répartition des groupes et préciser l’incertitude avant de généraliser.';
+   lesson.assessmentGuide.answer=lesson.seminarCorrection;
+  }
+ }
+});
+
 registerA1CharterCases({psychologie:{
  memoire:['Publication originale · Science, 2008 · expérience et figure du rappel différé','Karpicke et Roediger · The Critical Importance of Retrieval for Learning','https://learninglab.psych.purdue.edu/downloads/2008/2008_Karpicke_Roediger_Science.pdf#page=2','Les étudiants apprenaient des paires de mots swahili–anglais. Après un premier rappel correct, certains mots étaient encore testés, d’autres non. Le test différé une semaine plus tard favorise ici la répétition de la récupération. Identifie séparément le traitement avant et après la première réussite et le critère commun de mesure. Cette distinction permet d’interpréter le contraste sans disposer du graphique.','Se rapporte à la tâche et au délai étudiés ; pas de recommandation universelle. Publication protégée, lien universitaire seulement : ni figure ni extrait reproduit.'],
  'developpement-psy':['Résultat primaire multicentrique · ManyBabies 1, 2020 · procédure et modérateurs','ManyBabies 1 · Préférence de parole adressée aux bébés','https://manybabies.org/MB1/','Les laboratoires ont étudié la préférence d’écoute infantile avec plusieurs procédures. Le projet rapporte un effet moyen et des variations selon âge, langue des stimuli et méthode. Compare une différence entre enfants d’âges distincts et une mesure répétée chez le même enfant : seule cette dernière décrit une trajectoire individuelle.','Moyennes et modérateurs ne fondent pas un jalon universel. Portée limitée aux populations et procédures documentées. Page de projet citée par lien ; pas de reproduction des figures ou des enregistrements.'],

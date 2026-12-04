@@ -80,3 +80,46 @@ registerA1CharterCases({'genie-mecanique':{
  'statique-flexion':['Document universitaire d’origine · MIT 2.080J · note 5, §5.1, équations 5.3–5.9','MIT OpenCourseWare · Solution Method for Beam Deflections','https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/3533c046dafcc488f1432e92d05ec210_MIT2_080JF13_Lecture5.pdf','Les notes posent séparément les équations d’équilibre de la poutre et la relation M = EIκ qui lie moment et courbure. Pour une planche idéale à deux appuis, compare deux orientations de la même section sous la même charge : les réactions du modèle viennent du bilan statique, mais changer I modifie la courbure. Repère ce que chaque groupe d’équations explique.','Modèle de petite déformation, ce support n’est ni un essai de charge ni une preuve de tenue réelle. Ressource d’enseignement citée par lien ; pas de schéma ou passage reproduit.'],
  transmissions:['Document universitaire de référence · OpenStax University Physics, §10.8, équation 10.31','OpenStax · Travail et puissance en rotation','https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion','La relation P = τω relie couple et vitesse angulaire pour une rotation autour d’un axe fixe. À puissance égale, une vitesse divisée par trois demande un couple trois fois supérieur. Dans le modèle de l’enquête, la puissance diminue aussi avec le rendement : ne pas conclure de la seule réduction à un triplement du couple réel.','Commentaire original d’un passage d’enseignement. Ni courbe constructeur ni mesure : le rendement est une hypothèse. Lien seulement, pas de figure reproduite.']
 }});
+
+registerA1CharterInstaller(()=>{
+  const course=campusCatalog().find(c=>c.key==='genie-mecanique');
+  const changes={
+    transmissions:{
+      activity:'Dans un présentoir virtuel en régime établi, deux roues dentées extérieures de même module engrènent : pignon de 12 dents à l’entrée, roue de 48 dents à la sortie. À l’entrée, 800 tr/min et 0,040 N·m ; le rendement supposé est 0,80. Calcule vitesse, sens et couple de sortie, puis compare les puissances (ω=2πn/60 avec n en tr/min).',
+      td:[
+        [0,'Deux roues dentées extérieures de même module engrènent : pignon d’entrée de 15 dents à 900 tr/min, roue de sortie de 45 dents. Calcule la réduction, le régime et le sens relatif de sortie.'],
+        [1,'Dans un modèle de réducteur en régime établi, i=5, rendement 0,8 et couple d’entrée 0,03 N·m. Calcule le couple de sortie.'],
+        [2,'Deux étages en série, en régime établi : rapports 3 et 5, rendements respectifs 0,9 et 0,8, entrée 1500 tr/min et 0,02 N·m. Calcule rapport et rendement globaux, régime et couple de sortie, puis puissances d’entrée et de sortie (ω=2πn/60).'],
+        [3,'Une roue idéale de rayon 40 mm roule sans glisser à 0,2 m/s. Le moteur tourne à 100 rad/s au même point de service. Calcule la vitesse angulaire de la roue et le rapport de réduction i=ω_moteur/ω_roue.']
+      ]
+    },
+    'axes-roulements':{
+      activity:'Un axe horizontal immobile, de poids négligé, est porté par deux appuis idéaux A et B, espacés de 50 mm. Une charge ponctuelle verticale de 12 N agit vers le bas à 20 mm de A, entre les appuis. Calcule les deux réactions verticales, comptées positivement vers le haut.',
+      td:[
+        [0,'Deux appuis idéaux distants de 60 mm portent un axe horizontal immobile de poids négligé. Une charge verticale de 18 N agit au milieu. Calcule les réactions verticales (indice : symétrie).'],
+        [1,'Un axe horizontal immobile de poids négligé repose sur deux appuis idéaux A et B distants de 60 mm. Une charge verticale descendante de 18 N agit entre les appuis, à 20 mm de A. Calcule les réactions.'],
+        [2,'Modèle statique : appuis idéaux A et B à 0 et 60 mm, poids propre négligé, charge verticale de 18 N vers le bas à 80 mm de A. Calcule les réactions verticales positives vers le haut, puis indique ce que signifie un résultat négatif pour un appui qui ne peut que pousser vers le haut.'],
+        [4,'Appuis idéaux A et B à 0 et 0,040 m, axe immobile de poids négligé, charge verticale descendante de 10 N. Déplace la charge de 0,060 à 0,050 m depuis A et calcule les nouvelles réactions verticales.']
+      ]
+    },
+    'moteurs-et-point-de-service':{
+      activity:'Deux roues motrices de rayon 0,04 m roulent sans glisser à 0,20 m/s et se partagent également un effort tangentiel total de 3 N. Chaque roue a son moteur, avec rapport i=ω_moteur/ω_roue=20 et rendement 0,75. Calcule couple et vitesse angulaire à chaque roue et à son moteur.',
+      td:[
+        [0,'Une roue de rayon 50 mm roule sans glisser à 0,25 m/s. Calcule sa vitesse angulaire en rad/s puis en tr/min (1 tour = 2π rad).'],
+        [1,'Deux roues motrices de rayon 50 mm roulent sans glisser à 0,25 m/s et se partagent également 4 N de traction. Calcule le couple par roue et la puissance mécanique totale aux roues.'],
+        [2,'Deux roues roulent chacune à 5 rad/s et demandent chacune 0,10 N·m. Chaque moteur entraîne une roue avec i=ω_moteur/ω_roue=10 et rendement 0,8. Calcule vitesse et couple de chaque moteur, puis puissances mécaniques par moteur et au total.'],
+        [3,'Modèle de chariot fictif montant une pente de 5° : masse 2 kg, accélération vers le haut 0,1 m/s², résistance au roulement de 0,4 N vers le bas et g=9,81 m/s². Deux roues motrices de rayon 0,04 m roulent sans glisser et se partagent également la traction ; néglige leur inertie de rotation. Calcule l’effort total dans la pente puis le couple par roue.']
+      ]
+    },
+    'statique-flexion':{
+      activity:'Une tablette horizontale immobile de portée 0,50 m repose sur deux appuis simples ; son poids propre est négligé. Une charge ponctuelle verticale de 12 N est située à 0,35 m de l’appui gauche. Quel appui devrait reprendre davantage ? Vérifie par les réactions, puis calcule le moment fléchissant maximal.',
+      td:[[0,'Une poutre horizontale de portée 0,50 m, de poids négligé, repose sur deux appuis simples et porte une charge verticale ponctuelle de 12 N en son milieu. Calcule les réactions et le moment fléchissant au centre.']]
+    }
+  };
+  for(const l of course.lessons){
+    const row=changes[l.id];
+    if(!row)continue;
+    l.activity=row.activity;
+    for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
+  }
+});

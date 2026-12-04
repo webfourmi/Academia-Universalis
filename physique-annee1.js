@@ -20,9 +20,8 @@ const auPhysicsRad=x=>x*Math.PI/180;
 
 function auPhysicsAnnualLesson(d){
  const l=d.lab, checkValue=auPhysicsNumber(l.expected);
- const startText=auPhysicsNumber(l.start)+' '+l.xUnit;
  const answer=checkValue+' '+l.unit;
- const task=d.activity||'Avant de voir le modèle, prévois '+l.result.toLowerCase()+' pour '+l.variable.toLowerCase()+' = '+startText+'. Indique la relation, les unités et une hypothèse. Compare ensuite avec le laboratoire.';
+ const task=d.activity||d.question+' Indique la relation, les unités et une hypothèse. Compare ensuite ta prédiction avec le laboratoire virtuel.';
  const correction=d.solution+' Contrôle : '+l.result.toLowerCase()+' = '+answer+'. '+d.limit;
  const wrong=d.wrong.map(v=>auPhysicsNumber(v)+' '+l.unit);
  const correct=(d.id.length)%3;
@@ -38,7 +37,7 @@ function auPhysicsAnnualLesson(d){
  const rows=[l.low,l.start,l.high].map(x=>[auPhysicsNumber(x)+' '+l.xUnit,auPhysicsNumber(l.model(x))+' '+l.unit]);
  const refs=[d.source,...(d.extra||[])];
  const dossier=d.document||'Le dossier compare la prédiction centrale au modèle indiqué en [1]. Les chiffres du tableau sont des résultats calculés à partir des hypothèses affichées, pas des mesures. Modifie le paramètre sans changer simultanément les autres conditions.';
- const argument=d.argument||'Explique le choix du système, les hypothèses, le signe et les unités du résultat. Précise une observation qui mettrait en défaut ce modèle.';
+ const argument=d.argument||d.question+' Justifie le choix du système, les hypothèses, le signe s’il a un sens et les unités du résultat. Précise une observation qui mettrait en défaut ce modèle.';
  return {
   id:d.id,title:d.title,goal:d.goal,overview:d.question,prerequisite:d.prerequisite||'Rappels facultatifs : unités, lecture de graphique et proportion. Les données, relations et exemples nécessaires sont fournis.',
   physicsAnnualLab:l,revision:1,sections,plan:[[0,'Choisir le modèle et écrire la relation'],[2,'Calculer et contrôler'],[4,'Transférer et réviser']],
@@ -78,7 +77,7 @@ for(const l of physique)if(physicsExistingAnnualLabs[l.id])l.physicsAnnualLab=ph
 
 const physicsAnnualContent=[
 {
- id:'gravitation-chute',title:'Gravitation et chute des corps',goal:'Relier pesanteur locale, chute au repos et hypothèse de résistance négligeable.',question:'En combien de secondes un objet lâché de 4,905 m touche-t-il le sol dans ce modèle ?',
+ id:'gravitation-chute',title:'Gravitation et chute des corps',goal:'Relier pesanteur locale, chute au repos et hypothèse de résistance négligeable.',question:'Un objet est lâché sans vitesse à 4,905 m du sol, avec g = 9,81 m/s² et une résistance de l’air négligeable. Après combien de secondes touche-t-il le sol ?',
  theory:'La force de gravitation modélise l’attraction entre masses ; à proximité de la surface terrestre, la variation de g sur quelques mètres est négligeable pour cet exercice. La masse de l’objet ne change pas le temps de chute dans ce modèle sans air.',
  formula:'Avec l’axe vertical vers le bas et v₀ = 0, h = ½gt² ; g = 9,81 m/s². On isole t = √(2h/g). Dans h/g, m divisés par m/s² donnent des s².',
  solution:'Avec h = 4,905 m, 2h/g = 1 s², donc t = 1 s. La racine positive correspond à l’instant après le lâcher.',
@@ -90,7 +89,7 @@ const physicsAnnualContent=[
  transfer:['Si la hauteur est quadruplée à g constant, la durée…',['quadruple.','double.','reste inchangée.'],1,'La durée varie comme √h. Reprendre h = ½gt² et ne pas assimiler dépendance quadratique et dépendance linéaire.']
 },
 {
- id:'frottements-equilibre',title:'Frottements et équilibre',goal:'Distinguer seuil d’adhérence et frottement cinétique ; vérifier un équilibre.',question:'Quel frottement s’oppose à une poussée de 6 N sous le seuil de 8 N ?',
+ id:'frottements-equilibre',title:'Frottements et équilibre',goal:'Distinguer seuil d’adhérence et frottement cinétique ; vérifier un équilibre.',question:'Sur un bloc initialement immobile, la seule poussée horizontale vaut 6 N vers la droite. Le frottement statique peut atteindre 8 N. Quelle est la force de frottement ?',
  theory:'L’adhérence répond à une sollicitation tangentielle par une force qui s’ajuste jusqu’à un maximum. En glissement dans le modèle de Coulomb, le frottement cinétique a ici une autre intensité. La transition est une limite de ce modèle, pas une mesure de surface réelle.',
  formula:'Modèle quasi statique : N = 20 N, μs = 0,40 et μk = 0,30 ; fmax = μsN = 8 N ; pour un glissement établi, f = μkN = 6 N. Les coefficients sont sans unité.',
  solution:'À 6 N, un bloc initialement immobile peut rester au repos ; le frottement vaut 6 N en sens opposé. Une force nette de 0 N est compatible avec l’équilibre, pas une absence de forces.',
@@ -102,7 +101,7 @@ const physicsAnnualContent=[
  transfer:['Une poussée passe de 6 à 7 N, sans mouvement. Quel terme change ?',['La force normale seule.','Le frottement statique, qui passe à 7 N.','Le coefficient cinétique.'],1,'Sous le seuil, le frottement statique s’ajuste pour garder la résultante horizontale nulle.']
 },
 {
- id:'conservation-energie',title:'Conservation de l’énergie',goal:'Établir un bilan entre énergie mécanique et transfert vers d’autres formes.',question:'Une descente apporte 20 J de potentiel et dissipe 5 J : quel gain cinétique ?',
+ id:'conservation-energie',title:'Conservation de l’énergie',goal:'Établir un bilan entre énergie mécanique et transfert vers d’autres formes.',question:'Une descente fait perdre 20 J d’énergie potentielle et dissipe 5 J. Sans autre transfert, quel est le gain d’énergie cinétique ?',
  theory:'L’énergie totale se conserve pour un système isolé approprié. L’énergie mécanique ne se conserve pas si le bilan omet une conversion ou un transfert, par exemple la transformation en énergie interne due aux frottements.',
  formula:'Dans le cas proposé, ΔEc = −ΔEp − Ediss. Chaque terme est en joules, et Ediss est une quantité positive soustraite au gain mécanique.',
  solution:'Avec une perte de potentiel de 20 J et 5 J dissipés, ΔEc = 20 − 5 = 15 J. Le système complet ne perd pas d’énergie : les 5 J sont comptés dans une autre forme.',
@@ -111,10 +110,10 @@ const physicsAnnualContent=[
  terms:[['Énergie mécanique','Somme des énergies cinétique et potentielles modélisées.'],['Système isolé','Système sans transfert d’énergie avec l’extérieur.'],['Dissipation','Conversion dispersant l’énergie mécanique, par exemple en énergie interne.']],
  source:auPhysicsSource(1,8,'Énergie potentielle et conservation','Bilan avec ou sans forces non conservatives.'),
  lab:auPhysicsLab('Énergie dissipée','J',0,20,1,5,'Gain cinétique','J',x=>20-x,15),wrong:[25,20],
- transfer:['En l’absence de dissipation, que vaut le gain cinétique ici ?',['5 J.','20 J.','0 J.'],1,'Le potentiel perdu est intégralement converti en énergie cinétique dans le modèle imposé.']
+ transfer:['Un mobile perd 20 J d’énergie potentielle sans dissipation ni autre transfert. Quel est son gain d’énergie cinétique ?',['5 J.','20 J.','0 J.'],1,'Le potentiel perdu est intégralement converti en énergie cinétique dans le modèle imposé.']
 },
 {
- id:'quantite-mouvement',title:'Quantité de mouvement et collisions',goal:'Calculer la vitesse commune signée et distinguer conservation de quantité de mouvement et d’énergie cinétique.',question:'Un chariot de 2 kg à +3 m/s adhère à un chariot immobile de 1 kg. Vitesse commune ?',
+ id:'quantite-mouvement',title:'Quantité de mouvement et collisions',goal:'Calculer la vitesse commune signée et distinguer conservation de quantité de mouvement et d’énergie cinétique.',question:'Un chariot de 2 kg à +3 m/s adhère à un chariot immobile de 1 kg. L’impulsion extérieure horizontale est négligeable pendant le choc. Quelle vitesse commune signée ?',
  theory:'La quantité de mouvement est vectorielle. Pour deux chariots, les impulsions des forces internes se compensent. Si l’impulsion extérieure est négligeable pendant le choc, la quantité de mouvement totale se conserve, même si les chariots s’accrochent.',
  formula:'Sur un axe commun, p = mv (kg·m/s). Le second chariot étant immobile et les deux restant attachés, vf = m₁v₁/(m₁+m₂).',
  solution:'pᵢ = 2 kg × 3 m/s = 6 kg·m/s. Après l’accrochage, vf = 6/(2+1) = +2 m/s. Ec passe de 9 J à 6 J : 3 J changent de forme.',
@@ -126,7 +125,7 @@ const physicsAnnualContent=[
  transfer:['Quel bilan reste valide si les deux chariots adhèrent et sont isolés pendant le choc ?',['La quantité de mouvement totale reste la même.','L’énergie cinétique reste forcément la même.','La quantité de mouvement devient toujours nulle.'],0,'L’adhérence réduit l’énergie cinétique dans ce cas ; la quantité de mouvement totale reste la même si l’impulsion extérieure est négligeable.']
 },
 {
- id:'etats-matiere',title:'Atomes et états de la matière',goal:'Relier un modèle microscopique au volume d’un gaz et distinguer gaz, liquide et solide.',question:'Une mole de gaz idéal à 300 K sous 100 kPa occupe quel volume en litres ?',
+ id:'etats-matiere',title:'Atomes et états de la matière',goal:'Relier un modèle microscopique au volume d’un gaz et distinguer gaz, liquide et solide.',question:'Une mole de gaz idéal à 300 K sous 100 kPa occupe quel volume en litres ? Prends R = 8,314 J/(mol·K).',
  theory:'Dans un solide, les constituants restent au voisinage de positions moyennes ; un liquide s’écoule tout en restant dense ; un gaz dilué occupe le volume disponible. Le gaz idéal néglige le volume propre des particules et leurs interactions hors collisions.',
  formula:'pV = nRT ; p en Pa, V en m³, n en mol, T en K ; R ≈ 8,314 J/(mol·K). Un m³ vaut 1 000 L.',
  solution:'V = 1 × 8,314 × 300 / 100 000 = 0,024942 m³, soit 24,942 L. Le calcul à température fixée prédit un volume inversement proportionnel à la pression.',
@@ -138,7 +137,7 @@ const physicsAnnualContent=[
  transfer:['À T et n fixées, doubler la pression idéale…',['double le volume.','divise le volume par deux.','ne change jamais le volume.'],1,'La loi impose pV constant. Convertir des kPa en Pa si le volume est demandé en m³.']
 },
 {
- id:'pression-fluides',title:'Pression et mécanique des fluides',goal:'Calculer la surpression hydrostatique et distinguer pression absolue et manométrique.',question:'Quelle surpression un point situé à 0,40 m sous la surface de l’eau subit-il, approximativement ?',
+ id:'pression-fluides',title:'Pression et mécanique des fluides',goal:'Calculer la surpression hydrostatique et distinguer pression absolue et manométrique.',question:'Quelle surpression par rapport à la surface règne à 0,40 m de profondeur dans l’eau au repos ? Prends ρ = 1 000 kg/m³ et g = 9,81 m/s².',
  theory:'Dans un fluide immobile, la différence de pression équilibre le poids du fluide au-dessus d’une surface imaginaire. À même profondeur, dans le même liquide au repos, la forme du récipient ne change pas cette surpression.',
  formula:'Δp = ρgh, avec ρ ≈ 1 000 kg/m³ pour l’eau du modèle et h comptée vers le bas. 1 Pa = 1 N/m² ; Δp s’ajoute à la pression de surface pour obtenir la pression absolue.',
  solution:'Δp = 1 000 × 9,81 × 0,40 = 3 924 Pa, soit 3,924 kPa. Il s’agit d’un écart par rapport à la surface, non d’une pression absolue.',
@@ -150,7 +149,7 @@ const physicsAnnualContent=[
  transfer:['Deux points ouverts sur le même liquide au repos sont à la même profondeur. Que comparer ?',['Les surpressions sont les mêmes.','La pression dépend uniquement de la largeur.','La force sur toute paroi est forcément égale.'],0,'La surpression est égale si la surface de référence et le liquide sont communs ; la force dépend aussi de la surface.']
 },
 {
- id:'agitation-thermique',title:'Température et agitation thermique',goal:'Relier température absolue et énergie de translation moyenne, sans assimiler température et vitesse unique.',question:'À 300 K, quelle énergie cinétique moyenne de translation en unités de 10⁻²¹ J ?',
+ id:'agitation-thermique',title:'Température et agitation thermique',goal:'Relier température absolue et énergie de translation moyenne, sans assimiler température et vitesse unique.',question:'À 300 K, quelle énergie cinétique moyenne de translation par particule d’un gaz idéal en trois dimensions (unité de réponse : 10⁻²¹ J) ? Prends kB = 1,380649 × 10⁻²³ J/K.',
  theory:'Dans le gaz idéal monoatomique à l’équilibre, la distribution des vitesses est étalée. La température renseigne sur une moyenne des énergies cinétiques de translation, pas sur la vitesse de chaque particule.',
  formula:'⟨Ec⟩ = 3kBT/2, où kB = 1,380649 × 10⁻²³ J/K. Pour comparer des températures dans cette relation, employer des kelvins.',
  solution:'À 300 K, ⟨Ec⟩ = 1,5 × 1,380649 × 10⁻²³ × 300 J = 6,2129205 × 10⁻²¹ J. Il s’agit d’une moyenne par particule.',
@@ -159,10 +158,10 @@ const physicsAnnualContent=[
  terms:[['Kelvin','Unité SI de température thermodynamique.'],['Équilibre thermique','Situation où il n’existe plus de transfert net de chaleur entre systèmes en contact.'],['Moyenne microscopique','Moyenne calculée sur une population de particules ou une distribution.']],
  source:auPhysicsSource(2,2,'Théorie cinétique','Énergie de translation moyenne et température absolue.'),
  lab:auPhysicsLab('Température','K',100,600,10,300,'Énergie de translation moyenne','10⁻²¹ J',t=>1.5*0.01380649*t,6.2129205),wrong:[4.141947,12.425841],
- transfer:['À même température, deux espèces de masses différentes ont…',['la même vitesse moyenne obligatoirement.','la même énergie de translation moyenne dans ce modèle.','la même masse volumique obligatoirement.'],1,'La moyenne de mv²/2 est fixée par T, mais la distribution des vitesses dépend de la masse.']
+ transfer:['Dans un mélange de gaz idéaux à la même température, deux espèces de masses différentes ont…',['la même vitesse moyenne obligatoirement.','la même énergie de translation moyenne dans ce modèle.','la même masse volumique obligatoirement.'],1,'La moyenne de mv²/2 est fixée par T, mais la distribution des vitesses dépend de la masse.']
 },
 {
- id:'chaleur-changements',title:'Chaleur et changements d’état',goal:'Distinguer chauffage sensible et apport latent ; interpréter un palier.',question:'Quelle énergie idéale faut-il transférer pour fondre 0,10 kg de glace à 0 °C ?',
+ id:'chaleur-changements',title:'Chaleur et changements d’état',goal:'Distinguer chauffage sensible et apport latent ; interpréter un palier.',question:'Quelle énergie faut-il transférer pour fondre complètement 0,10 kg de glace à 0 °C, sans pertes ? Sa chaleur latente de fusion est 334 kJ/kg.',
  theory:'Chauffer une phase élève sa température selon sa capacité thermique. Lors d’une fusion à pression fixée, un apport d’énergie peut transformer du solide en liquide sans élever la température du mélange tant que les deux phases coexistent.',
  formula:'Q = mcΔT dans une phase si c est constant ; Q = mLf pour la fusion complète. Pour la glace du modèle, Lf ≈ 334 kJ/kg.',
  solution:'Q = 0,10 kg × 334 kJ/kg = 33,4 kJ, soit 33 400 J. Si la glace était à une température inférieure, il faudrait aussi compter le chauffage préalable jusqu’à 0 °C.',
@@ -198,7 +197,7 @@ const physicsAnnualContent=[
  transfer:['Pourquoi l’énergie échangée peut-elle se conserver alors que l’entropie totale croît ?', ['Ce sont deux grandeurs différentes ; le second principe contraint le sens du transfert.','Parce que J et J/K sont la même unité.','Parce que le chaud ne change pas d’entropie.'],0,'La somme des énergies échangées est nulle alors que les rapports Q/T n’ont pas la même valeur.']
 },
 {
- id:'oscillations-pendules',title:'Oscillations et pendules',goal:'Comparer dépendance de la période et conditions du modèle harmonique.',question:'Quelle période prédit le modèle pour L = 0,994 m, à faible amplitude ?',
+ id:'oscillations-pendules',title:'Oscillations et pendules',goal:'Comparer dépendance de la période et conditions du modèle harmonique.',question:'Quelle est la période d’un pendule simple de longueur 0,994 m à faible amplitude ? Prends g = 9,81 m/s².',
  theory:'Un oscillateur revient vers un état d’équilibre. Dans le pendule simple, pour une petite amplitude, le couple du poids peut être approximé comme proportionnel à l’angle. Cette linéarisation donne une période indépendante de l’amplitude dans ce domaine.',
  formula:'T = 2π√(L/g), avec L du pivot au centre de masse en m et g en m/s². La période est en secondes.',
  solution:'L/g ≈ 0,10133 s². La racine vaut environ 0,3183 s ; multiplication par 2π donne environ 2,000 s.',
@@ -210,7 +209,7 @@ const physicsAnnualContent=[
  transfer:['Quel graphe vérifie le plus directement la proportionnalité à L ?', ['T² en fonction de L.','T en fonction de L, supposé toujours linéaire.','La masse en fonction de T.'],0,'T² = (4π²/g)L : la pente donne un contrôle quantitatif du modèle idéal.']
 },
 {
- id:'son-acoustique',title:'Le son et l’acoustique',goal:'Séparer trajet aller simple et trajet d’un écho ; vérifier les unités.',question:'Un écho virtuel revient 20 ms après l’émission. À quelle distance est la paroi ?',
+ id:'son-acoustique',title:'Le son et l’acoustique',goal:'Séparer trajet aller simple et trajet d’un écho ; vérifier les unités.',question:'Un écho revient au capteur émetteur après 20 ms ; le son se propage à 343 m/s, avec le même trajet à l’aller et au retour. À quelle distance est la paroi ?',
  theory:'Le son modélisé ici est une perturbation de pression longitudinale dans l’air. Un écho est dû à une réflexion : le signal parcourt une distance supérieure à la distance directe à la paroi.',
  formula:'Avec v ≈ 343 m/s, d = vΔt/2. Le délai Δt est celui de l’aller-retour, en secondes. Convertir 20 ms en 0,020 s.',
  solution:'Le signal parcourt 343 × 0,020 = 6,86 m. La paroi se trouve à la moitié, 3,43 m du capteur dans le modèle.',
@@ -219,10 +218,10 @@ const physicsAnnualContent=[
  terms:[['Onde longitudinale','Onde où la perturbation s’effectue dans la direction de propagation.'],['Écho','Signal reçu après réflexion et trajet supplémentaire.'],['Délai','Intervalle entre événements explicitement identifiés.']],
  source:auPhysicsSource(1,17,'Son','Vitesse du son dans l’air, propagation et modèle acoustique.'),
  lab:auPhysicsLab('Délai d’aller-retour','ms',0,80,2,20,'Distance à la paroi','m',t=>343*t/2000,3.43),wrong:[6.86,0.343],
- transfer:['Que produit l’oubli de la division par deux ?', ['Une distance deux fois trop grande.','Une fréquence deux fois trop faible.','Un résultat identique.'],0,'Le produit vitesse-temps mesure tout le trajet. Relire le schéma émission, paroi, retour.']
+ transfer:['Pour estimer la distance à une paroi par le temps d’aller-retour d’un écho (émetteur et récepteur au même point), que produit l’oubli de la division par deux ?', ['Une distance deux fois trop grande.','Une fréquence deux fois trop faible.','Un résultat identique.'],0,'Le produit vitesse-temps mesure tout le trajet. Relire le schéma émission, paroi, retour.']
 },
 {
- id:'interference-diffraction',title:'Interférences et diffraction',goal:'Relier longueur d’onde, géométrie des fentes et espacement du motif.',question:'Pour λ = 500 nm, D = 2 m, d = 0,50 mm, quel interfrange idéal ?',
+ id:'interference-diffraction',title:'Interférences et diffraction',goal:'Relier longueur d’onde, géométrie des fentes et espacement du motif.',question:'Dans une expérience à deux fentes faiblement écartées, λ = 500 nm, distance fentes–écran D = 2 m, écart d = 0,50 mm. Quel interfrange près du centre (petits angles) ?',
  theory:'Deux ouvertures éclairées de façon cohérente produisent des différences de phase selon la direction d’observation. Les pics d’interférence forment un motif dont l’enveloppe dépend aussi de la diffraction par chaque ouverture.',
  formula:'Aux petits angles et loin des fentes, i ≈ λD/d. λ, D et d dans la même unité de longueur ; 500 nm = 5 × 10⁻⁷ m.',
  solution:'i = (5 × 10⁻⁷ × 2)/(5 × 10⁻⁴) m = 2 × 10⁻³ m = 2 mm. Doubler l’écartement d rapprocherait les franges.',
@@ -235,7 +234,7 @@ const physicsAnnualContent=[
  transfer:['À λ et D fixés, doubler d…',['double l’interfrange.','divise l’interfrange par deux.','change seulement la fréquence lumineuse.'],1,'d est au dénominateur de i. La largeur des fentes est un paramètre distinct de leur écartement.']
 },
 {
- id:'reflexion-refraction',title:'Réflexion et réfraction',goal:'Appliquer les lois de Snell-Descartes en mesurant les angles à la normale.',question:'Air vers verre d’indice 1,50 : pour 30° d’incidence, quel angle réfracté ?',
+ id:'reflexion-refraction',title:'Réflexion et réfraction',goal:'Appliquer les lois de Snell-Descartes en mesurant les angles à la normale.',question:'Un rayon passe de l’air (indice 1,00) au verre (indice 1,50), à 30° par rapport à la normale. Quel angle réfracté par rapport à la normale ?',
  theory:'À une interface plane, le rayon réfléchi a un angle égal à l’incidence ; le rayon transmis change généralement de direction. Les angles se mesurent depuis la normale, et ils peuvent être différents de ceux mesurés depuis la surface.',
  formula:'n₁ sin i = n₂ sin r. Avec n₁ = 1 et n₂ = 1,50, r = arcsin(sin i/1,50). L’indice est sans unité.',
  solution:'sin 30° = 0,5 ; sin r = 1/3, donc r ≈ 19,47°. Le rayon transmis est plus proche de la normale.',
@@ -244,10 +243,10 @@ const physicsAnnualContent=[
  terms:[['Normale','Droite perpendiculaire à la surface au point considéré.'],['Indice','Rapport entre vitesse de la lumière dans le vide et vitesse de phase dans le milieu.'],['Réfraction','Modification de direction d’une onde transmise à l’interface.']],
  source:auPhysicsSource(3,1,'Propagation de la lumière','Réflexion, réfraction et angle critique.'),
  lab:auPhysicsLab('Angle d’incidence','°',0,80,5,30,'Angle réfracté','°',x=>Math.asin(Math.sin(auPhysicsRad(x))/1.5)*180/Math.PI,19.471220634),wrong:[30,48.59],
- transfer:['De quel repère part le 30° de la formule ?', ['La normale.','Toujours la surface.','L’axe vertical du téléphone.'],0,'La loi est écrite pour les angles à la normale. En changeant de repère, il faut convertir les angles.']
+ transfer:['À une interface air-verre, à partir de quelle droite mesure-t-on l’angle d’incidence dans la loi de Snell-Descartes ?', ['La normale.','Toujours la surface.','L’axe vertical du téléphone.'],0,'La loi est écrite pour les angles à la normale. En changeant de repère, il faut convertir les angles.']
 },
 {
- id:'lentilles-images',title:'Lentilles et formation des images',goal:'Prédire la position et le sens d’une image réelle avec une convention de distances explicite.',question:'Une lentille convergente a f = 10 cm, l’objet est à 30 cm. Où se forme l’image ?',
+ id:'lentilles-images',title:'Lentilles et formation des images',goal:'Prédire la position et le sens d’une image réelle avec une convention de distances explicite.',question:'Une lentille mince convergente a une focale de 10 cm. Un objet est à 30 cm devant elle. À quelle distance et de quel côté se forme l’image ?',
  theory:'Une lentille mince convergente peut former une image réelle sur un écran lorsque l’objet est au-delà du foyer. Les rayons construisent une image renversée ; l’écran n’est pas ce qui crée le foyer.',
  formula:'Convention positive pour un objet réel et une image réelle : 1/f = 1/do + 1/di. Isoler di = f do/(do−f). Toutes les longueurs dans la même unité.',
  solution:'di = 10 × 30/(30−10) = 15 cm de l’autre côté de la lentille. Le grandissement m = −15/30 = −0,50 : image moitié moins grande et renversée.',
@@ -256,10 +255,10 @@ const physicsAnnualContent=[
  terms:[['Focale','Distance entre centre optique et foyer dans le modèle de lentille mince.'],['Image réelle','Image formée là où convergent les rayons transmis.'],['Grandissement','Rapport image/objet, avec un signe d’orientation dans la convention utilisée.']],
  source:auPhysicsSource(3,2,'Optique géométrique','Équation d’une lentille mince, distance image et grandissement.'),
  lab:auPhysicsLab('Distance de l’objet','cm',12,60,1,30,'Distance de l’image','cm',x=>10*x/(x-10),15),wrong:[20,40],
- transfer:['Quand do est très grande, di…',['tend vers f.','tend toujours vers zéro.','augmente comme do.'],0,'Le terme 1/do devient négligeable, donc 1/di se rapproche de 1/f.']
+ transfer:['Pour une lentille mince convergente de focale f, quand la distance objet do est très grande devant f, la distance image di…',['tend vers f.','tend toujours vers zéro.','augmente comme do.'],0,'Le terme 1/do devient négligeable, donc 1/di se rapproche de 1/f.']
 },
 {
- id:'charges-coulomb',title:'Charges électriques et loi de Coulomb',goal:'Calculer l’intensité d’une interaction électrostatique et déterminer son sens.',question:'Deux charges positives de 1 µC à 0,30 m exercent quelle force approximative en newtons ?',
+ id:'charges-coulomb',title:'Charges électriques et loi de Coulomb',goal:'Calculer l’intensité d’une interaction électrostatique et déterminer son sens.',question:'Deux charges ponctuelles positives de 1 µC chacune, isolées l’une de l’autre par 0,30 m dans le vide : quelle est la norme de la force mutuelle ? Prends k ≈ 9 × 10⁹ N·m²/C².',
  theory:'Deux charges ponctuelles immobiles s’attirent si leurs signes diffèrent et se repoussent s’ils concordent. Les forces ont même intensité, sens opposés, sur des corps différents.',
  formula:'F = k|q₁q₂|/r², avec k ≈ 9 × 10⁹ N·m²/C² dans ce modèle du vide. 1 µC = 10⁻⁶ C.',
  solution:'F ≈ 9 × 10⁹ × 10⁻¹² / 0,30² = 0,10 N. Comme les signes concordent, chaque force éloigne la charge qui la subit de l’autre.',
@@ -307,7 +306,7 @@ const physicsAnnualContent=[
  transfer:['Quel énoncé distingue parallèle et série ?',['La tension est commune aux branches parallèles.','Les courants de branches différentes sont toujours égaux.','Les résistances en parallèle ont une somme directe.'],0,'Les deux branches partagent les mêmes nœuds, donc la même tension. Le courant se répartit selon leurs résistances.']
 },
 {
- id:'champs-magnetiques',title:'Champs magnétiques',goal:'Calculer le module de la force magnétique en fonction de l’orientation sans lui attribuer un travail.',question:'Pour q = 2 µC, v = 100 m/s, B = 0,5 T et θ = 30°, quelle intensité en µN ?',
+ id:'champs-magnetiques',title:'Champs magnétiques',goal:'Calculer le module de la force magnétique en fonction de l’orientation sans lui attribuer un travail.',question:'Pour une charge q = 2 µC se déplaçant à 100 m/s dans un champ magnétique uniforme de 0,5 T, avec un angle de 30° entre vitesse et champ, quelle est la norme de la force magnétique en µN ?',
  theory:'La force magnétique sur une charge est perpendiculaire à la vitesse et au champ. Une charge en mouvement parallèle au champ ne subit pas cette force. Le champ seul ne change pas l’énergie cinétique dans ce modèle.',
  formula:'F = |q|vB sin θ. θ est l’angle entre vitesse et champ. 1 T = 1 N/(A·m) ; le produit donne bien des N.',
  solution:'sin 30° = 0,5 ; F = 2 × 10⁻⁶ × 100 × 0,5 × 0,5 N = 5 × 10⁻⁵ N = 50 µN.',
@@ -319,7 +318,7 @@ const physicsAnnualContent=[
  transfer:['Sans champ électrique, quelle propriété le champ magnétique seul peut-il changer ?', ['La direction de la vitesse.','La masse.','Obligatoirement la norme de la vitesse.'],0,'La force perpendiculaire ne fournit pas de travail instantané ; elle peut faire tourner la direction.']
 },
 {
- id:'induction-ondes-em',title:'Induction et ondes électromagnétiques',goal:'Relier induction à une variation de flux et distinguer ce phénomène de la propagation des champs.',question:'Pour 20 spires et une variation de flux de 0,002 Wb en 0,10 s par spire, quelle tension moyenne en module ?',
+ id:'induction-ondes-em',title:'Induction et ondes électromagnétiques',goal:'Relier induction à une variation de flux et distinguer ce phénomène de la propagation des champs.',question:'À travers chacune des 20 spires identiquement orientées d’un circuit virtuel, le flux magnétique augmente de 0,002 Wb en 0,10 s. Quel est le module de la force électromotrice moyenne ?',
  theory:'Une variation de flux traversant un circuit produit une force électromotrice. Un flux constant ne l’entraîne pas, même s’il est important. Une onde électromagnétique dans le vide, à distinguer d’un circuit, transporte des champs E et B variables.',
  formula:'ℰmoy = −N ΔΦ/Δt. Le weber par seconde vaut un volt. Le signe dépend de l’orientation du contour et exprime l’opposition à la variation (loi de Lenz).',
  solution:'En module, E = 20 × 0,002/0,10 = 0,40 V. Une variation plus lente réduit le module à variation totale identique.',
@@ -357,7 +356,7 @@ const physicsAnnualContent=[
  transfer:['Un photon incident a 1,8 eV et φ = 2 eV. Que prévoit le modèle à un photon ?', ['Pas d’émission.','Une énergie cinétique négative émise.','Une émission à 3,8 eV.'],0,'La différence négative traduit l’impossibilité de franchir le seuil dans ce modèle, pas une énergie cinétique négative.']
 },
 {
- id:'quantique-introduction',title:'Introduction à la physique quantique',goal:'Distinguer états quantifiés et probabilités de mesure à partir d’un modèle minimal.',question:'Dans la boîte idéale, E₁ = 0,20 eV. Quel E₃ prévoit le modèle ?',
+ id:'quantique-introduction',title:'Introduction à la physique quantique',goal:'Distinguer états quantifiés et probabilités de mesure à partir d’un modèle minimal.',question:'Dans une boîte unidimensionnelle idéale à parois infinies, le premier niveau vaut E₁ = 0,20 eV. Quelle énergie possède le troisième niveau E₃ ?',
  theory:'Une particule confinée dans une boîte 1D idéale ne peut occuper que certaines énergies stationnaires. Ce spectre discret vient des conditions aux bords : des ondes stationnaires admissibles doivent s’y annuler.',
  formula:'Eₙ = n²h²/(8mL²) = n²E₁, n entier positif. Le modèle ignore la structure interne et les interactions. La probabilité est liée au carré du module de l’amplitude, non à son signe.',
  solution:'E₃ = 9 × 0,20 = 1,80 eV. L’écart E₃−E₂ = 1,80−0,80 = 1,00 eV n’est pas égal à E₂−E₁.',
@@ -366,7 +365,7 @@ const physicsAnnualContent=[
  terms:[['Quantification','Restriction de certaines valeurs autorisées à un ensemble discret.'],['État stationnaire','État à énergie définie dont la densité de probabilité stationnaire est inchangée.'],['Densité de probabilité','Quantité dont l’intégrale sur une région donne une probabilité.']],
  source:auPhysicsSource(3,7,'Mécanique quantique','Boîte 1D, états stationnaires et probabilités.'),
  lab:{...auPhysicsLab('Indice de l’état n','entier',1,6,1,3,'Énergie de l’état','eV',n=>0.20*n*n,1.8),discrete:true},wrong:[0.6,0.9],
- transfer:['Quelle évolution si L double pour le même n ?', ['E est divisée par quatre.','E est divisée par deux.','E double.'],0,'E est inversement proportionnelle à L². L’état d’indice n fixé ne suit pas une loi linéaire en largeur.']
+ transfer:['Dans une boîte unidimensionnelle idéale à parois infinies, que devient l’énergie du niveau n fixé si la longueur L de la boîte double ?', ['E est divisée par quatre.','E est divisée par deux.','E double.'],0,'E est inversement proportionnelle à L². L’état d’indice n fixé ne suit pas une loi linéaire en largeur.']
 },
 {
  id:'noyaux-radioactivite',title:'Noyaux, radioactivité et particules',goal:'Calculer une fraction moyenne restante et distinguer statistique collective et prévision individuelle.',question:'Après trois demi-vies, quelle fraction moyenne des noyaux parents reste présente ?',
@@ -393,7 +392,7 @@ const physicsAnnualContent=[
  extra:[['LIGO Scientific Collaboration','GW150914','2016','https://ligo.org/detections/gw150914/','Fiche de la collaboration : accès aux résultats, données et publications.','anglais','03/12/2026']],
  document:'Document authentique : dans l’article d’Abbott et al., repérer le décalage d’environ 6,9 ms et la comparaison des formes d’onde. Le calcul du laboratoire arrondit le décalage à 7 ms et ne reproduit pas l’analyse statistique. [1, 2]',
  lab:auPhysicsLab('Délai entre détecteurs','ms',0,10,0.5,7,'Différence de trajet projetée','km',x=>300*x,2100),wrong:[210,21000],
- transfer:['Le seul délai permet-il de mesurer la distance jusqu’à la source ?', ['Non, il contraint une différence de trajet et non la distance absolue.','Oui, exactement 2 100 km.','Oui, si l’on remplace les millisecondes par des secondes sans conversion.'],0,'Un délai entre deux arrivées n’est pas le temps de voyage depuis l’émission. La publication combine d’autres indices pour son inférence.']
+ transfer:['Le seul retard entre l’arrivée de la même onde dans deux détecteurs peut-il donner la distance absolue de la source ?', ['Non, il contraint une différence de trajet et non la distance absolue.','Oui, exactement 2 100 km.','Oui, si l’on remplace les millisecondes par des secondes sans conversion.'],0,'Un délai entre deux arrivées n’est pas le temps de voyage depuis l’émission. La publication combine d’autres indices pour son inférence.']
 }
 ];
 for(const d of physicsAnnualContent)physique.push(auPhysicsAnnualLesson(d));

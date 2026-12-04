@@ -86,7 +86,7 @@ const logicCycleThreeData=[
  'Les clauses P∨Q, ¬P et ¬Q sont-elles compatibles ?',
  'Résous P∨Q avec ¬P : Q. Résous Q avec ¬Q : clause vide. Il n’existe donc aucune valuation compatible.',
  ['Pour tester Γ ⊨ A, quelle formule ajoute-t-on aux prémisses ?',['A','¬A','P∨¬P'],1,'Un modèle des prémisses et de ¬A serait exactement un contre-modèle.'],
- 'Retire ¬P de l’exercice et construis un modèle du lot restant.',
+ 'Pars des trois clauses P∨Q, ¬P et ¬Q. Retire ¬P et donne une valuation de P et Q qui rende vraies les deux clauses restantes.',
  'P vrai, Q faux satisfait P∨Q et ¬Q. La règle de résolution ne produit plus de contradiction dans cet exemple satisfaisable.',
  'Établis une conséquence d’un petit règlement par résolution et donne une valuation qui réfute sa réciproque.'
 ],
@@ -134,7 +134,7 @@ const logicCycleThreeData=[
  ['Ce que prouvent les cas','Vérifier toute la table des transitions avec un état symbolique prouve la préservation dans ce modèle. Quelques tests sur des traces concrètes ne prouvent pas qu’un logiciel réel suit la table, ni que la règle de classement de chaque lecture est correcte.']
  ],
  ['Invariant','Propriété vraie à l’initialisation et maintenue par chaque transition considérée.'],
- 'À partir de zéro, trace accepter, attendre, rejeter, accepter. Vérifie l’invariant à chaque étape.',
+ 'Les compteurs (a,r,n) partent de (0,0,0) : a = acceptés, r = rejetés, n = traités. « Accepter » incrémente a et n, « rejeter » incrémente r et n, et « attendre » ne change rien. Trace accepter, attendre, rejeter, accepter. Vérifie a+r=n à chaque étape.',
  'États (1,0,1), (1,0,1), (1,1,2), (2,1,3). L’égalité a+r=n tient à chaque étape. Pour la preuve générale, montrer qu’elle est préservée depuis tout état qui la satisfait.',
  ['Quel élément manque si l’invariant est préservé mais faux dans l’état initial ?',['L’initialisation','La terminaison','Le choix du nom a'],0,'Une preuve de préservation ne donne pas une vérité initiale.'],
  'Trouve une erreur qui préserve a+r=n mais viole le contrat d’un comptage par catégorie.',

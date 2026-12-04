@@ -35,7 +35,7 @@ const cycleContinuations = {
     ['Nommer les repères','Un repère fixe peut être attaché à la table et un autre au robot. Les coordonnées d’un point décrivent sa position relativement à un repère défini par son origine et ses axes. Les composantes changent si on change de repère, même si le point reste immobile. [1]'],
     ['Rotation et translation','Supposons que le repère B ait son origine à (2, 1) dans A et soit tourné de 90° dans le sens trigonométrique. Le point (1, 0) dans B correspond au déplacement (0, 1) depuis l’origine de B dans A. En ajoutant la translation, on obtient (2, 2) dans A.'],
     ['Ne pas translater une direction','Une flèche dont les composantes sont (1, 0) dans B a pour composantes (0, 1) dans A. La translation intervient pour la position d’un point, pas pour une direction libre. Vérifiez le résultat en dessinant les origines et les deux bases. [1]']
-  ],'Avec les mêmes repères, convertissez le point (0, 1) de B vers A, puis le vecteur de mêmes coordonnées.',
+  ],'Dans le plan, l’origine de B a pour coordonnées (2,1) dans A et les axes de B sont tournés de +90° (sens trigonométrique) par rapport à ceux de A. Les deux repères utilisent la même unité de longueur. Donnez dans A les coordonnées du point (0,1) de B, puis les composantes d’un vecteur libre qui vaut (0,1) dans B.',
   'La rotation envoie (0, 1) sur (−1, 0) dans A. Le point reçoit en plus la translation (2, 1), donc sa position est (1, 1). Le vecteur reste (−1, 0).',
   ['Quel terme différencie la transformation du point de celle du vecteur ?', ['La translation de l’origine.', 'La couleur du repère.', 'La longueur du nom des axes.'],0,'L’origine est nécessaire à la description d’une position absolue dans le repère.'],frameSource),
 

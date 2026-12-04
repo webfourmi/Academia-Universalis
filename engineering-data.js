@@ -69,10 +69,10 @@ const engineeringMath = [
       ['Modèle et observations','Un encodeur fournit des incréments mesurés à des instants distincts. La dérivée idéale suppose une trajectoire suffisamment régulière. La division par un petit intervalle peut amplifier le bruit de mesure.']
     ],
     dossier:'Sur le cercle unité [1], relève les signes du sinus et du cosinus au deuxième quadrant. Dans [2], distingue la sécante et la tangente.',
-    activity:'Projette un déplacement de 0,40 m à 150°. Calcule ensuite la vitesse moyenne si le déplacement dure 2 s, par composante.',
-    correction:'1. 150° = 5π/6 rad. 2. cos θ = −√3/2 et sin θ = 1/2. Le déplacement vaut (−0,346 m, +0,200 m), aux arrondis près. 3. Divise par 2 s : (−0,173 m/s, +0,100 m/s). 4. La norme moyenne vaut 0,20 m/s pour ce déplacement rectiligne. Une coordonnée négative indique un sens sur l’axe.',
+    activity:'Dans un repère orthonormé, projette un déplacement de 0,40 m orienté à 150° depuis l’axe x positif, en sens antihoraire. Calcule ensuite la vitesse moyenne si le déplacement dure 2 s, par composante.',
+    correction:'1. 150° = 5π/6 rad. 2. cos θ = −√3/2 et sin θ = 1/2. Le déplacement vaut (−0,346 m, +0,200 m), aux arrondis près. 3. Divise par 2 s : (−0,173 m/s, +0,100 m/s). 4. La norme du vecteur vitesse moyenne vaut 0,20 m/s. La vitesse scalaire moyenne ne lui est égale que si le trajet est rectiligne sans demi-tour. Une coordonnée négative indique un sens sur l’axe.',
     quiz:['Quelle composante est négative à 150° ?',['x','y','Les deux'],0,'Le deuxième quadrant correspond à x négatif et y positif.'],
-    seminar:'Décris le même déplacement dans un repère tourné de 90° et justifie la conservation de la norme.',
+    seminar:'Un déplacement a pour composantes (−0,346 m ; +0,200 m) dans un repère orthonormé. Donne ses composantes dans le repère dont x′ pointe vers y et y′ vers −x, puis justifie la conservation de la norme.',
     seminarAnswer:'Dans le repère dont x′ pointe vers y et y′ vers −x, les composantes deviennent (0,200 m, 0,346 m). La rotation change les composantes mais conserve la somme de leurs carrés.',
     glossary:[['Projection','Composante d’un vecteur le long d’une direction.'],['Dérivée','Limite d’un taux de variation local lorsqu’elle existe.']],
     sources:['trig','derivative']
@@ -87,11 +87,11 @@ const engineeringMath = [
       ['Ordre et limites','Appliquer successivement deux transformations nécessite de respecter leur ordre. Une rotation conserve les distances. Ajouter une translation demande une addition de vecteur. Les erreurs de l’odométrie s’accumulent en présence de glissement.']
     ],
     dossier:'Dans [1], retrouve le lien entre primitive et intégrale. Dans le MIT OCW [2], repère une leçon sur le produit matriciel.',
-    activity:'Une roue avance à v(t)=0,5t m/s de 0 à 2 s. Intègre v puis exprime le déplacement si l’axe du robot est tourné de +90° par rapport à x.',
-    correction:'1. Une primitive est 0,25t² m. 2. Évalue de 0 à 2 s : 1,0 m. 3. Le déplacement local (1,0) m, multiplié par la matrice donnée, devient (0,1) m. 4. Cette réponse suppose une direction constante et une vitesse déjà exprimée au sol.',
+    activity:'Le centre d’un chariot avance sans changer de cap. Sa vitesse au sol le long de l’axe avant local est v(t)=(0,5 m/s²)t de 0 à 2 s. Calcule son déplacement global si cet axe avant est orienté à +90° en sens antihoraire par rapport à x.',
+    correction:'1. Une primitive est (0,25 m/s²)t². 2. Évalue de 0 à 2 s : 1,0 m. 3. Le déplacement local (1,0) m, multiplié par la matrice donnée, devient (0,1) m. 4. Cette réponse suppose une direction constante et une vitesse déjà exprimée au sol.',
     quiz:['Si le robot est orienté à +90° et avance suivant son axe local, quelle coordonnée globale augmente ?',['x','y','Aucune'],1,'Le vecteur unitaire local (1,0) est envoyé sur (0,1).'],
-    seminar:'Refais le calcul pour v(t)=0,4 m/s pendant 3 s et un cap de 180°.',
-    seminarAnswer:'L’intégrale donne 1,2 m. La rotation de 180° donne (−1,2,0) m. Précise si la vitesse est mesurée par une roue ou estimée au sol.',
+    seminar:'Un chariot avance droit à 0,4 m/s au sol pendant 3 s. Son axe avant est à 180° de l’axe global x positif. Quel est son déplacement global ?',
+    seminarAnswer:'L’intégrale donne 1,2 m. La rotation de 180° donne (−1,2 ; 0) m. Précise si la vitesse est mesurée par une roue ou estimée au sol.',
     glossary:[['Intégrale','Limite d’une somme pondérée sur un intervalle, sous les conditions du modèle.'],['Matrice de rotation','Transformation linéaire qui conserve les longueurs et tourne les directions.']],
     sources:['integral','matrices']
   })
@@ -108,10 +108,10 @@ const engineeringPhysics = [
       ['Adhérence','Le frottement statique s’ajuste jusqu’à une borne μₛN dans le modèle sec [2]. Un appui déchargé peut limiter l’effort transmissible. Une accélération ou une surface irrégulière modifie le bilan.']
     ],
     dossier:'Compare les exemples de signes et de bras de levier dans [1] avec la borne de frottement statique dans [2].',
-    activity:'Deux lignes d’appui sont espacées de 0,20 m. Un poids de 12 N agit à 0,05 m de l’appui arrière. Trouve les réactions verticales.',
+    activity:'Un châssis immobile repose sur deux lignes d’appui horizontales espacées de 0,20 m. Son poids de 12 N agit verticalement, à 0,05 m de l’appui arrière vers l’avant. Les appuis ne fournissent que des réactions verticales et aucune autre charge n’agit. Trouve les deux réactions.',
     correction:'1. Pivot arrière, sens antihoraire positif : +0,20 R_av − 0,05 × 12 = 0. 2. R_av = 3 N. 3. La somme verticale impose R_ar = 12 − 3 = 9 N. 4. Les deux valeurs sont positives et l’appui proche du centre de masse porte davantage. L’accélération et les charges latérales sont exclues.',
     quiz:['Quel est le moment d’une force dont la ligne d’action traverse le pivot ?',['F × r','0 N·m','F/r'],1,'Le bras de levier perpendiculaire est nul.'],
-    seminar:'Refais le bilan avec le centre de masse à 0,18 m de l’appui arrière. Discute l’effet sur l’adhérence arrière.',
+    seminar:'Un châssis de poids 12 N repose à l’équilibre sur deux appuis espacés de 0,20 m. Son centre de masse se situe à 0,18 m de l’appui arrière vers l’avant, sans autre charge. Calcule les deux réactions verticales et compare l’adhérence arrière à celle du même châssis avec le centre à 0,05 m de l’appui arrière, pour un même coefficient de frottement statique.',
     seminarAnswer:'On trouve 10,8 N à l’avant et 1,2 N à l’arrière. À coefficient statique égal, l’effort longitudinal transmissible par l’essieu arrière diminue.',
     glossary:[['Moment','Effet de rotation d’une force par rapport à un point ou un axe.'],['Bras de levier','Distance perpendiculaire du pivot à la ligne d’action.']],
     sources:['torque','friction'],lab:'moments'
@@ -126,10 +126,10 @@ const engineeringPhysics = [
       ['Du modèle à la mesure','Le calcul de flux suppose un champ uniforme et néglige la géométrie réelle du bobinage. La puissance calculée correspond à l’arbre. Les pertes électriques et mécaniques demandent des mesures séparées.']
     ],
     dossier:'Dans [1], lis les cas où le champ, l’aire ou l’orientation changent. Dans [2], compare la définition du travail en rotation et celle de sa puissance.',
-    activity:'Un flux par spire passe de 0,006 à 0,002 Wb en 0,20 s. Calcule la tension moyenne pour 50 spires.',
+    activity:'Avec une convention fixe d’orientation du contour et de la normale, le flux orienté par spire passe de +0,006 à +0,002 Wb en 0,20 s, identiquement pour chacune des 50 spires. Calcule la force électromotrice moyenne signée dans cette convention.',
     correction:'1. ΔΦ = −0,004 Wb. 2. Diviser par 0,20 s donne −0,020 Wb/s. 3. Multiplier par −50 donne +1,0 V dans le sens convenu. 4. La valeur instantanée peut varier pendant l’intervalle.',
     quiz:['Quel cas donne une tension induite instantanée nulle ?',['Flux constant','Variation rapide du flux','Changement de flux à aire fixe'],0,'La dérivée d’un flux constant vaut zéro.'],
-    seminar:'Compare deux bobinages de 20 et 50 spires sous la même variation de flux. Discute ce que le rapport des tensions permet de conclure.',
+    seminar:'Dans un modèle idéal à vide, deux bobinages ont respectivement 20 et 50 spires. Chaque spire est soumise à la même variation non nulle de flux magnétique pendant le même intervalle. Calcule le rapport du module de la tension moyenne du second au premier et discute ce qui peut changer avec une charge.',
     seminarAnswer:'Le rapport des tensions à vide idéales vaut 50/20 = 2,5. La résistance interne et la charge peuvent changer le rapport des tensions mesurées.',
     glossary:[['Flux','Intégrale du champ magnétique normal à une surface.'],['Force électromotrice','Travail par unité de charge autour d’un circuit, exprimé en volts.']],
     sources:['induction','mechanicalPower']
@@ -165,7 +165,7 @@ const engineeringMethod = engineeringLesson('protocole-robotique','Cahier des ch
     ['Décision prudente','Si le seuil est 12 cm et une mesure vaut 11,8 cm avec une marge de mesure fixée à 0,5 cm, sa borne supérieure est 12,3 cm. Ce résultat ne confirme pas le respect de l’exigence avec cette règle de décision.']
   ],
   dossier:'Dans [1], compare l’évaluation de type A et de type B. Dans [2], cherche comment l’évaluation du prototype guide une itération de conception.',
-  activity:'Rédige un protocole pour trois arrêts sur sol plat avec seuil de 12 cm, résolution de 1 mm et marge pédagogique de 0,5 cm. Distances observées : 10,5, 11,0 et 11,8 cm.',
+  activity:'Trois distances finales simulées sont 10,5 ; 11,0 ; 11,8 cm (sol plat, résolution 1 mm). Le critère est : plus grande distance + marge de 0,5 cm ≤ 12 cm. Calcule la borne retenue, décide si les données suffisent à valider le critère, puis propose une méthode de relevé reproductible.',
   correction:'1. Comparer selon une règle décidée avant l’essai. 2. Avec la règle « maximum observé + marge ≤ seuil », prendre 11,8 cm. 3. 11,8 + 0,5 = 12,3 cm, au-delà de 12 cm. 4. Conclure que la série ne valide pas cette exigence. Des répétitions dans les mêmes conditions et sous d’autres conditions sont nécessaires avant de généraliser.',
   quiz:['Quelle donnée faut-il conserver pour reproduire un test ?',['Le score final seul','La charge, le sol et la version de configuration','Seulement la marque du capteur'],1,'Les conditions et la configuration identifient le système réel éprouvé.'],
   seminar:'Propose trois exigences traçables pour AU-01 et une observation qui invaliderait chacune.',

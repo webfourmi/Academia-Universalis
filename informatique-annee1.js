@@ -75,14 +75,14 @@ for texte in ("", "nan", "inf", "-1", "4001"):
     else:
         raise AssertionError(texte)`,
   dossier:'Lis la section consacrée à la gestion des exceptions [1]. Raconte ce qui se passe si la conversion échoue avant le contrôle de domaine.',
-  activity:'Trace la conversion de "250", "", "inf" et "4001". Où chaque entrée est-elle acceptée ou rejetée ?',
+  activity:'Le programme convertit d’abord le texte en nombre, rejette les valeurs non finies ou hors de 0 à 4 000 mm (bornes incluses), puis convertit les mesures acceptées en mètres. Pour "250", "", "inf" et "4001", précise à quelle étape la chaîne est acceptée ou rejetée et donne la valeur en mètres si elle est acceptée.',
   correction:'1. "250" se convertit, est fini et dans le domaine : 0,250 m. 2. "" échoue dans float, avant le contrôle de domaine. 3. "inf" est convertible, mais non fini. 4. "4001" est fini, mais dépasse la borne. Ne te contente pas de try/except : reprends « Une conversion réussie ne valide pas la mesure ».',
   quiz:['Quelle entrée est convertible mais doit être rejetée comme non finie ?',['"0"','"4000"','"nan"'],2,'NaN n’est pas une distance. 0 et 4000 satisfont le contrat inclusif.'],
   seminar:'Un fichier absent et un fichier présent avec trois lignes invalides doivent-ils donner le même rapport ?',
   seminarAnswer:'Non. Un fichier absent donne une erreur de chargement, sans information sur les lignes. Le fichier lu peut donner zéro mesure valide et trois rejets traçables. Un résultat neutre unique détruirait cette distinction.',
   glossary:[['Exception','Signal d’un événement qui interrompt le déroulement normal.'],['Domaine','Ensemble des entrées acceptées et interprétables.']],
   sources:['infoErrors','infoStanford'],
-  practice:[['TD · Cas frontières','Propose des tests à la borne haute, juste au-dessus et pour une entrée absente.','"4000" donne 4 m, "4001" provoque un rejet de domaine, "" provoque un rejet de conversion. Le test à la borne distingue < de ≤, les autres tests vérifient les deux étapes.']],
+  practice:[['TD · Cas frontières','Une chaîne représente une mesure comprise entre 0 et 4 000 mm inclus ; une chaîne vide doit être rejetée. Propose un test à la borne haute, un à 1 mm au-dessus et un pour l’entrée absente, et donne le résultat attendu en mètres ou le motif du rejet.','"4000" donne 4 m, "4001" provoque un rejet de domaine, "" provoque un rejet de conversion. Le test à la borne distingue < de ≤, les autres tests vérifient les deux étapes.']],
   recall:['Pourquoi ValueError ne suffit-il pas à filtrer "nan" ?','float("nan") renvoie une valeur flottante ; il faut contrôler la finitude.']
  },
  {
@@ -158,7 +158,7 @@ assert traiter_csv(source) == (
     [("Hall, nord", 0.25), ("A", 0.0)], [(2, "absent"), (4, "hors domaine")]
 )`,
   dossier:'Lis DictReader et les exemples d’ouverture avec newline="" [1]. Dans le programme, entoure la validation de l’en-tête et la validation de chaque enregistrement.',
-  activity:'En-tête correct, puis A,500 / B, / C,0 / D,4200. Donne les mesures en mètres et la liste numérotée des rejets.',
+  activity:'Le fichier CSV a pour en-tête capteur,distance_mm, puis quatre enregistrements : A,500 ; B, ; C,0 ; D,4200. On accepte seulement de 0 à 4 000 mm inclus ; un champ vide est un rejet. Donne les mesures en mètres et les motifs des rejets, en numérotant les données de 1 à 4 sans compter l’en-tête.',
   correction:'1. Chaque couple représente un enregistrement : A, B, C, D. 2. A → 0,50 m, C → 0 m. 3. B est absent (n°2) et D hors domaine (n°4). 4. Le total est 2 valides + 2 rejets. Une conversion générale des absences en zéro aurait créé une mesure fictive ; relis « Un zéro n’est pas une donnée manquante ».',
   quiz:['Pourquoi lire "Hall, nord",250 avec un parseur CSV ?',['Pour convertir automatiquement 250 en mètres','Pour respecter les virgules à l’intérieur des champs cités','Pour ignorer l’en-tête'],1,'Les guillemets donnent un champ unique au nom. Ni l’unité ni le schéma ne sont validés par le parseur seul.'],
   seminar:'Que faire si une source donne distance_m au lieu de distance_mm ? Défends deux stratégies.',
@@ -190,7 +190,7 @@ assert chercher_avec_compteur(["A", "B", "C"], "A") == (True, 1)
 assert chercher_avec_compteur(["A", "B", "C"], "D") == (False, 3)
 assert chercher_avec_compteur([], "D") == (False, 0)`,
   dossier:'Dans les notes 1, 2 et 4 du MIT [1], repère une opération élémentaire, le coût d’une séquence et la raison pour laquelle le hachage dépend du modèle.',
-  activity:'Compare deux tailles, 100 puis 200 lignes, pour dix recherches absentes. Compare aussi un contrôle qui examine tous les couples ordonnés.',
+  activity:'Compare deux tailles, 100 puis 200 lignes, pour dix recherches absentes. Compare aussi un contrôle qui examine tous les couples ordonnés, y compris les paires où une ligne est associée à elle-même.',
   correction:'1. Dix balayages donnent 10×100 = 1000, puis 10×200 = 2000 comparaisons : doublement. 2. Les couples donnent 10 000 puis 40 000 inspections : facteur quatre. 3. Ne compare pas ces nombres en millisecondes ; les coûts d’une inspection et d’une comparaison peuvent différer. Reprends « Une borne ne donne pas une seconde » si tu annonces un temps exact.',
   quiz:['Avec une recherche absente, combien de comparaisons fait la boucle sur 500 éléments ?',['1','500','250 000'],1,'Chaque élément est comparé une fois. Le carré correspondrait à une boucle sur tous les couples d’éléments.'],
   seminar:'Une équipe veut trier un journal pour effectuer une seule recherche. De quelles informations as-tu besoin pour décider ?',
@@ -235,7 +235,7 @@ class ContratDistances(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()`,
   dossier:'Relie TestCase, suite et lanceur [1]. Compare ton jeu de cas à la progression par résolution de problèmes du cours Stanford [2].',
-  activity:'La ligne du contrat devient 0 < mm ≤ 4000. Quel test échoue et comment savoir s’il faut changer le code ou la spécification ?',
+  activity:'La spécification accepte 0 à 4 000 mm inclus ; le test test_zero_valide attend la sortie 0 m pour une entrée de 0 mm. Le code est modifié et exige désormais 0 < mm ≤ 4 000. Quel test échoue et faut-il corriger le code ou la spécification ?',
   correction:'1. Le changement exclut 0, donc test_zero_valide échoue avec ValueError. 2. La spécification actuelle inclut zéro ; c’est le code qui a régressé. 3. Si le client change la spécification, décider et documenter d’abord le nouveau domaine, puis modifier le code et son oracle. Le test ne tranche pas seul une décision de domaine.',
   quiz:['Quel cas détecte une régression de ≤ 4000 à < 4000 ?',['2000 mm','4000 mm','4001 mm'],1,'Seul le comportement à 4000 change ; 2000 reste accepté et 4001 rejeté.'],
   seminar:'Propose deux tests unitaires et un test d’intégration qui empêchent de confondre absence et zéro.',

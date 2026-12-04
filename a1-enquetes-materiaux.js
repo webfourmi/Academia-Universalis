@@ -71,3 +71,39 @@ registerA1CharterInstaller(()=>{
  }
  registerA1CharterCases({materiaux:compiled});
 });
+
+registerA1CharterInstaller(()=>{
+  const course=campusCatalog().find(c=>c.key==='materiaux');
+  const changes={
+    'polymeres-structure':{
+      activity:'Dans un même montage de flexion, une charge de 5 N déplace deux coupons de même géométrie de 0,7 mm et 1,1 mm. Calcule leur raideur apparente F/δ et indique la seule conclusion comparative que ces déplacements soutiennent.',
+      td:[[0,'Dans un même montage de flexion, des coupons fléchissent de 0,5 mm et 0,8 mm sous 4 N. Calcule et compare leurs raideurs apparentes F/δ, en N/mm.']]
+    },
+    'energie-stockee':{
+      activity:'Budget fictif sans branchement : un bloc présente une tension de référence de 6 V et une capacité de 2 Ah. On estime l’énergie nominale par U×Q et suppose 75 % utilisables à la charge, qui absorbe 3 W en moyenne. Calcule les énergies nominale et utile, puis estime l’autonomie.',
+      seminar:'Un budget fictif dispose de 9 Wh, utilisables à la charge. Compare les autonomies si la charge consomme 3 W ou 4,5 W en moyenne. Explique comment estimer une puissance moyenne à partir d’un relevé fictif tension–courant.',
+      td:[
+        [0,'Un bloc fictif a une tension de référence de 6 V et une capacité de 1,5 Ah. Estime l’énergie nominale en Wh par U×Q, puis convertis en J (1 Wh=3600 J).'],
+        [2,'Un bloc fictif contient 12 Wh nominaux. On en extrait 75 % à l’entrée d’un convertisseur de rendement 0,8. Si la charge consomme 3 W constants à la sortie, calcule l’énergie utile côté charge et l’autonomie.']
+      ]
+    },
+    'metaux-rigidite':{
+      activity:'Une barre droite de longueur 100 mm et de section constante 10 mm² subit une traction axiale uniforme de 15 N. Dans le modèle élastique linéaire de petites déformations, E=3 GPa. Calcule la contrainte et l’allongement.',
+      td:[
+        [0,'Une éprouvette de section 20 mm² est tirée dans l’axe par une force de 60 N répartie uniformément. Calcule la contrainte moyenne ; 1 N/mm²=1 MPa.'],
+        [1,'Une barre en traction axiale uniforme et élasticité linéaire a L=100 mm, A=20 mm², F=60 N et E=3000 MPa ; 1 MPa=1 N/mm². Calcule son allongement FL/(EA).'],
+        [2,'Deux pièces pleines occupent chacune 10 cm³. Leurs masses volumiques supposées sont 1,25 et 2,70 g/cm³. Calcule la masse de chacune en grammes.'],
+        [3,'Une barre en traction axiale uniforme, avec élasticité linéaire, a L=100 mm, F=60 N et E=3000 MPa (1 MPa=1 N/mm²). Pour un allongement maximal autorisé de 0,05 mm, calcule la section minimale du modèle.'],
+        [4,'Une barre en traction axiale élastique linéaire s’allonge initialement de 0,05 mm. On double sa section sans changer l’effort, la longueur ou le module de Young. Que deviennent la contrainte, la déformation et l’allongement ?']
+      ]
+    },
+    'fluage-fatigue':{activity:'Dans un jeu synthétique de fluage, les butées A et B ont à 10 min des déplacements de 0,28 mm et 0,43 mm. Pour chaque valeur, une marge de ±0,03 mm définit l’intervalle à comparer au déplacement maximal admissible de 0,35 mm à 10 min. Quelle butée respecte le seuil sur tout son intervalle ?'}
+  };
+  for(const l of course.lessons){
+    const row=changes[l.id];
+    if(!row)continue;
+    l.activity=row.activity;
+    if(row.seminar)l.seminar=row.seminar;
+    for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
+  }
+});

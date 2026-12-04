@@ -195,8 +195,8 @@ roboticsYearOneLesson('modeles-essais','Confronter un modèle au mouvement obser
     ['Sol B','−0,10 m','0,02 m']
   ]],
   dossier:'Les six valeurs sont synthétiques ; le modèle prédit 1,00 m dans chaque cas. Traiter les séries séparément et rapporter la convention observé moins prédit.',
-  activity:'Calcule les trois résidus de B et leur moyenne. Explique pourquoi l’étendue seule ne distingue pas les conditions.',
-  correction:'Résidus −0,10, −0,11 et −0,09 m ; moyenne −0,10 m. Étendue 0,02 m sur B comme sur A. La dispersion de cette série est identique, la position des valeurs est différente. Ne pas déduire une cause unique de cet écart.',
+  activity:'En condition B, les déplacements simulés sont 0,90 m, 0,89 m et 0,91 m ; le modèle prédit 1,00 m. En condition A, l’étendue vaut 0,02 m. Calcule les résidus observé − prédit, puis leur moyenne. Explique pourquoi l’étendue seule ne distingue pas les conditions.',
+  correction:'Résidus −0,10, −0,11 et −0,09 m ; moyenne −0,10 m. Étendue 0,02 m sur B comme sur A. L’étendue est identique, mais elle ne décrit pas à elle seule toute la dispersion. La moyenne des résidus est différente. Ne pas déduire une cause unique de cet écart.',
   quiz:['Deux séries ont la même étendue et des moyennes différentes. Que montrent-elles ?',['Une dispersion observée comparable et un écart de niveau dans ces relevés','La preuve que la cause est la même','L’absence d’écart'],0,'L’étendue compare la dispersion extrême des valeurs. La moyenne résume leur position. Les deux indicateurs ne répondent pas à la même question.'],
   quizSection:1,
   seminar:'Propose un test qui ferait évoluer ta conclusion si l’écart venait surtout de la référence de mesure plutôt que du sol.',
@@ -226,7 +226,7 @@ roboticsYearOneLesson('essais-banc-sol','Préparer les essais sur banc et au sol
     ['Interruption','Date, version, cause et mesures disponibles','Série à compléter ou à réviser']
   ]],
   dossier:'Le dossier autonome contient l’identifiant, les critères et les dix distances synthétiques. Les protocoles détaillés F01–F12 sont dans le hangar.',
-  activity:'Combien de lignes satisfont le critère des 50 mm ? Peut-on conclure conforme pour la série ?',
+  activity:'Dans cette série fictive, les distances valent 62, 58, 60, 55, 59, 57, 61, 56, 54 et 47 mm. La règle exige au moins 50 mm à chaque répétition. Combien d’essais satisfont le critère ? La série est-elle conforme à cette règle ?',
   correction:'Neuf distances sur dix atteignent la borne. La dixième vaut 47 mm, donc la série est en écart au critère pour toutes les répétitions. La moyenne ne transforme pas un essai en écart en essai conforme.',
   quiz:['Sur un lot exigé de dix essais, le huitième est interrompu et les sept premiers sont dans les limites. Comment déclarer le lot ?',['Conforme','Série incomplète, conserver les sept résultats et l’interruption','Supprimer l’essai interrompu du journal'],1,'La portée du résultat n’inclut que les observations réalisées. Le lot complet n’est pas évalué et l’interruption doit rester traçable.'],
   quizSection:3,
@@ -256,7 +256,7 @@ roboticsYearOneLesson('diagnostic-iteration','Analyser un écart et préparer un
     ['Échelle de mesure','Les distances paraissent décalées','Contrôler la référence indépendante']
   ]],
   dossier:'Cas simulé : 80 ms pour la référence, 130 ms pour la variante, vitesse supposée constante 0,20 m/s, écart final 16 mm.',
-  activity:'Établis la part modélisée de l’écart et le résultat qu’il faut encore expliquer.',
+  activity:'Dans deux traces simulées à vitesse constante de 0,20 m/s, l’ordre arrive 80 ms après l’événement pour la référence et 130 ms pour la variante. L’écart final entre les deux traces est de 16 mm. Dans un modèle additif simple, quelle part correspond au délai supplémentaire et quelle part reste à expliquer ?',
   correction:'130−80=50 ms, soit 0,050 s. 0,20×0,050=0,010 m, 10 mm, parcourus avant l’ordre si la vitesse est identique. Un écart final de 16 mm laisse 6 mm à expliquer dans ce modèle additif. Vérifier aussi les conventions, les marges et la mesure du freinage.',
   quiz:['Quel relevé départage le mieux les hypothèses A et B ?',['Distance finale seule','Positions et horodatages synchronisés autour de l’ordre d’arrêt','Couleur du châssis'],1,'Observer avant et après l’ordre permet de dissocier délai de décision et comportement après commande.'],
   quizSection:1,

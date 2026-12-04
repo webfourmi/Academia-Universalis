@@ -23,7 +23,7 @@ const engineeringDisciplines = [
 
 print(moyenne_m([0.2, 0.3, 0.4]))`,
         dossier:'Consulter les supports de cours sur les branchements, itérations et fonctions du MIT [1]. Les exemples AU utilisent Python 3.',
-        activity:'Prédis la sortie puis remplace 0,4 m par 0,1 m. Explique ce qui arrive avec une liste vide.',
+        activity:'Une fonction calcule la moyenne de la liste de distances (0,2 ; 0,3 ; 0,4) m et signale une erreur si la liste est vide. 1. Donne la moyenne. 2. Remplace 0,4 m par 0,1 m et recalcule. 3. Que fait la fonction si on lui donne une liste vide ?',
         correction:'1. La somme initiale vaut 0,9 m. Divisée par 3, elle donne environ 0,30 m. 2. La somme modifiée vaut 0,6 m, d’où 0,20 m. 3. La liste vide déclenche ValueError avant toute division. Une valeur comme 0,30000000000000004 représente l’arrondi du flottant.',
         quiz:['Quelle construction parcourt les éléments d’une liste ?',['return','for','len'],1,'for effectue une itération, len donne la taille et return termine une fonction.'],
         seminar:'Décris une fonction qui retourne seulement les distances valides entre deux limites fixées et écris trois cas d’essai.',
@@ -57,7 +57,7 @@ class DecisionTest(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()`,
         dossier:'Lire le premier exemple de unittest [1] et repérer le lien entre le nom du test et le comportement attendu.',
-        activity:'Le capteur renvoie 180 mm et le seuil vaut 0,20 m. Écris un test qui révèle l’oubli de conversion.',
+        activity:'Le capteur renvoie 180 mm. La fonction reçoit une distance en mètres et donne ARRÊT si elle est inférieure ou égale à 0,20 m. Écris un test de la chaîne de conversion qui révèle l’oubli de convertir les millimètres en mètres.',
         correction:'1. Convertir 180 mm en 0,180 m en divisant par 1000. 2. Comme 0,180 ≤ 0,20, l’arrêt est attendu. 3. Injecter 180 mm à l’entrée du composant de conversion, jamais 180 m à l’entrée de la fonction seule. 4. Tester aussi 200 mm et 201 mm pour vérifier la convention de frontière.',
         quiz:['Quel test distingue < de ≤ au seuil ?',['Une mesure égale au seuil','Une mesure très éloignée','Une absence de mesure'],0,'Les deux comparateurs donnent des résultats différents à l’égalité.'],
         seminar:'Établis une matrice de tests pour une lecture valide, absente, périmée ou hors plage.',
@@ -332,13 +332,13 @@ engineeringDisciplines.push({
       ['Réglage raisonné','Partir d’une commande proportionnelle, comparer erreur finale et dépassement au même échelon. Ajouter l’intégrale progressivement. La simulation suppose un modèle et un pas donnés. Un modèle stable ne garantit pas la stabilité sur le matériel.']
     ],
     dossier:'Dans [1], associer chaque terme à l’aspect de la réponse qu’il peut modifier.',
-    activity:'À un instant donné, e=0,20 m/s, ∫e dt=0,08 m et de/dt=−0,10 m/s². Calcule u₀ avec Kp=1,5 s/m, Ki=2 m⁻¹, Kd=0,10 s²/m.',
+    activity:'Dans une simulation avec commande normalisée entre 0 et 1, e=0,20 m/s, ∫e dt=0,08 m et de/dt=−0,10 m/s². Pour u₀=Kp e+Ki∫e dt+Kd de/dt, calcule la commande brute et la commande appliquée avec Kp=1,5 s/m, Ki=2 m⁻¹, Kd=0,10 s²/m.',
     correction:'1. P=0,30, I=0,16 et D=−0,01. 2. u₀=0,45, une commande normalisée sans unité. 3. La borne [0,1] ne change pas cette valeur. Le terme dérivé négatif traduit ici une erreur qui diminue.',
     quiz:['Quel terme peut supprimer un écart permanent lorsque la boucle est stable et la consigne atteignable ?',['Intégral','Dérivé seul','Un écrêtage seul'],0,'Une erreur durable fait évoluer l’intégrale jusqu’à une commande adéquate, sous les hypothèses données.'],
     seminar:'Décris un essai d’échelon qui pourrait différencier un gain trop agressif d’une saturation.',
     seminarAnswer:'Tracer simultanément consigne, mesure, commande interne et commande appliquée. En saturation, les deux commandes divergent avec un plateau sur la commande appliquée. Comparer à un essai sans saturation et mesurer les oscillations.',
     glossary:[['Échelon','Variation brusque et maintenue de la consigne.'],['Saturation','Limitation de la commande à la plage réalisable.']],
-    practice:[["TD 1 · Proportionnel","r=0,3 m/s, y=0,2 m/s, Kp=2 s/m.","e=0,1 m/s, P=0,2."],["TD 2 · Intégrale","I précédent=0,04 m, h=0,1 s, e=0,2 m/s, Ki=2 m⁻¹.","I=0,06 m, contribution 0,12."],["TD 3 · Dérivée et saturation","Mesure passant de 0,1 à 0,15 m/s en 0,1 s, Kd=0,2 s²/m. P=0,8, contribution I=0,4.","D sur mesure=−0,1 ; commande brute 1,1, appliquée 1. Suspendre l’intégration qui accentue la saturation selon la règle choisie."],["TD 4 · Modèle de boucle","K=0,5 m/s, Kp=2 s/m, τ=0,6 s, consigne 0,2 m/s, sans saturation.","Gain statique fermé 1/2, sortie finale 0,1 m/s, constante de temps 0,3 s. Vérifier les hypothèses ; la stabilité réelle n’est pas démontrée."]],
+    practice:[["TD 1 · Proportionnel","r=0,3 m/s, y=0,2 m/s, Kp=2 s/m.","e=0,1 m/s, P=0,2."],["TD 2 · Intégrale","I précédent=0,04 m, h=0,1 s, e=0,2 m/s, Ki=2 m⁻¹.","I=0,06 m, contribution 0,12."],["TD 3 · Dérivée et saturation","Dans un modèle où D vaut l’opposé de Kd fois le taux de variation de la mesure, y passe de 0,10 à 0,15 m/s en 0,10 s ; Kd=0,20 s²/m, P=0,80 et I contribue pour 0,40. La commande appliquée est limitée à [0 ; 1]. Calculer D, la commande brute et la commande appliquée.","D sur mesure=−0,1 ; commande brute 1,1, appliquée 1. Suspendre l’intégration qui accentue la saturation selon la règle choisie."],["TD 4 · Modèle de boucle","Pour le modèle simulé τy′+y=Ku, avec u=Kp(r−y) et sans écrêtage, K=0,50 m/s, Kp=2 s/m, τ=0,60 s et r=0,20 m/s constante, calculer le gain statique y_final/r, la vitesse finale et la constante de temps.","Gain statique fermé 1/2, sortie finale 0,1 m/s, constante de temps 0,3 s. Vérifier les hypothèses ; la stabilité réelle n’est pas démontrée."]],
     sources:['pid'],lab:'pid'
   })]
 });
