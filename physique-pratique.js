@@ -264,12 +264,16 @@ const physicsMixedPractice={
 };
 
 /* Pilote : choisir ce qui répond à la question, puis inventer le protocole dans un autre contexte. */
-const physicsMethodChoices=[
+const physicsMethodCases={
+ mesures:{
+ choices:[
   ['A','Répéter trois fois avec le même thermomètre, dans cette même eau.'],
   ['B','Sortir le thermomètre et prendre trois mesures dans l’air.'],
   ['C','Comparer les deux thermomètres côte à côte dans cette même eau et attendre que les lectures se stabilisent.']
-];
-const physicsMethodPractice={
+],
+ titles:['Choisir le bon test','À toi de proposer un test : le colis'],
+ links:['Choisir le bon test','Proposer un test sans aide'],
+ tasks:{
   'method-choice':[
     'Données simulées : dans un même bain d’eau à température stable, un thermomètre indique trois fois 37,2 °C. Tu disposes aussi d’un thermomètre de référence, plus fiable dans cette plage. Tu cherches à savoir si le premier indique trop haut ou trop bas dans ce bain. Quel test te permet de répondre ? Explique pourquoi.',
     'A. Une série supplémentaire peut mieux décrire la dispersion des lectures dans l’eau. Mais si l’appareil ajoute toujours le même décalage, le résultat restera décalé à chaque essai.\nB. Tu mesures maintenant la température de l’air, pas celle de l’eau. Même si les trois lectures dans l’air sont identiques, elles ne disent pas si 37,2 °C est juste dans l’eau.\nC. Tu gardes la même température à mesurer et changes l’instrument qui l’observe. Attends que les deux indications se stabilisent au même endroit dans l’eau. Si la référence indique 37,0 °C alors que l’autre indique encore 37,2 °C, le biais estimé vaut +0,2 °C (37,2 − 37,0) dans ce bain : le premier indique trop haut.\nUn écart observé une fois ne garantit pas le même décalage à d’autres températures. En pratique, vérifie aussi que l’incertitude de la comparaison est assez petite pour interpréter l’écart.'
@@ -278,10 +282,32 @@ const physicsMethodPractice={
     'À l’atelier, une balance vide indique zéro. Quand tu pèses trois fois le même colis, elle affiche chaque fois 480 g. La masse réelle du colis est inconnue. Tu as aussi un objet étalon de 500 g, dont la masse a été vérifiée indépendamment. Les valeurs sont fictives. Quel test ferais-tu pour savoir si la balance sous-estime les masses proches de celle du colis ? Explique ce que le zéro et les trois lectures te disent déjà, puis comment tu interpréterais le résultat de ton test.',
     'Utilise l’objet de référence à la place du colis. Sur une surface stable, dans les mêmes conditions, pèse cet objet de 500 g et répète pour comparer la moyenne à sa masse connue. Par exemple, si la moyenne indiquée vaut 490 g, le biais estimé près de 500 g vaut 490 − 500 = −10 g : la balance indique trop peu dans cet essai. Si la moyenne vaut 500 g, on n’observe pas d’écart à ce point, dans les limites de la comparaison.\nLe zéro vérifie un point, sans charge. Trois lectures à 480 g montrent des indications régulières pour ce colis, pas que sa masse vaut 480 g. Même une comparaison à 500 g ne démontre ni l’absence d’erreur à toutes les masses ni le biais exact à 480 g.'
   ],
+ }
+ },
+ 'vitesse-acceleration':{
+  choices:[
+    ['A','Regarder seulement la dernière image et noter où se trouve le vélo.'],
+    ['B','Comparer les distances parcourues entre deux images successives, filmées à intervalles égaux.'],
+    ['C','Diviser la distance totale par la durée totale et utiliser cette seule vitesse moyenne.']
+  ],
+  titles:['Choisir les observations utiles','À toi d’analyser la descente de l’ascenseur'],
+  links:['Choisir les observations utiles','Analyser une descente sans aide'],
+  tasks:{
+   'method-choice':[
+    'Données fictives : un vélo roule en ligne droite, toujours vers l’avant pendant l’enregistrement. Une caméra fixe donne les positions le long de la piste : 0 m à 0 s, 6 m à 1 s, 10 m à 2 s et 12 m à 3 s. Tu veux déterminer si le vélo avance de moins en moins vite d’un intervalle à l’autre. Quelle méthode choisis-tu ? Justifie ton choix, puis indique ce que montrent les données.',
+    'A. La dernière image donne une position, pas une vitesse ni une variation de vitesse.\nB. Entre deux images, calcule déplacement ÷ durée. En une seconde, le vélo avance successivement de 6 m, 4 m puis 2 m : ses vitesses moyennes sont 6, 4 puis 2 m/s. Le vélo continue d’avancer, mais il ralentit d’un intervalle à l’autre au sens des moyennes. Cela ne montre pas comment sa vitesse a évolué à chaque instant à l’intérieur d’un intervalle.\nC. Sur les trois secondes, la vitesse moyenne est 12 ÷ 3 = 4 m/s. Un autre vélo roulant à 4 m/s tout le long aurait la même moyenne : cette seule valeur ne permet pas de trancher.'
+   ],
+   'method-transfer':[
+    'Données fictives : la hauteur d’une cabine d’ascenseur au-dessus du rez-de-chaussée est de 24 m à 0 s, 20 m à 1 s, 14 m à 3 s et 8 m à 6 s. L’axe vertical est orienté vers le haut et la cabine descend pendant toute la séquence. Une personne dit : « Puisqu’elle descend, sa vitesse et sa variation de vitesse sont forcément dirigées vers le bas. » Construis toi-même un raisonnement à partir des mesures : dans quel sens la cabine se déplace-t-elle ? Sa vitesse augmente-t-elle ou diminue-t-elle en valeur absolue d’un intervalle à l’autre ? Dans quel sens change sa vitesse orientée ? Explique aussi ce que ces mesures ne permettent pas de dire.',
+    'Les durées ne sont pas égales : 1, 2 et 3 s. Les variations de hauteur sont 20 − 24 = −4 m, 14 − 20 = −6 m et 8 − 14 = −6 m. Comparer les mètres seuls serait trompeur. En divisant chaque déplacement par sa durée, on obtient −4/1 = −4 m/s, −6/2 = −3 m/s et −6/3 = −2 m/s. Le signe négatif indique que la cabine descend. Leurs valeurs absolues (4, 3 puis 2 m/s) diminuent.\nMais la vitesse orientée augmente : −3 − (−4) = +1 m/s, puis −2 − (−3) = +1 m/s. La variation entre ces vitesses moyennes est positive, donc dirigée vers le haut. Un mouvement vers le bas n’impose pas une accélération vers le bas. Ces relevés montrent la tendance entre intervalles, pas l’accélération exacte à chaque instant. Le +1 m/s est une variation de vitesse, pas une accélération.'
+   ]
+  }
+ }
 };
-const physicsPracticeStages=['memory','transfer','delayed','mixed','inquiry',...Object.keys(physicsMethodPractice)];
+const physicsMethodStages=['method-choice','method-transfer'];
+const physicsPracticeStages=['memory','transfer','delayed','mixed','inquiry',...physicsMethodStages];
 const physicsStartsRecall = new Set(['memory','transfer','method-transfer']);
-function validPhysicsMethodChoice(value){return physicsMethodChoices.some(([id])=>id===value);}
+function validPhysicsMethodChoice(lessonId,value){return physicsMethodCases[lessonId]?.choices.some(([id])=>id===value)??false;}
 
 function physicsPracticeDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
@@ -295,10 +321,10 @@ function validPhysicsStudy(state){
   return Object.entries(state).every(([id,item])=>Object.hasOwn(physicsPractice,id)&&record(item)&&
     Object.entries(item).every(([key,data])=>key==='start'?physicsPracticeDate(data):
       physicsPracticeStages.includes(key)&&record(data)&&
-      (!Object.hasOwn(physicsMethodPractice,key)||id==='mesures')&&
+      (!physicsMethodStages.includes(key)||Object.hasOwn(physicsMethodCases,id))&&
       Object.keys(data).every(k=>k==='draft'||k==='attempt'||(key==='method-choice'&&(k==='choice'||k==='attemptChoice')))&&
-      (key!=='method-choice'||((data.choice===undefined||validPhysicsMethodChoice(data.choice))&&
-        (data.attempt ? validPhysicsMethodChoice(data.attemptChoice) : data.attemptChoice===undefined)))&&
+      (key!=='method-choice'||((data.choice===undefined||validPhysicsMethodChoice(id,data.choice))&&
+        (data.attempt ? validPhysicsMethodChoice(id,data.attemptChoice) : data.attemptChoice===undefined)))&&
       (data.draft===undefined||typeof data.draft==='string'&&data.draft.length<=6000)&&
       (data.attempt===undefined||typeof data.attempt==='string'&&data.attempt.trim()&&data.attempt.length<=6000))&&
     (![...physicsStartsRecall,'delayed'].some(stage=>item[stage]?.attempt)||physicsPracticeDate(item.start)));
@@ -315,7 +341,7 @@ function physicsFormatDate(date){
 }
 function physicsPracticeData(lesson,stage){
   const [,retrieval,recall,transfer,solution]=physicsPractice[lesson.id];
-  if(Object.hasOwn(physicsMethodPractice,stage))return physicsMethodPractice[stage];
+  if(physicsMethodStages.includes(stage))return physicsMethodCases[lesson.id].tasks[stage];
   if(stage==='memory')return lesson.physicsExplained.check;
   if(stage==='delayed')return [retrieval,recall];
   if(stage==='transfer')return [transfer,solution];
@@ -340,12 +366,12 @@ function physicsQuizSection(lesson){
   return lesson.physicsExplained.start+physicsQuizOffsets[lesson.id];
 }
 function physicsRemediationIndex(lesson,stage){
-  if(Object.hasOwn(physicsMethodPractice,stage))return lesson.physicsExplained.start+1;
+  if(physicsMethodStages.includes(stage))return lesson.physicsExplained.start+1;
   return lesson.physicsExplained.start+(stage==='mixed'||physicsRemediationLast.has(lesson.id)?2:1);
 }
 function physicsPracticeCard(lesson,stage){
   const [prompt,answer]=physicsPracticeData(lesson,stage);
-  const title={memory:'Vérifier que j’ai compris',transfer:'Problème inédit',delayed:'Rappel à J+7',mixed:'Bilan inédit du cycle','method-choice':'Choisir le bon test','method-transfer':'À toi de proposer un test : le colis'}[stage];
+  const title={memory:'Vérifier que j’ai compris',transfer:'Problème inédit',delayed:'Rappel à J+7',mixed:'Bilan inédit du cycle'}[stage]??physicsMethodCases[lesson.id].titles[physicsMethodStages.indexOf(stage)];
   const submit=stage==='memory'?'Enregistrer ma reformulation':'Enregistrer ma tentative';
   const label=stage==='memory'?'Voir le raisonnement':'Voir le corrigé commenté';
   const id=stage==='memory'?'physics-check':'physics-practice-'+stage;
@@ -359,8 +385,8 @@ function physicsPracticeCard(lesson,stage){
     <h3>${title}</h3>
     ${!unlocked?`<p>${e(status)} Rouvre cette leçon le jour indiqué, sans relire le cours avant d’essayer.</p>`:
      `<p>${e(prompt)}</p><form>
-       ${stage==='method-choice'?`<fieldset><legend>Choisis un test</legend>
-         ${physicsMethodChoices.map(([value,text])=>`<p><label><input type="radio" name="physics-method" value="${value}" required ${task.choice===value?'checked':''}> ${value}. ${e(text)}</label></p>`).join('')}
+       ${stage==='method-choice'?`<fieldset><legend>Choisis une méthode</legend>
+         ${physicsMethodCases[lesson.id].choices.map(([value,text])=>`<p><label><input type="radio" name="physics-method" value="${value}" required ${task.choice===value?'checked':''}> ${value}. ${e(text)}</label></p>`).join('')}
        </fieldset>`:''}
        <label for="${id}-draft">${stage==='memory'?'Explique avec tes mots, sans regarder le cours':'Mon raisonnement'}</label>
        <textarea id="${id}-draft" rows="4" maxlength="6000" required>${e(task.draft||'')}</textarea>
@@ -379,7 +405,7 @@ function bindPhysicsPractice(view,lesson){
       const draft=input.value;
       if(attempt&&!draft.trim()){status.textContent='Écris d’abord ton raisonnement.';return false;}
       const selected=stage==='method-choice'?form.querySelector('input[name="physics-method"]:checked')?.value:undefined;
-      if(attempt&&stage==='method-choice'&&!validPhysicsMethodChoice(selected)){status.textContent='Choisis d’abord un test.';return false;}
+      if(attempt&&stage==='method-choice'&&!validPhysicsMethodChoice(id,selected)){status.textContent='Choisis d’abord une méthode.';return false;}
       const due=physicsDueDate(record.start);
       if(stage==='delayed'&&(!due||due>localStudyDate()))return false;
       const start=record.start || (attempt&&physicsStartsRecall.has(stage)?localStudyDate():'');
@@ -397,7 +423,7 @@ function bindPhysicsPractice(view,lesson){
       event.preventDefault();
       if(!saveTask(true))return;
       const choice=physicsStudyRecord(lesson.id)[stage].attemptChoice;
-      status.textContent=choice?'Tentative enregistrée pour le choix '+choice+'. Compare les trois tests dans le corrigé.':'Tentative enregistrée. Compare avec le corrigé, puis reprends si nécessaire.';
+      status.textContent=choice?'Tentative enregistrée pour le choix '+choice+'. Compare les trois méthodes dans le corrigé.':'Tentative enregistrée. Compare avec le corrigé, puis reprends si nécessaire.';
       if(!result.firstElementChild){
         const [,answer]=physicsPracticeData(lesson,stage);
         result.innerHTML=physicsPracticeCorrection(answer,physicsRemediationIndex(lesson,stage),stage==='memory'?'Voir le raisonnement':'Voir le corrigé commenté',stage==='mixed'?'Choisir et justifier plusieurs modèles':physicsPractice[lesson.id][0]);

@@ -258,11 +258,11 @@ function installPhysicsExplained(){
 function renderPhysicsExplained(lesson,cite){
  const {start}=lesson.physicsExplained;
  const sections=lesson.sections.slice(start);
- const methodPilot=lesson.id==='mesures';
+ const methodPilot=Object.hasOwn(physicsMethodCases,lesson.id)?physicsMethodCases[lesson.id]:null;
  const plan=`<nav class="card lesson-plan physics-reading-plan" aria-label="Plan du cours de physique">
     <strong>Plan du cours</strong><ol>${sections.map(([heading],i)=>`<li><a href="#lesson-section-${start+i}" data-plan-link>${e(heading)}</a></li>`).join('')}
     <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li>
-    ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>Choisir le bon test</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>Proposer un test sans aide</a></li>`:''}</ol></nav>`;
+    ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}</ol></nav>`;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
     ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3><p>${cite(e(text))}</p>`).join('')}
    ${physicsPracticeCard(lesson,'memory')}
