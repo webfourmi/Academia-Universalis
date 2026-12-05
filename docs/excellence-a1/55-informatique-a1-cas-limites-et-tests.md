@@ -42,3 +42,5 @@ Références : [Python, module csv](https://docs.python.org/3/library/csv.html) 
 - Autres vérifications : `a1-programmes.cjs`, `refonte-smoke.cjs`, inventaire de 342 leçons et 12 missions. Aucun test sur téléphone ou dispositif physique, aucune conclusion de validation indépendante.
 
 Prochaine passe : les matières du parcours ingénieur A1, en séparant les calculs et essais simulés de l’éventuelle validation matérielle. Puis bilan par matière, contrôles de la branche et décision de fusion.
+
+Correctif de réception : les listes numériques des exemples en prose apparaissent sous forme de suites séparées par des points-virgules, afin de ne pas être interprétées comme des références bibliographiques. Les données, extraits de code, vrais renvois et règles du contrôle de structure restent inchangés. Le contrôle cible vérifie expressément que l’ajout d’un exemple ne dégrade pas la structure de la leçon.

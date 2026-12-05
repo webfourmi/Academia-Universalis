@@ -345,7 +345,7 @@ const informatiqueA1WorkedCases={
  ],
  "modules-purs": [
   "Une fonction et son contrat",
-  "Exemple guidé. Une fonction reçoit [2, 4] en mètres et renvoie la moyenne 3. L’écran peut afficher « 3 m » ou « 300 cm » sans modifier le résultat du calcul ni relire un fichier. Teste aussi [] : le contrat doit prévoir une absence de moyenne ou une erreur explicite. Le test du calcul n’atteste ni la bonne lecture d’un fichier ni la bonne unité affichée."
+  "Exemple guidé. Une fonction reçoit (2 ; 4) en mètres et renvoie la moyenne 3. L’écran peut afficher « 3 m » ou « 300 cm » sans modifier le résultat du calcul ni relire un fichier. Teste aussi [] : le contrat doit prévoir une absence de moyenne ou une erreur explicite. Le test du calcul n’atteste ni la bonne lecture d’un fichier ni la bonne unité affichée."
  ],
  "exceptions-contrats": [
   "Capturer à la bonne frontière",
@@ -365,15 +365,15 @@ const informatiqueA1WorkedCases={
  ],
  "tests-contrat": [
   "Vérifier le test lui-même",
-  "Exemple guidé. Contrat : renvoyer le dernier relevé valide d’une liste. [8, 8] ne distingue pas un retour systématique du premier d’un retour du dernier. [4, 9] attend 9 et détecte précisément cette régression. Garde aussi un test sur liste vide si le contrat l’autorise : c’est un comportement distinct que le deuxième cas ne suffit pas à vérifier."
+  "Exemple guidé. Contrat : renvoyer le dernier relevé valide d’une liste. (8 ; 8) ne distingue pas un retour systématique du premier d’un retour du dernier. (4 ; 9) attend 9 et détecte précisément cette régression. Garde aussi un test sur liste vide si le contrat l’autorise : c’est un comportement distinct que le deuxième cas ne suffit pas à vérifier."
  ],
  "recherche-dichotomique": [
   "Tracer avant d’écrire",
-  "Exemple guidé. Pour chercher la première position dont la valeur est au moins 5 dans [2,5,5,9], pars de [0,4[. Le milieu 2 vaut 5 : fixe droite à 2. Le milieu 1 vaut 5 : droite à 1. Le milieu 0 vaut 2 : gauche à 1. Résultat : indice 1. Pour chercher 10, la position serait 4, hors liste ; teste cette borne avant de vérifier l’égalité."
+  "Exemple guidé. Pour chercher la première position dont la valeur est au moins 5 dans (2 ; 5 ; 5 ; 9), pars de [0,4[. Le milieu 2 vaut 5 : fixe droite à 2. Le milieu 1 vaut 5 : droite à 1. Le milieu 0 vaut 2 : gauche à 1. Résultat : indice 1. Pour chercher 10, la position serait 4, hors liste ; teste cette borne avant de vérifier l’égalité."
  ],
  "tris-invariants": [
   "Pourquoi garder un ordre entre ex æquo ?",
-  "Exemple guidé. Trier [('Lina',2), ('Sam',1), ('Jo',2)] par la deuxième valeur donne Sam, Lina, Jo avec un tri stable. Sam, Jo, Lina est aussi trié par nombre, mais a inversé les ex æquo. Écris un test qui compare les identifiants, pas seulement [1,2,2] : sinon il ne peut pas vérifier la stabilité."
+  "Exemple guidé. Trier [('Lina',2), ('Sam',1), ('Jo',2)] par la deuxième valeur donne Sam, Lina, Jo avec un tri stable. Sam, Jo, Lina est aussi trié par nombre, mais a inversé les ex æquo. Écris un test qui compare les identifiants, pas seulement (1 ; 2 ; 2) : sinon il ne peut pas vérifier la stabilité."
  ],
  "piles-files": [
   "Même contenu, ordre différent",
@@ -389,7 +389,7 @@ const informatiqueA1WorkedCases={
  ],
  "projet-reproductible": [
   "Tracer sans révéler les données",
-  "Exemple guidé. Un tableau final dit « 2,5 m ». La recette archivée indique [200,300] en cm, division de chaque valeur par 100, moyenne simple. On peut refaire le calcul et trouver 2,5 m ; la capture seule ne permet pas de vérifier la conversion. Un jeu synthétique peut documenter le test sans partager de données personnelles ; vérifier la recette ne prouve pas l’exactitude des mesures de départ."
+  "Exemple guidé. Un tableau final dit « 2,5 m ». La recette archivée indique (200 ; 300) en cm, division de chaque valeur par 100, moyenne simple. On peut refaire le calcul et trouver 2,5 m ; la capture seule ne permet pas de vérifier la conversion. Un jeu synthétique peut documenter le test sans partager de données personnelles ; vérifier la recette ne prouve pas l’exactitude des mesures de départ."
  ],
  "octets-formats": [
   "L’ordre des octets change la valeur",
@@ -397,7 +397,7 @@ const informatiqueA1WorkedCases={
  ],
  "c-memoire": [
   "Vérifier la borne avant de lire",
-  "Exemple guidé. Une vue de longueur 3 sur [2,4,6,8,10] autorise les indices 0, 1 et 2. La valeur 8 pourrait exister dans le tableau d’origine, mais l’indice 3 est hors du contrat de cette vue. Vérifie la borne avant toute lecture et traite la vue vide sans essayer d’accéder au premier élément. L’adresse utile seule ne prouve ni la longueur ni la durée de vie."
+  "Exemple guidé. Une vue de longueur 3 sur (2 ; 4 ; 6 ; 8 ; 10) autorise les indices 0, 1 et 2. La valeur 8 pourrait exister dans le tableau d’origine, mais l’indice 3 est hors du contrat de cette vue. Vérifie la borne avant toute lecture et traite la vue vide sans essayer d’accéder au premier élément. L’adresse utile seule ne prouve ni la longueur ni la durée de vie."
  ],
  "automates-evenements": [
   "Écrire une table avant de coder",
@@ -409,7 +409,7 @@ const informatiqueA1WorkedCases={
  ],
  "trames-telemetrie": [
   "Vérifier dans un ordre défini",
-  "Exemple guidé. Contrat papier : triplet version, valeur, contrôle ; version attendue 1, valeur de 0 à 100, contrôle = (version + valeur) modulo 256. [1,0,1] est valide ; [2,0,2] a un contrôle cohérent mais une version inconnue ; [1,101,102] est hors plage. Un contrôle arithmétique ne remplace ni le schéma ni l’authentification."
+  "Exemple guidé. Contrat papier : triplet version, valeur, contrôle ; version attendue 1, valeur de 0 à 100, contrôle = (version + valeur) modulo 256. (1 ; 0 ; 1) est valide ; (2 ; 0 ; 2) a un contrôle cohérent mais une version inconnue ; (1 ; 101 ; 102) est hors plage. Un contrôle arithmétique ne remplace ni le schéma ni l’authentification."
  ],
  "integration-relecture": [
   "Tester aux frontières",

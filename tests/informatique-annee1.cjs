@@ -139,3 +139,8 @@ else:
 assert cx.execute('SELECT COUNT(*) FROM mesure').fetchone()==(1,)
 `],{stdio:'pipe'});
 console.log('Informatique A1 : 24 énoncés autonomes, données historiques intactes, Python et SQL exécutés sur cas limites.');
+for(const [id,[,example]] of Object.entries(ev('informatiqueA1WorkedCases'))){
+ assert.doesNotMatch(example,/\[\d+(?:, *\d+)*\]/,id+' : ne pas confondre données numériques et renvois');
+}
+assert.ok(course.lessons.filter(l=>l.glossary?.length&&l.assessmentGuide)
+ .every(l=>ev('editorialStatus')(l)==='Structure complète'));
