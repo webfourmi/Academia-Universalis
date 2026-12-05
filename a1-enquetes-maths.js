@@ -140,7 +140,8 @@ registerA1Inquiry({math:{
  'Dans un repère orthonormé en mètres, une paroi est modélisée par la droite passant par l’origine et dirigée par (2,1). Un capteur se trouve en (1,3). Donne le déplacement minimal jusqu’à la paroi et sa longueur.',
  'Projection : (1×2+3×1)/(2²+1²)=1, donc projeté (2,1). Le déplacement depuis (1,3) est (1,−2) ; son produit scalaire avec (2,1) est nul. Sa longueur √5 m est la distance pour une paroi assimilée à la droite entière.',
  'Deux vecteurs non nuls ont un produit scalaire négatif. Dans quel intervalle se trouve l’angle non orienté entre eux ?',
- 'Leur norme étant positive, le cosinus est négatif : l’angle est supérieur à 90° et au plus 180°.'
+ 'Leur norme étant positive, le cosinus est négatif : l’angle est supérieur à 90° et au plus 180°.',
+ 'Repère orthonormé en mètres : première coordonnée vers l’est, seconde vers le nord. Compare deux déplacements u = (5 ; 0) et v = (3 ; 4). La longueur totale est la norme du vecteur ; l’avancée vers l’est est sa composante horizontale signée.'
  ],
  'math-a1-14':[
  'Deux observations proches donnent-elles toujours un système qui fixe deux inconnues ?',
@@ -150,7 +151,8 @@ registerA1Inquiry({math:{
  'Un commerçant a vendu des carnets et des stylos. Deux carnets et trois stylos coûtent 13 € ; six carnets et neuf stylos coûtent 39 €. Peut-on connaître chaque prix ? Quelle commande différente serait informative ?',
  'La deuxième relation est trois fois la première ; elle ne permet pas de trancher. Un carnet plus un stylo, par exemple, donne une relation non proportionnelle. Il faut relever son prix et vérifier la cohérence du résultat.',
  'Lors d’une élimination, une ligne entière peut-elle être multipliée par zéro sans risque pour l’équivalence ?',
- 'Non : cette opération n’est pas inversible et efface sa contrainte. Il faut un multiplicateur non nul.'
+ 'Non : cette opération n’est pas inversible et efface sa contrainte. Il faut un multiplicateur non nul.',
+ 'Les inconnues x et y sont réelles. Dans les deux cas, la première relation est x + 3y = 7. Dans A, la seconde est 2x + 6y = 14. Dans B, elle est 2x + 6y = 15. Toutes les valeurs sont exactes.'
  ],
  'math-a1-15':[
  'Deux transformations planes superposées donnent-elles toujours le même résultat dans les deux ordres ?',
@@ -160,7 +162,8 @@ registerA1Inquiry({math:{
  'Une transformation linéaire envoie les vecteurs de la base usuelle (1,0) et (0,1) sur (2,1) et (4,2). Un déplacement obtenu en sortie permet-il de retrouver son antécédent de manière unique ? Justifie sans faire confiance à l’écran.',
  'Les colonnes sont dépendantes ; le déterminant vaut 2×2−4×1=0. L’image se trouve sur une droite et l’entrée (−2,1) donne zéro comme l’entrée nulle. L’inversion n’est pas unique.',
  'Une transformation plane linéaire de déterminant −3 conserve-t-elle l’orientation ? Que devient l’aire d’un carré unité ?',
- 'Elle inverse l’orientation (signe négatif) et multiplie l’aire par 3 (valeur absolue).'
+ 'Elle inverse l’orientation (signe négatif) et multiplie l’aire par 3 (valeur absolue).',
+ 'Dans le plan, garde l’origine fixe. L’étirement double uniquement la coordonnée horizontale x. La rotation de +90° est dans le sens inverse des aiguilles d’une montre. Essaie les deux ordres sur le point (1 ; 0).'
  ],
  'math-a1-16':[
  'Trois flèches dans le plan permettent-elles nécessairement de donner des coordonnées uniques ?',
@@ -170,7 +173,8 @@ registerA1Inquiry({math:{
  'Un tableau de réglages est soumis à u+v+w=0 et v=w. Une commande doit envoyer n’importe quel réglage admissible avec le moins de nombres possible. Combien faut-il en transmettre et comment ?',
  'Fixer v=w=t et u=−2t. Les réglages sont t(−2,1,1) : une direction non nulle engendre tout, et un seul nombre suffit. Zéro seul ne permettrait pas de reproduire les réglages non nuls.',
  'La droite affine y=2x+3 est-elle un sous-espace vectoriel ? Quel test rapide tranche ?',
- 'Non, elle ne contient pas le vecteur nul (0,0), condition nécessaire indépendamment de la pente.'
+ 'Non, elle ne contient pas le vecteur nul (0,0), condition nécessaire indépendamment de la pente.',
+ 'Dans le plan réel ℝ², les trois flèches sont (1 ; 0), (0 ; 1) et (1 ; 1). On peut combiner les flèches avec n’importe quels coefficients réels. Cherche si l’on peut écrire de deux façons le vecteur (1 ; 1).'
  ],
  'math-a1-17':[
  'Un transformateur efface une coordonnée. Quelles différences d’entrées deviennent alors invisibles ?',
@@ -180,7 +184,8 @@ registerA1Inquiry({math:{
  'Deux prises de mesure donnent le total x+y de deux masses inconnues et leur différence signée x−y, dans cet ordre. Peut-on déduire séparément les deux masses si les mesures sont exactes ?',
  'Notons x la première masse, y la seconde, et prenons la différence dans l’ordre x−y. Les sorties sont (x+y,x−y). Si elles sont toutes deux nulles, additionner et soustraire donne x=y=0. Le noyau nul établit l’injectivité ; inversement x=(total+différence)/2 et y=(total−différence)/2. La différence peut être négative ; les lectures sont incompatibles avec des masses non négatives si le total est inférieur à la valeur absolue de la différence.',
  'Un réglage donne T(0)=(3,0). Peut-il être linéaire ?',
- 'Non, une application linéaire envoie zéro sur zéro. Un décalage indépendant des entrées donne éventuellement une transformation affine.'
+ 'Non, une application linéaire envoie zéro sur zéro. Un décalage indépendant des entrées donne éventuellement une transformation affine.',
+ 'On utilise exactement la règle T(x,y) = (x−y, x−y) avec x et y réels. Compare les entrées (4 ; 2) et (7 ; 5) et leur différence. On raisonne sur le modèle, sans erreur de mesure.'
  ],
  'math-a1-18':[
  'Un matériau idéal est doublé le long d’un axe et inversé le long de l’autre. Toutes ses directions sont-elles conservées ?',
@@ -190,7 +195,8 @@ registerA1Inquiry({math:{
  'Un modèle multiplie à chaque pas les écarts horizontaux par 0,7 et les écarts verticaux par −0,4. Une petite erreur quelconque a-t-elle tendance à grandir, et laquelle des composantes peut alterner de signe ?',
  'Après n pas, les écarts valent 0,7ⁿx₀ et (−0,4)ⁿy₀. Les deux modules tendent vers zéro ; le signe vertical alterne si y₀≠0. Cette stabilité décrit le modèle linéaire et des facteurs constants, pas tous les systèmes réels.',
  'Pourquoi une rotation à angle droit en dimension deux n’a-t-elle pas de vecteur propre réel non nul ?',
- 'Une telle rotation envoie toute flèche non nulle sur une flèche perpendiculaire, qui ne peut être un multiple réel de la première.'
+ 'Une telle rotation envoie toute flèche non nulle sur une flèche perpendiculaire, qui ne peut être un multiple réel de la première.',
+ 'Dans ℝ², la transformation A envoie (x ; y) sur (2x ; −y). Compare les trois vecteurs non nuls (1 ; 0), (0 ; 1) et (1 ; 1). On s’intéresse à la droite portée par chacun, pas seulement au sens de sa flèche.'
  ],
  'math-a1-19':[
  'Si des pas deviennent minuscules, suffit-il que leur longueur tende vers zéro pour limiter le trajet total ?',

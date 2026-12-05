@@ -10,7 +10,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  const ids=Object.keys(mathExcellenceCases);
- return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
+ return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
  }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
@@ -23,6 +23,28 @@ assert.ok(result.foundation.every(row=>row[8]?.length>110));
 assert.ok(result.functions.every(row=>row[8]?.length>110));
 assert.equal(createHash('sha256').update(JSON.stringify(result.functions.map(row=>row.slice(0,8)))).digest('hex'),
  'af4fb64ad092434c9c1e034b3012f4280e62262bcff52bf1e77dd5fc6ab8ad48','Les consignes et corrigés historiques du cycle II restent inchangés.');
+assert.ok(result.linear.every(row=>row[8]?.length>110));
+assert.equal(createHash('sha256').update(JSON.stringify(result.linear.map(row=>row.slice(0,8)))).digest('hex'),
+ 'dcd69947af4ee01d6b38a11ca896e7a271048f7a28b1b9f1da35bb6d264ef414','Les consignes et corrigés historiques du cycle III restent inchangés.');
+assert.deepEqual([[5,0],[3,4]].map(([x,y])=>Math.hypot(x,y)),[5,5]);
+assert.deepEqual([0,1,2,3].map(x=>(3-x)**2+1),[10,5,2,1]);
+for (const y of [-3,0,1,4]) {
+ const x=4-2*y;
+ assert.equal(x+2*y,4);
+ assert.equal(3*x+6*y,12);
+}
+assert.deepEqual([12,13].map(c=>c-3*4),[0,1]);
+const stretch=([x,y])=>[2*x,y],rotate=([x,y])=>[-y||0,x];
+assert.deepEqual(rotate(stretch([1,0])),[0,2]);
+assert.deepEqual(stretch(rotate([1,0])),[0,1]);
+const plane=(a,b)=>[a,b,0];
+for(const [a,b] of [[0,0],[1,0],[0,1],[-3,5]])assert.notDeepEqual(plane(a,b),[0,0,1]);
+const observe=([x,y])=>[x+2*y,0];
+assert.deepEqual(observe([3,5]),observe([3-2,5+1]));
+assert.notEqual((2*1)**2,2*1**2);
+const shear=([x,y])=>[x+y,y];
+let eigenExample=[0,1];
+for(let step=1;step<=5;step++){eigenExample=shear(eigenExample);assert.deepEqual(eigenExample,[step,1]);}
 const cost=n=>8-3*n;
 assert.deepEqual([1,2,3].map(n=>Math.max(0,cost(n))),[5,2,0]);
 assert.equal(Math.sqrt(6-2*3),0);

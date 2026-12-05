@@ -28,6 +28,13 @@ const {chromium,devices}=require('playwright');
    ['math-a1-10',/64 g.*75 %.*première et la deuxième heure/,/56 g à 30 min.*55,43 g/],
    ['math-a1-11',/rayon 1.*\(1 ; 0\).*trois quarts de tour.*2π radians/,/premier maximum pour t ≥ 0 est à 9 s/],
    ['math-a1-12',/2 \+ i.*\(2 ; 1\).*i² = −1/,/les rayons ont la même longueur √5.*2 × \(−1\) \+ 1 × 2 = 0/],
+   ['math-a1-13',/orthonormé en mètres.*u = \(5 ; 0\) et v = \(3 ; 4\)/,/distance au segment est donc √2 m/],
+   ['math-a1-14',/x \+ 3y = 7.*2x \+ 6y = 14.*2x \+ 6y = 15/,/elle dit 0 = 1 et élimine tous les candidats/],
+   ['math-a1-15',/uniquement la coordonnée horizontale.*90°.*\(1 ; 0\)/,/En appliquant R puis D, on obtient \(0,1\)/],
+   ['math-a1-16',/ℝ².*\(1 ; 0\), \(0 ; 1\) et \(1 ; 1\)/,/base du plan z = 0/],
+   ['math-a1-17',/T\(x,y\) = \(x−y, x−y\).*\(4 ; 2\) et \(7 ; 5\)/,/F\(2×1\) = 4 alors que 2F\(1\) = 2/],
+   ['math-a1-18',/\(2x ; −y\).*\(1 ; 0\), \(0 ; 1\) et \(1 ; 1\)/,/\(n,1\) après n pas/],
+
 
   ];
   async function checkOpeningCases(){
@@ -40,7 +47,7 @@ const {chromium,devices}=require('playwright');
    }
   }
   await checkOpeningCases();
-  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,12)}));
+  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,18)}));
   for (const [,data] of openingCases) assert.match(copy,data);
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);
