@@ -206,7 +206,8 @@ registerA1Inquiry({
  'Une inscription dans la langue d’un centre voisin est trouvée dans une ville fictive. Pour contester un cartel qui l’appelle « résidence du gouverneur étranger », quel dossier demanderais-tu ?',
  'Identifier le support, son usage et son lieu de dépôt ; chercher des titres, actes ou marques de contrôle contemporains. Une inscription peut suivre un visiteur, un don ou des conventions sans poste de gouverneur.',
  'Quelle est la différence entre le plus ancien vestige daté et une date de fondation ?',
- 'Le vestige atteste une trace connue à une période ; il dépend de la fouille et n’est pas nécessairement le premier événement fondateur.'
+ 'Le vestige atteste une trace connue à une période ; il dépend de la fouille et n’est pas nécessairement le premier événement fondateur.',
+ 'Cas fictif : une analyse situe la fabrication d’une amphore au Levant et les archéologues la retrouvent à Carthage. Aucun port intermédiaire n’est documenté pour cette amphore. Le dossier réel de Carthage décrit plusieurs phases du site et de ses ports ; il ne fournit pas la route de cet objet inventé.'
  ],
  'alexandre-royaumes-hellenistiques':[
  'Une monnaie montre un conquérant défunt. Qui a autorisé sa frappe : la personne du portrait ou quelqu’un d’autre ?',
@@ -216,7 +217,8 @@ registerA1Inquiry({
  'Un atelier fictif frappe un jeton à l’effigie de sa fondatrice, morte deux générations plus tôt. Une vitrine attribue le jeton à son époque. Comment vérifier ?',
  'Rechercher légende et marque d’atelier, comparer des exemplaires datés et le contexte du dépôt. Le motif commémoratif peut persister ; une émission contemporaine de la fondatrice doit être démontrée indépendamment du portrait.',
  'Pourquoi décrire ensemble l’avers et le revers, plutôt que conserver seulement une image recadrée du portrait ?',
- 'C’est leur combinaison et la légende qui permettent d’identifier un type et parfois une émission ; le portrait seul peut être partagé.'
+ 'C’est leur combinaison et la légende qui permettent d’identifier un type et parfois une émission ; le portrait seul peut être partagé.',
+ 'Sur les pièces étudiées par l’université de Canterbury, Alexandre apparaît avec une dépouille d’éléphant sur des monnaies attribuées à Ptolémée : certaines séries ont Zeus assis au revers, d’autres Athéna en mouvement. À titre de comparaison, une série attribuée à Lysimaque porte aussi le portrait d’Alexandre, cette fois sans dépouille d’éléphant, avec Athéna assise au revers.'
  ],
  'koush-meroe':[
  'Deux traces d’autorité retrouvées au même centre renseignent-elles forcément la même personne et le même moment ?',
@@ -226,7 +228,8 @@ registerA1Inquiry({
  'Dans un centre fictif, une porte et un piédestal distant portent le même nom. Le premier est remployé, le second sur un ancien sol. Comment vérifier leur relation ?',
  'Distinguer emplacement actuel et origine, dater les phases, contrôler homonymes et titres et rechercher des raccords. Si le texte de la porte est remployé, sa présence ne date pas la construction qui le reçoit.',
  'Une inscription incorporée à un bâti date-t-elle forcément ce bâti de l’année gravée ?',
- 'Non : elle peut être déplacée ou remployée ; il faut identifier le rapport entre gravure, support et phase de construction.'
+ 'Non : elle peut être déplacée ou remployée ; il faut identifier le rapport entre gravure, support et phase de construction.',
+ 'Pièce A : le bronze à l’effigie d’Auguste est retrouvé sous un accès de temple à Méroé. Pièce B : la stèle de Hamadab porte une inscription méroïtique dans laquelle le British Museum identifie notamment les noms d’Amanirenas et d’Akinidad. Ni le nom visible sur une pièce ni la proximité de deux découvertes ne permettent à eux seuls d’établir une date commune ou un même commanditaire.'
  ],
  'aksoum-monnaie':[
  'Une monnaie précieuse montre-t-elle à quel endroit elle a été dépensée ?',
@@ -236,7 +239,8 @@ registerA1Inquiry({
  'Dans un port fictif, quatre petites monnaies d’un royaume lointain sont trouvées dans un seul coffre. Quel indice ferait pencher vers un usage courant plutôt qu’un dépôt d’un voyageur ?',
  'Rechercher les mêmes types dans plusieurs contextes d’achat ou de perte datés et enregistrer les dénominateurs. Un coffre groupé peut représenter un seul déplacement ; une dispersion répétée appuierait une circulation locale.',
  'Un symbole monétaire peut-il dater la conviction personnelle de tous les utilisateurs ?',
- 'Non : il documente une image choisie pour une émission ; la réception et les croyances demandent d’autres sources.'
+ 'Non : il documente une image choisie pour une émission ; la réception et les croyances demandent d’autres sources.',
+ 'Dans le dossier d’Aaron Michael Butts, plusieurs types de monnaies d’Ezana n’ont pas le même symbole : un type porte une croix, d’autres un disque et un croissant. Le dossier décrit les émissions et leurs images ; il ne donne pas une suite d’achats datés pour un exemplaire ni les croyances de tous ses utilisateurs.'
  ],
  'nok-contextes':[
  'Deux têtes en terre cuite se ressemblent ; l’une provient d’une fouille, l’autre n’a pas de provenance connue. Sont-elles datées avec la même assurance ?',
@@ -246,7 +250,8 @@ registerA1Inquiry({
  'Deux figurines fictives ressemblantes sont attribuées à un siècle précis ; l’une repose sur un ancien niveau, l’autre dans un remplissage récent. À quelles observations donnerais-tu le plus de poids ?',
  'Examiner la relation sûre à une couche et les associations répétées datées ; évaluer l’ancienneté possible des objets remployés dans le remplissage. Ni le motif seul ni la date du remplissage ne fixent leur fabrication.',
  'Qu’est-ce qu’une pièce perd scientifiquement lorsqu’elle est séparée de son contexte de fouille ?',
- 'Les relations de dépôt, assemblages associés et indices de date et d’usage qui permettent de tester son histoire au-delà du style.'
+ 'Les relations de dépôt, assemblages associés et indices de date et d’usage qui permettent de tester son histoire au-delà du style.',
+ 'Pour les recherches sur Nok, au Nigeria central, les fouilleurs comparent la forme des poteries, la couche de découverte et des datations sur des matériaux associés. Dans cette enquête fictive, la première tête en terre cuite a un relevé de fouille qui la situe dans une couche documentée ; la seconde, ressemblante, n’a pas de provenance connue. Aucun âge direct des têtes n’est fourni.'
  ],
  'mesoamerique-tikal':[
  'Deux villes se trouvent reliées dans une exposition par des objets et une date. À quelles conditions cela montrerait-il une décision politique de l’une sur l’autre ?',
@@ -256,7 +261,8 @@ registerA1Inquiry({
  'Une chronique fictive attribue un changement de responsables à la visite d’un étranger ; des objets de sa région existaient bien avant. Quelle preuve rechercher pour départager échanges anciens et décision récente ?',
  'Attester une décision contemporaine (acte, succession documentée ou changement durable identifié) et relier ses acteurs à la visite, puis distinguer cette opération de la circulation matérielle antérieure. Les deux phénomènes peuvent coexister.',
  'Pourquoi une date inscrite ne date-t-elle pas forcément la construction du monument qui la porte ?',
- 'L’inscription peut commémorer un événement antérieur ; dater séparément l’événement mentionné, l’écriture et sa mise en contexte.'
+ 'L’inscription peut commémorer un événement antérieur ; dater séparément l’événement mentionné, l’écriture et sa mise en contexte.',
+ 'À Tikal, la date de 445 est celle de la dédicace de la stèle 31 ; le texte rappelle notamment un épisode de 378, l’arrivée de Siyaj K’ahk’ selon la lecture discutée par David Stuart. À Teotihuacan, les fouilles de Teopancazco renseignent l’organisation et les échanges d’un quartier. Il ne s’agit ni du même lieu ni d’une seconde archive directe de cet épisode à Tikal.'
  ],
  'andes-moche-nasca':[
  'Un sanctuaire est découvert près d’un canal. Cela suffit-il pour attribuer la distribution de l’eau à ses responsables ?',
@@ -475,6 +481,12 @@ registerA1CharterInstaller(()=>{
 /* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
 const historyProofReadings={
  histoire:{
+ 'pheniciens-carthage':['Deux extrémités connues, deux itinéraires possibles','Dans le dossier fictif, écris Levant pour le lieu de fabrication et Carthage pour le lieu de découverte. Un transport direct et un passage par un autre port expliquent tous deux ces deux traces. Dans le dossier réel, la stèle votive AO 23981 du Louvre documente un geste religieux en punique, pas un trajet d’amphore. Pour départager les routes, cherche des assemblages du même type dans des étapes de date compatible ou un document de chargement relié au voyage. Une escale plausible n’est pas encore une escale attestée.'],
+ 'alexandre-royaumes-hellenistiques':['Un même portrait peut servir à deux émetteurs','Sur une monnaie, l’avers est la face principale, souvent celle du portrait ; le revers est l’autre face. Dans ce dossier, le profil d’Alexandre ne suffit pas : Ptolémée et Lysimaque l’emploient dans des types différents. Une tête coiffée d’une dépouille d’éléphant avec Athéna en mouvement ne se classe pas comme une tête cornue sans cette dépouille et Athéna assise. Lis aussi la légende et vérifie l’ensemble dans un catalogue : un symbole isolé ne constitue pas un identifiant unique.'],
+ 'koush-meroe':['Le dépôt du portrait et la lecture de la stèle','La tête de bronze découverte à Méroé indique où elle a été déposée, pas le chemin de son déplacement. Les noms identifiés sur la stèle de Hamadab appartiennent à une autre pièce. Pour relier les deux, il faudrait des contextes compatibles et un indice explicite que la même autorité a présidé à ces actes. Même un moulage moderne de la tête ne donnerait pas un second témoignage du dépôt : il documente le même objet original sous une autre forme.'],
+ 'aksoum-monnaie':['Compter les dépôts, pas seulement les pièces','Imagine deux fouilles fictives : quatre monnaies du même type dans un seul coffre, puis quatre autres du même type dans quatre niveaux d’usage distincts et datés d’un quartier. Dans les deux cas, on compte quatre pièces. Dans le premier, on n’observe qu’un contexte ; dans le second, quatre. Plusieurs pertes indépendantes appuieraient une circulation plus régulière, à condition d’avoir identifié la formation des niveaux et des unités de comparaison. Un coffre peut correspondre à un unique déplacement ; un type à croix n’indique pas davantage comment les personnes ont reçu son symbole.'],
+ 'nok-contextes':['Datation d’un échantillon et histoire de la figurine','Cas fictif : un charbon est trouvé près d’une figurine dans le remplissage d’un trou. La mesure renseigne l’âge du matériau carbonisé, pas directement le modelage de la terre cuite. Si le remplissage mélangeait des déchets anciens et récents, la proximité seule ne les rendrait pas contemporains. La ressemblance avec une autre figurine donne une piste de classement. Pour resserrer l’estimation, compare des associations répétées dans des couches intactes, en vérifiant à chaque fois le lien entre l’échantillon et l’objet.'],
+ 'mesoamerique-tikal':['Deux dates et deux échelles de preuve','Trace deux marques sur une frise : 378 pour l’épisode rappelé, puis 445 pour la dédicace de la stèle 31. L’écart est de 67 ans. Un récit inscrit plus tard peut donner un repère pour l’événement, mais il garde aussi le point de vue du moment où on l’a gravé. Les fouilles de Teopancazco apportent d’autres indices sur des échanges à Teotihuacan ; elles ne nomment pas les responsables d’une décision à Tikal. Pour vérifier ce dernier lien, il faudrait des traces indépendantes contemporaines des actes supposés.'],
  'perse-achemenide':['Un partage égal n’est pas écrit dans un simple total','Imagine un second compte, fictif, qui donne 6 QA pour quatre personnes sans préciser les parts. Les distributions (1, 1, 2, 2) et (1,5 ; 1,5 ; 1,5 ; 1,5) ont le même total et la même moyenne. Dans la vraie tablette PF 1321, le scribe précise la part par personne : ce détail, et non la division, établit l’égalité inscrite. De même, « à destination de Sardes » consigne une destination. Pour attester l’arrivée des mêmes personnes, il faudrait relier un document d’arrivée à ce convoi, pas simplement trouver une autre mention de Sardes.'],
  'inde-vedique':['Trois horloges qui ne datent pas la même chose','Dans un cas fictif, un poème emploie une formule ancienne, une copie mentionne son année de rédaction et une poterie provient d’une couche datée. L’année de la copie date ce témoin, pas l’invention du poème. La formule peut avoir été conservée ou imitée ; on la compare à d’autres textes pour discuter son ancienneté. La couche situe le dépôt des objets associés, non la langue des habitants à elle seule. Pour relier poème et poterie, il faudrait une preuve indépendante, comme une inscription lisible trouvée en place qui reprenne la formule ; même alors, elle attesterait un usage local, pas la première récitation.'],
  'maurya-ashoka':['Identifier le texte avant de comparer les langues','Les deux fragments grecs des édits XII–XIII à Kandahar et la pièce bilingue de Shar-i-Kuna ne sont pas un seul objet coupé en morceaux. Compare le support, le lieu précis et les passages reconnaissables : c’est ce travail qui empêche d’attribuer l’araméen de la pièce bilingue à l’édit XIII. Les langues montrent que le producteur du texte a adapté son expression. Pour savoir si quelqu’un l’a entendu puis appliqué, on chercherait une reprise datée du message ou une trace locale de son application.'],
