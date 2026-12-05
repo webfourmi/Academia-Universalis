@@ -131,7 +131,34 @@ const {chromium,devices}=require('playwright');
     assert.match(await p.locator('#view').textContent(),analysis,id);
    }
   }
+  const literatureFoundations=[
+   ['intro-litterature',/silence de deux secondes.*répète la phrase.*une fois pour chaque relevé/,/Cendrillon de Charles Perrault.*Le public ne reçoit pas nécessairement/i],
+   ['genres-litteraires',/« Deux hivers passent. \/ Le fleuve garde nos noms. ».*n’est pas prononcée/,/Phèdre de Jean Racine.*l’aveu présent à Œnone/],
+   ['odyssee',/Mon nom est Aucun.*n’entendent pas cette annonce.*Un inconnu m’enferme/,/nom d’abord caché → nom retrouvé → destinataire de la demande désormais identifié/],
+   ['fable',/ne pouvait pas accéder à la liste à distance.*aucun nouvel indice/,/pouvoir de conclure et incapacité de prouver/],
+   ['japon-heian',/imitations originales.*Les objets sont les mêmes.*avant la tasse/i,/Kiritsubo.*la relie à l’hostilité de son entourage/],
+   ['commentaire-litteraire',/La pluie les effaça avant l’aube.*Il les effaça lui-même.*l’identité de « il »/,/rien n’impose un éclair météorologique/i],
+   ['achebe',/une réserve commune.*quand il sera ravitaillé.*Le contenu de cette ligne n’est pas donné/,/c’est un personnage qui imagine un autre récit/]
+  ];
+  const formerLiteraryFoundations=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literatureFoundations.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(formerLiteraryFoundations)).digest('hex'),
+    'a5f759f7913bcc92df5615ce1e7b72908dfb856d85499415c63b48024468a47e');
+  async function checkLiteratureFoundations(){
+   for(const [id,data,analysis] of literatureFoundations){
+    await p.evaluate(id=>spaceLesson('litterature',id),id);
+    const opening=p.locator('#a1-inquiry-opening');
+    assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
+    assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),0,id);
+    assert.match(await p.locator('#view').textContent(),analysis,id);
+   }
+  }
   await checkPhilosophyOpenings();
+  await checkLiteratureFoundations();
+  const literatureCopy=await p.evaluate(ids=>{
+   const course=glossaryCourses().find(c=>c.key==='litterature');
+   return offlineCourseDocument({...course,lessons:course.lessons.filter(l=>ids.includes(l.id))});
+  },literatureFoundations.map(([id])=>id));
+  for(const [id,data,analysis] of literatureFoundations){assert.match(literatureCopy,data,id);assert.match(literatureCopy,analysis,id);}
   const copy=await p.evaluate(ids=>{
    const course=glossaryCourses().find(c=>c.key==='philosophie');
    return offlineCourseDocument({...course,lessons:course.lessons.filter(l=>ids.includes(l.id))});
@@ -148,11 +175,12 @@ const {chromium,devices}=require('playwright');
   await c.setOffline(true);
   await p.reload();
   await checkPhilosophyOpenings();
+  await checkLiteratureFoundations();
   await p.evaluate(()=>spaceLesson('litterature','nuits-recit-cadre'));
   await p.evaluate(()=>jumpToStudySection('a1-inquiry-transfer'));
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et sept dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
