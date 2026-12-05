@@ -60,6 +60,7 @@ function run(script, env, flags = []) {
 
 (async () => {
   if (!await run('scripts/compile-maths-pilot.cjs', process.env, ['--check']) ||
+      !await run('scripts/compile-literature-pilot.cjs', process.env, ['--check']) ||
       !await run('scripts/generate-release.cjs', process.env, ['--check']) ||
       !await run('scripts/update-csp-hashes.cjs', process.env, ['--check'])) {
     process.exitCode = 1;

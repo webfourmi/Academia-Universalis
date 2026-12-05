@@ -2,7 +2,7 @@
   "name": "academia-universalis",
   "private": true,
   "scripts": {
-    "content:generate": "node scripts/compile-maths-pilot.cjs",
+    "content:generate": "node scripts/compile-maths-pilot.cjs && node scripts/compile-literature-pilot.cjs",
     "release:generate": "node scripts/generate-release.cjs",
     "release:check": "node scripts/generate-release.cjs --check",
     "test": "node tests/run-all.cjs",

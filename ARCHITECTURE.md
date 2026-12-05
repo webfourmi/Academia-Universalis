@@ -81,3 +81,21 @@ identifiant, sans alias. La migration relie les dates et réponses enregistrées
 dans le stockage. Si deux historiques existent déjà, la clé actuelle reste
 prioritaire et l’ancienne est conservée sans fusion des scores. Les cartes des
 autres leçons et les anciens quiz ne sont pas modifiés dans ce pilote.
+
+## Contre-épreuve littéraire (A1)
+
+`content/litterature-a1/langage-poetique.json` est la source éditoriale de
+« Comprendre le langage poétique ». À la différence du gabarit maths, il
+distingue microtexte original, citation (auteur, œuvre, édition, repère,
+vers séparés) et activité de lecture. Il conserve le tableau d’analyse,
+les références, l’exercice, le séminaire et son corrigé replié. La proximité
+des deux gabarits justifie des conventions communes (identifiant, statut,
+sources) sans imposer la même liste de champs aux deux disciplines.
+
+La même commande `npm run content:generate` compile le bloc dédié dans
+`litterature-cycle3.js`. L’objet compilé est identique à la version précédente
+du cours. Les identifiants de leçon, d’annotation et d’évaluation n’ont pas
+été modifiés. Les sources externes restent facultatives pour suivre le dossier
+hors connexion. Le validateur contrôle les champs et la cohérence interne
+des références, pas la qualité de l’interprétation ni l’état des liens
+externes.
