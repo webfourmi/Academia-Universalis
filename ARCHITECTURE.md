@@ -59,3 +59,25 @@ Les tests en navigateur contrôlent notamment le mobile simulé, l’installatio
 et la migration depuis les anciennes versions. Ils ne remplacent pas un
 essai sur téléphone physique. Garder les clés des leçons, des annotations,
 de la progression et les caches de packs stables lors de toute réorganisation.
+
+## Pilote éditorial des Fondements (mathématiques A1)
+
+Les trois leçons `fondements-1` à `fondements-3` ont leur source JSON dans
+`content/maths-a1/`. Le pilote couvre le contenu principal, l’exercice, le
+transfert et les rappels. Les outils interactifs, quiz de cours, guides et
+autres compléments restent dans leurs fichiers actuels. Le statut
+`redigee` ne vaut ni validation pédagogique ni expertise indépendante.
+
+Après édition, lancer `npm run content:generate` et versionner le bloc généré
+dans `mathematiques-cycle1.js`. Le lanceur de tests vérifie le schéma du pilote,
+les références au catalogue de sources et la synchronisation du bloc. Le
+navigateur lit toujours le format historique précaché, sans nouvelle requête.
+
+Les six questions du pilote ont un identifiant explicite. Pour une
+reformulation qui n’évalue rien de nouveau, garder l’identifiant et conserver
+ses alias historiques. Pour une nouvelle compétence, créer un autre
+identifiant, sans alias. La migration relie les dates et réponses enregistrées
+à la nouvelle clé au chargement et à l’import. Un chargement seul n’écrit pas
+dans le stockage. Si deux historiques existent déjà, la clé actuelle reste
+prioritaire et l’ancienne est conservée sans fusion des scores. Les cartes des
+autres leçons et les anciens quiz ne sont pas modifiés dans ce pilote.

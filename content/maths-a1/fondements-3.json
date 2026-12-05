@@ -1,0 +1,67 @@
+{
+  "id": "fondements-3",
+  "title": "Ensembles, relations et applications",
+  "year": 1,
+  "status": "redigee",
+  "estimatedMinutes": 30,
+  "sources": [
+    "ensembles"
+  ],
+  "prerequisites": [
+    "Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée."
+  ],
+  "objectives": [
+    "Calculer une union et une intersection, puis déterminer si une relation est une application."
+  ],
+  "sections": [
+    {
+      "title": "Composition et inverse",
+      "text": "Pour f:A→B et g:B→C, (g∘f)(x)=g(f(x)). Si f est bijective, son inverse associe à chaque y son unique antécédent. Une mesure saturée peut associer plusieurs distances à la même indication : elle ne permet alors pas une inversion unique."
+    },
+    {
+      "title": "Appartenance et inclusion",
+      "text": "La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}."
+    },
+    {
+      "title": "Des couples aux applications",
+      "text": "Une relation entre A et B est un sous-ensemble de A × B, l’ensemble des couples (a, b). Elle représente une application A → B si chaque a de A possède exactement une image dans B. Sur A = {0, 1}, les couples (0, 2) et (1, 2) définissent une application vers {2, 3}. L’image vaut {2}, alors que l’ensemble d’arrivée vaut {2, 3}. Avec les mêmes flèches mais une arrivée réduite à {2}, la fonction devient surjective : chaque casier annoncé est atteint. Elle n’est toujours pas injective, car les deux entrées donnent encore 2. Réduire l’arrivée répare un élément manquant, pas une collision."
+    },
+    {
+      "title": "Comparer les images",
+      "text": "Une application est injective si des éléments distincts ont des images distinctes. Elle est surjective si chaque élément d’arrivée est atteint, et bijective si les deux conditions sont réunies. Une relation peut aussi servir à regrouper des éléments. Sur ℤ, avoir la même parité forme deux classes, celle des pairs et celle des impairs. Dans Exo7, compare les diagrammes des applications injectives et surjectives."
+    }
+  ],
+  "exercise": {
+    "prompt": "Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?",
+    "solution": "A ∩ B = {2, 3} et A ∪ B = {1, 2, 3, 4}. Chaque élément de A a une image unique dans B. L’application n’est pas injective puisque 1 et 2 ont la même image. Elle n’est pas surjective puisque 3 dans B n’a pas d’antécédent.",
+    "criterion": "J’ai contrôlé chaque élément de départ, puis identifié une collision et un élément d’arrivée non atteint."
+  },
+  "transfer": {
+    "prompt": "Soit l’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2 et 3↦4. Change l’image d’un seul élément pour la rendre bijective.",
+    "solution": "Remplace (2, 2) par (2, 3). Les trois images sont alors distinctes et couvrent B."
+  },
+  "recall": {
+    "id": "relation-application",
+    "prompt": "À quelles conditions une relation définit-elle une application ?",
+    "answer": "Chaque élément de départ a une image, et cette image est unique.",
+    "legacyPrompts": [
+      "Quelles conditions distinguent une relation et une application ?"
+    ]
+  },
+  "revisions": [
+    {
+      "kind": "recall",
+      "prompt": "L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?",
+      "answer": "1. Chaque élément de départ possède exactement une image : c’est une application.\n2. Les éléments 1 et 2 ont la même image 2 : elle n’est pas injective.\n3. L’élément 3 de l’arrivée n’a aucun antécédent : elle n’est pas surjective.\n4. Elle n’est donc pas bijective. Remplacer 2↦2 par 2↦3 rend les trois images distinctes et couvre l’arrivée.",
+      "notionIds": [
+        "Injectivité et surjectivité"
+      ],
+      "difficulty": "application",
+      "remediation": "Comparer les images",
+      "id": "bijection-table",
+      "legacyPrompts": [
+        "L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?"
+      ]
+    }
+  ]
+}

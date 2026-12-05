@@ -1,0 +1,67 @@
+{
+  "id": "fondements-1",
+  "title": "Qu’est-ce que les mathématiques ?",
+  "year": 1,
+  "status": "redigee",
+  "estimatedMinutes": 30,
+  "sources": [
+    "logique"
+  ],
+  "prerequisites": [
+    "Rappel facultatif : Savoir reconnaître un nombre entier pair."
+  ],
+  "objectives": [
+    "Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve."
+  ],
+  "sections": [
+    {
+      "title": "Modèle et preuve",
+      "text": "Une preuve établit une conséquence des hypothèses ; elle ne démontre pas que ces hypothèses décrivent le monde. Par exemple, une trajectoire calculée sans glissement doit encore être comparée à des mesures."
+    },
+    {
+      "title": "Définir et poser les règles",
+      "text": "Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes."
+    },
+    {
+      "title": "Observer puis démontrer",
+      "text": "Une conjecture est un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration. Les exemples 2 + 4 et 6 + 8 suggèrent que deux entiers pairs ont une somme paire. Pour le prouver, prends deux entiers pairs quelconques a = 2k et b = 2m. Alors a + b = 2(k + m), et k + m est entier."
+    },
+    {
+      "title": "Contrôler la portée",
+      "text": "La même démonstration couvre les nombres pairs négatifs. Elle ne suffit pas pour établir un résultat sur des nombres impairs. Une preuve doit préciser les objets auxquels s’appliquent ses hypothèses. Dans la lecture Exo7, repère comment le choix des mots « tout » et « il existe » change la portée d’une phrase."
+    }
+  ],
+  "exercise": {
+    "prompt": "Démontre que la somme de deux entiers impairs est paire. Explique pourquoi les exemples 3 + 5 et 7 + 9 ne suffisent pas.",
+    "solution": "Deux entiers impairs quelconques s’écrivent 2k + 1 et 2m + 1 avec k et m entiers. Leur somme vaut 2(k + m + 1). Comme k + m + 1 est entier, la somme est paire. Les deux exemples n’examinent que deux couples parmi tous les couples possibles.",
+    "criterion": "J’ai pris deux entiers impairs quelconques et ramené la conclusion à la définition de la parité."
+  },
+  "transfer": {
+    "prompt": "La somme d’un entier pair et d’un entier impair peut-elle être paire ? Justifie.",
+    "solution": "Avec 2k et 2m + 1, la somme est 2(k + m) + 1, donc toujours impaire."
+  },
+  "recall": {
+    "id": "conjecture-theoreme",
+    "prompt": "Comment passe-t-on d’une conjecture à un théorème ?",
+    "answer": "Une démonstration qui déduit l’énoncé des hypothèses et des résultats admis ou prouvés.",
+    "legacyPrompts": [
+      "Quel travail transforme une conjecture en théorème ?"
+    ]
+  },
+  "revisions": [
+    {
+      "kind": "recall",
+      "prompt": "Démontrez que la somme de deux entiers impairs est paire.",
+      "answer": "1. Prendre deux entiers impairs quelconques a = 2k + 1 et b = 2m + 1, avec k et m entiers.\n2. Additionner : a + b = 2k + 1 + 2m + 1 = 2k + 2m + 2.\n3. Factoriser : a + b = 2(k + m + 1).\n4. k + m + 1 est entier, donc la somme est paire par définition. Des exemples numériques seuls ne prouvent pas le résultat pour tous les entiers.",
+      "notionIds": [
+        "Démonstration et parité"
+      ],
+      "difficulty": "application",
+      "remediation": "Relire Observer puis démontrer ; Exo7, Logique et raisonnements.",
+      "id": "somme-deux-impairs",
+      "legacyPrompts": [
+        "Démontrez que la somme de deux entiers impairs est paire."
+      ]
+    }
+  ]
+}
