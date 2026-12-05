@@ -1,5 +1,9 @@
 # Academia Universalis
 
+<!-- BEGIN GENERATED VERSION -->
+**Version du dépôt : V0.64.3.**
+<!-- END GENERATED VERSION -->
+
 *Sapere aude : ose savoir.*
 
 Université personnelle indépendante et cosmopolite, sans diplôme officiel. Le campus est une application web installable (PWA) en français, sans API payante. Le programme s’étend sur quatre années ; le cursus reste en construction.
@@ -64,3 +68,5 @@ Les suites et leur configuration de référence sont détaillées dans [Academia
 - Lors d’une publication, synchroniser la version affichée, le nom du cache et le journal des nouveautés. Le tableau de suivi ci-dessus ne recense que les jalons durables.
 - Vérifier les sources, les licences et les références. Documenter les anomalies restantes et ne déclarer réussis que les tests exécutés.
 - Ne pas introduire d’abonnement ni d’API payante.
+
+Voir [ARCHITECTURE.md](ARCHITECTURE.md) pour le chargement, le hors-ligne, les versions et les tests.
