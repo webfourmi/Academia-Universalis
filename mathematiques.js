@@ -88,7 +88,8 @@ function showMath(space = 'accueil') {
   const lesson=mathFoundationLessons.find(item=>item.id===space);
   const foundations=lesson || space==='diagnostic';
   const names=Object.entries({'cycle-1':'Cycle I · Fondements',...mathSpaces});
-  const title=lesson?.title || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
+  const isMouvement=space==='vecteurs-trigonometrie-vitesse';
+  const title=(isMouvement?e(mathMouvementDossier.title):lesson?.title) || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
   v.innerHTML = `<button type="button" data-campus-click="${space === 'accueil' ? 'go|1' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? 'showMath|cycle-1' : 'showMath'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
     <h2 tabindex="-1">${curriculumBadge("math",lesson?.id)}${title}</h2>
     <p data-math-progress role="status">${mathProgress()}</p>
@@ -96,7 +97,8 @@ function showMath(space = 'accueil') {
     <section data-math-content></section>`;
   v.querySelectorAll('[data-math-space]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathSpace));
   const content = v.querySelector('[data-math-content]');
-  if (lesson) showMathFoundationLesson(content,lesson);
+  if(isMouvement)showMathMouvement(content);
+  else if (lesson) showMathFoundationLesson(content,lesson);
   else if (space === 'cycle-1') showMathFoundationIndex(content);
   else if (space === 'diagnostic') showMathDiagnostic(content);
   else if (space === 'laboratoire') showMathLab(content);
@@ -111,6 +113,17 @@ function showMath(space = 'accueil') {
     link.innerHTML=curriculumBadge('mathematiques-appliquees')+'Modèles pour l’ingénieur';
     link.onclick=()=>showCourse(appliedMathCourse);
     content.append(link);
+  }
+  if(space==='accueil'||['math-a1-11','math-a1-13','math-a1-21'].includes(space)){
+    const card=document.createElement('p');
+    const link=document.createElement('button');
+    link.type='button';
+    link.className='title-action';
+    link.textContent='Dossier : '+mathMouvementDossier.title;
+    link.onclick=()=>showMath('vecteurs-trigonometrie-vitesse');
+    card.append(link);
+    if(space==='accueil')content.prepend(card);
+    else content.querySelector('[data-learning-section=cours] .lesson-group-body').prepend(card);
   }
   v.querySelector('h2').focus();
 }

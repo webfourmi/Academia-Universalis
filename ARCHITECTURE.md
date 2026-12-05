@@ -119,3 +119,21 @@ les six leçons compilées et leurs références à la V0.64.6 ; un test de mise
 
 Chaque lot se vérifie sur trois plans : contenu inchangé, anciennes données
 récupérées, parcours terminé hors ligne. Publier sur demande après CI.
+
+## Dossier Vecteurs et mouvement
+
+Le dossier transversal expérimente le schéma fourni dans
+`schema/lesson.schema.json`, sans migrer les deux formats existants.
+Sa source est `lecons/math/vecteurs-trigonometrie-vitesse.lesson.json`.
+Le compilateur vérifie les identifiants, citations, réponses, barème,
+dimensions des tableaux et empreinte de révision. Pour une modification
+éditoriale, ajouter une révision dans la source, puis lancer
+`node scripts/compile-vector-dossier.cjs --record-hash` et
+`npm run content:generate`.
+
+Le dossier est accessible depuis l’accueil des maths et les cours de
+trigonométrie, de vecteurs et de dérivation. Il dispose de ses propres
+clés pour les réponses, notes, quiz et rappels : aucun cours ni résultat
+précédent n’est réassigné. Les deux scripts du dossier sont précachés.
+Ce lot n’installe pas le script de migration de l’archive et ne remplace
+pas le cours d’histoire.

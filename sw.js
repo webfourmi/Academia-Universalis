@@ -1,5 +1,5 @@
 // BEGIN GENERATED CACHE VERSION
-const C = 'academia-v0.64.7';
+const C = 'academia-v0.64.8';
 // END GENERATED CACHE VERSION
 // All scripts, stylesheets, the entry page and the manifest/icons must be
 // available together: otherwise the active worker would serve a broken campus.
@@ -34,37 +34,38 @@ const ASSETS=[
   './informatique-annee1.js', './informatique-suite-a1.js', './learning-mastery.js',
   './learning-paths.js', './lesson-path.css', './lesson-quizzes.js',
   './litterature-annee1-suite.js', './litterature-cycle2.js', './litterature-cycle3.js',
-  './logique-cycle2.js', './manifest.json', './mathematiques-cycle1.js',
-  './mathematiques.js', './methode-data.js', './navigation.js',
-  './notes.js', './parcours-suite.js', './physique-annee1.js',
-  './physique-cours-expliques.js', './physique-enquetes-complements.js', './physique-enquetes-cycle1.js',
-  './physique-enquetes-cycle2.js', './physique-enquetes-cycle3.js', './physique-enquetes-cycle4.js',
-  './physique-enquetes-cycle5.js', './physique-enquetes-cycle6.js', './physique-enquetes.js',
-  './physique-pratique.js', './planning-guidance.js', './portfolio.js',
-  './progression.js', './pwa.js', './question-bank.js',
-  './reperes-histoire.js', './revision-sessions.js', './sciences-data.js',
-  './scientific-input.js', './syntheses.js', './university-glossary.js',
-  './vendor/katex/katex.min.css', './vendor/katex/katex.min.js', './academia-logo.png',
-  './docs/Academia_Universalis_Litterature_Annee1.pdf', './docs/Academia_Universalis_Physique_Annee1.pdf', './docs/Academia_Universalis_charte.pdf',
-  './docs/au-01-architecture.md', './docs/au-01-cahier-des-charges.md', './docs/au-01-chassis.FCMacro',
-  './docs/au-01-chassis.md', './docs/au-01-composants.md', './docs/au-01-dossier-directeur.md',
-  './docs/au-01-electrique.md', './docs/au-01-essais.md', './docs/au-01-fabrication.md',
-  './docs/au-01-interfaces-diagnostic.kicad_sch', './docs/au-01-puissance.kicad_sch', './docs/au-01-puissance.md',
-  './docs/au-01-supports.FCMacro', './docs/au-01-supports.md', './docs/au01/Controller.h',
-  './docs/au01/README.md', './docs/au01/RangeSampler.h', './docs/au01/Vl53l0xShot.h',
-  './docs/au01/au01.ino', './docs/au01/test_controller.cpp', './docs/au01/test_ranging.cpp',
-  './docs/chronologie.html', './docs/controle-editorial.html', './docs/programme-informatique-annee1.html',
-  './docs/programmes-premiere-annee.html', './docs/suivi-charte.html', './models/au01-coupon.FCMacro',
-  './vendor/katex/fonts/KaTeX_AMS-Regular.woff2', './vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2', './vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2',
-  './vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2', './vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2', './vendor/katex/fonts/KaTeX_Main-Bold.woff2',
-  './vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2', './vendor/katex/fonts/KaTeX_Main-Italic.woff2', './vendor/katex/fonts/KaTeX_Main-Regular.woff2',
-  './vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2', './vendor/katex/fonts/KaTeX_Math-Italic.woff2', './vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2',
-  './vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2', './vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2', './vendor/katex/fonts/KaTeX_Script-Regular.woff2',
-  './vendor/katex/fonts/KaTeX_Size1-Regular.woff2', './vendor/katex/fonts/KaTeX_Size2-Regular.woff2', './vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
-  './vendor/katex/fonts/KaTeX_Size4-Regular.woff2', './vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
+  './logique-cycle2.js', './manifest.json', './math-mouvement-data.js',
+  './math-mouvement.js', './mathematiques-cycle1.js', './mathematiques.js',
+  './methode-data.js', './navigation.js', './notes.js',
+  './parcours-suite.js', './physique-annee1.js', './physique-cours-expliques.js',
+  './physique-enquetes-complements.js', './physique-enquetes-cycle1.js', './physique-enquetes-cycle2.js',
+  './physique-enquetes-cycle3.js', './physique-enquetes-cycle4.js', './physique-enquetes-cycle5.js',
+  './physique-enquetes-cycle6.js', './physique-enquetes.js', './physique-pratique.js',
+  './planning-guidance.js', './portfolio.js', './progression.js',
+  './pwa.js', './question-bank.js', './reperes-histoire.js',
+  './revision-sessions.js', './sciences-data.js', './scientific-input.js',
+  './syntheses.js', './university-glossary.js', './vendor/katex/katex.min.css',
+  './vendor/katex/katex.min.js', './academia-logo.png', './docs/Academia_Universalis_Litterature_Annee1.pdf',
+  './docs/Academia_Universalis_Physique_Annee1.pdf', './docs/Academia_Universalis_charte.pdf', './docs/au-01-architecture.md',
+  './docs/au-01-cahier-des-charges.md', './docs/au-01-chassis.FCMacro', './docs/au-01-chassis.md',
+  './docs/au-01-composants.md', './docs/au-01-dossier-directeur.md', './docs/au-01-electrique.md',
+  './docs/au-01-essais.md', './docs/au-01-fabrication.md', './docs/au-01-interfaces-diagnostic.kicad_sch',
+  './docs/au-01-puissance.kicad_sch', './docs/au-01-puissance.md', './docs/au-01-supports.FCMacro',
+  './docs/au-01-supports.md', './docs/au01/Controller.h', './docs/au01/README.md',
+  './docs/au01/RangeSampler.h', './docs/au01/Vl53l0xShot.h', './docs/au01/au01.ino',
+  './docs/au01/test_controller.cpp', './docs/au01/test_ranging.cpp', './docs/chronologie.html',
+  './docs/controle-editorial.html', './docs/programme-informatique-annee1.html', './docs/programmes-premiere-annee.html',
+  './docs/suivi-charte.html', './models/au01-coupon.FCMacro', './vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
+  './vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2', './vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2', './vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2',
+  './vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2', './vendor/katex/fonts/KaTeX_Main-Bold.woff2', './vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2',
+  './vendor/katex/fonts/KaTeX_Main-Italic.woff2', './vendor/katex/fonts/KaTeX_Main-Regular.woff2', './vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2',
+  './vendor/katex/fonts/KaTeX_Math-Italic.woff2', './vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2', './vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2',
+  './vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2', './vendor/katex/fonts/KaTeX_Script-Regular.woff2', './vendor/katex/fonts/KaTeX_Size1-Regular.woff2',
+  './vendor/katex/fonts/KaTeX_Size2-Regular.woff2', './vendor/katex/fonts/KaTeX_Size3-Regular.woff2', './vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
+  './vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
 ];
-const CRITICAL = ASSETS.slice(0, 116);
-const OPTIONAL = ASSETS.slice(116);
+const CRITICAL = ASSETS.slice(0, 118);
+const OPTIONAL = ASSETS.slice(118);
 // END GENERATED PRECACHE
 
 self.addEventListener('install', event => event.waitUntil(installCampus()));
