@@ -153,7 +153,18 @@ const {chromium,devices}=require('playwright');
   const formerNarratives=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryNarratives.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerNarratives)).digest('hex'),
     'c4328712909968810d28056056b00ed7637bca12c1278d0b97e98b8a1e68a741');
-  const testedLiterature=[...literatureFoundations,...literaryNarratives];
+  const literaryPoetry=[
+   ['langage-poetique',/la barre indique la fin d’un vers, pas une pause obligatoire.*Elle range la nuit \/ dans une boîte.*Elle range \/ la nuit/,/une pause possible ne rend pas le premier vers indépendant/],
+   ['sappho-sor-juana',/Tu entres ; ma voix se casse.*Vous qui jugez ma voix, voyez qui la coupe.*sans leur attribuer de noms/,/la reprise de « es ».*« nada »/],
+   ['li-bai-du-fu',/ici le bol.*au-delà des crêtes.*j’écoutais le bol tinter/,/舉頭.*低頭.*國破山河在.*ce connecteur n’est pas un caractère ajouté à l’original/],
+   ['rumi-hafez-darwich',/aucun autre vers ne précise.*Toi qui restes au seuil.*Toi, voyageuse au seuil/,/solliciter une écoute, adresser une demande, relancer une marche/],
+   ['basho-hwang-jini',/sans imitation du mètre.*un frisson d’eau.*c’est mon souvenir qui entre/,/l’étang ne donne pas encore le bruit.*le découpage du temps ne donne pas encore son usage/],
+   ['baudelaire-harjo-bacon',/sous l’asphalte le jardin disparu.*personne ici n’en a la même carte.*composition du groupe B/,/parler à quelqu’un ne prouve pas parler au nom de tous/]
+  ];
+  const formerPoetry=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryPoetry.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(formerPoetry)).digest('hex'),
+    '7e8760cce543f45fdc9665bcfa84f578b6830550095805fd9439999eb09f03ba');
+  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry];
   const formerLiteraryFoundations=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literatureFoundations.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerLiteraryFoundations)).digest('hex'),
     'a5f759f7913bcc92df5615ce1e7b72908dfb856d85499415c63b48024468a47e');
@@ -195,6 +206,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et quinze dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et vingt et un dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
