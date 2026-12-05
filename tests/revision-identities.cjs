@@ -7,7 +7,7 @@ for(const file of ['mathematiques-cycle1','question-bank','adaptive-learning','r
 const run=code=>vm.runInContext(code,context);
 const plain=code=>JSON.parse(JSON.stringify(run(code)));
 run(`
- var courses=[{key:'math-foundations',lessons:mathFoundationLessons.slice(0,3)}];
+ var courses=[{key:'math-foundations',lessons:mathFoundationLessons.slice(0,6)}];
  var bank=QuestionBank.build(courses,l=>[l.recall]);
  var pairs=bank.map(q=>[q.legacyIds[0],q.id]);
  var states=Object.fromEntries(pairs.map(([old])=>[old,AdaptiveLearning.record(null,'hard','2026-12-01')]));
@@ -16,8 +16,8 @@ run(`
    answers:[{id:pairs[0][0],date:'2026-12-01',rating:'hard',correct:null,choice:null}]}};
  var migrated=migrateCampusRevisionIdentities(data);
 `);
-assert.equal(run('bank.length'),6);
-assert.equal(run('new Set(bank.map(q=>q.id)).size'),6);
+assert.equal(run('bank.length'),12);
+assert.equal(run('new Set(bank.map(q=>q.id)).size'),12);
 assert.equal(run('bank.every(q=>q.id.includes(":item:")&&q.legacyIds.length===1)'),true);
 assert.equal(run('data.adaptiveStates===states && data.notes===migrated.notes'),true);
 assert.equal(run('validAdaptiveBackup(migrated)'),true);
@@ -42,4 +42,4 @@ assert.equal(run(`
  var orphan={adaptiveStates:{old:states[pairs[0][0]]}};
  QuestionBank.migrateSavedRevisions(orphan,ambiguous)===orphan
 `),true);
-console.log('Six identifiants stables, échéances, tentatives, reprise et collisions vérifiés.');
+console.log('Douze identifiants stables, échéances, tentatives, reprise et collisions vérifiés.');

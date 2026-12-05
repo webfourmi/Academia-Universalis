@@ -46,7 +46,8 @@ const releaseBaselines=[
   ['917089ef7882a3ff7320cfe610eb68eb389f5474','V0.64.1','academia-v0641'],
   ['e68755377ddceafb9d6fefa442847786c16b1ab8','V0.64.2','academia-v0642'],
   ['1e0491b25c950d957305ed968dcf2e8be016e5b0','V0.64.3','academia-v0.64.3'],
-  ['e1e1960f80043bf006cdaa6de0c76d494884b673','V0.64.4','academia-v0.64.4']
+  ['e1e1960f80043bf006cdaa6de0c76d494884b673','V0.64.4','academia-v0.64.4'],
+  ['a8f227cfe7e3427e01befda17919ae639a1d4ff0','V0.64.5','academia-v0.64.5']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -62,6 +63,19 @@ async function verifyUpgrade(base,version,oldCache){
     const storedId=oldCache==='academia-v0.64.3'?mathLegacy:mathCurrent;
     original.adaptiveStates={[storedId]:{step:1,attempts:1,successes:1,streak:1,days:['2026-12-01'],last:'2026-12-01',due:'2026-12-07',history:[{date:'2026-12-01',rating:'good'}]}};
     original.adaptiveSession={version:1,created:'2026-12-01',mode:'free',minutes:15,queue:[storedId],cursor:0,answers:[]};
+  }
+  const mathsCycleUpgrade=oldCache==='academia-v0.64.5';
+  const cycleLegacy='math-foundations:fondements-6:recall:'+encodeURIComponent('Quelles sont les deux vérifications d’une récurrence simple ?');
+  const cycleStable='math-foundations:fondements-6:item:etapes-recurrence';
+  const mathsFirstFive=Array.from({length:5}, (_,i)=>'math-fondements-'+(i+1));
+  if(mathsCycleUpgrade){
+    for(const key of mathsFirstFive)original.done[key]=true;
+    original.notes['math:fondements-5']='Ancienne annotation sur la contraposée.';
+    original.notes['math-fondements-5-seminaire']='Ancienne copie sur les contre-exemples.';
+    original.seminarGrades={'math-fondements-5-seminaire':{first:4,revised:5}};
+    original.notes['synthese:math-cycle1-examen']='Ancien brouillon sur la récurrence.';
+    original.adaptiveStates={[cycleLegacy]:{step:1,attempts:1,successes:1,streak:1,days:['2026-12-01'],last:'2026-12-01',due:'2026-12-07',history:[{date:'2026-12-01',rating:'good'}]}};
+    original.adaptiveSession={version:1,created:'2026-12-01',mode:'free',minutes:15,queue:[cycleLegacy],cursor:0,answers:[]};
   }
   if(oldCache==='academia-v0.64.4'){
     original.notes['litterature:langage-poetique']='Annotation du cours avant la mise à jour.';
@@ -238,6 +252,56 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
+    if(mathsCycleUpgrade){
+      // Import d'une sauvegarde de la version précédente, dans le navigateur hors ligne.
+      await page.evaluate(()=>showBackup());
+      page.once('dialog',dialog=>dialog.accept());
+      await page.locator('input[data-campus-change="restore"]').setInputFiles({
+        name:'academia-v0.64.5.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(original))
+      });
+      await page.waitForFunction(key=>Boolean(JSON.parse(localStorage.au).adaptiveStates?.[key]),cycleStable);
+      assert.deepEqual(await page.evaluate(key=>S.adaptiveStates[key],cycleStable),original.adaptiveStates[cycleLegacy]);
+      assert.deepEqual(await page.evaluate(()=>S.adaptiveSession.queue),[cycleStable]);
+      await page.evaluate(()=>showAdaptiveRevision());
+      await page.getByRole('heading',{name:'Quelles sont les deux vérifications d’une récurrence simple ?'}).waitFor();
+      await page.getByRole('button',{name:'Afficher la réponse'}).click();
+      await page.getByRole('button',{name:'Bien compris'}).click();
+      assert.equal(await page.evaluate(key=>S.adaptiveStates[key].attempts,cycleStable),2);
+      await page.evaluate(()=>showMath('cycle-1'));
+      await page.getByText('5 / 6 leçons autoévaluées',{exact:true}).waitFor();
+      for(const id of ['fondements-1','fondements-2','fondements-3','fondements-4','fondements-5','fondements-6']){
+        await page.locator('[data-math-open="'+id+'"]').click();
+        await page.getByRole('navigation',{name:'Plan de la leçon'}).waitFor();
+        if(id==='fondements-5'){
+          assert.equal(await page.locator('#math-lesson-note').inputValue(),original.notes['math:fondements-5']);
+          assert.equal(await page.locator('#math-seminar').inputValue(),original.notes['math-fondements-5-seminaire']);
+          assert.equal(await page.locator('#math-seminar').locator('..').locator('[name=revised]').inputValue(),'5');
+        }
+        if(id==='fondements-6'){
+          await page.locator('[data-math-proof]').evaluate(el=>{for(let node=el.parentElement;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;});
+          const proof=page.locator('[data-math-proof]');
+          await proof.locator('[name=reasoning]').fill('Au rang 1, 2 = 1 × 2. Au rang suivant, je rajoute 2(n+1).');
+          await proof.locator('button[type=submit]').click();
+          await page.locator('[data-math-assessed]').check();
+        }
+        await page.getByRole('button',{name:'Retour au cycle I',exact:true}).click();
+      }
+      await page.getByText('6 / 6 leçons autoévaluées',{exact:true}).waitFor();
+      await page.getByRole('button',{name:'Voir les six cycles du programme'}).click();
+      await page.locator('[data-math-year-exam="math-cycle1-examen"]').click();
+      const exam=page.locator('#project-math-cycle1-examen');
+      assert.equal(await exam.inputValue(),original.notes['synthese:math-cycle1-examen']);
+      const saveExam=exam.locator('xpath=following-sibling::button[1]');
+      await saveExam.click(); // Modifier le brouillon historique.
+      await exam.fill('Au rang initial les deux membres valent 1 ; je justifie ensuite le passage au rang suivant.');
+      await saveExam.click(); // Enregistrer avant la réouverture.
+      await page.reload();
+      await page.evaluate(()=>showMath());
+      await page.locator('[data-math-year-exam="math-cycle1-examen"]').click();
+      assert.match(await exam.inputValue(),/rang initial/);
+      assert.equal(await page.evaluate(()=>S.done['math-fondements-6']),true);
+      assert.match(await page.evaluate(()=>S.notes['math-fondements-6-tentative']),/2 = 1 × 2/);
+    }
     if(oldCache==='academia-v0.64.4'){
       await page.evaluate(()=>spaceLesson('litterature','langage-poetique','lesson-reading'));
       assert.equal(await page.locator('#history-notes').inputValue(),original.notes['litterature:langage-poetique']);

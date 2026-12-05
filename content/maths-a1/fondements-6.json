@@ -1,0 +1,67 @@
+{
+  "id": "fondements-6",
+  "title": "Récurrence, conjectures et résolution de problèmes",
+  "year": 1,
+  "status": "redigee",
+  "estimatedMinutes": 30,
+  "sources": [
+    "logique"
+  ],
+  "prerequisites": [
+    "Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales."
+  ],
+  "objectives": [
+    "Établir une conjecture par récurrence et expliquer le rôle du premier rang."
+  ],
+  "sections": [
+    {
+      "title": "Invariant et algorithme",
+      "text": "Une boucle qui additionne les entiers de 1 à n conserve l’invariant suivant : après k additions, la somme vaut k(k+1)/2. Initialiser à k=0, démontrer la conservation lors de chaque addition, puis utiliser la terminaison à k=n. La preuve de l’invariant seule ne garantit pas la terminaison."
+    },
+    {
+      "title": "Explorer un motif",
+      "text": "Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1."
+    },
+    {
+      "title": "Initialiser et transmettre",
+      "text": "Au rang 1, S₁ = 1 = 1 × 2/2. Pour un n ≥ 1 arbitraire, suppose Sₙ = n(n + 1)/2. Alors Sₙ₊₁ = Sₙ + (n + 1). En remplaçant seulement Sₙ par la formule supposée au rang n, on obtient n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue avec n + 1 au lieu de n, pas une hypothèse supplémentaire. Le principe de récurrence conclut pour tous les rangs à partir de 1."
+    },
+    {
+      "title": "Repérer une chaîne sans départ",
+      "text": "L’implication P(n) ⇒ P(n + 1) peut être vraie alors même que P(1) est fausse. Pour P(n) : « n ≥ 10 », l’implication est vraie dès n ≥ 1, mais le premier rang où P devient vraie est 10. Dans Exo7 et au MIT, repère à quel rang commence chaque preuve et à quelles valeurs elle s’applique."
+    }
+  ],
+  "exercise": {
+    "prompt": "Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.",
+    "solution": "Pour n = 1, 2 = 1 × 2. Supposons l’égalité vraie au rang n. En ajoutant 2(n + 1), on obtient n(n + 1) + 2(n + 1) = (n + 1)(n + 2). C’est exactement l’égalité au rang n + 1. On conclut par récurrence.",
+    "criterion": "J’ai donné le premier rang, annoncé l’hypothèse au rang n et obtenu exactement la formule au rang n + 1."
+  },
+  "transfer": {
+    "prompt": "Démontre que 3ⁿ ≥ 1 + 2n pour tout entier n ≥ 0.",
+    "solution": "Pour n = 0, les deux membres valent 1. Si 3ⁿ ≥ 1 + 2n, alors 3ⁿ⁺¹ ≥ 3 + 6n ≥ 3 + 2n = 1 + 2(n + 1), car n ≥ 0."
+  },
+  "recall": {
+    "id": "etapes-recurrence",
+    "prompt": "Quelles sont les deux vérifications d’une récurrence simple ?",
+    "answer": "Prouver le premier rang, puis établir P(n) ⇒ P(n + 1) pour un n arbitraire à partir de ce rang.",
+    "legacyPrompts": [
+      "Quelles sont les deux vérifications d’une récurrence simple ?"
+    ]
+  },
+  "revisions": [
+    {
+      "kind": "recall",
+      "prompt": "Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1.",
+      "answer": "1. Initialisation : pour n=1, U₁=1=1².\n2. Hypothèse : pour un entier n≥1 arbitraire, Uₙ=n².\n3. Ajouter le prochain impair, 2n+1 : Uₙ₊₁=n²+2n+1=(n+1)².\n4. L’hérédité est démontrée. Par récurrence, la formule vaut pour tout entier n≥1.",
+      "notionIds": [
+        "Récurrence"
+      ],
+      "difficulty": "application",
+      "remediation": "Reprendre l’initialisation et l’hérédité du cours",
+      "id": "somme-impairs-recurrence",
+      "legacyPrompts": [
+        "Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1."
+      ]
+    }
+  ]
+}
