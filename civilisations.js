@@ -574,7 +574,7 @@ function bindSeminarAnswers(view) {
       updateSeminarWordCount(field);
       const next = {...S, notes: {...S.notes, [key]: field.value}, noteDates: updatedNoteDates(key)};
       try {
-        localStorage.au = JSON.stringify(next);
+        persistCampusState(next);
         S = next;
         syncLessonPath();
         status.textContent = 'Brouillon enregistré.';
@@ -1181,6 +1181,64 @@ function cleanAnnotation(html) {
   return result;
 }
 
+// Keep clipboard and drag data out of the live rich-text DOM. The toolbar
+// still controls formatting, and saved markup is independently cleaned.
+function bindAnnotationTextIngress(editor) {
+  function insert(text, range) {
+    const selection=window.getSelection();
+    if(!selection||!range||!editor.contains(range.startContainer)||!editor.contains(range.endContainer))return;
+    text=text.replace(/\r\n?/g,'\n');
+    if(!text)return;
+    editor.focus({preventScroll:true});
+    selection.removeAllRanges();
+    selection.addRange(range);
+    // Use the browser's text-only editing operation to preserve Undo.
+    if(document.execCommand('insertText',false,text))return;
+    const node=document.createTextNode(text);
+    range.deleteContents();
+    range.insertNode(node);
+    range.setStartAfter(node);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  editor.addEventListener('paste',event=>{
+    event.preventDefault();
+    const clipboard=event.clipboardData;
+    const selection=window.getSelection();
+    if(!clipboard||clipboard.files.length||!selection?.rangeCount)return;
+    insert(clipboard.getData('text/plain'),selection.getRangeAt(0));
+  });
+  editor.addEventListener('dragover',event=>{
+    event.preventDefault();
+    const data=event.dataTransfer;
+    if(data)data.dropEffect=data.types.includes('text/plain')&&!data.types.includes('Files')?'copy':'none';
+  });
+  editor.addEventListener('drop',event=>{
+    event.preventDefault();
+    const data=event.dataTransfer;
+    if(!data||data.files.length||data.types.includes('Files'))return;
+    const text=data.getData('text/plain');
+    if(!text)return;
+    const {clientX,clientY}=event;
+    const position=document.caretPositionFromPoint?.(clientX,clientY);
+    let range;
+    if(position&&editor.contains(position.offsetNode)){
+      range=document.createRange();
+      range.setStart(position.offsetNode,position.offset);
+      range.collapse(true);
+    }else{
+      range=document.caretRangeFromPoint?.(clientX,clientY);
+    }
+    insert(text,range);
+  });
+  // Reject native rich insertions from editing commands with no usable
+  // clipboard/drop event; our text-only path uses insertText instead.
+  editor.addEventListener('beforeinput',event=>{
+    if(event.inputType?.startsWith('insertFromPaste')||event.inputType==='insertFromDrop')event.preventDefault();
+  });
+}
+
 function selectedPassage(paragraph) {
   const selection=window.getSelection();
   if(!selection?.rangeCount||selection.isCollapsed)return null;
@@ -1315,10 +1373,7 @@ function passageEditor(paragraph,initial,persist) {
       editorRange=null;
     };
   }
-  editor.addEventListener('paste',event=>{
-    event.preventDefault();
-    document.execCommand('insertText',false,event.clipboardData.getData('text/plain'));
-  });
+  bindAnnotationTextIngress(editor);
   controls.querySelector('[data-save-note]').onclick=()=>{
     const clean=cleanAnnotation(editor.innerHTML);
     const note=editor.innerText.trim();

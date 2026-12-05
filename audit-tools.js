@@ -45,7 +45,7 @@ function validAuditState(data) {
 function auditSave(fields) {
   const next = {...S,...fields};
   try {
-    localStorage.au = JSON.stringify(next);
+    persistCampusState(next);
     S = next;
   } catch {
     alert('Enregistrement impossible. Exporte tes données puis vérifie l’espace disponible.');
@@ -188,7 +188,7 @@ function studentSessionCard() {
   const key=item?.key||next?.item.key;
   const journal=(S.studyJournal||[]).slice(-7).reverse();
   const titles=new Map(allItems.map(i=>[i.key,i.lesson.title]));
-  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${(item&&S.studySession?.minutes)||next?.minutes||45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button data-campus-click="showSpace|Planning">Planning personnalisé</button> <button data-campus-click="showSpace|Compétences et erreurs">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
+  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${e((item&&S.studySession?.minutes)||next?.minutes||45)}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button data-campus-click="showSpace|Planning">Planning personnalisé</button> <button data-campus-click="showSpace|Compétences et erreurs">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${e(row.date)} · ${e(titles.get(row.key)||'Leçon archivée')} · ${e(row.minutes)} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
 }
 
 function showStudySession(key,planned) {
@@ -357,7 +357,7 @@ function showCompetencies() {
     const {lesson}=item;
     const error=S.quizEvidence[item.key].error;
     const card=document.createElement('details');
-    card.innerHTML=`<summary>${e(lesson.title)} · ${error.date}</summary><p>${e(lesson.quiz[0])}</p><p>Réponse donnée · ${e(error.answer)}</p><p>Correction · ${e(lesson.quiz[1][lesson.quiz[2]])} · ${e(lesson.quiz[3])}</p><button>Relire le passage</button>`;
+    card.innerHTML=`<summary>${e(lesson.title)} · ${e(error.date)}</summary><p>${e(lesson.quiz[0])}</p><p>Réponse donnée · ${e(error.answer)}</p><p>Correction · ${e(lesson.quiz[1][lesson.quiz[2]])} · ${e(lesson.quiz[3])}</p><button>Relire le passage</button>`;
     card.querySelector('button').onclick=()=>{showLesson(item.course,item.index);jumpToStudySection(quizReadingTarget(lesson));};
     list.append(card);
   }

@@ -41,7 +41,8 @@ const releaseBaselines=[
   ['57cefd310c66343e1b3e2947b95fb2a876bf6f08','V0.63.10','academia-v06310'],
   ['c1f95ad4d4d3a4e416098fb6b63bcaebbdeefaf3','V0.63.11','academia-v06311'],
   ['a562062ef70cd69f929714ea861d8c18dff37f06','V0.63.12','academia-v06312'],
-  ['20e313ee2dfa8a187790e4fb52511b424417c2c0','V0.64.0','academia-v0640']
+  ['20e313ee2dfa8a187790e4fb52511b424417c2c0','V0.64.0','academia-v0640'],
+  ['917089ef7882a3ff7320cfe610eb68eb389f5474','V0.64.1','academia-v0641']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -55,13 +56,13 @@ async function verifyUpgrade(base,version,oldCache){
     original.curriculum='mecatronique';
     original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
   }
-  if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640'].includes(oldCache)){
+  if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640','academia-v0641'].includes(oldCache)){
     original.readingTools={theme:'light',size:100,marks:{'physique:forces:0':{highlight:true,note:'Ancien repère sur les forces'}}};
     original.bookmarks=[{courseKey:'physique',lessonId:'forces',section:0,title:'Premier passage'}];
   }
-  if(['academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640'].includes(oldCache))original.a1Inquiry={'math:fondements-1':{start:'2026-04-03',opening:{draft:'Ancienne tentative',attempt:'Ancienne tentative'}}};
-  if(['academia-v06311','academia-v06312','academia-v0640'].includes(oldCache))original.physicsStudy={mesures:{'method-choice':{choice:'C',attemptChoice:'C',draft:'Comparer dans la même eau.',attempt:'Comparer dans la même eau.'}}};
-  if(['academia-v06312','academia-v0640'].includes(oldCache)){
+  if(['academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640','academia-v0641'].includes(oldCache))original.a1Inquiry={'math:fondements-1':{start:'2026-04-03',opening:{draft:'Ancienne tentative',attempt:'Ancienne tentative'}}};
+  if(['academia-v06311','academia-v06312','academia-v0640','academia-v0641'].includes(oldCache))original.physicsStudy={mesures:{'method-choice':{choice:'C',attemptChoice:'C',draft:'Comparer dans la même eau.',attempt:'Comparer dans la même eau.'}}};
+  if(['academia-v06312','academia-v0640','academia-v0641'].includes(oldCache)){
     original.notes['physique:forces:seminaire']='Copie physique de la version précédente';
     original.seminarGrades={'physique:forces:seminaire':{first:13,revised:17}};
     original.physicsStudy['vitesse-acceleration']={'method-choice':{choice:'B',attemptChoice:'B',draft:'Comparer les durées.',attempt:'Comparer les durées.'}};
@@ -176,7 +177,7 @@ async function verifyUpgrade(base,version,oldCache){
     assert.ok((await page.locator('#pwa strong').textContent()).includes(version));
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
-    if(oldCache==='academia-v0640')await page.evaluate(async()=>{
+    if(['academia-v0640','academia-v0641'].includes(oldCache))await page.evaluate(async()=>{
       const pack=await caches.open('academia-packs-v1');
       await pack.put(new URL('./cours-hors-ligne/physique.html',location.href),
         new Response('Copie de physique enregistrée avant la mise à jour'));
@@ -190,20 +191,20 @@ async function verifyUpgrade(base,version,oldCache){
     const navigation=page.waitForEvent('load');
     await page.getByRole('button',{name:'Installer la mise à jour'}).click();
     await navigation;
-    assert.match(await page.locator('#pwa strong').textContent(),/V0\.64\.1/);
+    assert.match(await page.locator('#pwa strong').textContent(),/V0\.64\.2/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
-    if(['academia-v06312','academia-v0640'].includes(oldCache))assert.equal(await page.evaluate(()=>S.notes['physique:forces:seminaire']==='Copie physique de la version précédente'&&S.seminarGrades['physique:forces:seminaire'].revised===17&&S.physicsStudy['vitesse-acceleration']['method-choice'].attemptChoice==='B'),true);
-    if(['academia-v06311','academia-v06312','academia-v0640'].includes(oldCache))assert.equal(await page.evaluate(()=>validPhysicsStudy(S.physicsStudy)&&S.physicsStudy.mesures['method-choice'].attemptChoice==='C'),true);
+    if(['academia-v06312','academia-v0640','academia-v0641'].includes(oldCache))assert.equal(await page.evaluate(()=>S.notes['physique:forces:seminaire']==='Copie physique de la version précédente'&&S.seminarGrades['physique:forces:seminaire'].revised===17&&S.physicsStudy['vitesse-acceleration']['method-choice'].attemptChoice==='B'),true);
+    if(['academia-v06311','academia-v06312','academia-v0640','academia-v0641'].includes(oldCache))assert.equal(await page.evaluate(()=>validPhysicsStudy(S.physicsStudy)&&S.physicsStudy.mesures['method-choice'].attemptChoice==='C'),true);
     if(oldCache==='academia-v06211'){
       assert.equal(await page.evaluate(()=>S.history['informatique:fichiers-csv']),true);
       assert.equal(await page.evaluate(()=>S.notes['informatique:fichiers-csv']),'Ancienne lecture CSV à conserver.');
       assert.equal(await page.evaluate(()=>S.notes['synthese:informatique-annuel-examen-revision']),'Ancienne copie révisée.');
     }
-    if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640'].includes(oldCache)){
+    if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640','academia-v0641'].includes(oldCache)){
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:forces:0'].note),'Ancien repère sur les forces');
       assert.equal(await page.evaluate(()=>S.bookmarks[0].section),0);
     }
-    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0641']);
+    assert.deepEqual(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('academia-v'))),['academia-v0642']);
 
     const session=await context.newCDPSession(page);
     const manifest=await session.send('Page.getAppManifest');
@@ -217,7 +218,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(oldCache==='academia-v0640')assert.equal(
+    if(['academia-v0640','academia-v0641'].includes(oldCache))assert.equal(
       await page.evaluate(async()=> (await fetch('./cours-hors-ligne/physique.html')).text()),
       'Copie de physique enregistrée avant la mise à jour');
     if(oldCache==='academia-v0629'){
@@ -341,7 +342,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
     }
     assert.deepEqual(errors,[]);
-    console.log('Migration depuis '+oldCache+' vers la V0.64.1, manifeste, données et reprise hors connexion vérifiés.');
+    console.log('Migration depuis '+oldCache+' vers la V0.64.2, manifeste, données et reprise hors connexion vérifiés.');
   }finally{
     await browser?.close();
     if(server)await new Promise(resolve=>server.close(resolve));

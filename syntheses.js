@@ -283,7 +283,7 @@ function installSavedAnswer(input,key,onSaved){
  const isExamGrade=Boolean(a1Grade&&writtenProjects.some(project=>project.a1Graded&&project.id===a1Grade[1]))||/^synthese:(?:(?:histoire|philosophie|litterature|physique|psychologie|economie|logique|chinois|methode)-cycle1|(?:litterature|physique)-(?:cycle[2-6]|annee1)|logique-cycle2|informatique-(?:python|annuel))-examen-note-(initiale|revisee)$/.test(key);
  if(isExamGrade&&input.value.trim()&&examGrade(input.value)===undefined){status.textContent='Saisir une note comprise entre 0 et 20.';return;}
  const next={...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
- try{localStorage.au=JSON.stringify(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();onSaved?.(input.value);
+ try{persistCampusState(next);S=next;editing=false;render();status.textContent='Réponse enregistrée.';syncLessonPath();onSaved?.(input.value);
  const drills=input.closest('[data-history-city-practice]');
  drills?.querySelectorAll('[data-exercise-state]').forEach(label=>label.textContent=input.value.trim()?'Travail partagé enregistré':'À faire');}catch{status.textContent='Enregistrement impossible. Le texte reste dans le champ.';}
  };
