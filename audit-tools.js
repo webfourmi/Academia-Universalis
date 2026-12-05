@@ -3497,12 +3497,16 @@ function offlineCourseDocument(course) {
     const chapter=lesson.physicsExplained;
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);
+    const separateOpening=course.key==='math'&&lesson.id==='fondements-3';
+    const a1Opening=a1?(separateOpening?
+      `<section aria-label="Avant la théorie"><h3>Avant la théorie</h3>${a1InquirySetupMarkup(a1)}<p>${text(a1[0])}</p><p>${text(a1[1])}</p></section>`:
+      `<h3>Une question avant la théorie</h3><p>${text(a1[0])}</p>${a1InquirySetupMarkup(a1)}<p>${text(a1[1])}</p>`):'';
     const courseSections=lesson.historyProofReading?[...lesson.sections.slice(0,-1),lesson.historyProofReading,lesson.sections.at(-1)]:lesson.sections;
     const main=chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3>${physicsInquirySetup(inquiry)}<p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+sectionText(lesson.sections.slice(chapter.start))+
       `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p>
       <h3>Problème inédit</h3><p>${text(physicsPracticeData(lesson,'transfer')[0])}</p>
       <p>Pour enregistrer une tentative, ouvrir le corrigé ou faire le rappel à J+7, utilise le cours dans le campus, même hors connexion.</p>
-      <details><summary>Fiche de révision</summary>${sectionText(lesson.sections.slice(0,chapter.start))}</details>`:(a1?`<h3>Une question avant la théorie</h3><p>${text(a1[0])}</p>${a1InquirySetupMarkup(a1)}<p>${text(a1[1])}</p>`:'')+sectionText(courseSections)+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p><p>Le retour corrigé et le rappel différé sont disponibles dans le campus.</p>`:'');
+      <details><summary>Fiche de révision</summary>${sectionText(lesson.sections.slice(0,chapter.start))}</details>`:a1Opening+sectionText(courseSections)+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p><p>Le retour corrigé et le rappel différé sont disponibles dans le campus.</p>`:'');
     return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2><p>${text(lesson.goal)}</p><p>${text(lesson.overview)}</p>
       ${main}${table}
       ${lesson.dossier?`<h3>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}

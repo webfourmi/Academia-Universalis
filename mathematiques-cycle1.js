@@ -545,7 +545,9 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const cards=mathFoundationCards(lesson);
   const lab=mathVisualLab(lesson)+mathExplorationPanel(lesson);
   const initial=S.notes[key+'-tentative'] || '';
-  const reading=`<div id="a1-inquiry-reading" tabindex="-1">${a1InquiryCard('math',lesson.id,'opening')}</div>
+  const separateOpening=lesson.id==='fondements-3';
+  const opening=a1InquiryCard('math',lesson.id,'opening',{setupFirst:separateOpening});
+  const reading=`<div id="a1-inquiry-reading" tabindex="-1">${separateOpening?'':opening}</div>
     <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
     ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
 `;
@@ -592,6 +594,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   content.innerHTML=`
     ${learningSection('objectifs','Objectifs, prérequis et parcours',`<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
       <p>${e(lesson.objective)}</p>${a1CharterStudyTiming()}${prerequisiteDetails(lesson)}`,{open:true})}
+    ${separateOpening?learningSection('avant-theorie','Avant la théorie',opening,{open:true}):''}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${learningSection('documents','Documents et sources',documents)}
     ${learningSection('exercices','Exercices d’application',proof+transferSection+a1InquiryTransfer('math',lesson.id)+mathLegacyInquiryArchive(lesson))}
@@ -847,7 +850,7 @@ const mathFoundationGuides = {
     terms: [['Ensemble ℚ','Quotients d’entiers a/b avec b non nul.'],['Opération interne','Opération définie sur tous les couples d’un ensemble et dont les résultats y restent.'],['Distributivité','Dans ℝ, a(b + c) = ab + ac.']]
   },
   'fondements-3': {
-    question: 'Comment déterminer si un tableau de correspondances définit une application, et ce qu’elle atteint ?',
+    question: 'On étudie les liens entre un ensemble de départ et un ensemble d’arrivée. Savoir où mène un élément et savoir de quel élément il provient sont deux questions différentes.',
     objectives: ['Déterminer union, intersection et différence à partir d’ensembles donnés.', 'Contrôler l’existence et l’unicité des images, puis l’injectivité et la surjectivité.'],
     exercise: [1, 2, 3],
     method: ['Contrôler une correspondance dans les deux sens', 'Sur A = {a, b, c} et B = {1, 2, 3}, lis une fois chaque ligne du tableau. Après avoir constaté une image unique par élément de A, compte les antécédents par élément de B. Une image répétée réfute l’injectivité et une valeur de B absente des images réfute la surjectivité. Modifier B en {1, 2} rend cette application surjective, mais ne supprime pas la collision.'],
