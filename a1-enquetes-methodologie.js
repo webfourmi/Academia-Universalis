@@ -8,7 +8,8 @@ registerA1Inquiry({methode:{
   'Une exposition écrit « fréquentation record » après qu’un média a cité ses réservations et un autre ses passages au tourniquet. Décide si les pièces se confirment et rédige une reformulation utilisable avec les limites d’accès.',
   'Comparer périodes, équipe productrice et définition des variables : réserver n’est pas passer au tourniquet, et les répétitions peuvent compter des visites plutôt que des personnes. On peut déclarer deux indicateurs séparés si les registres sont identifiés, mais pas un record sans série historique comparable. La conclusion ne doit pas compter des billets de presse comme des collectes indépendantes.',
   'J+7, sans pièce : quel renseignement dois-tu retrouver avant de compter deux articles comme deux confirmations d’un nombre ?',
-  'Leur origine documentaire : si les deux rapportent le même registre ou communiqué, ils ne constituent pas deux observations indépendantes.'
+  'Leur origine documentaire : si les deux rapportent le même registre ou communiqué, ils ne constituent pas deux observations indépendantes.',
+  "Le rapport initial compte les entrées à un atelier : 600 puis 1 200 en janvier, aux deux périodes comparées. Le communiqué dit « participation doublée » ; deux billets reproduisent ce titre et renvoient au même communiqué."
  ],
  lecture:[
   'Une étude attribue la réussite à un outil de travail parce que 18 personnes ont terminé avec lui et 9 sans lui. Le résultat brut suffit-il pour savoir qui a le meilleur taux ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({methode:{
   'Deux équipes d’un musée proposent des appareils d’aide à la lecture. Le groupe qui les demande termine plus souvent le parcours mais comprend moins de messages dans un autre test. Délimite deux questions et le contrôle que tu exigerais pour attribuer un effet à l’appareil.',
   'Terminer le parcours et comprendre son contenu sont deux résultats ; préciser dénominateurs, durée et critères des deux. Examiner l’auto-sélection, le niveau de départ et les pertes. Un plan prospectif avec répartition contrôlée et tâches comparables aiderait ; en attendant, décrire les contrastes séparément plutôt que conclure à une aide causale générale.',
   'J+7, sans tableau : si un groupe fournit plus de réussites en nombre, quelle valeur faut-il retrouver pour comparer les taux et où la chercher ?',
-  'L’effectif de référence pour chaque groupe, dans les méthodes ou le tableau des effectifs, en contrôlant qui manque et qui compte comme réussite.'
+  'L’effectif de référence pour chaque groupe, dans les méthodes ou le tableau des effectifs, en contrôlant qui manque et qui compte comme réussite.',
+  "Groupe A : 18 personnes ont terminé sur 30 ; groupe B : 9 sur 10. Les participants ont choisi leur groupe. Réussir signifie terminer en 15 minutes ; aucune note de qualité ni mesure différée n’est fournie."
  ],
  'synthese-documentee':[
   'Un guide dit qu’un format est le plus rapide ; un autre dit qu’il est le mieux retenu. Est-ce un désaccord qui exige de choisir un seul texte ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({methode:{
   'Deux observations locales sur une exposition constatent plus de visites après une campagne et moins de temps moyen passé dans chaque salle. Rédige une synthèse de trois phrases qui propose une explication concurrente et dise comment la vérifier.',
   'Présenter visiteurs et durée comme mesures différentes, avec leur plage et leur dénominateur. Une fréquentation supérieure et des visites plus courtes peuvent coexister ; la campagne, une congestion ou un changement d’horaires sont des hypothèses, pas des preuves. Comparer à une période et des salles témoins et mesurer les temps par type de visite, en distinguant ouvrages d’origine et reprises.',
   'J+7, sans notes : que fais-tu avant d’appeler deux résultats contradictoires ?',
-  'Comparer population, indicateur, méthode et moment de mesure ; si les questions diffèrent, organiser la synthèse par question plutôt que faire une moyenne ou choisir un auteur.'
+  'Comparer population, indicateur, méthode et moment de mesure ; si les questions diffèrent, organiser la synthèse par question plutôt que faire une moyenne ou choisir un auteur.',
+  "Document A : chez des novices, une tâche dure 8 min au lieu de 11. Document B : chez des lecteurs expérimentés, un rappel après deux jours donne 9 éléments contre 6. Aucun document ne mesure les deux résultats dans le même public."
  ],
  'a1-citation-licence':[
   'Un dossier en accès libre comporte un graphique sous CC BY 4.0 et une photographie créditée à un tiers. Peux-tu traiter les deux pièces de la même façon dans ton rapport ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({methode:{
   'Une nouvelle carte ouverte est constituée d’un schéma sous CC BY 4.0 et d’un fond de carte tiers sans licence précisée. Tu dois recadrer le schéma pour ton dossier. Propose un moyen de le faire sans présumer du statut du fond.',
   'Séparer la couche originelle si elle est réellement disponible et autorisée, vérifier ses crédits, l’attribuer avec source/licence et mentionner le recadrage. Sinon, lier la carte et créer un schéma original de ton analyse sans recopier le fond. Ne pas mettre ta propre mention CC BY sur la totalité d’un document dont des éléments restent à contrôler.',
   'J+7, sans notes : quelles informations accompagnent une figure CC BY 4.0 modifiée ?',
-  'Nom et attribution demandée, source, licence avec lien dans la mesure du raisonnable, indication des modifications et mentions pertinentes conservées.'
+  'Nom et attribution demandée, source, licence avec lien dans la mesure du raisonnable, indication des modifications et mentions pertinentes conservées.',
+  "Trois pièces : A, graphique original et auteur confirmés, sous CC BY 4.0 ; B, photo d’un tiers avec « droits réservés » ; C, lien vers une notice sans autorisation de réutilisation annoncée."
  ],
  'a1-notes-preuves':[
   'Deux fiches affirment la même chose mais remontent au même tableau. Une vraie objection se trouve-t-elle dans le nombre de fiches, dans le tableau ou dans une comparaison différente ?',
@@ -48,7 +52,8 @@ registerA1Inquiry({methode:{
   'Un rapport de projet mêle une citation littérale du journal, une paraphrase d’un collègue et une hypothèse personnelle, toutes mises entre guillemets. Réorganise les trois types de notes afin qu’une autre personne puisse contrôler une conclusion contestée.',
   'Marquer la citation avec source et emplacement exact ; retirer les guillemets de la paraphrase tout en attribuant son contenu ; isoler l’hypothèse comme inférence et nommer une observation qui la testerait. Si le collègue cite le journal, les traces n’ont qu’une origine. Le but est de retrouver la proposition et la preuve qui la soutient, pas seulement la référence.',
   'J+7, sans fiche : quelles colonnes minimales mettent en évidence que ton texte ne déduit pas davantage que sa source ?',
-  'Proposition propre, pièce et passage localisables, justification du lien, objection et limite ou vérification à faire.'
+  'Proposition propre, pièce et passage localisables, justification du lien, objection et limite ou vérification à faire.',
+  "Un tableau A compte les prêts d’un mois. La fiche A1 le paraphrase et A2 reprend A1. Un carnet B contient des entretiens indépendants d’un autre mois, mais ne compte pas les prêts."
  ],
  'a1-revision-ia':[
   'Un outil te donne la référence d’un vrai article mais ajoute une citation absente du texte. Que garde-t-on dans le dossier, et que faut-il retirer avant de l’envoyer ?',
@@ -58,7 +63,8 @@ registerA1Inquiry({methode:{
   'Pour vérifier une citation issue d’un entretien, une personne te demande de téléverser le verbatim avec dates et profession, mais sans noms. Comment réviser la note et vérifier la citation sans considérer le fichier comme automatiquement anonyme ?',
   'Chercher dans la source autorisée ou un dépôt institutionnel sans transférer le verbatim à un service externe. Vérifier si dates et métiers peuvent identifier quelqu’un ; respecter accès, consentements et règles du travail. Citer ou paraphraser seulement ce que l’on est autorisé à montrer, et signaler si la vérification n’est pas possible avec ce niveau d’accès.',
   'J+7, de mémoire : à quoi sert une déclaration d’aide et pourquoi ne peut-elle pas remplacer la vérification d’une citation ?',
-  'Elle renseigne le rôle de l’outil dans la production ; seuls le document d’origine et le passage vérifié établissent ce que la source soutient.'
+  'Elle renseigne le rôle de l’outil dans la production ; seuls le document d’origine et le passage vérifié établissent ce que la source soutient.',
+  "Suggestion fictive : « 40 % des habitants ont changé d’avis ». Passage réellement contrôlé : « 40 % des 25 répondants ont dit avoir appris un détail ». Aucun document sur un changement d’avis ni sur l’ensemble des habitants."
  ],
  'protocole-robotique':[
   'Un catalogue annonce qu’un petit minuteur est « précis ». Sans connaître l’usage ni la marge d’erreur admise, peux-tu écrire un essai qui réfute cette affirmation ?',
@@ -68,7 +74,8 @@ registerA1Inquiry({methode:{
   'Pour un lot fictif de cartes, une fente exige une largeur au plus 70,0 mm. La lecture maximale est 69,8 mm avec marge prévue 0,1 mm, mais une autre série utilise un instrument non identifié. Donne une décision distincte sur chaque série et le critère minimal de reprise.',
   '69,8 + 0,1 = 69,9 mm : la série documentée passe sous la règle annoncée dans les conditions définies. L’autre reste indéterminée pour cette règle ; retrouver instrument, résolution, unités, étalonnage et provenance, ou remesurer. Ne pas transférer la marge d’une série à l’autre sans justification.',
   'J+7, sans chiffres : que distingue une règle de décision prudente de la valeur lue ?',
-  'La valeur lue est une observation. La règle annonce comment mesurer et comment appliquer marge, dispersion ou incertitude au seuil ; elle est fixée avant de voir les résultats.'
+  'La valeur lue est une observation. La règle annonce comment mesurer et comment appliquer marge, dispersion ou incertitude au seuil ; elle est fixée avant de voir les résultats.',
+  "Cas virtuel : exigence au plus 5,0 s ; durées simulées de 4,6, 4,7 et 4,9 s. Le plan impose de comparer la plus grande lecture plus 0,2 s à la limite. Aucun appareil réel n’est impliqué."
  ],
  'validation-experimentale':[
   'Un rapport présente dix lectures successives comme dix répétitions indépendantes. Est-ce forcément dix mises à l’épreuve distinctes de l’exigence ?',
@@ -78,7 +85,8 @@ registerA1Inquiry({methode:{
   'Un musée résout un défaut de lecture d’une borne de signalétique par un changement logiciel. Le test après modification réussit sur trois passages identiques. Propose un plan qui distingue correction locale, robustesse et non-régression sans masquer les échecs.',
   'Identifier version, exigence mesurable, scénario défaillant et résultat attendu ; refaire indépendamment ce scénario et plusieurs cas inclus déjà sans défaut, selon la même règle annoncée. Échantillonner une variation pertinente de la borne ou du parcours. Documenter chaque exclusion et chaque échec ; aucun résultat n’autorise un verdict hors des conditions testées.',
   'J+7, de mémoire : que dois-tu écrire pour qu’un lecteur puisse interpréter un résultat noté « ± 0,8 mm » ?',
-  'Dire s’il s’agit d’une incertitude-type ou élargie, indiquer le facteur de couverture si applicable, les composantes, la méthode, les unités et les hypothèses ; ne pas supposer automatiquement « 95 % ».'
+  'Dire s’il s’agit d’une incertitude-type ou élargie, indiquer le facteur de couverture si applicable, les composantes, la méthode, les unités et les hypothèses ; ne pas supposer automatiquement « 95 % ».',
+  "Série A : dix lectures successives sur une carte immobile. Série B : dix cartes choisies séparément, même protocole. Dans chaque cas, une indication « aucun signal » ; aucun succès ne doit être imputé sans règle annoncée."
  ],
  'a1-donnees-reproductibles':[
   'Une figure annonce deux moyennes mais mélange un vrai 0 et une cellule vide. Que faut-il conserver pour décider si deux rendus sont reproductibles et pourquoi pourraient-ils diverger ?',
@@ -88,7 +96,8 @@ registerA1Inquiry({methode:{
   'Dans un dossier de musée, deux personnes refont une figure de temps de visite. L’une compte les personnes qui ont quitté la salle avant la fin comme temps nul, l’autre comme temps partiel observé. Propose un plan de rejeu qui ne fasse disparaître ni le départ ni les données brutes.',
   'Fixer d’abord le résultat à rapporter (temps réellement passé ou mesure jusqu’à une fin imposée), documenter départ, temps partiel et donnée manquante séparément, garder le brut et la règle choisie. Refaire une valeur manuellement, indiquer effectifs et sorties attendues ; si l’on explore les deux définitions, produire des résultats étiquetés distincts plutôt que réécrire les lignes.',
   'J+7, sans jeu de données : quelle différence entre reproduire un graphique et répéter l’étude avec de nouvelles observations ?',
-  'Même fichier et transformation : reproduction. Nouvelle collecte pour examiner la question : tentative de réplication, dont les conditions doivent être documentées.'
+  'Même fichier et transformation : reproduction. Nouvelle collecte pour examiner la question : tentative de réplication, dont les conditions doivent être documentées.',
+  "Durées en minutes : X = 0, 6, NA ; Y = 4, 8, 12. NA désigne une lecture manquante. Règle principale : conserver et compter la tentative, mais ne pas inclure NA dans la moyenne des durées mesurées."
  ],
  'a1-planifier-dossier':[
   'Deux travaux ont la même date de rendu : l’un dépend d’une notice, l’autre d’une mesure non encore réalisable. Est-ce le nombre de pages ou l’ordre des dépendances qui décide de la première étape utile ?',
@@ -98,7 +107,8 @@ registerA1Inquiry({methode:{
   'Un rapport de comparaison doit partir demain, mais l’autorisation d’utiliser une image n’est pas arrivée et l’unité d’une colonne est inconnue. Propose quoi déposer maintenant et deux critères permettant de reprendre les deux parties plus tard.',
   'Publier ou rendre seulement les éléments autorisés et clairement bornés ; laisser l’image en lien si approprié et différer le résultat chiffré ambigu. Critère image : attribution et licence de cet élément vérifiées. Critère données : unité confirmée par provenance et calcul témoin refait ; consigner les décisions et réserver une revue avant version définitive.',
   'J+7, sans notes : donne un exemple de condition de fin que le lecteur peut contrôler, plutôt qu’une durée ou une quantité de pages.',
-  'Par exemple « une autre personne reconstitue la figure depuis le jeu livré et retrouve ces effectifs et ce résultat » ; la preuve est l’exécution concordante, pas le volume du rapport.'
+  'Par exemple « une autre personne reconstitue la figure depuis le jeu livré et retrouve ces effectifs et ce résultat » ; la preuve est l’exécution concordante, pas le volume du rapport.',
+  "Travail fictif : demander une référence, définir les variables, obtenir le fichier brut, faire un calcul témoin, relire. Le dictionnaire précède le calcul ; la référence manque jusqu’à la deuxième séance."
  ],
  'a1-comparer-methodes':[
   'Deux méthodes d’estimation de la taille d’une carte n’échouent pas de la même façon : l’une commet une grosse erreur occasionnelle, l’autre de petits écarts fréquents. Laquelle conseiller sans avoir précisé l’usage ?',
@@ -108,7 +118,8 @@ registerA1Inquiry({methode:{
   'Deux méthodes de chronométrage servent à confirmer qu’un écran répond avant une limite. Une correction propose de jeter la seule réponse très lente pour rendre les moyennes proches, sans noter pourquoi elle est lente. Que vérifies-tu et quel résultat peux-tu défendre ?',
   'Garder l’observation et vérifier si un motif d’exclusion prévu et documenté la concerne (par exemple une erreur d’instrument établie). Si la limite s’applique à chaque réponse, regarder dépassements et pire temps observé plutôt que moyenne seule. Comparer les méthodes dans des conditions appariées, et distinguer résultat principal, analyse de sensibilité et limite liée au petit échantillon.',
   'J+7, sans chiffres : une moyenne des écarts signés proche de zéro suffit-elle à recommander l’instrument pour toutes les lectures ?',
-  'Non. Des écarts positifs et négatifs peuvent s’annuler. Il faut un critère sur les écarts individuels ou leur dispersion selon l’usage, et des conditions d’essai documentées.'
+  'Non. Des écarts positifs et négatifs peuvent s’annuler. Il faut un critère sur les écarts individuels ou leur dispersion selon l’usage, et des conditions d’essai documentées.',
+  "Référence : 10 mm. Mesures A : 10, 10, 13 mm ; B : 9, 9, 11 mm. Définis l’écart signé comme mesure moins référence ; calcule médiane et maximum des écarts absolus, sans retirer le cas extrême."
  ],
  'a1-relecture':[
   'Une relectrice repère un manque dans le tableau et demande aussi de transformer un contraste descriptif en « effet prouvé ». Comment répondrais-tu sans accepter ou rejeter automatiquement les deux remarques ensemble ?',
@@ -118,7 +129,8 @@ registerA1Inquiry({methode:{
   'Une autre relecture cite correctement un résultat mais propose de changer l’unité dans la conclusion seulement et de supprimer un résultat négatif. Rédige une réponse suivie d’une vérification qui protège la cohérence du dossier.',
   'Si l’unité est justifiée, convertir données, axes, tableaux et conclusion, contrôler une valeur témoin et consigner le facteur de conversion. Refuser de supprimer le résultat négatif sans règle explicite et preuve de son invalidité ; si la lecture est impossible, rapporter précisément pourquoi. Conserver le rapport précédent et faire vérifier la nouvelle version notamment aux endroits cités.',
   'J+7, de mémoire : quelles traces permettent à une autre personne de vérifier que la réponse à une remarque est réellement mise en œuvre ?',
-  'Identifiant de remarque, décision motivée, version et emplacement modifiés, preuve de contrôle ou raison d’un refus, anciennes valeurs encore consultables.'
+  'Identifiant de remarque, décision motivée, version et emplacement modifiés, preuve de contrôle ou raison d’un refus, anciennes valeurs encore consultables.',
+  "Trois demandes : R1 ajouter les effectifs ; R2 affirmer un effet causal ; R3 rejouer le calcul avec une autre règle. Le plan ne permet pas de choisir librement une nouvelle règle principale après résultat."
  ]
 }});
 
@@ -217,4 +229,67 @@ registerA1WorkedExamples({
       "https://www.bipm.org/en/publications/si-brochure"
     ]
   }
+});
+
+// Approfondissement : ajouter au raisonnement sans déplacer les sections annotées.
+const methodologieA1WorkedCases={
+ "verification": [
+  "Lire latéralement",
+  "Exemple guidé. Une affiche annonce « deux fois plus de lecteurs ». Deux sites citent un même registre, qui compte 120 puis 240 entrées à une exposition. Le calcul du doublement est juste pour les entrées enregistrées, pas pour le nombre de visiteurs différents. Les deux reprises ne sont pas deux mesures. Pour contrôler le nombre de lecteurs, cherche une série qui compte des personnes uniques ou conserve la formulation limitée."
+ ],
+ "lecture": [
+  "Examiner le chemin entre preuve et résultat",
+  "Exemple guidé. Deux ateliers : A compte 20 productions terminées sur 25 (80 %), B 12 sur 15 (80 %). Avec le même critère, le taux observé est identique même si A compte davantage de productions terminées. Ces deux fractions ne prouvent pas que les méthodes sont équivalentes. Il faudrait une taille d’écart jugée importante, un plan qui rende les groupes comparables et une estimation de l’incertitude."
+ ],
+ "synthese-documentee": [
+  "Faire une carte des preuves",
+  "Exemple guidé. Un rapport relève 5 minutes de moins pour installer un outil ; un autre relève 2 erreurs de plus par personne lors de son utilisation le lendemain. Présente deux phrases et deux mesures, non un verdict moyen. Avant de rapprocher les résultats, vérifie que l’outil, les participants et leurs conditions sont comparables. Une expérience qui mesure les deux résultats sur un même plan permettrait de discuter le compromis entre vitesse et fiabilité."
+ ],
+ "a1-citation-licence": [
+  "Évaluer accès et droit séparément",
+  "Exemple guidé. Tu reprends les données d’un schéma sous CC BY 4.0 dont la licence couvre bien l’élément. Si tu redessines le schéma, indique la source, le crédit, le lien vers la licence et le fait que tu as adapté la présentation. Une photo « droits réservés » voisine ne devient pas libre pour autant : distingue le lien ou la citation de la reproduction et documente les droits propres à l’image."
+ ],
+ "a1-notes-preuves": [
+  "Relier par proposition",
+  "Exemple guidé. Relie « 32 prêts ont été enregistrés » à la ligne du registre ; relie « un horaire plus tardif faciliterait certains prêts » à un entretien précis. Le premier lien établit un comptage, le second donne une raison déclarée. Même trois copies du registre restent une mesure ; les entretiens ne la réfutent pas directement. Une nouvelle collecte par créneau pourrait tester l’hypothèse sans confondre discours et comptage."
+ ],
+ "a1-revision-ia": [
+  "Ne jamais citer un résultat suggéré sans preuve",
+  "Exemple guidé. Une IA propose « la durée moyenne a baissé de 10 secondes ». Le tableau original montre 10 réponses terminées contre 8, sans aucune durée. La publication existe mais ne soutient pas la phrase : retire la durée, cite la ligne qui compte les personnes et explique la limite. Garde séparés le passage vérifié, ton interprétation et l’usage autorisé de l’outil ; n’envoie pas des notes confidentielles pour vérifier une citation."
+ ],
+ "a1-donnees-reproductibles": [
+  "Reproduire le résultat pas à pas",
+  "Exemple guidé. Un registre de durées fictives contient 0, 4, NA et 8 minutes. La moyenne des trois lectures mesurées est (0 + 4 + 8)/3 = 4 min ; la couverture est 3 lectures sur 4 tentatives. Remplacer NA par zéro produit 3 min et suppose à tort une quatrième mesure instantanée. Conserve le brut, l’unité et la règle ; un autre lecteur doit pouvoir retrouver les deux résultats sans deviner le traitement."
+ ],
+ "a1-planifier-dossier": [
+  "Faire une définition de fini",
+  "Exemple guidé. Tu dois comparer deux listes avant vendredi, mais la seconde n’arrive que jeudi. Avant jeudi, fixe l’unité de comptage, écris la règle des doublons et teste-la sur trois lignes fictives. Après réception, rejoue les deux listes et vérifie une ligne à la main. Le dossier est fini si une autre personne retrouve le résultat à partir des deux listes et de leurs règles, pas si le texte atteint un nombre de pages."
+ ],
+ "a1-comparer-methodes": [
+  "Calculer deux résumés utiles",
+  "Exemple guidé. Référence 100 mm. A : 100, 100, 100 et 107 ; B : 98, 102, 98 et 102. Les écarts absolus médians sont 0 et 2 mm ; les maxima sont 7 et 2 mm. Pour un pire écart acceptable de 3 mm sur ce lot, seule B passe, même si A fait mieux sur l’erreur typique. La moyenne signée de B vaut 0 parce que les écarts s’annulent : aucun résultat n’est pourtant exactement à 100 mm."
+ ],
+ "a1-relecture": [
+  "Construire une réponse vérifiable",
+  "Exemple guidé. Une relectrice propose d’afficher les quatre observations, puis d’écarter la plus haute pour améliorer la moyenne. Affiche les quatre et indique leur provenance. Si la règle initiale ne motive pas d’exclusion, garde l’analyse principale ; présente éventuellement l’autre calcul comme sensibilité en expliquant son effet. Réponds point par point avec emplacement et preuve, sans assimiler révision à obéissance."
+ ],
+ "protocole-robotique": [
+  "Décision prudente",
+  "Exemple guidé. Dans un exercice virtuel, une animation doit finir au plus à 3,0 s. Trois lectures fictives : 2,7, 2,8 et 2,9 s. La règle préétablie prend le maximum et ajoute une marge conventionnelle de 0,2 s : 3,1 s. On ne démontre donc pas le respect de la limite, mais on n’a pas observé une durée vraie de 3,1 s. Pour une mesure réelle il faudrait justifier la marge et le protocole."
+ ],
+ "validation-experimentale": [
+  "Analyser un écart",
+  "Exemple guidé. Un lecteur fictif fournit dix indications sur un seul support. Elles peuvent aider à voir une variation de lecture mais ne renseignent pas sur dix supports différents. Une seconde série emploie dix supports tirés séparément ; si l’un ne renvoie aucune valeur, indique 9 lectures sur 10 supports, sans coder un succès. Le premier plan étudie une répétition de lecture ; le second expose une autre source de variation, sans garantir une population représentative."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==='methode')?.lessons||[];
+ for(const lesson of lessons){
+  const example=methodologieA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre de méthodologie indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
 });

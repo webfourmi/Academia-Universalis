@@ -62,3 +62,34 @@ assert.match(chinese.audio['a1-itineraire'][3],/Tourner à droite, puis biblioth
 assert.match(chinese.audio['a1-ecoute-reparation'][3],/Demain à 11 h, à l’entrée de la bibliothèque/);
 assert.doesNotMatch(chinese.rows.find(([id])=>id==='a1-ecoute-reparation')[1][8],/明天|十一点|11 h|bibliothèque/);
 console.log('Chinois A1 : 17 dossiers, cinq barèmes sur 20, six activités d’écoute et aucune réponse divulguée dans l’énoncé d’écoute.');
+const methods=vm.runInContext(`({
+ rows:campusCatalog().find(c=>c.key==='methode').lessons.map(l=>[l.id,a1InquiryFor('methode',l.id)]),
+ blocks:a1SubjectBlocks('methode').map(x=>x[2]),
+ exams:writtenProjects.filter(p=>/^methode-.*examen/.test(p.id))
+})`,context);
+assert.equal(methods.rows.length,12);
+assert.deepEqual(Array.from(methods.blocks,b=>b.length),[3,3,3,3]);
+assert.deepEqual(Array.from(methods.blocks.flat()).sort(),Array.from(methods.rows,([id])=>id).sort());
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(methods.rows.map(([,row])=>row.slice(0,8)))).digest('hex'),
+ '6bdef1da4bb67db835b74989732f21541505827fa1344eaecab7fef671f8232d');
+for(const [id,row] of methods.rows)assert.ok(row.length===9&&row[8].length>=70,id);
+assert.deepEqual(Array.from(methods.exams,p=>p.id).sort(),['methode-annee1-examen','methode-annee1-examen-v0640','methode-cycle1-examen','methode-s1-examen','methode-s2-examen'].sort());
+for(const {id,rubric} of methods.exams) assert.equal(rubric.reduce((sum,s)=>sum+Number(s.match(/(\d+) points$/)[1]),0),20,id);
+const examById=Object.fromEntries(methods.exams.map(p=>[p.id,p]));
+assert.match(examById['methode-s2-examen'].correction,/moyenne des erreurs absolues, pas sur chaque perle/);
+const stats=(xs,ref)=>{
+ const deviations=xs.map(x=>x-ref),abs=deviations.map(Math.abs).sort((a,b)=>a-b);
+ return [mean(deviations),mean(abs),mean(abs.slice(1,3)),abs.at(-1)];
+};
+assert.deepEqual(stats([29,30,31,32],30),[.5,1,1,2]);
+assert.deepEqual(stats([27,30,30,33],30),[0,1.5,1.5,3]);
+assert.deepEqual(stats([100,100,100,107],100),[1.75,1.75,0,7]);
+assert.deepEqual(stats([98,102,98,102],100),[0,2,2,2]);
+assert.equal(mean([0,4,8]),4);
+assert.equal(mean([0,4,0,8]),3);
+assert.equal(20/25,12/15);
+assert.equal(240/120,2);
+assert.equal((Math.round(100*(12/20-8/20))),20);
+assert.equal(Math.round(100*((12/20)/(8/20)-1)),50);
+assert.equal(Math.round((Math.max(2.7,2.8,2.9)+0.2)*10)/10,3.1);
+console.log('Méthodologie A1 : 12 dossiers et cinq barèmes, moyennes, critères et seuils recalculés.');
