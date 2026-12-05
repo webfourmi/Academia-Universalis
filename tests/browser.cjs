@@ -94,7 +94,10 @@ async function verifyMath(browser,viewport) {
   await card.getByText('Révéler la réponse').click();
   await card.getByRole('button',{name:'Retrouvée de mémoire'}).click();
   assert.match(await card.locator('[data-math-review-status]').innerText(),/Prochain rappel le/);
-  assert.equal(await page.evaluate(()=>memoryPanel().textContent.includes('Quel travail transforme une conjecture en théorème ?')),true);
+  const recallPrompt=await page.evaluate(()=>mathFoundationLessons.find(lesson=>lesson.id==='fondements-1').recall[0]);
+  assert.ok(recallPrompt.trim(),'La carte de rappel doit avoir un énoncé.');
+  assert.ok((await page.evaluate(()=>memoryPanel().textContent)).includes(recallPrompt),
+    'Le carnet de révision doit afficher le libellé courant de la carte.');
   await page.evaluate(()=>jumpToStudySection('math-main-quiz'));
   const quiz=page.locator('[data-math-model-quiz]');
   for(const [i,answer] of [0,1,2,1,0].entries()) {
