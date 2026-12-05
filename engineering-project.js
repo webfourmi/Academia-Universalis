@@ -140,7 +140,7 @@ function engineeringGradeTotal(grade,projectId=engineeringProjectKey) {
 function engineeringProjectSummary() {
   const record=engineeringProject();
   const total=Object.values(record.missions||{}).filter(mission=>mission.completed).length;
-  return `<section class="card engineering-project-summary"><h3>${curriculumBadge()}<button class="title-action" type="button" onclick="showSpace('Hangar robotique')">AU-01 · Robot mobile explorateur</button></h3>
+  return `<section class="card engineering-project-summary"><h3>${curriculumBadge()}<button class="title-action" type="button" data-campus-click="showSpace|Hangar robotique">AU-01 · Robot mobile explorateur</button></h3>
     <p>${total} / ${engineeringMissions.length} missions documentées</p>
     <ul>${engineeringProofs.map(([key,label])=>`<li>${e(label)} · ${record.proofs?.[key]?.trim()?'preuve consignée':'à documenter'}</li>`).join('')}</ul>
     <p>Note initiale : ${record.grades?.initial?labNumber(engineeringGradeTotal(record.grades.initial),2)+' / 20':'à renseigner'} · Après révision : ${record.grades?.revised?labNumber(engineeringGradeTotal(record.grades.revised),2)+' / 20':'à renseigner'}</p></section>`;
@@ -401,13 +401,13 @@ function showEngineeringWorkspace(name,projectId=engineeringProjectKey) {
   if(!def)return;
   const office=name==='Bureau d’études';
   const other=office?'Hangar robotique':'Bureau d’études';
-  v.innerHTML=`<button type="button" onclick="go(11)">Retour aux espaces</button><h2>${curriculumBadge()}${e(name)}</h2>
+  v.innerHTML=`<button type="button" data-campus-click="go|11">Retour aux espaces</button><h2>${curriculumBadge()}${e(name)}</h2>
     <p>${e(def.id.toUpperCase())} · ${e(def.title)}</p>
     <details class="card"><summary>Consignes du banc et de l’atelier</summary>
       <p>Commence en simulation. Pour un essai physique, utilise une source basse tension protégée, une coupure accessible et une zone sans tiers. Coupe l’alimentation avant une modification et immobilise le châssis pour le premier essai avec les roues dégagées.</p>
       <p>Pour l’Ender-3 V3 Plus, imprime d’abord un coupon. Évite les pièces chaudes et mobiles, laisse refroidir les pièces avant manipulation et suis la notice de la machine.</p>
       <p><a href="${e(engineeringSources.drive[3])}" target="_blank" rel="noopener">Documentation d’un pilote de moteur</a> · <a href="${e(engineeringSources.printer[3])}" target="_blank" rel="noopener">Documentation Creality</a></p>
-    </details><p><button type="button" id="engineering-other-space">${e(other)}</button> <button type="button" onclick="showSpace('Banc d’essai')">Banc d’essai</button></p>`;
+    </details><p><button type="button" id="engineering-other-space">${e(other)}</button> <button type="button" data-campus-click="showSpace|Banc d’essai">Banc d’essai</button></p>`;
   v.querySelector('#engineering-other-space').onclick=()=>showSpace(other,projectId);
   if(office&&projectId===engineeringProjectKey)v.insertAdjacentHTML('beforeend',`<section class="card"><h3>Coupon paramétrique AU-01</h3>
     <p>Trois ouvertures de 10,15 mm, 10,25 mm et 10,35 mm pour comparer les jeux avec une patte de 10 mm. Dans FreeCAD, crée ou ouvre la macro, exécute-la puis enregistre le document en FCStd. Les cellules de la feuille Dimensions pilotent le modèle.</p>

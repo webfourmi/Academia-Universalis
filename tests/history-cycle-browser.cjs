@@ -86,7 +86,7 @@ async function check(browser,width) {
     await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
     const backup=await downloading;
     await page.evaluate(()=>{S.notes={};S.seminarGrades={};save();});
-    await page.locator('input[onchange="restore(this)"]').setInputFiles(await backup.path());
+    await page.locator('input[data-campus-change="restore"]').setInputFiles(await backup.path());
     await page.getByText('Sauvegarde restaurée.').waitFor();
     assert.equal(await page.evaluate(key=>S.notes[key+':revision'],examKey),'Révision '+examKey);
     assert.deepEqual(await page.evaluate(key=>S.seminarGrades[key],examKey),{first:0,revised:16.5});
@@ -187,7 +187,7 @@ async function checkCities(browser,width) {
     await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
     const backup=await downloading;
     await page.evaluate(()=>{S.notes={};S.seminarGrades={};S.history={};save();});
-    await page.locator('input[onchange="restore(this)"]').setInputFiles(await backup.path());
+    await page.locator('input[data-campus-change="restore"]').setInputFiles(await backup.path());
     await page.getByText('Sauvegarde restaurée.').waitFor();
     assert.equal(await page.evaluate(()=>portfolioSnapshot().seminars.filter(s=>s.grades.first===0).length),7);
     for(const id of ids)assert.equal(await page.evaluate(id=>Boolean(S.history[id]),id),true);

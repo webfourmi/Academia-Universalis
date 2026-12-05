@@ -416,7 +416,7 @@ function showNotebook() {
       ${['',...subjects].map((subject,index)=>`<button type="button" data-notebook-tab="${index}" aria-pressed="${subject===notebookSubject}">${e(subject||'Toutes')}</button>`).join('')}
     </nav>
     <div class="notebook-page">
-    <button type="button" onclick="showSpace('Portfolio')">Mon portfolio</button>
+    <button type="button" data-campus-click="showSpace|Portfolio">Mon portfolio</button>
     <div id="notebook-math" hidden></div><div id="notebook-literature" hidden></div>
     <div class="library-filters"><label for="note-year">Année
       <select id="note-year"><option value="">Toutes</option>
@@ -545,23 +545,23 @@ function recoverPreviousBackup() {
 }
 
 function backupControls() {
-  return `<details id="notes-backup-panel" class="card"><summary>Sauvegarder mes notes</summary><p><button onclick="exportNotes()">Exporter mes notes</button></p>
-    <label>Importer des notes <input type="file" accept=".json,application/json" onchange="importNotes(this)"></label>
+  return `<details id="notes-backup-panel" class="card"><summary>Sauvegarder mes notes</summary><p><button data-campus-click="exportNotes">Exporter mes notes</button></p>
+    <label>Importer des notes <input type="file" accept=".json,application/json" data-campus-change="importNotes"></label>
   </details>
   <p id="backup-folder-status" role="status"></p>
-  ${canChooseBackupFolder()?`<p><button id="backup-folder-choose" type="button" onclick="chooseBackupFolder()">Choisir ou changer le dossier de sauvegarde</button>
-    <button id="backup-folder-forget" type="button" onclick="forgetBackupFolder()" hidden>Oublier ce dossier</button>
-    <button id="backup-folder-export" type="button" onclick="backup(true)">Télécharger sans utiliser ce dossier</button></p>`:''}
+  ${canChooseBackupFolder()?`<p><button id="backup-folder-choose" type="button" data-campus-click="chooseBackupFolder">Choisir ou changer le dossier de sauvegarde</button>
+    <button id="backup-folder-forget" type="button" data-campus-click="forgetBackupFolder" hidden>Oublier ce dossier</button>
+    <button id="backup-folder-export" type="button" data-campus-click="backup|true">Télécharger sans utiliser ce dossier</button></p>`:''}
   ${canChooseBackupFolder()?`<section class="card" aria-label="Dossier de chargement">
     <p id="restore-folder-status" role="status"></p>
-    <p><button id="restore-folder-choose" type="button" onclick="chooseRestoreFolder()">Choisir ou changer le dossier de chargement</button>
-    <button id="restore-folder-forget" type="button" onclick="forgetRestoreFolder()" hidden>Oublier le dossier de chargement</button>
-    <button id="restore-folder-browse" type="button" onclick="browseRestoreFolder()" hidden>Ouvrir mon dossier de chargement</button></p>
+    <p><button id="restore-folder-choose" type="button" data-campus-click="chooseRestoreFolder">Choisir ou changer le dossier de chargement</button>
+    <button id="restore-folder-forget" type="button" data-campus-click="forgetRestoreFolder" hidden>Oublier le dossier de chargement</button>
+    <button id="restore-folder-browse" type="button" data-campus-click="browseRestoreFolder" hidden>Ouvrir mon dossier de chargement</button></p>
     <p id="restore-folder-list" hidden><label>Fichier à importer <select id="restore-folder-files"></select></label>
-    <button id="restore-folder-load" type="button" onclick="restoreFromRememberedFolder()">Importer le fichier choisi</button></p>
+    <button id="restore-folder-load" type="button" data-campus-click="restoreFromRememberedFolder">Importer le fichier choisi</button></p>
   </section>`:''}
   <p id="notes-import-status" role="status"></p>
-  <p><button type="button" onclick="recoverPreviousBackup()">Récupérer la sauvegarde précédente</button></p><p><button onclick="backup()">Exporter ma sauvegarde</button> <label>Importer <input type="file" accept=".json,application/json" onchange="restore(this)"></label></p>`;
+  <p><button type="button" data-campus-click="recoverPreviousBackup">Récupérer la sauvegarde précédente</button></p><p><button data-campus-click="backup">Exporter ma sauvegarde</button> <label>Importer <input type="file" accept=".json,application/json" data-campus-change="restore"></label></p>`;
 }
 
 function showBackup() {

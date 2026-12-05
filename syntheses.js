@@ -163,7 +163,7 @@ function writtenExamFeedback(project){
 
 function showWrittenProjects() {
   rememberCampusRoute('projects');
-  v.innerHTML = '<button onclick="showAssessments()">Retour aux évaluations</button><h2>Travaux de synthèse · Année 1</h2><p>Prépare les travaux à ton rythme, relis les leçons et compare ton brouillon avec le barème et le plan indicatif. Le Carnet conserve tes brouillons.</p>'+
+  v.innerHTML = '<button data-campus-click="showAssessments">Retour aux évaluations</button><h2>Travaux de synthèse · Année 1</h2><p>Prépare les travaux à ton rythme, relis les leçons et compare ton brouillon avec le barème et le plan indicatif. Le Carnet conserve tes brouillons.</p>'+
     excellenceTransferCards()+
     historyCycleAssessments().map(({key,work,anchor,cycle})=>`<article class="card"><details>
       <summary>${e(work.title)} · ${work.minutes} minutes</summary>

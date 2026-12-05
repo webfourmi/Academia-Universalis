@@ -77,6 +77,6 @@ function engineeringSubjectCards(year) {
   const subjects=engineeringDisciplines.filter(course=>(course.year||1)===year);
   if (year===1) subjects.push({key:'robotique',subject:'Mécatronique et robotique',introduction:'Modéliser, déplacer et tester un robot mobile.'});
   return subjects.map(course=>`<article class="card subject-card">
-    <h3><button type="button" class="title-action" onclick="showEngineeringDiscipline('${course.key}')">${curriculumBadge(course.key)}${e(course.subject)}</button></h3>
+    <h3><button type="button" class="title-action" data-campus-click="showEngineeringDiscipline|${course.key}">${curriculumBadge(course.key)}${e(course.subject)}</button></h3>
     <p>${e(course.introduction)}</p></article>`).join('');
 }

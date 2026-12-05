@@ -34,7 +34,7 @@ function assessmentSection(options) {
   return `<section id="assessment-section" aria-labelledby="assessment-title">
     <h3 id="assessment-title" tabindex="-1">Évaluations</h3>
     <p>Les corrigés s’affichent à la fin du bilan.</p>
-    <button onclick="showWrittenProjects()">Travaux de synthèse · Année 1</button>
+    <button data-campus-click="showWrittenProjects">Travaux de synthèse · Année 1</button>
     <div class="grid">${options.map(({key,title,items}) => {
       const saved = S.assessments?.[key];
       return `<article class="card"><h4><button class="title-action" data-assessment="${key}">${title}</button></h4><p>${items.length} questions</p>
@@ -57,7 +57,7 @@ function showAssessment(assessment, retry=false) {
   const last=currentQuizAttempts(quizKey,rows).at(-1);
   if(last&&!retry){showAssessmentResult(assessment,last.choices);return;}
   rememberCampusRoute('assessment',{key});
-  v.innerHTML = `<button onclick="showAssessments()">Retour aux évaluations</button><h2 tabindex="-1">${title}</h2>
+  v.innerHTML = `<button data-campus-click="showAssessments">Retour aux évaluations</button><h2 tabindex="-1">${title}</h2>
     <p>${e(description||'Choisis une réponse par question. Tu peux refaire ce bilan à tout moment.')}</p>
     <form id="assessment-form" class="card lesson">${items.map(({quiz:[question, choices]}, index) => `
       <fieldset><legend>${index+1}. ${question}</legend>
@@ -91,7 +91,7 @@ function showAssessmentResult(assessment, selections) {
   const score=quizResult(rows,selections);
   const total=items.length;
   const best=currentQuizAttempts('bilan:'+key,rows).reduce((max,a)=>Math.max(max,quizResult(rows,a.choices)),score);
-  v.innerHTML = `<button onclick="showAssessments()">Retour aux évaluations</button><h2 tabindex="-1">Résultat · ${title}</h2>
+  v.innerHTML = `<button data-campus-click="showAssessments">Retour aux évaluations</button><h2 tabindex="-1">Résultat · ${title}</h2>
     <p role="status"><strong>${score} sur ${total}</strong> · Meilleur résultat : ${best}/${total}</p>
     ${score < total ? '<p>Les leçons liées aux réponses à reprendre sont inscrites au planning de révision à partir de J+2.</p>' : ''}
     <ol>${items.map(({lesson, quiz}, position) => `

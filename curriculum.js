@@ -54,12 +54,12 @@ function showCurriculum(yearIndex) {
     <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>${curriculumUnitProgress(curriculumYearReferences(year),catalog)}<p><label for="curriculum-filter">Afficher les leçons</label> <select id="curriculum-filter"><option value="all">Toutes</option><option value="todo">À étudier</option><option value="done">Validées</option></select></p><p role="status" id="curriculum-filter-status"></p>
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
     ${year.workload?'<p>Les durées incluent les lectures, travaux dirigés, révisions et essais personnels.</p>':''}
-    ${yearIndex===0?`<p><button type="button" onclick="showSpace('Hangar robotique')">${curriculumBadge()}Ouvrir AU-01</button>
-    <button type="button" onclick="showEngineeringExam()">Examen de synthèse</button>
-    <button type="button" onclick="showEngineeringExam('dossier-annuel')">Dossier annuel et soutenance</button></p>`:''}
+    ${yearIndex===0?`<p><button type="button" data-campus-click="showSpace|Hangar robotique">${curriculumBadge()}Ouvrir AU-01</button>
+    <button type="button" data-campus-click="showEngineeringExam">Examen de synthèse</button>
+    <button type="button" data-campus-click="showEngineeringExam|dossier-annuel">Dossier annuel et soutenance</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
       <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
-      ${yearIndex===0?`<p><button type="button" onclick="showEngineeringExam('semestre${index+1}')">Examen du semestre ${index+1}</button></p>`:''}
+      ${yearIndex===0?`<p><button type="button" data-campus-click="showEngineeringExam|semestre${index+1}">Examen du semestre ${index+1}</button></p>`:''}
       ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
       <div class="grid">${[
         ...groups,
@@ -111,7 +111,7 @@ function curriculumProgressCards() {
       const items = [...new Set(curriculumYearReferences(year))]
         .map(curriculumLesson).filter(Boolean);
       const done = items.filter(item=>item.done).length;
-      return `<article><h4><button type="button" class="title-action" onclick="openCurriculumYear(${index})">Année ${index+1} · ${e(year.title)}</button></h4>
+      return `<article><h4><button type="button" class="title-action" data-campus-click="openCurriculumYear|${index}">Année ${index+1} · ${e(year.title)}</button></h4>
         ${items.length?`<p>${done} / ${items.length} leçons disponibles validées</p><progress aria-label="Leçons validées en année ${index+1} du cursus" value="${done}" max="${items.length}"></progress>`:'<p>Leçons à venir</p>'}
       </article>`;
     }).join('')}</div></section>`;

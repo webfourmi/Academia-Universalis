@@ -57,7 +57,7 @@ async function verifyMath(browser,viewport) {
   await open('Exporter ma sauvegarde');
   const file=await download;
   await page.evaluate(()=>{delete S.notes['math-carnet-conjectures']; delete S.done['math-recurrence']; delete S.reviews['math-formule-discriminant']; save();});
-  await page.locator('input[onchange="restore(this)"]').setInputFiles(await file.path());
+  await page.locator('input[data-campus-change="restore"]').setInputFiles(await file.path());
   await page.getByText('Sauvegarde restaurée.').waitFor();
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);
@@ -333,7 +333,7 @@ async function verify(browser,viewport) {
   await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
   const file=await download;
   assert.match(file.suggestedFilename(),/^academia-sauvegarde-.*\.json$/);
-  await page.locator('input[onchange="restore(this)"]').setInputFiles(await file.path());
+  await page.locator('input[data-campus-change="restore"]').setInputFiles(await file.path());
   await page.getByText('Sauvegarde restaurée.').waitFor();
   assert.equal(await page.evaluate(()=>Object.values(S.exerciseEvidence)[0].answer),'Une version révisée de ma réponse.');
   await page.waitForFunction(()=>navigator.serviceWorker.controller);

@@ -89,7 +89,7 @@ function showMath(space = 'accueil') {
   const foundations=lesson || space==='diagnostic';
   const names=Object.entries({'cycle-1':'Cycle I · Fondements',...mathSpaces});
   const title=lesson?.title || (space==='diagnostic'?'Diagnostic de mathématiques':Object.fromEntries(names)[space]) || 'Mathématiques · Année 1';
-  v.innerHTML = `<button type="button" onclick="${space === 'accueil' ? 'go(1)' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? "showMath('cycle-1')" : 'showMath()'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
+  v.innerHTML = `<button type="button" data-campus-click="${space === 'accueil' ? 'go|1' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? 'showMath|cycle-1' : 'showMath'}">${space === 'accueil' ? 'Retour à l’année 1' : foundations && (!lesson||/^fondements-/.test(lesson.id)) ? 'Retour au cycle I' : 'Retour aux mathématiques'}</button>
     <h2 tabindex="-1">${curriculumBadge("math",lesson?.id)}${title}</h2>
     <p data-math-progress role="status">${mathProgress()}</p>
     <nav class="lesson-jumps" aria-label="Espaces mathématiques">${names.map(([id,name])=>`<button type="button" data-math-space="${id}" ${id===space?'aria-current="page"':''}>${name}</button>`).join('')}</nav>
@@ -260,7 +260,7 @@ function showMathNotebook(content) {
     <form>${Object.entries(fields).map(([id,label])=>`<p><label>${label}<textarea name="${id}" maxlength="20000">${e(S.notes[`math-carnet-${id}`])}</textarea></label></p>`).join('')}
     <button type="submit">Enregistrer le carnet</button><p role="status"></p></form>
     <p>La sauvegarde complète permet d’exporter et de restaurer le carnet, les exercices réussis et les dates de rappel.</p>
-    <button type="button" onclick="go(15)">Exporter ou restaurer mes données</button></article>`;
+    <button type="button" data-campus-click="go|15">Exporter ou restaurer mes données</button></article>`;
   const form=content.querySelector('form');
   function persistNotebook() {
     const notes={...S.notes};
