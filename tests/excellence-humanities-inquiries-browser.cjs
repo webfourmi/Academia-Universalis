@@ -164,7 +164,18 @@ const {chromium,devices}=require('playwright');
   const formerPoetry=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryPoetry.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerPoetry)).digest('hex'),
     '7e8760cce543f45fdc9665bcfa84f578b6830550095805fd9439999eb09f03ba');
-  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry];
+  const literaryTheatre=[
+   ['antigone-conflit',/pause avant la réponse.*juste avant « pour elle ».*aucune pause ajoutée/,/distribution de l’attente, pas l’ordre des raisons/],
+   ['hamlet-monologue',/le public voit J.*le tissu le cache à I.*Aucun bruit ne révèle J/,/le geste permet de jouer le soupçon.*ce que le personnage sait/],
+   ['tartuffe-table',/derrière un paravent.*O l’ignore.*seconde contradiction.*avant le mensonge/,/la parole suivante n’a plus les mêmes destinataires/],
+   ['zeami-no-atsumori',/sans entrée d’acteur.*j’ai reconnu le chemin.*le document ne nomme pas son rôle/,/L’origine sonore change et le regard peut rester sur le rôle principal/],
+   ['kalidasa-pansori',/sans durée indiquée.*le tambour répond 1, 2 puis 3 secondes/,/la prescription écrite et la durée effectivement entendue/],
+   ['soyinka-dramaturgies',/sans rite.*unique porte.*avant la décision.*X reste pour parler à son proche/,/une décision prise ailleurs qui change les conditions de l’action/]
+  ];
+  const formerTheatre=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryTheatre.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(formerTheatre)).digest('hex'),
+    '3e01286ba1c87549f9c6e0867e315387e193155b98f6259821eb45ef62167cb8');
+  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry,...literaryTheatre];
   const formerLiteraryFoundations=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literatureFoundations.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerLiteraryFoundations)).digest('hex'),
     'a5f759f7913bcc92df5615ce1e7b72908dfb856d85499415c63b48024468a47e');
@@ -206,6 +217,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et vingt et un dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et vingt-sept dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
