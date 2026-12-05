@@ -272,7 +272,8 @@ registerA1Inquiry({
  'Dans un dossier fictif, deux places de même superficie sont entourées l’une de déchets d’habitat et l’autre de remblais presque vides. Quels indices départageraient fonction résidentielle et rassemblement périodique ?',
  'Comparer sols successifs, types et répartition des déchets, installations permanentes et biais de conservation. Une superficie identique peut accueillir des usages divers ; replacer les indices dans leur phase et chercher un ensemble convergent.',
  'Pourquoi un canal et un édifice proches ne peuvent-ils être comparés avant d’en examiner les phases ?',
- 'Ils peuvent appartenir à des époques ou à des usages très différents ; une connexion suppose au minimum une compatibilité chronologique.'
+ 'Ils peuvent appartenir à des époques ou à des usages très différents ; une connexion suppose au minimum une compatibilité chronologique.',
+ 'Pièce A : le rapport de fouille de 2016 décrit des vestiges dans le noyau urbain des Huacas de Moche, au Pérou. Pièce B : la fiche péruvienne de Cahuachi, dans la région de Nasca, décrit un ensemble monumental et ses espaces. Cas fictif à tester : on découvre un canal près d’un sanctuaire, sans preuve qu’ils fonctionnaient au même moment ni registre d’entretien.'
  ],
  'oceanie-lapita':[
  'Un fragment de poterie a une matière compatible avec une île éloignée. Combien d’étapes peux-tu réellement dessiner entre les deux îles ?',
@@ -282,7 +283,8 @@ registerA1Inquiry({
  'Sur une île fictive, deux outils de même forme ont des pierres de compositions différentes, et un débris de même composition que l’un est trouvé sur une île voisine. Construis deux lectures compatibles.',
  'Une forme peut être imitée avec une pierre locale ; l’autre matière peut circuler, sous forme brute ou finie, directement ou par relais. Pour trancher, comparer affleurements, déchets de façonnage et niveaux datés indépendants.',
  'Quel élément autorise à distinguer provenance de matière et lieu de fabrication ?',
- 'Des traces de fabrication en contexte, comme des ébauches ou déchets associés, permettent de localiser une étape que la seule matière ne localise pas.'
+ 'Des traces de fabrication en contexte, comme des ébauches ou déchets associés, permettent de localiser une étape que la seule matière ne localise pas.',
+ 'Pièce A : à Nukuleka (Tonga), Burley et Dickinson comparent les grains minéraux inclus dans la pâte du tesson 99-10 à ceux de tessons d’autres lieux, notamment Nëndo dans les îles Santa Cruz. Pièce B : Burley et ses collègues ont daté séparément des râpes de corail à Nukuleka. Le dossier ne fournit ni escales observées ni datation directe du tesson par ces râpes.'
  ],
  'routes-terrestres':[
  'Le nom d’une étape est inscrit sur une pièce trouvée ailleurs. Dois-tu dessiner un trajet réussi entre les deux points ?',
@@ -354,7 +356,8 @@ registerA1Inquiry({
  'Un dossier fictif d’une autre cité : un texte solennel dit que citoyens modestes et aisés peuvent participer. Trois listes indiquent 18 présents modestes et 12 aisés, sans dire s’il s’agit de personnes distinctes. Un historien veut en conclure que les citoyens modestes participaient davantage. Rédige une conclusion défendable, puis indique ce que tu demanderais ensuite.',
  'Le texte atteste une manière de proclamer l’accès, pas une fréquence de participation. Les listes donnent davantage de présences enregistrées pour les modestes, mais permettent des présences répétées et ne donnent aucun effectif des éligibles dans chaque groupe. Identifier les personnes, les effectifs de référence, les dates et la couverture des listes avant de comparer des taux.',
  'Pourquoi un éloge public de l’égalité n’est-il pas un recensement des participants ?',
- 'Le texte soutient un idéal et sélectionne ses exemples ; une mesure de participation nécessite des effectifs et un périmètre définis.'
+ 'Le texte soutient un idéal et sélectionne ses exemples ; une mesure de participation nécessite des effectifs et un périmètre définis.',
+ 'Dans l’oraison que rapporte Thucydide (II, 37), Périclès présente la pauvreté comme n’empêchant pas de servir la cité. Le passage porte sur un idéal politique. Le périmètre à étudier est celui des citoyens qui pouvaient assister à une assemblée donnée, pas celui de l’ensemble des habitants. Aucun registre de présence n’est fourni dans ce dossier.'
  ],
  'empire-athenien':[
  'Une cité verse chaque année sa contribution à une alliance. Comment savoir si elle conserve la possibilité de partir ?',
@@ -364,7 +367,8 @@ registerA1Inquiry({
  'Une coopérative portuaire fictive accepte une cotisation négociée, mais refuse le départ d’un membre. Quelles marges de décision distinguerais-tu ?',
  'La contribution et la sortie sont deux critères indépendants. Chercher statuts, décisions du membre et du groupe, et autres cas similaires ; on peut montrer une contrainte de sortie sans conclure que toute gestion interne est confisquée.',
  'Pourquoi un registre de paiements ne suffit-il pas pour distinguer alliance et domination ?',
- 'Le paiement est compatible avec plusieurs relations ; les conditions de décision, de négociation et de sortie doivent être documentées séparément.'
+ 'Le paiement est compatible avec plusieurs relations ; les conditions de décision, de négociation et de sortie doivent être documentées séparément.',
+ 'Selon Thucydide (I, 98–99), Naxos a tenté de quitter l’alliance menée par Athènes et a été contrainte d’y rester soumise. Imagine qu’un registre indique aussi des contributions annuelles : il montrerait des versements, pas à lui seul le droit de refuser ou de sortir. Le cas de Naxos n’est pas un inventaire des décisions internes de toutes les cités.'
  ],
  'republique-romaine':[
  'Deux assemblées donnent chacune une voix à tous leurs membres : peuvent-elles pourtant produire une décision différente ?',
@@ -374,7 +378,8 @@ registerA1Inquiry({
  'Dans une ligue fictive à quatre villes, le président obtient l’appui de la majorité des habitants, mais seules deux communes le soutiennent. Quelle règle supplémentaire permet de déterminer si la proposition passe ?',
  'Savoir si l’on compte habitants, communes pondérées, majorité absolue ou une voix de départage. Deux communes sur quatre ne constituent pas une majorité stricte. Ne pas assimiler nombre de personnes et votes institutionnels.',
  'Pourquoi la célébrité d’un responsable romain ne suffit-elle pas à expliquer ses pouvoirs ?',
- 'Il faut identifier l’acte d’attribution et les ressources ou compétences qu’il met à disposition, séparément de la réputation.'
+ 'Il faut identifier l’acte d’attribution et les ressources ou compétences qu’il met à disposition, séparément de la réputation.',
+ 'Onze personnes et trois groupes, dans un exemple fictif : le groupe A compte 5 oui et 0 non ; B, 1 oui et 2 non ; C, 1 oui et 2 non. Compare deux règles : une voix par personne, ou une seule voix par groupe suivant sa majorité interne. La lecture de Polybe (VI, 11–18) fournit un contexte sur les institutions romaines, pas les chiffres du vote.'
  ],
  auguste:[
  'Un dirigeant dit avoir rétabli les institutions. Comment saurais-tu s’il conserve des moyens de décision que ses collègues n’ont pas ?',
@@ -384,7 +389,8 @@ registerA1Inquiry({
  'Un gouverneur fictif rend la présidence d’une assemblée, mais garde le droit de nommer l’intendant et de dépenser sans vote sur une caisse distincte. Quelle conclusion formules-tu ?',
  'Il restitue une fonction identifiable ; l’autonomie de l’assemblée reste limitée selon les ressources et compétences qui lui échappent. Examiner l’étendue des dépenses et un cas de décision, plutôt que choisir entre restitution totale et mise en scène pure.',
  'Qu’est-ce qu’une déclaration de restitution de pouvoir prouve en premier lieu ?',
- 'Elle atteste qu’un acteur présente la restitution comme légitime ; l’exercice effectif se vérifie dans les compétences, ressources et actes.'
+ 'Elle atteste qu’un acteur présente la restitution comme légitime ; l’exercice effectif se vérifie dans les compétences, ressources et actes.',
+ 'Dans les Res Gestae (§ 34), Auguste affirme avoir remis la République au Sénat et au peuple romain. Il se présente comme supérieur en autorité, sans revendiquer davantage de pouvoir officiel que ses collègues dans chaque magistrature. C’est son propre récit : le passage ne donne pas une liste des budgets, des provinces et des nominations effectivement contrôlés.'
  ]
  }
 });
@@ -481,6 +487,7 @@ registerA1CharterInstaller(()=>{
 /* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
 const historyProofReadings={
  histoire:{
+ 'andes-moche-nasca':['Une proximité n’est ni une date ni un titre','Imaginons deux dates fictives : une portion du canal fonctionne entre 400 et 450 ; le premier sol daté du sanctuaire voisin se situe entre 500 et 550. Ces plages ne se recouvrent pas. Avant de parler de gestion commune, chercher une réfection du canal ou un sol antérieur, puis vérifier que ces indices correspondent au même usage. Même avec un chevauchement, il faudrait des traces de qui entretenait ou répartissait l’eau. Les deux plages sont inventées : elles ne datent ni Moche ni Cahuachi.'],
  'pheniciens-carthage':['Deux extrémités connues, deux itinéraires possibles','Dans le dossier fictif, écris Levant pour le lieu de fabrication et Carthage pour le lieu de découverte. Un transport direct et un passage par un autre port expliquent tous deux ces deux traces. Dans le dossier réel, la stèle votive AO 23981 du Louvre documente un geste religieux en punique, pas un trajet d’amphore. Pour départager les routes, cherche des assemblages du même type dans des étapes de date compatible ou un document de chargement relié au voyage. Une escale plausible n’est pas encore une escale attestée.'],
  'alexandre-royaumes-hellenistiques':['Un même portrait peut servir à deux émetteurs','Sur une monnaie, l’avers est la face principale, souvent celle du portrait ; le revers est l’autre face. Dans ce dossier, le profil d’Alexandre ne suffit pas : Ptolémée et Lysimaque l’emploient dans des types différents. Une tête coiffée d’une dépouille d’éléphant avec Athéna en mouvement ne se classe pas comme une tête cornue sans cette dépouille et Athéna assise. Lis aussi la légende et vérifie l’ensemble dans un catalogue : un symbole isolé ne constitue pas un identifiant unique.'],
  'koush-meroe':['Le dépôt du portrait et la lecture de la stèle','La tête de bronze découverte à Méroé indique où elle a été déposée, pas le chemin de son déplacement. Les noms identifiés sur la stèle de Hamadab appartiennent à une autre pièce. Pour relier les deux, il faudrait des contextes compatibles et un indice explicite que la même autorité a présidé à ces actes. Même un moulage moderne de la tête ne donnerait pas un second témoignage du dépôt : il documente le même objet original sous une autre forme.'],
@@ -509,6 +516,8 @@ const historyProofReadings={
  'techniques-matieres':['Deux mesures de surface ne font pas deux recettes','La fluorescence X portable analyse les éléments détectables près de la surface. Dans l’étude de Dong, Li et Liu, les 41 objets sélectionnés sont des verres au plomb et au baryum : ce n’est pas un échantillon de tous les verres chinois. Cas fictif : une zone brillante et une zone mate donnent deux lectures différentes sur un même objet. Avant de conclure à deux matières fabriquées, compare plusieurs zones d’aspect comparable, vérifie le protocole et documente revêtement et altération possibles. Une différence entre zones n’est pas encore une différence entre ateliers.']
  },
  antiquite:{
+ 'empire-athenien':['Payer, négocier et sortir : trois questions à séparer','Imagine deux conventions fictives avec le même paiement annuel. Dans l’une, chaque ville peut quitter l’accord ; dans l’autre, la sortie est refusée. Le registre de versements présenterait le même aspect, mais le pouvoir de décision serait différent. Dans le récit de Thucydide, l’épisode de Naxos apporte une information sur la réaction à une tentative de sortie. Il ne suffit pas à établir qui gérait chaque affaire locale, ni à attribuer les mêmes conditions à toutes les cités.'],
+ auguste:['Le titre restitué et les moyens conservés','Un texte peut annoncer un transfert sans en détailler les effets. Cas fictif : un dirigeant rend la présidence d’une assemblée, mais conserve les nominations et un budget propre. Pour tester la portée du transfert, suis deux décisions datées : qui signe la nomination et qui autorise la dépense ? Une restitution peut être réelle pour un poste, sans l’être pour les moyens d’agir. Cette grille aide à relire le récit d’Auguste sans présenter l’exemple fictif comme un fait romain.'],
  athenes:['Faire la différence entre un nombre de présences et un taux','Reprenons le dossier fictif, sans l’attribuer à Athènes. Les listes donnent 18 présences de citoyens modestes et 12 de citoyens aisés. Supposons maintenant qu’aucune personne ne soit répétée et que les listes couvrent la même période, avec 90 personnes éligibles dans le premier groupe et 24 dans le second. Le premier groupe compte davantage de présents, mais la part des présents y est de 18 sur 90, soit 20 %, contre 12 sur 24, soit 50 %. Sans ces hypothèses et dénominateurs, les listes seules ne permettent pas cette comparaison. L’oraison rapportée par Thucydide sert à étudier un idéal, pas à fournir ces nombres.'],
  'republique-romaine':['Trois groupes, deux résultats possibles','Observons les onze avis de l’enquête fictive. Si l’unité de vote est la personne, les oui sont 5 + 1 + 1 = 7 et les non sont 0 + 2 + 2 = 4. Si l’on vote d’abord dans chaque groupe et qu’ensuite chaque groupe a une voix de même poids, le groupe de cinq vote oui tandis que les deux groupes de trois votent non. Le résultat est alors 1 groupe pour et 2 contre. Les avis n’ont pas changé ; l’unité du dernier décompte a changé. Il faut vérifier la règle effectivement employée avant d’interpréter un résultat d’assemblée antique.']
  }
