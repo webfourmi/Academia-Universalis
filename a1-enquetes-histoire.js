@@ -294,7 +294,8 @@ registerA1Inquiry({
  'Une lettre fictive trouvée dans une ville d’étape annonce quatre colis. Le registre de destination note « quatre caisses » ce mois-là. Que vérifier pour réunir les pièces ?',
  'Comparer expéditeur, dépositaire, marque du lot, contenu, dates et unités ; un nombre égal est faible seul. Garder les deux faits séparés tant que l’identification n’est pas indépendante.',
  'Que doit préciser la légende d’une carte des routes antiques ?',
- 'La différence entre points attestés, destinations annoncées et liens reconstruits ; la datation et la nature de chaque trace.'
+ 'La différence entre points attestés, destinations annoncées et liens reconstruits ; la datation et la nature de chaque trace.',
+ 'La lettre sogdienne no 2 est rédigée par Nanai-vandak pour des correspondants de Samarkand. Elle a été retrouvée près d’une tour à l’ouest de Dunhuang. Le lieu de rédaction est discuté et le dossier ne contient pas de reçu à Samarkand. Les listes et rapports de Xuanquan forment un autre corpus, consacré aux activités d’un relais Han.'
  ],
  'reseaux-maritimes':[
  'Deux ports exportent la même étoffe. Faut-il tracer un trajet direct entre eux ?',
@@ -304,7 +305,8 @@ registerA1Inquiry({
  'Un manuscrit fictif liste du vin dans deux mouillages, sans indiquer s’il entre ou sort. Un dépôt contient les mêmes amphores. Comment améliorer la carte ?',
  'Séparer la présence du vin rapportée et la présence matérielle des récipients. Vérifier contenus, ateliers, chronologie et contexte portuaire ; sans direction attestée, marquer une hypothèse plutôt qu’une flèche.',
  'Que peut prouver une liste de biens taxés dans un port sans reçus ni inventaires de cargaison ?',
- 'Elle établit les catégories que l’autorité entend taxer ; elle ne recense pas les volumes ni chaque opération.'
+ 'Elle établit les catégories que l’autorité entend taxer ; elle ne recense pas les volumes ni chaque opération.',
+ 'Extrait résumé du Périple de la mer Érythrée : pour Adulis (§§ 4–6), le texte décrit notamment l’acheminement de l’ivoire depuis l’intérieur ; à Barygaza (§§ 48–49), il cite du vin parmi les importations et des tissus de coton parmi les exportations. Le cas des deux ports exportant la même étoffe est une hypothèse pédagogique, pas un trajet relevé par le texte.'
  ],
  'religions-circulation':[
  'Un voyageur ne trouve pas de livre de règles dans plusieurs communautés. Faut-il en déduire qu’elles ne savaient pas écrire leurs règles ?',
@@ -314,7 +316,8 @@ registerA1Inquiry({
  'Une lettre fictive affirme qu’un élève n’a pu emprunter un manuel dans trois écoles. Un inventaire en mentionne un dans l’une des écoles. Comment les pièces peuvent-elles être compatibles ?',
  'Le livre peut être réservé, perdu depuis l’inventaire ou consultable sans prêt. Vérifier dates, règles d’accès et versions. La présence en inventaire n’équivaut ni à la disponibilité ni à la transmission effective.',
  'Quand copie d’un texte et apprentissage de son contenu doivent-ils être distingués ?',
- 'La copie atteste une transmission matérielle ; comprendre ou suivre la règle requiert des observations sur l’usage ou l’enseignement du texte.'
+ 'La copie atteste une transmission matérielle ; comprendre ou suivre la règle requiert des observations sur l’usage ou l’enseignement du texte.',
+ 'Faxian raconte au chapitre XXVII qu’il cherche des exemplaires écrits du Vinaya, des règles de vie monastique. Il rapporte avoir rencontré une transmission orale dans des communautés du Nord et décrit à Pataliputra des occasions d’obtenir et de copier des textes. Le récit présente son parcours ; on n’a ni inventaire général des livres ni liste de tous leurs lecteurs.'
  ],
  'techniques-matieres':[
  'L’instrument mesure deux compositions différentes à la surface de deux verres. Dois-tu en conclure que les artisans ont choisi deux recettes ?',
@@ -324,7 +327,8 @@ registerA1Inquiry({
  'Deux relevés fictifs d’un même tesson donnent des minéraux différents sur une zone brillante et une zone mate. Un catalogue propose deux ateliers. Quelle comparaison mettrait cette hypothèse à l’épreuve ?',
  'Reproduire les mesures sur des zones équivalentes et distinguer revêtement, pâte et altération. Comparer à des échantillons de référence ; avant d’attribuer un atelier, établir que l’on mesure une différence de fabrication et non la couche superficielle.',
  'Pourquoi signaler la taille et la sélection de l’échantillon dans une histoire de fabrication ?',
- 'L’échantillon détermine quelles périodes, formes et états sont représentés ; une fréquence observée ne généralise pas automatiquement à l’ensemble de la production.'
+ 'L’échantillon détermine quelles périodes, formes et états sont représentés ; une fréquence observée ne généralise pas automatiquement à l’ensemble de la production.',
+ 'Dong, Li et Liu ont analysé 41 objets sélectionnés en verre contenant du plomb et du baryum, au moyen de la fluorescence X portable. L’instrument donne une analyse élémentaire de la zone proche de la surface. Les auteurs examinent l’effet de l’altération de cette surface. On ne dispose ici ni des recettes écrites des artisans ni d’un inventaire de tous les verres de l’époque.'
  ],
  'transformations-imperiales':[
  'Une liste conserve le nom d’un bureau après un changement de régime. À quoi reconnaîtrais-tu qu’il travaille encore ?',
@@ -334,7 +338,8 @@ registerA1Inquiry({
  'Dans une cité fictive, un sceau de l’ancienne administration est retrouvé sur des reçus postérieurs à une réforme. Est-ce une continuité de personnel, de matériel ou de pratique ?',
  'Les reçus soutiennent le maintien d’un usage documentaire à vérifier, et au moins du sceau si l’empreinte est identifiée. Rechercher noms, compétences et séries d’actes pour distinguer continuité du personnel et réemploi technique.',
  'Pourquoi une date de déposition ne suffit-elle pas à dater la disparition de toutes les institutions d’un empire ?',
- 'Une déposition identifie un événement et un lieu ; certaines administrations et autorités persistent ou se transforment ailleurs à d’autres rythmes.'
+ 'Une déposition identifie un événement et un lieu ; certaines administrations et autorités persistent ou se transforment ailleurs à d’autres rythmes.',
+ 'Pièce A : la Notitia Dignitatum est une liste transmise et remaniée de charges et de bureaux, en Orient et en Occident. Pièce B : des constructions et des décisions du règne de Justinien (527–565) attestent une activité impériale au VIe siècle. Aucune des deux pièces ne dit à elle seule si un bureau précis avait conservé ses agents et ses compétences.'
  ],
  comparaison:[
  'Deux dossiers ont la même quantité d’objets « importés ». Peut-on en faire un classement général de l’ouverture des sociétés ?',
@@ -344,7 +349,8 @@ registerA1Inquiry({
  'Deux cités fictives ont autant de personnes inscrites dans un registre scolaire. Dans l’une il n’inclut que le centre, dans l’autre centre et faubourgs. Quel autre calcul ou dossier proposer ?',
  'Comparer des périmètres et des périodes équivalents, avec le nombre de personnes éligibles et les règles d’inscription. Si l’échantillon reste incomplet, expliquer la limite plutôt que conclure sur l’instruction de toute la population.',
  'Quel rôle joue un contre-exemple dans une comparaison historique ?',
- 'Il teste la portée de la relation proposée ; il peut obliger à reformuler l’indicateur ou à préciser les conditions auxquelles la thèse s’applique.'
+ 'Il teste la portée de la relation proposée ; il peut obliger à reformuler l’indicateur ou à préciser les conditions auxquelles la thèse s’applique.',
+ 'Deux ensembles fictifs : un habitat a livré 20 objets importés sur 40 objets identifiés ; un dépôt sélectionné dans un port a livré 20 objets importés sur 200 objets identifiés. Le statut « importé » est défini de la même façon dans les deux séries, mais le lieu et la fonction des dépôts diffèrent. On ne connaît pas la part de chaque site couverte par ces échantillons.'
  ]
  },
  antiquite:{
@@ -487,6 +493,11 @@ registerA1CharterInstaller(()=>{
 /* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
 const historyProofReadings={
  histoire:{
+ 'routes-terrestres':['Sur la carte : destination, trouvaille et étape attestée','Écris Samarkand dans la colonne « destinataires visés » et la tour près de Dunhuang dans « document retrouvé ». Les deux indications n’autorisent pas une flèche de livraison. Un récépissé identifiable à Samarkand ajouterait un point de réception ; il ne rendrait pas pour autant tous les arrêts intermédiaires connus. Un registre du relais de Xuanquan, lui, renseigne une opération locale, sans prouver que cette lettre y est passée.'],
+ 'reseaux-maritimes':['Lire le sens d’un flux avant de tracer une route','Pour Adulis, dessine d’abord « intérieur → port » pour l’ivoire tel que le texte le rapporte. Pour Barygaza, sépare « entrée : vin » et « sortie : tissus de coton ». Ne relie pas les deux ports sans preuve supplémentaire. Dans le cas fictif de deux ports exportant une étoffe, les deux flèches partent vers des destinataires inconnus : aucun des ports n’est nécessairement le destinataire de l’autre. Pour établir une liaison, cherche un départ et une réception attribuables à la même cargaison.'],
+ 'religions-circulation':['Ne pas trouver un livre ne prouve pas qu’il n’existe pas','Imagine un voyageur qui ne peut consulter un manuel dans trois institutions ; dans une quatrième, on lui permet de le copier. On peut comparer ses conditions d’accès, pas déduire que les trois autres ne possèdent aucun exemplaire. Un manuscrit pourrait être réservé ou sa transmission orale privilégiée. Chez Faxian, le geste bien documenté est sa recherche et la copie qu’il rapporte ; pour décrire les pratiques habituelles, il faudrait des inventaires, des copies ou d’autres témoignages situés dans le temps.'],
+ 'transformations-imperiales':['Deux signatures pour contrôler la continuité d’un service','Suppose qu’un registre fictif conserve le même intitulé de bureau avant et après une réforme ; un reçu postérieur est signé par une nouvelle personne. Le titre a persisté et le reçu indique au moins un acte si l’attribution est sûre. Les signataires différents ne disent pas, à eux seuls, si les compétences ont changé. Compare plusieurs actes comparables et leurs règles de ratification. Dans le dossier réel, la Notitia donne des charges, tandis que le règne de Justinien montre une autre phase d’activité : l’un ne complète pas automatiquement toutes les lacunes de l’autre.'],
+ comparaison:['Comparer un indicateur sans classer deux sociétés','Dans le cas fictif, 20/40 = 50 % et 20/200 = 10 %. Ces rapports répondent à « quelle part des objets identifiés ici est importée ? », pas à « quelle société est la plus ouverte ? ». Pour tester une hypothèse sur l’approvisionnement des foyers, compare par exemple deux séries d’habitats de même période et des catégories d’objets analogues, avec les mêmes règles d’identification. Si la comparaison change quand on choisit le port plutôt que l’habitat, précise le périmètre de la conclusion au lieu de choisir le chiffre qui conforte la thèse.'],
  'andes-moche-nasca':['Une proximité n’est ni une date ni un titre','Imaginons deux dates fictives : une portion du canal fonctionne entre 400 et 450 ; le premier sol daté du sanctuaire voisin se situe entre 500 et 550. Ces plages ne se recouvrent pas. Avant de parler de gestion commune, chercher une réfection du canal ou un sol antérieur, puis vérifier que ces indices correspondent au même usage. Même avec un chevauchement, il faudrait des traces de qui entretenait ou répartissait l’eau. Les deux plages sont inventées : elles ne datent ni Moche ni Cahuachi.'],
  'pheniciens-carthage':['Deux extrémités connues, deux itinéraires possibles','Dans le dossier fictif, écris Levant pour le lieu de fabrication et Carthage pour le lieu de découverte. Un transport direct et un passage par un autre port expliquent tous deux ces deux traces. Dans le dossier réel, la stèle votive AO 23981 du Louvre documente un geste religieux en punique, pas un trajet d’amphore. Pour départager les routes, cherche des assemblages du même type dans des étapes de date compatible ou un document de chargement relié au voyage. Une escale plausible n’est pas encore une escale attestée.'],
  'alexandre-royaumes-hellenistiques':['Un même portrait peut servir à deux émetteurs','Sur une monnaie, l’avers est la face principale, souvent celle du portrait ; le revers est l’autre face. Dans ce dossier, le profil d’Alexandre ne suffit pas : Ptolémée et Lysimaque l’emploient dans des types différents. Une tête coiffée d’une dépouille d’éléphant avec Athéna en mouvement ne se classe pas comme une tête cornue sans cette dépouille et Athéna assise. Lis aussi la légende et vérifie l’ensemble dans un catalogue : un symbole isolé ne constitue pas un identifiant unique.'],

@@ -16,7 +16,7 @@ const {chromium,devices}=require('playwright');
   });
   assert.equal(scope.count,36);
   assert.equal(scope.complete,36);
-  assert.equal(scope.rows.length,31);
+  assert.equal(scope.rows.length,36);
   assert.equal(Math.round((8/12)*1000)/10,66.7);
   assert.equal(Math.round((10/12)*1000)/10,83.3);
   assert.equal(18/90*100,20);
@@ -95,11 +95,23 @@ const {chromium,devices}=require('playwright');
   const caucuses=[[5,0],[1,2],[1,2]];
   assert.deepEqual(caucuses.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0]),[7,4]);
   assert.equal(caucuses.filter(([a,b])=>a>b).length,1);
+  const synthesis=[
+   ['routes-terrestres',/Nanai-vandak.*Samarkand.*Dunhuang.*pas de reçu.*Xuanquan/],
+   ['reseaux-maritimes',/Adulis.*ivoire.*Barygaza.*vin.*tissus de coton/],
+   ['religions-circulation',/Faxian.*Vinaya.*transmission orale.*Pataliputra/],
+   ['techniques-matieres',/41 objets.*plomb et du baryum.*fluorescence X.*altération/],
+   ['transformations-imperiales',/Notitia Dignitatum.*Orient et en Occident.*Justinien.*527–565/],
+   ['comparaison',/20 objets importés sur 40.*20 objets importés sur 200.*fonction des dépôts diffèrent/]
+  ];
+  const synthesisHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),synthesis.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(synthesisHistoric)).digest('hex'),
+    '123fcdbbf2562852f9b0ff08ca7666842e6b30630fcc36fc4be8bd9f60336a18');
+  assert.deepEqual([[20,40],[20,200]].map(([x,n])=>100*x/n),[50,10]);
   const originsHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),origins.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(originsHistoric)).digest('hex'),
     '9d3a6527eeb0ba687349a4aad706f354b0c39571359e5cab875dba5987386a76');
-  async function checkOrigins(reopened=false){
-   for(const [course,entries] of [['histoire',[...andesOcean,...circulation,...administration,...cities,...origins]],['antiquite',mediterranean]])for(const [id,data] of entries){
+  async function checkOpenings(reopened=false){
+   for(const [course,entries] of [['histoire',[...synthesis,...andesOcean,...circulation,...administration,...cities,...origins]],['antiquite',mediterranean]])for(const [id,data] of entries){
     await page.evaluate(([course,id])=>spaceLesson(course,id),[course,id]);
     const opening=page.locator('#a1-inquiry-opening');
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
@@ -108,9 +120,9 @@ const {chromium,devices}=require('playwright');
     assert.equal(await opening.locator('textarea').count(),1,id);
    }
   }
-  await checkOrigins();
+  await checkOpenings();
   const copies=await page.evaluate(()=>({histoire:offlineCourseDocument(histoire),antiquite:offlineCourseDocument(antiquite)}));
-  for (const [course,entries] of [['histoire',[...origins,...cities,...administration,...circulation,...andesOcean]],['antiquite',mediterranean]])for (const [id,data] of entries){
+  for (const [course,entries] of [['histoire',[...origins,...cities,...administration,...circulation,...andesOcean,...synthesis]],['antiquite',mediterranean]])for (const [id,data] of entries){
    assert.match(copies[course],data,id);
    const reading=scope.rows.find(([c,key])=>c===course&&key===id);
    assert.ok(reading&&copies[course].includes(reading[2]),id);
@@ -125,7 +137,7 @@ const {chromium,devices}=require('playwright');
   await page.locator('#a1-inquiry-transfer').getByRole('button',{name:'Enregistrer ma tentative'}).click();
   await c.setOffline(true);
   await page.reload();
-  await checkOrigins(true);
+  await checkOpenings(true);
   await page.evaluate(()=>spaceLesson("histoire","methodes-archeologiques"));
   assert.match(await page.locator("#a1-inquiry-opening textarea").inputValue(),/avant le creusement/);
   await page.evaluate(()=>spaceLesson('histoire','qin-administration'));
@@ -133,6 +145,6 @@ const {chromium,devices}=require('playwright');
   assert.ok(await page.getByRole('heading',{name:'Compter les signatures sans inventer les deux feuilles manquantes',exact:true}).isVisible());
   assert.match(await page.locator('#a1-inquiry-transfer textarea').inputValue(),/zones illisibles/);
   assert.deepEqual(errors,[]);
-  console.log('Histoire : 36 enquêtes, trente et un exemples visibles, dossiers relus en histoire et antiquité et tentatives hors connexion.');
+  console.log('Histoire : 36 enquêtes, trente-six exemples visibles, dossiers relus en histoire et antiquité et tentatives hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
