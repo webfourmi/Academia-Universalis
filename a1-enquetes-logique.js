@@ -1,15 +1,15 @@
 /* Modèles logiques construits pour A1 ; situations fictives, aucune décision automatisée réelle. */
 registerA1Inquiry({logique:{
  'premisses':[
- 'Une bibliothèque ferme son étage, donc il faudrait prolonger les horaires au rez-de-chaussée. Qu’est-ce que la phrase suppose ?',
- 'Distingue ce qu’on te demande d’accepter et le lien qu’il faudrait encore défendre.',
+ '1. Quel fait la personne donne-t-elle comme raison ?',
+ '2. Que faudrait-il vérifier pour savoir si ouvrir plus longtemps serait utile ?',
  'Rejoue le même argument dans une bibliothèque vide puis dans une bibliothèque dont toutes les places restantes sont prises.',
  'La fermeture est la prémisse explicite et le prolongement la conclusion proposée. L’argument peut supposer que le rez-de-chaussée sera saturé aux horaires actuels et qu’ouvrir plus longtemps répondra au besoin. Le second scénario rend la première hypothèse plausible mais ne garantit pas la seconde ; il faut documenter le lien.',
  'Un conseil propose de numériser des dossiers parce que beaucoup de personnes résident loin. Présente deux prémisses implicites plausibles et une observation qui changerait la force du raisonnement.',
  'Il suppose que la distance freine l’accès et que le format numérique est réellement utilisable par ce public. Une enquête montrant que le frein principal est l’absence de connexion fragiliserait la seconde sans nier la distance. Distinguer reconstruction et jugement.',
  'Dans « Il faut reporter le vernissage, puisque le local sera fermé », que joue « le local sera fermé » ?',
  'C’est une raison explicite ; reporter est la conclusion. Reste notamment la supposition qu’aucun autre local n’est disponible.',
-  "L’étage ferme. On ne sait ni s’il reste des places en bas aux heures actuelles, ni si les usagers pourraient venir plus tard. Compare deux cas : le bas est presque vide ou il est complet."
+  "Une bibliothèque ferme son étage. Quelqu’un dit : « Puisque l’étage ferme, il faudrait prolonger les horaires au rez-de-chaussée. » On ne sait pas s’il y a assez de places en bas aux horaires habituels, ni si les lecteurs pourraient venir plus tard."
  ],
  'validite':[
  'Un colis arrive avec un tampon de contrôle. Est-on certain qu’il provient de l’agence A dont tous les colis sont tamponnés ?',
