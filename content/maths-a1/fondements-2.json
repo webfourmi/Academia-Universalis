@@ -1,0 +1,67 @@
+{
+  "id": "fondements-2",
+  "title": "Nombres, opérations et structures numériques",
+  "year": 1,
+  "status": "redigee",
+  "estimatedMinutes": 30,
+  "sources": [
+    "reels"
+  ],
+  "prerequisites": [
+    "Rappel facultatif : Savoir comparer et simplifier des fractions."
+  ],
+  "objectives": [
+    "Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble."
+  ],
+  "sections": [
+    {
+      "title": "Irrationalité et approximation",
+      "text": "Supposons que √2 s’écrive a/b. On peut simplifier la fraction jusqu’à ce que a et b n’aient plus de diviseur commun supérieur à 1 (b>0). En élevant au carré, a²=2b² est pair. Un entier impair s’écrit 2k+1 et son carré, 4k²+4k+1, est impair : a doit donc être pair. Posons a=2m. Alors 4m²=2b² donne b²=2m² ; le même argument rend b pair. Le diviseur 2 serait commun aux deux termes de la fraction supposée simplifiée : contradiction. √2 n’est pas rationnel, même si 1,414=1414/1000 en est une approximation rationnelle. En effet, 1,414²=1,999396, pas 2."
+    },
+    {
+      "title": "Des ensembles emboîtés",
+      "text": "On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2."
+    },
+    {
+      "title": "Stabilité d’une opération",
+      "text": "Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul. Il y a donc deux questions à se poser : le calcul est-il défini pour le couple choisi, et le résultat reste-t-il dans l’ensemble ? Par exemple 1 ÷ 0 n’est défini ni dans ℚ ni dans ℝ. En revanche 1 ÷ 2 est défini et vaut 1/2 : ce résultat est dans ℚ mais pas dans ℤ. Ce sont deux raisons différentes de ne pas avoir une division interne sur ℤ."
+    },
+    {
+      "title": "Propriétés de calcul",
+      "text": "La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ."
+    }
+  ],
+  "exercise": {
+    "prompt": "Donne le plus petit ensemble parmi ℕ, ℤ, ℚ et ℝ contenant chacun de ces nombres. −15/3, 0, √9 et 0,125. Explique ensuite pourquoi ℤ n’est pas stable par division de deux entiers dont le diviseur est non nul.",
+    "solution": "−15/3 = −5 relève de ℤ. 0 et √9 = 3 relèvent de ℕ. 0,125 = 1/8 relève de ℚ. Enfin, 1 et 2 appartiennent à ℤ et 1/2 n’y appartient pas.",
+    "criterion": "J’ai simplifié chaque écriture et donné un contre-exemple avec un diviseur autorisé."
+  },
+  "transfer": {
+    "prompt": "Une brochure prétend que √3 est rationnel : « Si √3=a/b en fraction simplifiée, alors 3 divise a, ce qui contredit l’hypothèse. » On admet ici : si 3 divise le carré d’un entier, alors 3 divise cet entier. Quelle étape manque ? Rétablis le raisonnement.",
+    "solution": "La divisibilité de a seule n’est pas contradictoire : 3/2 est déjà simplifiée. De a²=3b², le lemme donne a=3m. En remplaçant, 9m²=3b², donc b²=3m². Le lemme donne que 3 divise aussi b. Ce facteur commun contredit la forme simplifiée : √3 est irrationnel."
+  },
+  "recall": {
+    "id": "stabilite-produit",
+    "prompt": "Que veut dire qu’un ensemble est stable par multiplication ?",
+    "answer": "Le produit de deux éléments de l’ensemble appartient encore à cet ensemble.",
+    "legacyPrompts": [
+      "Que signifie « stable par multiplication » ?"
+    ]
+  },
+  "revisions": [
+    {
+      "kind": "recall",
+      "prompt": "Prouvez que la somme de deux rationnels est rationnelle.",
+      "answer": "1. Écrire x=a/b et y=c/d avec a,b,c,d entiers et b,d non nuls.\n2. Mettre au même dénominateur : x+y=(ad+bc)/(bd).\n3. ad+bc et bd sont entiers et bd est non nul.\n4. Par définition, x+y est rationnel.",
+      "notionIds": [
+        "Stabilité de ℚ"
+      ],
+      "difficulty": "application",
+      "remediation": "Stabilité d’une opération",
+      "id": "somme-rationnels",
+      "legacyPrompts": [
+        "Prouvez que la somme de deux rationnels est rationnelle."
+      ]
+    }
+  ]
+}

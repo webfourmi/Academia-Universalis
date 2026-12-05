@@ -1,4 +1,4 @@
 {
-  "version": "0.64.3",
-  "note": "La version et la liste des fichiers hors connexion sont générées et vérifiées automatiquement. Les cours, notes et progressions ne changent pas."
+  "version": "0.64.4",
+  "note": "Trois leçons de mathématiques servent de pilote éditorial. Six cartes de rappel retrouvent leur historique et leur échéance même si leur question est reformulée."
 }

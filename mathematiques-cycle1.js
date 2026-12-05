@@ -6,57 +6,176 @@ const mathFoundationSources = {
 };
 
 const mathFoundationLessons = [
+  // BEGIN GENERATED MATH PILOT
   {
-    id: 'fondements-1',
-    revisionQuestions: [{"kind":"recall","prompt":"Démontrez que la somme de deux entiers impairs est paire.","answer":"1. Prendre deux entiers impairs quelconques a = 2k + 1 et b = 2m + 1, avec k et m entiers.\n2. Additionner : a + b = 2k + 1 + 2m + 1 = 2k + 2m + 2.\n3. Factoriser : a + b = 2(k + m + 1).\n4. k + m + 1 est entier, donc la somme est paire par définition. Des exemples numériques seuls ne prouvent pas le résultat pour tous les entiers.","notionIds":["Démonstration et parité"],"difficulty":"application","remediation":"Relire Observer puis démontrer ; Exo7, Logique et raisonnements."}], title: 'Qu’est-ce que les mathématiques ?', source: 'logique', prerequisite: 'Rappel facultatif : Savoir reconnaître un nombre entier pair.',
-    objective: 'Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.',
-    sections: [
-      ["Modèle et preuve","Une preuve établit une conséquence des hypothèses ; elle ne démontre pas que ces hypothèses décrivent le monde. Par exemple, une trajectoire calculée sans glissement doit encore être comparée à des mesures."],
-      ['Définir et poser les règles', 'Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes.'],
-      ['Observer puis démontrer', 'Une conjecture est un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration. Les exemples 2 + 4 et 6 + 8 suggèrent que deux entiers pairs ont une somme paire. Pour le prouver, prends deux entiers pairs quelconques a = 2k et b = 2m. Alors a + b = 2(k + m), et k + m est entier.'],
-      ['Contrôler la portée', 'La même démonstration couvre les nombres pairs négatifs. Elle ne suffit pas pour établir un résultat sur des nombres impairs. Une preuve doit préciser les objets auxquels s’appliquent ses hypothèses. Dans la lecture Exo7, repère comment le choix des mots « tout » et « il existe » change la portée d’une phrase.']
+    "id": "fondements-1",
+    "title": "Qu’est-ce que les mathématiques ?",
+    "source": "logique",
+    "prerequisite": "Rappel facultatif : Savoir reconnaître un nombre entier pair.",
+    "objective": "Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.",
+    "sections": [
+      [
+        "Modèle et preuve",
+        "Une preuve établit une conséquence des hypothèses ; elle ne démontre pas que ces hypothèses décrivent le monde. Par exemple, une trajectoire calculée sans glissement doit encore être comparée à des mesures."
+      ],
+      [
+        "Définir et poser les règles",
+        "Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes."
+      ],
+      [
+        "Observer puis démontrer",
+        "Une conjecture est un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration. Les exemples 2 + 4 et 6 + 8 suggèrent que deux entiers pairs ont une somme paire. Pour le prouver, prends deux entiers pairs quelconques a = 2k et b = 2m. Alors a + b = 2(k + m), et k + m est entier."
+      ],
+      [
+        "Contrôler la portée",
+        "La même démonstration couvre les nombres pairs négatifs. Elle ne suffit pas pour établir un résultat sur des nombres impairs. Une preuve doit préciser les objets auxquels s’appliquent ses hypothèses. Dans la lecture Exo7, repère comment le choix des mots « tout » et « il existe » change la portée d’une phrase."
+      ]
     ],
-    prompt: 'Démontre que la somme de deux entiers impairs est paire. Explique pourquoi les exemples 3 + 5 et 7 + 9 ne suffisent pas.',
-    solution: 'Deux entiers impairs quelconques s’écrivent 2k + 1 et 2m + 1 avec k et m entiers. Leur somme vaut 2(k + m + 1). Comme k + m + 1 est entier, la somme est paire. Les deux exemples n’examinent que deux couples parmi tous les couples possibles.',
-    criterion: 'J’ai pris deux entiers impairs quelconques et ramené la conclusion à la définition de la parité.',
-    transfer: 'La somme d’un entier pair et d’un entier impair peut-elle être paire ? Justifie.',
-    transferSolution: 'Avec 2k et 2m + 1, la somme est 2(k + m) + 1, donc toujours impaire.',
-    recall: ['Quel travail transforme une conjecture en théorème ?', 'Une démonstration qui déduit l’énoncé des hypothèses et des résultats admis ou prouvés.']
+    "prompt": "Démontre que la somme de deux entiers impairs est paire. Explique pourquoi les exemples 3 + 5 et 7 + 9 ne suffisent pas.",
+    "solution": "Deux entiers impairs quelconques s’écrivent 2k + 1 et 2m + 1 avec k et m entiers. Leur somme vaut 2(k + m + 1). Comme k + m + 1 est entier, la somme est paire. Les deux exemples n’examinent que deux couples parmi tous les couples possibles.",
+    "criterion": "J’ai pris deux entiers impairs quelconques et ramené la conclusion à la définition de la parité.",
+    "transfer": "La somme d’un entier pair et d’un entier impair peut-elle être paire ? Justifie.",
+    "transferSolution": "Avec 2k et 2m + 1, la somme est 2(k + m) + 1, donc toujours impaire.",
+    "recall": [
+      "Comment passe-t-on d’une conjecture à un théorème ?",
+      "Une démonstration qui déduit l’énoncé des hypothèses et des résultats admis ou prouvés."
+    ],
+    "recallIdentity": {
+      "id": "conjecture-theoreme",
+      "legacyPrompts": [
+        "Quel travail transforme une conjecture en théorème ?"
+      ]
+    },
+    "revisionQuestions": [
+      {
+        "kind": "recall",
+        "prompt": "Démontrez que la somme de deux entiers impairs est paire.",
+        "answer": "1. Prendre deux entiers impairs quelconques a = 2k + 1 et b = 2m + 1, avec k et m entiers.\n2. Additionner : a + b = 2k + 1 + 2m + 1 = 2k + 2m + 2.\n3. Factoriser : a + b = 2(k + m + 1).\n4. k + m + 1 est entier, donc la somme est paire par définition. Des exemples numériques seuls ne prouvent pas le résultat pour tous les entiers.",
+        "notionIds": [
+          "Démonstration et parité"
+        ],
+        "difficulty": "application",
+        "remediation": "Relire Observer puis démontrer ; Exo7, Logique et raisonnements.",
+        "id": "somme-deux-impairs",
+        "legacyPrompts": [
+          "Démontrez que la somme de deux entiers impairs est paire."
+        ]
+      }
+    ]
   },
   {
-    id: 'fondements-2',
-    revisionQuestions: [{"kind":"recall","prompt":"Prouvez que la somme de deux rationnels est rationnelle.","answer":"1. Écrire x=a/b et y=c/d avec a,b,c,d entiers et b,d non nuls.\n2. Mettre au même dénominateur : x+y=(ad+bc)/(bd).\n3. ad+bc et bd sont entiers et bd est non nul.\n4. Par définition, x+y est rationnel.","notionIds":["Stabilité de ℚ"],"difficulty":"application","remediation":"Stabilité d’une opération"}], title: 'Nombres, opérations et structures numériques', source: 'reels', prerequisite: 'Rappel facultatif : Savoir comparer et simplifier des fractions.',
-    objective: 'Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.',
-    sections: [
-      ["Irrationalité et approximation","Supposons que √2 s’écrive a/b. On peut simplifier la fraction jusqu’à ce que a et b n’aient plus de diviseur commun supérieur à 1 (b>0). En élevant au carré, a²=2b² est pair. Un entier impair s’écrit 2k+1 et son carré, 4k²+4k+1, est impair : a doit donc être pair. Posons a=2m. Alors 4m²=2b² donne b²=2m² ; le même argument rend b pair. Le diviseur 2 serait commun aux deux termes de la fraction supposée simplifiée : contradiction. √2 n’est pas rationnel, même si 1,414=1414/1000 en est une approximation rationnelle. En effet, 1,414²=1,999396, pas 2."],
-      ['Des ensembles emboîtés', 'On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2.'],
-      ['Stabilité d’une opération', 'Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul. Il y a donc deux questions à se poser : le calcul est-il défini pour le couple choisi, et le résultat reste-t-il dans l’ensemble ? Par exemple 1 ÷ 0 n’est défini ni dans ℚ ni dans ℝ. En revanche 1 ÷ 2 est défini et vaut 1/2 : ce résultat est dans ℚ mais pas dans ℤ. Ce sont deux raisons différentes de ne pas avoir une division interne sur ℤ.'],
-      ['Propriétés de calcul', 'La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ.']
+    "id": "fondements-2",
+    "title": "Nombres, opérations et structures numériques",
+    "source": "reels",
+    "prerequisite": "Rappel facultatif : Savoir comparer et simplifier des fractions.",
+    "objective": "Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.",
+    "sections": [
+      [
+        "Irrationalité et approximation",
+        "Supposons que √2 s’écrive a/b. On peut simplifier la fraction jusqu’à ce que a et b n’aient plus de diviseur commun supérieur à 1 (b>0). En élevant au carré, a²=2b² est pair. Un entier impair s’écrit 2k+1 et son carré, 4k²+4k+1, est impair : a doit donc être pair. Posons a=2m. Alors 4m²=2b² donne b²=2m² ; le même argument rend b pair. Le diviseur 2 serait commun aux deux termes de la fraction supposée simplifiée : contradiction. √2 n’est pas rationnel, même si 1,414=1414/1000 en est une approximation rationnelle. En effet, 1,414²=1,999396, pas 2."
+      ],
+      [
+        "Des ensembles emboîtés",
+        "On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2."
+      ],
+      [
+        "Stabilité d’une opération",
+        "Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul. Il y a donc deux questions à se poser : le calcul est-il défini pour le couple choisi, et le résultat reste-t-il dans l’ensemble ? Par exemple 1 ÷ 0 n’est défini ni dans ℚ ni dans ℝ. En revanche 1 ÷ 2 est défini et vaut 1/2 : ce résultat est dans ℚ mais pas dans ℤ. Ce sont deux raisons différentes de ne pas avoir une division interne sur ℤ."
+      ],
+      [
+        "Propriétés de calcul",
+        "La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ."
+      ]
     ],
-    prompt: 'Donne le plus petit ensemble parmi ℕ, ℤ, ℚ et ℝ contenant chacun de ces nombres. −15/3, 0, √9 et 0,125. Explique ensuite pourquoi ℤ n’est pas stable par division de deux entiers dont le diviseur est non nul.',
-    solution: '−15/3 = −5 relève de ℤ. 0 et √9 = 3 relèvent de ℕ. 0,125 = 1/8 relève de ℚ. Enfin, 1 et 2 appartiennent à ℤ et 1/2 n’y appartient pas.',
-    criterion: 'J’ai simplifié chaque écriture et donné un contre-exemple avec un diviseur autorisé.',
-    transfer: 'Une brochure prétend que √3 est rationnel : « Si √3=a/b en fraction simplifiée, alors 3 divise a, ce qui contredit l’hypothèse. » On admet ici : si 3 divise le carré d’un entier, alors 3 divise cet entier. Quelle étape manque ? Rétablis le raisonnement.',
-    transferSolution: 'La divisibilité de a seule n’est pas contradictoire : 3/2 est déjà simplifiée. De a²=3b², le lemme donne a=3m. En remplaçant, 9m²=3b², donc b²=3m². Le lemme donne que 3 divise aussi b. Ce facteur commun contredit la forme simplifiée : √3 est irrationnel.',
-    recall: ['Que signifie « stable par multiplication » ?', 'Le produit de deux éléments de l’ensemble appartient encore à cet ensemble.']
+    "prompt": "Donne le plus petit ensemble parmi ℕ, ℤ, ℚ et ℝ contenant chacun de ces nombres. −15/3, 0, √9 et 0,125. Explique ensuite pourquoi ℤ n’est pas stable par division de deux entiers dont le diviseur est non nul.",
+    "solution": "−15/3 = −5 relève de ℤ. 0 et √9 = 3 relèvent de ℕ. 0,125 = 1/8 relève de ℚ. Enfin, 1 et 2 appartiennent à ℤ et 1/2 n’y appartient pas.",
+    "criterion": "J’ai simplifié chaque écriture et donné un contre-exemple avec un diviseur autorisé.",
+    "transfer": "Une brochure prétend que √3 est rationnel : « Si √3=a/b en fraction simplifiée, alors 3 divise a, ce qui contredit l’hypothèse. » On admet ici : si 3 divise le carré d’un entier, alors 3 divise cet entier. Quelle étape manque ? Rétablis le raisonnement.",
+    "transferSolution": "La divisibilité de a seule n’est pas contradictoire : 3/2 est déjà simplifiée. De a²=3b², le lemme donne a=3m. En remplaçant, 9m²=3b², donc b²=3m². Le lemme donne que 3 divise aussi b. Ce facteur commun contredit la forme simplifiée : √3 est irrationnel.",
+    "recall": [
+      "Que veut dire qu’un ensemble est stable par multiplication ?",
+      "Le produit de deux éléments de l’ensemble appartient encore à cet ensemble."
+    ],
+    "recallIdentity": {
+      "id": "stabilite-produit",
+      "legacyPrompts": [
+        "Que signifie « stable par multiplication » ?"
+      ]
+    },
+    "revisionQuestions": [
+      {
+        "kind": "recall",
+        "prompt": "Prouvez que la somme de deux rationnels est rationnelle.",
+        "answer": "1. Écrire x=a/b et y=c/d avec a,b,c,d entiers et b,d non nuls.\n2. Mettre au même dénominateur : x+y=(ad+bc)/(bd).\n3. ad+bc et bd sont entiers et bd est non nul.\n4. Par définition, x+y est rationnel.",
+        "notionIds": [
+          "Stabilité de ℚ"
+        ],
+        "difficulty": "application",
+        "remediation": "Stabilité d’une opération",
+        "id": "somme-rationnels",
+        "legacyPrompts": [
+          "Prouvez que la somme de deux rationnels est rationnelle."
+        ]
+      }
+    ]
   },
   {
-    id: 'fondements-3',
-    revisionQuestions: [{"kind":"recall","prompt":"L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?","answer":"1. Chaque élément de départ possède exactement une image : c’est une application.\n2. Les éléments 1 et 2 ont la même image 2 : elle n’est pas injective.\n3. L’élément 3 de l’arrivée n’a aucun antécédent : elle n’est pas surjective.\n4. Elle n’est donc pas bijective. Remplacer 2↦2 par 2↦3 rend les trois images distinctes et couvre l’arrivée.","notionIds":["Injectivité et surjectivité"],"difficulty":"application","remediation":"Comparer les images"}], title: 'Ensembles, relations et applications', source: 'ensembles', prerequisite: 'Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.',
-    objective: 'Calculer une union et une intersection, puis déterminer si une relation est une application.',
-    sections: [
-      ["Composition et inverse","Pour f:A→B et g:B→C, (g∘f)(x)=g(f(x)). Si f est bijective, son inverse associe à chaque y son unique antécédent. Une mesure saturée peut associer plusieurs distances à la même indication : elle ne permet alors pas une inversion unique."],
-      ['Appartenance et inclusion', 'La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}.'],
-      ['Des couples aux applications', 'Une relation entre A et B est un sous-ensemble de A × B, l’ensemble des couples (a, b). Elle représente une application A → B si chaque a de A possède exactement une image dans B. Sur A = {0, 1}, les couples (0, 2) et (1, 2) définissent une application vers {2, 3}. L’image vaut {2}, alors que l’ensemble d’arrivée vaut {2, 3}. Avec les mêmes flèches mais une arrivée réduite à {2}, la fonction devient surjective : chaque casier annoncé est atteint. Elle n’est toujours pas injective, car les deux entrées donnent encore 2. Réduire l’arrivée répare un élément manquant, pas une collision.'],
-      ['Comparer les images', 'Une application est injective si des éléments distincts ont des images distinctes. Elle est surjective si chaque élément d’arrivée est atteint, et bijective si les deux conditions sont réunies. Une relation peut aussi servir à regrouper des éléments. Sur ℤ, avoir la même parité forme deux classes, celle des pairs et celle des impairs. Dans Exo7, compare les diagrammes des applications injectives et surjectives.']
+    "id": "fondements-3",
+    "title": "Ensembles, relations et applications",
+    "source": "ensembles",
+    "prerequisite": "Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.",
+    "objective": "Calculer une union et une intersection, puis déterminer si une relation est une application.",
+    "sections": [
+      [
+        "Composition et inverse",
+        "Pour f:A→B et g:B→C, (g∘f)(x)=g(f(x)). Si f est bijective, son inverse associe à chaque y son unique antécédent. Une mesure saturée peut associer plusieurs distances à la même indication : elle ne permet alors pas une inversion unique."
+      ],
+      [
+        "Appartenance et inclusion",
+        "La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}."
+      ],
+      [
+        "Des couples aux applications",
+        "Une relation entre A et B est un sous-ensemble de A × B, l’ensemble des couples (a, b). Elle représente une application A → B si chaque a de A possède exactement une image dans B. Sur A = {0, 1}, les couples (0, 2) et (1, 2) définissent une application vers {2, 3}. L’image vaut {2}, alors que l’ensemble d’arrivée vaut {2, 3}. Avec les mêmes flèches mais une arrivée réduite à {2}, la fonction devient surjective : chaque casier annoncé est atteint. Elle n’est toujours pas injective, car les deux entrées donnent encore 2. Réduire l’arrivée répare un élément manquant, pas une collision."
+      ],
+      [
+        "Comparer les images",
+        "Une application est injective si des éléments distincts ont des images distinctes. Elle est surjective si chaque élément d’arrivée est atteint, et bijective si les deux conditions sont réunies. Une relation peut aussi servir à regrouper des éléments. Sur ℤ, avoir la même parité forme deux classes, celle des pairs et celle des impairs. Dans Exo7, compare les diagrammes des applications injectives et surjectives."
+      ]
     ],
-    prompt: 'Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?',
-    solution: 'A ∩ B = {2, 3} et A ∪ B = {1, 2, 3, 4}. Chaque élément de A a une image unique dans B. L’application n’est pas injective puisque 1 et 2 ont la même image. Elle n’est pas surjective puisque 3 dans B n’a pas d’antécédent.',
-    criterion: 'J’ai contrôlé chaque élément de départ, puis identifié une collision et un élément d’arrivée non atteint.',
-    transfer: 'Soit l’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2 et 3↦4. Change l’image d’un seul élément pour la rendre bijective.',
-    transferSolution: 'Remplace (2, 2) par (2, 3). Les trois images sont alors distinctes et couvrent B.',
-    recall: ['Quelles conditions distinguent une relation et une application ?', 'Chaque élément de départ a une image, et cette image est unique.']
+    "prompt": "Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?",
+    "solution": "A ∩ B = {2, 3} et A ∪ B = {1, 2, 3, 4}. Chaque élément de A a une image unique dans B. L’application n’est pas injective puisque 1 et 2 ont la même image. Elle n’est pas surjective puisque 3 dans B n’a pas d’antécédent.",
+    "criterion": "J’ai contrôlé chaque élément de départ, puis identifié une collision et un élément d’arrivée non atteint.",
+    "transfer": "Soit l’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2 et 3↦4. Change l’image d’un seul élément pour la rendre bijective.",
+    "transferSolution": "Remplace (2, 2) par (2, 3). Les trois images sont alors distinctes et couvrent B.",
+    "recall": [
+      "À quelles conditions une relation définit-elle une application ?",
+      "Chaque élément de départ a une image, et cette image est unique."
+    ],
+    "recallIdentity": {
+      "id": "relation-application",
+      "legacyPrompts": [
+        "Quelles conditions distinguent une relation et une application ?"
+      ]
+    },
+    "revisionQuestions": [
+      {
+        "kind": "recall",
+        "prompt": "L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?",
+        "answer": "1. Chaque élément de départ possède exactement une image : c’est une application.\n2. Les éléments 1 et 2 ont la même image 2 : elle n’est pas injective.\n3. L’élément 3 de l’arrivée n’a aucun antécédent : elle n’est pas surjective.\n4. Elle n’est donc pas bijective. Remplacer 2↦2 par 2↦3 rend les trois images distinctes et couvre l’arrivée.",
+        "notionIds": [
+          "Injectivité et surjectivité"
+        ],
+        "difficulty": "application",
+        "remediation": "Comparer les images",
+        "id": "bijection-table",
+        "legacyPrompts": [
+          "L’application de {1,2,3} vers {2,3,4} donnée par 1↦2, 2↦2, 3↦4 est-elle bijective ?"
+        ]
+      }
+    ]
   },
+  // END GENERATED MATH PILOT
   {
     id: 'fondements-4',
     revisionQuestions: [{"kind":"recall","prompt":"Niez : pour tout entier n, il existe un entier m tel que m>n.","answer":"1. Conserver les domaines et l’ordre des variables.\n2. Remplacer le premier quantificateur universel par un existentiel.\n3. Remplacer le second existentiel par un universel.\n4. Nier m>n : m≤n.\nConclusion : il existe un entier n tel que pour tout entier m, m≤n. Cette négation est fausse : m=n+1 la contredit pour chaque n.","notionIds":["Négation des quantificateurs"],"difficulty":"application","remediation":"Nier sans changer le domaine"}], title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Rappel facultatif : Savoir lire les symboles ∈ et ⊆.',

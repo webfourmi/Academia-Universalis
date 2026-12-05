@@ -298,6 +298,7 @@ async function restore(input) {
     const previous = JSON.stringify(S);
     localStorage.setItem('au-before-restore', previous);
     if(data.studySession)data.studySession.started=null;
+    data=migrateCampusRevisionIdentities(data);
     persistCampusState(data);
     S = data;
     render();
