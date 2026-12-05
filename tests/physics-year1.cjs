@@ -181,6 +181,20 @@ assert.equal((9-2)*300,2100);
 assert.equal(1200/300,4);
 assert.ok(5*300>1200);
 assert.match(cycle6['questions-contemporaines'].result,/14 septembre 2015.*11 février 2016.*6,9 ms/);
+// Quatre compléments : choisir la durée, le pivot ou le seuil de mesure.
+vm.runInContext(fs.readFileSync('physique-enquetes-complements.js','utf8'),ctx);
+const extras=vm.runInContext('physicsInquiryExtras',ctx);
+assert.deepEqual(Object.keys(extras),['puissance','moments','induction-rotation','champs-et-courant']);
+assert.ok(Object.values(extras).every(row=>row.setup.length>110));
+const climb=60*g*3;
+assert.deepEqual([12,8].map(t=>Math.round(climb/t)),[147,221]);
+function supports(x){return [10*(.50-x)/.50,10*x/.50].map(Math.round);}
+assert.deepEqual([.25,.10,.30].map(supports),[[5,5],[8,2],[4,6]]);
+const halfFlux=.004*Math.cos(Math.PI/4);
+assert.deepEqual([(.004-halfFlux)/.01,halfFlux/.01,.004/.02].map(v=>v.toFixed(2)),['0.12','0.28','0.20']);
+const mN=(angle)=>1000*.02*.10*.05*Math.sin(angle*Math.PI/180);
+assert.deepEqual([0,30,90].map(angle=>mN(angle).toFixed(2)),['0.00','0.05','0.10']);
+assert.deepEqual([0,30,90].map(angle=>mN(angle)>=.06),[false,false,true]);
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);

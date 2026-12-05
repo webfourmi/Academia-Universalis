@@ -31,7 +31,7 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
-  const annualReadings=[
+  const allReadings=[
    ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
    ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
    ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
@@ -68,13 +68,19 @@ const {chromium,devices}=require('playwright');
    ['quantique-introduction',/2,0 nm.*1, 2 et 3 demi-ondes.*0,20 eV/,/milieu est un nœud.*chacune 1\/2/],
    ['noyaux-radioactivite',/64 jetons.*tirages sont indépendants.*deux tours/,/1\/√2, soit environ 70,7 %/],
    ['questions-contemporaines',/2 ms sur A et à 9 ms sur B.*300 km\/ms/,/1 200 ÷ 300 = 4 ms.*5 ms.*1 500 km/],
+   ['puissance',/60 kg.*3,0 m.*12 s.*9,81 m\/s²/,/147 W.*8 s de montée.*221 W/],
+   ['moments',/50 cm.*10 N.*10 cm de l’appui gauche/,/2,0 ÷ 0,50 = 4,0 N/],
+   ['induction-rotation',/une spire.*\+0,004 Wb.*0,02 s/i,/0,00283 Wb.*\+0,12 V.*\+0,28 V/],
+   ['champs-et-courant',/5 cm.*0,10 A.*0,02 T.*0°, 30° et 90°/,/0,06 mN.*0,05 mN.*0,10 mN/],
+
 
 
 
 
 
   ];
-  for (const [id,data,lesson] of annualReadings){
+  assert.deepEqual(allReadings.map(row=>row[0]).sort(),scope.expected.slice().sort());
+  for (const [id,data,lesson] of allReadings){
    await page.evaluate(id=>spaceLesson('physique',id),id);
    assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
@@ -201,7 +207,7 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
-  for (const [id,data,lesson] of annualReadings){
+  for (const [id,data,lesson] of allReadings){
    assert.match(dump.copy,data);
    assert.match(dump.copy,lesson);
    await page.evaluate(id=>spaceLesson('physique',id),id);
