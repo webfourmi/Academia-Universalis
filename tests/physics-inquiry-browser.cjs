@@ -31,6 +31,24 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
+  const cycleOne=[
+   ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
+   ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
+   ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
+   ['referentiels',/\+2 m\/s.*8 m.*2 m/,/6 \+ \(−2\) = 4 m/],
+   ['vitesse-acceleration',/1 m\/s.*0,50 m/,/−2 − \(−5\).*\+1 m\/s²/],
+   ['prevoir-mouvement',/0,40 m\/s.*0,30 s.*0,80 m\/s/,/0,135 m, soit 13,5 cm au lieu de 7,5 cm/],
+  ];
+  for (const [id,data,lesson] of cycleOne){
+   await page.evaluate(id=>spaceLesson('physique',id),id);
+   assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
+   assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
+   assert.match(await page.locator('[data-physics-explained]').textContent(),lesson,id);
+  }
+  await page.evaluate(()=>spaceLesson('physique','referentiels','lesson-physics-lab'));
+  const movingLab=page.locator('#lesson-physics-lab').locator('..');
+  assert.match(await movingLab.textContent(),/position dans le chariot à 3 s.*seule la situation à 3 s est commune/);
+  assert.equal(await page.evaluate(()=>physique.find(row=>row.id==='referentiels').physicsAnnualLab.model(2)),2);
   await page.evaluate(()=>spaceLesson('physique','mesures','physics-inquiry'));
   assert.ok(await panel.getByText(/La pièce fait 15,0 cm/).isVisible());
   const readings=panel.getByRole('table',{name:'Les trois lectures de chaque appareil (en cm)'});
@@ -148,6 +166,14 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
+  for (const [id,data,lesson] of cycleOne){
+   assert.match(dump.copy,data);
+   assert.match(dump.copy,lesson);
+   await page.evaluate(id=>spaceLesson('physique',id),id);
+   assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
+   assert.match(await page.locator('[data-physics-explained]').textContent(),lesson,id);
+  }
+
   await page.evaluate(()=>spaceLesson('physique','vitesse-acceleration','physics-practice-method-choice'));
   assert.match(await choice.textContent(),/0 m à 0 s, 6 m à 1 s, 10 m à 2 s et 12 m à 3 s/);
   assert.match(await transfer.textContent(),/24 m à 0 s, 20 m à 1 s, 14 m à 3 s et 8 m à 6 s/);

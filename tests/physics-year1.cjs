@@ -43,6 +43,28 @@ for(const id of [...annual,'puissance']){
  assert.equal(lesson.physicsAnnualLab,original.lab,id);
  assert.equal(lesson.revision,(original.revision??1)+1,id);
 }
+// Reconstruction des exemples du cycle I à partir des données présentées.
+vm.runInContext(fs.readFileSync('physique-enquetes-cycle1.js','utf8'),ctx);
+const cycle1=vm.runInContext('physicsInquiryCycle1',ctx);
+assert.ok(groups[0].ids.every(id=>cycle1[id].setup.length>80));
+const pendulum=L=>2*Math.PI*Math.sqrt(L/9.81);
+assert.equal(pendulum(.8)/pendulum(.2),2);
+const b=[149,150,151]; // mm
+assert.equal((Math.max(...b)-Math.min(...b))/2,1);
+assert.equal(b.reduce((a,x)=>a+x,0)/b.length-150,0);
+const route=[2,5,2],dt=6;
+assert.equal((route[2]-route[0])/dt,0);
+assert.equal((Math.abs(route[1]-route[0])+Math.abs(route[2]-route[1]))/dt,1);
+const mobile=physique.find(row=>row.id==='referentiels').physicsAnnualLab;
+assert.match(mobile.result,/dans le chariot/);
+assert.equal(mobile.model(2),2);
+assert.equal(mobile.model(0),8);
+assert.equal(6+(-2),4);
+assert.equal((-2-(-5))/3,1);
+assert.equal(1**2/.5,2);
+assert.equal((.3*.4+.5*.3*.1).toFixed(3),'0.135');
+assert.equal((.5*.3*.5).toFixed(3),'0.075');
+assert.equal((.4*.3+.5*.4*(.4/.8)).toFixed(2),'0.22');
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);

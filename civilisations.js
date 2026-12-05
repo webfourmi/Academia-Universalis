@@ -1377,7 +1377,7 @@ const physicsLabSpecs={
  'intro-physique':['Longueur du pendule (m)',0.2,0.8,0.1,0.4,'Période (s)','À petite amplitude, prévoir l’effet d’une longueur quadruplée.','T = 2π√(L/g) ; g = 9,81 m/s².'],
  'forces':['Force appliquée vers la droite (N)',0,20,1,6,'Accélération (m/s²)','Prévoir l’accélération d’un chariot de 2 kg sans frottement.','Dans ce modèle, la force horizontale résultante vaut F et a = F/m.'],
  'maths-physicien':['Pente (m/s)',-3,3,0.5,1,'Position (m)','Prévoir le signe de la pente.','x = 2 m + pt.'],
- 'referentiels':['Vitesse du repère (m/s)',-3,3,0.5,2,'Position relative (m)','Prévoir la position dans le repère mobile à 3 s.','xB = 8 m − Ut ; objet fixe dans A.'],
+ 'referentiels':['Vitesse du chariot par rapport au sol (m/s)',-3,3,0.5,2,'Position dans le chariot (m)','Prévoir la position dans le chariot à 3 s. Ici la boîte reste à 8 m du repère du sol pendant tout l’essai : seule la situation à 3 s est commune à l’enquête pour la vitesse +2 m/s.','Position dans le chariot = 8 m − U × t, avec U la vitesse du chariot par rapport au sol et t le temps en secondes. Les origines coïncident à 0 s.'],
  'vitesse-acceleration':['Accélération (m/s²)',-3,3,0.5,2,'Vitesse (m/s)','Prévoir le signe de la vitesse à 3 s.','v = at ; vitesse initiale nulle.'],
  'prevoir-mouvement':['Accélération (m/s²)',-3,3,0.5,2,'Position (m)','Prévoir la position à 3 s.','x = (1 m/s)t + ½at² ; x₀ = 0 m, v₀ = 1 m/s.']
 };
