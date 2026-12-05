@@ -10,7 +10,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  const ids=Object.keys(mathExcellenceCases);
- return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
+ return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
  }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
@@ -20,6 +20,21 @@ const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
 assert.deepEqual(result.scope,[...Array.from({length:6},(_,i)=>'fondements-'+(i+1)),...Array.from({length:30},(_,i)=>'math-a1-'+String(i+7).padStart(2,'0'))]);
 assert.deepEqual([...result.ids].sort(),result.scope.slice(6));
 assert.ok(result.foundation.every(row=>row[8]?.length>110));
+assert.ok(result.functions.every(row=>row[8]?.length>110));
+assert.equal(createHash('sha256').update(JSON.stringify(result.functions.map(row=>row.slice(0,8)))).digest('hex'),
+ 'af4fb64ad092434c9c1e034b3012f4280e62262bcff52bf1e77dd5fc6ab8ad48','Les consignes et corrigés historiques du cycle II restent inchangés.');
+const cost=n=>8-3*n;
+assert.deepEqual([1,2,3].map(n=>Math.max(0,cost(n))),[5,2,0]);
+assert.equal(Math.sqrt(6-2*3),0);
+assert.ok(!Number.isFinite(1/Math.sqrt(6-2*3)));
+assert.deepEqual([4.9,5.1,4.99,5.01].map(x=>Math.round(1/(x-5)**2)),[100,100,10000,10000]);
+assert.equal((64*Math.sqrt(.75)).toFixed(2),'55.43');
+assert.equal((64+48)/2,56);
+const phase=t=>2+3*Math.cos(Math.PI*t/6+Math.PI/2);
+assert.deepEqual([0,9,12,21].map(t=>Math.round(phase(t))),[2,5,2,5]);
+assert.equal(2*(-1)+1*2,0);
+assert.equal(2**2+1**2,(-1)**2+2**2);
+
 assert.equal(createHash('sha256').update(JSON.stringify(result.foundation.map(row=>row.slice(0,8)))).digest('hex'),
  'b6f8fb40806a0faaef15575e8e1a2bf888c8624280305be4bcb4801e4aa48210','Les questions et corrigés d’enquête historiques du cycle I restent inchangés.');
 // Éprouver les exemples du cycle I indépendamment du rendu.

@@ -1,0 +1,24 @@
+# Mathématiques A1 · Cycle II : Fonctions et modèles
+
+Relecture du 5 décembre 2026 : six leçons, de l’algèbre aux nombres complexes. Les hypothèses utiles apparaissent avant la réponse, y compris dans le document de lecture hors connexion. Questions, corrigés, anciens et nouveaux sujets de séminaire, notes et indices de section inchangés. Les nouveaux développements se lisent sans ouvrir un document externe.
+
+| Leçon | Regard professeur : résultat reproduit | Regard débutant : explication ajoutée | Regard examinateur : confusion à éviter |
+|---|---|---|---|
+| `math-a1-07` · Calcul algébrique, équations et inéquations | 8 − 3n ≤ 2 donne n ≥ 2 pour n entier naturel. À n = 3, le prix brut vaut −1 € ; avec plancher, il vaut 0 €. La borne n = 2 ne change pas dans ce cas. | Traduire « au plus », inverser le signe en divisant par −3 et vérifier exactement 2 € à la borne. | Le plancher de prix est une autre hypothèse ; ni le modèle brut ni son prolongement ne décrivent automatiquement un tarif réel. |
+| `math-a1-08` · Fonctions, domaines et composition | √(6−2x) accepte x ≤ 3 ; la fraction 1/√(6−2x) accepte seulement x < 3. | Passer les entrées par chaque opération et vérifier précisément x = 3. | « La racine existe » ne suffit pas pour autoriser la division par sa valeur. |
+| `math-a1-09` · Polynômes et fonctions rationnelles | (x²−25)/(x−5) tend vers 10 en 5. (x−5)/(x−5)³ se simplifie hors 5 en 1/(x−5)² et tend vers +∞ des deux côtés. | Deux expressions peuvent exclure le même point pour des comportements différents ; vérifier ce qui reste après simplification. | Ne pas remettre le point exclu et ne pas conclure automatiquement à des limites de signes opposés. |
+| `math-a1-10` · Exponentielles et logarithmes | 64→48→36 g : pertes de 16 puis 12 g à proportion constante. Entre 64 et 48 g dans la première heure, 56 g à 30 min avec le modèle linéaire et ≈ 55,43 g avec le modèle à taux relatif constant. | Distinguer « même pourcentage de baisse » et « mêmes grammes perdus ». Deux valeurs aux bornes ne fixent pas la trajectoire intermédiaire. | Pour annoncer une valeur entre deux heures, expliciter l’interpolation et ne pas la présenter comme une observation. |
+| `math-a1-11` · Trigonométrie et cercle | 3π/2 mène à (0 ; −1). Pour h(t) = 2 + 3 cos(πt/6 + π/2), période 12 s, h(0) = 2 et premier maximum 5 à t = 9 s. | Relier la rotation, l’angle, le point de départ et la lecture du maximum. | La hauteur initiale n’est pas le maximum ; pour dater un maximum, il faut la phase, pas seulement la période. |
+| `math-a1-12` · Complexes | De (2 ; 1) à (−1 ; 2) par multiplication par i : même norme √5 et produit scalaire nul. Le sens se lit sur (1 ; 0) qui devient (0 ; 1). | Le calcul cartésien −b + ia explique le quart de tour, sans exiger d’ouvrir un diagramme externe. | Une distance préservée ne suffit pas à donner le sens. Zéro reste fixe et n’a pas d’argument. |
+
+## Sources ciblées, consultées le 5 décembre 2026
+
+OpenStax / Rice University : [College Algebra, §2.7](https://openstax.org/books/college-algebra/pages/2-7-linear-inequalities-and-absolute-value-inequalities) pour la multiplication par un négatif ; [Precalculus 2e, §1.4](https://openstax.org/books/precalculus-2e/pages/1-4-composition-of-functions) pour la double condition de domaine et [§3.7](https://openstax.org/books/precalculus-2e/pages/3-7-rational-functions) pour trou et asymptote. Même collection : [§4.7](https://openstax.org/books/precalculus-2e/pages/4-7-exponential-and-logarithmic-models), passage à un modèle continu sous hypothèse ; [§5.2](https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions), cercle unité et angles ; [§8.5](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers), lien entre produits, modules et arguments. Les exemples ci-dessus sont originaux ; aucune figure ni aucun extrait reproduit. Les liens en anglais sont facultatifs.
+
+## Contrôles et reprise
+
+`tests/excellence-maths.cjs` confirme les calculs, les six jeux de données d’ouverture et les huit champs historiques de chaque enquête ; les trente nouveaux séminaires et les trente anciens sujets conservent leurs identifiants. `tests/a1-programmes.cjs`, `tests/refonte-smoke.cjs` et inventaire : 342 clés de leçon et 12 liens de mission conservés. Le test Chromium couvre les douze leçons des cycles I–II, leurs données avant réponse et leur disponibilité hors connexion, ainsi que la conservation de copies historiques.
+
+Les suites Chromium ciblée Mathématiques, Programmes A1 et Enquêtes A1 sont passées sur mobile simulé et hors connexion. Les contrôles GitHub restent à confirmer.
+
+Prochain lot : cycle III de mathématiques, **géométrie analytique, vecteurs et algèbre linéaire**, à partir de `math-a1-13`. Ne pas confondre projection et distance, redondance et contradiction, ni coordonnées et vecteur. Pas de fusion avant autorisation finale.

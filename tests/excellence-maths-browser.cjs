@@ -15,26 +15,33 @@ const {chromium,devices}=require('playwright');
       seminarArchive:{...S.seminarArchive,'math-math-a1-27-seminaire':[{date:new Date().toISOString(),stage:'first',text:'Mon archive sur P(B)=0.',feedback:'',grade:4}]}});
     showMath('fondements-2');
   });
-  const cycle1=[
+  const openingCases=[
    ['fondements-1',/côtés.*entiers strictement positifs.*2\(a \+ b\)/,/C = \(d\/2 ; √3 × d\/2\)/],
    ['fondements-2',/3 L.*4 récipients.*100 cL/,/1 ÷ 0 n’est défini/],
    ['fondements-3',/trois clés.*trois casiers.*b → 1/,/répare un élément manquant, pas une collision/],
    ['fondements-4',/A peut appeler uniquement α.*B peut appeler uniquement β/,/il faudrait trouver un élève sans aucun mentor/],
    ['fondements-5',/n² = 4m.*2k \+ 1/,/Tout entier relève bien de l’un de ces cas/],
    ['fondements-6',/n ≥ 0.*deux cases.*trois cases/,/2\(n \+ 1\)\/2 = \(n \+ 1\)\(n \+ 2\)\/2/],
+   ['math-a1-07',/8 − 3n euros.*n ≥ 0.*seuil est 2 €/,/nouveau modèle max\(0 ; 8 − 3n\) donne 0 €/],
+   ['math-a1-08',/réel.*6 − 2x.*√y.*zéro compris/,/racine seule vaut zéro.*donc x < 3/],
+   ['math-a1-09',/x² − 25.*1\/\(x − 5\).*x ≠ 5/,/4,99 et 5,01.*10 000/],
+   ['math-a1-10',/64 g.*75 %.*première et la deuxième heure/,/56 g à 30 min.*55,43 g/],
+   ['math-a1-11',/rayon 1.*\(1 ; 0\).*trois quarts de tour.*2π radians/,/premier maximum pour t ≥ 0 est à 9 s/],
+   ['math-a1-12',/2 \+ i.*\(2 ; 1\).*i² = −1/,/les rayons ont la même longueur √5.*2 × \(−1\) \+ 1 × 2 = 0/],
+
   ];
-  async function checkFoundation(){
+  async function checkOpeningCases(){
    const opening=page.locator('#a1-inquiry-opening');
-   for(const [id,data,reading] of cycle1){
+   for(const [id,data,reading] of openingCases){
     await page.evaluate(id=>showMath(id),id);
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
     assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),0,id);
     assert.match(await page.locator('#view').textContent(),reading,id);
    }
   }
-  await checkFoundation();
-  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,6)}));
-  for (const [,data] of cycle1) assert.match(copy,data);
+  await checkOpeningCases();
+  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,12)}));
+  for (const [,data] of openingCases) assert.match(copy,data);
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);
   const oldTransfer=page.locator('[data-math-transfer-feedback]');
@@ -83,7 +90,7 @@ const {chromium,devices}=require('playwright');
   await recall.getByRole('button',{name:'Enregistrer ma tentative'}).click();
   assert.match(await recall.locator('[data-a1-inquiry-feedback]').textContent(),/12\/30=40 %/);
   assert.match(await page.evaluate(()=>S.a1Inquiry['math:math-a1-27'].transfer.attempt),/catégories/);
-  await checkFoundation();
+  await checkOpeningCases();
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await note.inputValue(),/dénominateur/);
   assert.match(await page.evaluate(()=>S.notes['math-fondements-2-transfert-v064-tentative']),/divisible/);

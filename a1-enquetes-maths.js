@@ -74,7 +74,8 @@ registerA1Inquiry({math:{
  'Une salle interdit les groupes dont la moyenne des dépenses dépasse 11 €. Quatre personnes ont déjà dépensé ensemble 39 €. Une cinquième rejoint le groupe : quel montant maximal peut-elle dépenser sans infraction ?',
  'La moyenne vaut (39+x)/5. Le seuil correspond à une somme au plus égale à 55 €, donc x≤16 €. Pour une dépense x≥0, l’intervalle est [0;16] ; à 16 € la moyenne vaut exactement 11 €.',
  'Pourquoi tester un résultat d’équation après avoir divisé par une expression contenant x ?',
- 'Cette division exige que l’expression ne soit pas nulle. Il faut examiner séparément ses zéros, puis vérifier les candidats dans l’équation initiale.'
+ 'Cette division exige que l’expression ne soit pas nulle. Il faut examiner séparément ses zéros, puis vérifier les candidats dans l’équation initiale.',
+ 'Le modèle de prix est C(n) = 8 − 3n euros, où n est un nombre entier de bons, n ≥ 0. Le seuil est 2 €, égalité comprise. Pour cette question on utilise le modèle tel quel, sans ajouter de plancher à zéro.'
  ],
  'math-a1-08':[
  'Un moteur convertit une longueur disponible puis calcule sa racine. Quel réglage empêche le second calcul de démarrer ?',
@@ -84,7 +85,8 @@ registerA1Inquiry({math:{
  'Un graphique étire d’abord chaque distance x positive par le facteur 3 puis l’augmente de 4 ; un autre la décale de 4 puis l’étire. Peuvent-ils indiquer la même valeur pour une distance admissible ?',
  'Premier pipeline : 3x+4 ; second : 3(x+4)=3x+12. L’écart constant vaut 8 et aucune distance ne les rend égaux. Composer ne revient pas à commuter les opérations.',
  'Pour évaluer ln(v) après une première transformation, quelle condition faut-il imposer à v ? Que vérifier encore sur l’entrée ?',
- 'Exiger v>0 et vérifier que l’entrée est dans le domaine de la première transformation. C’est la sortie intermédiaire qui entre dans ln.'
+ 'Exiger v>0 et vérifier que l’entrée est dans le domaine de la première transformation. C’est la sortie intermédiaire qui entre dans ln.',
+ 'Le réglage x peut être n’importe quel réel. L’appareil calcule d’abord y = 6 − 2x, puis √y. Il s’agit d’une racine réelle : elle est définie pour y ≥ 0, zéro compris.'
  ],
  'math-a1-09':[
  'Un lecteur voit une valeur manquer dans un tableau et signale une explosion de la courbe. Le trou suffit-il à le prouver ?',
@@ -94,7 +96,8 @@ registerA1Inquiry({math:{
  'Un automate annonce un produit strictement positif à x=1 et à x=4. Sa formule est (x−2)(x−3). Peut-on extrapoler cette indication à toutes les valeurs entre 1 et 4 ?',
  'Non. Les facteurs sont de signes opposés pour 2<x<3, donc produit négatif ; aux bornes 2 et 3 il est nul, et dans les deux autres sous-intervalles positifs. Les valeurs 1 et 4 ne contrôlent pas l’intérieur.',
  'Un facteur apparaît au carré au numérateur et une fois au dénominateur. Sa simplification change-t-elle les exclusions du domaine ?',
- 'Non, la formule simplifiée vaut hors du zéro interdit ; on pourra éventuellement prolonger, mais c’est une nouvelle fonction au point exclu.'
+ 'Non, la formule simplifiée vaut hors du zéro interdit ; on pourra éventuellement prolonger, mais c’est une nouvelle fonction au point exclu.',
+ 'Compare f(x) = (x² − 25)/(x − 5) et g(x) = 1/(x − 5). Dans les deux cas, x est réel et x ≠ 5. On s’intéresse aux valeurs proches de 5, de chaque côté, et non à la valeur au point exclu.'
  ],
  'math-a1-10':[
  'Un traceur perd la même proportion par heure. Sa vitesse de perte en grammes reste-t-elle constante ?',
@@ -104,7 +107,8 @@ registerA1Inquiry({math:{
  'Deux débits initialement égaux évoluent en continu : l’un est multiplié par 2 au bout de 3 h, l’autre par 4 au bout de 8 h. Chacun a son propre taux relatif constant. Lequel croît plus vite dans ce modèle ?',
  'Les taux sont ln2/3 et ln4/8 = ln2/4, en h⁻¹. Le premier est plus grand, même si le second a affiché un facteur final plus grand sur une durée différente. La conclusion ne tient que tant que les taux restent constants.',
  'Peut-on utiliser ln(a+b)=ln a+ln b pour deux nombres positifs ? Donne un contrôle simple.',
- 'Non : ln(1+1)=ln2 et ln1+ln1=0. L’identité avec une somme de logarithmes concerne le produit ab.'
+ 'Non : ln(1+1)=ln2 et ln1+ln1=0. L’identité avec une somme de logarithmes concerne le produit ab.',
+ 'À l’instant de départ, la masse fictive est de 64 g. À la fin de chaque heure, il reste 75 % de ce qui était présent une heure plus tôt. Compare les pertes en grammes pendant la première et la deuxième heure.'
  ],
  'math-a1-11':[
  'Un cadran tourne de trois quarts de tour en sens antihoraire. Dans quelle direction pointe-t-il si le départ est l’axe horizontal positif ?',
@@ -114,7 +118,8 @@ registerA1Inquiry({math:{
  'Une balise répète ses éclats toutes les 12 s. Après 44 s, le technicien veut comparer l’état du cycle à un relevé de sa première période. Quel instant chercher, et quelle hypothèse rend cette comparaison légitime ?',
  '44 = 3×12+8 : chercher à 8 s. La balise doit reproduire le même cycle avec la même phase de départ et la même période ; on ne déduit pas la luminosité sans le relevé.',
  'Convertis un angle de 135° et explique sans calculatrice le signe de son cosinus.',
- '135×π/180=3π/4 rad. Au deuxième quadrant l’abscisse du point du cercle est négative ; le cosinus l’est donc.'
+ '135×π/180=3π/4 rad. Au deuxième quadrant l’abscisse du point du cercle est négative ; le cosinus l’est donc.',
+ 'Cercle de rayon 1, centré à l’origine du repère, départ au point (1 ; 0). On tourne de trois quarts de tour dans le sens inverse des aiguilles d’une montre, convention positive. Un tour fait 2π radians.'
  ],
  'math-a1-12':[
  'Peut-on tourner la direction d’un point sans changer sa distance à l’origine en multipliant son écriture complexe ?',
@@ -124,7 +129,8 @@ registerA1Inquiry({math:{
  'Une caméra fait correspondre le point 2 à l’écran au point 2+2i après une transformation centrée en l’origine, identique pour tous les points et décrite par un facteur complexe. Où ira le point 2i ? Décris ce que fait la transformation à une distance.',
  'Le facteur est (2+2i)/2=1+i. Appliqué à 2i il donne −2+2i. Le module du facteur vaut √2 : toutes les distances à l’origine sont multipliées par √2 ; l’angle ajouté vaut π/4.',
  'Pourquoi 0 ne peut-il pas fournir l’angle à additionner dans une écriture polaire ?',
- 'Un angle représente une direction non nulle ; avec un rayon nul, tous les angles donnent le même point 0 et aucun argument n’est défini.'
+ 'Un angle représente une direction non nulle ; avec un rayon nul, tous les angles donnent le même point 0 et aucun argument n’est défini.',
+ 'On représente z = 2 + i par le point (2 ; 1). On compare les produits (−1)z et iz, avec i² = −1. La distance d’un complexe a + ib à l’origine vaut √(a² + b²).'
  ],
  'math-a1-13':[
  'Deux déplacements de même longueur dans des directions différentes donnent-ils la même avancée vers l’est ?',
