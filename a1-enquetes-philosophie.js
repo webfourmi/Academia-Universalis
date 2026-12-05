@@ -272,7 +272,8 @@ registerA1Inquiry({philosophie:{
  'Une coopérative distribue ses tâches par héritage familial ; ses résultats sont bons et les nouveaux membres ne peuvent changer de rôle. Que devrait examiner une révision du règlement ?',
  'Distinguer ce que la répartition produit et ce qu’autorise sa méthode d’attribution. Examiner les fins de la coopération, les avantages et risques de donner une voix aux nouveaux, puis vérifier qui bénéficie réellement du règlement. Un autre partage peut préserver la coordination.',
  'Pourquoi une analogie entre un individu et une cité ne donne-t-elle pas une règle d’application directe ?',
- 'Elle fait correspondre certaines relations, pas tous les sujets, droits ou fonctions. Préciser ce qui est comparé et où la similarité s’arrête.'
+ 'Elle fait correspondre certaines relations, pas tous les sujets, droits ou fonctions. Préciser ce qui est comparé et où la similarité s’arrête.',
+ "Dans une bibliothèque fictive, chaque équipe a une tâche : acquérir, ranger ou prêter. Les livres demandés arrivent à temps. Mais les lecteurs de l’annexe ne peuvent ni proposer une modification des règles de prêt ni demander qu’une décision soit revue. Distingue ce qu’on sait du fonctionnement et ce qu’il reste à justifier sur les règles."
 ],
 'contrat-social':[
  'S’accorder pour créer un arbitre commun autorise-t-il à lui donner n’importe quel pouvoir ?',
@@ -282,7 +283,8 @@ registerA1Inquiry({philosophie:{
  'Une association délègue à un membre les conflits de réservation. Il fonctionne bien, mais décide désormais des admissions sans article voté. Que défendre ou modifier ?',
  'Garder l’arbitrage peut servir la sécurité des accords. Contester l’extension aux admissions exige de distinguer la portée du mandat et la façon de fixer une règle publique. Proposer une compétence définie, un contrôle et une procédure générale, sans supposer que le succès passé suffit à tout autoriser.',
  'Pourquoi un accord réel de quelques habitants n’épuise-t-il pas une argumentation sur la légitimité ?',
- 'Il reste à examiner consentement, personnes affectées, conditions et limites de l’autorité. Le raisonnement normatif dépasse la seule preuve qu’un accord a eu lieu.'
+ 'Il reste à examiner consentement, personnes affectées, conditions et limites de l’autorité. Le raisonnement normatif dépasse la seule preuve qu’un accord a eu lieu.',
+ "Sur une île fictive, deux villages ne s’accordent pas sur leurs engagements. Un arbitre tranche rapidement les litiges et les deux villages appliquent ses décisions. Il peut prolonger seul sa mission ; seuls les délégués du premier village écrivent les règles qui s’appliquent aux deux. Distingue les trois questions : faire respecter un accord, limiter un mandat et établir une règle pour tous."
 ],
 'personne-communaute-afrique':[
  'Dans une communauté, un membre isolé perd-il ce qui fait de lui une personne ?',
@@ -292,7 +294,8 @@ registerA1Inquiry({philosophie:{
  'Un comité scolaire propose un droit d’appel réservé aux élèves qui participent souvent aux activités. Quel désaccord pourrait durer même si tout le monde apprécie leur engagement ?',
  'L’engagement peut mériter une reconnaissance sans être la condition du recours. Examiner s’il existe un statut commun et si l’exclusion dégrade les liens que la règle voulait favoriser. Une communauté peut être formée par la critique autant que par l’adhésion.',
  'En quoi apprendre auprès des autres et devoir accepter toutes leurs règles sont-ils deux affirmations ?',
- 'La première décrit un soutien ou une formation. La seconde fixe une obligation et demande une justification sur la règle, notamment face à un désaccord ou à un droit.'
+ 'La première décrit un soutien ou une formation. La seconde fixe une obligation et demande une justification sur la règle, notamment face à un désaccord ou à un droit.',
+ "Dans une bibliothèque associative fictive, les bénévoles très actifs reçoivent des remerciements publics. Le règlement donne normalement à chaque membre le droit de faire revoir un refus de prêt. Un nouveau membre conteste une règle ; on lui refuse ensuite l’accès à ce recours au motif qu’il a peu contribué. Compare ce que mérite une contribution et ce qui est dû à chaque membre."
 ],
 'rawls-equite':[
  'Quelles règles accepterais-tu si tu connaissais le fonctionnement d’une société, mais pas la place que tu y occuperais ?',
@@ -302,7 +305,8 @@ registerA1Inquiry({philosophie:{
  'Un réseau de bibliothèques fictif doit choisir entre deux plans garantissant les mêmes libertés et les mêmes chances d’accès aux postes. Selon un indicateur fictif de ressources municipales par tranche de population, le plan A donne 3 unités à la tranche la moins dotée et 12 à l’autre ; B donne 5 et 8. La directrice préfère A parce qu’il totalise 15 unités. Quel plan défendrais-tu dans le cadre du cours et que voudrais-tu vérifier sur l’indicateur ?',
  'Sous les hypothèses, B améliore l’indice de la tranche la moins dotée (5 plutôt que 3), même si le total est plus bas (13 au lieu de 15). Un avantage agrégé ne remplace pas l’examen de la tranche qui dispose du moins. En situation réelle, vérifier par exemple si les unités mesurent des ressources utilisables ou la seule dépense annoncée, et confirmer les conditions de libertés et de chances ; cet exemple ne transforme pas le principe en classement de toutes les politiques municipales.',
  'Le voile d’ignorance interdit-il de savoir que des inégalités existent ?',
- 'Non. On peut connaître des faits généraux ; c’est sa propre position et ses avantages particuliers qui sont masqués pour éviter un choix biaisé.'
+ 'Non. On peut connaître des faits généraux ; c’est sa propre position et ses avantages particuliers qui sont masqués pour éviter un choix biaisé.',
+ "Trois projets fictifs concernent deux groupes d’effectifs égaux. Les nombres sont des indices comparables de ressources par personne, pas de bonheur. Pour le groupe durablement le moins avantagé et l’autre, dans cet ordre : A donne 2 et 10, B donne 4 et 7, C donne 6 et 12. A et B garantissent les mêmes libertés de base et une égalité équitable des chances. C retire le droit de vote au premier groupe. Distingue conditions préalables, situation du groupe le moins avantagé et somme des indices."
 ],
 'beauvoir-liberte-situation':[
  'Deux personnes autorisées à faire le même choix ont-elles nécessairement les mêmes possibilités ?',
@@ -312,7 +316,8 @@ registerA1Inquiry({philosophie:{
  'Un conservatoire fictif ouvre à toutes et tous le choix entre direction de groupe et accompagnement. Les invitations personnelles à essayer la direction ne partent qu’à un groupe ; l’autre peut déposer sa candidature, mais se voit régulièrement confier l’accompagnement sans avoir été consulté. Le registre dit que ces personnes choisissent librement l’accompagnement. Quelle part du constat soutiendrais-tu et quelle autre pièce changerait ta lecture ?',
  'Le registre peut constater une répartition, pas la préférence libre de tout le monde. L’ouverture formelle existe, mais les encouragements et l’attribution des rôles façonnent les options effectives. Vérifier qui a effectivement pu tester la direction, qui pouvait décliner l’accompagnement et ce qu’indiquent des entretiens volontaires distincts. Un témoignage attestant une préférence n’annulerait pas automatiquement l’asymétrie pour tout le groupe.',
  'Pourquoi deux choix semblables n’attestent-ils pas des libertés identiques ?',
- 'Le même résultat peut suivre un choix entre plusieurs alternatives ou une situation sans solution réaliste de remplacement. Il faut examiner les conditions et les options.'
+ 'Le même résultat peut suivre un choix entre plusieurs alternatives ou une situation sans solution réaliste de remplacement. Il faut examiner les conditions et les options.',
+ "Dans un établissement fictif, deux étudiantes ont le droit de postuler au même poste. La première dispose de deux soirs libres par semaine et connaît une ancienne titulaire. La seconde doit assurer deux soirs d’accueil et ne peut pas les échanger ; elle peut quand même envoyer sa candidature. On ne sait pas si elles désirent toutes deux le poste. Distingue le droit de faire acte de candidature, les moyens de préparer ce choix et la préférence de chacune."
 ],
 'droits-desobeissance':[
  'Une règle correctement adoptée peut-elle encore faire l’objet d’une objection de justice ?',
@@ -322,7 +327,8 @@ registerA1Inquiry({philosophie:{
  'Une assemblée accepte à l’unanimité une règle d’inscription dont seuls les habitués connaissent les délais. Qu’est-ce qui rendrait raisonnable une révision, même sans contester le vote ?',
  'Vérifier qui pouvait s’inscrire en réalité et si la règle annonçait son objectif. Distinguer validité de la procédure et accès égal à sa participation. Proposer une information accessible puis une possibilité de recours, en évaluant le coût de l’attente pour les exclus.',
  'Pourquoi prendre en compte le coût de l’attente lorsqu’on évalue une objection ?',
- 'Ne rien changer prolonge parfois la situation contestée. L’attente distribue donc des avantages et des charges ; elle n’est pas nécessairement neutre.'
+ 'Ne rien changer prolonge parfois la situation contestée. L’attente distribue donc des avantages et des charges ; elle n’est pas nécessairement neutre.',
+ "Dans un conseil fictif, le règlement est voté selon les règles prévues. Depuis ce vote, seules les personnes pouvant s’inscrire en journée au guichet prennent la parole ; le guichet ouvre de 10 h à 16 h. Plusieurs usagers travaillent pendant toute cette plage. Ils peuvent écrire au conseil, qui ne réexaminera le règlement que dans six mois. Sépare la façon dont la règle a été adoptée, ses effets et ce qui se passerait pendant l’attente."
 ],
 'etre-metaphysique':[
  'Quand une table est réparée pièce après pièce, qu’est-ce qui ferait que ce soit toujours la même ?',
@@ -591,3 +597,31 @@ const philosophieCycleFourWorkedArguments={
  'bioethique-dilemmes':['Consentement et dignité','Exemple guidé. Un club a demandé des retours pour améliorer ses séances. Une brochure publique serait un autre usage, même si les prénoms sont retirés. Vérifie séparément ce que les personnes savaient, si un refus serait réellement sans coût, et si un détail rare pourrait tout de même les rendre reconnaissables. La Déclaration de l’UNESCO (articles 5, 6 et 8) donne des repères sur autonomie, consentement et vulnérabilité. Objection : supprimer les détails réduit le risque, mais ne répond pas à la question de l’accord pour le nouvel usage. Le cas sert à comparer ces raisons, pas à prononcer un avis juridique ou médical.']
 };
 registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleFourWorkedArguments));
+
+const philosophieCycleFiveWorkedArguments={
+ "cite-justice-anciens": [
+  "Tester par un cas de coopération",
+  "Exemple guidé. Imagine une cantine où cuisine, service et achats se coordonnent si bien qu’aucun plat n’arrive en retard. Dans la République de Platon (IV, 433a–434c), faire ce qui revient à chaque partie est une idée centrale ; notre cantine illustre la coordination, mais ne reconstitue pas la cité du dialogue. Fais varier le cas : la direction choisit un fournisseur uniquement pour s’enrichir, sans rien changer à la ponctualité. Dans la Politique d’Aristote (III, 6–7), demande si le pouvoir vise l’avantage commun ou l’intérêt de ceux qui gouvernent. La ponctualité ne départage pas ces deux finalités. Objection : un fournisseur lié à la direction peut aussi être le meilleur. Le lien seul ne prouve pas l’abus ; il faut examiner les raisons de la décision."
+ ],
+ "contrat-social": [
+  "Comparer trois conditions",
+  "Exemple guidé. Des commerçants fictifs financent un atelier de réparation commun. Un arbitre fait enfin respecter le calendrier : cela éclaire le problème de la sécurité des accords chez Hobbes (Léviathan, XVII). Il réaffecte ensuite les cotisations à des dépenses privées : le mandat ne vaut pas pour n’importe quelle fin, point mis en lumière par Locke (Second traité, §§123–131). Enfin, la majorité vote un horaire réservé à ses seuls membres. Rousseau (Du contrat social, II, 3) invite à distinguer cet avantage particulier de l’intérêt commun. Objection : des horaires différents peuvent servir un besoin commun. Demande alors à qui ils sont ouverts, sur quel critère et pour quelle raison. Cet atelier n’est ni un État ni un exemple historique de pacte."
+ ],
+ "personne-communaute-afrique": [
+  "Deux accentuations",
+  "Exemple guidé. Dans un atelier de couture fictif, les échanges apprennent à une débutante des gestes qu’elle ne connaissait pas. Elle peut ensuite signaler que les machines sont toujours attribuées aux mêmes. Dans Tradition and Modernity, chap. 2, Kwame Gyekye défend une conception qui reconnaît le rôle formateur de la communauté sans effacer l’autonomie ni la valeur de l’individu. On peut donc distinguer ce que la personne a appris des autres de l’obligation d’accepter une règle particulière. Objection : les membres doivent rendre des services en retour. Même si c’est le cas, cette obligation ne suffit pas à justifier que les moins actifs perdent le droit de critiquer la répartition. Ce raisonnement illustre une position située, pas un consensus africain."
+ ],
+ "rawls-equite": [
+  "Objection et portée",
+  "Exemple guidé. Lis d’abord les règles du jeu, puis les chiffres. Dans A Theory of Justice (éd. révisée, 1999, §13), John Rawls compare les perspectives des moins avantagés dans un cadre qui garantit des libertés égales et l’égalité équitable des chances. Imagine deux systèmes de formation professionnelle qui respectent ces conditions. Chaque ligne donne des indices de ressources par personne pour deux groupes de taille égale, le moins avantagé en premier : X donne 4 et 4 ; Y donne 6 et 10. Y est inégal mais améliore le premier indice de 2 points. Ajoute Z (7 et 11) : il réserve les postes les mieux payés aux enfants des cadres. Z ne devient pas préférable grâce au 7, car la condition de chances équitables n’est plus remplie. Ce tableau ne mesure ni le bonheur ni toute la justice d’une institution réelle."
+ ],
+ "beauvoir-liberte-situation": [
+  "Être libre avec d’autres",
+  "Exemple guidé. Deux jeunes femmes peuvent accepter un emploi rémunéré. L’une garde son salaire et peut se loger ; l’autre n’a pas accès à son revenu et ne peut payer le trajet seule. La règle autorise le travail aux deux, mais cette permission ne rend pas les projets également réalisables. Dans Le Deuxième Sexe, tome II, « La femme indépendante », Simone de Beauvoir examine à la fois ce que change l’autonomie économique et ce qu’elle ne suffit pas à abolir. Objection : disposer de son salaire change beaucoup. Justement : ne minimise pas le gain, mais ne déduis pas de ce seul levier la disparition des attentes sociales ni la décision que chacune prendra. Le cas est inventé, distinct du contexte historique de l’ouvrage."
+ ],
+ "droits-desobeissance": [
+  "Un texte en situation",
+  "Exemple guidé. Dans la Lettre de la prison de Birmingham (16 avril 1963), Martin Luther King Jr. répond à des personnes qui demandent de patienter : pour ceux qui subissent la ségrégation, le délai prolonge une injustice présente. Pour isoler le raisonnement, sans comparer la gravité des situations, imagine un centre fictif qui reporte de quatre mois l’ouverture d’une entrée accessible. L’activité se poursuit à l’identique pour les visiteurs déjà admis ; d’autres perdent quatre mois d’accès. Objection : des travaux peuvent exiger un délai. Vérifie s’il existe un accès provisoire et si la durée est justifiée. Le raisonnement ne conclut ni que tout délai est injuste ni que toute forme de contestation est justifiée."
+ ]
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleFiveWorkedArguments));

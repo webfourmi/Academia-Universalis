@@ -78,7 +78,30 @@ const {chromium,devices}=require('playwright');
   const oldEthics=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),ethicsOpenings.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(oldEthics)).digest('hex'),
     '2b9473e5de8bd99a86cf732330d938a089809b4d326931d4860883c1adadbd64');
-  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings,...ethicsOpenings];
+  const societyOpenings=[
+   ['cite-justice-anciens',/acquérir, ranger ou prêter.*lecteurs de l’annexe.*demander qu’une décision soit revue/,/La ponctualité ne départage pas ces deux finalités/],
+   ['contrat-social',/deux villages.*prolonger seul.*premier village/,/des horaires différents peuvent servir un besoin commun/],
+   ['personne-communaute-afrique',/remerciements publics.*chaque membre.*peu contribué/,/Kwame Gyekye défend une conception.*les moins actifs perdent le droit de critiquer/],
+   ['rawls-equite',/A donne 2 et 10, B donne 4 et 7, C donne 6 et 12.*C retire le droit de vote/,/Y est inégal mais améliore le premier indice de 2 points.*condition de chances équitables/],
+   ['beauvoir-liberte-situation',/deux soirs libres.*deux soirs d’accueil.*On ne sait pas si elles désirent/,/« La femme indépendante ».*ne déduis pas de ce seul levier/],
+   ['droits-desobeissance',/de 10 h à 16 h.*toute cette plage.*dans six mois/,/d’autres perdent quatre mois d’accès/]
+  ];
+  const oldSociety=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),societyOpenings.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(oldSociety)).digest('hex'),
+    'f5fa3d8b06cf3c98654f35d8e2327ffd0acb75d7625fcdaa2cb7c7fd9a7609e8');
+  const rankRawls=plans=>plans.filter(({liberty,opportunity})=>liberty&&opportunity)
+    .map(({name,x,y})=>({name,min:Math.min(x,y),total:x+y})).sort((a,b)=>b.min-a.min);
+  assert.deepEqual(rankRawls([
+   {name:'A',x:2,y:10,liberty:true,opportunity:true},
+   {name:'B',x:4,y:7,liberty:true,opportunity:true},
+   {name:'C',x:6,y:12,liberty:false,opportunity:true}
+  ]),[{name:'B',min:4,total:11},{name:'A',min:2,total:12}]);
+  assert.deepEqual(rankRawls([
+   {name:'X',x:4,y:4,liberty:true,opportunity:true},
+   {name:'Y',x:6,y:10,liberty:true,opportunity:true},
+   {name:'Z',x:7,y:11,liberty:true,opportunity:false}
+  ]),[{name:'Y',min:6,total:16},{name:'X',min:4,total:8}]);
+  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings,...ethicsOpenings,...societyOpenings];
 
 
   const legacyIds=philosophyOpenings.map(([id])=>id);
@@ -116,6 +139,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, vingt-quatre dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
