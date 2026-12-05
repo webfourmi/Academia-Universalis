@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
 const {chromium,devices}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
@@ -10,12 +11,12 @@ const {chromium,devices}=require('playwright');
   const scope=await page.evaluate(()=>{
    const courses=[histoire,antiquite];
    return {count:courses.flatMap(c=>c.lessons).length,
-    complete:courses.flatMap(c=>c.lessons.filter(l=>a1InquiryFor(c.key,l.id)?.length===8)).length,
+    complete:courses.flatMap(c=>c.lessons.filter(l=>[8,9].includes(a1InquiryFor(c.key,l.id)?.length))).length,
     rows:Object.entries(historyProofReadings).flatMap(([course,items])=>Object.entries(items).map(([id,[title,text]])=>[course,id,title,text]))};
   });
   assert.equal(scope.count,36);
   assert.equal(scope.complete,36);
-  assert.equal(scope.rows.length,8);
+  assert.equal(scope.rows.length,12);
   assert.equal(Math.round((8/12)*1000)/10,66.7);
   assert.equal(Math.round((10/12)*1000)/10,83.3);
   assert.equal(18/90*100,20);
@@ -30,17 +31,51 @@ const {chromium,devices}=require('playwright');
      await page.locator('.lesson-plan a[href^="#lesson-section-"]').last().getAttribute('href').then(anchor=>anchor.slice(1)),id);
    assert.equal(await page.locator('.lesson-plan').getByText(title,{exact:true}).count(),0,id);
   }
+  const origins=[
+   ['evolution-humaine',/Pièce A.*Pièce B.*allongée/],
+   ['migrations-humaines',/23 000 à 21 000 ans.*pollen terrestre.*sédiments/],
+   ['mobilites',/chassés en automne.*chassés au printemps.*épisodes distincts/],
+   ['neolithiques',/27 % à 39 %.*Xihuatoxtla.*amidon/],
+   ['villages-neolithiques',/Jéricho.*Çatalhöyük.*ni d’une liste de travailleurs/],
+   ['methodes-archeologiques',/terrier qui tranche ce sol.*graine se trouve dans C/]
+  ];
+  const originsHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),origins.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(originsHistoric)).digest('hex'),
+    '9d3a6527eeb0ba687349a4aad706f354b0c39571359e5cab875dba5987386a76');
+  async function checkOrigins(reopened=false){
+   for(const [id,data] of origins){
+    await page.evaluate(id=>spaceLesson('histoire',id),id);
+    const opening=page.locator('#a1-inquiry-opening');
+    assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
+    assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),reopened&&id==='methodes-archeologiques'?1:0,id);
+    assert.equal(await opening.locator('[data-a1-inquiry-feedback] details[open]').count(),0,id);
+    assert.equal(await opening.locator('textarea').count(),1,id);
+   }
+  }
+  await checkOrigins();
+  const copy=await page.evaluate(()=>offlineCourseDocument({...histoire,lessons:histoire.lessons.slice(0,6)}));
+  for (const [id,data] of origins){
+   assert.match(copy,data,id);
+   const reading=scope.rows.find(([course,key])=>course==='histoire'&&key===id);
+   assert.ok(reading&&copy.includes(reading[2]),id);
+  }
+  await page.evaluate(()=>spaceLesson('histoire','methodes-archeologiques'));
+  await page.evaluate(()=>jumpToStudySection('a1-inquiry-opening'));
+  await page.locator('#a1-inquiry-opening textarea').fill('Le sol était déjà présent avant le creusement du terrier.');
+  await page.locator('#a1-inquiry-opening').getByRole('button',{name:'Mettre ma réponse à l’épreuve'}).click();
   await page.evaluate(()=>spaceLesson('histoire','qin-administration'));
   await page.evaluate(()=>jumpToStudySection('a1-inquiry-transfer'));
   await page.locator('#a1-inquiry-transfer textarea').fill('Ne pas compter les deux zones illisibles comme des décisions sans signature.');
   await page.locator('#a1-inquiry-transfer').getByRole('button',{name:'Enregistrer ma tentative'}).click();
   await c.setOffline(true);
   await page.reload();
+  await checkOrigins(true);
+  assert.match(await page.locator("#a1-inquiry-opening textarea").inputValue(),/avant le creusement/);
   await page.evaluate(()=>spaceLesson('histoire','qin-administration'));
   await page.evaluate(()=>jumpToStudySection('a1-inquiry-transfer'));
   assert.ok(await page.getByRole('heading',{name:'Compter les signatures sans inventer les deux feuilles manquantes',exact:true}).isVisible());
   assert.match(await page.locator('#a1-inquiry-transfer textarea').inputValue(),/zones illisibles/);
   assert.deepEqual(errors,[]);
-  console.log('Histoire : 36 enquêtes, huit exemples visibles et conservation d’une tentative hors connexion.');
+  console.log('Histoire : 36 enquêtes, douze exemples visibles, données et tentatives des premières leçons hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -8,7 +8,8 @@ registerA1Inquiry({
  'Deux assemblages fossiles fictifs contemporains associent des formes de bassin et de dentition différentes. Peut-on dire lequel est le descendant de l’autre ?',
  'Non : ni leur contemporanéité ni une ressemblance partielle n’indiquent un sens de filiation. Comparer plusieurs caractères, échantillons et niveaux datés ; une chronologie compatible et davantage d’indices de parenté seraient nécessaires.',
  'Pourquoi un fossile ancien d’une espèce ne date-t-il pas nécessairement son apparition ?',
- 'Il atteste la présence de cette espèce à une date et à un endroit ; d’autres traces moins bien conservées pourraient être plus anciennes.'
+ 'Il atteste la présence de cette espèce à une date et à un endroit ; d’autres traces moins bien conservées pourraient être plus anciennes.',
+ 'Jebel Irhoud (Maroc), comparaison publiée par Hublin et ses collègues en 2017. Pièce A : la forme de la face des fossiles étudiés ressemble à celle de Sapiens plus récents. Pièce B : la boîte qui entoure le cerveau est plus allongée que chez ces humains récents. Compare ces deux régions au même ensemble de référence.'
  ],
  'migrations-humaines':[
  'Un voyage ancien est dessiné par une flèche reliant deux sites. Est-ce la seule façon d’expliquer les marques laissées au sol ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({
  'Deux caps fictifs portent des foyers du même âge de part et d’autre d’un détroit. Une brochure affirme que le premier groupe a traversé depuis le second. Que garder de la phrase ?',
  'Garder l’observation des deux présences et la compatibilité chronologique ; ni l’identité des groupes ni le sens de traversée ne sont établis. Comparer les chaînes de fabrication et les niveaux datés d’autres lieux, puis envisager une provenance commune ou des occupations indépendantes.',
  'Que faut-il vérifier quand deux méthodes donnent un âge voisin pour le même site ?',
- 'Qu’elles évaluent bien des événements liés au dépôt ou à la trace, et que leurs biais ne se recouvrent pas entièrement.'
+ 'Qu’elles évaluent bien des événements liés au dépôt ou à la trace, et que leurs biais ne se recouvrent pas entièrement.',
+ 'À White Sands (Nouveau-Mexique), toutes les empreintes du dossier viennent d’un secteur du même ancien bassin. Les graines aquatiques ont d’abord donné environ 23 000 à 21 000 ans ; du pollen terrestre des mêmes horizons et des sédiments de la séquence datés par luminescence ont ensuite donné des âges compatibles. Aucun site intermédiaire ni itinéraire n’est fourni (Pigati et al., 2023).'
  ],
  mobilites:[
  'Un village a des murs solides et des foyers. Cela suffit-il pour affirmer que des habitants étaient là tout l’hiver ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({
  'Sur une île fictive, trois abris contiennent surtout des coquilles d’été. Une carte scolaire les présente comme de simples campements d’été. Quelle recherche pourrait contredire cette conclusion ?',
  'Rechercher des vestiges d’activités saisonnières qui se conservent autrement, par exemple des otolithes ou des traces de stockage, dans des couches bien séparées. La collecte estivale peut être une activité parmi d’autres ; contrôler la conservation et le choix des lieux échantillonnés.',
  'Pourquoi ne faut-il pas réunir tous les indices saisonniers de plusieurs couches dans un même total ?',
- 'Les couches peuvent dater d’épisodes différents ; le total perd la succession des événements et peut simuler une occupation permanente.'
+ 'Les couches peuvent dater d’épisodes différents ; le total perd la succession des événements et peut simuler une occupation permanente.',
+ 'Site fictif : des murs et des foyers sont conservés. Une couche contient des dents d’animaux chassés en automne, une autre des dents d’animaux chassés au printemps. Les deux couches sont des épisodes distincts ; rien n’indique le temps qui les sépare. Les saisons concernent les animaux, pas directement le séjour des habitants.'
  ],
  neolithiques:[
  'Un archéologue trouve des plantes utiles dans un habitat. Peut-il annoncer que le groupe les a domestiquées ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({
  'Dans une vallée fictive, des graines d’orge grossissent entre deux couches ; la seconde correspond à un apport de terre plus humide. Que pourrais-tu examiner avant de conclure à une domestication ?',
  'Comparer des séries d’orge à conditions comparables, vérifier les biais de conservation et distinguer un effet du milieu d’un caractère héréditaire et durable. Chercher un autre caractère lié au cycle de reproduction : une seule hausse de taille ne départage pas les mécanismes.',
  'Dans un dossier de riz, le pourcentage d’épillets d’un type et la part du riz dans tous les végétaux sont-ils interchangeables ?',
- 'Non : le premier a pour dénominateur les épillets mesurés ; le second compte la place relative du riz parmi les restes végétaux.'
+ 'Non : le premier a pour dénominateur les épillets mesurés ; le second compte la place relative du riz parmi les restes végétaux.',
+ 'Deux sites différents. À Tianluoshan (Chine), la part des bases d’épillets de riz dont les grains se détachent moins facilement passe d’environ 27 % à 39 % des bases comparées (Fuller et al., 2009). À Xihuatoxtla (Mexique), des microrestes végétaux, dont de l’amidon attribué au maïs, sont analysés sur des outils ; l’enquête s’appuie aussi sur les sédiments associés (Piperno et al., 2009).'
  ],
  'villages-neolithiques':[
  'Un grand chantier prouve-t-il que les habitants obéissaient à un chef unique ?',
@@ -48,7 +52,8 @@ registerA1Inquiry({
  'Une digue ancienne fictive longe quatre hameaux. Chaque tronçon diffère par ses matériaux, mais tous ont une hauteur comparable. Quel dossier construirais-tu pour juger s’il existait une direction commune ?',
  'Dater ensemble les tronçons et leurs réparations, comparer les approvisionnements et rechercher des traces indépendantes de répartition du travail. Une longueur ou hauteur commune peut venir d’une contrainte d’eau ou d’un accord sans chef ; des matériaux différents peuvent être locaux malgré un projet commun.',
  'Une grande surface occupée sur un tell donne-t-elle le nombre d’habitants à un instant précis ?',
- 'Non : elle peut additionner des phases d’occupation. Il faut isoler les maisons contemporaines et justifier le nombre estimé d’habitants par maison.'
+ 'Non : elle peut additionner des phases d’occupation. Il faut isoler les maisons contemporaines et justifier le nombre estimé d’habitants par maison.',
+ 'À Jéricho, la tour en pierre atteste un chantier collectif. À Çatalhöyük, en Anatolie, certaines maisons et leurs inhumations appartiennent à des niveaux séparés dans le temps. Les deux sites ne forment pas un seul village et on ne dispose ici ni d’une liste de travailleurs ni d’un registre de décisions.'
  ],
  'methodes-archeologiques':[
  'Une graine datée se trouve dans le trou qui traverse un sol. Quelle histoire essaierais-tu vraiment de dater ?',
@@ -58,7 +63,8 @@ registerA1Inquiry({
  'Sous un plancher fictif, une rigole tranche un sol d’argile. Le comblement de la rigole contient un tesson fabriqué au XIIᵉ siècle, aux bords usés. Le plancher intact couvre à la fois le sol d’argile et le comblement. Une notice donne le XIIᵉ siècle comme date du plancher. Que peut-on établir sans autre analyse, et quel indice chercherais-tu pour tester la date proposée ?',
  'Ordre relatif si les contacts sont intacts : sol d’argile, creusement, remplissage, puis plancher. Le tesson a été fabriqué au XIIᵉ siècle ; son usure rend plausible un réemploi. Il fournit au mieux une borne après sa fabrication pour le comblement puis le plancher, pas leur siècle certain. Chercher un élément directement lié à la pose du plancher et vérifier son contexte ; même une date de coupe du bois n’est pas nécessairement une date de pose.',
  'Qu’est-ce qui permet d’ordonner deux événements même lorsque leurs plages calendaires se recouvrent ?',
- 'Une relation physique bien observée, par exemple une unité qui recoupe ou recouvre l’autre.'
+ 'Une relation physique bien observée, par exemple une unité qui recoupe ou recouvre l’autre.',
+ 'Coupe fictive : A est un ancien sol. B est un terrier qui tranche ce sol ; C est la terre qui remplit B. Une graine se trouve dans C, pas dans A. Imagine que le laboratoire date la graine : la date porte sur cet élément organique, et aucun matériau du sol lui-même n’a été daté.'
  ],
  uruk:[
  'Le musée peut-il appeler une tablette « preuve que le temple nourrissait toute la ville » ?',
@@ -457,6 +463,10 @@ registerA1CharterInstaller(()=>{
 /* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
 const historyProofReadings={
  histoire:{
+ 'evolution-humaine':['Lire deux indices sur un même fossile','Imagine le raisonnement du cartel : si les traits étaient tous apparus ensemble, les deux régions devraient ressembler de la même façon à celles des humains récents. Or, selon la comparaison publiée par Hublin et ses collègues, les ressemblances et les différences ne suivent pas ce schéma : la face est proche, la boîte crânienne est plus allongée. C’est cela, une évolution en mosaïque : différents traits ne se transforment pas d’un seul bloc. « Proche » ne veut dire ni identique ni descendant direct. Pour établir une filiation, cette comparaison ne suffit pas.'],
+ mobilites:['Chasser au printemps, vivre au village en hiver ?','Dans un site fictif, deux silos restent en place, mais les seuls dépôts datables contiennent des restes de chasse au printemps. Un silo atteste un aménagement destiné à stocker ; il ne dit pas quand ni pendant combien de temps on a puisé dedans. Pour départager résidence et retours, cherchons un indice indépendant d’activité hivernale, dans un dépôt lié à la même phase. Un reste prélevé en hiver pourrait aussi avoir été transporté et jeté plus tard : il faut vérifier le contexte avant d’en déduire une présence en hiver.'],
+ 'villages-neolithiques':['Compter les maisons d’une phase, pas celles de tout le site','Sur un tell fictif, le plan montre cinq maisons d’une première phase et huit d’une seconde. Les deux phases ne se chevauchent pas. Treize est le nombre de bâtiments repérés sur les deux plans, pas celui des logements occupés en même temps. Même dans la seconde phase, huit est un nombre de bâtiments connus : pour estimer une population, il faudrait vérifier lesquels étaient occupés ensemble, estimer la taille des foyers et ne pas oublier les maisons non fouillées. Le site fictif sert à lire les phases ; il ne donne pas les effectifs réels de Çatalhöyük.'],
+ 'methodes-archeologiques':['La date de la graine n’est pas celle du sol','Coupe fictive : un sol est coupé par un terrier, puis celui-ci se remplit. Une graine du remplissage donne un âge estimé. Si la graine était déjà ancienne quand elle a été entraînée dans le trou, le remplissage est plus récent que la matière datée. Même si la graine y tombe juste après avoir poussé, sa date se rapporte d’abord à elle : le sol existait déjà au moment du creusement, mais de combien le précédait-il ? La coupe ne le dit pas. Procède d’abord par ordre relatif, puis cherche un échantillon dont le lien avec la mise en place du sol est établi.'],
  'migrations-humaines':['White Sands : dater une couche, pas une traversée','Les premières estimations, d’environ 23 000 à 21 000 ans, s’appuyaient sur des graines aquatiques. Des plantes aquatiques peuvent assimiler du carbone plus ancien, ce qui peut faire paraître une graine trop vieille. Pigati et ses collègues ont donc analysé du pollen terrestre dans les mêmes horizons et daté des sédiments de la séquence par luminescence. La luminescence donne ici une estimation du temps écoulé depuis la dernière exposition utile des grains minéraux à la lumière, avant leur enfouissement. Les résultats convergent vers l’âge proposé pour les niveaux portant les empreintes. C’est une présence locale datée par plusieurs indices, pas le récit d’une traversée ni une datation directe de la personne qui a laissé la trace.'],
  neolithiques:['Tianluoshan : que représentent 27 % et 39 % ?','Dans l’étude de Fuller et al., la part des bases d’épillets de riz non déhiscents passe d’environ 27 % à 39 % dans les échantillons de Tianluoshan. Un épi non déhiscent libère moins facilement ses grains à maturité : sa récolte peut donc favoriser la reproduction de ces plants. Sur ces valeurs arrondies, la différence est d’environ 12 points de pourcentage. Le dénominateur est l’ensemble des bases classées pour la comparaison, pas le nombre de terres cultivées, de repas ou d’habitants. La hausse soutient une sélection de ce caractère au fil du temps ; elle ne mesure ni toute la production ni la part des plantes cultivées dans tous les villages.'],
  uruk:['Uruk : ce que le musée distingue de l’objet','La tablette 1988.433.3 est en argile et comporte des entrées qui concernent le malt et de l’orge concassée, d’après la lecture de la notice du Met. La notice marque Uruk comme provenance probable et propose aussi qu’un grand temple ait distribué les céréales. Ces deux éléments sont des attributions, non le nom et l’adresse d’un service écrits en toutes lettres. Un cartel solide peut donc parler d’un compte de denrées ; le responsable, le nombre de bénéficiaires et la portée de l’opération réclament des preuves supplémentaires.'],
