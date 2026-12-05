@@ -101,7 +101,21 @@ const {chromium,devices}=require('playwright');
    {name:'Y',x:6,y:10,liberty:true,opportunity:true},
    {name:'Z',x:7,y:11,liberty:true,opportunity:false}
   ]),[{name:'Y',min:6,total:16},{name:'X',min:4,total:8}]);
-  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings,...ethicsOpenings,...societyOpenings];
+  const finalPhilosophyOpenings=[
+   ['etre-metaphysique',/chacune de ses planches.*anciennes planches de A.*histoire d’entretien ininterrompue/,/la plaque a suivi le club/i],
+   ['corps-esprit',/six essais.*trois essais avec un rapport positif.*indépendamment du son/,/deux changements peuvent avoir une cause commune/],
+   ['identite-conscience',/C1 et C2 vivent séparément.*une seule personne, et non deux/,/quelle personne, au sens de l’imputation de ses actes/],
+   ['liberte-determinisme',/si la salle le demandait.*refus déraisonnablement coûteux.*antécédents/,/ce test ne règle pas à lui seul la question de l’origine du choix/],
+   ['dieu-religions',/dernier maillon.*condition première.*cette condition est personnelle/,/cette objection attaque la prémisse de la source commune/],
+   ['ia-conscience-humanite',/8 réponses exactes sur 10.*couples question-réponse.*questions inédites/,/calcule correctement le facteur 6 ÷ 4 = 1,5/],
+   ['nietzsche',/activité exigeant la concentration.*signalent une erreur.*le maintien de la règle/,/un ancien registre renseigne l’origine, un règlement récent renseigne le nouvel usage/i]
+  ];
+  const oldFinal=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),finalPhilosophyOpenings.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(oldFinal)).digest('hex'),
+    'a9214613a6196ed2cdffae6958fe179ed79d6b64c2b22fb3affdc5cfb7d1468d');
+  assert.equal(6/4,1.5);
+  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings,...ethicsOpenings,...societyOpenings,...finalPhilosophyOpenings];
+  assert.equal(new Set(allPhilosophyOpenings.map(([id])=>id)).size,scope.counts.philosophie);
 
 
   const legacyIds=philosophyOpenings.map(([id])=>id);
@@ -139,6 +153,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -338,7 +338,8 @@ registerA1Inquiry({philosophie:{
  'Une fête change de lieu, de date et d’organisateurs mais les habitants la reprennent chaque année. Une commune voisine reproduit exactement sa première édition. Y a-t-il une seule fête ou deux ?',
  'Pour un événement social, la reconnaissance et la chaîne historique peuvent compter davantage que la ressemblance. La copie très fidèle constitue un autre événement si elle a une organisation et une histoire distinctes. Préciser le sens d’identité retenu ; aucune réponse à propos des objets matériels ne s’impose d’emblée.',
  'Deux objets identiques par toutes les qualités retenues sont-ils numériquement le même objet ?',
- 'Non. La ressemblance qualitative est compatible avec deux exemplaires distincts. Il faut un critère d’identité numérique ou de persistance.'
+ 'Non. La ressemblance qualitative est compatible avec deux exemplaires distincts. Il faut un critère d’identité numérique ou de persistance.',
+ "Deux tables sont devant toi. A a gardé son usage et son histoire d’entretien, mais chacune de ses planches a été remplacée au fil des années. B a été assemblée ensuite avec toutes les anciennes planches de A. Les deux sont maintenant utilisables. Compare deux critères : avoir gardé la matière d’origine et avoir une seule histoire d’entretien ininterrompue."
 ],
 'corps-esprit':[
  'Deux indicateurs qui changent ensemble décrivent-ils nécessairement la même réalité ?',
@@ -348,7 +349,8 @@ registerA1Inquiry({philosophie:{
  'Un mot entendu est systématiquement suivi d’un clignement d’œil et d’un rapport d’étonnement. Quels constats se défendent avant de choisir une explication ?',
  'On peut décrire l’ordre et la covariance dans cette série. Tester des mots nouveaux ou un autre contexte aide à distinguer deux causes possibles, pas à prouver que le vécu s’identifie au clignement. Vérifier si plusieurs causes rendent compte des observations.',
  'Qu’est-ce qui sépare une explication d’un rôle fonctionnel et l’affirmation d’une identité d’états ?',
- 'Le rôle décrit des relations entre entrée, états et réponse. Dire que deux descriptions désignent le même état exige un argument qui ne se déduit pas de cette relation seule.'
+ 'Le rôle décrit des relations entre entrée, états et réponse. Dire que deux descriptions désignent le même état exige un argument qui ne se déduit pas de cette relation seule.',
+ "Expérience fictive : après chacun de six essais, une personne dit si elle a entendu une mélodie et une mesure indique si un signal nerveux a été détecté. Sur les trois essais avec un rapport positif, le signal est présent ; sur les trois autres, il est absent. Aucun essai ne modifie le signal indépendamment du son. Distingue co-variation, cause et identité entre signal et expérience."
 ],
 'identite-conscience':[
  'Un souvenir très précis peut-il suffire à faire de deux trajectoires une seule personne ?',
@@ -358,7 +360,8 @@ registerA1Inquiry({philosophie:{
  'Un biographe accède à une lettre authentique qu’il ne se souvient pas d’avoir écrite. Un lecteur qui l’a apprise par cœur affirme en avoir le souvenir. Comment interpréter leurs témoignages ?',
  'L’absence de rappel n’efface pas à elle seule une continuité ; le récit du lecteur peut se présenter en première personne sans lien adéquat à l’acte. Relier date, auteur et autres traces, puis distinguer ce qui est connu du texte et du passé personnel. Un cas n’épuise pas le débat sur la responsabilité.',
  'Pourquoi une expérience de pensée irréalisable peut-elle malgré tout tester un critère ?',
- 'Elle isole une conséquence conceptuelle sous hypothèses. Montrer que deux jugements posés se contredisent ne prouve pas qu’un procédé physique permettrait une telle expérience.'
+ 'Elle isole une conséquence conceptuelle sous hypothèses. Montrer que deux jugements posés se contredisent ne prouve pas qu’un procédé physique permettrait une telle expérience.',
+ "Expérience de pensée : P a une seule vie jusqu’à un point de séparation. Puis C1 et C2 vivent séparément et ont des liens de mémoire également forts avec P. Hypothèse à tester : chaque continuation psychologique de P est exactement la même personne que P. « Exactement la même » signifie une seule personne, et non deux personnes qui se ressemblent."
 ],
 'liberte-determinisme':[
  'Un choix expliqué par des causes est-il, pour cette seule raison, un choix imposé ?',
@@ -368,7 +371,8 @@ registerA1Inquiry({philosophie:{
  'Une personne choisit un itinéraire parce qu’une carte fausse lui a été fournie. Qu’est-ce qui ferait varier le jugement sur sa responsabilité ?',
  'Comparer possibilité réelle de vérifier, fiabilité apparente de l’information, pression du temps et rôle de l’éventuel trompeur. Une décision sensible à des raisons peut rester limitée par l’accès aux faits. Ne pas traiter erreur, hasard et contrainte comme synonymes.',
  'Pourquoi le déterminisme n’est-il pas le fatalisme selon lequel le résultat se produirait quoi qu’on fasse ?',
- 'Même si l’état et les lois fixent une évolution, les choix et actes font partie de ses causes. Le fatalisme retranche cette différence en disant que le résultat serait le même indépendamment d’eux.'
+ 'Même si l’état et les lois fixent une évolution, les choix et actes font partie de ses causes. Le fatalisme retranche cette différence en disant que le résultat serait le même indépendamment d’eux.',
+ "Dans deux scènes fictives, une personne ferme une fenêtre. La première comprend qu’il va pleuvoir ; elle pourrait la laisser ouverte si la salle le demandait. La seconde ne croit pas qu’il pleuvra, mais une pression rend le refus déraisonnablement coûteux. Suppose les deux décisions explicables par leurs antécédents. Compare le rôle des raisons et de la contrainte."
 ],
 'dieu-religions':[
  'Une explication générale du changement établit-elle une doctrine complète sur celui qui l’expliquerait ?',
@@ -378,7 +382,8 @@ registerA1Inquiry({philosophie:{
  'Un raisonnement assure que l’ordre d’une institution exige une règle fondatrice, puis en déduit que cette règle est équitable. Quels pas faut-il revoir ?',
  'Distinguer ce qui explique la coordination et ce qui justifie la répartition des pouvoirs. Une règle pourrait remplir la première fonction sans satisfaire la seconde. Pour établir l’équité, il faut introduire des raisons sur les droits et les effets, distinctes de l’existence de la règle.',
  'Accepter les observations d’un argument oblige-t-il à accepter sa conclusion ?',
- 'Non, si l’on conteste la règle qui porte des observations à cette conclusion. Identifier la prémisse disputée permet de discuter sans nier les faits admis.'
+ 'Non, si l’on conteste la règle qui porte des observations à cette conclusion. Identifier la prémisse disputée permet de discuter sans nier les faits admis.',
+ "Considère une série abstraite d’éléments dépendants : chaque élément dépend d’une autre condition. Le cas ne précise pas si la série a un dernier maillon. L’argument à examiner ajoute que la série entière exige une condition première d’un autre type, puis que cette condition est personnelle. Ce schéma pédagogique n’est pas une citation. Distingue ces deux passages et examine si chacun dispose d’une raison."
 ],
 'ia-conscience-humanite':[
  'Ce qu’un système réussit à un dialogue suffit-il pour savoir ce qu’il fait, et ce qu’il éprouve ?',
@@ -388,7 +393,8 @@ registerA1Inquiry({philosophie:{
  'Un correcteur numérique réussit sur vingt dissertations exemples. Un enseignant souhaite lui confier un avis sur tous les élèves. Que vérifier avant d’adopter cet avis ?',
  'Tester des copies inédites représentatives, comparer les motifs avec un jugement humain documenté et prévoir une contestation. Séparer réussite des scores, explication du fonctionnement et attribution d’un vécu. Même un dispositif compétent sur l’échantillon ne mérite pas une autorité générale sans conditions.',
  'Pourquoi une réussite sur un cas dont la solution figure déjà parmi les exemples ne teste-t-elle pas bien le transfert ?',
- 'Elle est compatible avec une mémorisation. Construire un cas nouveau et préciser les raisons attendues limite cette explication sans régler la question de la conscience.'
+ 'Elle est compatible avec une mémorisation. Construire un cas nouveau et préciser les raisons attendues limite cette explication sans régler la question de la conscience.',
+ "Deux systèmes fictifs donnent 8 réponses exactes sur 10 à des questionnaires de même format. A a pu rencontrer les dix couples question-réponse de son test ; B reçoit des questions inédites qui demandent de réutiliser les mêmes notions. Aucun test ne donne accès à un vécu. Distingue score observé, explication de la réussite et éventuelle expérience subjective."
 ],
 'nietzsche':[
  'Découvrir qu’une valeur vient d’une pratique ancienne suffit-il à la condamner ?',
@@ -398,7 +404,8 @@ registerA1Inquiry({philosophie:{
  'Un groupe rejette toute ponctualité parce qu’elle lui semble issue d’un ancien système de surveillance. Reconstruis puis éprouve son objection.',
  'L’origine supposée doit être documentée, et une autre histoire est possible. Même si elle était établie, évaluer la règle actuelle : elle peut aider à coordonner sans répéter la surveillance ou maintenir une discipline excluante. Retenir ou modifier la règle exige un argument présent.',
  'Que faut-il ajouter à une généalogie pour contester la validité actuelle de la règle ?',
- 'Un lien entre la formation historique, les effets présents démontrés et un principe de jugement pertinent ; le seul récit des origines ne suffit pas.'
+ 'Un lien entre la formation historique, les effets présents démontrés et un principe de jugement pertinent ; le seul récit des origines ne suffit pas.',
+ "Une communauté fictive honorait le silence pour faciliter une activité exigeant la concentration. Aujourd’hui, dans une autre activité, les personnes qui signalent une erreur à voix haute sont rappelées à l’ordre. On ignore ce qui explique le maintien de la règle. Distingue l’origine racontée, deux hypothèses sur sa persistance et les raisons de la modifier ou de la conserver."
 ]
 }});
 
@@ -625,3 +632,35 @@ const philosophieCycleFiveWorkedArguments={
  ]
 };
 registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleFiveWorkedArguments));
+
+const philosophieCycleSixWorkedArguments={
+ "etre-metaphysique": [
+  "Portée de l’argument",
+  "Exemple guidé. Un club déplace son théâtre et change toute son équipe ; une autre équipe reconstruit dans l’ancien lieu la salle à l’identique. Si « le même théâtre » désigne un bâtiment, l’adresse et la continuité matérielle importent ; si le nom désigne la troupe constituée, on cherche plutôt une chaîne d’activités, de décisions et de transmissions. Métaphysique, Γ, 1, distingue chez Aristote l’enquête générale sur l’être et les études limitées à un domaine. Elle ne tranche pas ce cas. Objection : la plaque a suivi le club. Elle aide à suivre un nom, mais ne décide pas à elle seule si l’on parle d’un bâtiment ou d’une organisation."
+ ],
+ "corps-esprit": [
+  "Relier sans conclure trop vite",
+  "Exemple guidé. Quand une cloche fictive retentit, un micro enregistre un pic et Léa dit avoir été surprise. Ces deux changements peuvent avoir une cause commune, la cloche ; le pic du micro ne cause pas à lui seul la surprise et n’est pas l’expérience de Léa. René Descartes, dans la sixième Méditation, défend une distinction réelle entre esprit et corps à partir d’un argument qui n’est pas un simple relevé de co-variation ; il parle aussi de leur union. Objection : débrancher le micro tout en laissant la cloche sonner teste le rôle du micro dans ce cas. Cela n’établit pas à lui seul si des états du cerveau et des expériences se confondent ou non."
+ ],
+ "identite-conscience": [
+  "Personne et organisme",
+  "Exemple guidé. Dans l’Essai sur l’entendement humain (II, 27, §15), John Locke imagine que la conscience de la vie d’un prince se trouve dans le corps d’un cordonnier. Son expérience de pensée fait diverger la question « quelle personne, au sens de l’imputation de ses actes ? » et la question « quel être humain, au sens du corps vivant ? ». Elle ne prouve pas qu’un tel transfert est possible. Objection : deux témoins qui racontent les mêmes aventures ne sont pas pour cela un seul témoin ; répéter un récit ne donne pas la continuité de conscience posée par le scénario. Distingue donc l’hypothèse de Locke et une simple ressemblance entre récits."
+ ],
+ "liberte-determinisme": [
+  "Deux manières de demander de la liberté",
+  "Exemple guidé. Nora reste à une réunion parce qu’elle juge le sujet important ; Éli reste parce que la sortie est bloquée. Les deux conduites ont des causes. Fais varier le choix supposé : si Nora décidait de partir, rien ne l’en empêcherait ; pour Éli, même cette décision ne suffirait pas. Dans l’Enquête sur l’entendement humain (VIII, I), David Hume articule la liberté avec la possibilité d’agir selon sa volonté. Objection : si les préférences de Nora ont été façonnées à son insu, ce test ne règle pas à lui seul la question de l’origine du choix. Voilà pourquoi la comparaison du contrôle immédiat ne clôt pas le débat sur la responsabilité."
+ ],
+ "dieu-religions": [
+  "Portée conditionnelle",
+  "Exemple guidé. Dans la Somme théologique (I, q. 2, a. 3), Thomas d’Aquin présente plusieurs voies ; la première part du changement et mobilise une raison de ne pas s’arrêter à une succession sans premier moteur dans l’ordre explicatif examiné. Pour distinguer deux étapes, imagine que des traductions dépendent toutes d’un texte commun. En supposant ce texte nécessaire, le raisonnement établit un rôle de source, pas que l’écrivain était bienveillant : il faudrait d’autres indices. L’analogie ne démontre ni l’existence de Dieu ni le rejet d’une suite infinie. Objection : les traductions pourraient provenir de textes différents ; cette objection attaque la prémisse de la source commune, non les propriétés qu’on lui prête."
+ ],
+ "ia-conscience-humanite": [
+  "Trois niveaux d’inférence",
+  "Exemple guidé. Deux applications expliquent correctement pourquoi une recette double quand on sert deux fois plus de personnes. L’une échoue dès qu’il faut passer de quatre à six parts ; l’autre calcule correctement le facteur 6 ÷ 4 = 1,5 et explique pourquoi. Cela soutient une capacité de transfert sur ce cas, pas l’existence d’un vécu. Alan Turing, dans Computing Machinery and Intelligence (1950, §§1–2), reformule la question en proposant une épreuve d’imitation ; le test de cuisine est un autre dispositif. Objection : un excellent score peut avoir plusieurs explications. Une batterie variée rend certaines explications moins plausibles, sans rendre observable l’expérience subjective."
+ ],
+ "nietzsche": [
+  "Lire une hypothèse historique",
+  "Exemple guidé. Un atelier fictif imposait des fiches de prêt sur papier pour retrouver des outils ; des années après, on conserve ces fiches pour réserver l’usage des machines à certains membres. Un ancien registre renseigne l’origine, un règlement récent renseigne le nouvel usage. Dans La Généalogie de la morale (deuxième dissertation, §12), Friedrich Nietzsche distingue la formation d’une pratique et les usages qu’elle reçoit ensuite. Objection : la règle peut aussi rester utile pour retrouver les outils. Avant de l’abolir, vérifie ces deux fonctions et explicite le critère retenu, par exemple l’égalité d’accès. L’histoire ne fournit pas seule le verdict normatif."
+ ]
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleSixWorkedArguments));
