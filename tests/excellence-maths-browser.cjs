@@ -43,6 +43,13 @@ const {chromium,devices}=require('playwright');
 
 
 
+   ['math-a1-25',/cinq ingrédients distincts.*exactement trois.*composition/,/diviser 9 par 2.*soit six/],
+   ['math-a1-26',/dix fiches équiprobables.*trois qui portent à la fois A et B/,/ne laisse que PP et PF/],
+   ['math-a1-27',/1 000 objets équiprobables.*995 objets intacts, 40/,/P\(bleue\|étoile\) = 2\/5.*P\(étoile\|bleue\) = 2\/8/],
+   ['math-a1-28',/2 points.*0, soit 4 points.*1\/2/,/variance vaut \(3×4 \+ 36\)\/4 = 12 min²/],
+   ['math-a1-29',/5, 6, 6, 7, 8.*5, 6, 6, 7, 26/,/médianes de 11 et 17 minutes/],
+   ['math-a1-30',/1 000 réponses.*200 invitations.*n’est pas une réponse/,/pèse les taux.*= 32 %/],
+
   ];
   async function checkOpeningCases(){
    const opening=page.locator('#a1-inquiry-opening');
@@ -54,7 +61,7 @@ const {chromium,devices}=require('playwright');
    }
   }
   await checkOpeningCases();
-  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,24)}));
+  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,30)}));
   for (const [,data] of openingCases) assert.match(copy,data);
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);

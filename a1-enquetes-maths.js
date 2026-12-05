@@ -272,7 +272,8 @@ registerA1Inquiry({math:{
  'Un musée met en vitrine deux objets parmi six. Deux cas : les places gauche et droite sont distinctes, ou l’annonce indique seulement quels objets sont exposés. Combien d’annonces différentes dans chaque cas ?',
  'Les places distinctes donnent 6×5=30 affectations. L’annonce sans ordre identifie les deux permutations de chaque paire, donc 15 possibilités. Si les deux places peuvent présenter le même objet, cette hypothèse n’est plus valable.',
  'Quand un mot de quatre signes peut utiliser plusieurs fois chaque signe, la formule n!/(n−4)! convient-elle ?',
- 'Non, cette formule suppose des choix sans remise. Si chacun des n signes est disponible à chaque position, le nombre est n⁴.'
+ 'Non, cette formule suppose des choix sans remise. Si chacun des n signes est disponible à chaque position, le nombre est n⁴.',
+ 'On dispose de cinq ingrédients distincts A, B, C, D et E. Une proposition en retient exactement trois, sans reprendre deux fois le même. Seule la composition compte : changer l’ordre de présentation ne change pas la proposition.'
  ],
  'math-a1-26':[
  'Additionner deux taux de signalement donne-t-il la proportion touchée par au moins un signal ?',
@@ -282,7 +283,8 @@ registerA1Inquiry({math:{
  'Deux alertes A et B ne se déclenchent jamais ensemble. Elles concernent respectivement un quart et un tiers des passages. Un technicien les dit indépendantes : est-ce possible dans ce modèle ?',
  'L’intersection est vide, donc P(A∩B)=0. L’indépendance exigerait 1/4×1/3=1/12, incompatible. La proportion ayant au moins une alerte est 1/4+1/3=7/12, non le produit.',
  'Si un tirage donne autant de chances à chacun des douze objets et que trois sont rouges, quelle est la probabilité de ne pas tirer rouge ?',
- 'Il y a neuf objets non rouges, soit 9/12=3/4. Le complément vaut 1−3/12.'
+ 'Il y a neuf objets non rouges, soit 9/12=3/4. Le complément vaut 1−3/12.',
+ 'On tire une fiche au hasard parmi dix fiches équiprobables. Quatre portent le signal A, cinq portent le signal B, dont trois qui portent à la fois A et B. « Au moins un » signifie A seul, B seul ou les deux.'
  ],
  'math-a1-27':[
  'Un tri détecte presque tous les objets abîmés, mais ils sont très rares. Que peut-on affirmer après sonnerie ?',
@@ -292,7 +294,8 @@ registerA1Inquiry({math:{
  'Deux ateliers utilisent un même contrôle qui signale 9 défauts sur 10 et 1 pièce saine sur 10. Les vrais défauts sont beaucoup plus courants dans l’un des ateliers. Dans lequel un signal est-il plus convaincant ? Illustre par 1000 pièces contenant 10 ou 100 défauts.',
  'Pour 10 défauts : 9 vrais et 99 faux signaux, donc 9/108≈8,3 %. Pour 100 défauts : 90 vrais et 90 faux, soit 50 %. Le contrôle a le même comportement par catégorie mais la composition des catégories et donc la valeur du signal changent.',
  'Lors d’un classement fictif, 12 des 40 affiches restaurées sont exposées. Il y a 30 affiches exposées en tout. Une affiche est choisie au hasard parmi les exposées : quelle fraction a été restaurée ? Explique pourquoi tu ne divises pas par 40.',
- 'Restaurées et exposées : 12 ; exposées : 30. La probabilité est 12/30=40 %. Le rapport 12/40=30 % répond à la question inverse, la proportion d’exposées parmi les restaurées.'
+ 'Restaurées et exposées : 12 ; exposées : 30. La probabilité est 12/30=40 %. Le rapport 12/40=30 % répond à la question inverse, la proportion d’exposées parmi les restaurées.',
+ 'On choisit au hasard un objet parmi 1 000 objets équiprobables. Sur les 5 objets abîmés, les 5 déclenchent un signal. Sur les 995 objets intacts, 40 déclenchent un signal. Chaque objet ne compte qu’une fois.'
  ],
  'math-a1-28':[
  'Deux jeux donnant le même bénéfice moyen ont-ils le même niveau de risque ?',
@@ -302,7 +305,8 @@ registerA1Inquiry({math:{
  'Un appareil affiche 10 min à chaque essai. Un deuxième affiche 7 ou 13 min avec chances égales dans un modèle. Un groupe peut-il les distinguer avec seulement leurs moyennes théoriques ? Propose un autre indicateur et calcule-le.',
  'Non, même moyenne 10 min. Pour le second, les deux écarts ±3 donnent variance 9 min², écart-type 3 min. Le premier a variance nulle dans ce modèle. Dans un échantillon réel, il faut aussi vérifier le protocole et la répétabilité.',
  'Un dé fictif ne donne que 0 ou 1. Son espérance vaut 0,2. Que représente alors 0,2 ?',
- 'La probabilité d’obtenir 1, égale à la moyenne théorique d’une variable de Bernoulli. Ce n’est pas une sortie individuelle du dé.'
+ 'La probabilité d’obtenir 1, égale à la moyenne théorique d’une variable de Bernoulli. Ce n’est pas une sortie individuelle du dé.',
+ 'Le premier jeu donne toujours 2 points. Le second donne soit 0, soit 4 points, chacun avec une probabilité de 1/2. Pour comparer la dispersion, mesure les écarts à la moyenne du jeu concerné.'
  ],
  'math-a1-29':[
  'Une unique valeur aberrante peut-elle faire gagner un groupe au classement sans déplacer son centre médian ?',
@@ -312,7 +316,8 @@ registerA1Inquiry({math:{
  'Une figure compare des effectifs par durée. La classe [0;2[ compte 12 entrées ; [2;6[ en compte 18. Qu’est-ce qui doit être plus haut dans un histogramme et quelle aire doit être plus grande ?',
  'Les densités sont 12/2=6 et 18/4=4,5 entrées par unité de durée. La première barre est plus haute mais sa superficie correspond à 12 ; la seconde a une plus grande aire (18). Comparer seulement les hauteurs fausserait le nombre.',
  'Deux séries ont la même moyenne. Est-il possible d’en reconnaître une plus dispersée ?',
- 'Oui. Comparer un indicateur tel que l’écart-type, l’étendue ou l’écart interquartile selon le but. La moyenne ne renseigne pas sur les écarts.'
+ 'Oui. Comparer un indicateur tel que l’écart-type, l’étendue ou l’écart interquartile selon le but. La moyenne ne renseigne pas sur les écarts.',
+ 'Voici deux séries fictives de cinq scores, déjà rangés : (5, 6, 6, 7, 8) puis (5, 6, 6, 7, 26). Seule la dernière valeur change. La moyenne est la somme divisée par cinq ; la médiane se lit à la troisième place.'
  ],
  'math-a1-30':[
  'Dix fois plus de réponses suffisent-elles si elles proviennent toujours du même quartier ?',
@@ -322,7 +327,8 @@ registerA1Inquiry({math:{
  'Une commune veut estimer la part de tous ses ménages favorables à de nouveaux horaires. Les deux quartiers comptent chacun 1 000 ménages. Elle invite 100 ménages tirés au hasard dans chaque quartier. Parmi les réponses, on compte 64 oui sur 80 dans le Nord et 4 oui sur 20 dans le Sud. Compare la proportion brute et une moyenne donnant le même poids aux deux quartiers. Pourquoi aucune des deux ne suffit-elle à elle seule ? Propose un contrôle.',
  'Proportion brute : (64+4)/(80+20)=68 %, dominée par le Nord qui répond davantage. Les quartiers ont le même effectif, donc la moyenne des deux proportions de répondants vaut (80 % + 20 %)/2=50 %. Mais elle suppose, sans preuve, que dans chaque quartier les répondants ressemblent aux non-répondants. Relancer par un autre canal un sous-échantillon tiré au hasard parmi les non-répondants, puis comparer, permet de vérifier en partie cette limite.',
  'Sous indépendance et variance commune, combien de fois plus d’observations pour diviser l’erreur-type par trois ?',
- 'Neuf fois plus, car elle est proportionnelle à 1/√n. Ce calcul ne corrige ni biais ni dépendance.'
+ 'Neuf fois plus, car elle est proportionnelle à 1/√n. Ce calcul ne corrige ni biais ni dépendance.',
+ 'On veut décrire l’ensemble des habitants d’une ville fictive composée de plusieurs quartiers. Plan A : 1 000 réponses, toutes du même quartier. Plan B : 200 invitations réparties entre quartiers ; leur mode de répartition reste à définir. Une invitation n’est pas une réponse.'
  ],
  'math-a1-31':[
  'Un cadran ne comporte que douze cases : avancer toujours de trois cases permet-il de toutes les visiter ?',

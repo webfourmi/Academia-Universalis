@@ -10,7 +10,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  const ids=Object.keys(mathExcellenceCases);
- return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),calculus:mathFoundationLessons.slice(18,24).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
+ return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),calculus:mathFoundationLessons.slice(18,24).map(l=>a1InquiryFor('math',l.id)),probability:mathFoundationLessons.slice(24,30).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
  }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
@@ -48,6 +48,28 @@ for(let step=1;step<=5;step++){eigenExample=shear(eigenExample);assert.deepEqual
 assert.ok(result.calculus.every(row=>row[8]?.length>110));
 assert.equal(createHash('sha256').update(JSON.stringify(result.calculus.map(row=>row.slice(0,8)))).digest('hex'),
  '6f50a80658b283efccd460435b0ec73b9db6fc3a0a0de68ec7ef5bc766c13db9','Les consignes et corrigés historiques du cycle IV restent inchangés.');
+assert.ok(result.probability.every(row=>row[8]?.length>110));
+assert.equal(createHash('sha256').update(JSON.stringify(result.probability.map(row=>row.slice(0,8)))).digest('hex'),
+ '56fd73d9d35538a6028b866c087605801b804516a07b8d8c391eac3bc5fe342f','Les consignes et corrigés historiques du cycle V restent inchangés.');
+const badges=['A','B','C'].flatMap(a=>['A','B','C'].map(b=>[a,b].sort().join('')));
+assert.equal(badges.length,9);
+assert.equal(new Set(badges).size,6);
+assert.equal(badges.filter(b=>b==='AA').length,1);
+assert.equal(badges.filter(b=>b==='AB').length,2);
+const flips=['PP','PF','FP','FF'], firstPile=flips.filter(s=>s[0]==='P');
+assert.equal(firstPile.filter(s=>s[1]==='P').length/firstPile.length,flips.filter(s=>s[1]==='P').length/flips.length);
+const cards=Array.from({length:20},(_,i)=>({blue:i<8,star:i<2||i>=8&&i<11}));
+assert.equal(cards.filter(c=>c.blue&&c.star).length/cards.filter(c=>c.star).length,2/5);
+assert.equal(cards.filter(c=>c.blue&&c.star).length/cards.filter(c=>c.blue).length,2/8);
+const paths5=[6,6,6,14];
+const avg5=paths5.reduce((a,b)=>a+b)/paths5.length;
+assert.equal(avg5,8);
+assert.equal(paths5.reduce((sum,t)=>sum+(t-avg5)**2,0)/paths5.length,12);
+const medSamples5=[[1,2,11,12,13],[1,2,17,18,19]];
+assert.deepEqual(medSamples5.map(xs=>[xs.filter(t=>t<10).length,xs.filter(t=>t>=10&&t<20).length]),[[2,3],[2,3]]);
+assert.deepEqual(medSamples5.map(xs=>xs[2]),[11,17]);
+assert.equal((10+40)/(50+50),.50);
+assert.equal((800*(10/50)+200*(40/50))/1000,.32);
 const geom8=Array.from({length:8},(_,n)=>2**(-n)).reduce((a,b)=>a+b,0);
 assert.equal(geom8,255/128);
 for(let k=0;k<8;k++){
