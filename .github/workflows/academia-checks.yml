@@ -25,6 +25,7 @@ jobs:
       - run: node tests/logic-cycle2.cjs
       - run: node tests/informatique-annee1.cjs
       - run: node tests/a1-programmes.cjs
+      - run: node tests/excellence-psychologie-examens.cjs
       - run: node tests/engineering.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
@@ -50,6 +51,9 @@ jobs:
           node tests/history-cycle-browser.cjs
           node tests/excellence-histoire-enquetes-browser.cjs
           node tests/excellence-humanities-inquiries-browser.cjs
+          node tests/excellence-psychologie-revision-browser.cjs
+          node tests/excellence-psychologie-examens-browser.cjs
+          node tests/excellence-litterature-psychologie-browser.cjs
           node tests/excellence-economics-logic-browser.cjs
           node tests/excellence-chinois-methodologie-suite-browser.cjs
           node tests/excellence-informatique-ingenierie-browser.cjs

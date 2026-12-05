@@ -6,6 +6,16 @@ vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeC
 const exams=JSON.parse(vm.runInContext('JSON.stringify(a1PsychologieExams)',env));
 const get=id=>exams.find(e=>e.id===id);
 const s2=get('psychologie-s2-examen-v0640'),annual=get('psychologie-annuel-examen-v0640');
+const s1=get('psychologie-s1-examen'),oldS2=get('psychologie-s2-examen'),oldAnnual=get('psychologie-annuel-examen');
+assert.match(s1.question,/72 %.*58 %.*25 min.*15/);
+assert.match(s1.correction,new RegExp((72-58)+' points de pourcentage'));
+assert.deepEqual([12,16,2,5].map(x=>100*x/20),[60,80,10,25]);
+assert.match(oldS2.correction,/60 et 80 %.*10 et 25 %/);
+assert.deepEqual([[19,20],[16,20],[35,40]].map(([x,n])=>100*x/n),[95,80,87.5]);
+assert.match(oldAnnual.correction,/19\/20 = 95 %.*16\/20 = 80 %.*35\/40 = 87,5 %/);
+assert.match(oldAnnual.correction,/4 points contre 6/);
+for(const e of [s1,oldS2,oldAnnual])assert.equal(e.rubric.reduce((sum,line)=>sum+Number(/(\d+) points$/.exec(line)[1]),0),20);
+
 assert.match(get('psychologie-s2-examen').question,/12 anomalies sur 20/);
 assert.match(get('psychologie-annuel-examen').question,/19 AB et 16 BA/);
 assert.match(s2.question,/15 images avec cible et 25 sans cible/);
@@ -14,4 +24,4 @@ for(const [x,n] of [[31,36],[20,30],[51,66]])assert.ok(annual.correction.include
 assert.equal(3.5-.5,3);
 assert.equal(6.5-(-.5),7);
 for(const e of [s2,annual])assert.equal(e.rubric.reduce((sum,line)=>sum+Number(/(\d+) points$/.exec(line)[1]),0),20);
-console.log('Psychologie : deux nouveaux examens autonomes, calculs et barèmes vérifiés ; deux versions historiques intactes.');
+console.log('Psychologie : cinq examens, calculs et barèmes vérifiés ; les sujets historiques restent inchangés.');
