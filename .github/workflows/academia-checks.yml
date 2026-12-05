@@ -63,6 +63,7 @@ jobs:
           node tests/excellence-chinois-revision-browser.cjs
           node tests/excellence-methodologie-revision-browser.cjs
           node tests/excellence-informatique-ingenierie-browser.cjs
+          node tests/excellence-informatique-revision-browser.cjs
           node tests/excellence-transfer-browser.cjs
           node tests/excellence-maths-browser.cjs
           node tests/excellence-chinois-methodologie-browser.cjs

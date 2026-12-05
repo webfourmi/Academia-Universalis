@@ -89,3 +89,53 @@ const exam=ev("writtenProjects.find(p=>p.id==='informatique-python-examen')");
 assert.equal(exam.rubric.reduce((sum,row)=>sum+Number(row.match(/(\d+) points$/)[1]),0),20);
 assert.match(fs.readFileSync('sw.js','utf8'),/informatique-annee1\.js/);
 console.log('Informatique A1 : catalogue, programmes Python, CSV, détection de régression, simulations et barème vérifiés.');
+const review=ev(`campusCatalog().find(c=>c.key==='informatique').lessons.map(l=>[l.id,a1InquiryFor('informatique',l.id)])`);
+assert.equal(Object.keys(ev('informatiqueA1WorkedCases')).length,24);
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(review.map(([,row])=>row.slice(0,8)))).digest('hex'),
+ '234c9ca3684c2fe5bcb1908042fda345c082ff6b5a8c697080b385ecd0cd1853');
+for(const [id,row] of review) assert.ok(row.length===9&&row[8].length>=70,id);
+assert.match(ev("writtenProjects.find(p=>p.id==='informatique-annuel-examen').correction"),/compter mesure.id plutôt que COUNT\(\*\)/);
+execFileSync('python3',['-c',String.raw`
+from io import StringIO
+from csv import reader
+from sqlite3 import connect, IntegrityError
+from bisect import bisect_left
+from collections import deque
+from math import isfinite
+x=[0,None,6]
+kept=[v for v in x if v is not None]
+assert sum(kept)/len(kept)==3 and sum(filter(None,x))==6
+assert [0<=x<=100 for x in [-1,0,100,101]]==[False,True,True,False]
+assert not isfinite(float("nan"))
+assert list(reader(StringIO('18,"salle, est",0.00\n')))==[['18','salle, est','0.00']]
+assert [bisect_left([2,5,5,9],v) for v in [5,10]]==[1,4]
+assert [bisect_left([0,258,258,4000],v) for v in [258,300]]==[1,3]
+assert sorted([('Lina',2),('Sam',1),('Jo',2)],key=lambda p:p[1])==[('Sam',1),('Lina',2),('Jo',2)]
+q=deque('ABC'); stack=list('ABC')
+assert [q.popleft(),q.popleft()]==['A','B'] and [stack.pop(),stack.pop()]==['C','B']
+assert [int.from_bytes(bytes([2,16]),order) for order in ['big','little']]==[528,4098]
+assert (0x14-0xfffffff0)%2**32==36
+assert sum([255]*8)==2040 and (2040).bit_length()==11
+assert abs(180/100*2-3.6)<1e-12
+cx=connect(':memory:')
+cx.executescript("""
+PRAGMA foreign_keys=ON;
+CREATE TABLE capteur(id TEXT PRIMARY KEY NOT NULL);
+CREATE TABLE mesure(id INTEGER PRIMARY KEY, capteur_id TEXT NOT NULL REFERENCES capteur(id), mm INTEGER NOT NULL CHECK(mm BETWEEN 0 AND 4000));
+INSERT INTO capteur VALUES ('A'),('B');
+INSERT INTO mesure VALUES (1,'A',0);
+""")
+assert cx.execute('SELECT COUNT(*),AVG(mm) FROM mesure WHERE capteur_id=?',('A',)).fetchone()==(1,0.0)
+assert cx.execute('SELECT COUNT(*),AVG(mm) FROM mesure WHERE capteur_id=?',('B',)).fetchone()==(0,None)
+assert cx.execute('SELECT c.id,COUNT(m.id),AVG(m.mm),COUNT(*) FROM capteur c LEFT JOIN mesure m ON c.id=m.capteur_id GROUP BY c.id ORDER BY c.id').fetchall()==[('A',1,0.0,1),('B',0,None,1)]
+try:
+    with cx:
+        cx.execute("INSERT INTO mesure VALUES (2,'A',3)")
+        cx.execute("INSERT INTO mesure VALUES (3,'99',3)")
+except IntegrityError:
+    pass
+else:
+    raise AssertionError('foreign key not enforced')
+assert cx.execute('SELECT COUNT(*) FROM mesure').fetchone()==(1,)
+`],{stdio:'pipe'});
+console.log('Informatique A1 : 24 énoncés autonomes, données historiques intactes, Python et SQL exécutés sur cas limites.');

@@ -7,7 +7,8 @@ registerA1Inquiry({informatique:{
  'Un relevé contient des absences et des zéros valides. Propose un traitement qui ne confonde pas les deux et un test court.',
  'Compter un zéro saisi comme mesure, mais ne pas inclure une absence dans le dénominateur. Pour 0, vide, 8, attendre moyenne 4 avec deux mesures et un rejet. Si tout manque, afficher une absence de résultat et non une moyenne nulle.',
  'Une boucle saute un élément mais son compteur avance quand même. Quel résultat peut devenir faux même si la somme reste juste ?',
- 'La moyenne, parce que son dénominateur doit compter exactement les termes de la somme.'],
+ 'La moyenne, parce que son dénominateur doit compter exactement les termes de la somme.',
+ "Trois champs dans l’ordre : 2, vide, 4. Compare deux règles autorisées dans ce dossier fictif : rejeter le vide, ou l’interpréter comme zéro. Calcule séparément somme, nombre retenu et moyenne."],
  'modules-purs':[
  'Pourquoi un calcul juste s’arrête-t-il de fonctionner quand on retire le fichier qui l’alimente ?',
  'Repère les parties qui exigent un fichier et celles qui devraient être indépendantes de son existence.',
@@ -16,7 +17,8 @@ registerA1Inquiry({informatique:{
  'Un classement doit être identique dans un rapport papier et une page web. Où placer les règles de départage, et comment détecter un départage différent ?',
  'Centraliser le classement et le départage dans le calcul partagé. Fournir deux scores à égalité et vérifier l’ordre renvoyé, avant de tester séparément chaque rendu.',
  'Quel test reste possible si le fichier d’entrée a été supprimé, et pourquoi ?',
- 'Le test d’un calcul pur : on fabrique directement les valeurs nécessaires, sans dépendance au fichier.'],
+ 'Le test d’un calcul pur : on fabrique directement les valeurs nécessaires, sans dépendance au fichier.',
+ "Trois modules successifs : lecture, moyenne, affichage. Injecte [2, 6] mètres directement dans le calcul et change seulement la sortie d’affichage : mètres ou centimètres."],
  'exceptions-contrats':[
  'Un champ vide et une valeur hors de la plage doivent-ils avoir le même destin ?',
  'Propose deux traitements et explique ce que tu voudrais retrouver dans un journal de contrôle.',
@@ -25,7 +27,8 @@ registerA1Inquiry({informatique:{
  'Dans une collecte, un fichier entier ne s’ouvre pas alors qu’un autre contient une seule ligne invalide. Décide si la collecte entière doit continuer et justifie chaque décision.',
  'Pour la source non lue, signaler que ses données sont indisponibles ; ne pas annoncer un résultat complet. La ligne invalide peut être rejetée et comptée si le contrat permet des résultats partiels. Le programme doit annoncer ce qui a réellement été traité.',
  'Une conversion accepte « −7 ». Cela prouve-t-il que la donnée est recevable ?',
- 'Non : le type est valide, mais les limites du domaine restent à vérifier.'],
+ 'Non : le type est valide, mais les limites du domaine restent à vérifier.',
+ "Données reçues : vide, « abc », −2 et 12. Le champ doit contenir un entier de 0 à 100 inclus. Note séparément présence, conversion et validation."],
  'structures-index':[
  'Peut-on garder à la fois l’ordre d’arrivée et un accès rapide au dernier relevé d’un appareil ?',
  'Propose une structure, puis prédis ce qui arrivera si le même appareil envoie deux mesures.',
@@ -34,7 +37,8 @@ registerA1Inquiry({informatique:{
  'Une médiathèque veut à la fois compter les lecteurs uniques et restituer tous les prêts dans l’ordre. Explique comment tester que rien n’est perdu.',
  'Garder une liste d’événements pour l’ordre et un ensemble des identifiants pour le nombre distinct. Avec A, A, B, attendre trois prêts et deux lecteurs. La présence d’un doublon logique n’est pas une erreur dans le journal.',
  'Pourquoi le nombre de clés d’un index du dernier état n’est-il pas le nombre de messages reçus ?',
- 'Une même clé peut être actualisée plusieurs fois. Sa dernière valeur remplace l’ancienne sans ajouter de clé.'],
+ 'Une même clé peut être actualisée plusieurs fois. Sa dernière valeur remplace l’ancienne sans ajouter de clé.',
+ "Le journal reçoit A:2, B:4, puis A:7 dans cet ordre. Il faut à la fois pouvoir relire l’historique, connaître les appareils distincts et obtenir la dernière valeur par appareil."],
  'python-journal':[
  'Si la même ligne est importée deux fois, faut-il toujours supprimer la seconde ?',
  'Dis de quelle information tu as besoin pour distinguer un doublon de deux événements semblables.',
@@ -43,7 +47,8 @@ registerA1Inquiry({informatique:{
  'Deux lecteurs prêtent le même livre à deux dates différentes. Un import redémarre avec la dernière ligne déjà traitée. Quel test permet de ne perdre ni un prêt ni de créer un doublon ?',
  'Utiliser un identifiant de prêt, plutôt que le titre ou la date seule. Construire deux prêts différents et répéter le même identifiant à la frontière de reprise : la sortie attendue contient exactement les deux vrais événements.',
  'Quel type de journal aide à expliquer pourquoi un enregistrement n’apparaît pas dans la synthèse ?',
- 'Un journal de traitement qui retient un identifiant, le verdict et la cause du rejet ou du doublon.'],
+ 'Un journal de traitement qui retient un identifiant, le verdict et la cause du rejet ou du doublon.',
+ "Journal fictif : (id 1, 21 °C), (id 2, 21 °C), puis à la relance (id 1, 21 °C). L’identifiant d’événement est stable ; une température identique ne suffit pas à reconnaître un doublon."],
  'fichiers-csv':[
  'La virgule est-elle toujours la frontière entre deux colonnes CSV ?',
  'Compare une ligne contenant un intitulé entre guillemets et un nombre avec unité. Prédis ce qu’un découpage naïf risque de perdre.',
@@ -52,7 +57,8 @@ registerA1Inquiry({informatique:{
  'Deux maisons exportent une température, l’une en degrés Celsius, l’autre en dixièmes de degré. Qu’exiges-tu avant de calculer une moyenne commune ?',
  'Une unité déclarée, ou une source dont le contrat l’établit, puis convertir toutes les valeurs dans la même unité. Conserver la ligne brute et marquer les rejets ; ne pas essayer de deviner une unité à partir de la seule grandeur du nombre.',
  'Pourquoi gérer la syntaxe d’un fichier séparément du contrôle des plages admissibles ?',
- 'Une ligne peut être structurée correctement tout en contenant une mesure impossible selon le contrat.'],
+ 'Une ligne peut être structurée correctement tout en contenant une mesure impossible selon le contrat.',
+ "Enregistrement littéral : 17,\"atelier, nord\",1.50. Le fichier est séparé par des virgules ; les guillemets délimitent un champ textuel. Le schéma comporte trois colonnes et indique que distance_m, la dernière, est en mètres."],
  'cout-algorithmes':[
  'Vaut-il la peine de construire un index pour ne retrouver qu’une seule mesure ?',
  'Prévois ce qui change si le même registre est interrogé tous les jours.',
@@ -61,7 +67,8 @@ registerA1Inquiry({informatique:{
  'Une petite liste change après presque chaque requête, tandis qu’un gros catalogue ne change qu’une fois par mois. Défends un choix différent pour chaque usage.',
  'Un parcours direct est plausible pour la petite liste très changeante. Le catalogue consulté souvent justifie un index et une stratégie de mise à jour. Donner des hypothèses mesurables plutôt qu’un verdict reposant seulement sur la taille.',
  'Pourquoi comparer deux algorithmes au chronomètre sur une seule entrée ne suffit pas ?',
- 'Le résultat dépend de la taille, de la forme des données, du matériel et de la variabilité. Compter aussi les opérations prévues, puis comparer plusieurs tailles.'],
+ 'Le résultat dépend de la taille, de la forme des données, du matériel et de la variabilité. Compter aussi les opérations prévues, puis comparer plusieurs tailles.',
+ "Journal de 1 000 lignes ; dix cibles absentes. Le balayage lit tout à chaque absence. Dans le modèle indexé : une lecture des 1 000 lignes pour construire l’index, puis une consultation par cible."],
  tests:[
  'Une batterie de tests qui passe peut-elle laisser une faute de frontière intacte ?',
  'Choisis trois valeurs à essayer autour d’une limite plutôt que trois exemples identiques.',
@@ -70,7 +77,8 @@ registerA1Inquiry({informatique:{
  'Un quota accepte jusqu’à cinq éléments. Propose deux tests minimaux qui distinguent le refus trop tôt et l’acceptation d’un élément de trop.',
  'Vérifier que cinq est accepté et six refusé. Ajouter quatre comme contrôle si besoin ; cinq et six constituent les cas discriminants pour les deux erreurs citées.',
  'Pourquoi un test ne devrait-il pas recalculer la réponse attendue avec la même règle que le code sous test ?',
- 'Il pourrait reproduire la même faute et déclarer les deux résultats cohérents malgré un contrat violé.'],
+ 'Il pourrait reproduire la même faute et déclarer les deux résultats cohérents malgré un contrat violé.',
+ "Une réduction commence à 18 ans inclus. Compare la règle attendue et la règle fautive « plus de 18 ans ». Les trois âges à vérifier sont 17, 18 et 19."],
  'tests-contrat':[
  'Comment savoir si un test détecte vraiment la faute qu’il prétend surveiller ?',
  'Propose un changement volontaire que ton test devrait repérer dans un exercice sur papier.',
@@ -79,7 +87,8 @@ registerA1Inquiry({informatique:{
  'Un service renvoie le bon ordre sauf quand deux résultats ont le même score. Prépare un test qui vérifierait aussi une règle de départage alphabétique.',
  'Introduire deux items à score égal dont l’ordre d’arrivée est l’inverse de l’ordre alphabétique. Fixer la sortie attendue et vérifier qu’une version qui se contente de garder l’ordre d’arrivée échoue.',
  'Quel test conserver immédiatement après avoir réparé un défaut reproduit par un cas simple ?',
- 'Le cas discriminant transformé en test de non-régression, avec son résultat attendu issu du contrat.'],
+ 'Le cas discriminant transformé en test de non-régression, avec son résultat attendu issu du contrat.',
+ "Fonction attendue : renvoyer le minimum d’une liste non vide. Fonction fautive : renvoyer son premier élément. Compare les entrées [1,2,4] et [4,2,1]."],
  'recherche-dichotomique':[
  'Dans une liste avec doublons, trouver un exemplaire suffit-il à trouver le premier ?',
  'Trace ce que doit conserver l’algorithme lorsqu’il trouve déjà une valeur égale.',
@@ -88,7 +97,8 @@ registerA1Inquiry({informatique:{
  'Tu recherches le premier créneau libre après midi dans une liste tenue par ordre d’arrivée des réservations, pas chronologique. Peut-on appliquer la même recherche telle quelle ?',
  'Non : l’ordre qui permet d’éliminer des positions manque. Parcourir les créneaux en recherchant le plus petit horaire admissible, ou construire un index chronologique correctement maintenu.',
  'Que signifie l’indice n lorsque la borne gauche recherchée vaut la longueur de la liste ?',
- 'Aucun élément n’est assez grand ; n est un point d’insertion à la fin, pas un indice lisible.'],
+ 'Aucun élément n’est assez grand ; n est un point d’insertion à la fin, pas un indice lisible.',
+ "Liste triée, indexée à partir de zéro : [1,3,3,3,8]. Cherche le premier 3, pas une occurrence quelconque. Trace un intervalle de candidats semi-ouvert [gauche, droite[."],
  'tris-invariants':[
  'Un tri peut être correct sur les valeurs et pourtant changer l’ordre que tu voulais conserver. Comment ?',
  'Imagine deux reçus de même montant entrés à des instants différents. Précise ce que « bien trié » veut dire ici.',
@@ -97,7 +107,8 @@ registerA1Inquiry({informatique:{
  'Une liste a déjà été classée par ancienneté. Tu veux la présenter par service en conservant l’ancienneté à l’intérieur de chaque service. Comment choisir et vérifier le tri ?',
  'Employer un tri stable par service, ou définir explicitement la clé secondaire d’ancienneté. Tester deux personnes du même service en sens inverse de l’ordre alphabétique pour déceler un départage non demandé.',
  'Pourquoi la seule vérification de l’ordre croissant n’empêche-t-elle pas un tri de supprimer un élément ?',
- 'Une sous-liste peut aussi être triée. Vérifier également que la sortie conserve tous les éléments et multiplicités.'],
+ 'Une sous-liste peut aussi être triée. Vérifier également que la sortie conserve tous les éléments et multiplicités.',
+ "Ordre d’arrivée : (A,10), (B,4), (C,10). Le tri porte uniquement sur le montant. Compare les deux sorties B,A,C et B,C,A sous la règle supplémentaire « conserver l’ordre d’arrivée entre clés égales »."],
  'piles-files':[
  'Pourquoi le dernier objet arrivé n’est-il pas toujours celui qu’on doit traiter d’abord ?',
  'Compare la liste d’attente d’un guichet et l’historique d’une commande « annuler ». Précise le prochain élément choisi dans chaque cas.',
@@ -106,7 +117,8 @@ registerA1Inquiry({informatique:{
  'Une imprimante traite des impressions ordinaires dans l’ordre, mais l’utilisateur doit pouvoir annuler la dernière modification d’un document. Propose une structure pour chaque sous-système.',
  'File pour la succession des impressions, pile pour remonter les états ou actions modifiées. L’éventuelle priorité d’une impression urgente doit avoir une règle distincte, sans appeler cela FIFO pur.',
  'Quand les premières sorties d’une pile et d’une file peuvent-elles sembler identiques malgré des règles différentes ?',
- 'Quand il n’y a qu’un élément disponible, ou que les valeurs sont identiques et qu’on ne distingue pas leurs identifiants.'],
+ 'Quand il n’y a qu’un élément disponible, ou que les valeurs sont identiques et qu’on ne distingue pas leurs identifiants.',
+ "Insère A, B, puis C dans une structure vide. Retire deux entrées selon la file FIFO (« premier arrivé, premier sorti »), puis recommence depuis le début pour la pile LIFO (« dernier arrivé, premier sorti »)."],
  'graphes-bfs':[
  'Le chemin avec le moins d’arrêts est-il toujours le plus court en minutes ?',
  'Prédis ce que trouvera un algorithme qui explore les déplacements un arrêt à la fois, sans lire les durées.',
@@ -115,7 +127,8 @@ registerA1Inquiry({informatique:{
  'Dans une exposition, certains passages sont accessibles seulement dans un sens. Quel graphe utiliser et que faut-il changer si la vitesse de marche compte ?',
  'Utiliser un graphe orienté et ne considérer que les arêtes autorisées. Si les durées positives deviennent le critère, enregistrer leurs valeurs et employer une méthode adaptée aux coûts, non la seule exploration niveau par niveau.',
  'Pourquoi marquer un nœud dès sa mise en file facilite-t-il une exploration en largeur ?',
- 'Cela évite de mettre en attente plusieurs fois le même nœud via des parents différents, et préserve le premier chemin trouvé en nombre d’arêtes.'],
+ 'Cela évite de mettre en attente plusieurs fois le même nœud via des parents différents, et préserve le premier chemin trouvé en nombre d’arêtes.',
+ "Graphe orienté : A→D 20 min ; A→B 4 min ; B→D 4 min ; aucun autre trajet. Compare le nombre d’arêtes et le coût total."],
  'sql-integrite':[
  'Peut-on garder un prêt sans lecteur si l’identifiant du lecteur a été saisi au mauvais endroit ?',
  'Distingue le contrôle d’un identifiant unique dans sa table et le contrôle de son existence dans une autre.',
@@ -124,7 +137,8 @@ registerA1Inquiry({informatique:{
  'Une visite a été saisie au nom d’un patient fictif inexistant. Tu dois retrouver l’erreur sans publier de données privées. Que contrôles-tu dans un petit jeu de test synthétique ?',
  'Créer des identifiants fictifs autorisés et un identifiant absent. Vérifier que la visite valide passe et que la référence absente est rejetée. Tester aussi le comportement du lot si une deuxième écriture échoue. Ne jamais copier un registre réel pour ce test.',
  'Pourquoi une base peut-elle être cohérente au sens des clés et contenir tout de même un prêt mal attribué ?',
- 'Les contraintes vérifient que l’identifiant existe, pas que la personne choisie correspond au prêt observé.'],
+ 'Les contraintes vérifient que l’identifiant existe, pas que la personne choisie correspond au prêt observé.',
+ "Lecteurs existants : 1 et 2. Deux prêts référencent 2 et 99. On suppose que la contrainte de clé étrangère est activée. Compare l’identité du prêt et l’existence du lecteur associé."],
  'projet-reproductible':[
  'Deux personnes obtiennent le même chiffre, mais l’une a retiré des lignes sans le dire. Ont-elles reproduit le même résultat ?',
  'Liste les éléments qui permettraient de refaire le traitement plutôt que de reconnaître uniquement le chiffre.',
@@ -133,7 +147,8 @@ registerA1Inquiry({informatique:{
  'Un histogramme change après une révision du fichier. Propose un moyen de savoir si le changement provient des données ou de la méthode.',
  'Garder versions des données et du traitement, relancer les deux traitements sur la même entrée puis faire varier seulement les données. Consigner ce qui a changé et ce qui serait encore nécessaire pour attribuer la cause.',
  'Pourquoi l’égalité de deux figures ne suffit-elle pas à documenter la reproductibilité ?',
- 'Il faut pouvoir relier la figure à ses entrées, à la méthode et aux paramètres, indépendamment du hasard d’obtenir la même sortie.'],
+ 'Il faut pouvoir relier la figure à ses entrées, à la méthode et aux paramètres, indépendamment du hasard d’obtenir la même sortie.',
+ "Un dossier donne les entrées, unités, configuration, version et exclusions ; un autre ne donne qu’une capture du graphique. Compare ce qu’on peut refaire sans demander à l’auteur."],
  'octets-formats':[
  'Deux octets peuvent-ils désigner des nombres différents sans qu’aucun bit ait changé ?',
  'Choisis ce que le contrat doit préciser avant de lire les octets comme un entier.',
@@ -142,7 +157,8 @@ registerA1Inquiry({informatique:{
  'Deux logiciels lisent différemment des températures fictives à partir d’un même fichier. Quel exemple de test ferait apparaître une inversion d’ordre que deux octets identiques masqueraient ?',
  'Choisir deux octets différents et une valeur attendue par le contrat. Avec 00 puis 01, les interprétations non signées donnent 1 ou 256. Ajouter la taille exacte et l’unité dans le jeu de tests.',
  'Pourquoi un test avec les deux octets égaux peut-il manquer une inversion d’ordre ?',
- 'Les permuter ne change rien au nombre, donc ce jeu ne distingue pas les conventions.'],
+ 'Les permuter ne change rien au nombre, donc ce jeu ne distingue pas les conventions.',
+ "Deux octets : 01 puis 02 en hexadécimal. Entier non signé de 16 bits, sans facteur d’échelle. Compare octet de poids fort en premier puis en dernier."],
  embarque:[
  'Une commande de notification est-elle censée se répéter tant qu’un bouton virtuel reste appuyé ?',
  'Décide si la demande correspond à un état ou à un changement d’état, puis prédis la trace.',
@@ -151,7 +167,8 @@ registerA1Inquiry({informatique:{
  'Dans un écran de démonstration, un geste maintenu doit faire défiler alors qu’un clic ajoute une seule fiche. Écris deux critères vérifiables avec un appui prolongé.',
  'Pendant le maintien, le défilement peut se poursuivre selon une cadence prévue ; une seule nouvelle fiche apparaît par transition d’appui. Après relâchement, un deuxième appui peut créer une deuxième fiche.',
  'Qu’est-ce qu’une trace de trois lectures positives prouve sur le nombre de gestes différents ?',
- 'Rien à elle seule : un même geste peut couvrir plusieurs lectures. Il faut l’état précédent et un modèle d’événement.'],
+ 'Rien à elle seule : un même geste peut couvrir plusieurs lectures. Il faut l’état précédent et un modèle d’événement.',
+ "Bouton simulé initialement relâché ; relevés : relâché, appuyé, appuyé, relâché, appuyé. Compare une action à chaque relevé appuyé et une action seulement au passage relâché → appuyé."],
  'c-types-echantillons':[
  'Un entier suffisamment précis pour une lecture suffit-il pour la somme de plusieurs lectures ?',
  'Repère les grandeurs qui n’ont pas la même plage maximale.',
@@ -160,7 +177,8 @@ registerA1Inquiry({informatique:{
  'Un programme fait la moyenne de huit codes non signés de 10 bits (chacun va de 0 à 1 023 inclus). Avant de coder, donne la somme maximale et indique quoi surveiller à la division.',
  'Chaque terme non signé est au plus 1 023, donc la somme au plus 8 184. Choisir une représentation qui couvre cette plage. Prévoir la convention d’arrondi ou de division entière pour ne pas annoncer une précision qui n’existe pas.',
  'Pourquoi la moyenne peut-elle rester dans la plage initiale alors que le calcul intermédiaire exige plus de bits ?',
- 'La somme s’étend avec le nombre d’éléments ; la division par ce nombre ne vient qu’après cette étape.'],
+ 'La somme s’étend avec le nombre d’éléments ; la division par ce nombre ne vient qu’après cette étape.',
+ "Quatre valeurs entières non signées, chacune entre 0 et 255. Le format d’entrée peut représenter au plus 255. Calcule la borne pour la somme ; aucune mesure réelle n’est invoquée."],
  'c-memoire':[
  'Pourquoi un tableau et une vue sur ses éléments ne répondent-ils pas seuls à la même question de taille ?',
  'Dans un dessin, distingue la zone qui contient les valeurs, un repère de départ et le nombre d’éléments traitables.',
@@ -169,7 +187,8 @@ registerA1Inquiry({informatique:{
  'Un calcul doit comparer trois mesures d’une fenêtre de cinq avec une deuxième fenêtre de quatre. Que transmettre pour rendre les deux limites explicites ?',
  'Transmettre pour chaque fenêtre le début valide et le nombre d’éléments, vérifier ces informations auprès du code qui construit la vue, et refuser le calcul si le contrat exige des tailles égales.',
  'Pourquoi est-il utile de distinguer capacité disponible et nombre de valeurs valides ?',
- 'Une allocation peut réserver davantage de place que le jeu de données. Le calcul ne doit prendre en compte que les valeurs présentes selon le contrat.'],
+ 'Une allocation peut réserver davantage de place que le jeu de données. Le calcul ne doit prendre en compte que les valeurs présentes selon le contrat.',
+ "Tableau [10,20,30,40,50], vue sur ses trois premières valeurs. Une fonction reçoit l’adresse de départ et la longueur logique 3 ; aucun autre élément ne fait partie de la vue."],
  'automates-evenements':[
  'Pourquoi le même événement peut-il produire des réponses différentes à deux moments ?',
  'Imagine un musée avec un atelier ouvert ou fermé. Prédis ce que signifie « demande d’entrée » dans chaque état.',
@@ -178,7 +197,8 @@ registerA1Inquiry({informatique:{
  'Une bibliothèque reçoit un paiement fictif après l’annulation d’une réservation. Quelle transition refuserais-tu et quelle trace garderais-tu ?',
  'Refuser le passage implicite d’annulé à confirmé. Enregistrer événement et raison du refus, puis appliquer le traitement de remboursement ou signalement prévu. Le retour après annulation ne doit pas contredire le contrat.',
  'Que faut-il écrire pour un événement possible dans un état où aucune action active n’est permise ?',
- 'Une règle explicite de maintien, de rejet ou de signalement ; un cas oublié rend les traces ambiguës.'],
+ 'Une règle explicite de maintien, de rejet ou de signalement ; un cas oublié rend les traces ambiguës.',
+ "Départ : atelier fermé. Événements : ouverture, demande d’entrée, fermeture, deuxième demande. Règle du dossier : si fermé, une demande n’ouvre pas l’atelier ; annonce si elle est refusée ou mise en attente."],
  'temps-sans-blocage':[
  'Si une animation attend une seconde, l’interface doit-elle devenir sourde aux clics pendant cette seconde ?',
  'Prévois ce qu’une attente bloquante ferait aux demandes arrivées avant l’échéance.',
@@ -187,7 +207,8 @@ registerA1Inquiry({informatique:{
  'Un tableau de bord rafraîchit ses chiffres chaque seconde mais doit rester réactif aux changements de page. Propose un test qui distingue attente bloquante et déclenchement par échéance.',
  'Injecter un changement de page au milieu de l’intervalle et comparer le temps de prise en compte. Mesurer séparément retard de l’événement et délai de rafraîchissement ; vérifier aussi que la boucle n’exécute pas la même échéance plusieurs fois.',
  'Pourquoi comparer un temps écoulé à une période ne signifie-t-il pas que l’action part à la milliseconde exacte ?',
- 'La décision n’est prise qu’au prochain passage de la boucle, qui peut lui-même prendre du temps.'],
+ 'La décision n’est prise qu’au prochain passage de la boucle, qui peut lui-même prendre du temps.',
+ "Une image est prévue chaque 1 000 ms ; un clic arrive à 300 ms. Compare une attente continue à une boucle qui peut traiter le clic avant de remettre l’image à jour."],
  'cpp-boucle-embarquee':[
  'Deux tâches rapides séparément peuvent-elles se gêner quand elles partagent la même boucle ?',
  'Établis quel temps il faut observer pour juger la réactivité d’un affichage simulé.',
@@ -196,7 +217,8 @@ registerA1Inquiry({informatique:{
  'Un graphique se rafraîchit souvent alors que les données ne changent presque jamais. Quelles deux hypothèses testerais-tu pour expliquer un délai de réponse ?',
  'Comparer un rendu conditionné au changement et un traitement par lots plus courts, en mesurant la durée de chaque étape. Un essai à charge normale ne suffit pas à établir une borne de délai dans tous les cas.',
  'Quel indicateur regarder en plus du temps moyen d’un tour de boucle ?',
- 'Un retard maximal observé ou un quantile élevé, en précisant la charge. Une moyenne courte peut cacher des blocages occasionnels.'],
+ 'Un retard maximal observé ou un quantile élevé, en précisant la charge. Une moyenne courte peut cacher des blocages occasionnels.',
+ "Simulation : lire un bouton, calculer une moyenne et afficher sont trois étapes successives. Le rafraîchissement dure 80 ms et ne peut pas être interrompu ; considère une demande survenant juste après son départ."],
  'trames-telemetrie':[
  'Un message qui a une longueur correcte est-il forcément interprétable ?',
  'Repère les autres éléments du contrat de lecture avant de considérer les valeurs numériques.',
@@ -205,7 +227,8 @@ registerA1Inquiry({informatique:{
  'Deux appareils d’un simulateur envoient la même valeur brute, l’un en entier Celsius, l’autre en dixièmes. Comment éviter une moyenne incohérente sans deviner le format ?',
  'Déclarer la version ou l’unité dans un contrat vérifié et réserver un rejet aux formats inconnus. Tester la même valeur brute avec les deux contrats pour confirmer la conversion ou le refus prévu.',
  'Pourquoi un message intact peut-il rester inutilisable pour le programme qui le reçoit ?',
- 'Son format ou sa version peut être inconnu. L’intégrité du transport ne garantit pas la compatibilité des données.'],
+ 'Son format ou sa version peut être inconnu. L’intégrité du transport ne garantit pas la compatibilité des données.',
+ "Deux triplets fictifs [version, valeur, contrôle] : [1,22,23] et [2,22,24]. Seule la version 1 est admise : valeur entière de 0 à 40 °C, contrôle = (version + valeur) modulo 256. Ne suppose pas que la version 2 a la même unité."],
  'integration-relecture':[
  'Un tableau final est faux alors que tous les tests unitaires passent. Quelle jonction vérifier d’abord ?',
  'Décris une trace courte qui rende visibles les transformations entre les modules.',
@@ -214,7 +237,8 @@ registerA1Inquiry({informatique:{
  'Dans un système de médiathèque fictif, le rapport donne un prêt de trop après une reprise d’import. Quels deux contrôles permettent de localiser l’écart ?',
  'Vérifier le nombre d’identifiants uniques sortant de l’import, puis celui reçu par le calcul de synthèse. Répéter avec un petit lot où la ligne frontière est connue ; observer si le doublon naît avant ou après la jonction.',
  'Pourquoi conserver aussi un test de bout en bout quand chaque transformation est déjà testée ?',
- 'Il vérifie le passage effectif des données et conventions entre modules, pas seulement la correction interne des modules.']
+ 'Il vérifie le passage effectif des données et conventions entre modules, pas seulement la correction interne des modules.',
+ "Le lecteur renvoie 250 cm, le calcul attend des mètres et l’afficheur ajoute « m ». Suis la valeur et l’unité à chaque jonction."]
 }});
 
 /* Le quiz renvoie au raisonnement qui le justifie, pas à une section fixe. */
@@ -291,4 +315,115 @@ registerA1WorkedExamples({
       "https://docs.python.org/3/howto/sorting.html"
     ]
   }
+});
+
+// Approfondissement : ajouter au raisonnement sans déplacer les sections annotées.
+const informatiqueA1WorkedCases={
+ "python": [
+  "Fonctions",
+  "Exemple guidé. Avec [0, None, 6], la règle « garder les nombres et écarter seulement None » donne deux valeurs : 0 et 6. La moyenne est 3, avec un rejet. Un test Python if x supprimerait aussi le vrai zéro : la somme resterait 6 mais la moyenne deviendrait 6. Dans ce modèle, teste explicitement x is not None et renvoie une absence de moyenne s’il ne reste aucune valeur."
+ ],
+ "tests": [
+  "Jeu de tests",
+  "Exemple guidé. Contrat : un score est accepté de 0 à 100 inclus. Les cas −1, 0, 100 et 101 attendent respectivement refus, acceptation, acceptation, refus. Si <= 100 devient < 100, c’est 100 seul qui distingue les deux versions dans ce jeu. Écris les réponses attendues avant de lancer le programme : recopier sa condition dans le test peut reproduire la même faute."
+ ],
+ "embarque": [
+  "Boucle de contrôle",
+  "Exemple guidé. Dans une interface simulée, la touche A est relâchée, pressée pendant trois relevés, puis relâchée. Une notification par relevé donne trois messages ; une notification par passage relâché → pressé donne un message. La comparaison suppose l’état initial connu et des relevés assez fréquents pour observer les passages ; elle ne vérifie pas les rebonds d’un bouton physique."
+ ],
+ "python-journal": [
+  "Exercice corrigé : ordre et doublons",
+  "Exemple guidé. Journal fictif : identifiant t7 à 20, t8 à 20, puis t7 à 20 après relance. La clé stable donne deux événements distincts, pas un seul relevé. Si t7 revient à 21, signale un conflit de données plutôt que de choisir silencieusement le premier ou le dernier. Garde la trace brute et distingue répétition identique et collision sur la clé."
+ ],
+ "c-types-echantillons": [
+  "Dimensionner l’accumulateur",
+  "Exemple guidé. Pour huit échantillons de 0 à 255, le maximum est 8 × 255 = 2 040. Une valeur tient sur 8 bits non signés, la somme exige au moins 11 bits : 2¹¹ − 1 = 2 047. Un accumulateur uint16_t, s’il est disponible, couvre donc cette somme. Sans borne sur le nombre d’échantillons, le choix du type ne garantit plus l’absence de dépassement."
+ ],
+ "cpp-boucle-embarquee": [
+  "Exercice corrigé : budget temporel",
+  "Exemple guidé. Dans une boucle fictive sans interruption, un rendu commence à t=20 ms, dure 65 ms, et le clavier est interrogé juste après. Une touche arrive à t=21 ms : première détection possible à t=85 ms, soit 64 ms plus tard. Ce calcul repère le blocage dans cette trace, pas une latence maximale garantie pour tous les systèmes."
+ ],
+ "modules-purs": [
+  "Une fonction et son contrat",
+  "Exemple guidé. Une fonction reçoit [2, 4] en mètres et renvoie la moyenne 3. L’écran peut afficher « 3 m » ou « 300 cm » sans modifier le résultat du calcul ni relire un fichier. Teste aussi [] : le contrat doit prévoir une absence de moyenne ou une erreur explicite. Le test du calcul n’atteste ni la bonne lecture d’un fichier ni la bonne unité affichée."
+ ],
+ "exceptions-contrats": [
+  "Capturer à la bonne frontière",
+  "Exemple guidé. Pour une distance numérique finie de 0 à 4000 mm, float(\"nan\") réussit : le problème n’est pas un échec de conversion. Rejette le résultat après math.isfinite, et distingue ce motif du champ vide et du 4001 hors borne. 0 et 4000 sont valides. Une exception de conversion levée par « abc » ne doit pas faire passer une erreur sans rapport pour un rejet ordinaire."
+ ],
+ "structures-index": [
+  "Dictionnaire : une clé, une valeur",
+  "Exemple guidé. Après C:3, C:3 et D:8, le journal contient trois arrivées et l’index {C:3, D:8} décrit seulement le dernier état. Pour compter les événements, lis les trois entrées ; pour compter les appareils, lis deux clés ; pour connaître le dernier D, consulte sa clé. Si les deux C ont des identifiants d’événement différents, la répétition de valeur n’autorise pas leur fusion."
+ ],
+ "fichiers-csv": [
+  "Lire les champs sans découper naïvement",
+  "Exemple guidé. La ligne 18,\"salle, est\",0.00 contient trois champs, pas quatre. Un lecteur CSV renvoie 18, « salle, est » et « 0.00 ». La validation vient ensuite : si le schéma dit « distance en mètres », 0.00 est un zéro valide sous une borne inclusive ; si le champ est vide, c’est un manque. Conserver le nom d’unité dans le schéma évite d’utiliser des millimètres comme des mètres."
+ ],
+ "cout-algorithmes": [
+  "Une borne ne donne pas une seconde",
+  "Exemple guidé. Un catalogue de 200 lignes reçoit 50 recherches absentes. Sans index, 10 000 lignes lues ; avec index, 200 à la construction et 50 recherches par clé sous le modèle annoncé. Ces nombres ne donnent pas un rapport de temps : une lecture et une recherche n’ont pas le même coût, et l’index occupe de la mémoire. Avec une seule recherche, construire l’index ne fait pas économiser ce balayage initial."
+ ],
+ "tests-contrat": [
+  "Vérifier le test lui-même",
+  "Exemple guidé. Contrat : renvoyer le dernier relevé valide d’une liste. [8, 8] ne distingue pas un retour systématique du premier d’un retour du dernier. [4, 9] attend 9 et détecte précisément cette régression. Garde aussi un test sur liste vide si le contrat l’autorise : c’est un comportement distinct que le deuxième cas ne suffit pas à vérifier."
+ ],
+ "recherche-dichotomique": [
+  "Tracer avant d’écrire",
+  "Exemple guidé. Pour chercher la première position dont la valeur est au moins 5 dans [2,5,5,9], pars de [0,4[. Le milieu 2 vaut 5 : fixe droite à 2. Le milieu 1 vaut 5 : droite à 1. Le milieu 0 vaut 2 : gauche à 1. Résultat : indice 1. Pour chercher 10, la position serait 4, hors liste ; teste cette borne avant de vérifier l’égalité."
+ ],
+ "tris-invariants": [
+  "Pourquoi garder un ordre entre ex æquo ?",
+  "Exemple guidé. Trier [('Lina',2), ('Sam',1), ('Jo',2)] par la deuxième valeur donne Sam, Lina, Jo avec un tri stable. Sam, Jo, Lina est aussi trié par nombre, mais a inversé les ex æquo. Écris un test qui compare les identifiants, pas seulement [1,2,2] : sinon il ne peut pas vérifier la stabilité."
+ ],
+ "piles-files": [
+  "Même contenu, ordre différent",
+  "Exemple guidé. Avec les actions ouvrir A, ouvrir B, ouvrir C, une file de traitement sert A en premier ; une pile d’annulation retire C en premier. Après deux retraits, il reste respectivement C ou A. Définis la réponse d’une structure vide séparément ; ne suppose pas qu’une valeur inventée représente un élément réel."
+ ],
+ "graphes-bfs": [
+  "Ne pas généraliser à des poids",
+  "Exemple guidé. Dans un plan fictif, X→Z coûte 9 minutes et X→Y→Z coûte 2 puis 3 minutes. Une exploration par couches privilégie une arête, mais le détour dure 5 minutes. Si chacune des trois arêtes coûtait 2 minutes, le chemin direct serait aussi le plus rapide. Annonce la mesure à optimiser avant d’adopter un algorithme."
+ ],
+ "sql-integrite": [
+  "Déclarer ce que l’on attend",
+  "Exemple guidé. Dans SQLite, avec PRAGMA foreign_keys=ON, un prêt pour le lecteur 2 existant est permis ; pour 99 absent, l’insertion échoue. La clé étrangère vérifie la référence, pas l’identité de la personne qui a réellement emprunté. Si le contrat du lot est « tout ou rien », annule la transaction après le rejet pour ne pas conserver le prêt précédent seul."
+ ],
+ "projet-reproductible": [
+  "Tracer sans révéler les données",
+  "Exemple guidé. Un tableau final dit « 2,5 m ». La recette archivée indique [200,300] en cm, division de chaque valeur par 100, moyenne simple. On peut refaire le calcul et trouver 2,5 m ; la capture seule ne permet pas de vérifier la conversion. Un jeu synthétique peut documenter le test sans partager de données personnelles ; vérifier la recette ne prouve pas l’exactitude des mesures de départ."
+ ],
+ "octets-formats": [
+  "L’ordre des octets change la valeur",
+  "Exemple guidé. La suite 02 10 en hexadécimal donne 2 × 256 + 16 = 528 en poids fort d’abord, et 16 × 256 + 2 = 4 098 dans l’autre ordre. Le signe et l’échelle ne sont pas déduits de ce calcul. Pour vérifier une lecture, confronte-la à une valeur témoin dont l’ordre et la convention sont documentés."
+ ],
+ "c-memoire": [
+  "Vérifier la borne avant de lire",
+  "Exemple guidé. Une vue de longueur 3 sur [2,4,6,8,10] autorise les indices 0, 1 et 2. La valeur 8 pourrait exister dans le tableau d’origine, mais l’indice 3 est hors du contrat de cette vue. Vérifie la borne avant toute lecture et traite la vue vide sans essayer d’accéder au premier élément. L’adresse utile seule ne prouve ni la longueur ni la durée de vie."
+ ],
+ "automates-evenements": [
+  "Écrire une table avant de coder",
+  "Exemple guidé. Au départ fermé, une demande est refusée. Après ouvrir, une demande est acceptée ; après fermer, la même demande est refusée. La demande ne change pas l’état dans cet automate. Écrire ces trois lignes distingue la décision d’un effet de bord, et tester seulement le cas ouvert laisserait passer une acceptation fautive en état fermé."
+ ],
+ "temps-sans-blocage": [
+  "Tester sans temporisation réelle",
+  "Exemple guidé. Horloge simulée : images dues à 2 000 et 3 000 ms, clic à 2 400 ms. Si la boucle consulte l’horloge et traite le clic à 2 410 ms, il attend 10 ms ; si elle dort jusqu’à l’image suivante, il peut attendre 600 ms. Inscris des temps de test dans le programme plutôt que d’attendre réellement ; un rendu long peut encore retarder la boucle."
+ ],
+ "trames-telemetrie": [
+  "Vérifier dans un ordre défini",
+  "Exemple guidé. Contrat papier : triplet version, valeur, contrôle ; version attendue 1, valeur de 0 à 100, contrôle = (version + valeur) modulo 256. [1,0,1] est valide ; [2,0,2] a un contrôle cohérent mais une version inconnue ; [1,101,102] est hors plage. Un contrôle arithmétique ne remplace ni le schéma ni l’authentification."
+ ],
+ "integration-relecture": [
+  "Tester aux frontières",
+  "Exemple guidé. Le lecteur fournit 180 cm ; la fonction de calcul reçoit des mètres et la sortie multiplie par deux. Attendu du test complet : 3,6 m. Si le lecteur envoie directement 180, les tests isolés peuvent passer mais la sortie devient 360 m. Tester une valeur où la conversion change le nombre repère cette erreur, contrairement à un scénario composé seulement de zéros."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==='informatique')?.lessons||[];
+ for(const lesson of lessons){
+  const example=informatiqueA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre d’informatique indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
 });
