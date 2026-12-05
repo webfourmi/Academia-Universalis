@@ -31,15 +31,22 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
-  const cycleOne=[
+  const firstTwoCycles=[
    ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
    ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
    ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
    ['referentiels',/\+2 m\/s.*8 m.*2 m/,/6 \+ \(−2\) = 4 m/],
    ['vitesse-acceleration',/1 m\/s.*0,50 m/,/−2 − \(−5\).*\+1 m\/s²/],
    ['prevoir-mouvement',/0,40 m\/s.*0,30 s.*0,80 m\/s/,/0,135 m, soit 13,5 cm au lieu de 7,5 cm/],
+   ['forces',/0,50 kg.*\+2,0 à \+1,0 m\/s.*9,81 m\/s²/,/589 − 60 ≈ 529 N/],
+   ['gravitation-chute',/0,30 m.*froissée.*9,81 m\/s²/,/1,0 × 0,247 ≈ 0,247 m/],
+   ['frottements-equilibre',/poids 10 N.*2 N.*5 N.*4 N/,/maximum passe de 3 à 4,5 N.*reste de 2 N/],
+   ['energie',/1,5 m.*8 N.*0°, 90° et 180°/,/travail total vaut 10 − 6 = \+4 J/],
+   ['conservation-energie',/0,50 kg.*0,20 m.*0,18 m.*0,12 m/,/7,0 J passent en énergie cinétique.*environ 2,8 J/],
+   ['quantite-mouvement',/1 kg.*\+4 m\/s.*3 kg.*−2 m\/s/,/−2 N·s.*deviendrait \+4 kg·m\/s/],
+
   ];
-  for (const [id,data,lesson] of cycleOne){
+  for (const [id,data,lesson] of firstTwoCycles){
    await page.evaluate(id=>spaceLesson('physique',id),id);
    assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
@@ -166,7 +173,7 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
-  for (const [id,data,lesson] of cycleOne){
+  for (const [id,data,lesson] of firstTwoCycles){
    assert.match(dump.copy,data);
    assert.match(dump.copy,lesson);
    await page.evaluate(id=>spaceLesson('physique',id),id);
