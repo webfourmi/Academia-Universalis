@@ -31,7 +31,7 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
-  const firstFourCycles=[
+  const firstFiveCycles=[
    ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
    ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
    ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
@@ -56,11 +56,18 @@ const {chromium,devices}=require('playwright');
    ['interference-diffraction',/2,0 m.*0,50 mm.*500 nm puis 600 nm/,/10 mm.*cinquième frange claire/],
    ['reflexion-refraction',/1,00.*1,50.*30°.*45°/,/environ 41,8°/],
    ['lentilles-images',/focale \+10 cm.*2 cm de haut.*30 cm puis 5 cm/,/pas d’image à distance finie/],
+   ['charges-coulomb',/\+1 µC.*−2 µC.*0,30 m et 0,60 m/,/respectivement 20 et 10 m\/s²/],
+   ['champ-potentiel',/A \(2 V\) à B \(6 V\).*\+3 µC et de −3 µC/,/force électrique est horizontale.*aucun travail/],
+   ['courant-resistance',/3 V.*25 mA.*6 V.*50 mA.*40 mA/,/0,060 × 20 = 1,2 J/],
+   ['kirchhoff-circuits',/6 V.*100 Ω.*300 Ω.*300 Ω est ouverte/,/courant de la source descend de 30 à 20 mA/],
+   ['champs-magnetiques',/\+2 µC.*100 m\/s.*0,50 T.*vers l’est/,/pouce indique le haut.*force part vers le bas/],
+   ['induction-ondes-em',/20 spires.*\+0,002 Wb.*0,10 s.*0,20 s/,/0,30 = 0 V.*≈ 0,267 V/],
+
 
 
 
   ];
-  for (const [id,data,lesson] of firstFourCycles){
+  for (const [id,data,lesson] of firstFiveCycles){
    await page.evaluate(id=>spaceLesson('physique',id),id);
    assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
@@ -187,7 +194,7 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
-  for (const [id,data,lesson] of firstFourCycles){
+  for (const [id,data,lesson] of firstFiveCycles){
    assert.match(dump.copy,data);
    assert.match(dump.copy,lesson);
    await page.evaluate(id=>spaceLesson('physique',id),id);

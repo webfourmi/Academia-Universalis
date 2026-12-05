@@ -137,6 +137,29 @@ const rays=d=>{
 assert.deepEqual(rays(30),[15,-1]);
 assert.deepEqual(rays(5),[-10,4]);
 
+// Cycle V : vérifier les signes, les unités et les moyennes pondérées.
+vm.runInContext(fs.readFileSync('physique-enquetes-cycle5.js','utf8'),ctx);
+const cycle5=vm.runInContext('physicsInquiryCycle5',ctx);
+assert.ok(groups[4].ids.every(id=>cycle5[id].setup.length>110));
+const forceC=d=>9e9*2e-12/d**2;
+assert.deepEqual([.3,.6].map(d=>forceC(d).toFixed(3)),['0.200','0.050']);
+assert.deepEqual([.01,.02].map(m=>Math.round(forceC(.3)/m)),[20,10]);
+assert.deepEqual([3,-3].map(qMicro=>qMicro*(6-2)),[12,-12]);
+assert.equal(16-12,6-2);
+assert.equal(1*0+0*1,0); // Force horizontale, déplacement vertical.
+assert.deepEqual([3/.025,6/.050,6/.040],[120,120,150]);
+assert.equal((6*(6/600)*20).toFixed(1),'1.2');
+assert.equal((1000*(6/100+6/300)).toFixed(0),'80');
+assert.equal((1000*(6/300+6/600)).toFixed(0),'30');
+assert.equal((1000*(6/300)).toFixed(0),'20');
+const forceMag=(q,vEast,bNorth)=>q*vEast*bNorth; // Composante verticale (x × y = z).
+assert.deepEqual([2e-6,-2e-6].map(q=>Math.round(1e6*forceMag(q,100,.5))),[100,-100]);
+const ramps=[[.002,.1],[-.002,.2]];
+const emfs=ramps.map(([d,t])=>-20*d/t);
+assert.deepEqual(emfs.map(v=>v.toFixed(2)),['-0.40','0.20']);
+const weighted=values=>values.reduce((sum,v,i)=>sum+v*ramps[i][1],0)/(.1+.2);
+assert.ok(Math.abs(weighted(emfs))<1e-12);
+assert.equal(weighted(emfs.map(Math.abs)).toFixed(3),'0.267');
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);
