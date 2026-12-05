@@ -77,7 +77,15 @@ const logic=vm.runInContext(`({
 })`,context);
 assert.equal(logic.ids.length,19);
 assert.deepEqual(Array.from(logic.rows,([id])=>id).sort(),Array.from(logic.ids).sort());
-assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(logic.rows.map(([,row])=>row.slice(0,8)))).digest('hex'),
+const premises=logic.rows.find(([id])=>id==='premisses')[1];
+assert.equal(premises[0],'1. Quel fait la personne donne-t-elle comme raison ?');
+assert.equal(premises[1],'2. Que faudrait-il vérifier pour savoir si ouvrir plus longtemps serait utile ?');
+// La reformulation autorisée ne doit modifier aucun autre champ évalué.
+const legacyLogic=logic.rows.map(([id,row])=>id==='premisses'?[
+ 'Une bibliothèque ferme son étage, donc il faudrait prolonger les horaires au rez-de-chaussée. Qu’est-ce que la phrase suppose ?',
+ 'Distingue ce qu’on te demande d’accepter et le lien qu’il faudrait encore défendre.',...row.slice(2,8)
+]:row.slice(0,8));
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(legacyLogic)).digest('hex'),
  'fabf8c155273df179f5c7f695a3876203a0ccf6036524e187ee2c12df716b444');
 for(const [id,row] of logic.rows) assert.ok(row.length===9&&row[8].length>70,id);
 for(const {id,rubric} of logic.exams) assert.equal(rubric.reduce((sum,s)=>sum+Number(s.match(/(\d+) points$/)[1]),0),20,id);

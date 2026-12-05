@@ -48,7 +48,8 @@ const releaseBaselines=[
   ['1e0491b25c950d957305ed968dcf2e8be016e5b0','V0.64.3','academia-v0.64.3'],
   ['e1e1960f80043bf006cdaa6de0c76d494884b673','V0.64.4','academia-v0.64.4'],
   ['a8f227cfe7e3427e01befda17919ae639a1d4ff0','V0.64.5','academia-v0.64.5'],
-  ['df9975234faf292081f57abf2ff75305c72858b7','V0.64.6','academia-v0.64.6']
+  ['df9975234faf292081f57abf2ff75305c72858b7','V0.64.6','academia-v0.64.6'],
+  ['3e6fb6f3dc3a05e2faa895ad0447af7b4c7d0034','V0.64.10','academia-v0.64.10']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -77,6 +78,13 @@ async function verifyUpgrade(base,version,oldCache){
     original.notes['synthese:math-cycle1-examen']='Ancien brouillon sur la récurrence.';
     original.adaptiveStates={[cycleLegacy]:{step:1,attempts:1,successes:1,streak:1,days:['2026-12-01'],last:'2026-12-01',due:'2026-12-07',history:[{date:'2026-12-01',rating:'good'}]}};
     original.adaptiveSession={version:1,created:'2026-12-01',mode:'free',minutes:15,queue:[cycleLegacy],cursor:0,answers:[]};
+  }
+  const logicUpgrade=oldCache==='academia-v0.64.10';
+  const logicLesson='logique:premisses';
+  const logicDraft='Il faut vérifier si les places du bas sont occupées.';
+  if(logicUpgrade){
+    original.notes[logicLesson]='Note précédente sur la bibliothèque.';
+    original.a1Inquiry={[logicLesson]:{start:'2026-12-01',opening:{draft:logicDraft,attempt:logicDraft}}};
   }
   const literatureCycleUpgrade=oldCache==='academia-v0.64.6';
   const litLesson='litterature:basho-hwang-jini', litExam='litterature-cycle3-examen';
@@ -215,6 +223,14 @@ async function verifyUpgrade(base,version,oldCache){
     await page.goto('http://127.0.0.1:'+server.address().port+'/');
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     assert.ok((await page.locator('#pwa strong').textContent()).includes(version));
+    if(logicUpgrade){
+      original.quizAttempts=await page.evaluate(()=>{
+        const {lesson}=locateLesson('logique','premisses');
+        const items=[historyQuiz(lesson)];
+        const key=lessonQuizKey('logique','premisses');
+        return {[key]:{[quizVersion(items)]:{items,attempts:[{date:'2026-12-01T10:00:00.000Z',choices:[1]}]}}};
+      });
+    }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
     if(['academia-v0640','academia-v0641','academia-v0642','academia-v0.64.3','academia-v0.64.4'].includes(oldCache))await page.evaluate(async()=>{
@@ -263,6 +279,25 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
+    if(logicUpgrade){
+      await page.evaluate(()=>spaceLesson('logique','premisses'));
+      const opening=page.locator('#a1-inquiry-opening');
+      const text=await opening.textContent();
+      assert.match(text,/Une bibliothèque ferme son étage.*1\. Quel fait la personne donne-t-elle comme raison \?.*2\. Que faudrait-il vérifier pour savoir si ouvrir plus longtemps serait utile \?/s);
+      assert.equal(await opening.locator('textarea').inputValue(),logicDraft);
+      assert.equal(await page.locator('#history-notes').inputValue(),original.notes[logicLesson]);
+      assert.deepEqual(await page.evaluate(key=>S.a1Inquiry[key],logicLesson),original.a1Inquiry[logicLesson]);
+      await page.evaluate(()=>jumpToStudySection('history-quiz'));
+      const quiz=page.locator('#history-quiz');
+      assert.match(await quiz.textContent(),/« La dépense dépasse la recette prévue, donc le projet nécessite une autre source de financement\. » Quelle est la conclusion/);
+      const old=quiz.locator('.quiz-attempt-history');
+      await old.locator(':scope > summary').click();
+      assert.match(await old.getByText('Version antérieure', {exact:false}).textContent(),/dernier 1\/1/);
+      await quiz.locator('input[name=answer]').nth(1).check();
+      await quiz.getByRole('button',{name:'Vérifier ma réponse',exact:true}).click();
+      assert.match(await quiz.locator('#quiz-result').textContent(),/Réponse correcte.*dépassement comme raison/);
+      assert.equal(await page.evaluate(()=>Object.keys(S.quizAttempts['logique:premisses:principal']).length),2);
+    }
     if(literatureCycleUpgrade){
       await page.evaluate(()=>showBackup());
       page.once('dialog',dialog=>dialog.accept());
