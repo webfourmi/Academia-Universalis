@@ -69,9 +69,9 @@ function showCourse(course) {
   const infoModules=()=>infoAnnualBlocks.map(([label,heading,ids],block)=>`
     <section aria-labelledby="info-${label}"><h3 id="info-${label}">${e(heading)}</h3>
       <ol class="lesson-list" start="${1+infoAnnualBlocks.slice(0,block).reduce((sum,entry)=>sum+entry[2].length,0)}">${ids.map(id=>{const i=lessons.findIndex(lesson=>lesson.id===id);return lessonRow(lessons[i],i);}).join('')}</ol>
-      ${block===1?'<p><button class="title-action" type="button" onclick="openInfoExam()">Dossier pratique d’informatique · sur 20</button></p>':''}</section>`).join('')+`
+      ${block===1?'<p><button class="title-action" type="button" data-campus-click="openInfoExam">Dossier pratique d’informatique · sur 20</button></p>':''}</section>`).join('')+`
     <section class="card" aria-labelledby="info-annual-heading"><h3 id="info-annual-heading">Évaluation de fin d’année</h3>
-      <p><button class="title-action" type="button" onclick="openInfoExam(true)">Épreuve annuelle d’informatique · sur 20</button></p>
+      <p><button class="title-action" type="button" data-campus-click="openInfoExam|true">Épreuve annuelle d’informatique · sur 20</button></p>
       <p><a href="docs/programme-informatique-annee1.html" target="_blank" rel="noopener">Programme et objectifs des deux semestres</a></p></section>`;
   const a1Modules=()=>a1Blocks.map(([slug,heading,ids],block)=>`
     <section aria-labelledby="annual-${key}-${e(slug)}"><h3 id="annual-${key}-${e(slug)}">${e(heading)}</h3>
@@ -82,9 +82,9 @@ function showCourse(course) {
       (lessons.some(l=>!a1Ids.has(l.id))?`<details class="card"><summary>Compléments et lectures déjà disponibles</summary>${lessonRows(l=>!a1Ids.has(l.id))}</details>`:'');
   const logicModules=()=>`
     <section aria-labelledby="logic-cycle-1"><h3 id="logic-cycle-1">Cycle I · Évaluer les raisons</h3>${lessonRows(l=>logicCycleOneIds.includes(l.id))}
-      <p><button class="title-action" type="button" onclick="openLogicCycleExam(1)">Évaluation du cycle I · Évaluer les raisons</button></p></section>
+      <p><button class="title-action" type="button" data-campus-click="openLogicCycleExam|1">Évaluation du cycle I · Évaluer les raisons</button></p></section>
     <section aria-labelledby="logic-cycle-2"><h3 id="logic-cycle-2">Cycle II · De la formule au contre-modèle</h3>${lessonRows(l=>logicCycleTwoIds.includes(l.id))}
-      <p><button class="title-action" type="button" onclick="openLogicCycleExam(2)">Évaluation du cycle II · De la formule au contre-modèle</button></p></section>
+      <p><button class="title-action" type="button" data-campus-click="openLogicCycleExam|2">Évaluation du cycle II · De la formule au contre-modèle</button></p></section>
     <section aria-labelledby="logic-cycle-3"><h3 id="logic-cycle-3">Cycle III · Modèles, preuve et synthèse</h3>${lessonRows(l=>logicCycleThreeIds.includes(l.id))}</section>
     ${a1WrittenLinks(key)}
     <details class="card"><summary>Applications et compléments de mécatronique</summary>${lessonRows(l=>!logicIds.includes(l.id))}</details>`;
@@ -95,29 +95,29 @@ function showCourse(course) {
         return i<0?'':lessonRow(lessons[i],i);
       }).join('')}</ol>
       <p><button class="title-action" type="button" data-physics-bilan="${e(ids.at(-1))}">Bilan inédit du cycle ${number}</button></p>
-      <p><button class="title-action" type="button" onclick="openPhysicsYearExam(${number})">Évaluation du cycle ${number} · ${e(title)}</button></p></section>`).join('')+`
-      <section class="card"><h3>Épreuve annuelle de physique</h3><p><button type="button" class="title-action" onclick="openPhysicsYearExam('annee1')">Ouvrir l’épreuve finale de physique</button></p>
+      <p><button class="title-action" type="button" data-campus-click="openPhysicsYearExam|${number}">Évaluation du cycle ${number} · ${e(title)}</button></p></section>`).join('')+`
+      <section class="card"><h3>Épreuve annuelle de physique</h3><p><button type="button" class="title-action" data-campus-click="openPhysicsYearExam|annee1">Ouvrir l’épreuve finale de physique</button></p>
       <p><a href="docs/Academia_Universalis_Physique_Annee1.pdf" target="_blank" rel="noopener">Programme de référence (PDF)</a></p></section>
       <details class="card"><summary>Lectures complémentaires déjà disponibles</summary>${lessonRows(l=>!physicsIds.includes(l.id))}</details>`;
   const literatureModules=()=>`
     <section aria-labelledby="literature-cycle-one"><h3 id="literature-cycle-one">Cycle I · L’art de lire</h3>${lessonRows((_,i)=>i<6)}
-      <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(1)">Évaluation du cycle I · L’art de lire</button></p></section>
+      <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|1">Évaluation du cycle I · L’art de lire</button></p></section>
     <section aria-labelledby="literature-cycle-two"><h3 id="literature-cycle-two">Cycle II · Aux origines des récits</h3>${lessonRows(l=>l.literatureCycle===2)}
-      <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(2)">Évaluation du cycle II · Aux origines des récits</button></p></section>
+      <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|2">Évaluation du cycle II · Aux origines des récits</button></p></section>
     <section aria-labelledby="literature-cycle-three"><h3 id="literature-cycle-three">Cycle III · La poésie du monde</h3>${lessonRows(l=>l.literatureCycle===3)}
-      <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(3)">Évaluation du cycle III · La poésie du monde</button></p></section>
+      <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|3">Évaluation du cycle III · La poésie du monde</button></p></section>
     ${[['four','IV','Le théâtre et les arts du récit'],['five','V','Le roman et les sociétés'],['six','VI','Mémoire, identité et imaginaires']].map(([id,roman,label],i)=>`
       <section aria-labelledby="literature-cycle-${id}"><h3 id="literature-cycle-${id}">Cycle ${roman} · ${label}</h3>${lessonRows(l=>l.literatureCycle===i+4)}
-        <p><button class="title-action" type="button" onclick="openLiteratureCycleExam(${i+4})">Évaluation du cycle ${roman} · ${label}</button></p></section>`).join('')}
+        <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|${i+4}">Évaluation du cycle ${roman} · ${label}</button></p></section>`).join('')}
     <section class="card" aria-labelledby="literature-annual-heading"><h3 id="literature-annual-heading">Dossier de fin d’année</h3>
       <p>Comparer deux documents de traditions distinctes. La première et la seconde copie sont conservées sur cet appareil.</p>
-      <p><button class="title-action" type="button" onclick="openLiteratureAnnualExam()">Ouvrir l’épreuve finale de littérature</button></p>
+      <p><button class="title-action" type="button" data-campus-click="openLiteratureAnnualExam">Ouvrir l’épreuve finale de littérature</button></p>
       <p><a href="docs/Academia_Universalis_Litterature_Annee1.pdf" target="_blank" rel="noopener">Programme de référence de la première année (PDF)</a></p></section>
     <details class="card"><summary>Lectures complémentaires déjà disponibles</summary>${lessonRows((l,i)=>i>=6&&!l.literatureCycle)}</details>`;
   v.innerHTML = `
     <h2>${curriculumBadge(key)}${title}</h2>
     <p>Année ${course.year || 1}${course.year ? (lessons.length > 1 ? ' · Cycle en développement' : ' · Leçon d’ouverture') : ''}</p>
-    ${course.year ? `<p><button onclick="go(${course.year})">Retour aux matières</button></p>` : ''}
+    ${course.year ? `<p><button data-campus-click="go|${course.year}">Retour aux matières</button></p>` : ''}
     <article class="card">
       <h3>Ce que vous saurez faire</h3>
       <p>${introduction}</p>
@@ -130,24 +130,24 @@ function showCourse(course) {
       </details>
     </article>
     ${['histoire','antiquite'].includes(key) ? historyModularNavigation()+historyDepthCatalog() : ''}
-    ${key==='histoire'?historyCitiesCoursePanel()+`<p><button type="button" class="title-action" onclick="openHistoryCycleOneExam()">Évaluation du cycle I · Origines et méthodes</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleTwoExam()">Évaluation du cycle II · Premières villes et États</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleThreeExam()">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleFourExam()">Évaluation du cycle IV · Méditerranée et empires</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryCycleFiveExam()">Évaluation du cycle V · Mondes africains, américains et océaniens</button></p>
-      <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-cycle-six-assessment')">Évaluation du cycle VI · Connexions et comparaison</button></p>
+    ${key==='histoire'?historyCitiesCoursePanel()+`<p><button type="button" class="title-action" data-campus-click="openHistoryCycleOneExam">Évaluation du cycle I · Origines et méthodes</button></p>
+      <p><button type="button" class="title-action" data-campus-click="openHistoryCycleTwoExam">Évaluation du cycle II · Premières villes et États</button></p>
+      <p><button type="button" class="title-action" data-campus-click="openHistoryCycleThreeExam">Évaluation du cycle III · Royaumes et empires d’Asie</button></p>
+      <p><button type="button" class="title-action" data-campus-click="openHistoryCycleFourExam">Évaluation du cycle IV · Méditerranée et empires</button></p>
+      <p><button type="button" class="title-action" data-campus-click="openHistoryCycleFiveExam">Évaluation du cycle V · Mondes africains, américains et océaniens</button></p>
+      <p><button type="button" class="title-action" data-campus-click="openHistoryAssessment|history-cycle-six-assessment">Évaluation du cycle VI · Connexions et comparaison</button></p>
       <details class="card"><summary>Évaluations semestrielles et dossier annuel</summary>
-        <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-semester-one-assessment')">Semestre I · Deux transitions néolithiques</button></p>
-        <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-semester-two-assessment')">Semestre II · Deux politiques impériales</button></p>
-        <p><button type="button" class="title-action" onclick="openHistoryAssessment('history-annual-assessment')">Dossier annuel · Comparaison et défense orale</button></p>
+        <p><button type="button" class="title-action" data-campus-click="openHistoryAssessment|history-semester-one-assessment">Semestre I · Deux transitions néolithiques</button></p>
+        <p><button type="button" class="title-action" data-campus-click="openHistoryAssessment|history-semester-two-assessment">Semestre II · Deux politiques impériales</button></p>
+        <p><button type="button" class="title-action" data-campus-click="openHistoryAssessment|history-annual-assessment">Dossier annuel · Comparaison et défense orale</button></p>
       </details>`:''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Chaque leçon commence par une question et une prédiction à mettre à l’épreuve, puis développe le raisonnement et un exemple résolu. Tu n’as pas besoin d’ouvrir les articles pour apprendre. Les six cycles sont accessibles dans l’ordre ou séparément. Les laboratoires restent virtuels.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les six cycles de première année sont accessibles librement. Les exercices et les évaluations permettent de travailler les acquis de chaque cycle.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
     ${key==='physique'?physicsPracticeList():''}
     ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():a1Blocks?a1Modules():lessonRows()}
-    ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" onclick="showCourse(antiquite)">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
-    ${key === 'antiquite' ? '<p><button onclick="showCivilisations()">Retour aux enseignements d’histoire</button></p>' : ''}
+    ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" data-campus-click="showAntiquite">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
+    ${key === 'antiquite' ? '<p><button data-campus-click="showCivilisations">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
       <p><a href="${e(entryResource[1])}" target="_blank" rel="noopener">${e(entryResource[0])}</a> · Connexion requise.</p>
     </details>` : ''}
@@ -163,7 +163,7 @@ function showCourse(course) {
 function historyDepthCatalog(){
  const courses=[histoire,antiquite];
  const available=courses.flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index})));
- const button=(course,index,section,label)=>'<p><button type="button" class="title-action" onclick="spaceLesson(\''+course.key+'\',\''+course.lessons[index].id+'\',\''+section+'\')">'+e(label)+'</button></p>';
+ const button=(course,index,section,label)=>'<p><button type="button" class="title-action" data-campus-click="spaceLesson|'+e(course.key)+'|'+e(course.lessons[index].id)+'|'+e(section)+'">'+e(label)+'</button></p>';
  const advanced=available.filter(({course,lesson})=>course.key==='histoire'&&historySeminars[lesson.id]&&lesson.sources?.[historySeminars[lesson.id].source]);
  const themes=['Paléoanthropologie et paléogénétique','Archéologie et méthodes de datation','Origines de l’agriculture','Urbanisation et États comparés','Institutions et pouvoirs antiques'];
  return '<details class="card"><summary>Approfondissements disponibles</summary><p>Choisissez librement un travail universitaire, sans prérequis obligatoire.</p><h4>Séminaires approfondis ('+advanced.length+')</h4>'+advanced.map(({course,lesson,index})=>button(course,index,'lesson-history-seminar',historySeminars[lesson.id].title)).join('')+'<h4>Lecture critique des sources</h4>'+available.filter(({lesson})=>historyCriticalDocumentItems(lesson).length).map(({course,lesson,index})=>button(course,index,'history-critical-documents',lesson.title)).join('')+'</details><details class="card"><summary>Horizons de spécialisation · à construire</summary><p>Thèmes proposés pour de futurs modules, non disponibles comme cours. Leur rédaction et leur validation scientifique restent nécessaires.</p><ul>'+themes.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul></details>';
@@ -188,7 +188,7 @@ function historyProgrammeCycles() {
 function historyModularNavigation() {
   const entries = historyProgrammeCycles().map(([label,lessons])=>`<h4>${e(label)}</h4><ul>${lessons.map(([course,id])=>{
     const lesson=course.lessons.find(item=>item.id===id);
-    return `<li><button type="button" class="title-action" onclick="spaceLesson('${course.key}','${id}')">${e(lesson.title)}</button></li>`;
+    return `<li><button type="button" class="title-action" data-campus-click="spaceLesson|${course.key}|${id}">${e(lesson.title)}</button></li>`;
   }).join('')}</ul>`).join('');
   return `<details class="card"><summary>Explorer librement les enseignements d’histoire</summary>
     <p>Choisissez un thème sans ordre imposé. Les parcours chronologiques restent disponibles.</p>${entries}</details>`;
@@ -264,7 +264,7 @@ function bindMigrationMap(v){
 }
 
 function archaeologyInteractive(lesson){
- if(lesson.id==='methodes-archeologiques')return '<section class="card"><h3>Laboratoire : lire une coupe fictive</h3><svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Sol A sous remblai B, fosse C recoupant A et B, remplissage D"><rect x="10" y="25" width="300" height="65" fill="#c6a579"/><rect x="10" y="90" width="300" height="75" fill="#8f694c"/><path d="M125 25 L145 145 Q160 165 175 145 L195 25Z" fill="#d9cdb5" stroke="#48392e" stroke-dasharray="5 3" stroke-width="2"/><g fill="#241b15" font-size="15"><text x="35" y="65">B</text><text x="35" y="130">A</text><text x="155" y="70">D</text><text x="200" y="115">C</text></g></svg><p>C désigne le creusement, D son remplissage. Choisissez les événements du plus ancien au plus récent.</p>'+[1,2,3,4].map(n=>'<label>Événement '+n+' <select data-strata><option value="">Choisir</option>'+['A','B','C','D'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button type="button" onclick="checkStrata(this.closest(\'section\'))">Vérifier</button><p role="status" data-strata-result></p><details><summary>Un charbon ancien dans D date-t-il la fosse ?</summary><p>Non : il peut être résiduel et antérieur au remplissage.</p></details></section>';
+ if(lesson.id==='methodes-archeologiques')return '<section class="card"><h3>Laboratoire : lire une coupe fictive</h3><svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Sol A sous remblai B, fosse C recoupant A et B, remplissage D"><rect x="10" y="25" width="300" height="65" fill="#c6a579"/><rect x="10" y="90" width="300" height="75" fill="#8f694c"/><path d="M125 25 L145 145 Q160 165 175 145 L195 25Z" fill="#d9cdb5" stroke="#48392e" stroke-dasharray="5 3" stroke-width="2"/><g fill="#241b15" font-size="15"><text x="35" y="65">B</text><text x="35" y="130">A</text><text x="155" y="70">D</text><text x="200" y="115">C</text></g></svg><p>C désigne le creusement, D son remplissage. Choisissez les événements du plus ancien au plus récent.</p>'+[1,2,3,4].map(n=>'<label>Événement '+n+' <select data-strata><option value="">Choisir</option>'+['A','B','C','D'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button type="button" data-campus-click="checkStrata">Vérifier</button><p role="status" data-strata-result></p><details><summary>Un charbon ancien dans D date-t-il la fosse ?</summary><p>Non : il peut être résiduel et antérieur au remplissage.</p></details></section>';
  if(lesson.id!=='neolithiques')return '';
  const cases=[['Proche-Orient',38,35,'Vers 11 500 cal BP : gestion de populations, non date de domestication.',5],['Tianluoshan',121,30,'6 900–6 600 ans : bases d’épillets de riz.',2],['Balsas',-100,18,'Vers 8 700 cal BP : microrestes de maïs.',3],['Tilemsi',0.5,17,'Vers 2500–2000 av. n. è. : mil perlé domestiqué, repère local.',8],['Kuk',144,-6,'6 950–6 440 cal BP : aménagements interprétés comme indices de culture.',6]];
  return '<section class="card"><h3>Atlas comparatif des indices de domestication</h3><p>Repères géographiques approximatifs sur une grille latitude-longitude, sans frontières ni itinéraires. Les dates concernent des preuves différentes.</p><svg viewBox="0 0 360 180" width="100%" role="img" aria-label="Positions approximatives des cinq dossiers">'+[-60,-30,0,30,60].map(lat=>'<path d="M0 '+(90-lat)+' H360" stroke="currentColor" opacity=".2"/>').join('')+[-120,-60,0,60,120].map(lon=>'<path d="M'+(180+lon)+' 0 V180" stroke="currentColor" opacity=".2"/>').join('')+cases.map(([name,lon,lat],i)=>'<circle cx="'+(180+lon)+'" cy="'+(90-lat)+'" r="5" fill="#39766a"/><text x="'+(180+lon)+'" y="'+(80-lat)+'" font-size="10" text-anchor="middle" fill="currentColor">'+(i+1)+'</text>').join('')+'</svg>'+cases.map(([name,lon,lat,desc,ref],i)=>'<details><summary>'+(i+1)+'. '+e(name)+'</summary><p>'+e(desc)+' <a href="'+e(historyReferenceUrl(lesson.sources[ref-1][3]))+'" target="_blank" rel="noopener">Source ['+ref+']</a></p></details>').join('')+'</section>';
@@ -314,7 +314,7 @@ function evolutionExtras(lesson){
  if(lesson.id!=='evolution-humaine')return '';
  const species=[['Sahelanthropus',7,6],['Orrorin',6.1,5.7],['Ardipithecus kadabba',5.8,5.2],['Ardipithecus ramidus',4.4,4.4],['A. anamensis',4.2,3.8],['A. afarensis',3.85,2.95],['A. africanus',3.3,2.1],['P. boisei',2.3,1.2],['H. habilis',2.4,1.4],['H. erectus',1.89,.11],['H. heidelbergensis',.7,.2],['Néandertal',.4,.04],['H. naledi',.335,.236],['H. floresiensis',.1,.06],['H. sapiens',.3,0]];
  const timeline=max=>{const rows=species.filter(s=>s[2]<=max);return '<svg viewBox="0 0 340 '+(35+rows.length*21)+'" width="100%" role="img" aria-label="Chronologie indicative des fossiles"><text x="145" y="12" fill="currentColor" font-size="10">'+max+' Ma</text><text x="325" y="12" fill="currentColor" font-size="10">0</text>'+rows.map((s,i)=>'<text x="2" y="'+(32+i*21)+'" font-size="10" fill="currentColor">'+e(s[0])+'</text><rect x="'+(145+185*(1-Math.min(max,s[1])/max))+'" y="'+(22+i*21)+'" width="'+Math.max(2,185*(Math.min(max,s[1])-s[2])/max)+'" height="12" rx="2" fill="#39766a" stroke="currentColor" stroke-width=".5"><title>'+e(s[0])+' : '+s[1]+' à '+s[2]+' Ma</title></rect>').join('')+'</svg>';};
- const compare='<section class="card"><h4>Comparer les périodes attestées</h4><p>Choisissez deux taxons. Le chevauchement des intervalles ne prouve ni rencontre ni parenté directe.</p>'+[0,1].map((n)=>'<label>Taxon '+(n+1)+' <select data-evo-range="'+n+'" onchange="compareEvolutionRanges(this.closest(\'section\'))">'+species.map((s,i)=>'<option value="'+s[1]+','+s[2]+'" '+(i===(n?14:11)?'selected':'')+'>'+e(s[0])+'</option>').join('')+'</select></label>').join('')+'<p data-evo-result role="status">Néandertal et H. sapiens : recouvrement indicatif de 300 000 à 40 000 ans avant le présent.</p></section>';
+ const compare='<section class="card"><h4>Comparer les périodes attestées</h4><p>Choisissez deux taxons. Le chevauchement des intervalles ne prouve ni rencontre ni parenté directe.</p>'+[0,1].map((n)=>'<label>Taxon '+(n+1)+' <select data-evo-range="'+n+'" data-campus-change="compareEvolutionRanges">'+species.map((s,i)=>'<option value="'+s[1]+','+s[2]+'" '+(i===(n?14:11)?'selected':'')+'>'+e(s[0])+'</option>').join('')+'</select></label>').join('')+'<p data-evo-result role="status">Néandertal et H. sapiens : recouvrement indicatif de 300 000 à 40 000 ans avant le présent.</p></section>';
  return evolutionKinship()+evolutionAnatomy()+evolutionFossils()+'<h3>Chronologie graphique</h3><figure class="history-overview">'+timeline(7)+'<figcaption>Intervalles fossiles indicatifs, non filiations. Source : Smithsonian [7]. Les bornes ne datent pas nécessairement l’apparition ou l’extinction des taxons.</figcaption><details><summary>Zoom sur le dernier million d’années</summary>'+timeline(1)+'</details></figure>'+compare+'<details class="card"><summary>Parentés et échanges : lire un arbre évolutif</summary><p>Les lignées divergent à partir de populations ancestrales. Les relations précises entre plusieurs taxons fossiles restent débattues. Les données génétiques attestent aussi des échanges entre certaines populations de Sapiens, Néandertaliens et Denisoviens. Une frise ne permet pas de déduire un arbre de filiation. Voir Green et al. [2] et Slon et al. [5].</p></details>';
 }
 
@@ -1090,7 +1090,7 @@ function guidedJourneyCard() {
   const target = resume ? bookmark : journey.next;
   return `<article class="card next-session">
     <p class="session-label">Ma prochaine séance</p>
-    ${target ? `<h3><button class="title-action" onclick="${resume?'resumeReading()':'openGuidedLesson()'}">${e(target.lesson.title)}</button></h3>
+    ${target ? `<h3><button class="title-action" data-campus-click="${resume?'resumeReading':'openGuidedLesson'}">${e(target.lesson.title)}</button></h3>
     <p>${e(target.course.title)} · ${studyLevels[studyLevel()][1]}</p>
     <p>${resume?'Reprendre ma lecture':'Leçon conseillée'}</p>` : '<h3>Parcours conseillé terminé</h3><p>Explore les cours ou consulte tes révisions dans Suivi.</p>'}
     <progress aria-label="Progression dans les leçons du parcours conseillé" value="${journey.completed}" max="${journey.total}"></progress>

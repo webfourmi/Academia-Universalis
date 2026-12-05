@@ -56,7 +56,7 @@ async function quizRecipe(page,context){
   await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
   const backup=await downloading;
   await page.evaluate(()=>auditSave({quizAttempts:{}}));
-  await page.locator('input[onchange="restore(this)"]').setInputFiles(await backup.path());
+  await page.locator('input[data-campus-change="restore"]').setInputFiles(await backup.path());
   await page.getByText('Sauvegarde restaurée.').waitFor();
   assert.equal(await page.evaluate(key=>Object.values(S.quizAttempts[key])[0].attempts.length,key),2);
   await open('evolution-humaine');
@@ -216,7 +216,7 @@ async function editorRecipe(page,context){
   await page.getByRole('button',{name:'Exporter ma sauvegarde'}).click();
   const backup=await downloading;
   await page.evaluate(()=>auditSave({notes:{},readingTools:{theme:'light',size:100,marks:{}}}));
-  await page.locator('input[onchange="restore(this)"]').setInputFiles(await backup.path());
+  await page.locator('input[data-campus-change="restore"]').setInputFiles(await backup.path());
   await page.getByText('Sauvegarde restaurée.').waitFor();
   assert.equal(await page.evaluate(()=>S.notes['physique:forces']),formula);
   await page.evaluate(()=>spaceLesson('physique','forces','lesson-reading'));

@@ -45,7 +45,7 @@ function showProgress() {
     const total = courses.reduce((sum,course)=>sum+course.lessons.length,0);
     const count = course => course.lessons.filter(lesson=>S.history?.[lessonProgressKey(course.key,lesson.id)]).length;
     const done = courses.reduce((sum,course)=>sum+count(course),0);
-    return `<article class="card"><h3><button class="title-action" onclick="go(${year})">Année ${year} · ${title}</button></h3>
+    return `<article class="card"><h3><button class="title-action" data-campus-click="go|${year}">Année ${year} · ${title}</button></h3>
       <p>${done} / ${total} leçons terminées</p><progress aria-label="Leçons terminées en année ${year}" value="${done}" max="${total}"></progress>
       <details><summary>Voir par parcours</summary><ul>${courses.map(course=>`<li>${course.title} · ${count(course)} / ${course.lessons.length}</li>`).join('')}</ul></details>
       </article>`;
@@ -73,18 +73,18 @@ function showProgress() {
     ${curriculumProgressCards()}
     ${curriculumMode()!=='libre'||S.engineeringProjects||hasEngineeringExamGrades()?engineeringProjectSummary()+engineeringExamSummary():''}
     <p>Retrouve tes leçons terminées, tes scores et les révisions en attente.</p>
-    <button type="button" onclick="showSpace('Portfolio')">Mon portfolio</button>
+    <button type="button" data-campus-click="showSpace|Portfolio">Mon portfolio</button>
     <button type="button" id="jump-to-assessment">Aller aux évaluations</button>
     <section class="card"><h3>Résultats des quiz</h3><p>${studied.length ? `${correct} / ${studied.length} bonnes réponses au dernier essai de chaque quiz travaillé.` : 'Les résultats apparaîtront après ton premier quiz.'}</p></section>
-    <section class="card"><h3>Examen écrit · Histoire cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:histoire-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:histoire-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Philosophie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:philosophie-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:philosophie-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Littérature cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:litterature-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:litterature-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Physique cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:physique-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:physique-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Psychologie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:psychologie-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:psychologie-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Économie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:economie-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:economie-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Logique cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:logique-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:logique-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Chinois cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:chinois-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:chinois-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
-    <section class="card"><h3>Examen écrit · Méthodologie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:methode-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:methode-cycle1-examen-note-revisee']),20)}</p><button type="button" onclick="showWrittenProjects()">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Histoire cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:histoire-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:histoire-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Philosophie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:philosophie-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:philosophie-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Littérature cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:litterature-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:litterature-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Physique cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:physique-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:physique-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Psychologie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:psychologie-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:psychologie-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Économie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:economie-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:economie-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Logique cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:logique-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:logique-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Chinois cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:chinois-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:chinois-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
+    <section class="card"><h3>Examen écrit · Méthodologie cycle I</h3><p>Note initiale : ${score(examGrade(S.notes?.['synthese:methode-cycle1-examen-note-initiale']),20)} · Après révision : ${score(examGrade(S.notes?.['synthese:methode-cycle1-examen-note-revisee']),20)}</p><button type="button" data-campus-click="showWrittenProjects">Retrouver mon examen</button></section>
     ${a1ProgressPanel(score)}
     <section class="card"><h3>Notes des séminaires</h3>
       ${seminars.length ? `<div class="lesson-table"><table>
@@ -96,7 +96,7 @@ function showProgress() {
     <section class="card"><h3>À revoir aujourd’hui</h3>
       ${due.length ? due.map(({course,lesson},index)=>`<h4><button class="title-action" data-review="${index}">${e(lesson.title)}</button></h4><p>${e(course.title)}</p>`).join('') : '<p>Aucune révision à échéance.</p>'}
     </section>
-    <section class="card"><h3><button class="title-action" type="button" onclick="showMath()">Mathématiques</button></h3><p>${mathProgress()}</p></section>
+    <section class="card"><h3><button class="title-action" type="button" data-campus-click="showMath">Mathématiques</button></h3><p>${mathProgress()}</p></section>
     <h3>Leçons terminées</h3><div class="grid">${yearCards}</div>
     ${assessmentSection(options)}`;
   bindA1Projects(v);
@@ -131,7 +131,7 @@ function showQuickReview(course,index) {
       ${options.map((text,i)=>`<label class="quiz-option"><input type="radio" name="answer" value="${i}" required> ${e(text)}</label>`).join('')}
     </fieldset><button>Vérifier ma réponse</button><p role="status"></p><div id="review-links" hidden>
     <button type="button" id="review-lesson">Relire le passage du cours</button>
-    <button type="button" onclick="go(13)">Retour au suivi</button></div></form>`;
+    <button type="button" data-campus-click="go|13">Retour au suivi</button></div></form>`;
   const form = v.querySelector('#quick-review');
   const links=form.querySelector('#review-links');
   bindChoiceQuiz(form,{key:lessonQuizKey(course.key,lesson.id),items:[quiz],names:['answer'],

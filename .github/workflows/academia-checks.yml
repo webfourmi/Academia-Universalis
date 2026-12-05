@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/update-csp-hashes.cjs --check
       - run: node tests/smoke.cjs
       - run: node tests/learning-comfort.cjs
       - run: node tests/backup-folder.cjs
@@ -50,6 +51,8 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 10 --retry-connrefused --fail --silent http://localhost:8765/ -o /dev/null
+          node tests/campus-csp-browser.cjs
+          node tests/pwa-precache.cjs
           node tests/browser.cjs
           node tests/curriculum-browser.cjs
           node tests/history-cycle-browser.cjs

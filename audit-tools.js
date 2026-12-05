@@ -188,7 +188,7 @@ function studentSessionCard() {
   const key=item?.key||next?.item.key;
   const journal=(S.studyJournal||[]).slice(-7).reverse();
   const titles=new Map(allItems.map(i=>[i.key,i.lesson.title]));
-  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${(item&&S.studySession?.minutes)||next?.minutes||45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button onclick="showSpace('Planning')">Planning personnalisé</button> <button onclick="showSpace('Compétences et erreurs')">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
+  return `<section class="card"><h3>Séance guidée</h3>${key?`<button id="desk-session" data-session-key="${e(key)}" data-session-minutes="${(item&&S.studySession?.minutes)||next?.minutes||45}" class="title-action">${item?'Reprendre la séance':'Préparer une séance'} · ${e((item||next.item).lesson.title)}</button>`:'<p>Choisis une leçon dans le campus pour étudier à ton rythme.</p>'}<p><button data-campus-click="showSpace|Planning">Planning personnalisé</button> <button data-campus-click="showSpace|Compétences et erreurs">Compétences et erreurs</button></p><details><summary>Journal des séances guidées</summary>${journal.length?`<ul>${journal.map(row=>`<li>${row.date} · ${e(titles.get(row.key)||'Leçon archivée')} · ${row.minutes} min</li>`).join('')}</ul>`:'<p>Aucune séance enregistrée.</p>'}</details></section>`;
 }
 
 function showStudySession(key,planned) {
@@ -202,7 +202,7 @@ function showStudySession(key,planned) {
   const weekday=(new Date().getDay()+6)%7;
   const minutes=session?.minutes||(session?S.studyPlan?.minutes:planned)||(S.studyPlan?plannedMinutes(S.studyPlan,weekday):0)||45;
   rememberCampusRoute('session',{key,minutes});
-  if(!item){v.innerHTML='<h2>Séance terminée</h2><button onclick="go(0)">Accueil</button>';return;}
+  if(!item){v.innerHTML='<h2>Séance terminée</h2><button data-campus-click="go|0">Accueil</button>';return;}
   const state=session?{...session,minutes}:{key,step:0,elapsed:0,started:null,minutes};
   const durations=[5,20,15,5].map(weight=>Math.floor(minutes*weight/45));
   for(let i=0;durations.reduce((a,b)=>a+b,0)<minutes;i++) durations[i%4]++;
@@ -370,7 +370,7 @@ function showPersonalExam(items) {
     v.innerHTML='<h2>Examen de révision</h2>';
     const item=items[index];
     if(!item){
-      v.insertAdjacentHTML('beforeend',`<p>Résultat · ${score} / ${items.length}</p><button onclick="showCompetencies()">Retour au carnet</button>`);
+      v.insertAdjacentHTML('beforeend',`<p>Résultat · ${score} / ${items.length}</p><button data-campus-click="showCompetencies">Retour au carnet</button>`);
       return;
     }
     const [question,options,answer,rationale]=item.lesson.quiz;
@@ -3424,10 +3424,10 @@ function showTransversalAtlas() {
 }
 
 function showCampusLife() {
-  v.innerHTML=`<button onclick="go(11)">Retour aux espaces</button><h2>Vie du campus</h2><p>Sélection éditoriale de la V0.30</p>
+  v.innerHTML=`<button data-campus-click="go|11">Retour aux espaces</button><h2>Vie du campus</h2><p>Sélection éditoriale de la V0.30</p>
     <article class="card"><h3>Conférence de la semaine</h3><p>Choisis une séance de Yale sur la Grèce antique et formule une question à partir d’un document cité par l’enseignant.</p><a target="_blank" rel="noopener" href="https://online.yale.edu/courses/introduction-ancient-greek-history">Yale · Introduction to Ancient Greek History</a></article>
-    <article class="card"><h3>Grand livre du mois</h3><p>Lis le récit d’Ulysse et relève les passages qui peuvent infléchir le jugement de son auditoire.</p><button onclick="spaceLesson('litterature','odyssee')">L’Odyssée · dossier et éditions</button></article>
-    <article class="card"><h3>Séminaire</h3><p>Quels critères permettent de comparer l’urbanisation de deux sociétés ? Prépare une thèse et une objection à partir du dossier.</p><button onclick="spaceLesson('histoire','comparaison')">Comparer les civilisations</button></article>
+    <article class="card"><h3>Grand livre du mois</h3><p>Lis le récit d’Ulysse et relève les passages qui peuvent infléchir le jugement de son auditoire.</p><button data-campus-click="spaceLesson|litterature|odyssee">L’Odyssée · dossier et éditions</button></article>
+    <article class="card"><h3>Séminaire</h3><p>Quels critères permettent de comparer l’urbanisation de deux sociétés ? Prépare une thèse et une objection à partir du dossier.</p><button data-campus-click="spaceLesson|histoire|comparaison">Comparer les civilisations</button></article>
     <article class="card"><h3>Découverte scientifique</h3><p>Compare les indices et leurs limites dans le dossier sur les migrations humaines. Repère la publication qui fonde chaque datation.</p><button id="campus-discovery">Étudier les migrations humaines</button></article>`;
   v.querySelector('#campus-discovery').onclick=()=>{
     const item=studyItems().find(i=>i.lesson.id==='migrations-humaines');
@@ -3495,7 +3495,7 @@ function offlineCourseDocument(course) {
       ${quiz}${sources?`<h3>Références</h3><ol>${sources}</ol>`:''}
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
   }).join('');
-  return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
+  return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
     <style>body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}summary{cursor:pointer}</style>
     <h1>${text(course.title)}</h1><p>Academia Universalis · Année ${course.year||1} · Copie du ${localStudyDate()}</p><p>Les références externes s’ouvrent avec Internet. Pour retrouver tes notes et enregistrer ta progression, ouvre le campus.</p>
     <h2 id="sommaire">Sommaire</h2><ol>${course.lessons.map((lesson,index)=>`<li><a href="#lecon-${index+1}">${text(lesson.title)}</a></li>`).join('')}</ol>${lessons}</html>`;

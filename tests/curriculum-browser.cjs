@@ -285,7 +285,7 @@ async function verify(browser, options) {
     const selector = page.getByLabel('Mode d’étude');
     assert.equal(await selector.inputValue(),'libre');
     await page.evaluate(()=>go(15));
-    const input=page.locator('input[onchange="restore(this)"]');
+    const input=page.locator('input[data-campus-change="restore"]');
     await input.setInputFiles({name:'ancienne-sauvegarde.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(oldBackup))});
     await page.getByText('Sauvegarde restaurée.').waitFor();
     await selector.selectOption(mode);

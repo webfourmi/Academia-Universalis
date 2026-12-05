@@ -281,7 +281,7 @@ function engineeringLabCatalog() {
 function showEngineeringLab(id) {
   if (!Object.hasOwn(engineeringLabs,id)) return;
   rememberCampusRoute('engineering-lab',{id});
-  v.innerHTML=`<button type="button" onclick="showSpace('Banc d’essai')">Retour au banc d’essai</button><h2>Laboratoire de mécatronique</h2>`;
+  v.innerHTML=`<button type="button" data-campus-click="showSpace|Banc d’essai">Retour au banc d’essai</button><h2>Laboratoire de mécatronique</h2>`;
   v.append(engineeringLabPanel(id));
 }
 

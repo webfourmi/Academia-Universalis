@@ -91,7 +91,7 @@ function showCampus() {
           <p>${e(spaces[name])}</p>
         </article>`).join('')}</div>
     </section>`).join('')}
-    <nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" onclick="go(7)">Charte</button><button type="button" onclick="go(8)">Atlas</button><button type="button" onclick="go(9)">Méthode</button></nav>`;
+    <nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" data-campus-click="go|7">Charte</button><button type="button" data-campus-click="go|8">Atlas</button><button type="button" data-campus-click="go|9">Méthode</button></nav>`;
   const search=v.querySelector('#campus-space-search');
   const groups=[...v.querySelectorAll('.campus-directory-group')];
   const cards=[...v.querySelectorAll('.au-campus-space')].map(card=>({card,text:searchableText(card.textContent)}));
@@ -256,7 +256,7 @@ function showSpace(name,projectId) {
   rememberCampusRoute('space',{name});
   if(name==='Portfolio'){showPortfolio();return;}
   if(name==='Banc d’essai'){
-    v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>Banc d’essai</h2>';
+    v.innerHTML='<button data-campus-click="go|11">Retour aux espaces</button><h2>Banc d’essai</h2>';
     v.append(engineeringLabCatalog());return;
   }
   if(name==='Salon de lecture'){literaryPanel(name);return;}
@@ -279,7 +279,7 @@ function showSpace(name,projectId) {
     return '<li>'+labels.join(' ')+recap+'</li>';
   }).join('');
   const activities={
-    Planning: '<h3>Ton rythme</h3><p>40 semaines · volumes cibles de travail personnel.</p><label>Heures par semaine <select id="campus-hours">'+[3,6,10].map(hours=>'<option value="'+hours+'" '+(S.hours===hours?'selected':'')+'>'+hours+'</option>').join('')+'</select></label><p>'+S.hours*40+' heures sur l’année au rythme choisi.</p><p>Commence par une leçon, puis réserve une courte séance à la relecture et au rappel actif.</p><button onclick="openGuidedLesson()" '+(!guidedJourney().next?'disabled':'')+'>Ouvrir la prochaine leçon</button><h3>Révisions à faire · calendrier adaptatif</h3>'+(due.length?due.map(button=>'<p>'+button+'</p>').join(''):'<p>Aucune révision à échéance. Répondre au quiz d’une leçon l’inscrit à la révision. Une réponse correcte à échéance espace le rappel suivant. Une erreur rapproche la prochaine révision.</p>')+'<details><summary>Voir le calendrier sur 40 semaines</summary><p>Un ordre conseillé, à adapter à ton rythme. Chaque ligne correspond à une semaine.</p><ol>'+weeklyPlan+'</ol></details>',
+    Planning: '<h3>Ton rythme</h3><p>40 semaines · volumes cibles de travail personnel.</p><label>Heures par semaine <select id="campus-hours">'+[3,6,10].map(hours=>'<option value="'+hours+'" '+(S.hours===hours?'selected':'')+'>'+hours+'</option>').join('')+'</select></label><p>'+S.hours*40+' heures sur l’année au rythme choisi.</p><p>Commence par une leçon, puis réserve une courte séance à la relecture et au rappel actif.</p><button data-campus-click="openGuidedLesson" '+(!guidedJourney().next?'disabled':'')+'>Ouvrir la prochaine leçon</button><h3>Révisions à faire · calendrier adaptatif</h3>'+(due.length?due.map(button=>'<p>'+button+'</p>').join(''):'<p>Aucune révision à échéance. Répondre au quiz d’une leçon l’inscrit à la révision. Une réponse correcte à échéance espace le rappel suivant. Une erreur rapproche la prochaine révision.</p>')+'<details><summary>Voir le calendrier sur 40 semaines</summary><p>Un ordre conseillé, à adapter à ton rythme. Chaque ligne correspond à une semaine.</p><ol>'+weeklyPlan+'</ol></details>',
     Amphithéâtre:'<h3>Une conférence et un texte à confronter</h3><p>Regarde une séance du cours de Yale, puis note ce que la source ancienne permet de vérifier et ce qui relève de la synthèse de l’enseignant.</p><p><a target="_blank" rel="noopener" href="https://online.yale.edu/courses/introduction-ancient-greek-history">Yale · Introduction to Ancient Greek History (anglais, en ligne)</a></p>',
     Séminaires:'<h3>Argumenter à partir de documents</h3><p>Rédige une thèse, présente deux preuves et traite une objection. Les barèmes et plans indicatifs figurent dans les leçons de synthèse.</p>',
     Laboratoire:'<h3>Tester un bilan de forces</h3><p>Prévois la résultante pour deux forces opposées. Dans la simulation, fais varier une force à la fois et compare ta prédiction à l’observation. Note les conditions avec et sans frottement.</p><p><a target="_blank" rel="noopener" href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics">Simulation PhET · Forces et mouvement (en ligne)</a></p>',
@@ -289,7 +289,7 @@ function showSpace(name,projectId) {
     'Cabinet de recherche':'<h3>Construire une enquête</h3><ol><li>Formule une question et une hypothèse réfutable.</li><li>Repère une publication primaire et une synthèse. Note auteur, titre, date, accès, droits et proposition soutenue.</li><li>Distingue ce que la source observe de ce qu’elle extrapole et cherche un contre-exemple.</li><li>Si tu utilises une IA, conserve une trace de son rôle et remonte aux documents originaux avant de citer.</li></ol><p><a href="docs/controle-editorial.html">Contrôle éditorial et grille de relecture</a></p>'
   };
   const showDescription=!engineering || name==='Planning';
-  v.innerHTML='<button onclick="go(11)">Retour aux espaces</button><h2>'+name+'</h2>'+
+  v.innerHTML='<button data-campus-click="go|11">Retour aux espaces</button><h2>'+name+'</h2>'+
     (showDescription?'<article class="card">'+activities[name]+'</article>':'');
   v.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.course,button.dataset.lessonId));
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
@@ -431,12 +431,12 @@ function studentDesk() {
   ${guidedJourneyCard()}</div><div class="au-desk-side">
   <section class="card"><h3>Révisions prioritaires · ${due.length}</h3>
   ${due.length?due.slice(0,3).map((item,i)=>`<h4><button class="title-action" data-desk-review="${i}">${e(item.lesson.title)}</button></h4><p>${e(item.course.title)}</p>`).join(''):'<p>Aucune révision à échéance.</p>'}
-  ${due.length>3?'<button onclick="go(13)">Toutes les révisions</button>':''}</section>
+  ${due.length>3?'<button data-campus-click="go|13">Toutes les révisions</button>':''}</section>
   <section class="card"><h3>Ma semaine</h3><label>Rythme <select id="desk-hours">${[3,6,10].map(h=>`<option value="${h}" ${S.hours===h?'selected':''}>${h} h / semaine</option>`).join('')}</select></label>
   <p>${minutes} / ${target} minutes étudiées</p><progress aria-label="Temps déclaré cette semaine" value="${Math.min(minutes,target)}" max="${target}"></progress>
   <form id="desk-time"><label for="desk-minutes">Temps total étudié aujourd’hui (minutes)</label><input id="desk-minutes" type="number" min="0" max="1440" step="1" required value="${log[today]||0}"><button>Enregistrer</button><p role="status"></p></form>
-  <details><summary>Planning de la semaine</summary><p>Répartis librement tes ${target} minutes. Priorité aux révisions à échéance, puis à la prochaine leçon.</p><ol>${week.map(day=>`<li>${e(day)} · ${log[day]||0} min déclarées</li>`).join('')}</ol><button onclick="showSpace('Planning')">Calendrier du campus</button></details></section>
-  </div></div><section class="card au-desk-links"><h3>Mon espace personnel</h3><div class="au-desk-links-grid"><button type="button" onclick="go(12)">Mes enseignements</button><button type="button" onclick="go(6)">Mon carnet</button><button type="button" onclick="go(13)">Mon suivi et mes révisions</button><button type="button" onclick="go(5)">Bibliothèque</button><button type="button" onclick="go(11)">Campus</button><button type="button" onclick="showSpace(\'Planning\')">Mon planning</button></div></section></div>`;
+  <details><summary>Planning de la semaine</summary><p>Répartis librement tes ${target} minutes. Priorité aux révisions à échéance, puis à la prochaine leçon.</p><ol>${week.map(day=>`<li>${e(day)} · ${log[day]||0} min déclarées</li>`).join('')}</ol><button data-campus-click="showSpace|Planning">Calendrier du campus</button></details></section>
+  </div></div><section class="card au-desk-links"><h3>Mon espace personnel</h3><div class="au-desk-links-grid"><button type="button" data-campus-click="go|12">Mes enseignements</button><button type="button" data-campus-click="go|6">Mon carnet</button><button type="button" data-campus-click="go|13">Mon suivi et mes révisions</button><button type="button" data-campus-click="go|5">Bibliothèque</button><button type="button" data-campus-click="go|11">Campus</button><button type="button" data-campus-click="showSpace|Planning">Mon planning</button></div></section></div>`;
   const session=v.querySelector('#desk-session');
   if(session)session.onclick=()=>showStudySession(session.dataset.sessionKey,Number(session.dataset.sessionMinutes));
   const inquiryDue=a1InquiryDashboard();

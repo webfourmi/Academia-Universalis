@@ -157,7 +157,7 @@ const {chromium,devices}=require('playwright');
   const saved=await page.evaluate(()=>JSON.stringify(S));
   await page.evaluate(()=>{delete S.a1Inquiry;save();go(6);});
   page.once('dialog',dialog=>dialog.accept());
-  await page.locator('input[onchange="restore(this)"]').setInputFiles({name:'academia.json',mimeType:'application/json',buffer:Buffer.from(saved)});
+  await page.locator('input[data-campus-change="restore"]').setInputFiles({name:'academia.json',mimeType:'application/json',buffer:Buffer.from(saved)});
   await page.waitForFunction(()=>S.a1Inquiry?.['math:fondements-1']?.recall?.attempt);
   assert.match(await page.evaluate(()=>S.a1Inquiry['math:fondements-1'].recall.attempt),/hypothèses/);
 

@@ -123,7 +123,7 @@ function showEngineeringExam(id='synthese') {
   const storage=engineeringExamStorage(id);
   const diagnostic=engineeringAssessments().find(entry=>entry.key==='mecatronique-bilan-'+id);
   rememberCampusRoute('engineering-exam',{id});
-  v.innerHTML=`<button type="button" onclick="showSpace('Hangar robotique')">Retour au hangar</button>
+  v.innerHTML=`<button type="button" data-campus-click="showSpace|Hangar robotique">Retour au hangar</button>
     <h2>${curriculumBadge()}Examen universitaire · ${e(title)}</h2>
     <p>${minutes} min conseillées · 20 points · Calculatrice et formulaire permis. Indique les hypothèses, les unités et au moins un contrôle par exercice.</p>
     <p>Rédige tes réponses avant de consulter les corrigés. Les preuves pratiques du robot sont consignées dans le hangar.</p>
@@ -149,7 +149,7 @@ function engineeringExamSummary() {
   const score=value=>Number.isFinite(value)?labNumber(value,2)+' / 20':'à renseigner';
   return Object.entries(engineeringExams).map(([id,{summary}])=>{
     const grades=S.seminarGrades?.[engineeringExamStorage(id)]||{};
-    return `<section class="card"><h3><button class="title-action" type="button" onclick="showEngineeringExam('${id}')">${curriculumBadge()}${e(summary)}</button></h3>
+    return `<section class="card"><h3><button class="title-action" type="button" data-campus-click="showEngineeringExam|${id}">${curriculumBadge()}${e(summary)}</button></h3>
       <p>Note initiale : ${score(grades.first)} · Après révision : ${score(grades.revised)}</p></section>`;
   }).join('');
 }

@@ -84,14 +84,14 @@ const {chromium,devices}=require('playwright');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
     const backup=await page.evaluate(()=>JSON.stringify(S));
     await page.evaluate(()=>{delete S.physicsStudy;save();go(6);});
-    await page.locator('input[onchange="restore(this)"]').waitFor({state:'attached'});
+    await page.locator('input[data-campus-change="restore"]').waitFor({state:'attached'});
     await page.evaluate(()=>{
-      for(let node=document.querySelector('input[onchange="restore(this)"]');node;node=node.parentElement){
+      for(let node=document.querySelector('input[data-campus-change="restore"]');node;node=node.parentElement){
         if(node.tagName==='DETAILS')node.open=true;
       }
     });
     page.once('dialog',dialog=>dialog.accept());
-    await page.locator('input[onchange="restore(this)"]').setInputFiles({name:'academia.json',mimeType:'application/json',buffer:Buffer.from(backup)});
+    await page.locator('input[data-campus-change="restore"]').setInputFiles({name:'academia.json',mimeType:'application/json',buffer:Buffer.from(backup)});
     await page.waitForFunction(()=>S.physicsStudy?.forces?.delayed?.attempt);
     assert.deepEqual(await page.evaluate(()=>S.physicsStudy.forces),stored);
     assert.deepEqual(errors,[]);
