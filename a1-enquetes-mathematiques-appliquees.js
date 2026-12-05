@@ -143,3 +143,16 @@ function applyA1MathAppliedConformity(lessons){
  }
 }
 registerA1CharterInstaller(()=>applyA1MathAppliedConformity(appliedMathCourse.lessons));
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "mathematiques-appliquees": {
+    "equations-calibrage": [
+      "Une droite colle à deux points, pas forcément au troisième",
+      "Modèle fictif d’une règle électronique : lecture 5 mm au zéro et 45 mm à la référence de 40 mm. Un point resté hors ajustement, référence 20 mm, affiche 27 mm. Seuil pédagogique : écart absolu au plus 1 mm sur ce contrôle ; comparaison simplifiée sans incertitude.",
+      "De 0 à 40 mm, la lecture augmente de 40 mm : pente 1. Au zéro, elle vaut 5 mm : le modèle est lecture = référence + 5. À 20 mm, il prévoit 25 mm, mais on lit 27 mm : résidu observé moins prédit de +2 mm. Le modèle ne satisfait pas le seuil donné. Deux points ajustés ne permettent pas de choisir entre erreur de mesure, instabilité et forme inadéquate. En pratique, il faut documenter les incertitudes avant une décision de conformité.",
+      "NIST/SEMATECH, caractérisation du processus de mesure",
+      "https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc2.htm"
+    ]
+  }
+});

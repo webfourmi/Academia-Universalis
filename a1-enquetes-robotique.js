@@ -142,3 +142,23 @@ registerA1CharterCases({robotique:{
   'L’absence de mesure dans un dossier signifie que l’essai n’est pas documenté, non que le dispositif a réussi ou échoué. Analyse reformulée, lien seul.'
  ]
 }});
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "robotique": {
+    "reperes-odometrie": [
+      "Comparer deux positions dans le même repère",
+      "Chariot virtuel de médiathèque sur une ligne droite. Le point fixe O est à 0,30 m sur la règle de la pièce ; la règle du chariot commence en O et croît dans le sens opposé. Une étiquette fixe est repérée à +0,12 m sur cette seconde règle.",
+      "Partir de O sur la règle de la pièce et reculer de 0,12 m : l’étiquette se trouve à 0,18 m dans le repère de la pièce. Écrire 0,30 + 0,12 donnerait 0,42 m : ce calcul oublierait l’opposition des axes. Ce changement de repère donne la position dans le dessin. Une position estimée depuis des rotations de roues n’est pas à elle seule une mesure externe, par exemple si une roue glisse.",
+      "Lynch et Park, Modern Robotics §13.4, Northwestern University",
+      "https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/"
+    ],
+    "portfolio-reception": [
+      "Trois traces, trois conclusions de portée différente",
+      "Projet fictif : un afficheur de médiathèque devrait actualiser son texte en moins de 2 s. Un calcul sur un modèle prévoit 1,2 s. Cinq scénarios de simulation donnent entre 1,1 et 1,5 s. Aucun essai physique n’est joint.",
+      "Le calcul soutient une prédiction sous hypothèses. Les cinq scénarios satisfont le seuil simulé, dans la configuration et avec les entrées choisies. En revanche, la ligne « Latence mesurée en service » doit rester non évaluée. On peut transmettre distinctement les hypothèses, les versions et résultats simulés, et l’absence de mesure. Ce classement ne retire pas les preuves déjà obtenues ; il empêche seulement de les présenter comme un essai du dispositif réel.",
+      "NIST, traçabilité et conditions des mesures",
+      "https://www.nist.gov/publications/traceability-considerations-characterization-and-use-measuring-systems"
+    ]
+  }
+});

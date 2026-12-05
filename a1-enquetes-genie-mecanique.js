@@ -123,3 +123,16 @@ registerA1CharterInstaller(()=>{
     for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
   }
 });
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "genie-mecanique": {
+    "statique-flexion": [
+      "Tourner la latte : le poids ne change pas, la flexion oui",
+      "Latte fictive à section rectangulaire 10×20 mm, deux appuis symétriques et charge centrée. On ne change ni matériau, ni portée, ni charge. La première orientation place 10 mm en hauteur ; la seconde, 20 mm.",
+      "Les réactions verticales restent symétriques dans les deux cas. En flexion verticale, le moment quadratique de la section vaut bh³/12 : avec b=20 et h=10, environ 1 667 mm⁴ ; avec b=10 et h=20, environ 6 667 mm⁴. Il est donc multiplié par quatre. Pour la même poutre simplement appuyée, dans le modèle de flexion élastique à petites déformations, la flèche centrale est inversement proportionnelle à ce moment et est divisée par quatre. La charge de rupture ne se déduit pas de ce calcul seul.",
+      "David Roylance, MIT OpenCourseWare · Beam Displacements",
+      "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/13534abb67b86d2fb8ee11a1f4f2b8c4_MIT3_11F99_bdisp.pdf#page=1"
+    ]
+  }
+});

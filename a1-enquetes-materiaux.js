@@ -107,3 +107,16 @@ registerA1CharterInstaller(()=>{
     for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
   }
 });
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "materiaux": {
+    "metaux-rigidite": [
+      "Deux pièces aussi raides, deux modules différents",
+      "Deux éprouvettes virtuelles en traction axiale linéaire. A : longueur 50 mm, section 5 mm² ; B : longueur 100 mm, section 5 mm². Chaque éprouvette s’allonge de 0,10 mm sous un effort de 50 N.",
+      "Les deux pièces ont une raideur 50/0,10 = 500 N/mm. Pour obtenir le module, compare la contrainte 50/5 = 10 MPa à la déformation relative : 0,10/50 = 0,002 pour A et 0,10/100 = 0,001 pour B. E vaut 5 000 MPa pour A et 10 000 MPa pour B. La même raideur ne signifie donc pas la même propriété intrinsèque. Ce calcul suppose une traction uniforme dans la zone utile ; aucune fiche matière n’est validée par ce modèle.",
+      "OpenStax, University Physics · contrainte, déformation et module",
+      "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+    ]
+  }
+});

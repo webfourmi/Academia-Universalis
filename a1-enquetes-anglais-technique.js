@@ -68,3 +68,16 @@ registerA1CharterInstaller(()=>{
  review.sections[0][1]+=' Si trois essais ont été tentés mais seulement deux lectures obtenues, écrire « Two readings met the stated range; one trial produced no reading. » « Two out of three trials passed » classerait la troisième tentative sans observation pertinente.';
  review.practice=[...(review.practice||[]),['TD · Donnée manquante','Un dossier indique deux lectures dans la plage et une tentative sans lecture. Donne le résultat en français puis en anglais.','Deux lectures sont dans la plage ; un essai n’a donné aucune lecture. « Two readings fell within the stated range; one trial produced no reading. » La tentative manquante n’est ni un succès ni un échec mesuré.']];
 });
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "anglais-technique": {
+    "datasheet": [
+      "Traduire une résolution sans promettre une exactitude",
+      "Fiche fictive d’un minuteur : « Display resolution: 0.01 s. Specified error: ±0.08 s for intervals from 1 to 5 s. » Quelqu’un écrit : « accurate to 0.01 s at 10 s ».",
+      "Proposition : « The display changes in steps of 0.01 s. The stated error is ±0.08 s for intervals from 1 to 5 s. No error specification at 10 s is provided in this excerpt. » Le premier nombre décrit les graduations de l’affichage, le deuxième une tolérance annoncée et limitée. L’écart d’un appareil précis n’a pas été mesuré ici.",
+      "NIST, caractérisation des systèmes de mesure",
+      "https://www.nist.gov/publications/traceability-considerations-characterization-and-use-measuring-systems"
+    ]
+  }
+});

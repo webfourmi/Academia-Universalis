@@ -50,6 +50,7 @@ jobs:
           node tests/excellence-humanities-inquiries-browser.cjs
           node tests/excellence-economics-logic-browser.cjs
           node tests/excellence-chinois-methodologie-suite-browser.cjs
+          node tests/excellence-informatique-ingenierie-browser.cjs
           node tests/excellence-chinois-methodologie-browser.cjs
           node tests/literature-cycle2-browser.cjs
           node tests/literature-cycle3-browser.cjs

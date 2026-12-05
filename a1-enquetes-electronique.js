@@ -130,3 +130,16 @@ registerA1CharterInstaller(()=>{
     for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
   }
 });
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "electronique": {
+    "circuits": [
+      "Même tension ne signifie pas même courant",
+      "Modèle électrique de lampe témoin : source idéale de 6 V, deux résistances en parallèle de 2 kΩ et 3 kΩ. On déconnecte seulement la branche de 3 kΩ.",
+      "Avant la déconnexion, chaque branche reçoit 6 V. La première prend 6/2000 = 0,003 A, soit 3 mA ; la seconde 6/3000 = 0,002 A, soit 2 mA. Le courant fourni est 5 mA. Après, la première branche reçoit toujours 6 V et prend toujours 3 mA ; le total tombe à 3 mA. Ce résultat dépend de la source idéale. Une chute de tension mesurée sur une source réelle demanderait un autre modèle.",
+      "OpenStax, University Physics · loi d’Ohm",
+      "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
+    ]
+  }
+});

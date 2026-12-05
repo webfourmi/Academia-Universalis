@@ -26,7 +26,7 @@ registerA1Inquiry({
    'Série fictive pour un trieur de bureau : pattes de 8,00 à 8,08 mm, logements de 8,11 à 8,21 mm ; marges conservatrices de 0,02 mm par cote. Le jeu global nécessaire est de 0,04 à 0,25 mm.',
    'Le jeu géométrique minimal est 8,11 − 8,08 = 0,03 mm ; le maximal vaut 8,21 − 8,00 = 0,21 mm. Deux marges de 0,02 mm élargissent ces bornes à −0,01 et 0,25 mm. On ne démontre ni le montage sur toutes les paires ni un coincement déjà constaté : contrôler le nouveau coupon et la précision de mesure.',
    'Pour des couvercles fictifs, la largeur augmente surtout quand on change l’orientation. Comment faire un contrôle qui sépare orientation et profil sans prendre le premier montage réussi pour preuve ?',
-   'Garder fichier, matière, réglages et méthode de mesure comparables ; répéter les deux orientations et documenter les prises. Comparer les intervalles de jeu et un essai d’emboîtement à une règle écrite. Une paire réussie n’échantillonne pas les extrêmes.',
+   'Si l’on compare aussi deux profils, fabriquer des coupons selon quatre combinaisons : orientation 1 avec profil A et avec profil B, puis orientation 2 avec chacun. Garder le fichier, le matériau, le protocole de mesure et les paramètres hors profil identiques ; répéter chaque combinaison. Compare les orientations à profil fixé, puis les profils à orientation fixée : si l’écart change selon le profil, signale que les deux facteurs peuvent interagir. Appliquer le critère de jeu et d’emboîtement à chaque combinaison. Une seule paire réussie n’établit pas la répétabilité.',
    'Quelle combinaison de dimensions menace d’abord l’emboîtement ?',
    'Le plus petit logement et la plus grande pièce à insérer, avec les marges pertinentes de chaque mesure.'
   ],
@@ -68,4 +68,17 @@ registerA1CharterInstaller(()=>{
   compiled[id]=[nature,title,url,reading,limit+' Source liée, non reproduite.'];
  }
  registerA1CharterCases({'conception-numerique':compiled});
+});
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "conception-numerique": {
+    "chassis": [
+      "Une cotation qui survit à un socle plus large",
+      "Présentoir virtuel : socle large de 90 mm puis 120 mm. Deux marques doivent rester respectivement à 18 et 43 mm du bord gauche ; seule la largeur du socle change.",
+      "Dans le repère du bord gauche, fixe la première marque à 18 mm et la seconde à 18 + 25 = 43 mm. Contrôle les deux positions après l’élargissement : elles ne bougent pas. Si on les lie plutôt au milieu, le centre passe de 45 à 60 mm ; les décalages de −27 et −2 mm placent alors les marques à 33 et 58 mm. L’entraxe est toujours 25 mm, mais le bord n’est plus respecté. Ces valeurs valident le modèle virtuel, pas un présentoir fabriqué.",
+      "FreeCAD, atelier Sketcher · contraintes géométriques",
+      "https://wiki.freecad.org/Sketcher_Workbench"
+    ]
+  }
 });

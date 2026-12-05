@@ -265,3 +265,30 @@ registerA1CharterCases({informatique:{
   'C’est une garantie de l’outil documenté, pas de tout algorithme de tri. Paraphrase et données fictives ; lien, sans reproduction.'
  ]
 }});
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "informatique": {
+    "fichiers-csv": [
+      "Une virgule dans un nom n’ajoute pas une colonne",
+      "Fichier fictif avec séparateur virgule et guillemets : en-tête site,valeur,unite ; ligne 1 : \"Salle, nord\",205,dixieme_C ; ligne 2 : Sud,21,C. Le contrat impose de normaliser en degrés Celsius.",
+      "La première virgule est entre guillemets : le site vaut « Salle, nord » ; la ligne contient trois champs, pas quatre. Un lecteur CSV respecte cette règle, alors que découper à chaque virgule échoue. Convertis ensuite 205 dixièmes en 20,5 °C et laisse 21 °C inchangé. La moyenne des deux observations valides est (20,5+21)/2 = 20,75 °C. Un en-tête correct et un fichier lisible ne garantissent pas la validité de l’unité : en cas d’unité inconnue, signale le rejet plutôt que de deviner.",
+      "Documentation Python, module csv · dialectes et guillemets",
+      "https://docs.python.org/3/library/csv.html"
+    ],
+    "sql-integrite": [
+      "Compter les mesures sans inventer une lecture",
+      "Table fictive Stations : A, B. Table Mesures : (id 1, station A, valeur 0) et (id 2, station A, valeur NULL), aucune ligne B. On joint les mesures à droite par LEFT JOIN, puis on regroupe par station.",
+      "A garde deux lignes ; B reste affichée avec une ligne de jointure aux colonnes droites NULL. Pour A, COUNT(*) = 2, COUNT(id de mesure) = 2, COUNT(valeur) = 1 et AVG(valeur) = 0. Pour B, ces résultats valent 1, 0, 0 et NULL. Une moyenne nulle pour A est un résultat ; pour B, aucune moyenne ne peut être calculée. Le groupe de B est conservé sans créer une mesure réelle.",
+      "SQLite, fonctions d’agrégation · COUNT et AVG",
+      "https://www.sqlite.org/lang_aggfunc.html"
+    ],
+    "tests-contrat": [
+      "Écrire la sortie attendue avant de lancer le test",
+      "Dans un catalogue fictif, le rapport ne doit afficher que les titres disponibles, par titre croissant. Données : Atlas indisponible, Zèbre disponible, Boréal disponible, dans cet ordre. Aucune égalité de titres ici.",
+      "Écris d’abord la sortie attendue : Boréal, puis Zèbre. Une variante qui oublie le filtre sort Atlas, Boréal, Zèbre ; une variante qui oublie le tri sort Zèbre, Boréal. La liste choisie distingue donc les deux erreurs. Une liste déjà rangée et entièrement disponible passerait dans les deux variantes défectueuses. Pour une égalité de titre, un autre cas doit éprouver le départage effectivement prévu.",
+      "Documentation Python, Sorting HOWTO · clé et stabilité",
+      "https://docs.python.org/3/howto/sorting.html"
+    ]
+  }
+});
