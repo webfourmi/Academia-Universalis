@@ -74,7 +74,8 @@ registerA1Inquiry({
  'Dans un dépôt fictif, douze jetons portent le même signe et voisinent avec des jarres. Un panneau annonce douze foyers nourris. Quel contrôle proposes-tu ?',
  'Vérifier l’équivalence signe–quantité et si les jetons représentent personnes, récipients, transactions ou unités de denrée. Observer leur contexte avec d’autres groupes de jetons et des inscriptions associées avant de compter les bénéficiaires.',
  'Quel risque y a-t-il à convertir directement le compte d’un atelier en portrait économique de la ville ?',
- 'Le compte sélectionne ce que l’atelier enregistre ; il ne dit pas ce que produisent, consomment ou échangent les autres groupes.'
+ 'Le compte sélectionne ce que l’atelier enregistre ; il ne dit pas ce que produisent, consomment ou échangent les autres groupes.',
+ 'Tablette du Met 1988.433.3, en argile, datée d’environ 3100–2900 av. n. è., de provenance probablement urukéenne. La notice identifie du malt et de l’orge concassée ; elle propose qu’un grand temple ait distribué les denrées. Elle ne fournit ni liste des foyers servis ni total des habitants de la ville.'
  ],
  nil:[
  'Une scène de victoire royale permet-elle de tracer la frontière exacte d’un royaume ?',
@@ -84,7 +85,8 @@ registerA1Inquiry({
  'Deux sceaux fictifs trouvés loin l’un de l’autre montrent le même animal. La vitrine en fait les deux bords d’une province. Comment réviser le cartel ?',
  'Décrire d’abord le motif commun et les deux lieux. Il peut s’agir d’un répertoire partagé, d’un échange ou d’une même administration. Chercher des noms de titulaires, des actes ou des ateliers datés pour départager ces scénarios.',
  'Pourquoi la provenance d’une image et le lieu d’un événement qu’elle représente doivent-ils être notés séparément ?',
- 'Une image peut circuler ou avoir une fonction politique distincte du lieu de l’événement figuré ; le lieu de découverte ne les identifie pas automatiquement.'
+ 'Une image peut circuler ou avoir une fonction politique distincte du lieu de l’événement figuré ; le lieu de découverte ne les identifie pas automatiquement.',
+ 'Pièce A : sur la palette de Narmer, découverte à Nekhen, le roi est représenté avec une couronne et domine un captif. Le site de découverte est connu, mais la scène ne porte pas de tracé territorial. Pièce B : à Qustul, le brûle-parfum E24069 vient de la tombe L24 ; son décor est incomplet. Les pièces ne sont pas deux cartes, ni deux comptes rendus du même événement.'
  ],
  'nubie-kerma':[
  'Deux monuments de la vallée du Nil témoignent-ils d’un même État parce qu’ils sont tous les deux imposants ?',
@@ -94,7 +96,8 @@ registerA1Inquiry({
  'Deux sites fictifs espacés de plusieurs siècles ont livré des bâtons de prestige. Comment tester l’affirmation selon laquelle il s’agit du même titre politique transmis ?',
  'Comparer le contexte d’usage, les motifs et les matières, dater les exemplaires et chercher des titres, ateliers ou documents intermédiaires. Le même type d’objet peut réapparaître sans même institution ; les séquences locales comptent plus que la ressemblance.',
  'Dans une comparaison sur l’autorité, pourquoi faut-il séparer la fonction funéraire de la fonction publique d’une pièce ?',
- 'Elles n’exposent pas nécessairement les mêmes acteurs ou pratiques ; un signe de prestige funéraire ne renseigne pas directement les décisions publiques.'
+ 'Elles n’exposent pas nécessairement les mêmes acteurs ou pratiques ; un signe de prestige funéraire ne renseigne pas directement les décisions publiques.',
+ 'Pièce A : E24069 est un brûle-parfum fragmentaire découvert dans la tombe L24 à Qustul. Pièce B : la Deffufa occidentale est un monument de briques crues au cœur du secteur urbain de Kerma. Le contexte funéraire est plus ancien que le monument urbain. Aucune pièce du dossier ne nomme un titulaire commun aux deux lieux.'
  ],
  indus:[
  'Si toutes les briques d’une région respectent la même proportion, faut-il imaginer un souverain qui fixe la norme ?',
@@ -104,7 +107,8 @@ registerA1Inquiry({
  'Des poids fictifs s’ajustent aux mêmes multiples dans trois marchés. Un quatrième marché emploie la même série mais a une monnaie différente. Comment vérifier si une seule organisation impose l’ensemble ?',
  'Dater les séries, analyser l’origine matérielle et chercher des contextes de contrôle et des usages comparables, y compris au quatrième marché. Une compatibilité favorise aussi des échanges entre autorités : la coexistence monétaire ne tranche pas sans autres indices.',
  'Qu’est-ce qu’une proportion standardisée prouve avant de savoir qui la pratique ou la contrôle ?',
- 'Une répétition mesurable de la convention dans l’échantillon ; pas à elle seule une autorité centrale commune.'
+ 'Une répétition mesurable de la convention dans l’échantillon ; pas à elle seule une autorité centrale commune.',
+ 'Dans des assemblages étudiés de l’Indus, on observe des briques dont épaisseur, largeur et longueur suivent souvent le rapport 1 : 2 : 4. Les plans de Mohenjo-Daro montrent des quartiers et des aménagements. Les signes de sceaux ne sont pas déchiffrés de façon consensuelle ; aucun nom de souverain n’est fourni dans ce dossier.'
  ],
  chine:[
  'Une archive mentionne une demande sur la récolte. L’historien doit-il y chercher la quantité réellement récoltée ?',
@@ -114,7 +118,8 @@ registerA1Inquiry({
  'Une lettre fictive demande du millet avant la saison sèche ; de grands silos sont découverts. Rédige une conclusion prudente sur les livraisons.',
  'Lettre et silos établissent une demande et une possibilité de stockage, pas les livraisons effectives. Chercher reçu, déchets datés, remplissages ou mesures de volume et vérifier leur lien avec la demande.',
  'Quand une question écrite sur une récolte devient-elle une observation vérifiable de la quantité récoltée ?',
- 'Seulement si une autre inscription ou une trace interprétable documente un comptage réel, dans un contexte et une unité identifiés.'
+ 'Seulement si une autre inscription ou une trace interprétable documente un comptage réel, dans un contexte et une unité identifiés.',
+ 'Sur un os oraculaire présenté par le Smithsonian (règne de Wu Ding, fin des Shang), la consultation envisage deux possibilités : une bonne récolte cette année ou son contraire. Ce qui est donné ici, ce sont les possibilités formulées, pas le rendement observé. Un autre dossier porte sur des phytolithes, de minuscules traces minérales végétales, dans des dépôts plus anciens. On ne dispose d’aucun relevé du volume récolté.'
  ],
  ameriques:[
  'Peut-on comparer une place monumentale de Caral à un ensemble résidentiel de Teotihuacan pour mesurer leur pouvoir politique ?',
@@ -124,7 +129,8 @@ registerA1Inquiry({
  'Deux vallées fictives possèdent l’une une terrasse unique de 60 m et l’autre six terrasses de 10 m. Le total de longueurs permet-il de conclure au même effort ?',
  'Non : largeur, volume, matériaux, durée et répartition du chantier manquent. Comparer une phase datée et une unité matérielle comparable avant d’estimer la coordination, sans en déduire une autorité identique.',
  'Qu’est-ce qui rend deux observations archéologiques comparables sans exiger que les sites se ressemblent ?',
- 'Une même question précise, un indicateur défini à une échelle compatible et des limites explicites sur les dates, matériaux et contextes.'
+ 'Une même question précise, un indicateur défini à une échelle compatible et des limites explicites sur les dates, matériaux et contextes.',
+ 'Pièce A : à Caral (Pérou), l’équipe de Shady étudie des plateformes, des places et des matériaux datés. Pièce B : à Teotihuacan (Mexique), Clayton compare des sépultures dans plusieurs ensembles résidentiels, dont Tlajinga 33. Caral est antérieure ; les données portent sur des échelles différentes. Aucun des dossiers ne contient un décompte comparable de population ou de travailleurs.'
  ],
  'perse-achemenide':[
  'Une inscription mentionne des pays soumis, et un compte nomme une destination parmi eux. Est-ce assez pour suivre quatre voyageurs jusqu’à leur arrivée ?',
@@ -463,6 +469,11 @@ registerA1CharterInstaller(()=>{
 /* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
 const historyProofReadings={
  histoire:{
+ nil:['Lire la palette sans transformer la scène en carte','Sur la palette, on peut décrire le roi, sa couronne et le captif. La notice du musée situe sa découverte à Nekhen : c’est un renseignement sur l’objet, pas forcément sur le lieu d’une bataille. Imagine qu’un vase moderne représentant un couronnement soit découvert loin de la capitale : le lieu où on le retrouve n’est pas celui où la scène s’est produite. À Nekhen aussi, commence par séparer trois questions : ce que montre l’image, ce que propose son interprétation et ce que la provenance atteste. Pour proposer une frontière datée, il faudrait des indices localisés ailleurs, par exemple des marques administratives contemporaines.'],
+ 'nubie-kerma':['Comparer une tombe et un monument urbain','Sur la fiche E24069, « tombe L24 » répond à une question de contexte : où l’objet a-t-il été retrouvé ? Un trait du décor est-il visible sur la pierre ou seulement sur une restitution ? Vérifie cela avant de comparer des motifs. La Deffufa de Kerma donne un autre indice : un ouvrage monumental s’insère dans un ensemble urbain. On peut comparer des traces d’investissement, mais ni la fonction des pièces ni leur époque ne coïncident. Pour faire de ces deux observations l’histoire d’une même institution, il faudrait des attestations qui relient les deux lieux dans le temps.'],
+ indus:['Même proportion ne veut pas dire même moule','Deux briques fictives mesurent 6 × 12 × 24 cm et 8 × 16 × 32 cm, suivant l’ordre épaisseur, largeur, longueur. Divise la première série par 6, la seconde par 8 : les deux donnent 1 : 2 : 4. Le rapport est commun, pas la taille. Il est compatible avec une recette de dimensions transmise entre ateliers, comme avec une norme imposée. Pour les départager, cherche dans des contextes datés comment les ateliers produisaient, et des traces distinctes de contrôle plutôt qu’une troisième brique du même rapport.'],
+ chine:['Une question, une trace de plante, un chiffre : trois preuves','Cas fictif : un os porte une question sur le millet ; un dépôt contient des phytolithes associés à cette plante ; un registre d’un grenier note dix paniers reçus. La première pièce indique qu’on s’interroge, la seconde qu’un indice végétal est conservé dans ce dépôt, la troisième qu’une réception de dix paniers a été enregistrée. Même le registre ne donne pas une récolte totale : il manque les autres livraisons, la période et le périmètre du relevé. Ces trois phrases sont inventées pour apprendre la méthode ; elles ne transcrivent pas les collections d’Anyang.'],
+ ameriques:['Changer d’échelle avant de comparer les villes','À Caral, une mesure sur un matériau lié à un remblai aide à situer une phase du chantier si l’association est sûre. Elle ne compte pas les ouvriers. À Teotihuacan, les sépultures de Tlajinga 33 éclairent les pratiques d’un ensemble résidentiel ; elles ne mesurent pas la population de toute la ville. Pour comparer une forme de coordination dans les deux sociétés, on pourrait relever des réfections datées d’espaces collectifs accessibles à des unités comparables. Si le fouilleur a surtout dégagé des plateformes d’un côté et des logements de l’autre, la comparaison doit l’indiquer et limiter sa conclusion.'],
  'evolution-humaine':['Lire deux indices sur un même fossile','Imagine le raisonnement du cartel : si les traits étaient tous apparus ensemble, les deux régions devraient ressembler de la même façon à celles des humains récents. Or, selon la comparaison publiée par Hublin et ses collègues, les ressemblances et les différences ne suivent pas ce schéma : la face est proche, la boîte crânienne est plus allongée. C’est cela, une évolution en mosaïque : différents traits ne se transforment pas d’un seul bloc. « Proche » ne veut dire ni identique ni descendant direct. Pour établir une filiation, cette comparaison ne suffit pas.'],
  mobilites:['Chasser au printemps, vivre au village en hiver ?','Dans un site fictif, deux silos restent en place, mais les seuls dépôts datables contiennent des restes de chasse au printemps. Un silo atteste un aménagement destiné à stocker ; il ne dit pas quand ni pendant combien de temps on a puisé dedans. Pour départager résidence et retours, cherchons un indice indépendant d’activité hivernale, dans un dépôt lié à la même phase. Un reste prélevé en hiver pourrait aussi avoir été transporté et jeté plus tard : il faut vérifier le contexte avant d’en déduire une présence en hiver.'],
  'villages-neolithiques':['Compter les maisons d’une phase, pas celles de tout le site','Sur un tell fictif, le plan montre cinq maisons d’une première phase et huit d’une seconde. Les deux phases ne se chevauchent pas. Treize est le nombre de bâtiments repérés sur les deux plans, pas celui des logements occupés en même temps. Même dans la seconde phase, huit est un nombre de bâtiments connus : pour estimer une population, il faudrait vérifier lesquels étaient occupés ensemble, estimer la taille des foyers et ne pas oublier les maisons non fouillées. Le site fictif sert à lire les phases ; il ne donne pas les effectifs réels de Çatalhöyük.'],

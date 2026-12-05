@@ -16,7 +16,7 @@ const {chromium,devices}=require('playwright');
   });
   assert.equal(scope.count,36);
   assert.equal(scope.complete,36);
-  assert.equal(scope.rows.length,12);
+  assert.equal(scope.rows.length,17);
   assert.equal(Math.round((8/12)*1000)/10,66.7);
   assert.equal(Math.round((10/12)*1000)/10,83.3);
   assert.equal(18/90*100,20);
@@ -39,11 +39,23 @@ const {chromium,devices}=require('playwright');
    ['villages-neolithiques',/Jéricho.*Çatalhöyük.*ni d’une liste de travailleurs/],
    ['methodes-archeologiques',/terrier qui tranche ce sol.*graine se trouve dans C/]
   ];
+  const cities=[
+   ['uruk',/1988\.433\.3.*3100–2900.*malt et de l’orge.*ni liste des foyers/],
+   ['nil',/Narmer.*Nekhen.*Qustul.*tombe L24/],
+   ['nubie-kerma',/tombe L24 à Qustul.*Deffufa occidentale.*plus ancien/],
+   ['indus',/épaisseur, largeur et longueur.*1 : 2 : 4.*Mohenjo-Daro/],
+   ['chine',/règne de Wu Ding.*une bonne récolte.*son contraire.*phytolithes/],
+   ['ameriques',/Caral \(Pérou\).*Teotihuacan \(Mexique\).*Tlajinga 33/]
+  ];
+  const citiesHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),cities.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(citiesHistoric)).digest('hex'),
+    '0d2599ee3ec3b59e1062f5c269054946a9d7f092ada8dc2def48300654fb020b');
+  assert.deepEqual([[6,12,24],[8,16,32]].map(([h,...sizes])=>[1,...sizes.map(x=>x/h)]),[[1,2,4],[1,2,4]]);
   const originsHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),origins.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(originsHistoric)).digest('hex'),
     '9d3a6527eeb0ba687349a4aad706f354b0c39571359e5cab875dba5987386a76');
   async function checkOrigins(reopened=false){
-   for(const [id,data] of origins){
+   for(const [id,data] of [...cities,...origins]){
     await page.evaluate(id=>spaceLesson('histoire',id),id);
     const opening=page.locator('#a1-inquiry-opening');
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
@@ -53,8 +65,8 @@ const {chromium,devices}=require('playwright');
    }
   }
   await checkOrigins();
-  const copy=await page.evaluate(()=>offlineCourseDocument({...histoire,lessons:histoire.lessons.slice(0,6)}));
-  for (const [id,data] of origins){
+  const copy=await page.evaluate(()=>offlineCourseDocument({...histoire,lessons:histoire.lessons.slice(0,12)}));
+  for (const [id,data] of [...origins,...cities]){
    assert.match(copy,data,id);
    const reading=scope.rows.find(([course,key])=>course==='histoire'&&key===id);
    assert.ok(reading&&copy.includes(reading[2]),id);
@@ -76,6 +88,6 @@ const {chromium,devices}=require('playwright');
   assert.ok(await page.getByRole('heading',{name:'Compter les signatures sans inventer les deux feuilles manquantes',exact:true}).isVisible());
   assert.match(await page.locator('#a1-inquiry-transfer textarea').inputValue(),/zones illisibles/);
   assert.deepEqual(errors,[]);
-  console.log('Histoire : 36 enquêtes, douze exemples visibles, données et tentatives des premières leçons hors connexion.');
+  console.log('Histoire : 36 enquêtes, dix-sept exemples visibles, données des deux premiers cycles et tentatives hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
