@@ -8,7 +8,8 @@ registerA1Inquiry({philosophie:{
  'Dans une association, les anciens proposent que seuls les membres présents depuis dix ans élisent le bureau, car ils ont donné le plus de temps. Comment trancher ?',
  'Le dévouement passé est descriptif ; lui associer une voix exclusive exige un principe distinct sur le mérite politique. Une objection défend l’égalité des membres affectés. Comparer les règles par leurs raisons et leurs effets sur les nouveaux, pas par l’ancienneté seule.',
  'Une règle est très répandue. Qu’est-ce que cette observation suffit à établir et qu’est-ce qui lui manque ?',
- 'Elle établit une fréquence dans le groupe observé, non que la règle mérite d’être suivie. Un principe normatif et des raisons de l’appliquer au cas sont nécessaires.'
+ 'Elle établit une fréquence dans le groupe observé, non que la règle mérite d’être suivie. Un principe normatif et des raisons de l’appliquer au cas sont nécessaires.',
+ 'Conseil municipal fictif : huit habitants sur dix fréquentent la bibliothèque centrale. Les deux autres n’y vont pas et vivent près d’une annexe mal desservie. Deux mesures de même coût sont proposées : étendre les horaires du site central ou améliorer la desserte de l’annexe. Aucun effet futur de ces mesures n’a été mesuré.'
 ],
 'socrate':[
  'Une personne qui défend deux idées incompatibles apprend-elle aussitôt laquelle est fausse ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({philosophie:{
  'Un jury affirme qu’il ne faut jamais favoriser un proche, mais promet de défendre chaque proche en toute circonstance. Fais avancer la discussion.',
  'Commencer par demander si « défendre » signifie assurer une audition loyale ou obtenir une préférence injustifiée. Dans le premier sens les engagements peuvent être compatibles ; dans le second, rechercher un cas de conflit, puis réviser une règle avec le répondant. Une contradiction apparente peut tenir à l’équivoque.',
  'Que faire de deux engagements qui s’opposent dans un cas précisément décrit ?',
- 'Établir leur incompatibilité avec le cas, puis examiner leurs prémisses et les reformulations possibles. La réfutation conjointe ne désigne pas le fautif par elle-même.'
+ 'Établir leur incompatibilité avec le cas, puis examiner leurs prémisses et les reformulations possibles. La réfutation conjointe ne désigne pas le fautif par elle-même.',
+ 'Dialogue fictif : une personne soutient à la fois « il faut toujours rendre ce qu’on a emprunté » et « il faut toujours éviter un tort prévisible ». Dans le cas proposé, rendre l’outil immédiatement créerait un risque prévisible, alors que remettre la restitution à plus tard l’éviterait. On compare les deux engagements pris au sens strict.'
 ],
 'confucius':[
  'Une règle retenue par cœur prouve-t-elle qu’on sait s’en servir ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({philosophie:{
  'Un bénévole applique la même consigne d’accueil à un habitué et à une personne qui ne comprend pas l’affiche. Comment juger son apprentissage ?',
  'L’application littérale montre qu’une consigne a été retenue. Un apprentissage plus complet apparaît si le bénévole peut dire pourquoi la consigne existe, reconnaître une difficulté nouvelle et ajuster son explication sans réécrire arbitrairement la règle.',
  'Pourquoi une seule réponse correcte ne suffit-elle pas à distinguer étude et réflexion ?',
- 'Elle peut provenir de la mémoire, du hasard ou d’un raisonnement. Une variation du cas et une explication propre donnent un indice supplémentaire.'
+ 'Elle peut provenir de la mémoire, du hasard ou d’un raisonnement. Une variation du cas et une explication propre donnent un indice supplémentaire.',
+ 'Deux élèves ont appris la même règle de discussion : ne pas interrompre la personne qui parle. Pendant un échange, une participante signale une difficulté urgente. Un élève applique la règle sans exception ; l’autre distingue ce signal d’une simple prise de parole. On te demande d’évaluer les raisons données, pas de deviner une intention.'
 ],
 'conditions':[
  'Une lampe s’allume dans certaines configurations, pas dans d’autres. Comment comprendre le rôle de la pile et du contact ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({philosophie:{
  'Une activité est annulée chaque fois qu’une personne manque, mais a aussi été annulée une fois où toute l’équipe était présente. Que sait-on de son organisation ?',
  'L’absence peut être une condition d’échec dans la règle observée, sans expliquer toutes les annulations. La présence de tous n’est pas suffisante, puisque le contre-exemple est donné. Chercher quel autre facteur intervient ne nécessite pas d’imaginer une cause unique.',
  'Comment départager une condition requise et une condition qui garantit un résultat ?',
- 'Tester les deux implications séparément : réussite sans le facteur possible ou non ; résultat toujours obtenu avec le facteur ou non. Un facteur peut être requis sans garantir le résultat.'
+ 'Tester les deux implications séparément : réussite sans le facteur possible ou non ; résultat toujours obtenu avec le facteur ou non. Un facteur peut être requis sans garantir le résultat.',
+ 'Modèle fictif : la même ampoule en état est reliée par des fils intacts à une pile chargée et à un interrupteur. A : pile présente et contact fermé ; B : pile retirée et contact fermé ; C : pile présente et contact ouvert. Le courant demande une alimentation et un chemin fermé ; il n’y a pas d’autre alimentation.'
 ],
 'aristote-raisonnement':[
  'L’inférence reste-t-elle correcte si l’exemple raconte des choses impossibles ?',
@@ -48,7 +52,8 @@ registerA1Inquiry({philosophie:{
  'Un conservateur constate que tout manuscrit restauré porte une étiquette ; il en voit une sur un document et l’annonce restauré. Quelle vérification demander ?',
  'L’étiquette est nécessaire pour un restauré dans les prémisses données, pas suffisante : un document à inventorier peut en porter. Demander si le registre ou le type d’étiquette identifie réellement les restaurations, au lieu de répéter la règle en sens inverse.',
  'Une conclusion exacte répare-t-elle une forme invalide ?',
- 'Non. La validité dépend de l’impossibilité de prémisses vraies avec conclusion fausse ; qu’un exemplaire aboutisse heureusement au vrai ne donne pas cette garantie.'
+ 'Non. La validité dépend de l’impossibilité de prémisses vraies avec conclusion fausse ; qu’un exemplaire aboutisse heureusement au vrai ne donne pas cette garantie.',
+ 'Cas A : tout triangle est un cercle ; cette figure est un triangle ; donc elle est un cercle. Cas B : tous les carrés sont des quadrilatères ; cette figure est un quadrilatère ; donc c’est un carré. Juge la forme séparément de la vérité des phrases. Pour la mettre à l’épreuve, cherche une situation où les prémisses sont vraies et la conclusion fausse.'
 ],
 'doute-argumentation':[
  'Un désaccord sincère devrait-il toujours nous faire abandonner notre jugement ?',
@@ -58,7 +63,8 @@ registerA1Inquiry({philosophie:{
  'Deux panneaux d’orientation se contredisent dans un bâtiment ; l’un est flambant neuf mais l’autre est signé et daté de ce matin. Que ferais-tu ?',
  'Distinguer fraîcheur supposée et date établie, vérifier quelle zone et quelle direction chaque panneau vise, puis choisir provisoirement le renseignement le mieux confirmé. Décrire ce qui renverserait le verdict : erreur d’affichage ou modification plus récente, par exemple.',
  'Comment préciser la différence entre suspendre un jugement et adopter son contraire ?',
- 'Suspendre signifie que les preuves ne suffisent pas encore à choisir. Affirmer le contraire exige des raisons distinctes ; l’insuffisance n’établit pas à elle seule une négation.'
+ 'Suspendre signifie que les preuves ne suffisent pas encore à choisir. Affirmer le contraire exige des raisons distinctes ; l’insuffisance n’établit pas à elle seule une négation.',
+ 'Horaires fictifs : le programme imprimé annonce 18 h ; une page officielle datée d’aujourd’hui annonce 19 h. Deux amis te disent 19 h, mais ils ont tous deux lu cette même page et n’ont pas contacté l’organisateur. Il faut encore vérifier que les deux horaires concernent exactement la même séance.'
 ],
 'platon-connaissance':[
  'Deux personnes qui annoncent la même vérité ont-elles forcément le même savoir ?',
@@ -510,5 +516,27 @@ registerA1CharterInstaller(()=>{
   const [seminar,sections,rubric,answer]=guidance;
   lesson.seminar=seminar;
   lesson.assessmentGuide={...lesson.assessmentGuide,seminar:sections,rubric,answer};
+ }
+});
+
+
+/* Apports du cycle I ajoutés après les paragraphes existants : les ancres et les notes restent en place. */
+const philosophieCycleOneWorkedArguments={
+ 'introduction-philosophie':['Passer du fait à la norme','Exemple guidé. Si la priorité est d’aider d’abord ceux qui accèdent le moins au service, le chiffre de fréquentation ne dit pas tout : la mauvaise desserte appuie une action sur l’annexe. Si la priorité est de réduire l’attente là où l’usage est fort, prolonger les horaires peut se défendre, à condition de vérifier qu’il y a réellement de l’attente. Objection : les deux buts peuvent être légitimes. Pour trancher, explicite celui que tu privilégies, puis demande une donnée susceptible de te faire changer d’avis. Dans l’Apologie de Platon (38a), Socrate défend la valeur d’une vie examinée ; le passage ne fournit aucune règle de budget, mais il donne un exemple de conviction qu’il faut justifier.'],
+ socrate:['Portée et limites de la réfutation','Exemple guidé. Dans l’Euthyphron de Platon (10a–11b), deux interlocuteurs demandent si les dieux aiment un acte parce qu’il est pieux, ou si leur amour le rend pieux. Imagine un concours fictif : le jury attribue une mention à un travail parce qu’il le juge excellent. Quelqu’un soutient au contraire que le travail doit être jugé excellent parce que le jury l’a distingué. Observer la mention ne départage pas ces deux sens du « parce que ». Une objection utile demande donc quel critère existerait indépendamment du choix du jury. Cette analogie montre le sens de la dépendance ; elle ne remplace pas l’examen de la piété dans le dialogue.'],
+ confucius:['Lecture ligne à ligne','Exemple guidé. Selon les Entretiens (II, 15), étudier seul ne dispense pas de réfléchir, et réfléchir sans étudier ne donne pas un appui suffisant. Dans un cours fictif, Lina a appris qu’il faut écouter chacun avant de décider. Elle ne sait pas quoi faire si une personne s’exprime par écrit ; réciter la règle laisse le cas entier. Malo invente un délai sans demander combien de temps prend ce type de réponse. Une troisième élève conserve le but de la règle, vérifie le temps nécessaire et ajuste l’organisation. Objection : au début, répéter peut être utile. Ici on juge non la première étape, mais le passage à un cas neuf et la raison de l’adaptation.'],
+ conditions:['Distinguer les niveaux d’explication','Exemple guidé. À un atelier fictif, un billet est nécessaire pour entrer, mais une salle fermée empêche l’entrée même avec un billet. Pour vérifier la nécessité, imagine une entrée sans billet ; pour vérifier la suffisance, teste billet présent mais salle fermée. La seconde situation réfute la suffisance, pas la nécessité. Dans le Kaccānagotta Sutta (SN 12.15), le discours déplace la question de l’existence prise en bloc vers l’apparition et la cessation sous conditions. Le billet aide à séparer les deux tests logiques ; il ne traduit pas la doctrine ni ne réduit la souffrance à une règle d’accès.'],
+ 'aristote-raisonnement':['Trois épreuves d’un raisonnement','Exemple guidé. Tous les chats sont des mammifères ; tous les mammifères sont des animaux ; donc tous les chats sont des animaux. La conclusion est imposée par les inclusions. Essaie maintenant : toutes les clarinettes sont des instruments à vent ; toutes les flûtes sont des instruments à vent ; donc toutes les clarinettes sont des flûtes. Les prémisses sont vraies, mais une clarinette qui n’est pas une flûte réfute la conclusion. Cette distinction éclaire les Premiers Analytiques d’Aristote (I, 1) : examiner ce qui découle des prémisses est une étape ; une démonstration explicative au sens des Seconds Analytiques exige aussi des prémisses qui donnent la raison du fait.'],
+ 'doute-argumentation':['Traiter les explications concurrentes','Exemple guidé. Trois sites annoncent qu’un musée ferme le lundi. Deux recopient le troisième, qui reprend un ancien dépliant. Compte trois publications, mais une seule chaîne d’information. Un calendrier daté et publié directement par le musée pourrait faire réviser la croyance, en vérifiant que le lieu et la semaine sont bien les mêmes. Tant que ce contrôle manque, suspendre le jugement n’équivaut pas à affirmer que le musée ouvre. La première des Méditations de Descartes interroge la solidité de croyances bien plus générales ; ici le doute est local et peut être levé par une vérification concrète.']
+};
+registerA1CharterInstaller(()=>{
+ for(const lesson of philosophie){
+  const example=philosophieCycleOneWorkedArguments[lesson.id];
+  if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre philosophique indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
  }
 });
