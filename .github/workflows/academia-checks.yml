@@ -15,6 +15,8 @@ jobs:
       - run: node tests/backup-folder.cjs
       - run: node tests/adaptive.cjs
       - run: node tests/refonte-smoke.cjs
+      - run: node tests/excellence-transfer.cjs
+      - run: node tests/excellence-maths.cjs
       - run: node tests/history-cycle.cjs
       - run: node tests/literature-cycle2.cjs
       - run: node tests/literature-cycle3.cjs
@@ -23,7 +25,12 @@ jobs:
       - run: node tests/logic-cycle2.cjs
       - run: node tests/informatique-annee1.cjs
       - run: node tests/a1-programmes.cjs
+      - run: node tests/excellence-psychologie-examens.cjs
+      - run: node tests/excellence-economie-logique.cjs
+      - run: node tests/excellence-chinois-methodologie.cjs
       - run: node tests/engineering.cjs
+      - run: node tests/excellence-ingenieur-a1.cjs
+      - run: node tests/excellence-reception-a1.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
       - run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test
@@ -46,6 +53,23 @@ jobs:
           node tests/browser.cjs
           node tests/curriculum-browser.cjs
           node tests/history-cycle-browser.cjs
+          node tests/excellence-histoire-enquetes-browser.cjs
+          node tests/excellence-humanities-inquiries-browser.cjs
+          node tests/excellence-psychologie-revision-browser.cjs
+          node tests/excellence-psychologie-examens-browser.cjs
+          node tests/excellence-litterature-psychologie-browser.cjs
+          node tests/excellence-economics-logic-browser.cjs
+          node tests/excellence-economie-revision-browser.cjs
+          node tests/excellence-logique-revision-browser.cjs
+          node tests/excellence-chinois-methodologie-suite-browser.cjs
+          node tests/excellence-chinois-revision-browser.cjs
+          node tests/excellence-methodologie-revision-browser.cjs
+          node tests/excellence-informatique-ingenierie-browser.cjs
+          node tests/excellence-informatique-revision-browser.cjs
+          node tests/excellence-ingenieur-a1-browser.cjs
+          node tests/excellence-transfer-browser.cjs
+          node tests/excellence-maths-browser.cjs
+          node tests/excellence-chinois-methodologie-browser.cjs
           node tests/literature-cycle2-browser.cjs
           node tests/literature-cycle3-browser.cjs
           node tests/literature-year1-browser.cjs

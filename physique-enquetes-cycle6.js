@@ -2,6 +2,7 @@
 const physicsInquiryCycle6 = {
   'limites-classique': {
     question: 'Une équipe tolère au plus 1 % d’écart sur la durée d’un signal. Son modèle sans correction reste-t-il acceptable pour deux sondes qui se déplacent à des vitesses différentes ?',
+    setup: 'Les deux événements sont séparés de 10 s sur l’horloge de chaque sonde. Depuis un référentiel inertiel, compare des vitesses constantes de 0,10 c et 0,20 c, où c est la célérité de la lumière. Sans correction, le modèle garde 10 s. La tolérance de 1 % est rapportée aux 10 s, sans gravitation.',
     prediction: 'Avant de calculer, choisis si aucune, une ou les deux situations devraient dépasser la tolérance. Quel résultat pourrait te faire changer d’avis ?',
     test: 'Expérience de pensée : fixe la durée propre à 10 s. Compare les vitesses 0,10 c et 0,20 c dans deux modèles idéaux : durée inchangée ou durée corrigée. Seule la vitesse change ; exprime chaque écart en pourcentage de la durée propre et compare au seuil fixé avant le calcul.',
     result: 'Résultats calculés, non mesurés : à 0,10 c, environ 10,050 s et +0,50 % ; à 0,20 c, environ 10,206 s et +2,06 %. Seul le premier cas respecte la tolérance de 1 % avec ce dénominateur.',
@@ -12,9 +13,10 @@ const physicsInquiryCycle6 = {
   },
   'relativite': {
     question: 'Une horloge à lumière fait un aller-retour entre deux miroirs. Si le dispositif passe devant toi, les mêmes deux événements ont-ils encore la même durée dans ton référentiel ?',
+    setup: 'Deux miroirs espacés verticalement de 0,90 m. L’horloge se déplace horizontalement à 0,80 c dans le référentiel du quai, avec c ≈ 0,30 m/ns. Les deux événements sont le départ du rayon au miroir du bas et son retour à ce même miroir.',
     prediction: 'Dessine séparément le trajet vu dans l’horloge et celui vu depuis le quai. Sans calcul, indique lequel des intervalles tu estimes le plus long, ou si tu les crois égaux.',
     test: 'Construction sur papier ou virtuelle. Deux miroirs sont espacés verticalement de 0,90 m dans l’horloge ; elle se déplace horizontalement à 0,80 c dans le référentiel du quai. Utilise c ≈ 0,30 m/ns dans les deux référentiels. Le départ et le retour du rayon sur le miroir du bas délimitent toujours le même aller-retour.',
-    result: 'Résultat du modèle, non mesuré : l’horloge en mouvement enregistre 6 ns, le référentiel du quai attribue 10 ns au même aller-retour. Pour la moitié du trajet vue du quai, le rayon parcourt environ 1,50 m.',
+    result: 'Résultat du modèle, non mesuré : l’horloge enregistre 6 ns dans son propre référentiel, le référentiel du quai attribue 10 ns au même aller-retour. Pour la moitié du trajet vue du quai, le rayon parcourt environ 1,50 m.',
     explanation: 'Dans le référentiel de l’horloge, l’aller-retour est vertical et mesure 1,80 m ; à 0,30 m/ns, la durée propre vaut 6 ns. Depuis le quai, pendant un demi-trajet de durée t, le miroir avance de vt : le rayon suit la diagonale, non la verticale. Pythagore donne (ct)² = (0,90 m)² + (vt)². Avec v = 0,80 c, on trouve t = 0,90 m/(0,60 c) = 5 ns, soit 10 ns aller-retour. Le départ et le retour sont au même lieu dans l’horloge, mais pas dans le référentiel du quai. Il ne s’agit ni d’un défaut d’horloge ni du retard de la lumière envoyée au regard de l’observateur ; on compare des durées coordonnées dans deux référentiels inertiels.',
     trap: 'Prendre la longueur verticale comme trajet complet dans le référentiel du quai ou attribuer une vitesse c + v au rayon. Garde fixes les deux événements que tu compares.',
     prerequisite: 'Pythagore, distance = vitesse × durée, conversion m/ns ; référentiel et événement.',
@@ -22,8 +24,9 @@ const physicsInquiryCycle6 = {
   },
   'photons-photoelectrique': {
     question: 'Sur la même surface, peut-on obtenir la même émission en augmentant le nombre de photons plutôt que leur énergie individuelle ?',
+    setup: 'Surface fictive dont le travail de sortie vaut 2,0 eV. Cas A : photons de 1,5 eV très nombreux ; cas B : photons de 3,0 eV ; cas C : photons de 3,0 eV deux fois plus nombreux par seconde qu’en B. On suppose qu’une émission ordinaire ne met en jeu qu’un photon par électron.',
     prediction: 'Anticipe séparément le déclenchement de l’émission et l’énergie maximale d’un électron émis. Indique comment tu distinguerais ces deux critères sur un graphique ou dans un tableau.',
-    test: 'Compare sur papier trois scénarios virtuels, sans lampe ni surface réelle : A, photons de 1,5 eV très nombreux ; B, photons de 3,0 eV ; C, encore 3,0 eV avec deux fois plus de photons par seconde. La surface garde un travail de sortie de 2,0 eV. Le curseur peut illustrer l’énergie commune à B et C ; il ne règle pas l’intensité. A se traite sur papier, sous le seuil du laboratoire.',
+    test: 'Compare sur papier trois scénarios virtuels, sans lampe ni surface réelle : A, photons de 1,5 eV très nombreux ; B, photons de 3,0 eV ; C, encore 3,0 eV avec deux fois plus de photons par seconde. La surface garde un travail de sortie de 2,0 eV. Les trois cas se résolvent sur papier. Le curseur du laboratoire illustre l’énergie par photon mais ne règle pas leur nombre par seconde.',
     result: 'Prévisions du modèle simplifié, non mesurées : A, aucune émission à un photon ; B et C, émission possible, avec Kmax = 1,0 eV aux deux intensités. Si le rendement de collecte reste constant, C peut donner un flux d’électrons plus grand, pas un Kmax supérieur.',
     explanation: 'Dans le modèle à un photon, l’électron reçoit l’énergie hf d’un seul photon ; il faut d’abord payer le travail de sortie de la surface. En A, 1,5 eV ne couvre pas 2,0 eV : écrire −0,5 eV ne décrit pas un électron qui serait sorti. En B, 3,0 eV − 2,0 eV donne une énergie cinétique maximale de 1,0 eV. En C, le bilan par absorption est inchangé ; ce qui change est le nombre d’occasions d’absorption par seconde. On ne déduit le débit d’électrons qu’avec des hypothèses supplémentaires de rendement et de collecte. Le raisonnement ne décrit ni la saturation d’un détecteur ni les régimes multiphotoniques : ce sont des limites du modèle, pas des manipulations proposées.',
     trap: 'Additionner les énergies de tous les photons d’un faisceau comme si chaque électron les recevait ensemble, ou prendre une énergie cinétique maximale pour une valeur nécessairement atteinte par tous.',
@@ -32,6 +35,7 @@ const physicsInquiryCycle6 = {
   },
   'quantique-introduction': {
     question: 'Dans un modèle où une onde s’annule à chaque extrémité de la boîte, toutes les longueurs d’onde sont-elles possibles ? Que verrais-tu changer au milieu de la boîte d’un état au suivant ?',
+    setup: 'Boîte idéale à une dimension, largeur 2,0 nm et amplitude nulle aux deux bords. Compare les états faits de 1, 2 et 3 demi-ondes. Le niveau de départ est fixé à E₁ = 0,20 eV pour cette particule du modèle ; conserve sa masse.',
     prediction: 'Imagine trois profils pouvant s’annuler aux deux bords. Prédis lequel, ou lesquels, devraient aussi s’annuler au milieu, puis indique ce que tu t’attends à voir pour les écarts entre les énergies.',
     test: 'Dessine sur un rectangle virtuel de largeur 2,0 nm les profils faits d’une, de deux et de trois demi-ondes. Marque les nœuds, puis compare E₁ = 0,20 eV aux sorties du laboratoire pour n = 2 et n = 3. La largeur et la masse du modèle restent fixes ; aucun objet quantique n’est fabriqué.',
     result: 'Résultats théoriques, non mesurés : longueurs d’onde 4,0 nm, 2,0 nm et environ 1,33 nm ; le profil n = 2 possède un nœud au milieu, les deux autres non. Énergies 0,20 eV, 0,80 eV et 1,80 eV ; écarts successifs 0,60 eV et 1,00 eV.',
@@ -42,6 +46,7 @@ const physicsInquiryCycle6 = {
   },
   'noyaux-radioactivite': {
     question: 'Si deux groupes de jetons identiques ont la même probabilité de retrait à chaque tour, obtiendront-ils forcément le même nombre de survivants deux tours plus tard ?',
+    setup: 'Deux groupes commencent avec 64 jetons chacun. Pour chaque survivant, à chaque tour, le garder ou le retirer sont équiprobables ; les tirages sont indépendants. Compare les effectifs au bout de deux tours. Ce modèle n’utilise aucune source radioactive.',
     prediction: 'Écris le nombre que tu juges plausible après deux tours sur 64 jetons, puis précise si ta réponse est une valeur garantie, une moyenne attendue ou la durée de vie d’un jeton donné.',
     test: 'Simulation entièrement virtuelle ou avec des pièces et jetons ordinaires. Pour chaque jeton présent, modélise au hasard « conserver » ou « retirer » avec une probabilité de 1/2 par tour. Ne relance que pour les survivants. Compare deux exemples pédagogiques synthétiques et la moyenne du modèle. Ni substance, ni source radioactive, ni mesure de dose.',
     result: 'Simulations illustratives, non mesurées : groupe A, 64 → 31 → 13 survivants ; groupe B, 64 → 33 → 18. Le modèle attend 64 × (1/2)² = 16 survivants en moyenne, soit 25 % de la population de départ.',
@@ -52,12 +57,13 @@ const physicsInquiryCycle6 = {
   },
   'questions-contemporaines': {
     question: 'Deux stations enregistrent un même motif à des instants différents. Cette différence suffit-elle pour donner la distance de la source, ou seulement pour contraindre la géométrie des trajets ?',
+    setup: 'Cas fabriqué : le même front d’onde arrive à 2 ms sur A et à 9 ms sur B. La célérité vaut environ 300 km/ms, et le front est supposé plan au niveau des stations. Aucune heure d’émission ni autre station n’est fournie.',
     prediction: 'Imagine deux emplacements possibles de la source. Note si deux emplacements distincts pourraient produire la même différence d’arrivée, et quelle autre information t’aiderait à les départager.',
-    test: 'Sur papier, crée deux repères de temps synthétiques : le même motif passe à 2 ms sur A et à 9 ms sur B. Change simultanément les deux instants de la même valeur et compare le délai. Puis, à part, lis la légende de la figure 1 de la publication GW150914 : elle décrit de vraies données filtrées et leur comparaison.',
-    result: 'Scénario synthétique : décalage de 7 ms, soit une différence de trajet d’environ 2 100 km si le signal se propage à c. Ce n’est ni une mesure ni une reproduction de l’événement. Publication réelle : Livingston précède Hanford de 6,9 ms (+0,5 / −0,4 ms).',
+    test: 'Sur papier, soustrais les temps d’arrivée du cas fabriqué, puis ajoute 1 ms à chacun avant de refaire la différence. La comparaison historique de la figure 1 de GW150914 est facultative : la publication utilise de vraies données filtrées et son délai est donné séparément dans le corrigé.',
+    result: 'Scénario synthétique : décalage de 7 ms, soit une différence de trajet d’environ 2 100 km si le signal se propage à c. Ce n’est ni une mesure ni une reproduction de l’événement. Publication réelle : signal détecté le 14 septembre 2015, article paru le 11 février 2016. Livingston précède Hanford de 6,9 ms (+0,5 / −0,4 ms).',
     explanation: 'Dans les repères fabriqués, le retard est 9 − 2 = 7 ms. Ajouter 1 ms à chacun ne le change pas, donc l’écart ne donne pas le temps de voyage depuis l’émission. Multiplier 0,007 s par environ 300 000 km/s donne 2 100 km : sous l’approximation d’une onde plane, c’est le module de la projection de la ligne entre stations sur la direction de propagation, pas la distance à la source. Dans la vraie figure de GW150914, les instruments fournissent des traces filtrées ; les auteurs décalent et inversent la trace de Hanford pour tenir compte du retard et de l’orientation relative dans cette comparaison visuelle. La conclusion utilise aussi les formes d’onde, les modèles et le bruit de fond. Le modèle géométrique ne refait pas cette analyse.',
     trap: 'Lire les 2 100 km comme distance jusqu’aux trous noirs, ou appeler « signal mesuré » les deux marques synthétiques de l’exercice.',
     prerequisite: 'Conversion ms → s, propagation à vitesse fixée, projection d’un segment et distinction mesure / inférence.',
-    source: ['Abbott et al. (LIGO/Virgo), publication originale GW150914, figure 1 et légende', 'https://dcc.ligo-wa.caltech.edu/public/0122/P150914/014/LIGO-P150914_Detection_of_GW150914.pdf']
+    source: ['Abbott et al. (LIGO/Virgo), publication originale GW150914, figure 1 et légende', 'https://dcc.ligo.org/public/0122/P150914/014/LIGO-P150914_Detection_of_GW150914.pdf#page=2']
   }
 };

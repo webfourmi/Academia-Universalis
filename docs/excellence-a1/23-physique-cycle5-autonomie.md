@@ -1,0 +1,24 @@
+# Physique A1 · Cycle V : Électricité et magnétisme
+
+Relecture du 5 décembre 2026 : six cours et leurs six entrées « Avant la théorie ». Valeurs utiles affichées avant la tentative, dans le campus et dans le document de lecture hors connexion. Aucun circuit ni montage réel. Identifiants, indices des passages historiques, évaluations et clés de stockage conservés.
+
+| Notion | Professeur : résultat reproduit | Débutant : explication dans le cours | Examinateur : ce que le raisonnement doit justifier |
+|---|---|---|---|
+| `charges-coulomb` | Forces opposées de 0,20 N à 0,30 m et 0,050 N à 0,60 m. Pour des masses de 0,010 et 0,020 kg, accélérations initiales de 20 et 10 m/s². | Les deux flèches sont sur deux corps différents ; signes des charges et valeur absolue ne répondent pas à la même question. | Une force de même intensité ne donne pas une accélération de même norme si les masses diffèrent. |
+| `champ-potentiel` | De 2 à 6 V, +4 V ; pour ±3 µC, variations d’énergie ±12 µJ et travaux opposés. Ajouter +10 V aux deux points ne change rien au bilan. | Une force horizontale sur un trajet vertical permet de comprendre pourquoi travail nul ne signifie pas champ nul. | Dire « arrivée moins départ », fixer le signe de la charge, ne pas déduire une force locale d’une seule différence de potentiel. |
+| `courant-resistance` | A : 120 Ω aux deux points ; B : 120 puis 150 Ω. À 6 V et 10 mA pendant 20 s : 0,20 C traversent le fil et 1,2 J sont transférés à la résistance. | Les relevés fictifs sont visibles ; distinguer coulombs, ampères, volts et joules avec deux calculs équivalents de l’énergie. | Deux points peuvent réfuter une proportionnalité, mais ne la prouvent pas sur toute la gamme. |
+| `kirchhoff-circuits` | Source idéale 6 V : branches de 100 et 300 Ω à 60 et 20 mA. Ouvrir la seconde laisse 60 mA dans la première ; le total passe de 80 à 60 mA. | Les branches partagent une tension car elles partagent deux nœuds, non parce qu’elles ont la même résistance. | Ne pas supposer que le courant total est imposé ; si la source est réelle, vérifier la tension sous charge. |
+| `champs-magnetiques` | Charge +2 µC à 100 m/s, champ 0,50 T : force nulle en parallèle, 100 µN vers le haut initialement pour vitesse vers l’est et champ vers le nord. | Règle de la main droite avec trois directions explicites ; changer le signe de la charge inverse la flèche. | Le travail magnétique instantané est nul et la rapidité ne change pas si aucune autre force n’agit, même quand la trajectoire dévie. |
+| `induction-ondes-em` | 20 spires : rampes égales −0,40 et +0,40 V. Pour une montée en 0,10 s et un retour en 0,20 s : −0,40 et +0,20 V ; moyenne signée 0 V, moyenne absolue ≈ 0,267 V. | Fixer l’orientation et calculer la pente du flux par spire ; une f.é.m. est exprimée en volts. Pondérer chaque phase par sa durée. | Distinguer pente, valeur instantanée, moyenne signée et moyenne du module. Le retour du flux à sa valeur initiale ne signifie pas que le signal était toujours nul. |
+
+## Sources ciblées, consultées le 5 décembre 2026
+
+OpenStax / Rice University, *University Physics*, vol. 2 : [§5.3](https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law) loi de Coulomb et forces réciproques ; [§7.2](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference) différences de potentiel et unités ; [§9.4](https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law) proportionnalité dans le domaine ohmique ; [§10.3](https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules) nœuds et mailles ; [§11.3](https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field) orientation et absence de travail magnétique ; [§13.1](https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law) f.é.m. et variation de flux. Références en anglais, facultatives ; aucun extrait ni figure reproduit par ce lot.
+
+## Tests et reprise
+
+`tests/physics-year1.cjs` : six énoncés, calculs reproduits et 36 modèles. `tests/excellence-physique.cjs`, `tests/refonte-smoke.cjs`, `tests/excellence-transfer.cjs` et inventaire : 342 clés et 12 liens de mission conservés. Le test Chromium des enquêtes couvre désormais les énoncés et exemples des 30 leçons des cycles I–V, en ligne, hors connexion et dans la copie autonome.
+
+Les trois suites Chromium (Enquêtes physiques, Physique annuelle, Problèmes scientifiques) sont passées sur mobile simulé. Les contrôles GitHub restent à confirmer.
+
+Prochain lot : cycle VI « Aux frontières de la physique », puis les quatre compléments. Vérifier les hypothèses, les dates et le statut des données de relativité, photoélectricité et astronomiques avant de généraliser. Pas de fusion avant autorisation finale.

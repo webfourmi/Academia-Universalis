@@ -8,7 +8,8 @@ registerA1Inquiry({
    'Deux séparateurs de tiroir fictifs en même matière ont des flèches très différentes ; l’un a des nervures et un appui supplémentaire. Comment tester ce qui explique l’écart ?',
    'Faire varier nervures et appui séparément, ou croiser les deux facteurs, avec même matière, orientation, effort et mesure. La raideur observée dépend aussi de la géométrie et du montage : elle ne mesure pas à elle seule une propriété intrinsèque.',
    'Pourquoi une déformation plus faible sous une petite charge ne renseigne-t-elle pas la charge de rupture ?',
-   'Elle mesure la réponse dans une condition limitée. Une fissure, la tenue au-delà de cette plage ou une autre orientation peuvent changer le classement.'
+   'Elle mesure la réponse dans une condition limitée. Une fissure, la tenue au-delà de cette plage ou une autre orientation peuvent changer le classement.',
+   "Quatre coupons virtuels de géométrie identique sont évalués dans le même montage et sous le même effort de 4 N. Flèches sous charge : A en X = 0,50 mm et en Y = 0,95 mm ; B en X = 0,70 mm et en Y = 0,80 mm. X et Y sont deux orientations de fabrication. Compare à orientation fixée ; la grandeur calculée F/δ est une raideur apparente du coupon en N/mm."
   ],
   'energie-stockee':[
    'Deux blocs du catalogue affichent le même nombre de milliampères-heures. Éclaireront-ils forcément le même panneau pendant la même durée ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({
    'Une lampe de lecture fictive absorbe 4 W pendant 15 min puis 1 W pendant 45 min. Est-ce son mode le plus puissant qui détermine directement l’énergie dépensée ?',
    'Calculer par phase : 4 × 0,25 = 1 Wh et 1 × 0,75 = 0,75 Wh ; total 1,75 Wh. Le maximum ne renvoie le bon bilan que s’il dure tout le temps. Distinguer énergie nominale, énergie utile et rendement selon le côté mesuré.',
    'Comment repérer une confusion entre Wh et W dans un calcul d’autonomie ?',
-   'Une puissance est un débit d’énergie ; diviser une énergie en Wh par une puissance compatible en W donne des heures, pas des watts.'
+   'Une puissance est un débit d’énergie ; diviser une énergie en Wh par une puissance compatible en W donne des heures, pas des watts.',
+   "Sans branchement : deux blocs fictifs ont chacun une capacité de 2 Ah. Leurs tensions de référence sont de 5 V pour A et 9 V pour B. Approximativement, énergie nominale = tension de référence × capacité ; 70 % de cette énergie sont supposés disponibles du côté du panneau. Le panneau consomme constamment 3 W du côté utile. Compare les énergies consommables puis les durées."
   ],
   'metaux-rigidite':[
    'Deux bandes de même matériau ne s’allongent pas autant lorsqu’on les tire doucement. L’instrument a-t-il démontré que leur matière est différente ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({
    'Une bande de papier et une languette de polymère d’un montage fictif ont la même raideur mesurée. Donne une comparaison permettant de discuter, sans conclure prématurément, celle qui a le plus grand module.',
    'Mesurer longueur et section, puis estimer E = raideur × longueur / section sous traction axiale linéaire. À raideur identique, la géométrie peut conduire à des modules différents ; contrôler la résolution et vérifier la linéarité par plusieurs petits efforts.',
    'Si la section double alors que le matériau et la longueur restent identiques, que devient le module calculé et la raideur ?',
-   'Le module E caractérise le matériau dans le modèle et ne change pas ; la raideur EA/L double.'
+   'Le module E caractérise le matériau dans le modèle et ne change pas ; la raideur EA/L double.',
+   "Modèle fictif : deux bandes du même matériau, traction axiale uniforme de 12 N, loi élastique linéaire et petites déformations. Leur module commun est E = 3 000 N/mm². A : longueur 60 mm, section constante 12 mm² ; B : longueur 90 mm, section constante 9 mm². Compare F/S puis FL/(ES), où S désigne la section de la bande."
   ],
   'fluage-fatigue':[
    'Deux butées de rangement se déforment à peu près autant au premier essai. Comment savoir laquelle risque de perdre sa fonction simplement en restant chargée ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({
    'Un fermoir fictif reste à longueur fixe pendant une heure et nécessite de moins en moins de force pour tenir cette position. Puis un second fermoir se fissure après des milliers d’ouvertures. Les deux observations mesurent-elles la même propriété ?',
    'À déformation fixée, la baisse de force correspond à une relaxation si le montage ne dérive pas. La fissuration sous répétitions relève d’un essai de fatigue. Garder la température et les conditions du montage comparables, et documenter séparément les grandeurs.',
    'Un essai cyclique est arrêté à 500 répétitions sans fissure détectée. Quelle ligne honnête écrire dans le tableau ?',
-   'Aucune fissure détectée jusqu’à 500 cycles, aux conditions et seuil d’observation indiqués ; la durée jusqu’à fissuration n’a pas été mesurée.'
+   'Aucune fissure détectée jusqu’à 500 cycles, aux conditions et seuil d’observation indiqués ; la durée jusqu’à fissuration n’a pas été mesurée.',
+   "Deux essais fictifs emploient des butées de même géométrie mais pas le même protocole. Pour A, la charge est maintenue : la flèche passe de 0,20 mm au début à 0,47 mm après 30 min. Pour B, on charge et relâche 1 200 fois ; aucune fissure n’est détectée avant l’arrêt. La flèche de B sous charge maintenue n’est pas donnée. Sépare les propriétés réellement observées."
   ]
  }
 });
@@ -106,4 +110,48 @@ registerA1CharterInstaller(()=>{
     if(row.seminar)l.seminar=row.seminar;
     for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
   }
+});
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "materiaux": {
+    "metaux-rigidite": [
+      "Deux pièces aussi raides, deux modules différents",
+      "Deux éprouvettes virtuelles en traction axiale linéaire. A : longueur 50 mm, section 5 mm² ; B : longueur 100 mm, section 5 mm². Chaque éprouvette s’allonge de 0,10 mm sous un effort de 50 N.",
+      "Les deux pièces ont une raideur 50/0,10 = 500 N/mm. Pour obtenir le module, compare la contrainte 50/5 = 10 MPa à la déformation relative : 0,10/50 = 0,002 pour A et 0,10/100 = 0,001 pour B. E vaut 5 000 MPa pour A et 10 000 MPa pour B. La même raideur ne signifie donc pas la même propriété intrinsèque. Ce calcul suppose une traction uniforme dans la zone utile ; aucune fiche matière n’est validée par ce modèle.",
+      "OpenStax, University Physics · contrainte, déformation et module",
+      "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+    ]
+  }
+});
+
+// Approfondissement : les exemples complètent les passages sans déplacer leurs annotations.
+const materiauxA1WorkedCases={
+ "polymeres-structure": [
+  "Orientation et fabrication",
+  "Exemple guidé. Sous 3 N dans un montage fictif identique, la matière C fléchit de 0,60 mm en X et 1,20 mm en Y ; la matière D, de 0,75 mm en X et 1,00 mm en Y. En X, C a 3/0,60 = 5 N/mm contre 4 N/mm pour D ; en Y, C a 2,5 N/mm contre 3 N/mm pour D. Le choix s’inverse : observe l’orientation prévue pour la pièce avant de conclure. Ces rapports décrivent les coupons sous 3 N, pas un module intrinsèque ni la charge de rupture."
+ ],
+ "energie-stockee": [
+  "Capacité et énergie",
+  "Exemple guidé. Budget sur papier : un bloc fictif de 7,5 V et 1,6 Ah a environ 7,5 × 1,6 = 12 Wh nominaux. Avec une fraction utile supposée de 60 %, cela donne 7,2 Wh. Si un panneau consomme 2,4 W constants du côté utile, la durée estimée est 7,2/2,4 = 3 h. Le pourcentage s’applique une fois, pas une fois à chaque facteur. La tension véritable varie et le rendement dépend du système : aucune autonomie réelle ni compatibilité de branchement n’est garantie."
+ ],
+ "metaux-rigidite": [
+  "Comparer à géométrie fixée",
+  "Exemple guidé. Deux languettes fictives du même matériau (E = 2 000 N/mm²) ont toutes deux une longueur de 80 mm. Leurs sections constantes sont 8 et 16 mm² ; une traction axiale uniforme de 10 N s’applique à chacune. Les contraintes sont 1,25 et 0,625 MPa (1 N/mm² = 1 MPa). Dans le régime linéaire, ΔL = FL/(ES) vaut 0,050 puis 0,025 mm : doubler la section divise l’allongement par deux, sans changer le module. Une mesure dont la résolution ne distingue pas ces écarts ne permettrait pas de vérifier ce résultat."
+ ],
+ "fluage-fatigue": [
+  "Choisir sur des preuves comparables",
+  "Exemple guidé. Deux butées de rangement virtuelles sont comparées sous charge constante de 6 N, à même température et pendant 20 min. Elles commencent à 0,16 mm ; après 20 min A vaut 0,36 mm, B 0,27 mm. Sous une limite de 0,30 mm à 20 min, B passe dans ces données, pas A. Les augmentations de flèche sont 0,20 et 0,11 mm. Cette comparaison porte sur la déformation avec le temps sous charge maintenue ; elle ne permet pas de prévoir le nombre de manœuvres répétées avant fissuration."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==="materiaux")?.lessons||[];
+ for(const lesson of lessons){
+  const example=materiauxA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre de cours indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
 });

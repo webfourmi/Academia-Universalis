@@ -5,6 +5,8 @@ Object.assign(engineeringSources,{
  infoAlgo:infoAnnualSource('E. Demaine, J. Ku et J. Solomon · MIT OpenCourseWare','6.006 · Introduction to Algorithms','2020','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/','Notes sur les structures, le tri, la recherche en largeur et les preuves de correction.'),
  infoDeque:infoAnnualSource('Python Software Foundation','Bibliothèque standard · collections','Python 3','https://docs.python.org/fr/3/library/collections.html','Interface de deque et méthodes append et popleft.','français'),
  infoSql:infoAnnualSource('Python Software Foundation','Bibliothèque standard · sqlite3','Python 3','https://docs.python.org/fr/3/library/sqlite3.html','Connexions, paramètres liés et transactions.','français'),
+ infoSelect:infoAnnualSource('Projet SQLite','SELECT · Traitement de FROM et LEFT JOIN','s. d.','https://www.sqlite.org/lang_select.html','Une jointure externe gauche conserve un parent sans correspondance et remplit les colonnes de droite avec NULL.'),
+ infoAggregate:infoAnnualSource('Projet SQLite','Built-in Aggregate Functions · avg et count','s. d.','https://www.sqlite.org/lang_aggfunc.html','COUNT(X) ne compte pas les NULL, COUNT(*) compte les lignes du groupe et AVG(X) vaut NULL sans valeur non nulle.'),
  infoForeign:infoAnnualSource('Projet SQLite','SQLite Foreign Key Support','s. d.','https://www.sqlite.org/foreignkeys.html','Intégrité référentielle et activation par connexion.'),
  infoStruct:infoAnnualSource('Python Software Foundation','Bibliothèque standard · struct','Python 3','https://docs.python.org/fr/3/library/struct.html','Taille standard, alignement, formats et ordre d’octets.','français'),
  infoArch:infoAnnualSource('MIT OpenCourseWare','6.004 · Computation Structures','2017','https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/','Repère universitaire sur la représentation numérique et les niveaux d’abstraction.'),
@@ -159,7 +161,7 @@ assert chemin(g, "A", "A") == ["A"]`,
  sections:[
   ['Séparer identité et observation','La table capteur contient une ligne par capteur. La table mesure contient une ligne par événement accepté. Répéter un capteur dans mesure n’est pas un doublon de clé primaire : c’est la relation un-à-plusieurs. Des millimètres entiers bornés facilitent le contrôle dans cet exemple. [1, 2]'],
   ['Déclarer ce que l’on attend','La clé étrangère empêche une mesure d’indiquer un capteur absent. Ici on active PRAGMA foreign_keys=ON sur la connexion avant la transaction. NOT NULL et CHECK vérifient des contraintes différentes ; CHECK seul ne suffit pas à interdire NULL. [2]'],
-  ['Écrire une requête portable','WHERE m.capteur_id = ? sépare la valeur recherchée de la requête ; le code lie la valeur avec un tuple à un élément. AVG calcule la moyenne sur les lignes sélectionnées. Avec aucune ligne, SQL renvoie NULL pour cette moyenne : ne pas le présenter comme 0 mm. [1]'],
+  ['Écrire une requête portable','WHERE m.capteur_id = ? sépare la valeur recherchée de la requête ; le code lie la valeur avec un tuple à un élément. Pour une moyenne de mesures, AVG ignore les valeurs NULL. Si on veut garder chaque capteur, même sans mesure, partir de capteur puis LEFT JOIN mesure. Pour B sans mesure, la jointure produit une ligne où mesure.mm vaut NULL. COUNT(m.mm)=0 mesure non nulle, COUNT(*)=1 ligne après jointure, AVG(m.mm)=NULL. Un vrai relevé de 0 mm n’est pas NULL : il compte et peut donner une moyenne de 0. [1, 3, 4]'],
   ['Vérifier et conserver les rejets','Une contrainte n’explique pas la qualité de la source. Conserver le fichier brut et le motif avant de décider de réessayer un import. Pour une série atomique, valider l’ensemble ou faire un rollback à l’erreur ; ne pas présenter une série partiellement écrite comme complète. [1, 2]']
  ],
  code:`import sqlite3
@@ -172,22 +174,28 @@ with sqlite3.connect(":memory:") as db:
         capteur_id TEXT NOT NULL REFERENCES capteur(id),
         mm INTEGER NOT NULL CHECK(typeof(mm) = 'integer' AND mm BETWEEN 0 AND 4000)
     )""")
-    db.execute("INSERT INTO capteur VALUES (?)", ("A",))
+    db.executemany("INSERT INTO capteur VALUES (?)", [("A",), ("B",)])
     db.executemany("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", [("A", 0), ("A", 400)])
     assert db.execute("SELECT COUNT(*), AVG(mm) FROM mesure WHERE capteur_id = ?", ("A",)).fetchone() == (2, 200.0)
     assert db.execute("SELECT COUNT(*), AVG(mm) FROM mesure WHERE capteur_id = ?", ("B",)).fetchone() == (0, None)
+    lignes = db.execute("""
+        SELECT c.id, COUNT(m.mm), AVG(m.mm), COUNT(*)
+        FROM capteur AS c LEFT JOIN mesure AS m ON c.id = m.capteur_id
+        GROUP BY c.id ORDER BY c.id
+    """).fetchall()
+    assert lignes == [("A", 2, 200.0, 2), ("B", 0, None, 1)]
     try:
-        db.execute("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", ("B", 50))
+        db.execute("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", ("X", 50))
     except sqlite3.IntegrityError:
         pass
     else:
         raise AssertionError("capteur absent accepté")`,
- exercise:['Les capteurs A et B doivent tous deux figurer dans le résultat. Les seules mesures sont 100 et 300 mm pour A. Donne pour chaque capteur le nombre de mesures non nulles (COUNT sur la colonne des mesures, pas COUNT(*)) et leur moyenne (AVG). Si aucune mesure n’existe, ne remplace pas l’absence par zéro.','A possède deux lignes : moyenne (100+300)/2 = 200 mm. B donne zéro ligne et NULL comme moyenne. L’absence de simulation ou de mesure n’est pas une mesure de distance nulle.'],
+ exercise:['Les capteurs A et B doivent tous deux figurer dans le résultat. Les seules mesures sont 100 et 300 mm pour A. Donne pour chaque capteur le nombre de mesures non nulles (COUNT sur la colonne des mesures, pas COUNT(*)) et leur moyenne (AVG). Si aucune mesure n’existe, ne remplace pas l’absence par zéro.','Après la jointure, les lignes de mesure sont (A,100), (A,300) et (B,NULL). Puis le regroupement donne une ligne par capteur : A a deux mesures non nulles, moyenne (100+300)/2 = 200 mm ; B a zéro mesure non nulle, moyenne NULL. COUNT(*) aurait compté la ligne laissée à B par la jointure ; il n’aurait pas compté ses mesures.'],
  quiz:['Que vérifie surtout la clé étrangère ?',['Qu’une mesure n’est jamais répétée','Que le capteur référencé existe','Que toute mesure vaut au moins 1'],1,'La contrainte lie la mesure à un parent existant ; ce n’est ni une contrainte d’unicité ni une borne numérique.'],
  td:['Comment tester que la contrainte de référence est réellement active ?','Créer une base de test neuve, activer les clés sur cette connexion et tenter d’insérer une ligne pour un capteur absent. Attendre IntegrityError, puis vérifier un cas valide. Tester un schéma qui déclare une clé mais ne l’applique pas ne suffit pas.'],
  seminar:['Garder le journal brut ou seulement la base validée ?', 'Conserver les deux si la traçabilité l’exige : le brut garde le contexte et les rejets, la base sert les analyses. Documenter minimisation, durée de conservation et source. Un projet de démonstration utilise ici des données synthétiques.'],
  terms:[['Clé étrangère','Référence dont la valeur désigne une ligne d’une autre table.'],['Transaction','Ensemble de changements validés ou annulés comme une unité.']],
- source:['infoSql','infoForeign'],doc:'Vérifie la syntaxe des paramètres dans sqlite3 [1] et l’activation des clés étrangères [2].'
+ source:['infoSql','infoForeign','infoSelect','infoAggregate'],doc:'Vérifie les paramètres dans sqlite3 [1] et l’activation par connexion des clés étrangères [2]. Pour expliquer le cas B, la section FROM de [3] décrit la ligne conservée par LEFT JOIN ; les entrées avg et count de [4] décrivent son traitement. L’exemple et sa correction suffisent hors connexion.'
 },{
  id:'projet-reproductible',title:'Rendre un traitement reproductible',prerequisites:'CSV, SQL, modules et tests de contrat.',
  goal:'Livrer un traitement dont on peut retracer les entrées, la version, les rejets et la sortie.',
@@ -249,7 +257,7 @@ assert u16_be(bytes([255, 255])) == 65535`,
   ['Adresse et objet','Un pointeur permet de désigner un objet. Un paramètre const uint16_t * ne permet pas de modifier les éléments à travers ce pointeur ; il ne rend pas l’objet immuable par ailleurs. Un tableau passé à une fonction ne transmet pas automatiquement sa longueur. [1]'],
   ['Vérifier la borne avant de lire','Pour n éléments, les indices valides vont de 0 à n−1. Le pointeur juste après la fin peut servir de borne, jamais de case à lire. Une longueur et une adresse ne prouvent pas que la zone existe : l’appelant doit garantir au moins n éléments accessibles. [1]'],
   ['Ne pas rendre une adresse locale périmée','Un tableau automatique déclaré dans une fonction cesse d’exister quand on quitte ce bloc. Retourner son adresse serait incorrect. Passer un tampon de sortie appartenant à l’appelant est une solution ; retourner un résultat de taille fixe par valeur en est une autre. [1, 2]'],
-  ['Faire de l’échec un résultat distinct','Un maximum de zéro est une lecture valide. Pour un tableau vide, la fonction renvoie false et ne touche pas à la sortie. Le code teste lieu de stockage, pointeur non nul et présence d’au moins un élément avant le premier accès.']
+  ['Faire de l’échec un résultat distinct','Un maximum de zéro est une lecture valide. Pour un tableau vide, la fonction renvoie false et ne touche pas à la sortie. Le garde-fou teste seulement que les deux pointeurs sont non nuls et que n est supérieur à zéro. Il ne prouve ni la durée de vie ni la taille d’une zone. L’appelant garantit n éléments lisibles et une sortie encore accessible en écriture ; la fonction ne peut pas découvrir cette capacité à partir du pointeur.']
  ],
  language:'c',
  code:`#include <assert.h>
@@ -338,7 +346,7 @@ int main(void) {
     assert(!est_du(0, 0, 0));
     return 0;
 }`,
- exercise:['Le dernier tic traité est 100 ms et la période est de 20 ms. La boucle ne s’exécute qu’à 118 puis à 125 ms et déclare l’échéance si le temps écoulé atteint la période. À quelle observation la déclare-t-elle et de combien de millisecondes est-elle en retard ?','À 118, 18<20, donc non. À 125, 25≥20, donc oui : la détection est cinq unités après l’instant idéal 120. Le test n’établit pas à lui seul combien d’événements traiter.'],
+ exercise:['Le dernier tic traité est 100 ms et la période est de 20 ms. La boucle ne s’exécute qu’à 118 puis à 125 ms et déclare l’échéance si le temps écoulé atteint la période. À quelle observation la déclare-t-elle et de combien de millisecondes est-elle en retard ?','À 118, 18<20, donc non. À 125, 25≥20, donc oui : la détection est en retard de 5 ms, par rapport à l’instant idéal 120 ms. Le test n’établit pas à lui seul combien d’événements traiter.'],
  quiz:['Pourquoi comparer l’écoulement plutôt que maintenant ≥ dernier + période ?',['L’heure absolue ne varie jamais','La somme d’échéance peut s’enrouler et rendre une comparaison ordinaire trompeuse','La différence supprime les délais de traitement'],1,'La différence modulo retrouve le temps écoulé sous l’hypothèse de moins d’un tour. Elle ne corrige pas la gigue.'],
  td:['Montre pourquoi un tour entier entre deux observations est indétectable ici.','Si les deux lectures valent 42, la différence vaut 0. L’écoulement réel peut être zéro, un tour ou davantage. Imposer une fréquence d’observation ou conserver une horloge plus large.'],
  seminar:['Choisis une politique pour un journal synthétique mesuré avec retard, sans inventer des mesures.','Déclarer les créneaux manqués et prendre au plus une mesure à maintenant, ou conserver la phase en avançant l’échéance sans fabriquer rétroactivement de mesures. Séparer timestamp attendu et instant observé.'],
@@ -416,12 +424,27 @@ assert rejouer([("lecture", 400), ("ouvrir", None), ("lecture", 0),
 }
 ];
 
+/* Rappels du parcours historique : mêmes champs, une question différente du TD. */
+const infoAnnualRecall={
+ 'recherche-dichotomique':['Deux listes sont déjà triées : [2, 5, 5] et []. Pourquoi leur point d’insertion à gauche de 5 est-il utilisable comme position mais pas toujours comme indice de lecture ?','Il vaut 1 dans la première liste et 0 dans la seconde. Dans cette dernière, 0 est la longueur et aucune case ne peut être lue. Contrôler indice < longueur avant de tester une égalité.'],
+ 'tris-invariants':['Un programme rend les couples (2,A), (1,B), (2,C) sous la forme (1,B), (2,A), (2,A). Il est trié par le nombre. Quelle propriété est déjà violée, indépendamment de la stabilité ?','La sortie doit être une permutation de l’entrée. Ici C a été perdu et A dupliqué. Vérifier la conservation de chaque enregistrement avant de conclure sur leur ordre relatif.'],
+ 'piles-files':['Au départ la file est vide. En fin d’essai, 7 demandes sont arrivées, 4 ont été servies et 2 sont encore en file. Selon un contrat sans perte silencieuse, combien ont été rejetées ?','Une : 7 − 4 − 2 = 1. Un retrait tenté dans une file vide ne correspond pas à une demande servie.'],
+ 'graphes-bfs':['Un graphe orienté non pondéré a les arcs H→J, H→K, J→L et K→L ; M est isolé. Si tu visites K avant J, qu’est-ce qui peut changer pour L et M ?','Le parent choisi pour L peut être K plutôt que J, mais la distance minimale reste deux arcs. M demeure inaccessible ; ce n’est pas une distance de zéro, qui correspondrait au départ H.'],
+ 'sql-integrite':['Le capteur P a exactement un relevé de 0 mm ; Q n’en a aucun. Une jointure gauche garde les deux capteurs. Quelles paires (nombre de relevés non NULL, moyenne) les distinguent ?','P donne (1, 0 mm) et Q donne (0, NULL). La ligne ajoutée par la jointure pour Q n’est pas un relevé et le zéro de P est une valeur numérique.'],
+ 'projet-reproductible':['Deux résumés ont le même total à partir de fichiers aux versions différentes. Que conserver pour reconstruire une sortie précise plutôt que seulement retrouver le total ?','Garder la référence exacte du fichier ou son empreinte, les règles et la version du programme, la configuration, les exclusions et la sortie associée. Un total égal ne prouve pas l’identité des entrées ou du traitement.'],
+ 'octets-formats':['Deux octets 0x02 et 0x00 forment un entier non signé de 16 bits. Effectue la lecture avec l’octet de poids fort d’abord, puis avec l’octet de poids faible d’abord.','Poids fort d’abord : 2×256+0=512. Poids faible d’abord : 2+0×256=2. Les données seules ne donnent pas la convention ; le format la fixe.'],
+ 'c-memoire':['Une valeur de sortie existait avant un appel qui renvoie false et promet de ne pas la modifier. Pourquoi ne pas réutiliser cette valeur comme résultat du nouvel appel ?','Elle appartient à l’ancien état. Tester le statut avant de lire la sortie comme résultat du nouvel appel ; zéro peut être un résultat valide mais ne remplace pas un statut.'],
+ 'automates-evenements':['Dans une porte virtuelle, la commande fermer est sans effet quand la porte est déjà fermée. Ce cas doit-il disparaître de la table des transitions ?','Non. On peut déclarer une transition de l’état fermé vers lui-même, sans effet, pour que le comportement attendu soit explicite et testable.'],
+ 'temps-sans-blocage':['Pour un compteur fictif qui revient à zéro après 15, le dernier tic traité est 14 et le nouveau tic est 1. Combien d’unités ont passé si un tour entier est exclu ?','Trois : 14→15→0→1, soit (1−14) modulo 16. Sans l’hypothèse sur le nombre de tours, le compteur seul ne donne pas une durée unique.'],
+ 'trames-telemetrie':['Dans un registre de classe, deux messages ont la longueur requise et la même distance. Le premier porte la version attendue ; le second porte une version inconnue. Pourquoi faut-il distinguer leurs verdicts avant d’interpréter les mesures ?','La version indique comment lire les octets. On ne peut pas attribuer une distance au second message selon le format connu sans vérifier sa version. Le rejeter pour version préserve la différence avec une mesure réelle dont la distance est hors plage.'],
+ 'integration-relecture':['Sur un journal fictif, deux sorties contiennent les mêmes trois mesures mais une seule mentionne un relevé rejeté. Quel invariant vérifier dans chaque sortie si la source comptait quatre lectures ?','Chaque lecture doit être comptée comme acceptée, rejetée ou ignorée selon le contrat. Trois acceptées + une rejetée donnent quatre ; l’autre sortie a besoin d’expliquer la quatrième lecture.']
+};
 const infoAnnualLessons=infoAnnualDefinitions.map(def=>{
  const {id,title,goal,prerequisites,sections,doc,exercise,quiz,td,seminar,terms,source,code,lab}=def;
  const lesson=engineeringLesson(id,title,{
   goal,prerequisite:prerequisites,sections,dossier:doc,activity:exercise[0],correction:exercise[1],quiz,
   seminar:seminar[0],seminarAnswer:seminar[1],glossary:terms,sources:source,code,lab,
-  practice:[['TD · Vérifier et transférer',td[0],td[1]]],recall:td
+  practice:[['TD · Vérifier et transférer',td[0],td[1]]],recall:infoAnnualRecall[id]
  });
  lesson.assessmentGuide.exercise=[0,1,2,3];
  lesson.assessmentGuide.rubric=['Contrat et hypothèses · 6 points','Raisonnement et vérification · 8 points','Interprétation et limites · 6 points'];

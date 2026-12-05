@@ -8,7 +8,8 @@ registerA1Inquiry({philosophie:{
  'Dans une association, les anciens proposent que seuls les membres présents depuis dix ans élisent le bureau, car ils ont donné le plus de temps. Comment trancher ?',
  'Le dévouement passé est descriptif ; lui associer une voix exclusive exige un principe distinct sur le mérite politique. Une objection défend l’égalité des membres affectés. Comparer les règles par leurs raisons et leurs effets sur les nouveaux, pas par l’ancienneté seule.',
  'Une règle est très répandue. Qu’est-ce que cette observation suffit à établir et qu’est-ce qui lui manque ?',
- 'Elle établit une fréquence dans le groupe observé, non que la règle mérite d’être suivie. Un principe normatif et des raisons de l’appliquer au cas sont nécessaires.'
+ 'Elle établit une fréquence dans le groupe observé, non que la règle mérite d’être suivie. Un principe normatif et des raisons de l’appliquer au cas sont nécessaires.',
+ 'Conseil municipal fictif : huit habitants sur dix fréquentent la bibliothèque centrale. Les deux autres n’y vont pas et vivent près d’une annexe mal desservie. Deux mesures de même coût sont proposées : étendre les horaires du site central ou améliorer la desserte de l’annexe. Aucun effet futur de ces mesures n’a été mesuré.'
 ],
 'socrate':[
  'Une personne qui défend deux idées incompatibles apprend-elle aussitôt laquelle est fausse ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({philosophie:{
  'Un jury affirme qu’il ne faut jamais favoriser un proche, mais promet de défendre chaque proche en toute circonstance. Fais avancer la discussion.',
  'Commencer par demander si « défendre » signifie assurer une audition loyale ou obtenir une préférence injustifiée. Dans le premier sens les engagements peuvent être compatibles ; dans le second, rechercher un cas de conflit, puis réviser une règle avec le répondant. Une contradiction apparente peut tenir à l’équivoque.',
  'Que faire de deux engagements qui s’opposent dans un cas précisément décrit ?',
- 'Établir leur incompatibilité avec le cas, puis examiner leurs prémisses et les reformulations possibles. La réfutation conjointe ne désigne pas le fautif par elle-même.'
+ 'Établir leur incompatibilité avec le cas, puis examiner leurs prémisses et les reformulations possibles. La réfutation conjointe ne désigne pas le fautif par elle-même.',
+ 'Dialogue fictif : une personne soutient à la fois « il faut toujours rendre ce qu’on a emprunté » et « il faut toujours éviter un tort prévisible ». Dans le cas proposé, rendre l’outil immédiatement créerait un risque prévisible, alors que remettre la restitution à plus tard l’éviterait. On compare les deux engagements pris au sens strict.'
 ],
 'confucius':[
  'Une règle retenue par cœur prouve-t-elle qu’on sait s’en servir ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({philosophie:{
  'Un bénévole applique la même consigne d’accueil à un habitué et à une personne qui ne comprend pas l’affiche. Comment juger son apprentissage ?',
  'L’application littérale montre qu’une consigne a été retenue. Un apprentissage plus complet apparaît si le bénévole peut dire pourquoi la consigne existe, reconnaître une difficulté nouvelle et ajuster son explication sans réécrire arbitrairement la règle.',
  'Pourquoi une seule réponse correcte ne suffit-elle pas à distinguer étude et réflexion ?',
- 'Elle peut provenir de la mémoire, du hasard ou d’un raisonnement. Une variation du cas et une explication propre donnent un indice supplémentaire.'
+ 'Elle peut provenir de la mémoire, du hasard ou d’un raisonnement. Une variation du cas et une explication propre donnent un indice supplémentaire.',
+ 'Deux élèves ont appris la même règle de discussion : ne pas interrompre la personne qui parle. Pendant un échange, une participante signale une difficulté urgente. Un élève applique la règle sans exception ; l’autre distingue ce signal d’une simple prise de parole. On te demande d’évaluer les raisons données, pas de deviner une intention.'
 ],
 'conditions':[
  'Une lampe s’allume dans certaines configurations, pas dans d’autres. Comment comprendre le rôle de la pile et du contact ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({philosophie:{
  'Une activité est annulée chaque fois qu’une personne manque, mais a aussi été annulée une fois où toute l’équipe était présente. Que sait-on de son organisation ?',
  'L’absence peut être une condition d’échec dans la règle observée, sans expliquer toutes les annulations. La présence de tous n’est pas suffisante, puisque le contre-exemple est donné. Chercher quel autre facteur intervient ne nécessite pas d’imaginer une cause unique.',
  'Comment départager une condition requise et une condition qui garantit un résultat ?',
- 'Tester les deux implications séparément : réussite sans le facteur possible ou non ; résultat toujours obtenu avec le facteur ou non. Un facteur peut être requis sans garantir le résultat.'
+ 'Tester les deux implications séparément : réussite sans le facteur possible ou non ; résultat toujours obtenu avec le facteur ou non. Un facteur peut être requis sans garantir le résultat.',
+ 'Modèle fictif : la même ampoule en état est reliée par des fils intacts à une pile chargée et à un interrupteur. A : pile présente et contact fermé ; B : pile retirée et contact fermé ; C : pile présente et contact ouvert. Le courant demande une alimentation et un chemin fermé ; il n’y a pas d’autre alimentation.'
 ],
 'aristote-raisonnement':[
  'L’inférence reste-t-elle correcte si l’exemple raconte des choses impossibles ?',
@@ -48,7 +52,8 @@ registerA1Inquiry({philosophie:{
  'Un conservateur constate que tout manuscrit restauré porte une étiquette ; il en voit une sur un document et l’annonce restauré. Quelle vérification demander ?',
  'L’étiquette est nécessaire pour un restauré dans les prémisses données, pas suffisante : un document à inventorier peut en porter. Demander si le registre ou le type d’étiquette identifie réellement les restaurations, au lieu de répéter la règle en sens inverse.',
  'Une conclusion exacte répare-t-elle une forme invalide ?',
- 'Non. La validité dépend de l’impossibilité de prémisses vraies avec conclusion fausse ; qu’un exemplaire aboutisse heureusement au vrai ne donne pas cette garantie.'
+ 'Non. La validité dépend de l’impossibilité de prémisses vraies avec conclusion fausse ; qu’un exemplaire aboutisse heureusement au vrai ne donne pas cette garantie.',
+ 'Cas A : tout triangle est un cercle ; cette figure est un triangle ; donc elle est un cercle. Cas B : tous les carrés sont des quadrilatères ; cette figure est un quadrilatère ; donc c’est un carré. Juge la forme séparément de la vérité des phrases. Pour la mettre à l’épreuve, cherche une situation où les prémisses sont vraies et la conclusion fausse.'
 ],
 'doute-argumentation':[
  'Un désaccord sincère devrait-il toujours nous faire abandonner notre jugement ?',
@@ -58,7 +63,8 @@ registerA1Inquiry({philosophie:{
  'Deux panneaux d’orientation se contredisent dans un bâtiment ; l’un est flambant neuf mais l’autre est signé et daté de ce matin. Que ferais-tu ?',
  'Distinguer fraîcheur supposée et date établie, vérifier quelle zone et quelle direction chaque panneau vise, puis choisir provisoirement le renseignement le mieux confirmé. Décrire ce qui renverserait le verdict : erreur d’affichage ou modification plus récente, par exemple.',
  'Comment préciser la différence entre suspendre un jugement et adopter son contraire ?',
- 'Suspendre signifie que les preuves ne suffisent pas encore à choisir. Affirmer le contraire exige des raisons distinctes ; l’insuffisance n’établit pas à elle seule une négation.'
+ 'Suspendre signifie que les preuves ne suffisent pas encore à choisir. Affirmer le contraire exige des raisons distinctes ; l’insuffisance n’établit pas à elle seule une négation.',
+ 'Horaires fictifs : le programme imprimé annonce 18 h ; une page officielle datée d’aujourd’hui annonce 19 h. Deux amis te disent 19 h, mais ils ont tous deux lu cette même page et n’ont pas contacté l’organisateur. Il faut encore vérifier que les deux horaires concernent exactement la même séance.'
 ],
 'platon-connaissance':[
  'Deux personnes qui annoncent la même vérité ont-elles forcément le même savoir ?',
@@ -68,7 +74,8 @@ registerA1Inquiry({philosophie:{
  'Deux jurys désignent correctement la voix d’une chanteuse : l’un vérifie la partition et le programme signé, l’autre se fie au numéro d’un fichier assigné au hasard. Accorde-leur ou refuse-leur le même statut.',
  'La réussite est symétrique, la justification ne l’est pas : changer le fichier pourrait conserver le numéro sans conserver la voix. Le premier jury apporte des indices qui peuvent suivre l’identité, à condition de vérifier programme, voix et concordance réelle. Le cas teste une attribution de savoir, pas la fiabilité absolue d’une signature.',
  'Pourquoi une croyance vraie peut-elle néanmoins être fragile dans une situation voisine ?',
- 'Si la méthode continuerait de produire la même croyance quand les faits changent, l’accord observé peut tenir à la chance.'
+ 'Si la méthode continuerait de produire la même croyance quand les faits changent, l’accord observé peut tenir à la chance.',
+ 'Deux personnes annoncent l’heure d’ouverture d’un bureau aujourd’hui. La première a consulté le calendrier officiel du jour ; la seconde s’appuie sur une ancienne affiche qui ne concerne pas ce jour-là. Leurs deux réponses correspondent à l’heure réelle. Compare les preuves dont elles disposent, puis imagine que l’horaire ait changé hier soir.'
 ],
 'nyaya-pramana':[
  'Reconnaître un instrument inconnu en entendant son nom et en voyant sa silhouette, est-ce faire une seule chose ?',
@@ -78,7 +85,8 @@ registerA1Inquiry({philosophie:{
  'Des visiteuses affirment qu’un atelier fonctionne : une voit de la lumière, une lit un registre et une autre répète le registre. Choisis l’indice décisif ou reporte la décision.',
  'La lumière peut fonctionner sans activité ; l’inférence a besoin d’un lien général pertinent. Le registre date et situe l’activité s’il est à jour ; la répétition ne le corrobore pas de manière indépendante. Demander une observation directe ciblée si l’enjeu exige davantage.',
  'Pourquoi vérifier le lien entre un signe et ce qu’il est censé indiquer, même si le signe est bien observé ?',
- 'Le signe peut aussi apparaître quand la conclusion est fausse. Le reconnaître et établir la règle qui le rend pertinent sont deux opérations.'
+ 'Le signe peut aussi apparaître quand la conclusion est fausse. Le reconnaître et établir la règle qui le rend pertinent sont deux opérations.',
+ 'Cas fictif : un guide t’indique le nom d’un instrument, décrit deux traits distinctifs et dit tenir ces informations d’un catalogue. Tu observes ensuite un instrument qui présente ces traits. Une autre personne, qui ne voit pas l’objet, te donne le même nom en lisant ce même catalogue. Distingue ce qui est vu, ce qui est transmis et ce qui est reconnu par ressemblance.'
 ],
 'zhuangzi-perspective':[
  'La certitude que l’on éprouve dans une situation suffit-elle à identifier cette situation ?',
@@ -88,7 +96,8 @@ registerA1Inquiry({philosophie:{
  'Dans une exposition immersive, deux personnes affirment avoir parcouru un lieu réel parce que leurs impressions concordent. Que peux-tu retenir sans rendre ton verdict certain à tort ?',
  'Le récit commun établit au mieux un accord sur l’apparence. Observer les conditions de production, la sortie du dispositif et des traces indépendantes permet de comparer des perspectives. Une contradiction entre indices oblige à hiérarchiser les vérifications, non à décréter toutes les perspectives équivalentes.',
  'Une hypothèse ne peut être distinguée de sa rivale par un premier indice. Qu’en conclure exactement ?',
- 'Cet indice est insuffisant pour les départager ; il ne rend ni l’une ni l’autre vraie par élimination.'
+ 'Cet indice est insuffisant pour les départager ; il ne rend ni l’une ni l’autre vraie par élimination.',
+ 'Repères du texte : à la fin du Qi wu lun, Zhuang Zhou raconte le rêve où il se vit en papillon, puis son réveil. Le récit met en question laquelle des figures rêve l’autre ; il maintient aussi une distinction entre Zhou et le papillon et parle de transformation. Demande-toi quelle partie du texte soutient chacune des deux lectures.'
 ],
 'descartes':[
  'Si tout ce que je crois percevoir m’induit en erreur, puis-je encore affirmer quelque chose ?',
@@ -98,17 +107,19 @@ registerA1Inquiry({philosophie:{
  'Une astronome en simulation croit observer le passage d’un satellite ; plus tard elle découvre que l’image était synthétique. Que peut-elle conserver de son jugement initial ?',
  'L’observation ne prouve plus qu’un satellite est passé. Elle peut en revanche établir qu’il y a eu une apparence ou une pensée d’observer, non que l’apparence était fidèle. La conclusion ne dispense pas de vérifier les journaux instrumentaux si une affirmation astronomique demeure.',
  'Qu’est-ce qui diffère entre nier que P soit certain et nier que P soit vrai ?',
- 'La première proposition porte sur le statut de la justification. La seconde porte sur le monde et requiert une raison supplémentaire.'
+ 'La première proposition porte sur le statut de la justification. La seconde porte sur le monde et requiert une raison supplémentaire.',
+ 'Expérience de pensée : tu as l’impression d’écrire devant un écran. Autorise l’hypothèse que l’écran, la table et tes souvenirs immédiats soient trompeurs. Dans le même instant, tu te demandes si tout cela est réel. Compare ce que cette hypothèse rend incertain et le fait même que tu sois en train de douter.'
 ],
 'hume-induction':[
  'Un phénomène s’est répété chaque jour ; qu’est-ce qui autorise à prévoir qu’il se répétera demain ?',
  'Donne ta prévision et la condition sur laquelle elle repose, puis tente de justifier cette condition.',
  'Une lampe s’est allumée après le même geste toute la semaine. Demain le bâtiment ferme et l’alimentation peut être coupée. Examine l’argument « Cette prévision a marché souvent, donc elle marchera encore ». Précise si cette dernière raison utilise déjà ce qu’elle cherche à prouver.',
  'Les cas observés autorisent un constat ; la prévision ajoute une stabilité du mécanisme et des conditions. Appuyer cette stabilité par le succès ancien des prévisions réemploie le passage du passé au futur. L’Enquête, section IV, n’interdit pas toute pratique : elle distingue l’attente utile d’une démonstration nécessaire.',
- 'Un formulaire a toujours correctement trié les inscriptions d’une ville ; l’association le déploie dans une ville où les adresses suivent une autre convention. Comment éprouver la prévision ?',
- 'Identifier ce qui a changé et prévoir un test sur de nouvelles adresses documentées. Le nombre de succès passés sous une seule convention ne garantit pas la généralisation à une autre. Conserver une conclusion bornée si le contrôle confirme seulement certains formats.',
- 'Pourquoi répéter une observation ne transforme-t-il pas une prévision en démonstration ?',
- 'Même si les prémisses décrivent correctement tous les cas observés, un prochain cas différent reste concevable. La généralisation requiert une hypothèse non contenue dans le constat.'
+ 'Une classe lit dix lettres du même artisan dans un fonds fictif : elles portent toutes la même signature. L’archiviste déclare qu’une onzième lettre non consultée porte sûrement cette signature et assure que sa méthode est fiable parce qu’elle lui a réussi lors de précédents classements. Sépare ce qui est connu, ce qui ne l’est pas et ce qui rend ou non sa justification convaincante. Propose un contrôle.',
+ 'Le relevé des dix signatures ne décrit pas la onzième. La prévision suppose notamment que le fonds n’a pas mélangé les correspondants et que la pratique de signature est stable. Pour fonder cette stabilité par les anciens succès de la méthode, on prévoit déjà sa fiabilité future à partir du passé : le problème philosophique reste. Consulter la lettre, vérifier la provenance et tester d’autres pièces permet de réduire l’incertitude locale ; ne confonds pas ce progrès pratique avec une démonstration générale.',
+ 'Une personne répond à Hume : « Les prévisions basées sur le passé ont réussi jusqu’ici, donc c’est prouvé qu’elles réussiront demain. » Quelle étape emprunte-t-elle à la règle qu’elle cherche à prouver ?',
+ 'Le passage de « jusqu’ici » à « demain » présuppose déjà que la réussite passée est un guide pour la réussite future. Le constat peut être exact et la prévision raisonnable, mais ce raisonnement ne démontre pas la règle sans s’en servir.',
+ 'Dans un bâtiment fictif, le même geste a allumé la lampe tous les jours de cette semaine. Demain le bâtiment ferme et l’alimentation peut être coupée ; on ne connaît pas son état à l’avance. Les observations passées ne portent que sur les jours déjà écoulés. Distingue la prévision sur demain de la raison que tu donnes pour lui faire confiance.'
 ],
 'connaissance-scientifique-limites':[
  'Quand deux modèles expliquent tous les faits déjà observés, quel type d’essai apprend quelque chose de plus ?',
@@ -118,7 +129,8 @@ registerA1Inquiry({philosophie:{
  'Deux techniciens expliquent le même bruit de ventilation, l’un par la vitesse, l’autre par la température. Construis une vérification qui ne favorise pas d’avance l’un des deux.',
  'Fixer la température et changer la vitesse, puis faire l’inverse si les paramètres sont séparables. Consigner ce que chaque modèle prédit et les limites de mesure. Si les deux conditions varient toujours ensemble, le contraste manque ; un résultat peut aussi signaler deux mécanismes.',
  'Quel risque court-on si on modifie les règles d’exclusion d’une mesure après l’avoir vue ?',
- 'On peut rendre artificiellement le modèle invulnérable à toute contradiction. Motiver l’exclusion indépendamment, et comparer résultats avec et sans cette décision.'
+ 'On peut rendre artificiellement le modèle invulnérable à toute contradiction. Motiver l’exclusion indépendamment, et comparer résultats avec et sans cette décision.',
+ 'Essai fictif dans une file d’attente. On mesure en minutes le délai de l’arrivée au début de la prise en charge, puis on calcule la moyenne des dix premières personnes. En arrivée régulière, A et B prédisent tous deux 5 min. Si dix personnes arrivent ensemble dans une file vide, avec le même personnel, A prédit 2 min et B 8 min. Aucun nouvel essai n’a encore été réalisé.'
 ],
 'aristote':[
  'Une action utile, accomplie par hasard, permet-elle de dire que l’on agit bien dans sa vie ?',
@@ -128,7 +140,8 @@ registerA1Inquiry({philosophie:{
  'Deux personnes réussissent un débat : l’une sait interpeller et écouter au bon moment ; l’autre a trouvé la formule qui gagne toujours face à ce public. Quelle compétence leur attribuer ?',
  'Comparer ce qu’elles feraient devant un public différent ou une objection sérieuse. Le slogan gagne un résultat sans démontrer le discernement. Le premier comportement peut manifester un jugement exercé, mais un exemple ne certifie pas la disposition sur toute une vie.',
  'Comment distinguer une vertu de la réussite d’un geste unique ?',
- 'Examiner la pratique dans le temps, les raisons du choix et l’ajustement à des situations différentes, pas seulement l’issue favorable.'
+ 'Examiner la pratique dans le temps, les raisons du choix et l’ajustement à des situations différentes, pas seulement l’issue favorable.',
+ 'Cas fictif : deux délégués prennent la parole et défendent la même personne mise en cause. Le premier a vérifié les preuves et changerait d’avis si elles changeaient. Le second recherche les applaudissements et ferait le même discours si les preuves étaient inversées. Le résultat est utile à la personne dans les deux cas ; on ne connaît pas les autres actions des délégués.'
 ],
 'epicure-plaisir':[
  'Suivre chaque envie agréable conduit-il nécessairement à la vie la plus agréable ?',
@@ -138,7 +151,8 @@ registerA1Inquiry({philosophie:{
  'Une étudiante hésite entre un loisir tranquille, un stage exigeant mais désiré et l’inscription à un concours qu’elle ne veut que pour dépasser ses collègues. Comment comparer ?',
  'Ne pas faire du soulagement immédiat le critère unique : le stage peut soutenir un projet sans installer un nouveau trouble. Examiner si le concours a une fin concrète ou relance indéfiniment la rivalité ; comparer les coûts et bénéfices effectifs plutôt que moraliser le choix.',
  'Quand une peine à court terme peut-elle être choisie dans une conception qui donne de la valeur au plaisir ?',
- 'Si elle permet raisonnablement un plaisir durable ou évite un trouble plus grand. L’anticipation doit être justifiée par sa portée et ses coûts.'
+ 'Si elle permet raisonnablement un plaisir durable ou évite un trouble plus grand. L’anticipation doit être justifiée par sa portée et ses coûts.',
+ 'Après une longue marche fictive, trois choix sont possibles : boire l’eau disponible, partager une boisson raffinée sans dépasser son budget, ou acheter à crédit celle qui impressionnerait le groupe. L’eau suffit à apaiser la soif. L’achat à crédit laisserait une dette après le moment agréable. Compare besoin, plaisir et conséquences annoncées.'
 ],
 'epictete-maitrise':[
  'Un concours raté prouve-t-il que les choix du candidat étaient mauvais ?',
@@ -148,7 +162,8 @@ registerA1Inquiry({philosophie:{
  'Une erreur se répand sur le travail d’une équipe et le public peut ne jamais la corriger. Que peut-elle raisonnablement prendre pour objectif ?',
  'Vérifier et expliquer le fait avec une preuve, puis choisir un canal et un moment raisonnables. L’évolution de l’opinion reste une conséquence espérée, pas un résultat maîtrisable par l’équipe ; l’action de répondre peut être examinée indépendamment.',
  'Pourquoi une impression désagréable n’oblige-t-elle pas à adopter le jugement qui l’accompagne ?',
- 'Une impression peut apparaître sans choix. Accorder l’assentiment au récit que l’on en tire demande des raisons, qu’on peut réexaminer.'
+ 'Une impression peut apparaître sans choix. Accorder l’assentiment au récit que l’on en tire demande des raisons, qu’on peut réexaminer.',
+ 'Deux refus fictifs. Dans le premier, la candidate a fourni le dossier demandé à temps ; le projet est refusé parce que le budget a disparu. Dans le second, la sélection continue mais le dossier est écarté faute d’une pièce que la candidate pouvait envoyer. Aucun des deux résultats n’est décidé par la candidate seule.'
 ],
 'laozi-non-agir':[
  'Une organisation agit-elle parfois mieux quand elle renonce à tout régler elle-même ?',
@@ -158,7 +173,8 @@ registerA1Inquiry({philosophie:{
  'Un chef d’atelier veut répartir lui-même chaque tâche pour éviter les retards, tandis que les novices craignent d’être oubliés. Propose un moyen d’agir et sa limite.',
  'Essayer un cadre léger : objectifs visibles, accès à un soutien et point commun de coordination. Vérifier si le retard baisse et si les novices participent ; une domination persistante appelle une intervention plus forte. Ne pas confondre aide indirecte et abandon des personnes.',
  'Quel risque y a-t-il à définir le non-agir comme ne jamais intervenir ?',
- 'On perd la distinction entre intervention attentive et action forcée. S’abstenir peut aussi laisser une nuisance prospérer ; le contexte compte.'
+ 'On perd la distinction entre intervention attentive et action forcée. S’abstenir peut aussi laisser une nuisance prospérer ; le contexte compte.',
+ 'Dans une boîte à livres fictive, chaque déplacement de livre doit être approuvé ; les échanges se bloquent. Un collectif propose un rayonnage clairement organisé et un moyen de signaler les abus, sans autorisation pour chaque mouvement. Il ignore encore si cela facilitera l’accès de tous ou seulement celui des personnes les plus présentes.'
 ],
 'bouddhisme-attachement':[
  'Pourquoi le même changement peut-il provoquer un trouble qui ne coïncide pas avec la perte elle-même ?',
@@ -168,7 +184,8 @@ registerA1Inquiry({philosophie:{
  'Une troupe voit changer la salle où elle répétait. Comment distinguer une action utile pour préserver sa mémoire et une demande impossible à satisfaire ?',
  'Documenter les répétitions ou entretenir les liens poursuit une intention concrète. Exiger que la situation passée demeure sans aucun changement ajoute une condition qui n’est pas sous le contrôle de la troupe. La distinction n’interdit ni de contester une décision ni d’éprouver une perte.',
  'Pourquoi ne faut-il pas assimiler le renoncement à la soif et l’absence de tout projet ?',
- 'Une voie peut orienter un effort. Elle vise une modalité d’appropriation ou de fixation, et non toute intention ni toute relation.'
+ 'Une voie peut orienter un effort. Elle vise une modalité d’appropriation ou de fixation, et non toute intention ni toute relation.',
+ 'Une personne perd un carnet auquel elle tient. Elle regrette cet objet et les traces qu’il contenait. Elle se dit aussi qu’aucun souvenir ne devrait jamais changer ni se perdre. Distingue la perte réelle et ce que cette exigence supplémentaire suppose, sans nier que perdre le carnet puisse faire de la peine.'
 ],
 'sens-existence':[
  'Ce qui compte profondément pour moi a-t-il besoin de compter autrement que pour moi ?',
@@ -178,7 +195,8 @@ registerA1Inquiry({philosophie:{
  'Une traductrice préfère restaurer des lettres que presque personne ne lira. Un critique juge son projet sans intérêt au vu de l’audience. Analyse le désaccord.',
  'Une faible audience ne réfute ni l’engagement de la traductrice ni une valeur patrimoniale. Demander quels critères le critique privilégie : plaisir individuel, préservation, utilité immédiate ou reconnaissance. Même une hypothèse objective demande une raison de retenir l’audience comme indicateur unique.',
  'Donne une différence entre un plaisir ponctuel et une activité signifiante.',
- 'Le premier est un état ou un moment agréable ; une activité signifiante peut organiser des engagements, relations ou valeurs sur la durée et rester parfois pénible.'
+ 'Le premier est un état ou un moment agréable ; une activité signifiante peut organiser des engagements, relations ou valeurs sur la durée et rester parfois pénible.',
+ 'Trois cas fictifs : A compile avec passion des listes qu’elle ne relie à aucun autre but ; B rend un service apprécié qu’il n’a pas choisi et auquel il ne s’identifie pas ; C choisit un travail culturel auquel il tient et dont d’autres peuvent reconnaître la valeur. Compare intérêt personnel, valeur du projet et engagement libre.'
 ],
 'fondements-morale':[
  'Toutes les personnes d’un jury s’accordent sur une pratique. Est-ce une raison suffisante pour l’approuver ?',
@@ -188,7 +206,8 @@ registerA1Inquiry({philosophie:{
  'Chaque bénévole laisse parfois son poste sans prévenir, mais l’association affirme que la confiance rend l’annonce inutile. Propose un jugement qui puisse être discuté.',
  'Une pratique ordinaire ne suffit pas à autoriser l’absence. Examiner l’engagement pris, les dommages réellement probables et les dispositions attendues dans l’équipe ; une règle d’avis simple et d’exception d’urgence peut servir plusieurs raisons. Distinguer accepter le diagnostic et approuver la réponse.',
  'Deux théories arrivent à la même interdiction. Comment découvrir si elles se fondent vraiment sur le même critère ?',
- 'Modifier un trait, par exemple les effets attendus, en gardant l’engagement ou la règle identiques. Comparer les arguments, pas seulement le verdict.'
+ 'Modifier un trait, par exemple les effets attendus, en gardant l’engagement ou la règle identiques. Comparer les arguments, pas seulement le verdict.',
+ 'Jury fictif : les membres disent tous que recommander leurs proches est acceptable. Ils s’étaient pourtant engagés à évaluer chaque candidature selon les mêmes critères. Les candidats extérieurs n’ont pas accès au même soutien, même si les conflits visibles sont rares. Distingue l’accord du jury, son engagement et les effets observés.'
 ],
 'kant':[
  'Une promesse faite sans intention de la tenir devient-elle acceptable si elle aide quelqu’un ?',
@@ -198,7 +217,8 @@ registerA1Inquiry({philosophie:{
  'Pour remplir une enquête, une équipe annonce que les réponses resteront privées alors qu’elle prévoit de les montrer pour aider un autre groupe. Discute son choix.',
  'Formuler la maxime avec le but réel, pas une exception inventée. L’engagement à la confidentialité ne peut remplir son rôle si servir une autre fin suffit à mentir ; le consentement est détourné. Chercher une autorisation séparée ne décide pas tout, mais rétablit un choix que l’annonce mensongère bloque.',
  'Pourquoi une maxime réduite à une date et à une personne précise peut-elle fausser l’examen ?',
- 'Une précision arbitraire dissimule le véritable motif. La maxime doit exprimer circonstances pertinentes, action et fin, pas une exception fabriquée pour éviter la généralisation.'
+ 'Une précision arbitraire dissimule le véritable motif. La maxime doit exprimer circonstances pertinentes, action et fin, pas une exception fabriquée pour éviter la généralisation.',
+ 'Cas fictif : deux personnes demandent un prêt pour le même besoin. La première promet de rembourser, alors qu’elle a déjà décidé de ne pas le faire. La seconde explique que le remboursement est incertain. Le prêteur ne connaît que ce que chacune lui dit et peut accepter ou refuser. Compare la règle d’action et le choix laissé au prêteur.'
 ],
 'bentham-mill-utilite':[
  'Une activité très populaire est-elle automatiquement celle qui apporte le plus de bien-être ?',
@@ -208,7 +228,8 @@ registerA1Inquiry({philosophie:{
  'Une école hésite entre un lot de récompenses immédiates pour chaque réponse et des ateliers gratuits que moins d’élèves commenceront. Quels résultats faudrait-il comparer ?',
  'Mesurer portée, durée et type de bénéfices, coûts et accès des élèves empêchés. Une satisfaction brève peut compter sans saisir l’autonomie construite par un atelier. Si le choix change avec des hypothèses fragiles sur la participation, ne pas annoncer un résultat définitif.',
  'Qu’est-ce qu’une grande somme de petits bénéfices ne révèle pas à elle seule ?',
- 'Elle ne montre ni leur répartition ni le poids d’un dommage concentré, ni les conditions de long terme qui pourraient modifier le verdict.'
+ 'Elle ne montre ni leur répartition ni le poids d’un dommage concentré, ni les conditions de long terme qui pourraient modifier le verdict.',
+ 'Une salle fictive a le budget pour une seule option : une soirée très appréciée qui accueille davantage de monde d’un coup, ou des séances calmes réparties dans l’année, accessibles à des personnes qui ne peuvent venir à la soirée. Aucun chiffre n’établit encore le bien-être total. Compare durée, intensité, accès et type d’expérience.'
 ],
 'mencius-xunzi-nature':[
  'Une personne apprend-elle à être juste en développant ce qu’elle possède déjà ou en construisant une règle nouvelle ?',
@@ -218,7 +239,8 @@ registerA1Inquiry({philosophie:{
  'Une médiation régulière fait reculer des disputes ; avant ce dispositif, l’entraide existait dans des petits groupes. Quelles explications restent défendables ?',
  'Le rituel peut cultiver une capacité déjà observable ou introduire de nouvelles attentes qui élargissent son champ. Examiner ce qui se maintient sans encadrement et dans des groupes nouveaux. Les comportements ne tranchent pas seuls les thèses historiques sur xing.',
  'Pourquoi l’accord sur le besoin d’éducation n’efface-t-il pas leur désaccord ?',
- 'Il reste à savoir si l’apprentissage favorise une orientation présente ou produit un ordre qui ne découle pas des impulsions initiales.'
+ 'Il reste à savoir si l’apprentissage favorise une orientation présente ou produit un ordre qui ne découle pas des impulsions initiales.',
+ 'Dans un groupe fictif, des jeunes aident spontanément un voisin mais négligent les inconnus. Après l’introduction d’une pratique collective d’entraide, ils aident aussi des personnes qu’ils ne connaissent pas. On ne sait pas encore si le comportement se maintient dans une nouvelle situation sans cet encadrement.'
 ],
 'care-responsabilite':[
  'Une règle identique pour tout le monde suffit-elle à rendre visible le travail qui permet d’y participer ?',
@@ -228,7 +250,8 @@ registerA1Inquiry({philosophie:{
  'Une structure veut placer un accompagnateur auprès de chaque débutant alors que certains préfèrent un contact choisi à distance. Que proposer sans abandonner les autres ?',
  'Donner un choix sans pénalité, vérifier qui accède réellement à chaque option et fournir des moyens à ceux qui accompagnent. Ne pas traiter la bonne intention comme preuve de qualité. Les protections communes et la réponse adaptée peuvent se renforcer.',
  'Pourquoi la seule intention d’aider ne prouve-t-elle ni l’efficacité ni la justice d’une aide ?',
- 'Il faut vérifier la réponse aux besoins, les possibilités d’accepter ou de refuser et la répartition des contraintes que l’aide entraîne.'
+ 'Il faut vérifier la réponse aux besoins, les possibilités d’accepter ou de refuser et la répartition des contraintes que l’aide entraîne.',
+ 'Dans une association fictive, la réunion est fixée tard pour tout le monde. Plusieurs personnes ne peuvent venir parce qu’elles s’occupent alors de proches. Trois options : garder l’horaire, alterner les créneaux, ou ajouter un canal écrit. On ne sait pas encore quelles options les personnes concernées pourraient réellement utiliser.'
 ],
 'bioethique-dilemmes':[
  'Un nouveau but d’intérêt collectif suffit-il à étendre un accord déjà donné ?',
@@ -238,7 +261,8 @@ registerA1Inquiry({philosophie:{
  'Un forum d’étudiants aide à l’orientation ; les animateurs veulent ensuite exploiter les témoignages pour une brochure accessible à tout l’établissement. Comment établir une règle défendable ?',
  'Rendre lisibles le nouvel usage et l’audience, proposer une autorisation séparée sans conséquence pour un refus, et réduire les informations. Vérifier si l’indépendance du choix est plausible. Si elle ne l’est pas, préférer un autre corpus ou renoncer ; le bénéfice attendu ne dispense pas de cette comparaison.',
  'Pourquoi un grand nombre d’accords ne démontre-t-il pas, à lui seul, le caractère libre du choix ?',
- 'Un même rapport de dépendance peut faire répondre oui à beaucoup. Examiner l’absence de sanction, l’information fournie et la possibilité réelle de dire non.'
+ 'Un même rapport de dépendance peut faire répondre oui à beaucoup. Examiner l’absence de sanction, l’information fournie et la possibilité réelle de dire non.',
+ 'Cas fictif sans décision médicale : les participants ont répondu à un questionnaire pour un usage interne à leur atelier. Une équipe veut désormais publier des résultats. Elle peut proposer un accord séparé sans perte d’accès à l’atelier. L’audience, les informations encore reconnaissables et les avantages espérés doivent être distingués.'
 ],
 'cite-justice-anciens':[
  'Une cité bien coordonnée donne-t-elle à chacun ce qui lui revient ?',
@@ -248,7 +272,8 @@ registerA1Inquiry({philosophie:{
  'Une coopérative distribue ses tâches par héritage familial ; ses résultats sont bons et les nouveaux membres ne peuvent changer de rôle. Que devrait examiner une révision du règlement ?',
  'Distinguer ce que la répartition produit et ce qu’autorise sa méthode d’attribution. Examiner les fins de la coopération, les avantages et risques de donner une voix aux nouveaux, puis vérifier qui bénéficie réellement du règlement. Un autre partage peut préserver la coordination.',
  'Pourquoi une analogie entre un individu et une cité ne donne-t-elle pas une règle d’application directe ?',
- 'Elle fait correspondre certaines relations, pas tous les sujets, droits ou fonctions. Préciser ce qui est comparé et où la similarité s’arrête.'
+ 'Elle fait correspondre certaines relations, pas tous les sujets, droits ou fonctions. Préciser ce qui est comparé et où la similarité s’arrête.',
+ "Dans une bibliothèque fictive, chaque équipe a une tâche : acquérir, ranger ou prêter. Les livres demandés arrivent à temps. Mais les lecteurs de l’annexe ne peuvent ni proposer une modification des règles de prêt ni demander qu’une décision soit revue. Distingue ce qu’on sait du fonctionnement et ce qu’il reste à justifier sur les règles."
 ],
 'contrat-social':[
  'S’accorder pour créer un arbitre commun autorise-t-il à lui donner n’importe quel pouvoir ?',
@@ -258,7 +283,8 @@ registerA1Inquiry({philosophie:{
  'Une association délègue à un membre les conflits de réservation. Il fonctionne bien, mais décide désormais des admissions sans article voté. Que défendre ou modifier ?',
  'Garder l’arbitrage peut servir la sécurité des accords. Contester l’extension aux admissions exige de distinguer la portée du mandat et la façon de fixer une règle publique. Proposer une compétence définie, un contrôle et une procédure générale, sans supposer que le succès passé suffit à tout autoriser.',
  'Pourquoi un accord réel de quelques habitants n’épuise-t-il pas une argumentation sur la légitimité ?',
- 'Il reste à examiner consentement, personnes affectées, conditions et limites de l’autorité. Le raisonnement normatif dépasse la seule preuve qu’un accord a eu lieu.'
+ 'Il reste à examiner consentement, personnes affectées, conditions et limites de l’autorité. Le raisonnement normatif dépasse la seule preuve qu’un accord a eu lieu.',
+ "Sur une île fictive, deux villages ne s’accordent pas sur leurs engagements. Un arbitre tranche rapidement les litiges et les deux villages appliquent ses décisions. Il peut prolonger seul sa mission ; seuls les délégués du premier village écrivent les règles qui s’appliquent aux deux. Distingue les trois questions : faire respecter un accord, limiter un mandat et établir une règle pour tous."
 ],
 'personne-communaute-afrique':[
  'Dans une communauté, un membre isolé perd-il ce qui fait de lui une personne ?',
@@ -268,27 +294,30 @@ registerA1Inquiry({philosophie:{
  'Un comité scolaire propose un droit d’appel réservé aux élèves qui participent souvent aux activités. Quel désaccord pourrait durer même si tout le monde apprécie leur engagement ?',
  'L’engagement peut mériter une reconnaissance sans être la condition du recours. Examiner s’il existe un statut commun et si l’exclusion dégrade les liens que la règle voulait favoriser. Une communauté peut être formée par la critique autant que par l’adhésion.',
  'En quoi apprendre auprès des autres et devoir accepter toutes leurs règles sont-ils deux affirmations ?',
- 'La première décrit un soutien ou une formation. La seconde fixe une obligation et demande une justification sur la règle, notamment face à un désaccord ou à un droit.'
+ 'La première décrit un soutien ou une formation. La seconde fixe une obligation et demande une justification sur la règle, notamment face à un désaccord ou à un droit.',
+ "Dans une bibliothèque associative fictive, les bénévoles très actifs reçoivent des remerciements publics. Le règlement donne normalement à chaque membre le droit de faire revoir un refus de prêt. Un nouveau membre conteste une règle ; on lui refuse ensuite l’accès à ce recours au motif qu’il a peu contribué. Compare ce que mérite une contribution et ce qui est dû à chaque membre."
 ],
 'rawls-equite':[
  'Quelles règles accepterais-tu si tu connaissais le fonctionnement d’une société, mais pas la place que tu y occuperais ?',
  'Propose ta règle et précise quelle information sur toi pourrait te donner envie de la changer.',
  'Deux projets assurent les mêmes libertés et les mêmes chances dans un modèle fictif : A attribue 2 et 10, B attribue 4 et 7. Un troisième projet C augmente les deux nombres mais retire un droit politique à un groupe. Sépare les deux niveaux de comparaison.',
  'Sous les hypothèses, B avantage davantage les moins avantagés que A, malgré un total plus faible. C ne passe pas la condition préalable des libertés de base égales. Chez Rawls, le voile cache les positions particulières, pas tous les faits généraux ; les indices ne suffisent pas à modéliser les réalités institutionnelles.',
- 'Une ville trouve un mode de financement plus rentable si elle réserve le droit de recours aux habitants aisés. Une autre solution coûte plus mais donne le recours à tous. Par quoi commencer l’arbitrage ?',
- 'Examiner d’abord la nature et l’importance de la protection commune ; ne pas échanger un droit politique de base contre un total plus grand. Entre options qui le préservent, comparer opportunités et effets sur ceux qui ont le moins de ressources. Indiquer pourquoi le recours en jeu relève ou non de cette priorité.',
+ 'Un réseau de bibliothèques fictif doit choisir entre deux plans garantissant les mêmes libertés et les mêmes chances d’accès aux postes. Selon un indicateur fictif de ressources municipales par tranche de population, le plan A donne 3 unités à la tranche la moins dotée et 12 à l’autre ; B donne 5 et 8. La directrice préfère A parce qu’il totalise 15 unités. Quel plan défendrais-tu dans le cadre du cours et que voudrais-tu vérifier sur l’indicateur ?',
+ 'Sous les hypothèses, B améliore l’indice de la tranche la moins dotée (5 plutôt que 3), même si le total est plus bas (13 au lieu de 15). Un avantage agrégé ne remplace pas l’examen de la tranche qui dispose du moins. En situation réelle, vérifier par exemple si les unités mesurent des ressources utilisables ou la seule dépense annoncée, et confirmer les conditions de libertés et de chances ; cet exemple ne transforme pas le principe en classement de toutes les politiques municipales.',
  'Le voile d’ignorance interdit-il de savoir que des inégalités existent ?',
- 'Non. On peut connaître des faits généraux ; c’est sa propre position et ses avantages particuliers qui sont masqués pour éviter un choix biaisé.'
+ 'Non. On peut connaître des faits généraux ; c’est sa propre position et ses avantages particuliers qui sont masqués pour éviter un choix biaisé.',
+ "Trois projets fictifs concernent deux groupes d’effectifs égaux. Les nombres sont des indices comparables de ressources par personne, pas de bonheur. Pour le groupe durablement le moins avantagé et l’autre, dans cet ordre : A donne 2 et 10, B donne 4 et 7, C donne 6 et 12. A et B garantissent les mêmes libertés de base et une égalité équitable des chances. C retire le droit de vote au premier groupe. Distingue conditions préalables, situation du groupe le moins avantagé et somme des indices."
 ],
 'beauvoir-liberte-situation':[
  'Deux personnes autorisées à faire le même choix ont-elles nécessairement les mêmes possibilités ?',
  'Distingue ce qu’une règle écrite permet de ce que ton cas demanderait d’observer.',
  'Deux candidats peuvent se présenter au même poste. L’un dispose de temps et d’un réseau ; l’autre reçoit des tâches invisibles qui prennent ce temps, sans possibilité de les refuser. Compare leurs choix possibles et les interventions institutionnelles.',
  'La permission formelle ne mesure pas toutes les options effectives. La notion de situation chez Beauvoir permet d’examiner l’exercice incarné de la liberté et les assignations historiques, sans traiter la personne comme incapable d’action. Les ressources renseignent l’étendue des possibles, pas ce que chacun choisira.',
- 'Une salariée apprécie l’accueil des nouveaux mais refuse que cette tâche lui revienne sans rotation, alors qu’elle ne compte pas dans l’évaluation. Son refus est-il contradictoire ?',
- 'Aimer la tâche ne légitime pas une répartition imposée. Distinguer intérêt pour l’activité, condition de refus, temps disponible et reconnaissance. Une rotation dotée de temps peut ouvrir des possibilités à d’autres. L’analyse ne prédit pas quel choix elle prendra dans ces nouvelles conditions.',
+ 'Un conservatoire fictif ouvre à toutes et tous le choix entre direction de groupe et accompagnement. Les invitations personnelles à essayer la direction ne partent qu’à un groupe ; l’autre peut déposer sa candidature, mais se voit régulièrement confier l’accompagnement sans avoir été consulté. Le registre dit que ces personnes choisissent librement l’accompagnement. Quelle part du constat soutiendrais-tu et quelle autre pièce changerait ta lecture ?',
+ 'Le registre peut constater une répartition, pas la préférence libre de tout le monde. L’ouverture formelle existe, mais les encouragements et l’attribution des rôles façonnent les options effectives. Vérifier qui a effectivement pu tester la direction, qui pouvait décliner l’accompagnement et ce qu’indiquent des entretiens volontaires distincts. Un témoignage attestant une préférence n’annulerait pas automatiquement l’asymétrie pour tout le groupe.',
  'Pourquoi deux choix semblables n’attestent-ils pas des libertés identiques ?',
- 'Le même résultat peut suivre un choix entre plusieurs alternatives ou une situation sans solution réaliste de remplacement. Il faut examiner les conditions et les options.'
+ 'Le même résultat peut suivre un choix entre plusieurs alternatives ou une situation sans solution réaliste de remplacement. Il faut examiner les conditions et les options.',
+ "Dans un établissement fictif, deux étudiantes ont le droit de postuler au même poste. La première dispose de deux soirs libres par semaine et connaît une ancienne titulaire. La seconde doit assurer deux soirs d’accueil et ne peut pas les échanger ; elle peut quand même envoyer sa candidature. On ne sait pas si elles désirent toutes deux le poste. Distingue le droit de faire acte de candidature, les moyens de préparer ce choix et la préférence de chacune."
 ],
 'droits-desobeissance':[
  'Une règle correctement adoptée peut-elle encore faire l’objet d’une objection de justice ?',
@@ -298,7 +327,8 @@ registerA1Inquiry({philosophie:{
  'Une assemblée accepte à l’unanimité une règle d’inscription dont seuls les habitués connaissent les délais. Qu’est-ce qui rendrait raisonnable une révision, même sans contester le vote ?',
  'Vérifier qui pouvait s’inscrire en réalité et si la règle annonçait son objectif. Distinguer validité de la procédure et accès égal à sa participation. Proposer une information accessible puis une possibilité de recours, en évaluant le coût de l’attente pour les exclus.',
  'Pourquoi prendre en compte le coût de l’attente lorsqu’on évalue une objection ?',
- 'Ne rien changer prolonge parfois la situation contestée. L’attente distribue donc des avantages et des charges ; elle n’est pas nécessairement neutre.'
+ 'Ne rien changer prolonge parfois la situation contestée. L’attente distribue donc des avantages et des charges ; elle n’est pas nécessairement neutre.',
+ "Dans un conseil fictif, le règlement est voté selon les règles prévues. Depuis ce vote, seules les personnes pouvant s’inscrire en journée au guichet prennent la parole ; le guichet ouvre de 10 h à 16 h. Plusieurs usagers travaillent pendant toute cette plage. Ils peuvent écrire au conseil, qui ne réexaminera le règlement que dans six mois. Sépare la façon dont la règle a été adoptée, ses effets et ce qui se passerait pendant l’attente."
 ],
 'etre-metaphysique':[
  'Quand une table est réparée pièce après pièce, qu’est-ce qui ferait que ce soit toujours la même ?',
@@ -308,7 +338,8 @@ registerA1Inquiry({philosophie:{
  'Une fête change de lieu, de date et d’organisateurs mais les habitants la reprennent chaque année. Une commune voisine reproduit exactement sa première édition. Y a-t-il une seule fête ou deux ?',
  'Pour un événement social, la reconnaissance et la chaîne historique peuvent compter davantage que la ressemblance. La copie très fidèle constitue un autre événement si elle a une organisation et une histoire distinctes. Préciser le sens d’identité retenu ; aucune réponse à propos des objets matériels ne s’impose d’emblée.',
  'Deux objets identiques par toutes les qualités retenues sont-ils numériquement le même objet ?',
- 'Non. La ressemblance qualitative est compatible avec deux exemplaires distincts. Il faut un critère d’identité numérique ou de persistance.'
+ 'Non. La ressemblance qualitative est compatible avec deux exemplaires distincts. Il faut un critère d’identité numérique ou de persistance.',
+ "Deux tables sont devant toi. A a gardé son usage et son histoire d’entretien, mais chacune de ses planches a été remplacée au fil des années. B a été assemblée ensuite avec toutes les anciennes planches de A. Les deux sont maintenant utilisables. Compare deux critères : avoir gardé la matière d’origine et avoir une seule histoire d’entretien ininterrompue."
 ],
 'corps-esprit':[
  'Deux indicateurs qui changent ensemble décrivent-ils nécessairement la même réalité ?',
@@ -318,7 +349,8 @@ registerA1Inquiry({philosophie:{
  'Un mot entendu est systématiquement suivi d’un clignement d’œil et d’un rapport d’étonnement. Quels constats se défendent avant de choisir une explication ?',
  'On peut décrire l’ordre et la covariance dans cette série. Tester des mots nouveaux ou un autre contexte aide à distinguer deux causes possibles, pas à prouver que le vécu s’identifie au clignement. Vérifier si plusieurs causes rendent compte des observations.',
  'Qu’est-ce qui sépare une explication d’un rôle fonctionnel et l’affirmation d’une identité d’états ?',
- 'Le rôle décrit des relations entre entrée, états et réponse. Dire que deux descriptions désignent le même état exige un argument qui ne se déduit pas de cette relation seule.'
+ 'Le rôle décrit des relations entre entrée, états et réponse. Dire que deux descriptions désignent le même état exige un argument qui ne se déduit pas de cette relation seule.',
+ "Expérience fictive : après chacun de six essais, une personne dit si elle a entendu une mélodie et une mesure indique si un signal nerveux a été détecté. Sur les trois essais avec un rapport positif, le signal est présent ; sur les trois autres, il est absent. Aucun essai ne modifie le signal indépendamment du son. Distingue co-variation, cause et identité entre signal et expérience."
 ],
 'identite-conscience':[
  'Un souvenir très précis peut-il suffire à faire de deux trajectoires une seule personne ?',
@@ -328,7 +360,8 @@ registerA1Inquiry({philosophie:{
  'Un biographe accède à une lettre authentique qu’il ne se souvient pas d’avoir écrite. Un lecteur qui l’a apprise par cœur affirme en avoir le souvenir. Comment interpréter leurs témoignages ?',
  'L’absence de rappel n’efface pas à elle seule une continuité ; le récit du lecteur peut se présenter en première personne sans lien adéquat à l’acte. Relier date, auteur et autres traces, puis distinguer ce qui est connu du texte et du passé personnel. Un cas n’épuise pas le débat sur la responsabilité.',
  'Pourquoi une expérience de pensée irréalisable peut-elle malgré tout tester un critère ?',
- 'Elle isole une conséquence conceptuelle sous hypothèses. Montrer que deux jugements posés se contredisent ne prouve pas qu’un procédé physique permettrait une telle expérience.'
+ 'Elle isole une conséquence conceptuelle sous hypothèses. Montrer que deux jugements posés se contredisent ne prouve pas qu’un procédé physique permettrait une telle expérience.',
+ "Expérience de pensée : P a une seule vie jusqu’à un point de séparation. Puis C1 et C2 vivent séparément et ont des liens de mémoire également forts avec P. Hypothèse à tester : chaque continuation psychologique de P est exactement la même personne que P. « Exactement la même » signifie une seule personne, et non deux personnes qui se ressemblent."
 ],
 'liberte-determinisme':[
  'Un choix expliqué par des causes est-il, pour cette seule raison, un choix imposé ?',
@@ -338,7 +371,8 @@ registerA1Inquiry({philosophie:{
  'Une personne choisit un itinéraire parce qu’une carte fausse lui a été fournie. Qu’est-ce qui ferait varier le jugement sur sa responsabilité ?',
  'Comparer possibilité réelle de vérifier, fiabilité apparente de l’information, pression du temps et rôle de l’éventuel trompeur. Une décision sensible à des raisons peut rester limitée par l’accès aux faits. Ne pas traiter erreur, hasard et contrainte comme synonymes.',
  'Pourquoi le déterminisme n’est-il pas le fatalisme selon lequel le résultat se produirait quoi qu’on fasse ?',
- 'Même si l’état et les lois fixent une évolution, les choix et actes font partie de ses causes. Le fatalisme retranche cette différence en disant que le résultat serait le même indépendamment d’eux.'
+ 'Même si l’état et les lois fixent une évolution, les choix et actes font partie de ses causes. Le fatalisme retranche cette différence en disant que le résultat serait le même indépendamment d’eux.',
+ "Dans deux scènes fictives, une personne ferme une fenêtre. La première comprend qu’il va pleuvoir ; elle pourrait la laisser ouverte si la salle le demandait. La seconde ne croit pas qu’il pleuvra, mais une pression rend le refus déraisonnablement coûteux. Suppose les deux décisions explicables par leurs antécédents. Compare le rôle des raisons et de la contrainte."
 ],
 'dieu-religions':[
  'Une explication générale du changement établit-elle une doctrine complète sur celui qui l’expliquerait ?',
@@ -348,7 +382,8 @@ registerA1Inquiry({philosophie:{
  'Un raisonnement assure que l’ordre d’une institution exige une règle fondatrice, puis en déduit que cette règle est équitable. Quels pas faut-il revoir ?',
  'Distinguer ce qui explique la coordination et ce qui justifie la répartition des pouvoirs. Une règle pourrait remplir la première fonction sans satisfaire la seconde. Pour établir l’équité, il faut introduire des raisons sur les droits et les effets, distinctes de l’existence de la règle.',
  'Accepter les observations d’un argument oblige-t-il à accepter sa conclusion ?',
- 'Non, si l’on conteste la règle qui porte des observations à cette conclusion. Identifier la prémisse disputée permet de discuter sans nier les faits admis.'
+ 'Non, si l’on conteste la règle qui porte des observations à cette conclusion. Identifier la prémisse disputée permet de discuter sans nier les faits admis.',
+ "Considère une série abstraite d’éléments dépendants : chaque élément dépend d’une autre condition. Le cas ne précise pas si la série a un dernier maillon. L’argument à examiner ajoute que la série entière exige une condition première d’un autre type, puis que cette condition est personnelle. Ce schéma pédagogique n’est pas une citation. Distingue ces deux passages et examine si chacun dispose d’une raison."
 ],
 'ia-conscience-humanite':[
  'Ce qu’un système réussit à un dialogue suffit-il pour savoir ce qu’il fait, et ce qu’il éprouve ?',
@@ -358,7 +393,8 @@ registerA1Inquiry({philosophie:{
  'Un correcteur numérique réussit sur vingt dissertations exemples. Un enseignant souhaite lui confier un avis sur tous les élèves. Que vérifier avant d’adopter cet avis ?',
  'Tester des copies inédites représentatives, comparer les motifs avec un jugement humain documenté et prévoir une contestation. Séparer réussite des scores, explication du fonctionnement et attribution d’un vécu. Même un dispositif compétent sur l’échantillon ne mérite pas une autorité générale sans conditions.',
  'Pourquoi une réussite sur un cas dont la solution figure déjà parmi les exemples ne teste-t-elle pas bien le transfert ?',
- 'Elle est compatible avec une mémorisation. Construire un cas nouveau et préciser les raisons attendues limite cette explication sans régler la question de la conscience.'
+ 'Elle est compatible avec une mémorisation. Construire un cas nouveau et préciser les raisons attendues limite cette explication sans régler la question de la conscience.',
+ "Deux systèmes fictifs donnent 8 réponses exactes sur 10 à des questionnaires de même format. A a pu rencontrer les dix couples question-réponse de son test ; B reçoit des questions inédites qui demandent de réutiliser les mêmes notions. Aucun test ne donne accès à un vécu. Distingue score observé, explication de la réussite et éventuelle expérience subjective."
 ],
 'nietzsche':[
  'Découvrir qu’une valeur vient d’une pratique ancienne suffit-il à la condamner ?',
@@ -368,7 +404,8 @@ registerA1Inquiry({philosophie:{
  'Un groupe rejette toute ponctualité parce qu’elle lui semble issue d’un ancien système de surveillance. Reconstruis puis éprouve son objection.',
  'L’origine supposée doit être documentée, et une autre histoire est possible. Même si elle était établie, évaluer la règle actuelle : elle peut aider à coordonner sans répéter la surveillance ou maintenir une discipline excluante. Retenir ou modifier la règle exige un argument présent.',
  'Que faut-il ajouter à une généalogie pour contester la validité actuelle de la règle ?',
- 'Un lien entre la formation historique, les effets présents démontrés et un principe de jugement pertinent ; le seul récit des origines ne suffit pas.'
+ 'Un lien entre la formation historique, les effets présents démontrés et un principe de jugement pertinent ; le seul récit des origines ne suffit pas.',
+ "Une communauté fictive honorait le silence pour faciliter une activité exigeant la concentration. Aujourd’hui, dans une autre activité, les personnes qui signalent une erreur à voix haute sont rappelées à l’ordre. On ignore ce qui explique le maintien de la règle. Distingue l’origine racontée, deux hypothèses sur sa persistance et les raisons de la modifier ou de la conserver."
 ]
 }});
 
@@ -420,6 +457,7 @@ registerA1CharterInstaller(()=>{
   lesson.prerequisite='Repère facultatif : '+prerequisite+' Le cours et son dossier donnent les éléments nécessaires à l’évaluation ; aucun achat ni lecture externe obligatoire.';
   lesson.learningSummary=summary;
   lesson.assessmentGuide={...guide,quiz};
+  if(['platon-connaissance','hume-induction','rawls-equite','beauvoir-liberte-situation'].includes(lesson.id))lesson.revision=(lesson.revision||1)+1;
   // La leçon complémentaire n'avait ni bilan ni guide de séminaire propre.
   if(lesson.id==='nietzsche'){
    lesson.overview='L’histoire d’une règle suffit-elle à décider si elle vaut encore ?';
@@ -511,3 +549,118 @@ registerA1CharterInstaller(()=>{
   lesson.assessmentGuide={...lesson.assessmentGuide,seminar:sections,rubric,answer};
  }
 });
+
+
+/* Apports du cycle I ajoutés après les paragraphes existants : les ancres et les notes restent en place. */
+const philosophieCycleOneWorkedArguments={
+ 'introduction-philosophie':['Passer du fait à la norme','Exemple guidé. Si la priorité est d’aider d’abord ceux qui accèdent le moins au service, le chiffre de fréquentation ne dit pas tout : la mauvaise desserte appuie une action sur l’annexe. Si la priorité est de réduire l’attente là où l’usage est fort, prolonger les horaires peut se défendre, à condition de vérifier qu’il y a réellement de l’attente. Objection : les deux buts peuvent être légitimes. Pour trancher, explicite celui que tu privilégies, puis demande une donnée susceptible de te faire changer d’avis. Dans l’Apologie de Platon (38a), Socrate défend la valeur d’une vie examinée ; le passage ne fournit aucune règle de budget, mais il donne un exemple de conviction qu’il faut justifier.'],
+ socrate:['Portée et limites de la réfutation','Exemple guidé. Dans l’Euthyphron de Platon (10a–11b), deux interlocuteurs demandent si les dieux aiment un acte parce qu’il est pieux, ou si leur amour le rend pieux. Imagine un concours fictif : le jury attribue une mention à un travail parce qu’il le juge excellent. Quelqu’un soutient au contraire que le travail doit être jugé excellent parce que le jury l’a distingué. Observer la mention ne départage pas ces deux sens du « parce que ». Une objection utile demande donc quel critère existerait indépendamment du choix du jury. Cette analogie montre le sens de la dépendance ; elle ne remplace pas l’examen de la piété dans le dialogue.'],
+ confucius:['Lecture ligne à ligne','Exemple guidé. Selon les Entretiens (II, 15), étudier seul ne dispense pas de réfléchir, et réfléchir sans étudier ne donne pas un appui suffisant. Dans un cours fictif, Lina a appris qu’il faut écouter chacun avant de décider. Elle ne sait pas quoi faire si une personne s’exprime par écrit ; réciter la règle laisse le cas entier. Malo invente un délai sans demander combien de temps prend ce type de réponse. Une troisième élève conserve le but de la règle, vérifie le temps nécessaire et ajuste l’organisation. Objection : au début, répéter peut être utile. Ici on juge non la première étape, mais le passage à un cas neuf et la raison de l’adaptation.'],
+ conditions:['Distinguer les niveaux d’explication','Exemple guidé. À un atelier fictif, un billet est nécessaire pour entrer, mais une salle fermée empêche l’entrée même avec un billet. Pour vérifier la nécessité, imagine une entrée sans billet ; pour vérifier la suffisance, teste billet présent mais salle fermée. La seconde situation réfute la suffisance, pas la nécessité. Dans le Kaccānagotta Sutta (SN 12.15), le discours déplace la question de l’existence prise en bloc vers l’apparition et la cessation sous conditions. Le billet aide à séparer les deux tests logiques ; il ne traduit pas la doctrine ni ne réduit la souffrance à une règle d’accès.'],
+ 'aristote-raisonnement':['Trois épreuves d’un raisonnement','Exemple guidé. Tous les chats sont des mammifères ; tous les mammifères sont des animaux ; donc tous les chats sont des animaux. La conclusion est imposée par les inclusions. Essaie maintenant : toutes les clarinettes sont des instruments à vent ; toutes les flûtes sont des instruments à vent ; donc toutes les clarinettes sont des flûtes. Les prémisses sont vraies, mais une clarinette qui n’est pas une flûte réfute la conclusion. Cette distinction éclaire les Premiers Analytiques d’Aristote (I, 1) : examiner ce qui découle des prémisses est une étape ; une démonstration explicative au sens des Seconds Analytiques exige aussi des prémisses qui donnent la raison du fait.'],
+ 'doute-argumentation':['Traiter les explications concurrentes','Exemple guidé. Trois sites annoncent qu’un musée ferme le lundi. Deux recopient le troisième, qui reprend un ancien dépliant. Compte trois publications, mais une seule chaîne d’information. Un calendrier daté et publié directement par le musée pourrait faire réviser la croyance, en vérifiant que le lieu et la semaine sont bien les mêmes. Tant que ce contrôle manque, suspendre le jugement n’équivaut pas à affirmer que le musée ouvre. La première des Méditations de Descartes interroge la solidité de croyances bien plus générales ; ici le doute est local et peut être levé par une vérification concrète.']
+};
+function installPhilosophyWorkedArguments(examples){
+ for(const lesson of philosophie){
+  const example=examples[lesson.id];
+  if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre philosophique indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
+}
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleOneWorkedArguments));
+
+const philosophieCycleTwoWorkedArguments={
+ 'platon-connaissance':['Une vérité obtenue par chance','Exemple guidé. Léa regarde une horloge en état à 9 h et dit qu’il est 9 h. Noé regarde une autre horloge bloquée sur 9 h depuis hier et donne la même réponse au même instant. À 9 h 10, leurs méthodes ne réagiraient pas pareil : celle de Noé donnerait encore 9 h. Objection : même l’horloge de Léa pourrait tomber en panne. Cela justifie de dire pourquoi on lui fait confiance maintenant, pas de mettre toutes les méthodes au même niveau. Le Théétète (201a–c) propose un autre test de la différence entre opinion vraie et savoir, celui des jurés persuadés sans avoir vu le fait. L’horloge est un exemple moderne, non une réponse définitive de Platon.'],
+ 'nyaya-pramana':['Quatre voies','Exemple guidé. Dans un musée fictif, un guide bien informé explique qu’un « lurin » ressemble à une petite harpe munie d’un chevalet particulier : c’est d’abord une information transmise. Dans la salle, tu vois les cordes et le chevalet : c’est la perception des traits. En rapprochant l’objet de la description pour relier ce nom à ce type, tu fais intervenir la comparaison, au sens illustré par le Nyāya-sūtra (I, 1, 3 et 6–7). Si tu conclus qu’un instrument est en cours de restauration parce que tu vois un ruban, il s’agit d’une inférence : elle dépend d’une règle sur le ruban. Objection : s’il signale aussi des objets récemment restaurés, le signe ne suffit plus.'],
+ 'zhuangzi-perspective':['Lecture de la transformation','Exemple guidé. En lisant la fin du Qi wu lun, distingue deux indices. Le papillon est convaincant de l’intérieur du rêve : cela soutient une objection au critère « je me sens certain, donc je sais ». Le texte garde aussi une différence entre le papillon et Zhou : cela donne du poids à la lecture par transformation. Un exemple moderne de jeu immersif peut éclairer le premier indice, pas à lui seul expliquer le second. Une bonne objection demande donc ce que la lecture retenue fait d’un détail que sa rivale explique mieux.'],
+ descartes:['Contenir la conclusion','Exemple guidé. « J’entends sonner la porte » peut être faux si je rêve. « Il me semble entendre sonner la porte » décrit l’apparence au moment présent. Essaie maintenant de nier que tu es en train de penser tout en menant cette épreuve : cette tentative est encore un acte de pensée. La deuxième Méditation rattache la certitude de l’existence à cet exercice. Objection : l’acte présent n’atteste ni une porte réelle ni une identité inchangée depuis hier. C’est une limite de la conclusion, pas une réfutation de ce que l’acte établit dans l’argument.'],
+ 'hume-induction':['Un carnet de lecture','Exemple guidé. Depuis six mardis, le bus du quartier est passé à 8 h. Tu prévois le même horaire mardi prochain. « Cela a toujours marché » ne démontre pas à lui seul que le prochain cas ressemblera aux précédents : le passage du constat à la prévision suppose déjà la stabilité qu’il faudrait justifier. Dans l’Enquête, IV, 2, Hume isole cette difficulté avec des exemples d’effets attendus à partir de cas passés. Un avis de changement de service ferait réviser la prévision locale ; l’absence d’avis est une raison pratique, pas une preuve logique que le bus passera.'],
+ 'connaissance-scientifique-limites':['Résultats et hypothèses auxiliaires','Exemple guidé. Deux modèles idéalisés d’une file prédisent exactement les moyennes 2 min et 8 min dans un cas annoncé. Avant l’essai, l’équipe définit un écart maximal de 0,5 min entre la moyenne mesurée et la prévision pour juger la compatibilité dans cet exemple. Une mesure de 2,3 min reste compatible avec A, pas avec B ; 5 min ne cadre avec aucun des deux. Objection : les deux modèles supposent le même mode de comptage. Vérifie que le chronomètre part bien de l’arrivée et pas de la distribution d’un ticket. Le test doit pouvoir mettre une prévision en défaut ; comme le souligne Popper, le succès d’une épreuve ne transforme pas le modèle en vérité prouvée.']
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleTwoWorkedArguments));
+
+
+const philosophieCycleThreeWorkedArguments={
+ aristote:['Activité et dispositions','Exemple guidé. Deux choristes aident une nouvelle venue à trouver sa place. L’un l’écoute et adapte son aide au besoin, même quand personne ne le regarde ; l’autre lit par hasard la bonne indication sur une affiche. Le résultat du jour est le même, mais il ne montre qu’une action réussie, pas encore une disposition. Dans l’Éthique à Nicomaque (I, 7 et II, 4–6), Aristote distingue l’activité d’une vie et les conditions du choix vertueux. Pour distinguer les deux conduites, observe ce que chacun ferait dans d’autres cas. Objection : une bonne disposition ne garantit pas une bonne issue, surtout si les moyens d’agir font défaut.'],
+ 'epicure-plaisir':['Évaluer un plateau de choix','Exemple guidé. Après une répétition, Sam peut rentrer pour se reposer, rester un peu avec ses amis ou prolonger la soirée uniquement pour ne pas sembler moins enthousiaste. Dans la Lettre à Ménécée (§§127–132), Épicure distingue les désirs et demande d’évaluer les suites : rester un peu peut procurer un plaisir sans créer de difficulté ; rester trop tard pour être admiré peut ajouter fatigue et rivalité. Objection : ne faut-il donc jamais choisir un effort ou un plaisir coûteux ? Le critère n’est pas d’éviter chaque coût ; c’est de le comparer au bien que ce choix permet et de ne pas confondre plaisir et obligation de satisfaire chaque envie.'],
+ 'epictete-maitrise':['Impression et assentiment','Exemple guidé. Tu reçois un message très court : une impression de rejet surgit. Le jugement « cette personne me méprise » va plus loin : elle pouvait être pressée ou avoir mal compris la question. Dans le Manuel d’Épictète (§§1 et 5), examiner le jugement aide à séparer ce que tu peux travailler et la réaction que tu ne décides pas seul. Tu peux demander une précision ou proposer un échange. Objection : ne faut-il jamais contester ce qui dépend aussi des autres ? Non : reconnaître cette limite ne retire ni la possibilité d’agir ni la réalité d’une injustice.'],
+ 'laozi-non-agir':['Attention aux transformations','Exemple guidé. Dans un jardin partagé, deux personnes décident de la place de chaque outil, si bien que les autres attendent leur retour avant d’arroser. Une autre manière d’agir consiste à rendre visibles les emplacements et l’accès à l’eau, puis à observer si chacun peut s’organiser. Cela aide sans prescrire chaque geste. Le Dao de jing (chapitres 37 et 48) fait travailler la différence entre contrainte supplémentaire et action qui laisse advenir. Objection : si quelques personnes gardent la clé, l’accès n’est pas réellement partagé. Une correction ciblée reste nécessaire ; le jardin est un exemple moderne, pas une règle de gouvernement chez Laozi.'],
+ 'bouddhisme-attachement':['Portée et diversité','Exemple guidé. Une troupe change de salle. La première difficulté est réelle : le lieu familier disparaît. On peut conserver des photos ou retrouver le groupe ailleurs. Exiger que la vie de la troupe reste exactement comme avant est une demande différente, qu’une nouvelle salle ne peut satisfaire. Dans le discours SN 56.11, le diagnostic lie dukkha, soif, cessation et voie ; notre exemple distingue un effort concret d’une exigence de fixité. Objection : ce travail sur le jugement n’empêche pas de contester une décision injuste. Il ne rend pas la perte imaginaire et ne résume pas toutes les traditions bouddhiques.'],
+ 'sens-existence':['Reconnaissance et pluralité','Exemple guidé. Deux personnes restaurent des enregistrements rares. La première aime profondément l’activité et apprécie que des familles puissent ensuite retrouver ces voix. La seconde obtient les mêmes résultats, mais accomplit la tâche sous contrainte et n’y adhère pas. L’intérêt vécu et la valeur pour autrui peuvent varier séparément. Dans Meaning in Life and Why It Matters, Susan Wolf défend une approche qui associe l’engagement de la personne et la valeur de ce à quoi elle s’attache. Objection : faut-il que le résultat soit largement reconnu ? Dans l’exemple, une faible audience ne mesure ni la valeur de la préservation ni l’engagement de la personne.']
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleThreeWorkedArguments));
+
+
+const philosophieCycleFourWorkedArguments={
+ 'fondements-morale':['Comparer à partir du cas','Exemple guidé. Un club a promis que chaque membre pourrait emprunter la salle selon la même procédure. Tous les responsables approuvent pourtant la priorité à leurs amis. Pour évaluer le devoir, examine la promesse ; pour évaluer les effets, demande quels créneaux restent aux autres ; pour évaluer la disposition des responsables, demande s’ils font preuve d’équité lorsque personne ne les surveille. Fais maintenant varier le cas : tous obtiennent finalement le même nombre de créneaux. L’objection sur l’accès immédiat change ; celle qui concerne l’engagement envers une procédure commune peut demeurer. Dans le Traité de la nature humaine (III, I, I), Hume invite à justifier le passage de ce qui est à ce qui doit être : le vote des responsables ne fournit pas à lui seul ce passage.'],
+ kant:['Humanité et autonomie','Exemple guidé. Une association veut afficher le prénom d’un bénévole sur une affiche. Elle peut lui demander un accord libre ou lui dire qu’il est obligatoire de donner son nom alors que ce n’est pas vrai. L’aide profite à l’association dans les deux cas, mais dans le second, la tromperie supprime un choix pertinent pour le bénévole. La formule de l’humanité dans les Fondements (Ak. 4:429) ne condamne pas chaque coopération utile ; elle interdit de traiter une personne simplement comme un moyen. L’objection « l’affiche aura plus de succès » porte sur l’effet. Elle ne réfute pas, à elle seule, le problème de la manière dont la coopération a été obtenue.'],
+ 'bentham-mill-utilite':['Droits et distribution','Exemple guidé. Deux horaires de bibliothèque offrent chacun trente heures d’ouverture. L’un concentre toutes les heures en journée, l’autre en déplace une partie en soirée. Pour comparer à la manière de Bentham (Introduction, IV), les heures ne sont pas l’unité du bien-être : il faut identifier combien de personnes en bénéficient, la durée et l’intensité du bénéfice, ainsi que la probabilité qu’elles puissent venir. Pour Mill (L’Utilitarisme, II), demande aussi ce que la pratique permet et comment la jugent des personnes qui connaissent les deux expériences. Objection : si le changement exclut un groupe déjà mal desservi, une moyenne favorable ne montre pas qui supporte la perte. Compare la répartition avant de décider.'],
+ 'mencius-xunzi-nature':['Un même cas, deux explications','Exemple guidé. Imagine une chorale où l’on aide spontanément les voisins de pupitre, puis où un tour de rôle étend l’aide aux personnes isolées. L’analogie de l’eau chez Mengzi (6A.2) aide à comprendre comment une orientation initiale peut être cultivée ou contrariée. Chez Xunzi (chapitre 23), les règles apprises organisent des tendances qui ne suffisent pas à rendre l’entraide impartiale. Le succès du tour de rôle est compatible avec les deux lectures. Pour les éprouver, observe ce qui change dans une nouvelle activité sans règle écrite. Même cette observation ne décide pas à elle seule ce que chaque auteur entend historiquement par nature humaine.'],
+ 'care-responsabilite':['Écouter et vérifier la réponse','Exemple guidé. Une association propose de venir chercher tous les membres qui ne peuvent assister à la réunion. Une personne préfère répondre par écrit : elle tient à choisir ce qu’elle partage et ne veut pas d’un trajet. Suivant l’attention aux besoins et à la réponse des personnes chez Joan Tronto (Moral Boundaries), vérifie si chacun peut réellement utiliser l’une des options et qui doit organiser les trajets ou relire les contributions. Objection : multiplier les arrangements peut concentrer le travail sur les mêmes bénévoles. Dans ce cas, répartis la charge et vérifie aussi la possibilité de refuser l’aide sans perdre sa voix dans la réunion.'],
+ 'bioethique-dilemmes':['Consentement et dignité','Exemple guidé. Un club a demandé des retours pour améliorer ses séances. Une brochure publique serait un autre usage, même si les prénoms sont retirés. Vérifie séparément ce que les personnes savaient, si un refus serait réellement sans coût, et si un détail rare pourrait tout de même les rendre reconnaissables. La Déclaration de l’UNESCO (articles 5, 6 et 8) donne des repères sur autonomie, consentement et vulnérabilité. Objection : supprimer les détails réduit le risque, mais ne répond pas à la question de l’accord pour le nouvel usage. Le cas sert à comparer ces raisons, pas à prononcer un avis juridique ou médical.']
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleFourWorkedArguments));
+
+const philosophieCycleFiveWorkedArguments={
+ "cite-justice-anciens": [
+  "Tester par un cas de coopération",
+  "Exemple guidé. Imagine une cantine où cuisine, service et achats se coordonnent si bien qu’aucun plat n’arrive en retard. Dans la République de Platon (IV, 433a–434c), faire ce qui revient à chaque partie est une idée centrale ; notre cantine illustre la coordination, mais ne reconstitue pas la cité du dialogue. Fais varier le cas : la direction choisit un fournisseur uniquement pour s’enrichir, sans rien changer à la ponctualité. Dans la Politique d’Aristote (III, 6–7), demande si le pouvoir vise l’avantage commun ou l’intérêt de ceux qui gouvernent. La ponctualité ne départage pas ces deux finalités. Objection : un fournisseur lié à la direction peut aussi être le meilleur. Le lien seul ne prouve pas l’abus ; il faut examiner les raisons de la décision."
+ ],
+ "contrat-social": [
+  "Comparer trois conditions",
+  "Exemple guidé. Des commerçants fictifs financent un atelier de réparation commun. Un arbitre fait enfin respecter le calendrier : cela éclaire le problème de la sécurité des accords chez Hobbes (Léviathan, XVII). Il réaffecte ensuite les cotisations à des dépenses privées : le mandat ne vaut pas pour n’importe quelle fin, point mis en lumière par Locke (Second traité, §§123–131). Enfin, la majorité vote un horaire réservé à ses seuls membres. Rousseau (Du contrat social, II, 3) invite à distinguer cet avantage particulier de l’intérêt commun. Objection : des horaires différents peuvent servir un besoin commun. Demande alors à qui ils sont ouverts, sur quel critère et pour quelle raison. Cet atelier n’est ni un État ni un exemple historique de pacte."
+ ],
+ "personne-communaute-afrique": [
+  "Deux accentuations",
+  "Exemple guidé. Dans un atelier de couture fictif, les échanges apprennent à une débutante des gestes qu’elle ne connaissait pas. Elle peut ensuite signaler que les machines sont toujours attribuées aux mêmes. Dans Tradition and Modernity, chap. 2, Kwame Gyekye défend une conception qui reconnaît le rôle formateur de la communauté sans effacer l’autonomie ni la valeur de l’individu. On peut donc distinguer ce que la personne a appris des autres de l’obligation d’accepter une règle particulière. Objection : les membres doivent rendre des services en retour. Même si c’est le cas, cette obligation ne suffit pas à justifier que les moins actifs perdent le droit de critiquer la répartition. Ce raisonnement illustre une position située, pas un consensus africain."
+ ],
+ "rawls-equite": [
+  "Objection et portée",
+  "Exemple guidé. Lis d’abord les règles du jeu, puis les chiffres. Dans A Theory of Justice (éd. révisée, 1999, §13), John Rawls compare les perspectives des moins avantagés dans un cadre qui garantit des libertés égales et l’égalité équitable des chances. Imagine deux systèmes de formation professionnelle qui respectent ces conditions. Chaque ligne donne des indices de ressources par personne pour deux groupes de taille égale, le moins avantagé en premier : X donne 4 et 4 ; Y donne 6 et 10. Y est inégal mais améliore le premier indice de 2 points. Ajoute Z (7 et 11) : il réserve les postes les mieux payés aux enfants des cadres. Z ne devient pas préférable grâce au 7, car la condition de chances équitables n’est plus remplie. Ce tableau ne mesure ni le bonheur ni toute la justice d’une institution réelle."
+ ],
+ "beauvoir-liberte-situation": [
+  "Être libre avec d’autres",
+  "Exemple guidé. Deux jeunes femmes peuvent accepter un emploi rémunéré. L’une garde son salaire et peut se loger ; l’autre n’a pas accès à son revenu et ne peut payer le trajet seule. La règle autorise le travail aux deux, mais cette permission ne rend pas les projets également réalisables. Dans Le Deuxième Sexe, tome II, « La femme indépendante », Simone de Beauvoir examine à la fois ce que change l’autonomie économique et ce qu’elle ne suffit pas à abolir. Objection : disposer de son salaire change beaucoup. Justement : ne minimise pas le gain, mais ne déduis pas de ce seul levier la disparition des attentes sociales ni la décision que chacune prendra. Le cas est inventé, distinct du contexte historique de l’ouvrage."
+ ],
+ "droits-desobeissance": [
+  "Un texte en situation",
+  "Exemple guidé. Dans la Lettre de la prison de Birmingham (16 avril 1963), Martin Luther King Jr. répond à des personnes qui demandent de patienter : pour ceux qui subissent la ségrégation, le délai prolonge une injustice présente. Pour isoler le raisonnement, sans comparer la gravité des situations, imagine un centre fictif qui reporte de quatre mois l’ouverture d’une entrée accessible. L’activité se poursuit à l’identique pour les visiteurs déjà admis ; d’autres perdent quatre mois d’accès. Objection : des travaux peuvent exiger un délai. Vérifie s’il existe un accès provisoire et si la durée est justifiée. Le raisonnement ne conclut ni que tout délai est injuste ni que toute forme de contestation est justifiée."
+ ]
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleFiveWorkedArguments));
+
+const philosophieCycleSixWorkedArguments={
+ "etre-metaphysique": [
+  "Portée de l’argument",
+  "Exemple guidé. Un club déplace son théâtre et change toute son équipe ; une autre équipe reconstruit dans l’ancien lieu la salle à l’identique. Si « le même théâtre » désigne un bâtiment, l’adresse et la continuité matérielle importent ; si le nom désigne la troupe constituée, on cherche plutôt une chaîne d’activités, de décisions et de transmissions. Métaphysique, Γ, 1, distingue chez Aristote l’enquête générale sur l’être et les études limitées à un domaine. Elle ne tranche pas ce cas. Objection : la plaque a suivi le club. Elle aide à suivre un nom, mais ne décide pas à elle seule si l’on parle d’un bâtiment ou d’une organisation."
+ ],
+ "corps-esprit": [
+  "Relier sans conclure trop vite",
+  "Exemple guidé. Quand une cloche fictive retentit, un micro enregistre un pic et Léa dit avoir été surprise. Ces deux changements peuvent avoir une cause commune, la cloche ; le pic du micro ne cause pas à lui seul la surprise et n’est pas l’expérience de Léa. René Descartes, dans la sixième Méditation, défend une distinction réelle entre esprit et corps à partir d’un argument qui n’est pas un simple relevé de co-variation ; il parle aussi de leur union. Objection : débrancher le micro tout en laissant la cloche sonner teste le rôle du micro dans ce cas. Cela n’établit pas à lui seul si des états du cerveau et des expériences se confondent ou non."
+ ],
+ "identite-conscience": [
+  "Personne et organisme",
+  "Exemple guidé. Dans l’Essai sur l’entendement humain (II, 27, §15), John Locke imagine que la conscience de la vie d’un prince se trouve dans le corps d’un cordonnier. Son expérience de pensée fait diverger la question « quelle personne, au sens de l’imputation de ses actes ? » et la question « quel être humain, au sens du corps vivant ? ». Elle ne prouve pas qu’un tel transfert est possible. Objection : deux témoins qui racontent les mêmes aventures ne sont pas pour cela un seul témoin ; répéter un récit ne donne pas la continuité de conscience posée par le scénario. Distingue donc l’hypothèse de Locke et une simple ressemblance entre récits."
+ ],
+ "liberte-determinisme": [
+  "Deux manières de demander de la liberté",
+  "Exemple guidé. Nora reste à une réunion parce qu’elle juge le sujet important ; Éli reste parce que la sortie est bloquée. Les deux conduites ont des causes. Fais varier le choix supposé : si Nora décidait de partir, rien ne l’en empêcherait ; pour Éli, même cette décision ne suffirait pas. Dans l’Enquête sur l’entendement humain (VIII, I), David Hume articule la liberté avec la possibilité d’agir selon sa volonté. Objection : si les préférences de Nora ont été façonnées à son insu, ce test ne règle pas à lui seul la question de l’origine du choix. Voilà pourquoi la comparaison du contrôle immédiat ne clôt pas le débat sur la responsabilité."
+ ],
+ "dieu-religions": [
+  "Portée conditionnelle",
+  "Exemple guidé. Dans la Somme théologique (I, q. 2, a. 3), Thomas d’Aquin présente plusieurs voies ; la première part du changement et mobilise une raison de ne pas s’arrêter à une succession sans premier moteur dans l’ordre explicatif examiné. Pour distinguer deux étapes, imagine que des traductions dépendent toutes d’un texte commun. En supposant ce texte nécessaire, le raisonnement établit un rôle de source, pas que l’écrivain était bienveillant : il faudrait d’autres indices. L’analogie ne démontre ni l’existence de Dieu ni le rejet d’une suite infinie. Objection : les traductions pourraient provenir de textes différents ; cette objection attaque la prémisse de la source commune, non les propriétés qu’on lui prête."
+ ],
+ "ia-conscience-humanite": [
+  "Trois niveaux d’inférence",
+  "Exemple guidé. Deux applications expliquent correctement pourquoi une recette double quand on sert deux fois plus de personnes. L’une échoue dès qu’il faut passer de quatre à six parts ; l’autre calcule correctement le facteur 6 ÷ 4 = 1,5 et explique pourquoi. Cela soutient une capacité de transfert sur ce cas, pas l’existence d’un vécu. Alan Turing, dans Computing Machinery and Intelligence (1950, §§1–2), reformule la question en proposant une épreuve d’imitation ; le test de cuisine est un autre dispositif. Objection : un excellent score peut avoir plusieurs explications. Une batterie variée rend certaines explications moins plausibles, sans rendre observable l’expérience subjective."
+ ],
+ "nietzsche": [
+  "Lire une hypothèse historique",
+  "Exemple guidé. Un atelier fictif imposait des fiches de prêt sur papier pour retrouver des outils ; des années après, on conserve ces fiches pour réserver l’usage des machines à certains membres. Un ancien registre renseigne l’origine, un règlement récent renseigne le nouvel usage. Dans La Généalogie de la morale (deuxième dissertation, §12), Friedrich Nietzsche distingue la formation d’une pratique et les usages qu’elle reçoit ensuite. Objection : la règle peut aussi rester utile pour retrouver les outils. Avant de l’abolir, vérifie ces deux fonctions et explicite le critère retenu, par exemple l’égalité d’accès. L’histoire ne fournit pas seule le verdict normatif."
+ ]
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleSixWorkedArguments));

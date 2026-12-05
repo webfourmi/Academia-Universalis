@@ -181,8 +181,12 @@ async function verifyYearOneUpdate(page) {
   await page.locator('[data-robot-prerequisite="physique:referentiels"]').click();
   assert.match(await page.locator('.reading-title').textContent(),/référentiel/i);
 
+  await page.evaluate(()=>spaceLesson('robotique','cycle-validation'));
+  assert.ok(await page.getByRole('heading',{name:/Exemple guidé : la conclusion qui correspond à la preuve/}).filter({visible:true}).first().isVisible());
+  assert.ok(await page.getByText(/80,1 mm et n’établit pas la conformité/).filter({visible:true}).first().isVisible());
   await page.evaluate(()=>showSpace('Hangar robotique'));
   assert.equal(await page.locator('[data-engineering-requirement]').count(),12);
+  assert.ok(await page.getByText(/conserve la preuve physique « À faire »/).isVisible());
   const requirement=page.locator('[data-engineering-requirement="F04"]');
   await requirement.locator(':scope > summary').click();
   const simulated=requirement.locator('[data-acceptance-mode="simulation"]');

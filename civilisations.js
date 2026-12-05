@@ -365,9 +365,12 @@ function renderLessonPlan(lesson, cite, courseKey) {
     </li>`).join('')}</ol>
   </details>`;
 
+  // Un encadré non numéroté ne décale ni les liens ni les clés d’annotations.
+  const proof=lesson.historyProofReading;
+  const proofMarkup=proof?`<aside class="card" aria-labelledby="history-proof-reading"><h4 id="history-proof-reading">${e(proof[0])}</h4><p>${e(proof[1])}</p></aside>`:'';
   const body = parts.map(({title, sections}, part) => `<section aria-labelledby="lesson-part-${part}">
     <h3 id="lesson-part-${part}" tabindex="-1">${part + 1}. ${e(title)}</h3>
-    ${sections.map(({heading, paragraph, index}) => `<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
+    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
     <p><a href="#lesson-plan" data-plan-link>Retour au plan du cours</a></p>
   </section>`).join('');
 
@@ -820,6 +823,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
+      ${a1WorkedExample(key,lesson.id)}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
       ${engineeringCode}
       ${glossaryMarkup}
@@ -867,6 +871,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide,key==='histoire')}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary>${seminarModelAnswer(`<p data-seminar-rubric>${e(seminarCorrection)}</p>`)}<p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
 
+    ${key==='physique'&&typeof renderPhysicsExcellenceSeminar==='function'?renderPhysicsExcellenceSeminar(lesson,noteKey):''}
     <div data-engineering-practice></div>`;
   const further=`      ${lesson.research ? `<details class="card" data-path-research><summary id="lesson-research">Travail de recherche</summary><p>${cite(lesson.research)}</p><label>Ma production de recherche <textarea rows="6" maxlength="12000"></textarea></label><p>Les lectures externes nécessitent une connexion.</p></details>` : ''}
     ${seminar ? `      <details>
@@ -1372,7 +1377,7 @@ const physicsLabSpecs={
  'intro-physique':['Longueur du pendule (m)',0.2,0.8,0.1,0.4,'Période (s)','À petite amplitude, prévoir l’effet d’une longueur quadruplée.','T = 2π√(L/g) ; g = 9,81 m/s².'],
  'forces':['Force appliquée vers la droite (N)',0,20,1,6,'Accélération (m/s²)','Prévoir l’accélération d’un chariot de 2 kg sans frottement.','Dans ce modèle, la force horizontale résultante vaut F et a = F/m.'],
  'maths-physicien':['Pente (m/s)',-3,3,0.5,1,'Position (m)','Prévoir le signe de la pente.','x = 2 m + pt.'],
- 'referentiels':['Vitesse du repère (m/s)',-3,3,0.5,2,'Position relative (m)','Prévoir la position dans le repère mobile à 3 s.','xB = 8 m − Ut ; objet fixe dans A.'],
+ 'referentiels':['Vitesse du chariot par rapport au sol (m/s)',-3,3,0.5,2,'Position dans le chariot (m)','Prévoir la position dans le chariot à 3 s. Ici la boîte reste à 8 m du repère du sol pendant tout l’essai : seule la situation à 3 s est commune à l’enquête pour la vitesse +2 m/s.','Position dans le chariot = 8 m − U × t, avec U la vitesse du chariot par rapport au sol et t le temps en secondes. Les origines coïncident à 0 s.'],
  'vitesse-acceleration':['Accélération (m/s²)',-3,3,0.5,2,'Vitesse (m/s)','Prévoir le signe de la vitesse à 3 s.','v = at ; vitesse initiale nulle.'],
  'prevoir-mouvement':['Accélération (m/s²)',-3,3,0.5,2,'Position (m)','Prévoir la position à 3 s.','x = (1 m/s)t + ½at² ; x₀ = 0 m, v₀ = 1 m/s.']
 };

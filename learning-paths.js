@@ -69,7 +69,15 @@ function pathRequirements(course,lesson,view,mathQuiz) {
       else declaration(1,'laboratoire','Réaliser l’activité de laboratoire',lab.id);
     }
   }
-  if(math||lesson.seminar)written(1,'seminaire','Rédiger le séminaire et comparer sa réponse',math?'math-seminar':'lesson-seminar',noteKey+(math?'-seminaire':':seminaire'));
+  if(math||lesson.seminar){
+    const original=noteKey+(math?'-seminaire':':seminaire');
+    const newer=view.querySelector(math?'#math-seminar-v064':'#physics-excellence-seminar');
+    if(newer){
+      const updated=original+'-v064';
+      declaration(1,'seminaire','Rédiger le séminaire et comparer sa réponse',newer.id,()=>Boolean(S.notes?.[updated]?.trim()||S.notes?.[original]?.trim()));
+      evidence.at(-1).grade=()=>S.seminarGrades?.[updated]||S.seminarGrades?.[original];
+    }else written(1,'seminaire','Rédiger le séminaire et comparer sa réponse',math?'math-seminar':'lesson-seminar',original);
+  }
   const advanced=view.querySelector('#lesson-history-seminar');
   const research=view.querySelector('[data-path-research]');
   if(advanced||research){

@@ -1,0 +1,9 @@
+# Phase 9 · Dossiers inédits, correction et reprises
+
+Douze dossiers originaux, un par matière commune et un en mécatronique, à côté des travaux de synthèse déjà enregistrés. Leur énoncé fournit tout le nécessaire ; les données et textes de ce lot sont explicitement fictifs ou créés pour l’exercice. La littérature enseigne ses notions avec de vraies œuvres dans les cours : le texte inédit de cette évaluation formative sert à vérifier l’application, pas à remplacer ces œuvres.
+
+- Les deux versions (premier essai, brouillon modifiable) sont enregistrées séparément. Le corrigé n’est rendu qu’après une première tentative non vide. À la réouverture, il reste replié. Les barèmes sur 20 aident à relire une copie sans note générée par l’application.
+- Exemples de contrôle : économie +12,5 % sur un an, −3,57 % sur un trimestre ; mathématiques f(2,5)=−0,75 et f(2,75)=+0,5625 ; physique et ingénierie distinguent ce qu’établit une observation à intervalles discrets de ce qu’établirait un enregistrement continu. Les tests de logique et d’informatique proposent réellement des contre-exemples ; les langues distinguent proposé/refusé/convenu.
+- Les rappels J+7 existants ont conservé leurs clés et leurs dates. Les exercices disciplinaires des phases précédentes corrigent des doublons établis, sans assimiler un rappel au seul changement de formulation. Ce nouveau lot ne remplace ni tous les anciens examens, ni une correction humaine, ni une mesure d’apprentissage.
+
+**Tests exécutés :** `tests/excellence-transfer-browser.cjs` en Chromium/Pixel 7 simulé : douze dossiers, barèmes sur 20, brouillon blanc rejeté, correction masquée jusqu’à la sauvegarde, premier essai conservé après révision, réouverture hors ligne, ancien examen toujours accessible. `tests/refonte-smoke.cjs` : ressources précachées.

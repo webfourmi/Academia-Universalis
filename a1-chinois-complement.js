@@ -8,7 +8,7 @@ const a1ChinoisSupplement=(()=>{
   chinoisZh:['National Palace Museum','皇帝的鏡子—清宮鏡鑑文化與典藏','s. d.','https://www.npm.gov.tw/Exhibition-Content.aspx?l=1&sno=04006182','Version chinoise de la notice du musée ; texte institutionnel, pas témoignage direct sur les usages originels.','chinois','04/12/2026'],
   han:['Hans Bielenstein · Cambridge University Press','The Bureaucracy of Han Times · Preface','1980','https://www.cambridge.org/core/books/abs/bureaucracy-of-han-times/preface/C85EE6FB5D6DEDB59AC3006FBD3ABDF4','Préface consultable. Distingue la datation traditionnelle en 206 et le début de l’Empire Han en 202.','anglais','04/12/2026']
  };
- const quizSection={'a1-questions': 0, 'a1-nombres': 0, 'a1-temps': 1, 'a1-famille': 0, 'a1-commerce': 0, 'a1-itineraire': 0, 'a1-traits': 1, 'a1-ecrit-fonctionnel': 0, 'a1-ecoute-reparation': 2, 'a1-aspect-le': 2, 'a1-civilisation-objets': 1, 'a1-civilisation-continuite': 0};
+ const quizSection={'a1-questions': 0, 'a1-nombres': 0, 'a1-temps': 1, 'a1-famille': 0, 'a1-commerce': 0, 'a1-itineraire': 0, 'a1-traits': 1, 'a1-ecrit-fonctionnel': 0, 'a1-ecoute-reparation': 2, 'a1-aspect-le': 1, 'a1-civilisation-objets': 1, 'a1-civilisation-continuite': 0};
  const make=(id,title,goal,pre,sections,dialogue,exercise,quiz,td,summary,refs=['mit','pdf'])=>{
   const glossary=dialogue.map(([zh,py,fr])=>[zh+' · '+py,fr]);
   const dossier='Travaille d’abord à livre fermé : repère la situation, puis compare les colonnes du document intégré. Les ressources en ligne [1]'+(refs.length>1?' et [2]':'')+' sont des prolongements, pas des prérequis aux exercices.';
@@ -99,7 +99,7 @@ const a1ChinoisSupplement=(()=>{
   ['Vérifier après écoute','Ouvre la transcription ensuite, compare pinyin et caractères, et vérifie le détail confondu. En interaction réelle, demande 请再说一遍 puis propose une confirmation. Une voix synthétique ou une autoévaluation ne prouve pas l’intelligibilité auprès d’une personne.']
  ],[['请再说一遍。','Qǐng zài shuō yí biàn.','Répétez, s’il vous plaît.'],['三点半，对吗？','Sān diǎn bàn, duì ma?','3 h 30, c’est bien ça ?'],['对，在学校门口。','Duì, zài xuéxiào ménkǒu.','Oui, devant l’entrée de l’école.']],
  ['Lors d’une écoute, tu comprends le lieu mais hésites entre 15 h et 15 h 30. Que notes-tu et que demandes-tu ?','Note le lieu comme entendu, l’heure comme incertaine, puis demande une répétition ou vérifie 三点半，对吗？ N’attribue pas la certitude du lieu à l’heure.'],
- ['Quand ouvrir la transcription ?',['Avant toute écoute pour noter une perception pure','Après une tentative et une prise de notes','Jamais, même pour se corriger'],1,'Elle sert à corriger ce qui a été réellement perçu ; l’ouvrir avant transforme l’activité en lecture.'],
+ ['Tu as entendu le jour, mais pas le lieu. Quelle réponse vérifie seulement ce qui manque ?',['Demander de redire le jour déjà compris.','Confirmer le jour et demander de répéter le lieu.','Annoncer le lieu que tu imagines sans le vérifier.'],1,'Garde le détail entendu et note le lieu comme incertain. 请再说一遍 demande de répéter (« Répétez, s’il vous plaît ») ; tu peux ensuite proposer le lieu supposé sous forme de question. Ouvre la transcription après ta tentative.'],
  ['Fais lire ou écouter un horaire à un partenaire et demande une reformulation. Évalue deux détails distincts.','Noter l’heure avec minutes et le point de rendez-vous séparément. Si une voix de synthèse est indisponible, le travail reste une alternative de lecture, pas une preuve d’écoute.'],
  'Séparer situation, détails perçus, hypothèses et validation ; la transcription est un instrument de correction.'),
  make('a1-aspect-le','Mandarin · Raconter une action terminée et une intention','Situer une action accomplie et distinguer repère de temps, aspect et intention.','Horaires, phrases affirmatives et négatives.',[
@@ -108,7 +108,7 @@ const a1ChinoisSupplement=(()=>{
   ['Comparer projet et fait','明天我想去书店。Míngtiān wǒ xiǎng qù shūdiàn. Demain, j’aimerais aller à la librairie. 想 donne l’intention, 明天 la date. Rien ne garantit sa réalisation ; une personne peut ensuite confirmer si elle y est allée ou non. [2]']
  ],[['我昨天买了一本书。','Wǒ zuótiān mǎi le yì běn shū.','J’ai acheté un livre hier.'],['我昨天没买书。','Wǒ zuótiān méi mǎi shū.','Je n’ai pas acheté de livre hier.'],['明天我想去书店。','Míngtiān wǒ xiǎng qù shūdiàn.','Demain, j’aimerais aller à la librairie.']],
  ['Écris l’énoncé négatif correspondant au premier exemple, puis son repère temporel.','我昨天没买书。 Hier est 昨天, et la négation de l’accomplissement est 没 avant 买, sans 了 dans cette phrase.'],
- ['Quel élément exprime l’envie dans le troisième exemple ?',['明天','想','去'],1,'明天 situe dans le temps ; 去 signifie aller. 想 marque ici l’intention ou le souhait.'],
+ ['Tu lis 她昨天没看书。 (她 : elle ; 看书 : lire). Que dit 没 dans cette phrase ?',['Elle lisait hier.','Elle n’a pas lu hier.','Elle ne veut pas lire demain.'],1,'昨天 situe la phrase hier ; 没 avant 看书 nie l’accomplissement de la lecture dans ce contexte. La négation est distincte du repère temporel ; ce n’est ni une action en cours (在看书) ni un projet (想).'],
  ['Raconte une course faite hier, puis propose une action différente demain.','Par exemple 昨天我买了一本书。明天我想去学校。 Vérifier l’opposition projet et fait sans calquer des terminaisons françaises.'],
  'Distinguer quand, accomplissement et intention, et employer 没 pour nier l’exemple accompli.'),
  make('a1-civilisation-objets','Civilisation chinoise · Biographie d’un miroir impérial','Comparer deux versions d’une notice, situer la collecte et distinguer la date d’un objet de celle de son classement.','Lire une notice de musée ; repères Qin et Han.',[
@@ -150,24 +150,28 @@ const a1ChinoisSupplement=(()=>{
    rubric:['Écoute, repères et réparation · 5 points','Dialogue et intelligibilité en interaction · 5 points','Message écrit et révision motivée · 5 points','Notice critique, chronologie et réserve · 5 points'],
    correction:'A : demain, 11 h, entrée de la bibliothèque. B : 学校门口可以吗？请再说一遍。 C : 可以。明天上午十一点在学校门口见。 si le nouveau lieu est accepté ; noter la modification de 图书馆 à 学校. D : dater l’objet et le catalogue séparément ; le classement témoigne de pratiques de collection, pas d’un usage quotidien ancien à lui seul. Si l’écoute ou l’interaction n’a pas été réalisée, marquer ce critère comme non évalué.'}
  ];
- const exam={id:'chinois-annee1-examen',title:'Chinois · Dossier linguistique et civilisation (3 h indicatives)',
+ const archivedAnnual={id:'chinois-annee1-examen',title:'Chinois · Dossier linguistique et civilisation (copies antérieures à la V0.64.0)',
   question:'A · Écoute (4 points) : ouvre l’activité audio de « Jours, heures et rendez-vous ». Sans lire la transcription, relève le jour, l’heure et le point précis de rendez-vous, puis note un indice linguistique qui exclut 22 h 30. En l’absence d’une voix mandarine, marque l’écoute non évaluée et fais le défi de lecture signalé. <br><br>B · Interaction (4 points) : joue un changement de rendez-vous avec un partenaire, ou note « oral non vérifié » et prépare la scène seul. Propose demain matin, puis décale l’heure de trente minutes. <br><br>C · Lecture et D · Production écrite (4 + 4 points) : interprète 明天下午三点在图书馆门口见。 ; confirme le lieu mais propose 三点半 dans une réponse complète. <br><br>E · Civilisation (4 points, séparés) : un miroir attribué aux Han a un coffret Qing et une notice moderne en deux langues. Que prouvent ces trois pièces, et que ne prouvent-elles pas ? Relie le dossier à la transition Qin–Han en indiquant quelle série datée il faudrait pour tester la continuité d’une pratique, plutôt que de tirer une continuité d’un seul objet.',
   rubric:['A Écoute : repères et contrôle d’une incertitude · 4 points','B Interaction : échange intelligible et confirmation · 4 points','C Lecture : repères exacts · 4 points','D Écriture : message cohérent et compréhensible · 4 points','E Civilisation : chronologie, provenance et limites · 4 points'],
   correction:'A : demain, 10 h 30, à l’entrée de l’école. 上午 (matin) exclut 22 h 30 ; 半 indique la demi-heure et 门口 le point précis. Demander une répétition en cas de doute. B : 明天上午十点见，可以吗？十点不行，十点半可以。好，明天见。 Évaluer l’intelligibilité avec un partenaire, pas à partir du texte seul. C : demain à 15 h, entrée de la bibliothèque. D : 明天在图书馆门口见。下午三点半可以吗？, ou une formulation équivalente qui maintient demain et le lieu. E : distinguer fabrication du miroir, intervention de rangement et documentation muséale ; deux langues d’une notice ne donnent pas deux confirmations indépendantes, ni un usage quotidien attesté. Pour la transition Qin–Han, demander des pièces de fonction, région et dates comparables de part et d’autre et des archives associées. En l’absence de preuves d’oral ou d’écoute, indiquer les critères non évalués au lieu d’attribuer un total présenté comme complet. Ce dossier ne certifie aucun niveau officiel.'};
+ const exam={id:'chinois-annee1-examen-v0640',title:'Chinois · Dossier linguistique et civilisation (3 h indicatives)',
+  question:'A · Écoute (4 points) : écoute le nouvel enregistrement ci-dessous. Relève le jour, l’heure et le point précis de rendez-vous, puis explique l’indice qui exclut 4 h 30 du matin. Sans ouvrir le plan indicatif, note aussi ce que tu demanderais de répéter si un détail reste incertain. Si la piste ne fonctionne pas, indique « écoute non évaluée » ; après ta tentative, la transcription peut servir de lecture, pas de note d’écoute.<!-- A1-EXAM-LISTENING --> <br><br>B · Interaction (4 points) : joue un changement de rendez-vous avec un partenaire, ou note « oral non vérifié » et prépare la scène seul. Propose demain matin, puis décale l’heure de trente minutes. <br><br>C · Lecture et D · Production écrite (4 + 4 points) : interprète 明天下午三点在图书馆门口见。 ; confirme le lieu mais propose 三点半 dans une réponse complète. <br><br>E · Civilisation (4 points, séparés) : un miroir attribué aux Han a un coffret Qing et une notice moderne en deux langues. Que prouvent ces trois pièces, et que ne prouvent-elles pas ? Relie le dossier à la transition Qin–Han en indiquant quelle série datée il faudrait pour tester la continuité d’une pratique, plutôt que de tirer une continuité d’un seul objet.',
+  rubric:['A Écoute : repères et contrôle d’une incertitude · 4 points','B Interaction : échange intelligible et confirmation · 4 points','C Lecture : repères exacts · 4 points','D Écriture : message cohérent et compréhensible · 4 points','E Civilisation : chronologie, provenance et limites · 4 points'],
+  correction:'A : 今天下午四点半，在学校门口见。 Jīntiān xiàwǔ sì diǎn bàn, zài xuéxiào ménkǒu jiàn. Aujourd’hui à 16 h 30, devant l’entrée de l’école. 下午 indique l’après-midi (donc pas 4 h 30 du matin), 半 la demi-heure et 门口 l’entrée. Demander une répétition du détail incertain sans inventer la réponse. B : 明天上午十点见，可以吗？十点不行，十点半可以。好，明天见。 Évaluer l’intelligibilité avec un partenaire, pas à partir du texte seul. C : demain à 15 h, entrée de la bibliothèque. D : 明天在图书馆门口见。下午三点半可以吗？, ou une formulation équivalente qui maintient demain et le lieu. E : distinguer fabrication du miroir, intervention de rangement et documentation muséale ; deux langues d’une notice ne donnent pas deux confirmations indépendantes, ni un usage quotidien attesté. Pour la transition Qin–Han, demander des pièces de fonction, région et dates comparables de part et d’autre et des archives associées. En l’absence de preuves d’oral ou d’écoute, indiquer les critères non évalués au lieu d’attribuer un total présenté comme complet. Ce dossier ne certifie aucun niveau officiel.'};
  const blocks=[
   ['mandarin-bases','Mandarin I · Prononciation et premiers échanges',['tons','saluer','a1-questions','a1-nombres','a1-temps']],
   ['mandarin-situations','Mandarin II · Écriture et échanges quotidiens',['caracteres','a1-traits','a1-famille','a1-itineraire','a1-commerce']],
   ['mandarin-production','Mandarin III · Compréhension et production',['a1-aspect-le','a1-ecoute-reparation','a1-ecrit-fonctionnel']],
   ['civilisation','Civilisation chinoise · Dossiers critiques',['qin','han','a1-civilisation-objets','a1-civilisation-continuite']]
  ];
- return {lessons,blocks,exam,semesterExams,audio,sources};
+ return {lessons,blocks,exam,semesterExams:[...semesterExams,archivedAnnual],audio,sources};
 })();
 
 function mountA1MandarinListening(root,lesson){
  const exercise=a1ChinoisSupplement.audio[lesson.id]; if(!exercise)return;
  const [phrase,pinyin,task,answer]=exercise;
  const section=document.createElement('section');
- section.className='card a1-mandarin-audio';section.id='a1-mandarin-audio';
+ section.className='card a1-mandarin-audio';section.id='a1-mandarin-audio';section.tabIndex=-1;
  const mk=(type,txt)=>{const el=document.createElement(type);el.textContent=txt;return el;};
  section.append(mk('h3','Écouter et vérifier'),mk('p',task));
  const btn=mk('button','Écouter le dialogue');btn.type='button';
@@ -191,5 +195,19 @@ function mountA1MandarinListening(root,lesson){
   }catch{status.textContent='Lecture audio indisponible. Utilise la transcription comme exercice de lecture.';}
  };
  section.append(btn,status,transcript);
+ const opening=root.querySelector('#a1-inquiry-opening');
+ const form=opening?.querySelector('form');
+ if(form){
+  const linkTo=(id,label)=>{
+   const link=mk('a',label);link.href='#'+id;
+   link.onclick=event=>{event.preventDefault();jumpToStudySection(id);};
+   return link;
+  };
+  const entry=mk('p','');
+  entry.append(linkTo(section.id,'Aller à l’écoute de l’atelier'));
+  if(lesson.id!=='a1-ecoute-reparation')entry.append(' : entraînement distinct du dossier écrit.');
+  form.before(entry);
+  const back=mk('p','');back.append(linkTo(opening.id,'Revenir à ma première réponse'));section.append(back);
+ }
  (root.querySelector('#lesson-labs')??root).append(section);
 }

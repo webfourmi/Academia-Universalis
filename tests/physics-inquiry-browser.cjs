@@ -31,6 +31,65 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
+  const allReadings=[
+   ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
+   ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
+   ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
+   ['referentiels',/\+2 m\/s.*8 m.*2 m/,/6 \+ \(−2\) = 4 m/],
+   ['vitesse-acceleration',/1 m\/s.*0,50 m/,/−2 − \(−5\).*\+1 m\/s²/],
+   ['prevoir-mouvement',/0,40 m\/s.*0,30 s.*0,80 m\/s/,/0,135 m, soit 13,5 cm au lieu de 7,5 cm/],
+   ['forces',/0,50 kg.*\+2,0 à \+1,0 m\/s.*9,81 m\/s²/,/589 − 60 ≈ 529 N/],
+   ['gravitation-chute',/0,30 m.*froissée.*9,81 m\/s²/,/1,0 × 0,247 ≈ 0,247 m/],
+   ['frottements-equilibre',/poids 10 N.*2 N.*5 N.*4 N/,/maximum passe de 3 à 4,5 N.*reste de 2 N/],
+   ['energie',/1,5 m.*8 N.*0°, 90° et 180°/,/travail total vaut 10 − 6 = \+4 J/],
+   ['conservation-energie',/0,50 kg.*0,20 m.*0,18 m.*0,12 m/,/7,0 J passent en énergie cinétique.*environ 2,8 J/],
+   ['quantite-mouvement',/1 kg.*\+4 m\/s.*3 kg.*−2 m\/s/,/−2 N·s.*deviendrait \+4 kg·m\/s/],
+   ['etats-matiere',/0,50 L et 1,00 L.*0,020 mol.*300 K/,/330 ÷ 300 = 1,10/],
+   ['pression-fluides',/10 et 20 cm².*0,25 m.*1 000 kg\/m³/,/2 000 × 0,003 = 6 N.*12 N/],
+   ['agitation-thermique',/300 K.*6,64 × 10⁻²⁷ kg.*3,35 × 10⁻²⁶ kg/,/√50 000 ≈ 224 m\/s/],
+   ['chaleur-changements',/20 g et 40 g.*0 °C.*10 W.*334 kJ/,/16,7 ÷ 334 = 0,050 kg/],
+   ['thermodynamique-premier',/80 J.*30 J de travail au piston.*30 J au gaz/,/120 − 35 = \+85 J/],
+   ['entropie-second',/350 K et 280 K.*60 J/,/180 J.*\+0,05 J\/K/],
+   ['oscillations-pendules',/0,250 m et 1,000 m.*9,81 m\/s².*5°/,/gauche en environ 2,0 s/],
+   ['ondes',/3,0 m\/s.*5 Hz puis à 10 Hz/,/avancé de 0,50 m en 0,25 s/],
+   ['son-acoustique',/343 m\/s.*20 ms et 40 ms/,/4 \+ 3 = 7 m.*20,4 ms/],
+   ['interference-diffraction',/2,0 m.*0,50 mm.*500 nm puis 600 nm/,/10 mm.*cinquième frange claire/],
+   ['reflexion-refraction',/1,00.*1,50.*30°.*45°/,/environ 41,8°/],
+   ['lentilles-images',/focale \+10 cm.*2 cm de haut.*30 cm puis 5 cm/,/pas d’image à distance finie/],
+   ['charges-coulomb',/\+1 µC.*−2 µC.*0,30 m et 0,60 m/,/respectivement 20 et 10 m\/s²/],
+   ['champ-potentiel',/A \(2 V\) à B \(6 V\).*\+3 µC et de −3 µC/,/force électrique est horizontale.*aucun travail/],
+   ['courant-resistance',/3 V.*25 mA.*6 V.*50 mA.*40 mA/,/0,060 × 20 = 1,2 J/],
+   ['kirchhoff-circuits',/6 V.*100 Ω.*300 Ω.*300 Ω est ouverte/,/courant de la source descend de 30 à 20 mA/],
+   ['champs-magnetiques',/\+2 µC.*100 m\/s.*0,50 T.*vers l’est/,/pouce indique le haut.*force part vers le bas/],
+   ['induction-ondes-em',/20 spires.*\+0,002 Wb.*0,10 s.*0,20 s/,/0,30 = 0 V.*≈ 0,267 V/],
+   ['limites-classique',/10 s.*0,10 c et 0,20 c.*1 %/,/10,114 s.*1,14 %/],
+   ['relativite',/0,90 m.*0,80 c.*0,30 m\/ns/,/horloges synchronisées.*5 s.*4 s/],
+   ['photons-photoelectrique',/2,0 eV.*1,5 eV.*3,0 eV/,/photon de 2,2 eV.*plafond de 0,8 eV/],
+   ['quantique-introduction',/2,0 nm.*1, 2 et 3 demi-ondes.*0,20 eV/,/milieu est un nœud.*chacune 1\/2/],
+   ['noyaux-radioactivite',/64 jetons.*tirages sont indépendants.*deux tours/,/1\/√2, soit environ 70,7 %/],
+   ['questions-contemporaines',/2 ms sur A et à 9 ms sur B.*300 km\/ms/,/1 200 ÷ 300 = 4 ms.*5 ms.*1 500 km/],
+   ['puissance',/60 kg.*3,0 m.*12 s.*9,81 m\/s²/,/147 W.*8 s de montée.*221 W/],
+   ['moments',/50 cm.*10 N.*10 cm de l’appui gauche/,/2,0 ÷ 0,50 = 4,0 N/],
+   ['induction-rotation',/une spire.*\+0,004 Wb.*0,02 s/i,/0,00283 Wb.*\+0,12 V.*\+0,28 V/],
+   ['champs-et-courant',/5 cm.*0,10 A.*0,02 T.*0°, 30° et 90°/,/0,06 mN.*0,05 mN.*0,10 mN/],
+
+
+
+
+
+
+  ];
+  assert.deepEqual(allReadings.map(row=>row[0]).sort(),scope.expected.slice().sort());
+  for (const [id,data,lesson] of allReadings){
+   await page.evaluate(id=>spaceLesson('physique',id),id);
+   assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
+   assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
+   assert.match(await page.locator('[data-physics-explained]').textContent(),lesson,id);
+  }
+  await page.evaluate(()=>spaceLesson('physique','referentiels','lesson-physics-lab'));
+  const movingLab=page.locator('#lesson-physics-lab').locator('..');
+  assert.match(await movingLab.textContent(),/position dans le chariot à 3 s.*seule la situation à 3 s est commune/);
+  assert.equal(await page.evaluate(()=>physique.find(row=>row.id==='referentiels').physicsAnnualLab.model(2)),2);
   await page.evaluate(()=>spaceLesson('physique','mesures','physics-inquiry'));
   assert.ok(await panel.getByText(/La pièce fait 15,0 cm/).isVisible());
   const readings=panel.getByRole('table',{name:'Les trois lectures de chaque appareil (en cm)'});
@@ -106,7 +165,7 @@ const {chromium,devices}=require('playwright');
   assert.match(await page.locator('#physics-practice-delayed').textContent(),/Disponible le/);
   assert.equal(await page.evaluate(()=>validPhysicsStudy(S.physicsStudy)),true);
   assert.equal(await page.evaluate(()=>validPhysicsStudy({mesures:{'method-choice':{choice:'invalide'}}})),false);
-  assert.equal(await page.evaluate(()=>validPhysicsStudy({forces:{'method-choice':{choice:'A'}}})),false);
+  assert.equal(await page.evaluate(()=>validPhysicsStudy({energie:{'method-choice':{choice:'A'}}})),false);
   assert.equal(await page.evaluate(()=>validPhysicsStudy({mesures:{'method-choice':{choice:'B',attempt:'Je compare.'}}})),false);
   await page.evaluate(()=>jumpToStudySection('physics-check'));
   await thirdRule.locator('textarea').fill('Identiques. La règle indique trop peu.');
@@ -148,6 +207,14 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
+  for (const [id,data,lesson] of allReadings){
+   assert.match(dump.copy,data);
+   assert.match(dump.copy,lesson);
+   await page.evaluate(id=>spaceLesson('physique',id),id);
+   assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
+   assert.match(await page.locator('[data-physics-explained]').textContent(),lesson,id);
+  }
+
   await page.evaluate(()=>spaceLesson('physique','vitesse-acceleration','physics-practice-method-choice'));
   assert.match(await choice.textContent(),/0 m à 0 s, 6 m à 1 s, 10 m à 2 s et 12 m à 3 s/);
   assert.match(await transfer.textContent(),/24 m à 0 s, 20 m à 1 s, 14 m à 3 s et 8 m à 6 s/);
@@ -173,6 +240,58 @@ const {chromium,devices}=require('playwright');
   assert.match(await transfer.locator('textarea').inputValue(),/durée correspondante/);
   assert.equal(await transfer.locator('[data-physics-check]').evaluate(node=>node.open),false);
   assert.equal(await page.evaluate(()=>validPhysicsStudy(S.physicsStudy)&&S.physicsStudy.mesures['method-choice'].attemptChoice==='B'),true);
+  // The new force evidence uses the same durable choice state without disturbing the two pilots.
+  await page.evaluate(()=>spaceLesson('physique','forces','physics-force-projection'));
+  const forceDiagram=page.locator('[data-physics-force-diagram]');
+  assert.ok(await forceDiagram.getByRole('img',{name:'Quatre forces sur le même chariot'}).isVisible());
+  assert.match(await forceDiagram.textContent(),/aucune ne représente sa vitesse/);
+  assert.equal(await choice.getByRole('radio').count(),3);
+  assert.equal(await transfer.getByRole('radio').count(),0);
+  assert.equal(await choice.locator('[data-physics-check]').count(),0);
+  await choice.getByRole('radio',{name:/B\. Lire le dynamomètre/}).check();
+  await choice.locator('textarea').fill('La traction montre au moins une force horizontale.');
+  await choice.getByRole('button',{name:'Enregistrer ma tentative'}).click();
+  await choice.getByText('Voir le corrigé commenté',{exact:true}).click();
+  assert.ok(await choice.getByText(/\+2,4 N vers la droite.*−2,4 N/).isVisible());
+  await transfer.locator('textarea').fill('La normale est perpendiculaire. Je compare les forces tangentielles.');
+  await transfer.getByRole('button',{name:'Enregistrer ma tentative'}).click();
+  await transfer.getByText('Voir le corrigé commenté',{exact:true}).click();
+  assert.ok(await transfer.getByText(/la résultante tangentielle devient −7 − 3 = −10 N/).isVisible());
+  assert.match(await page.locator('#physics-practice-delayed').textContent(),/Disponible le/);
+  await page.reload();
+  await page.evaluate(()=>spaceLesson('physique','forces','physics-practice-method-choice'));
+  assert.equal(await choice.getByRole('radio',{name:/B\. Lire le dynamomètre/}).isChecked(),true);
+  assert.equal(await page.evaluate(()=>validPhysicsStudy(S.physicsStudy)&&S.physicsStudy.forces['method-choice'].attemptChoice==='B'),true);
+
+  // The new transfer seminar cannot use a legacy answer to unlock its own corrigé.
+  await page.evaluate(()=>spaceLesson('physique','lentilles-images','lesson-seminar'));
+  const oldSeminar=page.locator('#seminar-answer');
+  const newSeminar=page.locator('[data-physics-excellence-seminar]');
+  const newCorr=newSeminar.locator('#physics-excellence-correction');
+  await oldSeminar.fill('Brouillon historique indépendant.');
+  const oldGrades=page.locator('[data-seminar-grades="physique:lentilles-images:seminaire"]');
+  const newGrades=newSeminar.locator('[data-seminar-grades]');
+  await oldGrades.locator('[name=first]').fill('11');
+  await oldGrades.getByRole('button',{name:'Enregistrer les notes'}).click();
+  assert.match(await newSeminar.textContent(),/12 cm.*8 cm/);
+  await newCorr.locator('summary').click();
+  assert.equal(await newCorr.locator('[data-seminar-model]').isVisible(),false);
+  assert.equal(await newCorr.locator('li').count(),4);
+  await newSeminar.locator('#physics-excellence-answer').fill('Je trace les prolongements des rayons et choisis le calcul signé.');
+  assert.ok(await newCorr.getByText(/donc dᵢ = −24 cm/).isVisible());
+  await newGrades.locator('[name=first]').fill('17');
+  await newGrades.getByRole('button',{name:'Enregistrer les notes'}).click();
+  await newSeminar.getByRole('button',{name:'Archiver cette version'}).click();
+  assert.match(await newSeminar.locator('[data-archive-list]').textContent(),/Je trace/);
+  await page.reload();
+  await page.evaluate(()=>spaceLesson('physique','lentilles-images','lesson-seminar'));
+  assert.equal(await oldSeminar.inputValue(),'Brouillon historique indépendant.');
+  assert.match(await newSeminar.locator('#physics-excellence-answer').inputValue(),/Je trace/);
+  assert.equal(await newCorr.evaluate(el=>el.open),false);
+  assert.equal(await page.evaluate(()=>S.seminarArchive['physique:lentilles-images:seminaire-v064'].length),1);
+  assert.equal(await oldGrades.locator('[name=first]').inputValue(),'11');
+  assert.equal(await newGrades.locator('[name=first]').inputValue(),'17');
+  assert.equal(await page.evaluate(()=>S.seminarArchive['physique:lentilles-images:seminaire-v064'][0].grade),17);
   assert.deepEqual(errors,[]);
   console.log('Physique : 40 ouvertures, six cycles, prédiction d’abord, laboratoire de mesures cohérent, données préservées hors connexion.');
  }finally{await browser.close();}

@@ -2,6 +2,7 @@
 const physicsInquiryCycle2={
  'forces':{
   question:'Le même livre est posé sur un plateau de pesée dans le hall, puis dans une cabine qui monte et ralentit. Que peut indiquer différemment le plateau sans que le livre change ?',
+  setup:'Le livre de 0,50 kg est posé sur un plateau horizontal qui indique une force en newtons. Dans le hall, le plateau est immobile. Dans la cabine, la vitesse passe de +2,0 à +1,0 m/s en 1,0 s de façon régulière, en gardant le contact. Le haut est le sens positif ; prends g = 9,81 m/s².',
   prediction:'Choisis plus, autant ou moins que dans le hall. Dessine les forces sur le livre et indique séparément ses directions de vitesse et d’accélération.',
   test:'Cas entièrement virtuel. Garde le livre de 0,50 kg sur le plateau horizontal. Compare le hall au repos et une cabine animée d’une vitesse de +2,0 m/s puis +1,0 m/s après 1,0 s de ralentissement uniforme. Prends le haut positif et compare les indications théoriques du plateau en newtons.',
   result:'Résultats calculés, non mesurés : plateau à environ 4,91 N dans le hall, 4,41 N dans la cabine pendant son ralentissement.',
@@ -12,6 +13,7 @@ const physicsInquiryCycle2={
  },
  'gravitation-chute':{
   question:'Deux feuilles de même masse, l’une plate et l’autre froissée, tombent-elles ensemble ? Qu’est-ce qui changerait sans air ?',
+  setup:'Deux feuilles identiques sont lâchées en même temps, sans élan, à 0,30 m au-dessus d’une table : l’une reste plate, l’autre est froissée sans retirer de papier. Compare la situation dans l’air puis le modèle sans air, où g = 9,81 m/s². Tu peux raisonner sans faire l’essai.',
   prediction:'Annonce un ordre d’arrivée dans l’air puis sans air. Précise ce que tu garderais identique entre les essais et ce qui pourrait te tromper.',
   test:'Option ordinaire sans hauteur : au-dessus d’une table dégagée, lâche depuis la même petite hauteur (20 à 40 cm), sans pousser, deux feuilles identiques dont l’une est froissée. Répète et inverse les mains. L’essai sans air est seulement modélisé : g = 9,81 m/s², départ immobile et trajet de 0,30 m.',
   result:'Le calcul sans air donne environ 0,25 s pour les deux (simulation idéale, pas une mesure). Dans l’air, on s’attend souvent à voir la feuille plate arriver après la boule ; aucun résultat de classe n’est supposé.',
@@ -22,6 +24,7 @@ const physicsInquiryCycle2={
  },
  'frottements-equilibre':{
   question:'Une boîte immobile résiste à une traction horizontale constante. Une force supplémentaire vers le bas peut-elle changer sa réaction sans changer sa trajectoire ?',
+  setup:'Boîte immobile, support horizontal, poids 10 N et coefficient de frottement statique μₛ = 0,30. Traction de 2 N vers la droite. Compare deux cas : sans force ajoutée vers le bas, puis avec une force verticale de 5 N vers le bas. Repose la question si la traction vaut 4 N.',
   prediction:'Avant de calculer, prévois ce qui changerait dans la force de contact perpendiculaire, le frottement effectivement exercé et la traction maximale supportée.',
   test:'Simulation uniquement, sans appuyer ni tirer sur du matériel. Boîte initialement immobile, poids 10 N, traction horizontale 2 N et μₛ = 0,30. Compare une pression ajoutée verticale de 0 N puis 5 N. Rejoue avec la même boîte et une traction horizontale de 4 N.',
   result:'Résultats du modèle de Coulomb : pour une traction de 2 N, frottement de 2 N dans les deux réglages ; seuils 3,0 et 4,5 N. À 4 N de traction, l’équilibre horizontal est impossible sans pression ajoutée mais possible avec la pression de 5 N.',
@@ -32,16 +35,18 @@ const physicsInquiryCycle2={
  },
  'energie':{
   question:'Trois efforts de même intensité accompagnent le même déplacement d’un chariot : vers l’avant, de côté et vers l’arrière. Transfèrent-ils la même énergie au chariot ?',
+  setup:'Le chariot se déplace de 1,5 m vers la droite. La force étudiée est constante et vaut 8 N dans chacun des trois cas. Les angles mesurés entre cette force et le déplacement sont 0°, 90° et 180°. Les autres forces ne sont pas données : on compare le travail de cette force seule.',
   prediction:'Classe les travaux de la force testée. Indique lesquels pourraient être négatifs et distingue travail de cette force et variation totale d’énergie cinétique.',
-  test:'Schéma virtuel, sans chute ni montage. Sur une piste guidée, le point d’application suit toujours un déplacement de 1,5 m vers la droite. Dans trois cas, une force constante de 8 N fait un angle de 0°, de 90° ou de 180° avec ce déplacement. Les autres forces peuvent maintenir le trajet : ne calcule que le travail de la force testée.',
+  test:'Schéma virtuel, sans chute ni montage. Sur une piste guidée, le point d’application suit toujours un déplacement de 1,5 m vers la droite. Calcule le travail de la force testée avec les trois angles fournis. Le guidage impose le trajet ; les autres forces ne sont pas spécifiées.',
   result:'Travaux calculés, non mesurés : +12 J à 0°, 0 J à 90°, −12 J à 180° pour la force testée. Les vitesses d’arrivée ne sont pas prédites sans bilan des autres travaux.',
-  explanation:'Le travail dépend de la composante de la force dans la direction du déplacement ; connaître sa norme ne suffit pas. Pour une force constante, W = Fd cos θ. L’angle θ est mesuré entre les vecteurs force et déplacement ; à 0°, cos θ vaut +1, donc 8 × 1,5 = +12 N·m = +12 J. À 90°, la composante tangente est nulle. À 180°, elle vaut −8 N et le même déplacement donne −12 J. Un travail négatif indique un transfert qui réduit le gain mécanique apporté par cette force, pas une force négative par nature. Le théorème de l’énergie cinétique porte sur la somme des travaux ; dans ce modèle, le guidage impose la trajectoire, mais son rôle énergétique doit être vérifié avant de conclure sur la vitesse.',
+  explanation:'Le travail dépend de la composante de la force dans la direction du déplacement ; connaître sa norme ne suffit pas. Pour une force constante, W = Fd cos θ. L’angle θ est mesuré entre les vecteurs force et déplacement ; à 0°, cos θ vaut +1, donc 8 × 1,5 = +12 N·m = +12 J. À 90°, la composante tangente est nulle. À 180°, elle vaut −8 N et le même déplacement donne −12 J. Un travail négatif est une contribution négative au bilan de l’énergie cinétique du chariot. Il ne dit pas, à lui seul, si le chariot ralentit : les autres forces peuvent produire ensemble un travail positif plus grand. Le théorème de l’énergie cinétique porte sur la somme des travaux ; dans ce modèle, le guidage impose la trajectoire, mais son rôle énergétique doit être vérifié avant de conclure sur la vitesse.',
   trap:'Conclure que la vitesse ne change pas parce que le travail d’une seule force vaut zéro : le travail total peut être différent.',
   prerequisite:'Composante d’un vecteur le long d’un axe ; 1 N·m de travail = 1 J.',
   source:['OpenStax · University Physics 1 · 7.1, travail et produit scalaire','https://openstax.org/books/university-physics-volume-1/pages/7-1-work']
  },
  'conservation-energie':{
   question:'Un pendule virtuel remonte moins haut pour deux réglages de résistance différents. Qu’a-t-on établi sur l’énergie et qu’ignore-t-on encore ?',
+  setup:'Pendule modélisé : masse 0,50 kg, g = 9,81 m/s² et hauteurs mesurées depuis le point bas. Lâché sans élan à 0,20 m, il remonte de l’autre côté jusqu’à 0,18 m (réglage A) ou 0,12 m (réglage B). Sa vitesse est nulle à chaque sommet. Les valeurs sont fictives.',
   prediction:'Prévois quelle comparaison au sommet opposé aiderait à repérer une conversion ou un transfert. Indique ce qu’une simple lecture de hauteur ne te permettrait pas de déterminer.',
   test:'Pendule simulé uniquement. Origine des hauteurs au point bas, masse 0,50 kg, lâcher sans vitesse depuis 0,20 m. Compare deux remontées dont les sommets virtuels sont à 0,18 m (A) et à 0,12 m (B). Au sommet opposé, la vitesse est de nouveau nulle. Ces valeurs sont un jeu pédagogique, non un relevé de laboratoire.',
   result:'Bilans calculés : environ 0,10 J d’énergie mécanique en moins pour A et 0,39 J pour B. À eux seuls, les deux sommets ne donnent pas la répartition des autres formes d’énergie.',
@@ -52,6 +57,7 @@ const physicsInquiryCycle2={
  },
  'quantite-mouvement':{
   question:'Deux chariots virtuels se croiseraient sans interaction. S’ils restent accrochés après un choc, quel mouvement pourrait l’emporter : le plus rapide ou le plus massif ?',
+  setup:'Sur l’axe positif vers la droite, un chariot de 1 kg arrive à +4 m/s et un autre de 3 kg arrive à −2 m/s. Ils restent accrochés. Le modèle suppose que l’impulsion des forces extérieures selon cet axe est négligeable pendant le choc.',
   prediction:'Prévois le sens du mouvement commun et explique ce que tu comparerais. Indique quelle autre grandeur tu vérifierais séparément.',
   test:'Collision horizontale entièrement virtuelle. Axe positif à droite ; le chariot de 1 kg arrive à +4 m/s, celui de 3 kg à −2 m/s. Le modèle les soude et suppose l’impulsion extérieure horizontale négligeable pendant le choc. Compare les sommes avant et après.',
   result:'Résultats calculés, non mesurés : vitesse commune −0,50 m/s, quantité de mouvement totale −2 kg·m/s, énergie cinétique 14 J avant et 0,50 J après.',

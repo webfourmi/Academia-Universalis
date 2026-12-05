@@ -2,6 +2,7 @@
 const physicsInquiryCycle3={
  'etats-matiere':{
   question:'Deux enceintes de démonstration peuvent contenir la même quantité de gaz, à la même température, mais leurs volumes sont différents. Que changera le choix de l’enceinte pour la pression ? Un liquide se comporterait-il de la même façon ?',
+  setup:'Deux enceintes virtuelles de 0,50 L et 1,00 L contiennent chacune 0,020 mol de gaz idéal à 300 K. R = 8,314 J/(mol·K), 1 L = 0,001 m³. Compare leurs pressions absolues ; la comparaison avec un liquide reste qualitative.',
   prediction:'Avant d’ouvrir le résultat, classe les pressions dans les volumes de 0,50 L et 1,00 L. Justifie ton choix en imaginant les particules, puis propose une comparaison qualitative avec un liquide.',
   test:'Utilise seulement deux enceintes virtuelles contenant chacune 0,020 mol de gaz idéal à 300 K. Change le volume de 0,50 L à 1,00 L tout en gardant la température et la quantité de matière fixes. Compare les pressions absolues ; ne manipule aucun récipient pressurisé.',
   result:'Résultats simulés, non mesurés : environ 99,8 kPa dans 0,50 L et 49,9 kPa dans 1,00 L. Le produit pression × volume reste constant dans les deux cas.',
@@ -11,7 +12,8 @@ const physicsInquiryCycle3={
   source:['MIT OpenCourseWare · Jaramillo, cours 7 : transformations de gaz idéaux','https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/mit3_020s21_l07.pdf']
  },
  'pression-fluides':{
-  question:'Deux fenêtres de réservoir sont à la même profondeur mais ne font pas la même taille. Pour mesurer la poussée de l’eau, faut-il comparer seulement leur profondeur ?',
+  question:'Deux fenêtres de réservoir sont à la même profondeur mais ne font pas la même taille. Pour comparer la force nette exercée sur chaque fenêtre, la profondeur suffit-elle ?',
+  setup:'Deux petites fenêtres planes de 10 et 20 cm² sont centrées à 0,25 m sous la même surface d’eau immobile. On suppose la pression uniforme sur chaque fenêtre. L’autre côté est exposé à la même pression atmosphérique qu’à la surface. Prends ρ = 1 000 kg/m³ et g = 9,81 m/s².',
   prediction:'Prédis si les surpressions et les forces nettes exercées sur les deux fenêtres seront égales. Explique séparément ce que pourrait changer la surface.',
   test:'Dans un dispositif virtuel, compare deux très petites fenêtres planes dont les centres sont à 0,25 m sous une même surface d’eau immobile. Leurs aires sont de 10 et 20 cm² ; la face extérieure est à la même pression atmosphérique que la surface de l’eau. Considère la surpression uniforme sur chacune.',
   result:'Résultats simulés, non mesurés : environ 2,45 kPa de surpression aux deux fenêtres. La force nette vaut environ 2,45 N sur la petite et 4,91 N sur la grande.',
@@ -22,26 +24,29 @@ const physicsInquiryCycle3={
  },
  'agitation-thermique':{
   question:'Dans une enceinte virtuelle à température uniforme, des particules légères et lourdes cohabitent. Partager la même température implique-t-il de partager la même vitesse typique ?',
+  setup:'Mélange dilué à l’équilibre, à 300 K. Masse d’un atome d’hélium : 6,64 × 10⁻²⁷ kg ; d’un atome de néon : 3,35 × 10⁻²⁶ kg. Constante de Boltzmann : kB = 1,380649 × 10⁻²³ J/K. La vitesse quadratique moyenne est la racine carrée de la moyenne des carrés des vitesses.',
   prediction:'Compare l’hélium et le néon à 300 K : qui a la plus grande vitesse quadratique moyenne, ou sont-elles égales ? Prédis aussi si leurs énergies de translation moyennes diffèrent.',
   test:'Simule un mélange dilué à l’équilibre, à 300 K. Compare l’hélium (masse par atome 6,64 × 10⁻²⁷ kg) et le néon (3,35 × 10⁻²⁶ kg). Relève les moyennes du modèle par espèce, non la vitesse d’un seul atome ; aucun gaz réel n’est nécessaire.',
   result:'Résultats simulés, non mesurés : les deux moyennes d’énergie valent environ 6,21 × 10⁻²¹ J par atome. Les vitesses quadratiques moyennes valent environ 1,37 × 10³ m/s pour He et 6,09 × 10² m/s pour Ne.',
   explanation:'Dans un mélange idéal monoatomique à l’équilibre, la même température fixe la même énergie cinétique moyenne de translation pour les deux espèces, selon ⟨Ec⟩ = 3kBT/2. En utilisant kB = 1,380649 × 10⁻²³ J/K et T = 300 K, on trouve environ 6,21 × 10⁻²¹ J par particule. Mais cette énergie est aussi m⟨v²⟩/2 : à énergie égale, une masse supérieure exige une valeur inférieure de ⟨v²⟩. La vitesse quadratique moyenne, racine de ⟨v²⟩, est donc plus faible pour le néon. Les vitesses individuelles varient et leurs distributions peuvent se recouvrir ; le calcul ne dit pas que tout atome d’hélium passe devant tout atome de néon. Il ne concerne ni des flux macroscopiques ni des gaz hors équilibre.',
   trap:'Assimiler température et vitesse unique, ou oublier la racine quand on passe de la moyenne des carrés à une vitesse.',
   prerequisite:'Relier énergie cinétique et vitesse, utiliser les kelvins et comparer des masses exprimées en kg.',
-  source:['MIT OpenCourseWare · Cinétique des gaz, §29.4','https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter29.pdf#page=9']
+  source:['MIT OpenCourseWare · Cinétique des gaz, §29.4','https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter29.pdf#page=12']
  },
  'chaleur-changements':{
-  question:'Une courbe de fusion reste parfois plate alors qu’un apport d’énergie se poursuit. Comment savoir si ce plateau vient d’une pause de l’apport ou d’un changement dans la matière ?',
-  prediction:'À puissance reçue identique, compare des masses de glace de 20 g et 40 g déjà à 0 °C. Prédit ce qui change dans l’évolution de leur température et dans la durée du palier.',
+  question:'Une courbe de température est plate pendant un apport d’énergie. Quelle autre observation permettrait de savoir si de la glace est en train de fondre ?',
+  setup:'On compare 20 g et 40 g de glace, toutes deux à 0 °C. Chacune reçoit 10 W sans pertes (1 W = 1 J/s), à pression atmosphérique. Il faut 334 kJ pour fondre 1 kg de glace déjà à 0 °C. Les valeurs sont celles d’un modèle, sans chauffage réel.',
+  prediction:'À puissance reçue identique, compare des masses de glace de 20 g et 40 g déjà à 0 °C. Prédis ce qui change dans leur température et dans la durée du palier. Indique ce qu’il faudrait observer, en plus de la température, pour vérifier la fusion.',
   test:'Dans une simulation sans pertes, à pression voisine de la pression atmosphérique, injecte une puissance thermique constante de 10 W dans chacune des deux quantités fictives de glace initialement à 0 °C. Compare la température et la proportion fondue pendant l’apport ; aucun chauffage réel.',
   result:'Résultats simulés, non mesurés : à 0 °C pendant la coexistence des phases, la fusion complète demande environ 668 s (11,1 min) pour 20 g et 1 336 s (22,3 min) pour 40 g. La quantité liquide augmente tout au long du palier.',
   explanation:'Tant que glace et eau liquide coexistent à l’équilibre à cette pression, la température reste proche de 0 °C. L’énergie transférée ne cesse pas d’entrer : elle transforme une partie du solide en liquide. Pour 20 g de glace, Q = mLf = 0,020 kg × 334 000 J/kg = 6 680 J. À 10 W, soit 10 J/s réellement reçus dans la simulation, la durée vaut Q/P = 668 s. Pour 40 g, le besoin et la durée sont doubles. Avant le palier, de la glace initialement sous 0 °C devrait d’abord se réchauffer ; après lui, l’eau peut se réchauffer. Dans une expérience réelle, pertes, pression, gradients de température et inertie du capteur empêchent d’assimiler automatiquement la courbe au modèle.',
   trap:'Employer mcΔT pendant la fusion et conclure de ΔT = 0 que l’énergie reçue est nulle.',
   prerequisite:'Distinguer puissance et énergie, convertir g en kg et savoir que 1 W = 1 J/s.',
-  source:['UCLA · D. Bauer, capacité thermique et transitions de phase','https://dbauer.physics.ucla.edu/5b/02-specific-heat-and-phase-changes/']
+  source:['OpenStax (Rice University) · University Physics 2, §1.5 : changements d’état','https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes']
  },
  'thermodynamique-premier':{
   question:'Deux gaz virtuels reçoivent le même transfert thermique, mais l’un soulève un piston et l’autre est comprimé. Leur énergie interne évolue-t-elle de la même façon ?',
+  setup:'Prends le gaz seul comme système, sans échange de matière ni changement d’énergie macroscopique. Chaque gaz reçoit 80 J par transfert thermique. Dans A, le gaz fournit 30 J de travail au piston ; dans B, le piston fournit 30 J au gaz.',
   prediction:'Dessine les flèches d’énergie pour chaque gaz. Compare leurs variations d’énergie interne en prenant le gaz seul comme système, sans supposer que chaleur reçue et travail reçu ont le même sens physique.',
   test:'Dans deux bilans virtuels, fixe la chaleur reçue à 80 J et suppose le système fermé, avec énergie macroscopique inchangée. Dans le scénario A, le gaz effectue 30 J de travail sur le piston ; dans le B, l’extérieur effectue 30 J de travail sur le gaz. N’utilise aucun montage réel.',
   result:'Bilans simulés, non mesurés : ΔU = +50 J dans le scénario A et +110 J dans le scénario B. Les 80 J de chaleur reçue sont identiques ; c’est le sens du travail qui change.',
@@ -52,10 +57,11 @@ const physicsInquiryCycle3={
  },
  'entropie-second':{
   question:'Un transfert fait perdre autant d’énergie à un réservoir qu’il en apporte à l’autre. Ce bilan suffit-il à décider lequel des deux sens peut se produire spontanément ?',
+  setup:'Deux réservoirs assez grands pour rester à 350 K et 280 K sont isolés du reste. Compare deux scénarios : 60 J passent du chaud au froid, ou la même énergie passe en sens inverse. Aucun autre transfert ni travail.',
   prediction:'Dans une enceinte isolée du reste, envisage 60 J du thermostat à 350 K vers celui à 280 K, puis la même quantité en sens inverse. Prédis ce que chaque sens implique pour les deux bilans, énergie et entropie.',
   test:'Sur les deux thermostats virtuels de températures fixes, compare le bilan quand 60 J circulent du plus chaud au plus froid et quand le modèle inverse hypothétiquement le signe du transfert. N’ajoute ni appareil ni travail au bilan ; il s’agit d’un test de compatibilité théorique.',
   result:'Calculs simulés, non mesurés : dans les deux sens, le bilan énergétique du couple vaut 0 J. Pour 60 J du chaud vers le froid, ΔS totale ≈ +0,0429 J/K ; pour le sens inverse supposé, ≈ −0,0429 J/K.',
-  explanation:'Le premier principe vérifie seulement que la chaleur perdue par un thermostat est reçue par l’autre. Le second demande aussi que l’entropie totale du couple isolé ne diminue pas. Pour 60 J cédés à 350 K, ΔSchaud = −60/350 ≈ −0,1714 J/K. Pour 60 J reçus à 280 K, ΔSfroid = +60/280 ≈ +0,2143 J/K. La contribution du plus froid l’emporte parce que la même énergie est divisée par une température plus petite, d’où une hausse de 0,0429 J/K. Intervertir les transferts inverse tous les signes et rend ce scénario incompatible avec un échange spontané isolé. Un réfrigérateur peut transférer du froid vers le chaud grâce à une autre frontière et à du travail fourni ; on doit alors refaire le bilan complet.',
+  explanation:'Le premier principe vérifie seulement que la chaleur perdue par un thermostat est reçue par l’autre. Le second demande aussi que l’entropie totale du couple isolé ne diminue pas. Pour 60 J cédés à 350 K, ΔSchaud = −60/350 ≈ −0,1714 J/K. Pour 60 J reçus à 280 K, ΔSfroid = +60/280 ≈ +0,2143 J/K. La contribution du plus froid l’emporte parce que la même énergie est divisée par une température plus petite, d’où une hausse de 0,0429 J/K. Intervertir les transferts inverse tous les signes et rend ce scénario incompatible avec un échange spontané isolé. Un réfrigérateur peut transférer de l’énergie thermique du réservoir froid vers le chaud grâce à un travail fourni ; on doit alors inclure ce travail et refaire le bilan complet.',
   trap:'Annuler les deux variations d’entropie parce que les deux quantités de chaleur s’annulent, ou utiliser des degrés Celsius dans Q/T.',
   prerequisite:'Distinguer le système isolé de ses sous-systèmes, travailler en kelvins et interpréter un bilan signé.',
   source:['MIT OpenCourseWare · Heat Transfer and the Second Law, bilan d’entropie','https://ocw.mit.edu/courses/2-141-modeling-and-simulation-of-dynamic-systems-fall-2006/5b5774760fca05d98c89ba06b88808d0_heat_transfer.pdf']

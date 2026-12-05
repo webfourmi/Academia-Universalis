@@ -8,7 +8,8 @@ registerA1Inquiry({psychologie:{
   'Après l’ajout d’un tutoriel au musée, plus de visiteurs terminent le parcours. Comment transformer « le tutoriel rassure » en proposition à mettre à l’épreuve ?',
   'Prédire, avant observation, un critère précis : par exemple moins d’abandons à la première bifurcation lorsque le tutoriel est présent. Comparer des créneaux avec et sans tutoriel rendus comparables, annoter fréquentation et accompagnement, recueillir séparément le sentiment de confiance. Terminer le parcours n’est pas à lui seul une mesure de confiance.',
   'Une observation peut-elle contredire une théorie si aucun résultat possible n’était annoncé à l’avance ?',
-  'Pour mettre l’idée à l’épreuve, traduire la théorie en prédiction opérationnelle et préciser ce qui compterait contre elle. Expliquer après coup n’est pas la même chose que risquer une prédiction.'
+  'Pour mettre l’idée à l’épreuve, traduire la théorie en prédiction opérationnelle et préciser ce qui compterait contre elle. Expliquer après coup n’est pas la même chose que risquer une prédiction.',
+  "Données fictives : deux groupes comparables relisent le même texte pendant 5 min. Le texte comporte 10 erreurs. En moyenne, le groupe au calme en repère 7 et celui exposé à un bruit uniforme en repère 5. On ne connaît ni la dispersion ni les fausses alertes. Quel résultat contredirait une hypothèse chiffrée sur les erreurs repérées ?"
  ],
  'methodes':[
   'Les lecteurs qui surlignent davantage obtiennent de meilleures notes. Que faudrait-il faire pour savoir si le surlignage y contribue ?',
@@ -18,17 +19,19 @@ registerA1Inquiry({psychologie:{
   'Un espace de travail partagé compare les retards de salariés ayant choisi un rappel automatique et des autres. Dessine un test qui évite de comparer seulement des publics différents.',
   'Répartir la présence du rappel par tirage au sort, avec information et volontariat ; garder la même définition du retard et des horaires comparables, journaliser le rappel réellement reçu et les absences. L’affectation aide à attribuer un écart au rappel, mais ne rend pas les volontaires représentatifs de toute l’organisation.',
   'Quelle différence entre tirer au sort les participants dans une population et tirer au sort leur condition une fois recrutés ?',
-  'Le premier tirage concerne la représentativité sous réserve de non-réponse ; le second facilite l’attribution d’une différence à la condition chez les participants étudiés.'
+  'Le premier tirage concerne la représentativité sous réserve de non-réponse ; le second facilite l’attribution d’une différence à la condition chez les participants étudiés.',
+  "Deux dossiers fictifs. D’abord, les étudiants déclarent leur surlignage et leurs notes : les deux augmentent ensemble. Ensuite, 24 volontaires sont répartis au hasard, 12 avec surlignage et 12 sans ; même texte, même durée et même test de rappel. Le premier groupe obtient 13/20 de moyenne, le second 12/20. On ne connaît ni les scores individuels ni leur dispersion."
  ],
  'mesures-psy':[
   'Un outil donne un résultat très stable quand on le répète. Suffit-il pour comparer la compréhension de deux publics ?',
   'Imagine une erreur que la répétition ne détecterait pas ; indique une mesure indépendante utile.',
   'Cas fictif : un test écrit ordonne de façon stable les mêmes lecteurs à deux reprises. Les lecteurs débutants dans la langue du questionnaire obtiennent des scores bas, mais leurs explications orales dans leur langue montrent la compréhension du sujet.',
   'La stabilité des scores soutient la fidélité dans ces conditions, non l’interprétation du score comme compréhension seule. Le canal écrit et la maîtrise de sa langue peuvent modifier l’accès aux items. Confronter à une production indépendante vise une preuve de validité de l’usage. L’oral peut aussi introduire des biais, si la consigne ou la personne qui évalue change : il ne faut pas le tenir pour un étalon parfait.',
-  'Une plateforme mesure la « concentration » via le nombre de clics dans une simulation. Que faudrait-il établir avant de comparer un clavier et un écran tactile ?',
-  'Définir la concentration et vérifier si les clics la reflètent de manière comparable. Contrôler que précision et coût d’un geste sont similaires ; relever un indicateur indépendant, par exemple la détection d’une cible avec temps imposé. Stabilité des clics et égalité de leur sens sont deux questions distinctes.',
+  'Une application d’apprentissage appelle « engagement » le nombre de pages ouvertes. Dans une version, une page charge tout le chapitre ; dans l’autre, chaque section s’ouvre séparément. Que peux-tu conclure si la seconde version produit plus d’ouvertures ? Propose un résultat observable et un contrôle qui changeraient ton interprétation.',
+  'Le nombre d’ouvertures change mécaniquement avec le découpage : il ne suffit pas pour comparer l’engagement. Dire d’abord ce que l’on cherche à mesurer, par exemple la persistance volontaire. Présenter le même contenu et le même temps disponible, répartir les versions comparables et relever un indice indépendant, comme la reprise volontaire d’un chapitre dans une fenêtre fixée. Même cet indice peut dépendre de l’organisation du temps.',
   'Comment un score pourrait-il perdre en stabilité alors que le dispositif fonctionne bien ?',
-  'Si le construit lui-même fluctue, par exemple la fatigue, la variation sur un vrai délai peut être informative. Il faut nommer ce qui est supposé stable et dans quelles conditions.'
+  'Si le construit lui-même fluctue, par exemple la fatigue, la variation sur un vrai délai peut être informative. Il faut nommer ce qui est supposé stable et dans quelles conditions.',
+  "Un test écrit fictif classe les mêmes étudiants presque dans le même ordre deux fois. Les débutants dans la langue du test y obtiennent des scores faibles, mais expliquent correctement le sujet à l’oral dans leur langue habituelle. Les mêmes critères de contenu sont recherchés ; aucun des deux formats n’est un étalon parfait. Distingue stabilité du classement et interprétation du score."
  ],
  'ethique-psy':[
   'Une participation à un atelier est dite facultative, mais le responsable de la notation invite personnellement chaque élève. Est-ce un choix libre ?',
@@ -38,17 +41,19 @@ registerA1Inquiry({psychologie:{
   'Un club veut publier les réponses de quatre personnes sans leurs noms, mais conserve les dates précises et les citations originales. Comment garder une trace vérifiable en réduisant l’exposition ?',
   'Vérifier si la question exige des réponses individuelles ; publier éventuellement les consignes, effectifs agrégés et méthode, en évitant les citations reconnaissables et dates exactes. Informer des usages et du retrait avant collecte. Selon la taille et la sensibilité, même des agrégats peuvent exposer des personnes : s’assurer des règles de partage.',
   'Une personne peut-elle avoir donné son accord tout en étant exposée à un risque de justice ou de confidentialité mal traité ?',
-  'Oui : l’accord ne règle ni la minimisation, ni la répartition des risques et bénéfices, ni la sécurité d’accès. Ces exigences se vérifient séparément.'
+  'Oui : l’accord ne règle ni la minimisation, ni la répartition des risques et bénéfices, ni la sécurité d’accès. Ces exigences se vérifient séparément.',
+  "Atelier fictif, sans collecte réelle. Le notateur invite chaque élève et peut voir qui participe. Une tâche équivalente de même durée existe, mais elle n’est pas annoncée. Le fichier prévu contient un code, la date exacte et un motif personnel inutile au travail. Identifie un risque lié au refus et un risque lié au fichier."
  ],
  'prereg-psy':[
   'Une équipe découvre après l’essai que seule une des cinq mesures donne un résultat favorable. Peut-elle l’annoncer comme la mesure principale prévue ?',
   'Indique ce que tu écrirais avant de recevoir les données et un événement qui justifierait de s’écarter du plan.',
   'Données fictives : le protocole horodaté annonce un score principal et deux ordres, 18 personnes par ordre. Il manque 2 paires dans AB et 5 dans BA. Un second score paraît prometteur après lecture des résultats.',
   'Il reste 16 et 13 paires, soit 29 sur 36. Les absences sont plus nombreuses dans BA ; si elles traduisent une difficulté particulière, le résultat des paires complètes est sélectif. Conserver l’analyse prévue, signaler motifs et sensibilité et présenter le second score comme exploratoire. Un changement transparent ne rend pas l’analyse sans valeur, mais elle n’apporte pas la même preuve qu’un test annoncé.',
-  'Des mesures de temps de réaction ont été perdues lors d’une coupure informatique. Le plan ne couvrait pas cette panne. Comment rédiger un rapport transparent sans masquer l’événement ?',
-  'Conserver le plan original, l’heure et la nature de l’écart, les comptes par condition, les raisons qui permettent ou non d’attribuer les pertes à la panne ; donner le résultat selon une règle explicite et une analyse de sensibilité. Ne pas remplacer un temps perdu par zéro ni présenter l’ajustement comme prévu.',
+  'Journal d’une étude fictive de lecture. Le 8 juin, avant d’examiner les résultats, le protocole annonce comme résultat principal le nombre de mots rappelés à 48 h et l’analyse sur paires complètes. Le 12 juin, les deux scores à 48 h sont disponibles pour 26 paires, et une équipe propose après lecture des résultats de comparer aussi les seuls mots longs. Le serveur a perdu toutes les mesures annoncées comme secondaires à 7 jours. Dans le rapport, quel statut donnes-tu à chacune des trois comparaisons ? Indique la limite même pour celle qui suit le plan.',
+  'Le résultat principal à 48 h relève du test annoncé : estimer le contraste avec les 26 paires, sans supposer celles-ci représentatives des absents ; il manque le nombre prévu et les motifs des pertes. Les mots longs, choisis après lecture, forment une analyse exploratoire, à éprouver sur de nouvelles données. À 7 jours, aucune mesure n’est disponible : comparaison non calculable, à distinguer d’un résultat nul. Conserver plan et écarts datés.',
   'Pourquoi une hypothèse plausible formulée après les données a-t-elle besoin d’un nouvel essai pour jouer le rôle d’une prédiction ?',
-  'Un même jeu a servi à la choisir et à la soutenir. Un jeu nouveau, avec hypothèse et décision écrites d’avance, met réellement sa capacité prédictive à l’épreuve.'
+  'Un même jeu a servi à la choisir et à la soutenir. Un jeu nouveau, avec hypothèse et décision écrites d’avance, met réellement sa capacité prédictive à l’épreuve.',
+  "Protocole fictif horodaté : le score de rappel sur 20 est l’indicateur principal, parmi cinq mesures. Deux ordres sont prévus, AB et BA, avec 18 participants chacun. Il manque 2 paires en AB et 5 en BA ; une paire complète comprend un score sous A et B. Un autre score paraît favorable après découverte des résultats."
  ],
  'perception':[
   'Un pictogramme ambigu paraît différent selon les icônes qui l’entourent. L’œil reçoit-il nécessairement un signal différent sur le pictogramme central ?',
@@ -58,7 +63,8 @@ registerA1Inquiry({psychologie:{
   'Un avertissement discret est mieux lu lorsque son écran ressemble à une page de réservation. Comment isoler une contribution du contexte plutôt que de la taille de l’avertissement ?',
   'Conserver mêmes pixels, taille, contraste, position et durée pour l’avertissement ; modifier le reste de l’écran, contrebalancer l’ordre et recueillir ce qui a été réellement lu. Une comparaison avec réponse ouverte limite l’indice dans la question ; le contexte peut encore modifier l’attention.',
   'Pourquoi demander « avez-vous vu le bus ? » ne renseigne-t-il pas de la même façon que demander « qu’avez-vous vu ? » ?',
-  'Nommer le bus fournit une catégorie et peut modifier la réponse. Une question ouverte réduit ce guidage sans supprimer toutes les attentes.'
+  'Nommer le bus fournit une catégorie et peut modifier la réponse. Une question ouverte réduit ce guidage sans supprimer toutes les attentes.',
+  "Même pictogramme central fictif, même taille et même luminance, avec deux entourages différents. En contexte transport, 18 réponses « bus » sur 24 ; en contexte objets, 9 sur 24. Deux ordres d’exposition sont utilisés. L’enquête ne mesure que le choix final. Distingue ce qui est maintenu constant et ce que le choix permet d’inférer."
  ],
  'attention':[
   'Une personne trouve moins de mots cibles pendant une conversation. Est-ce obligatoirement une baisse globale d’attention ?',
@@ -68,7 +74,8 @@ registerA1Inquiry({psychologie:{
   'En préparant une recette, une personne ralentit pendant l’écoute d’un message mais fait moins d’erreurs. Quelle comparaison distingue une dégradation d’un changement de stratégie ?',
   'Chronométrer et compter les erreurs avec recette et message d’exigences comparables, seuls puis ensemble ; relever aussi la compréhension du message et alterner l’ordre. Le ralentissement accompagné d’une meilleure précision peut correspondre à un compromis, sans démontrer une perte de capacité.',
   'Pourquoi vérifier que la seconde tâche est accomplie quand la performance de la première ne bouge pas ?',
-  'La personne peut avoir abandonné ou sacrifié la seconde tâche. La stabilité de la première ne démontre donc pas une absence d’interférence totale.'
+  'La personne peut avoir abandonné ou sacrifié la seconde tâche. La stabilité de la première ne démontre donc pas une absence d’interférence totale.',
+  "Cas fictif : 25 cibles possibles dans chaque condition, 22 trouvées seul et 18 pendant une conversation. Dans la conversation, 4 réponses sur 5 sont correctes. L’ordre est alterné dans le dispositif ; les fausses alertes et les temps de réponse ne sont pas fournis. Calcule l’écart puis explique pourquoi il ne mesure pas toute l’attention."
  ],
  'mecanismes-memoire':[
   'Une personne ne peut pas produire un nom sans aide, mais l’identifie parmi des propositions. Quelle différence le test rend-il visible ?',
@@ -78,7 +85,8 @@ registerA1Inquiry({psychologie:{
   'Une équipe de formation évalue un geste en laissant d’abord un guide illustré, puis, une semaine plus tard, sans guide. Le score baisse. Que manque-t-il pour savoir si le délai est en cause ?',
   'Comparer avec et sans guide au même délai, sur gestes équivalents et ordre équilibré, puis faire varier le délai séparément. La présence d’indices et le temps écoulé changent ensemble dans la première observation ; on ne peut attribuer la différence à l’un des deux isolément.',
   'Reconnaître un mot très familier prouve-t-il qu’on se rappelle le contexte exact où on l’a appris ?',
-  'Non. La familiarité peut soutenir l’identification sans mémoire de la source ; une autre tâche doit demander et contrôler le contexte.'
+  'Non. La familiarité peut soutenir l’identification sans mémoire de la source ; une autre tâche doit demander et contrôler le contexte.',
+  "Cas fictif : deux listes de 12 noms, même délai, ordre équilibré dans le dispositif. Une personne produit 3 noms sans aide. Pour l’autre liste, elle en identifie correctement 8 parmi des choix incluant des propositions plausibles mais fausses. Le nombre d’options et de fausses reconnaissances n’est pas donné. Explique la différence des demandes avant de comparer les scores."
  ],
  'memoire':[
   'Relire procure une impression de maîtrise. Est-ce que cette impression prédit ce qu’on peut restituer plusieurs jours plus tard ?',
@@ -88,7 +96,8 @@ registerA1Inquiry({psychologie:{
   'Des musiciens répètent avec ou sans partition. On veut savoir s’ils reconstruisent la mélodie le lendemain. Quelle épreuve viserait la rétention plutôt que la fluidité de la répétition ?',
   'Attribuer des morceaux de difficulté comparable aux deux conditions et équilibrer l’ordre ; même durée d’étude. Le lendemain, demander de jouer sans partition et coder les séquences réussies et erreurs, avec même délai. La fluidité observée pendant la répétition guidée n’est pas cette performance différée.',
   'Une récupération difficile pendant la séance annonce-t-elle nécessairement un apprentissage moins durable ?',
-  'Non ; l’effort ressenti et la rétention sont distincts. Il faut un test différé commun, pas seulement la facilité pendant l’entraînement.'
+  'Non ; l’effort ressenti et la rétention sont distincts. Il faut un test différé commun, pas seulement la facilité pendant l’entraînement.',
+  "Deux listes fictives équilibrées entre groupes avec le même temps de travail. Après 7 jours, le rappel sans aide donne 8 mots sur 15 après récupération active et 5 sur 15 après relecture. Juste après l’entraînement, la relecture paraît plus facile. Calcule l’écart différé et précise ce que mesure, et ne mesure pas, cette impression."
  ],
  'apprentissage':[
   'Deux groupes ont autant de temps au total pour apprendre. Peut-on comparer les calendriers si leur dernière séance n’a pas lieu le même jour ?',
@@ -98,7 +107,8 @@ registerA1Inquiry({psychologie:{
   'Une association enseigne deux gestes en laissant un accès libre aux vidéos. Le groupe suivant le calendrier distribué consulte les solutions plus souvent. Comment distinguer calendrier et retour correctif ?',
   'Figer la durée, proposer les mêmes corrections après chaque tentative ou mesurer séparément leurs consultations, randomiser gestes et ordre, puis évaluer au même délai. L’accès libre peut faire varier une seconde cause, que les groupes ne doivent pas différer involontairement sur le plan.',
   'Pourquoi demander de reconstruire une explication après deux jours est-il différent de relire la solution au même moment ?',
-  'Reconstruire oblige à récupérer l’information avant retour et révèle les lacunes ; relire fournit immédiatement les indices. Les deux actes ne donnent pas la même preuve de disponibilité sans aide.'
+  'Reconstruire oblige à récupérer l’information avant retour et révèle les lacunes ; relire fournit immédiatement les indices. Les deux actes ne donnent pas la même preuve de disponibilité sans aide.',
+  "Deux calendriers fictifs : A, 30 min le lundi ; B, 10 min le lundi, le mercredi et le vendredi. Même contenu et même test le samedi. B obtient 14/20 et A 11/20 ; depuis la dernière séance il s’est écoulé 1 jour chez B et 5 chez A. Distingue une question pratique à date fixe et une question causale sur l’espacement."
  ],
  'conditionnement-psy':[
   'Une lampe annonçait toujours le début d’un jeu. L’anticipation faiblit quand elle cesse de l’annoncer. L’apprentissage initial a-t-il nécessairement disparu ?',
@@ -108,17 +118,19 @@ registerA1Inquiry({psychologie:{
   'Un bouton est pressé plus souvent lorsqu’il produit des points. Puis un son annonce un écran sans que le joueur agisse. Distingue les régularités qui sont apprises.',
   'Dans le premier cas, la conséquence dépend de l’action : apprentissage opérant possible. Dans le second, le son précède un événement indépendamment de l’action : relation prédictive entre signaux. Les comportements observables peuvent coexister, il faut identifier la contingence lors de chaque comparaison.',
   'Peut-on appeler « récompense de l’action » un événement qui survient aussi souvent sans cette action ?',
-  'Pas sur cette seule base : le renforcement opérant suppose une relation entre l’action et sa conséquence. Vérifier la probabilité conditionnelle de l’événement avec et sans l’action.'
+  'Pas sur cette seule base : le renforcement opérant suppose une relation entre l’action et sa conséquence. Vérifier la probabilité conditionnelle de l’événement avec et sans l’action.',
+  "Jeu fictif. D’abord une lumière annonce l’ouverture du jeu ; le joueur tourne la tête quand il la voit. Ensuite la lumière apparaît sans jeu et cette orientation diminue. Le lendemain, dans le premier décor, l’orientation revient brièvement sans ouverture du jeu. Le retour au décor et le délai changent ensemble : que peut-on conclure de chacun séparément ?"
  ],
  'developpement-psy':[
   'Des bébés d’âges différents écoutent plus ou moins longtemps une parole qui leur est adressée. Peut-on lire une trajectoire de développement dans cette seule comparaison ?',
   'Précise ce qu’il faudrait noter sur l’âge, la langue entendue et le protocole avant d’expliquer un écart.',
-  'Résultat authentique : dans ManyBabies 1 (2020), 67 laboratoires ont comparé la préférence pour une parole adressée aux bébés plutôt qu’aux adultes. L’effet moyen était plus marqué chez les bébés plus âgés, et variait aussi selon la procédure et la correspondance linguistique avec les stimuli. Lien de l’étude dans la leçon.',
+  'Résultat authentique : l’échantillon final analysé dans l’article ManyBabies 1 (2020) compte 2 329 bébés monolingues de 67 laboratoires. Les auteurs comparent l’écoute d’une parole adressée aux bébés et d’une parole adressée aux adultes. Le contraste moyen est plus marqué chez les bébés plus âgés et varie selon la procédure et le contexte linguistique. Le nombre de laboratoires ayant participé au projet ne désigne pas nécessairement ceux retenus dans cette analyse. Lien de l’étude dans la leçon.',
   'La comparaison d’âges renseigne sur des différences entre participants, pas sur l’évolution du même enfant ; l’environnement linguistique et la procédure d’écoute font varier le contraste. Regrouper les résultats de plusieurs sites rend cette hétérogénéité visible, sans identifier une cause unique. Un suivi avec mesures comparables apporte des trajectoires individuelles, mais peut subir habituation et abandons. Une moyenne ne fixe ni jalon universel ni interprétation individuelle.',
   'Dans des ateliers de langue, des débutants plus âgés progressent plus vite au premier mois, mais plusieurs abandonnent ensuite. Que faut-il rapporter pour comparer la progression ?',
   'Suivre les mêmes individus, indiquer niveaux et effectifs à chaque étape, documenter raisons et profils des abandons, puis comparer les résultats selon hypothèses de pertes. Une moyenne des seuls présents peut refléter la sélection plutôt qu’une différence de changement.',
   'Quelle information un échantillon transversal ne fournit-il pas directement sur chaque participant ?',
-  'Il ne mesure pas son évolution dans le temps. Comparer des personnes d’âges différents à une date n’est pas observer une même personne en vieillissant.'
+  'Il ne mesure pas son évolution dans le temps. Comparer des personnes d’âges différents à une date n’est pas observer une même personne en vieillissant.',
+  "Étude réelle ManyBabies 1 (2020) : l’analyse finale comprend 2 329 bébés monolingues de 67 laboratoires. Elle compare l’écoute d’une parole destinée aux bébés et d’une parole destinée aux adultes. Le contraste moyen est plus marqué chez les bébés plus âgés ; procédure et contexte linguistique varient aussi. Cette comparaison d’âges n’est pas un suivi de chaque enfant."
  ],
  'cerveau-comportement':[
   'Une zone du cerveau montre un signal plus fort pendant une tâche difficile. Peut-on en déduire qu’elle suffit à accomplir la tâche ?',
@@ -128,7 +140,8 @@ registerA1Inquiry({psychologie:{
   'Une comparaison de deux tâches de langage révèle un signal commun. Comment formuler une conclusion qui n’emploie pas « centre de la compréhension » ?',
   'Décrire la région et la différence observée pour le contraste retenu. Une composante commune peut être l’attention, les consignes ou le traitement du langage. Comparer une tâche sans langage mais à exigences proches et préciser ce que le dispositif mesure.',
   'Pourquoi une mesure neuronale corrélée à une action peut-elle être une conséquence plutôt que sa cause ?',
-  'L’action ou sa préparation peut modifier le signal ; un facteur tiers peut aussi agir sur les deux. L’ordre temporel et une comparaison adéquate sont nécessaires mais ne suffisent pas seuls.'
+  'L’action ou sa préparation peut modifier le signal ; un facteur tiers peut aussi agir sur les deux. L’ordre temporel et une comparaison adéquate sont nécessaires mais ne suffisent pas seuls.',
+  "Cas fictif : calcul simple, calcul difficile et troisième tâche lente sans calcul complexe. Par rapport au calcul simple, le calcul difficile dure plus longtemps et s’accompagne d’un signal plus élevé ; la troisième tâche augmente aussi le signal. Aucune intervention sur le cerveau ni mesure neuronale individuelle n’est fournie. Propose deux mécanismes compatibles avec ce signal."
  ],
  'emotions':[
   'Deux personnes ressentent leur cœur battre plus vite au même moment, mais ne décrivent pas la même émotion. Les mesures se contredisent-elles ?',
@@ -138,7 +151,8 @@ registerA1Inquiry({psychologie:{
   'Un sondage sur un spectacle trouve peu de réponses « peur » mais de nombreux mouvements de recul. Que mesurer pour discuter les explications plutôt que reclasser de force les personnes ?',
   'Distinguer observation comportementale, consigne, surprise du stimulus et mots choisis par les personnes ; recueillir leurs descriptions libres et comparer des scènes aux effets sensoriels proches. On peut soutenir plusieurs explications sans inférer une émotion précise pour chaque observation.',
   'Une posture observée et le récit d’une personne renseignent-ils forcément la même variable ?',
-  'Non. La posture est un indice comportemental, le récit une expérience déclarée ; ils ne sont ni interchangeables ni nécessairement incompatibles.'
+  'Non. La posture est un indice comportemental, le récit une expérience déclarée ; ils ne sont ni interchangeables ni nécessairement incompatibles.',
+  "Deux rôles d’une scène fictive font le même effort bref. Chez chacun, le rythme cardiaque augmente de 15 battements par minute. Ensuite l’un s’attend à une course et dit être enthousiaste ; l’autre s’attend à parler en public et se dit nerveux. Aucun enregistrement ni diagnostic réel. Distingue signal, situation et ressenti déclaré."
  ],
  'distributions-psy':[
   'Un groupe obtient une meilleure moyenne mais les scores se mélangent. Peut-on deviner le groupe d’une personne à partir de sa seule valeur ?',
@@ -148,7 +162,8 @@ registerA1Inquiry({psychologie:{
   'Une médiathèque veut réserver un accompagnement à tout public jugé « lent » parce qu’un de ses créneaux a une moyenne élevée. Que doit-elle vérifier avant d’étiqueter les visiteurs ?',
   'Examiner la distribution, les tailles des groupes, les appareils et horaires comparés et le recouvrement. Vérifier si plusieurs temps extrêmes portent l’écart et si le besoin d’aide peut être observé directement. Une moyenne par créneau n’est pas un critère individuel valide.',
   'Quelle conséquence une seule valeur extrême a-t-elle typiquement sur moyenne et médiane ?',
-  'La moyenne peut beaucoup changer car elle dépend de chaque valeur ; la médiane suit le rang central et peut rester identique.'
+  'La moyenne peut beaucoup changer car elle dépend de chaque valeur ; la médiane suit le rang central et peut rester identique.',
+  "Scores fictifs sur la même échelle : A = 4, 5, 6, 8, 17 ; B = 5, 6, 7, 8, 9. Il y a cinq scores par groupe. Dans une variante, remplace seulement 17 par 10. Calcule moyennes et médianes avant et après le remplacement. Le score 8 appartient-il à un seul groupe ?"
  ],
  'sociale':[
   'Une personne rejoint l’avis d’un groupe. A-t-elle changé de conviction ou seulement rendu sa réponse conforme en public ?',
@@ -158,7 +173,8 @@ registerA1Inquiry({psychologie:{
   'Un forum affiche le vote majoritaire avant que les lecteurs évaluent une proposition. Quel contrôle aide à distinguer information nouvelle et pression d’appartenance ?',
   'Comparer vote visible ou masqué, et réponse publique ou anonyme, en décrivant les arguments séparément du nombre d’adhésions. Un changement même en privé est compatible avec un effet informationnel ; une variation surtout publique soutient un effet normatif possible. Les mécanismes ne sont pas diagnostiqués individuellement.',
   'Un ralliement observé sans présence du groupe réfute-t-il toute influence sociale ?',
-  'Non ; des informations, normes intériorisées ou attentes persistent en privé. La comparaison ne tranche pas par un indicateur unique.'
+  'Non ; des informations, normes intériorisées ou attentes persistent en privé. La comparaison ne tranche pas par un indicateur unique.',
+  "Scénario fictif : avec le même avis du groupe, la même image et la même consigne, 7 personnes sur 20 se rallient en privé et 13 sur 20 à voix haute. Aucun accès à leur conviction ultérieure n’est fourni. Calcule l’écart entre les taux et explique pourquoi il ne dit pas, à lui seul, qui croit vraiment l’avis du groupe."
  ],
  'detection-signal-psy':[
   'Un lecteur signale plus d’anomalies dans un tableau après une consigne de vigilance. Les détecte-t-il mieux ou ose-t-il simplement signaler plus souvent ?',
@@ -168,7 +184,8 @@ registerA1Inquiry({psychologie:{
   'Un bibliothécaire reçoit plus de signalements de doublons après avoir simplifié son formulaire. Avant de dire que le contrôle s’est amélioré, quel petit jeu de vérification construit-il ?',
   'Préparer un ensemble de notices avec vrais doublons connus et un autre sans doublons, équilibrer l’usage du formulaire, puis compter séparément détections et alertes injustifiées. Un gain de signalements seul n’indique pas de meilleur tri. Préciser le coût de chaque erreur, selon la tâche.',
   'Pourquoi ne divise-t-on pas les fausses alarmes par tous les essais ?',
-  'Le taux est conditionné à l’absence du signal : seules ces occasions permettent une fausse alarme. Le diviser par tout change le taux avec la fréquence du signal.'
+  'Le taux est conditionné à l’absence du signal : seules ces occasions permettent une fausse alarme. Le diviser par tout change le taux avec la fréquence du signal.',
+  "Deux séries fictives de 40 tableaux, avec 20 anomalies et 20 tableaux sans anomalie dans chacune. Avant la consigne : 11 détections et 3 fausses alertes. Après : 15 et 7. Une détection se rapporte aux essais où l’anomalie est présente ; une fausse alerte aux essais où elle est absente. Calcule les deux taux avant et après."
  ],
  'incertitude-psy':[
   'Deux essais trouvent le même écart de score. Les conclusions sont-elles aussi précises l’une que l’autre ?',
@@ -178,7 +195,8 @@ registerA1Inquiry({psychologie:{
   'Deux interfaces diffèrent de 1 seconde dans les résultats, mais l’équipe tolère au plus 0,5 seconde d’allongement. Comment décide-t-elle si le résultat suffit ?',
   'Écrire le seuil avant interprétation, comparer l’intervalle estimé au seuil dans le bon sens et vérifier les hypothèses, pas seulement la valeur centrale. Si l’intervalle contient des différences acceptables et inacceptables, l’essai ne tranche pas. Précision et intérêt pratique ne sont pas équivalents.',
   'Une absence de rejet d’une hypothèse nulle établit-elle l’équivalence pratique ?',
-  'Non. L’essai peut être imprécis ; établir l’équivalence exige des bornes d’intérêt annoncées et des données suffisamment précises par rapport à ces bornes.'
+  'Non. L’essai peut être imprécis ; établir l’équivalence exige des bornes d’intérêt annoncées et des données suffisamment précises par rapport à ces bornes.',
+  "Deux estimations fictives du même écart sur un score de 30 : +3 points dans chaque essai. Intervalles à 95 %, calculés selon la même méthode : [−2 ; +8] et [+1 ; +5]. Le seuil de bénéfice jugé pratique est +4 points ; zéro signifie aucun écart. Compare les largeurs et examine les deux seuils séparément."
  ],
  'replication-psy':[
   'Une analyse est relancée et fournit le même tableau. L’affirmation psychologique est-elle pour autant éprouvée auprès de nouvelles personnes ?',
@@ -188,7 +206,8 @@ registerA1Inquiry({psychologie:{
   'Un animateur trouve le même score global dans une autre ville mais change la langue de la consigne et le nombre d’essais. Que doit-il conserver dans son rapport avant de dire « reproduit » ?',
   'Documenter population, différence de procédure et nombre d’essais ; vérifier si le score est comparable et estimer l’incertitude. La nouvelle réalisation éprouve le phénomène sous des conditions partiellement différentes. Un total égal n’établit pas la même relation ni la portée universelle.',
   'Pourquoi la seule présence de zéro dans un intervalle ne contredit-elle pas une autre étude qui l’exclut ?',
-  'Le premier intervalle peut aussi être compatible avec une taille d’effet proche de celle de l’autre. Pour établir une différence, comparer les estimations avec une analyse adaptée.'
+  'Le premier intervalle peut aussi être compatible avec une taille d’effet proche de celle de l’autre. Pour établir une différence, comparer les estimations avec une analyse adaptée.',
+  "Données fictives, même score et même méthode d’intervalle. Étude initiale : +4 points, intervalle [1 ; 7]. La même estimation ressort du même fichier et du même code. Un autre campus recueille de nouvelles observations après une autre réunion d’information : +3 points, intervalle [−1 ; 7]. Compare la nature des vérifications et la portée des deux estimations."
  ],
  'culture-psy':[
   'Deux lieux utilisent exactement les mêmes mots dans une traduction, mais une réponse polie prend un sens différent. Peut-on comparer les moyennes ?',
@@ -198,7 +217,8 @@ registerA1Inquiry({psychologie:{
   'Une billetterie compare deux pays avec un même bouton « je préfère attendre ». Une version traduit « je dois attendre ». Comment préparer une comparaison réparée ?',
   'Utiliser avec les publics une traduction qui conserve choix versus obligation ; tester comment ils comprennent une vignette et vérifier les conditions réelles d’attente. Comparer plusieurs contextes et limiter les conclusions aux personnes et situations observées.',
   'Un millier de réponses dans une seule filière efface-t-il un écart de pertinence entre la population testée et celle visée ?',
-  'Non : augmenter le nombre peut réduire l’erreur d’échantillonnage dans le groupe observé. Cela ne corrige ni sélection ni non-comparabilité de la mesure.'
+  'Non : augmenter le nombre peut réduire l’erreur d’échantillonnage dans le groupe observé. Cela ne corrige ni sélection ni non-comparabilité de la mesure.',
+  "Deux groupes fictifs reçoivent le même item traduit : « Je dis non lorsqu’on me propose une tâche. » Dans le premier contexte, refuser poliment passe souvent par une formule indirecte ; dans le second, la réponse littérale est demandée. Les scores moyens diffèrent, mais on n’a ni exemples de réponses ni mesure indépendante des refus. Quelle comparaison manque avant d’attribuer l’écart aux intentions ?"
  ]
 }});
 
@@ -296,3 +316,97 @@ registerA1CharterCases({psychologie:{
  'developpement-psy':['Résultat primaire multicentrique · ManyBabies 1, 2020 · procédure et modérateurs','ManyBabies 1 · Préférence de parole adressée aux bébés','https://manybabies.org/MB1/','Les laboratoires ont étudié la préférence d’écoute infantile avec plusieurs procédures. Le projet rapporte un effet moyen et des variations selon âge, langue des stimuli et méthode. Compare une différence entre enfants d’âges distincts et une mesure répétée chez le même enfant : seule cette dernière décrit une trajectoire individuelle.','Moyennes et modérateurs ne fondent pas un jalon universel. Portée limitée aux populations et procédures documentées. Page de projet citée par lien ; pas de reproduction des figures ou des enregistrements.'],
  'replication-psy':['Résumé de publication originale · Science, 2015 · 100 études retenues dans trois revues','Open Science Collaboration · Estimating the reproducibility of psychological science','https://pubmed.ncbi.nlm.nih.gov/26315443/','Pour les réplications de ce corpus, le résumé rapporte 36 % de résultats statistiquement significatifs. Les auteurs utilisent aussi d’autres critères, dont l’intervalle d’estimation et l’évaluation de la convergence. Explique pourquoi « résultat significatif » et « reproduction de la taille d’effet » ne répondent pas à la même question.','Ces 36 % ne sont pas un taux universel de « vrai » en psychologie. Corpus, échantillonnage et critères spécifiques. Notice et résumé consultés, lien seulement ; aucune figure ni formulation copiée.']
 }});
+
+const psychologieA1WorkedCases={
+ "intro-psychologie": [
+  "Opérationnaliser",
+  "Exemple guidé. Une médiathèque teste en simulation une consigne de recherche. Avant d’examiner les résultats, elle prédit au moins 2 documents exacts de plus sur 12 avec la consigne illustrée. Les moyennes fictives sont 7 sur 12 et 6 sur 12 : l’écart descriptif de 1 document n’atteint pas le seuil annoncé. Cela ne prouve ni un effet nul en population ni que la consigne agit sur la concentration. Mesure ensuite les erreurs de sélection et la dispersion ; « se sentir orienté » demanderait une autre mesure."
+ ],
+ "methodes": [
+  "Construire le test",
+  "Exemple guidé. Les lecteurs qui utilisent déjà un index peuvent aussi lire plus souvent. Un tirage au sort entre deux versions identiques d’une brochure, avec et sans index, réduit l’explication par les habitudes de départ en moyenne ; il ne rend pas les volontaires représentatifs. Si les seules absences au test concernent la version sans index, examiner qui manque avant d’attribuer l’écart observé au document. Erreur fréquente : « aléatoire » ne veut dire ni groupes parfaitement identiques ni généralisation automatique."
+ ],
+ "mesures-psy": [
+  "Faisceau d’indices",
+  "Exemple guidé. Dans un quiz fictif, deux candidats reconnaissent 9 formes sur 10 sans limite de temps. Dans une version à saisie rapide, ils n’en valident que 9 et 5 ; le second connaît mal le clavier. Si l’usage annoncé est la reconnaissance des formes, cette différence peut venir de la saisie. Compare les tâches avec une réponse sans clavier et vérifie que les deux versions posent la même difficulté visuelle. Répéter une mesure avec le même clavier ne retire pas ce doute."
+ ],
+ "ethique-psy": [
+  "Respect des personnes",
+  "Exemple guidé. Un exercice de classe juxtapose deux jeux de chiffres. On n’a pas besoin de prénoms ni de motifs personnels pour calculer des moyennes : on peut utiliser des données fabriquées. Si une activité distincte impliquait de vrais volontaires, l’alternative devrait être connue et sans pénalité, le refus ne devrait pas être visible du notateur, et les dates fines seraient écartées si elles ne servent pas à l’analyse. Un code ne rend pas anonyme un dossier qu’un contexte permet de rattacher à quelqu’un. Ce raisonnement pédagogique n’autorise pas une collecte."
+ ],
+ "prereg-psy": [
+  "Écrire avant d’observer",
+  "Exemple guidé. Un protocole fictif annonce le nombre d’erreurs comme mesure principale. Le temps de lecture paraît associé à la condition après examen des résultats : conserve l’analyse prévue, puis présente ce nouveau résultat comme exploratoire et propose de le tester sur d’autres observations. Dans un essai à 12 paires par ordre où 1 et 4 manquent, il reste 11 + 8 = 19 paires sur 24. Ces cinq absences ne disparaissent pas du rapport ; si elles concernent surtout les lecteurs en difficulté, les résultats disponibles peuvent être sélectifs."
+ ],
+ "perception": [
+  "Signal, contexte et décision",
+  "Exemple guidé. Une étiquette grise inchangée est lue comme claire sur un fond sombre et comme sombre sur un fond clair. Change ensuite uniquement la consigne : demander « foncée ou claire ? » n’est pas demander une estimation de luminance sans catégorie imposée. Si les catégories changent et qu’une comparaison à un gris de référence ne bouge guère, une différence de décision paraît plausible. L’ancien résultat ne prouve ni un changement du carré central ni que le ressenti n’a pas changé."
+ ],
+ "attention": [
+  "Double tâche",
+  "Exemple guidé. Un jeu à deux tâches donne 18 cibles sur 20 seul et 14 sur 20 quand on demande de traiter un autre message : 90 % et 70 %, soit 20 points d’écart. Si la consigne donne la priorité au message, une partie de l’écart peut refléter un choix. Fais varier cette priorité séparément ; compte les fausses alertes, le délai de réponse et les réussites des deux côtés. Une baisse sur une tâche ne prouve pas une baisse égale sur l’autre."
+ ],
+ "mecanismes-memoire": [
+  "Interprétation",
+  "Exemple guidé. Un répondant ne produit pas « muguet » spontanément mais le choisit parmi quatre mots. Un choix au hasard vaut 1 sur 4 par question si les options sont équiprobables pour lui ; le bon choix isolé ne prouve donc pas la récupération consciente de la scène où il l’a appris. Pour soutenir cette lecture, cherche plusieurs réponses et relève les mots nouveaux pris à tort pour des anciens. Un échec de rappel n’établit pas à lui seul un effacement."
+ ],
+ "memoire": [
+  "Rétention et performance immédiate",
+  "Exemple guidé. Lina relit un court lexique ; Sam essaie d’abord de restituer les définitions, puis vérifie ses erreurs. Après un délai fixé à l’avance, tous deux font le même test sans support. Si l’on change les listes entre personnes pour équilibrer leur difficulté et que la restitution reste supérieure après la pratique de rappel, le résultat est compatible avec un bénéfice du travail de récupération dans cette tâche. La facilité immédiate n’est pas la rétention ; Karpicke et Roediger (2008) comparent la récupération répétée dans un protocole précis, pas toutes les matières."
+ ],
+ "apprentissage": [
+  "Espacement",
+  "Exemple guidé. Pour examiner la répartition à temps total égal, prévois une séance de 30 min le vendredi dans A et des séances de 10 min mardi, jeudi et vendredi dans B. Fais le même test le lundi suivant : le délai depuis le dernier contact est identique. Garde matériel, durée totale et qualité du retour comparables. Si le test est le vendredi soir au lieu du lundi, ce n’est plus le même délai de rétention ; annonce celui que tu veux expliquer."
+ ],
+ "conditionnement-psy": [
+  "Extinction et contexte",
+  "Exemple guidé. Un son annonçait un changement d’écran. Lorsque le son est répété seul, le joueur anticipe de moins en moins. Pour distinguer retour lié au délai et retour lié au décor, compare un essai immédiat et un essai différé dans chacun des deux décors, sans réinstaller l’association. Si le retour apparaît surtout après délai dans les deux lieux, le temps compte dans ce jeu ; s’il dépend surtout du lieu à délai égal, le contexte compte. Une réponse qui s’atténue n’est pas une preuve d’effacement."
+ ],
+ "developpement-psy": [
+  "Observation transversale",
+  "Exemple guidé. Dans un relevé fictif, un groupe d’enfants de 6 ans attend une consigne en moyenne 4 min et un groupe de 8 ans 6 min. Il s’agit d’enfants différents : 2 min d’écart n’est pas « chaque enfant a gagné 2 min ». Suivre les mêmes enfants avec une tâche comparable rend une trajectoire observable, mais les répétitions peuvent familiariser avec la tâche et les abandons biaiser la moyenne. ManyBabies 1 illustre l’intérêt de rapporter procédure et population avec l’effet moyen, pas de déduire un jalon universel."
+ ],
+ "cerveau-comportement": [
+  "Construire une comparaison",
+  "Exemple guidé. Pendant un tri difficile, un signal varie davantage qu’au repos. Un autre tri aussi long et difficile, mais sans le type de jugement qui t’intéresse, fait varier le même signal. Cette comparaison affaiblit l’idée que le signal soit spécifique au premier jugement ; elle n’identifie pas la cause du changement. Contrôler séparément durée, stimulus et effort aide à préciser l’association. Un signal indirect et l’activité d’un neurone ne sont pas la même mesure."
+ ],
+ "emotions": [
+  "Trouver une mesure distincte",
+  "Exemple guidé. Deux lecteurs apprennent qu’ils doivent présenter un texte. Ils disent tous deux avoir la gorge sèche ; l’un décrit de la curiosité, l’autre de l’inquiétude. Note la situation, le signal et les mots choisis séparément. Une question ouverte puis une échelle commune permettent de comparer leurs descriptions sans décréter qu’elles se recouvrent. Inversement, des mots différents ne prouvent pas des physiologies entièrement distinctes. Cet exemple ne diagnostique personne."
+ ],
+ "distributions-psy": [
+  "Décrire des observations",
+  "Exemple guidé. Série X : 2, 4, 6, 8, 20. Série Y : 4, 5, 7, 8, 11. Les moyennes sont 40/5 = 8 et 35/5 = 7 ; les médianes sont 6 et 7. Remplacer 20 par 10 ramène la moyenne de X à 6 sans déplacer sa médiane. Le 8 est visible dans les deux séries. Une moyenne plus haute décrit un agrégat ; elle ne permet pas de reconnaître le groupe d’une personne qui a 8."
+ ],
+ "sociale": [
+  "Choisir un contraste",
+  "Exemple guidé. Un cercle de lecture choisit une interprétation. Fais varier indépendamment la réponse publique ou privée et la présence ou l’absence d’un passage réellement informatif. Davantage d’alignement en public, à passage constant, est compatible avec le poids du regard des autres ; un changement en privé quand on ajoute une preuve est compatible avec l’influence de l’information. Les deux peuvent coexister. Dans le séminaire historique, 12/20 et 5/20 donnent 60 % et 25 %, soit 35 points, non 35 % de personnes « sous pression »."
+ ],
+ "detection-signal-psy": [
+  "Déplacer le critère",
+  "Exemple guidé. Il y a 25 cartes avec une faute et 25 sans faute par règle de réponse. Une règle prudente repère 15 fautes et crée 2 fausses alertes : 60 % et 8 %. Une règle plus souple en repère 20 et crée 7 fausses alertes : 80 % et 28 %. Les taux montent ensemble : un critère plus libéral est une explication plausible, sans preuve suffisante d’une meilleure discrimination. Le coût des deux types d’erreur compte pour choisir une consigne."
+ ],
+ "incertitude-psy": [
+  "Lire un intervalle",
+  "Exemple guidé. Deux études donnent +2 points ; leurs intervalles sont [−1 ; +5] et [+0,5 ; +3,5]. Les largeurs valent 6 et 3 points. Le second exclut zéro mais n’établit pas un bénéfice d’au moins +3, car il couvre des effets positifs plus petits. Le premier laisse aussi place à un effet nul ou négatif. L’intervalle dépend de la méthode et de ses hypothèses ; il ne décrit pas l’effet chez chaque personne."
+ ],
+ "replication-psy": [
+  "Comparer les estimations",
+  "Exemple guidé. Une analyste relance un programme sur un tableau figé et retrouve +2 points : cela vérifie le calcul, pas sa robustesse dans un autre échantillon. Une nouvelle étude obtient +1 point avec un intervalle couvrant zéro. La différence de statut statistique n’établit pas une contradiction ; pour la tester, il faut comparer directement les estimations avec leur incertitude et documenter les changements de protocole. Les 36 % rapportés par l’Open Science Collaboration concernent ses réplications et un critère précis, pas toute la psychologie."
+ ],
+ "culture-psy": [
+  "Comparer le sens",
+  "Exemple guidé. Une enquête assimile silence et accord en réunion. Dans un groupe, le silence clôt l’échange ; dans l’autre, on réserve son avis pour l’écrit. Un observateur peut compter correctement les silences et mal mesurer les accords. Demande à plusieurs participants ce qu’ils comprennent, compare avec leurs décisions effectives dans les deux formats et examine les différences à l’intérieur de chaque groupe. Une traduction correcte des mots ne prouve pas une mesure comparable."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==='psychologie')?.lessons||[];
+ for(const lesson of lessons){
+  const example=psychologieA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre de psychologie indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
+});

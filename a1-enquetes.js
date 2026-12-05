@@ -3,6 +3,29 @@ const a1InquiryRegistry=new Map();
 const a1InquiryStages=['opening','transfer','recall'];
 const a1CharterCases=new Map();
 const a1CharterInstallers=[];
+const a1WorkedExamples=new Map();
+function registerA1WorkedExamples(courses){
+ for(const [course,lessons] of Object.entries(courses)){
+  for(const [id,row] of Object.entries(lessons)){
+   const key=course+':'+id;
+   if(a1WorkedExamples.has(key)||row.length!==5||row.some(v=>typeof v!=='string'||!v.trim())||!row[4].startsWith('https://')){
+    throw Error('Exemple guidé invalide : '+key);
+   }
+   a1WorkedExamples.set(key,Object.freeze(row.slice()));
+  }
+ }
+}
+function a1WorkedExample(course,id){
+ const row=a1WorkedExamples.get(course+':'+id);
+ if(!row)return '';
+ const [title,caseText,reasoning,reference,url]=row;
+ return `<aside class="card" data-a1-worked-example aria-labelledby="a1-worked-example-title">
+  <h3 id="a1-worked-example-title">${e(title)}</h3>
+  <p><strong>Données du cas.</strong> ${e(caseText)}</p>
+  <p><strong>Raisonnement, étape par étape.</strong> ${e(reasoning)}</p>
+  <p><a href="${e(url)}" target="_blank" rel="noopener">${e(reference)} (approfondissement facultatif)</a></p>
+ </aside>`;
+}
 function registerA1CharterInstaller(install){
  if(typeof install!=='function')throw Error('Installation éditoriale invalide');
  a1CharterInstallers.push(install);
@@ -39,7 +62,7 @@ function registerA1Inquiry(courses){
   for(const [course,lessons] of Object.entries(courses)){
     for(const [lesson,row] of Object.entries(lessons)){
       const key=course+':'+lesson;
-      if(a1InquiryRegistry.has(key)||!Array.isArray(row)||row.length!==8||row.some(x=>typeof x!=='string'||!x.trim())){
+      if(a1InquiryRegistry.has(key)||!Array.isArray(row)||![8,9].includes(row.length)||row.some(x=>typeof x!=='string'||!x.trim())){
         throw Error('Enquête éditoriale invalide : '+key);
       }
       a1InquiryRegistry.set(key,Object.freeze(row.slice()));
@@ -47,6 +70,9 @@ function registerA1Inquiry(courses){
   }
 }
 function a1InquiryFor(course,lesson){return a1InquiryRegistry.get(course+':'+lesson);}
+function a1InquirySetupMarkup(data){
+ return data?.[8]?'<p data-a1-inquiry-setup><strong>Données du problème.</strong> '+e(data[8])+'</p>':'';
+}
 function a1InquiryDate(s){
   if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
   const d=new Date(s+'T12:00:00Z');
@@ -96,7 +122,7 @@ function a1InquiryCard(course,id,stage){
    <h3 id="${focus}-title">${title}</h3>
    ${!open?`<p>${due?'Disponible le '+e(a1InquiryDateLabel(due))+'.':'Le rappel sera disponible sept jours après ta première tentative.'} Ne relis pas le cours avant d’essayer.</p>`:
      `<p${stage==='opening'?' class="a1-inquiry-question"':''}>${e(prompt)}</p>
-     ${stage==='opening'?'<p>'+e(data[1])+'</p>':''}
+     ${stage==='opening'?a1InquirySetupMarkup(data)+'<p>'+e(data[1])+'</p>':''}
      <form>
      <label for="${focus}-draft">${stage==='opening'?'Ma première idée, et pourquoi':'Ma réponse et son raisonnement'}</label>
      <textarea id="${focus}-draft" rows="4" maxlength="6000" required>${e(attempt.draft||'')}</textarea>

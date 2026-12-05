@@ -8,7 +8,8 @@ registerA1Inquiry({'genie-mecanique':{
   'Un présentoir pédagogique ajoute une roue intermédiaire entre deux roues de papier, sans changer les deux roues extrêmes. Que pourrait changer l’intermédiaire dans le mouvement observé ?',
   'Dans un engrenage simple sans axes composés, les rapports se multiplient et le nombre de dents intermédiaire se simplifie. Deux contacts externes rétablissent le sens initial ; les pertes et le jeu peuvent augmenter. Ne pas traiter une roue intermédiaire sur son propre axe comme deux étages avec un axe portant deux tailles différentes.',
   'Pourquoi le rapport géométrique ne permet-il pas, à lui seul, de calculer le rendement ?',
-  'Le rapport impose la relation des vitesses du modèle ; le rendement dépend de l’énergie effectivement dissipée au régime considéré, pas du nombre de dents seul.'
+  'Le rapport impose la relation des vitesses du modèle ; le rendement dépend de l’énergie effectivement dissipée au régime considéré, pas du nombre de dents seul.',
+  "Deux engrenages extérieurs de même module, une seule paire : roue motrice 18 dents, roue menée 54 dents. Entrée à 600 tr/min et 0,030 N·m ; rendement global de 80 % supposé à ce point, vitesse constante. On ignore jeu et inertie, les sens se comparent avec le même point de vue. Comparez vitesse, couple et puissance mécanique sur les deux arbres."
  ],
  'axes-roulements':[
   'Un axe idéal qui porte un petit présentoir peut-il faire réagir l’un de ses appuis dans le sens opposé aux efforts habituels ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({'genie-mecanique':{
   'Une petite maquette de règle posée sur deux cales bascule quand un poids quitte l’intervalle. Quel changement de modèle faut-il faire avant de calculer à nouveau ?',
   'D’abord identifier si l’une des cales perd le contact ; ensuite ne plus lui attribuer une réaction dans le mauvais sens. L’état d’équilibre à deux appuis n’est alors plus valable. On peut rechercher une configuration sans décollement à partir du poids propre et des positions, plutôt que forcer une réaction inaccessible.',
   'Une réaction d’appui négative est-elle toujours une erreur arithmétique ?',
-  'Non. Elle dit que l’effort exigé est opposé au sens choisi. Vérifier si l’appui réel peut reprendre ce signe ; dans le cas contraire les hypothèses du schéma changent.'
+  'Non. Elle dit que l’effort exigé est opposé au sens choisi. Vérifier si l’appui réel peut reprendre ce signe ; dans le cas contraire les hypothèses du schéma changent.',
+  "Axe horizontal en équilibre, poids propre négligé ; appuis A à x = 0 m et B à x = 0,12 m. Une force de 8 N vers le bas est appliquée d’abord à x = 0,06 m, puis à x = 0,15 m. Réactions comptées positivement vers le haut et appuis supposés capables de reprendre un signe négatif dans ce modèle. Comparez les deux réactions et indiquez la limite d’un appui pouvant seulement pousser."
  ],
  'moteurs-et-point-de-service':[
   'Deux entraînements virtuels affichent le même couple maximal. Ce label suffit-il pour que le plateau d’exposition tourne au même rythme sous charge ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({'genie-mecanique':{
   'Un instrument d’exposition doit parfois tourner plus lentement avec un frottement supérieur. Peut-on classer deux dispositifs en comparant leur seule puissance maximale ?',
   'Non. Rechercher la paire couple–vitesse nécessaire à chaque condition, puis la marge à ce point dans la courbe au régime applicable. Deux produits de même puissance maximale peuvent atteindre leur maximum à des vitesses différentes. Les temps de fonctionnement et la dissipation doivent être considérés à part.',
   'Pourquoi un couple élevé à vitesse nulle ne garantit-il aucune puissance mécanique utile à cette vitesse ?',
-  'La puissance rotative est le produit du couple et de la vitesse angulaire. Le produit est nul à l’arrêt, même si le couple peut être important.'
+  'La puissance rotative est le produit du couple et de la vitesse angulaire. Le produit est nul à l’arrêt, même si le couple peut être important.',
+  "Plateau virtuel : exigence simultanée de 12 rad/s et 0,20 N·m à l’arbre de sortie, en régime continu. À 12 rad/s les courbes indiquent 0,18 N·m pour A et 0,23 N·m pour B ; à l’arrêt les deux annoncent 0,60 N·m. Les valeurs sont comparables sur le même arbre. Vérifiez le point demandé, pas seulement la donnée à l’arrêt."
  ],
  'statique-flexion':[
   'Une étagère pédagogique est appuyée de part et d’autre. Si on rapproche le même objet d’un appui, que changent les efforts que reprend chacun ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({'genie-mecanique':{
   'Deux lattes d’essai ont la même matière et la même section rectangulaire ; une est tournée pour que sa plus grande dimension devienne verticale. Comment départager une différence de rigidité d’une différence de réaction d’appui ?',
   'Maintenir les mêmes appuis et charge centrée. Les réactions théoriques restent identiques par symétrie, tandis que le moment quadratique de la section dépend du sens de flexion ; la latte placée haute peut fléchir moins. Comparer les flèches dans un modèle élastique, sans en déduire à lui seul la résistance ultime.',
   'Changer la section d’une poutre simplement appuyée modifie-t-il nécessairement les réactions si charges et positions sont inchangées ?',
-  'Non dans le modèle statiquement déterminé, poids propre inchangé ou négligé : les réactions viennent de l’équilibre. La géométrie peut en revanche changer rigidité et flèche.'
+  'Non dans le modèle statiquement déterminé, poids propre inchangé ou négligé : les réactions viennent de l’équilibre. La géométrie peut en revanche changer rigidité et flèche.',
+  "Étagère horizontale à deux appuis A et B, espacés de 0,40 m, poids propre négligé. Objet modélisé par une force verticale de 20 N vers le bas. Il est placé à 0,10 m de A puis déplacé à 0,30 m de A, toujours entre les appuis. Réactions verticales comptées positivement vers le haut ; vérifiez somme des forces et moment autour de A."
  ]
 }});
 
@@ -122,4 +126,48 @@ registerA1CharterInstaller(()=>{
     l.activity=row.activity;
     for(const [index,prompt] of row.td||[])l.practice[index][1]=prompt;
   }
+});
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "genie-mecanique": {
+    "statique-flexion": [
+      "Tourner la latte : le poids ne change pas, la flexion oui",
+      "Latte fictive à section rectangulaire 10×20 mm, deux appuis symétriques et charge centrée. On ne change ni matériau, ni portée, ni charge. La première orientation place 10 mm en hauteur ; la seconde, 20 mm.",
+      "Les réactions verticales restent symétriques dans les deux cas. En flexion verticale, le moment quadratique de la section vaut bh³/12 : avec b=20 et h=10, environ 1 667 mm⁴ ; avec b=10 et h=20, environ 6 667 mm⁴. Il est donc multiplié par quatre. Pour la même poutre simplement appuyée, dans le modèle de flexion élastique à petites déformations, la flèche centrale est inversement proportionnelle à ce moment et est divisée par quatre. La charge de rupture ne se déduit pas de ce calcul seul.",
+      "David Roylance, MIT OpenCourseWare · Beam Displacements",
+      "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/13534abb67b86d2fb8ee11a1f4f2b8c4_MIT3_11F99_bdisp.pdf#page=1"
+    ]
+  }
+});
+
+// Approfondissement : les exemples complètent les passages sans déplacer leurs annotations.
+const genieMecaniqueA1WorkedCases={
+ "transmissions": [
+  "Couple et rendement",
+  "Exemple guidé. Dans un présentoir virtuel, une roue d’entrée de 20 dents entraîne une roue de 40 dents. À 300 tr/min en entrée, la sortie tourne à 150 tr/min en sens inverse. Avec 0,040 N·m en entrée et un rendement supposé de 75 %, le couple de sortie vaut 0,75 × 2 × 0,040 = 0,060 N·m. La vitesse d’entrée vaut 10π rad/s, celle de sortie 5π rad/s ; les puissances sont environ 1,26 W et 0,94 W. Le couple augmente, mais la puissance baisse ; ce point ne fixe pas le couple transitoire au démarrage."
+ ],
+ "axes-roulements": [
+  "Prendre le bon corps libre",
+  "Exemple guidé. Un présentoir fictif de portée 0,20 m porte une charge verticale de 12 N à 0,25 m de l’appui A ; le poids propre est négligé. Les moments autour de A imposent 0,20 m × RB = 0,25 m × 12 N ; donc RB = 15 N et RA = −3 N. Vérification : −3 + 15 = 12 N. Le signe négatif exige une action vers le bas à A. Un simple contact qui ne peut que pousser vers le haut ne réalise pas cet équilibre ; ces efforts seuls ne dimensionnent pas la pièce."
+ ],
+ "moteurs-et-point-de-service": [
+  "Couple, vitesse et puissance utile",
+  "Exemple guidé. Un plateau fictif doit maintenir 0,30 N·m à 8 rad/s, soit 2,40 W mécaniques. À cette vitesse précise, X est limité à 0,28 N·m (2,24 W), Y à 0,34 N·m (2,72 W). Le seul Y couvre donc le couple utile à ce point du modèle, avec une marge de 0,04 N·m. Un couple maximal indiqué à vitesse nulle ne donne aucune puissance mécanique à l’arrêt ; il faut aussi considérer la durée et les conditions thermiques avant toute conclusion sur une machine réelle."
+ ],
+ "statique-flexion": [
+  "Calculer depuis un moment",
+  "Exemple guidé. Sur une tablette fictive de portée 0,60 m dont le poids est négligé, deux charges verticales de 6 N et 18 N sont placées à 0,10 m et 0,40 m de A. La réaction B vérifie 0,60 × RB = 6 × 0,10 + 18 × 0,40 = 7,80 N·m, donc RB = 13 N. La somme des réactions vaut 24 N, d’où RA = 11 N. Déplacer la charge de 18 N à mi-portée sans bouger l’autre modifierait les réactions, même si les 24 N restent les mêmes ; aucune flèche ne se déduit sans rigidité."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==="genie-mecanique")?.lessons||[];
+ for(const lesson of lessons){
+  const example=genieMecaniqueA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre de cours indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
 });

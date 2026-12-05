@@ -8,7 +8,8 @@ registerA1Inquiry({
  'Deux assemblages fossiles fictifs contemporains associent des formes de bassin et de dentition différentes. Peut-on dire lequel est le descendant de l’autre ?',
  'Non : ni leur contemporanéité ni une ressemblance partielle n’indiquent un sens de filiation. Comparer plusieurs caractères, échantillons et niveaux datés ; une chronologie compatible et davantage d’indices de parenté seraient nécessaires.',
  'Pourquoi un fossile ancien d’une espèce ne date-t-il pas nécessairement son apparition ?',
- 'Il atteste la présence de cette espèce à une date et à un endroit ; d’autres traces moins bien conservées pourraient être plus anciennes.'
+ 'Il atteste la présence de cette espèce à une date et à un endroit ; d’autres traces moins bien conservées pourraient être plus anciennes.',
+ 'Jebel Irhoud (Maroc), comparaison publiée par Hublin et ses collègues en 2017. Pièce A : la forme de la face des fossiles étudiés ressemble à celle de Sapiens plus récents. Pièce B : la boîte qui entoure le cerveau est plus allongée que chez ces humains récents. Compare ces deux régions au même ensemble de référence.'
  ],
  'migrations-humaines':[
  'Un voyage ancien est dessiné par une flèche reliant deux sites. Est-ce la seule façon d’expliquer les marques laissées au sol ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({
  'Deux caps fictifs portent des foyers du même âge de part et d’autre d’un détroit. Une brochure affirme que le premier groupe a traversé depuis le second. Que garder de la phrase ?',
  'Garder l’observation des deux présences et la compatibilité chronologique ; ni l’identité des groupes ni le sens de traversée ne sont établis. Comparer les chaînes de fabrication et les niveaux datés d’autres lieux, puis envisager une provenance commune ou des occupations indépendantes.',
  'Que faut-il vérifier quand deux méthodes donnent un âge voisin pour le même site ?',
- 'Qu’elles évaluent bien des événements liés au dépôt ou à la trace, et que leurs biais ne se recouvrent pas entièrement.'
+ 'Qu’elles évaluent bien des événements liés au dépôt ou à la trace, et que leurs biais ne se recouvrent pas entièrement.',
+ 'À White Sands (Nouveau-Mexique), toutes les empreintes du dossier viennent d’un secteur du même ancien bassin. Les graines aquatiques ont d’abord donné environ 23 000 à 21 000 ans ; du pollen terrestre des mêmes horizons et des sédiments de la séquence datés par luminescence ont ensuite donné des âges compatibles. Aucun site intermédiaire ni itinéraire n’est fourni (Pigati et al., 2023).'
  ],
  mobilites:[
  'Un village a des murs solides et des foyers. Cela suffit-il pour affirmer que des habitants étaient là tout l’hiver ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({
  'Sur une île fictive, trois abris contiennent surtout des coquilles d’été. Une carte scolaire les présente comme de simples campements d’été. Quelle recherche pourrait contredire cette conclusion ?',
  'Rechercher des vestiges d’activités saisonnières qui se conservent autrement, par exemple des otolithes ou des traces de stockage, dans des couches bien séparées. La collecte estivale peut être une activité parmi d’autres ; contrôler la conservation et le choix des lieux échantillonnés.',
  'Pourquoi ne faut-il pas réunir tous les indices saisonniers de plusieurs couches dans un même total ?',
- 'Les couches peuvent dater d’épisodes différents ; le total perd la succession des événements et peut simuler une occupation permanente.'
+ 'Les couches peuvent dater d’épisodes différents ; le total perd la succession des événements et peut simuler une occupation permanente.',
+ 'Site fictif : des murs et des foyers sont conservés. Une couche contient des dents d’animaux chassés en automne, une autre des dents d’animaux chassés au printemps. Les deux couches sont des épisodes distincts ; rien n’indique le temps qui les sépare. Les saisons concernent les animaux, pas directement le séjour des habitants.'
  ],
  neolithiques:[
  'Un archéologue trouve des plantes utiles dans un habitat. Peut-il annoncer que le groupe les a domestiquées ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({
  'Dans une vallée fictive, des graines d’orge grossissent entre deux couches ; la seconde correspond à un apport de terre plus humide. Que pourrais-tu examiner avant de conclure à une domestication ?',
  'Comparer des séries d’orge à conditions comparables, vérifier les biais de conservation et distinguer un effet du milieu d’un caractère héréditaire et durable. Chercher un autre caractère lié au cycle de reproduction : une seule hausse de taille ne départage pas les mécanismes.',
  'Dans un dossier de riz, le pourcentage d’épillets d’un type et la part du riz dans tous les végétaux sont-ils interchangeables ?',
- 'Non : le premier a pour dénominateur les épillets mesurés ; le second compte la place relative du riz parmi les restes végétaux.'
+ 'Non : le premier a pour dénominateur les épillets mesurés ; le second compte la place relative du riz parmi les restes végétaux.',
+ 'Deux sites différents. À Tianluoshan (Chine), la part des bases d’épillets de riz dont les grains se détachent moins facilement passe d’environ 27 % à 39 % des bases comparées (Fuller et al., 2009). À Xihuatoxtla (Mexique), des microrestes végétaux, dont de l’amidon attribué au maïs, sont analysés sur des outils ; l’enquête s’appuie aussi sur les sédiments associés (Piperno et al., 2009).'
  ],
  'villages-neolithiques':[
  'Un grand chantier prouve-t-il que les habitants obéissaient à un chef unique ?',
@@ -48,17 +52,19 @@ registerA1Inquiry({
  'Une digue ancienne fictive longe quatre hameaux. Chaque tronçon diffère par ses matériaux, mais tous ont une hauteur comparable. Quel dossier construirais-tu pour juger s’il existait une direction commune ?',
  'Dater ensemble les tronçons et leurs réparations, comparer les approvisionnements et rechercher des traces indépendantes de répartition du travail. Une longueur ou hauteur commune peut venir d’une contrainte d’eau ou d’un accord sans chef ; des matériaux différents peuvent être locaux malgré un projet commun.',
  'Une grande surface occupée sur un tell donne-t-elle le nombre d’habitants à un instant précis ?',
- 'Non : elle peut additionner des phases d’occupation. Il faut isoler les maisons contemporaines et justifier le nombre estimé d’habitants par maison.'
+ 'Non : elle peut additionner des phases d’occupation. Il faut isoler les maisons contemporaines et justifier le nombre estimé d’habitants par maison.',
+ 'À Jéricho, la tour en pierre atteste un chantier collectif. À Çatalhöyük, en Anatolie, certaines maisons et leurs inhumations appartiennent à des niveaux séparés dans le temps. Les deux sites ne forment pas un seul village et on ne dispose ici ni d’une liste de travailleurs ni d’un registre de décisions.'
  ],
  'methodes-archeologiques':[
  'Une graine datée se trouve dans le trou qui traverse un sol. Quelle histoire essaierais-tu vraiment de dater ?',
  'Place sur une frise ce dont tu es sûr et entoure l’événement qui demande une autre preuve.',
  'Coupe fictive : un sol continu est coupé par un terrier ; la graine vient du remplissage. Aucun autre reste datable n’est identifié à ce stade.',
  'Le sol devait être en place avant d’être coupé. La datation porte d’abord sur la matière organique du spécimen ; elle peut être plus ou moins proche du comblement selon la façon dont la graine est arrivée. Elle ne donne pas automatiquement l’âge du sol. Il faut vérifier le contact sur la coupe et chercher un matériau en place dans le sol.',
- 'Un tesson daté du même siècle est trouvé dans deux remblais fictifs, A et B. B recouvre la tranchée qui contient A. Que dire sur l’ordre et la date ?',
- 'B est postérieur au comblement A si le contact est intact. Le même type de tesson ne fournit pas l’intervalle entre les remblais ni une date exacte ; dater chacun avec des échantillons adaptés et vérifier qu’il n’y a pas remaniement.',
+ 'Sous un plancher fictif, une rigole tranche un sol d’argile. Le comblement de la rigole contient un tesson fabriqué au XIIᵉ siècle, aux bords usés. Le plancher intact couvre à la fois le sol d’argile et le comblement. Une notice donne le XIIᵉ siècle comme date du plancher. Que peut-on établir sans autre analyse, et quel indice chercherais-tu pour tester la date proposée ?',
+ 'Ordre relatif si les contacts sont intacts : sol d’argile, creusement, remplissage, puis plancher. Le tesson a été fabriqué au XIIᵉ siècle ; son usure rend plausible un réemploi. Il fournit au mieux une borne après sa fabrication pour le comblement puis le plancher, pas leur siècle certain. Chercher un élément directement lié à la pose du plancher et vérifier son contexte ; même une date de coupe du bois n’est pas nécessairement une date de pose.',
  'Qu’est-ce qui permet d’ordonner deux événements même lorsque leurs plages calendaires se recouvrent ?',
- 'Une relation physique bien observée, par exemple une unité qui recoupe ou recouvre l’autre.'
+ 'Une relation physique bien observée, par exemple une unité qui recoupe ou recouvre l’autre.',
+ 'Coupe fictive : A est un ancien sol. B est un terrier qui tranche ce sol ; C est la terre qui remplit B. Une graine se trouve dans C, pas dans A. Imagine que le laboratoire date la graine : la date porte sur cet élément organique, et aucun matériau du sol lui-même n’a été daté.'
  ],
  uruk:[
  'Le musée peut-il appeler une tablette « preuve que le temple nourrissait toute la ville » ?',
@@ -68,7 +74,8 @@ registerA1Inquiry({
  'Dans un dépôt fictif, douze jetons portent le même signe et voisinent avec des jarres. Un panneau annonce douze foyers nourris. Quel contrôle proposes-tu ?',
  'Vérifier l’équivalence signe–quantité et si les jetons représentent personnes, récipients, transactions ou unités de denrée. Observer leur contexte avec d’autres groupes de jetons et des inscriptions associées avant de compter les bénéficiaires.',
  'Quel risque y a-t-il à convertir directement le compte d’un atelier en portrait économique de la ville ?',
- 'Le compte sélectionne ce que l’atelier enregistre ; il ne dit pas ce que produisent, consomment ou échangent les autres groupes.'
+ 'Le compte sélectionne ce que l’atelier enregistre ; il ne dit pas ce que produisent, consomment ou échangent les autres groupes.',
+ 'Tablette du Met 1988.433.3, en argile, datée d’environ 3100–2900 av. n. è., de provenance probablement urukéenne. La notice identifie du malt et de l’orge concassée ; elle propose qu’un grand temple ait distribué les denrées. Elle ne fournit ni liste des foyers servis ni total des habitants de la ville.'
  ],
  nil:[
  'Une scène de victoire royale permet-elle de tracer la frontière exacte d’un royaume ?',
@@ -78,7 +85,8 @@ registerA1Inquiry({
  'Deux sceaux fictifs trouvés loin l’un de l’autre montrent le même animal. La vitrine en fait les deux bords d’une province. Comment réviser le cartel ?',
  'Décrire d’abord le motif commun et les deux lieux. Il peut s’agir d’un répertoire partagé, d’un échange ou d’une même administration. Chercher des noms de titulaires, des actes ou des ateliers datés pour départager ces scénarios.',
  'Pourquoi la provenance d’une image et le lieu d’un événement qu’elle représente doivent-ils être notés séparément ?',
- 'Une image peut circuler ou avoir une fonction politique distincte du lieu de l’événement figuré ; le lieu de découverte ne les identifie pas automatiquement.'
+ 'Une image peut circuler ou avoir une fonction politique distincte du lieu de l’événement figuré ; le lieu de découverte ne les identifie pas automatiquement.',
+ 'Pièce A : sur la palette de Narmer, découverte à Nekhen, le roi est représenté avec une couronne et domine un captif. Le site de découverte est connu, mais la scène ne porte pas de tracé territorial. Pièce B : à Qustul, le brûle-parfum E24069 vient de la tombe L24 ; son décor est incomplet. Les pièces ne sont pas deux cartes, ni deux comptes rendus du même événement.'
  ],
  'nubie-kerma':[
  'Deux monuments de la vallée du Nil témoignent-ils d’un même État parce qu’ils sont tous les deux imposants ?',
@@ -88,7 +96,8 @@ registerA1Inquiry({
  'Deux sites fictifs espacés de plusieurs siècles ont livré des bâtons de prestige. Comment tester l’affirmation selon laquelle il s’agit du même titre politique transmis ?',
  'Comparer le contexte d’usage, les motifs et les matières, dater les exemplaires et chercher des titres, ateliers ou documents intermédiaires. Le même type d’objet peut réapparaître sans même institution ; les séquences locales comptent plus que la ressemblance.',
  'Dans une comparaison sur l’autorité, pourquoi faut-il séparer la fonction funéraire de la fonction publique d’une pièce ?',
- 'Elles n’exposent pas nécessairement les mêmes acteurs ou pratiques ; un signe de prestige funéraire ne renseigne pas directement les décisions publiques.'
+ 'Elles n’exposent pas nécessairement les mêmes acteurs ou pratiques ; un signe de prestige funéraire ne renseigne pas directement les décisions publiques.',
+ 'Pièce A : E24069 est un brûle-parfum fragmentaire découvert dans la tombe L24 à Qustul. Pièce B : la Deffufa occidentale est un monument de briques crues au cœur du secteur urbain de Kerma. Le contexte funéraire est plus ancien que le monument urbain. Aucune pièce du dossier ne nomme un titulaire commun aux deux lieux.'
  ],
  indus:[
  'Si toutes les briques d’une région respectent la même proportion, faut-il imaginer un souverain qui fixe la norme ?',
@@ -98,7 +107,8 @@ registerA1Inquiry({
  'Des poids fictifs s’ajustent aux mêmes multiples dans trois marchés. Un quatrième marché emploie la même série mais a une monnaie différente. Comment vérifier si une seule organisation impose l’ensemble ?',
  'Dater les séries, analyser l’origine matérielle et chercher des contextes de contrôle et des usages comparables, y compris au quatrième marché. Une compatibilité favorise aussi des échanges entre autorités : la coexistence monétaire ne tranche pas sans autres indices.',
  'Qu’est-ce qu’une proportion standardisée prouve avant de savoir qui la pratique ou la contrôle ?',
- 'Une répétition mesurable de la convention dans l’échantillon ; pas à elle seule une autorité centrale commune.'
+ 'Une répétition mesurable de la convention dans l’échantillon ; pas à elle seule une autorité centrale commune.',
+ 'Dans des assemblages étudiés de l’Indus, on observe des briques dont épaisseur, largeur et longueur suivent souvent le rapport 1 : 2 : 4. Les plans de Mohenjo-Daro montrent des quartiers et des aménagements. Les signes de sceaux ne sont pas déchiffrés de façon consensuelle ; aucun nom de souverain n’est fourni dans ce dossier.'
  ],
  chine:[
  'Une archive mentionne une demande sur la récolte. L’historien doit-il y chercher la quantité réellement récoltée ?',
@@ -108,7 +118,8 @@ registerA1Inquiry({
  'Une lettre fictive demande du millet avant la saison sèche ; de grands silos sont découverts. Rédige une conclusion prudente sur les livraisons.',
  'Lettre et silos établissent une demande et une possibilité de stockage, pas les livraisons effectives. Chercher reçu, déchets datés, remplissages ou mesures de volume et vérifier leur lien avec la demande.',
  'Quand une question écrite sur une récolte devient-elle une observation vérifiable de la quantité récoltée ?',
- 'Seulement si une autre inscription ou une trace interprétable documente un comptage réel, dans un contexte et une unité identifiés.'
+ 'Seulement si une autre inscription ou une trace interprétable documente un comptage réel, dans un contexte et une unité identifiés.',
+ 'Sur un os oraculaire présenté par le Smithsonian (règne de Wu Ding, fin des Shang), la consultation envisage deux possibilités : une bonne récolte cette année ou son contraire. Ce qui est donné ici, ce sont les possibilités formulées, pas le rendement observé. Un autre dossier porte sur des phytolithes, de minuscules traces minérales végétales, dans des dépôts plus anciens. On ne dispose d’aucun relevé du volume récolté.'
  ],
  ameriques:[
  'Peut-on comparer une place monumentale de Caral à un ensemble résidentiel de Teotihuacan pour mesurer leur pouvoir politique ?',
@@ -118,17 +129,19 @@ registerA1Inquiry({
  'Deux vallées fictives possèdent l’une une terrasse unique de 60 m et l’autre six terrasses de 10 m. Le total de longueurs permet-il de conclure au même effort ?',
  'Non : largeur, volume, matériaux, durée et répartition du chantier manquent. Comparer une phase datée et une unité matérielle comparable avant d’estimer la coordination, sans en déduire une autorité identique.',
  'Qu’est-ce qui rend deux observations archéologiques comparables sans exiger que les sites se ressemblent ?',
- 'Une même question précise, un indicateur défini à une échelle compatible et des limites explicites sur les dates, matériaux et contextes.'
+ 'Une même question précise, un indicateur défini à une échelle compatible et des limites explicites sur les dates, matériaux et contextes.',
+ 'Pièce A : à Caral (Pérou), l’équipe de Shady étudie des plateformes, des places et des matériaux datés. Pièce B : à Teotihuacan (Mexique), Clayton compare des sépultures dans plusieurs ensembles résidentiels, dont Tlajinga 33. Caral est antérieure ; les données portent sur des échelles différentes. Aucun des dossiers ne contient un décompte comparable de population ou de travailleurs.'
  ],
  'perse-achemenide':[
  'Une inscription mentionne des pays soumis, et un compte nomme une destination parmi eux. Est-ce assez pour suivre quatre voyageurs jusqu’à leur arrivée ?',
  'Distingue ce qu’il faudrait lire dans la pierre, au guichet de départ et au lieu supposé d’arrivée.',
- 'Dossiers authentiques, résumés : Darius cite la Lydie dans l’inscription de Bisotun (DB I, §6, version vieux perse). La tablette PF 1321, éditée par Hallock (OIP 92, p. 374), atteste 6 QA de farine pour un messager et trois compagnons, une autorisation royale et Sardes comme destination.',
- 'La liste royale est un discours de pouvoir et le compte une trace de ravitaillement. Six divisé par quatre donne une moyenne de 1,5 QA ; le document ne fait pas connaître toutes les parts ni une règle universelle. Sardes relie les dossiers géographiquement, mais un reçu, un enregistrement local ou un autre indice serait nécessaire pour prouver l’arrivée des mêmes personnes.',
- 'Dans un dossier fictif, une lettre annonce six récipients pour trois potiers mais la pièce comptable de l’étape suivante ne mentionne que quatre récipients. Que peux-tu vérifier avant de parler de pertes ?',
- 'Comparer date, unité, identité et opération (prévision, remise, réception). Les documents ne se contredisent que s’ils concernent le même lot et la même étape. La différence de deux n’est pas à elle seule une perte.',
+ 'Dossiers authentiques, résumés : Darius cite la Lydie dans l’inscription de Bisotun (DB I, §6, version vieux perse). La tablette PF 1321, éditée par Hallock (OIP 92, p. 374), enregistre un total de 6 QA de farine et précise que chacun des quatre messagers reçoit 1,5 QA ; elle mentionne une autorisation royale et Sardes comme destination.',
+ 'La liste royale est un discours de pouvoir et le compte une trace de ravitaillement. Six divisé par quatre donne 1,5 QA en moyenne. Ici, le texte indique en plus que chaque personne reçoit cette part. Ce n’est pas le calcul qui le prouve. PF 1322 atteste 2 QA chacun pour deux autres voyageurs : une ration universelle de 1,5 QA est incompatible avec ces deux dossiers. Sardes relie les dossiers géographiquement, mais un reçu, un enregistrement local ou un autre indice serait nécessaire pour prouver l’arrivée des mêmes personnes.',
+ 'Deux comptes fictifs d’un port dans une autre société : A indique 12 mesures de grain remises à trois bateliers en tout ; B indique que chacun des trois bateliers du second convoi reçoit 4 mesures. Ni l’un ni l’autre ne comporte de reçu à destination. Le musée veut écrire : « Tous ont reçu autant et les deux convois sont arrivés ». Corrige ce cartel en expliquant tes preuves.',
+ 'Dans les deux convois la moyenne vaut 12 ÷ 3 = 4 mesures. Dans A, des parts de 3, 4 et 5 produiraient aussi ce total ; le partage égal reste une hypothèse. Dans B, les parts égales sont écrites. Aucun des comptes de départ n’atteste la réception du grain à destination : il faudrait par exemple un reçu daté et attribuable au même convoi.',
  'Quel élément d’un compte de ration permet de distinguer somme, moyenne et règle ?',
- 'La somme et l’effectif suffisent à la moyenne ; des parts explicites attestent les distributions individuelles, et une règle demande une prescription ou des observations répétées et comparables.'
+ 'La somme et l’effectif suffisent à la moyenne ; des parts explicites attestent les distributions individuelles, et une règle demande une prescription ou des observations répétées et comparables.',
+ 'Pièce A : dans l’inscription royale de Bisotun (DB I, § 6), Darius cite la Lydie parmi les pays qu’il dit gouverner. Pièce B : la tablette PF 1321 enregistre 6 QA de farine pour quatre messagers, avec 1,5 QA explicitement attribuée à chacun et Sardes, en Lydie, comme destination. Le document mentionne une autorisation du roi ; aucun reçu d’arrivée ne fait partie du dossier.'
  ],
  'inde-vedique':[
  'Une poterie peut-elle donner la date à laquelle un poème récité a été inventé ?',
@@ -138,7 +151,8 @@ registerA1Inquiry({
  'Un chant fictif utilise des mots anciens, mais ses premiers exemplaires datés sont beaucoup plus récents. Que rechercher pour savoir si ces mots sont anciens dans le chant ou réemployés ?',
  'Comparer d’autres versions et la répartition des mots dans des corpus datables. Un copiste ou un chanteur peut conserver ou imiter une formule : l’âge d’un mot, de la version et du manuscrit ne coïncident pas nécessairement.',
  'Pourquoi la date d’un manuscrit n’est-elle pas forcément la date d’une tradition orale ?',
- 'Le manuscrit atteste une version à son époque ; les textes peuvent avoir été transmis, remaniés ou composés avant la copie.'
+ 'Le manuscrit atteste une version à son époque ; les textes peuvent avoir été transmis, remaniés ou composés avant la copie.',
+ 'Pièce A : dans les strophes 6 et 7 de l’hymne 10.129 du Ṛgveda, la voix du poème demande qui peut connaître l’origine du monde. Pièce B : le rapport de Bhagwanpura décrit des céramiques grises trouvées en contexte de fouille. Aucun vers n’est inscrit sur ces poteries ; on n’a pas de document qui relie leurs fabricants à la composition du poème.'
  ],
  'maurya-ashoka':[
  'Un souverain fait graver ses messages dans plusieurs langues. Comment saurais-tu qui en a effectivement reçu un ?',
@@ -148,7 +162,8 @@ registerA1Inquiry({
  'Dans une ville fictive, deux plaques municipales en langues différentes donnent des délais différents sans numéro d’édition. Que comparer avant d’attribuer cet écart à des publics distincts ?',
  'Comparer matériaux, lieux, datation, émetteur et structure du texte. Il peut s’agir de décisions différentes, d’une version abrégée ou d’une erreur de copie. Rechercher un exemplaire contemporain correspondant et un registre d’application.',
  'Qu’est-ce qu’une traduction officielle permet d’affirmer à propos des lecteurs ?',
- 'Elle atteste un choix d’expression ou d’adaptation du producteur, pas automatiquement qui a lu, entendu, compris ou accepté le texte.'
+ 'Elle atteste un choix d’expression ou d’adaptation du producteur, pas automatiquement qui a lu, entendu, compris ou accepté le texte.',
+ 'Trois pièces distinctes : le grand édit XIII évoque la conquête de Kalinga ; l’inscription de Shar-i-Kuna, près de Kandahar, porte un texte en grec et en araméen ; d’autres fragments trouvés à Kandahar portent en grec des passages des édits XII et XIII. Le dossier ne contient ni liste des lecteurs ni témoignage de leur réaction.'
  ],
  'zhou-bronzes':[
  'Une inscription au fond d’un vase dit qu’un homme reçoit une charge. Ce vase est-il l’équivalent d’un annuaire de l’administration ?',
@@ -158,7 +173,8 @@ registerA1Inquiry({
  'Une famille fictive conserve des plaques honorant deux générations de titulaires. Quel dossier pourrait contredire l’idée que la charge était héréditaire ?',
  'Chercher des nominations contemporaines à d’autres familles, les critères officiels ou les vacances de poste. La famille a sélectionné son patrimoine ; une répétition familiale est compatible avec transmission, faveur ou sélection mémorielle.',
  'Pourquoi distinguer le commanditaire d’un objet et la personne dont les paroles sont rapportées ?',
- 'Le commanditaire choisit les mots à retenir et le contexte d’exposition ; les propos attribués ne rendent pas l’objet neutre.'
+ 'Le commanditaire choisit les mots à retenir et le contexte d’exposition ; les propos attribués ne rendent pas l’objet neutre.',
+ 'Pièce A : le grand ding de Yu est un récipient en bronze des Zhou occidentaux. Selon la notice du Musée national de Chine, son inscription intérieure compte 291 caractères : elle rapporte notamment qu’un roi confère un titre à Yu et lui accorde des dons. Pièce B : des os inscrits d’Anyang transmettent des consultations des Shang. Aucun de ces objets ne liste tous les titulaires de charges.'
  ],
  'qin-administration':[
  'Une procédure très précise est retrouvée dans des archives : est-ce la preuve qu’elle a été suivie chaque fois ?',
@@ -168,7 +184,8 @@ registerA1Inquiry({
  'Dans un bureau fictif, une notice prescrit deux signatures. Sur douze décisions conservées, huit ont deux signatures, deux en ont une et deux feuilles sont coupées. Que peux-tu compter sans extrapoler ?',
  'Au moins huit des douze pièces conservées portent deux signatures. Parmi dix documents lisibles à cet endroit, huit en donnent deux. Les deux coupés restent inconnus ; ni le taux complet ni toutes les décisions du bureau ne sont établis.',
  'Quelle différence sépare une trace de transmission d’une trace d’exécution ?',
- 'Une première atteste l’envoi ou la réception de l’ordre ; seule une trace d’action accomplie, reliée au dossier, appuie son exécution.'
+ 'Une première atteste l’envoi ou la réception de l’ordre ; seule une trace d’action accomplie, reliée au dossier, appuie son exécution.',
+ 'À Liye, la lamelle 8-157 conserve une demande du bureau local de Qiling et une réponse du magistrat adjoint de Qianling ; elles portent sur des fonctions à pourvoir. Les annotations signalent des étapes de circulation du courrier. Le dossier n’inclut pas de preuve que les personnes désignées ont commencé leur travail.'
  ],
  'han-xuanquan':[
  'Une liste enregistre des opérations d’un relais. Peux-tu y compter les chevaux réellement présents un jour donné ?',
@@ -178,7 +195,8 @@ registerA1Inquiry({
  'Dans un port fictif, un reçu nomme trois navires arrivés lundi, une note mentionne deux départs mardi et un état de lundi matin compte six navires. Comment estimer l’effectif mardi soir ?',
  'Si les trois arrivées sont postérieures à l’état initial et si les deux départs leur succèdent sans autre changement, l’effectif serait 6 + 3 − 2 = 7. Vérifier dates, identifiants, autres mouvements et périmètre avant d’appeler ce résultat un comptage observé.',
  'Que faut-il pour convertir une série de mouvements en effectif à un instant ?',
- 'Un effectif de départ identifié, une chronologie des entrées et sorties, des unités cohérentes et une couverture suffisante du périmètre.'
+ 'Un effectif de départ identifié, une chronologie des entrées et sorties, des unités cohérentes et une couverture suffisante du périmètre.',
+ 'À Xuanquan, sous les Han, des pièces rapportent des opérations liées au service des chevaux. Par exemple, un rapport identifie un cheval postal par son âge et d’autres caractéristiques pour signaler la dégradation de son état. Une liste d’opérations peut compter plusieurs passages d’un même animal ; aucun inventaire complet à une heure précise ne figure dans ce dossier.'
  ],
  'pheniciens-carthage':[
  'Une amphore du Levant est retrouvée à Carthage. Est-ce le billet d’un voyage direct ?',
@@ -188,7 +206,8 @@ registerA1Inquiry({
  'Une inscription dans la langue d’un centre voisin est trouvée dans une ville fictive. Pour contester un cartel qui l’appelle « résidence du gouverneur étranger », quel dossier demanderais-tu ?',
  'Identifier le support, son usage et son lieu de dépôt ; chercher des titres, actes ou marques de contrôle contemporains. Une inscription peut suivre un visiteur, un don ou des conventions sans poste de gouverneur.',
  'Quelle est la différence entre le plus ancien vestige daté et une date de fondation ?',
- 'Le vestige atteste une trace connue à une période ; il dépend de la fouille et n’est pas nécessairement le premier événement fondateur.'
+ 'Le vestige atteste une trace connue à une période ; il dépend de la fouille et n’est pas nécessairement le premier événement fondateur.',
+ 'Cas fictif : une analyse situe la fabrication d’une amphore au Levant et les archéologues la retrouvent à Carthage. Aucun port intermédiaire n’est documenté pour cette amphore. Le dossier réel de Carthage décrit plusieurs phases du site et de ses ports ; il ne fournit pas la route de cet objet inventé.'
  ],
  'alexandre-royaumes-hellenistiques':[
  'Une monnaie montre un conquérant défunt. Qui a autorisé sa frappe : la personne du portrait ou quelqu’un d’autre ?',
@@ -198,7 +217,8 @@ registerA1Inquiry({
  'Un atelier fictif frappe un jeton à l’effigie de sa fondatrice, morte deux générations plus tôt. Une vitrine attribue le jeton à son époque. Comment vérifier ?',
  'Rechercher légende et marque d’atelier, comparer des exemplaires datés et le contexte du dépôt. Le motif commémoratif peut persister ; une émission contemporaine de la fondatrice doit être démontrée indépendamment du portrait.',
  'Pourquoi décrire ensemble l’avers et le revers, plutôt que conserver seulement une image recadrée du portrait ?',
- 'C’est leur combinaison et la légende qui permettent d’identifier un type et parfois une émission ; le portrait seul peut être partagé.'
+ 'C’est leur combinaison et la légende qui permettent d’identifier un type et parfois une émission ; le portrait seul peut être partagé.',
+ 'Sur les pièces étudiées par l’université de Canterbury, Alexandre apparaît avec une dépouille d’éléphant sur des monnaies attribuées à Ptolémée : certaines séries ont Zeus assis au revers, d’autres Athéna en mouvement. À titre de comparaison, une série attribuée à Lysimaque porte aussi le portrait d’Alexandre, cette fois sans dépouille d’éléphant, avec Athéna assise au revers.'
  ],
  'koush-meroe':[
  'Deux traces d’autorité retrouvées au même centre renseignent-elles forcément la même personne et le même moment ?',
@@ -208,7 +228,8 @@ registerA1Inquiry({
  'Dans un centre fictif, une porte et un piédestal distant portent le même nom. Le premier est remployé, le second sur un ancien sol. Comment vérifier leur relation ?',
  'Distinguer emplacement actuel et origine, dater les phases, contrôler homonymes et titres et rechercher des raccords. Si le texte de la porte est remployé, sa présence ne date pas la construction qui le reçoit.',
  'Une inscription incorporée à un bâti date-t-elle forcément ce bâti de l’année gravée ?',
- 'Non : elle peut être déplacée ou remployée ; il faut identifier le rapport entre gravure, support et phase de construction.'
+ 'Non : elle peut être déplacée ou remployée ; il faut identifier le rapport entre gravure, support et phase de construction.',
+ 'Pièce A : le bronze à l’effigie d’Auguste est retrouvé sous un accès de temple à Méroé. Pièce B : la stèle de Hamadab porte une inscription méroïtique dans laquelle le British Museum identifie notamment les noms d’Amanirenas et d’Akinidad. Ni le nom visible sur une pièce ni la proximité de deux découvertes ne permettent à eux seuls d’établir une date commune ou un même commanditaire.'
  ],
  'aksoum-monnaie':[
  'Une monnaie précieuse montre-t-elle à quel endroit elle a été dépensée ?',
@@ -218,7 +239,8 @@ registerA1Inquiry({
  'Dans un port fictif, quatre petites monnaies d’un royaume lointain sont trouvées dans un seul coffre. Quel indice ferait pencher vers un usage courant plutôt qu’un dépôt d’un voyageur ?',
  'Rechercher les mêmes types dans plusieurs contextes d’achat ou de perte datés et enregistrer les dénominateurs. Un coffre groupé peut représenter un seul déplacement ; une dispersion répétée appuierait une circulation locale.',
  'Un symbole monétaire peut-il dater la conviction personnelle de tous les utilisateurs ?',
- 'Non : il documente une image choisie pour une émission ; la réception et les croyances demandent d’autres sources.'
+ 'Non : il documente une image choisie pour une émission ; la réception et les croyances demandent d’autres sources.',
+ 'Dans le dossier d’Aaron Michael Butts, plusieurs types de monnaies d’Ezana n’ont pas le même symbole : un type porte une croix, d’autres un disque et un croissant. Le dossier décrit les émissions et leurs images ; il ne donne pas une suite d’achats datés pour un exemplaire ni les croyances de tous ses utilisateurs.'
  ],
  'nok-contextes':[
  'Deux têtes en terre cuite se ressemblent ; l’une provient d’une fouille, l’autre n’a pas de provenance connue. Sont-elles datées avec la même assurance ?',
@@ -228,7 +250,8 @@ registerA1Inquiry({
  'Deux figurines fictives ressemblantes sont attribuées à un siècle précis ; l’une repose sur un ancien niveau, l’autre dans un remplissage récent. À quelles observations donnerais-tu le plus de poids ?',
  'Examiner la relation sûre à une couche et les associations répétées datées ; évaluer l’ancienneté possible des objets remployés dans le remplissage. Ni le motif seul ni la date du remplissage ne fixent leur fabrication.',
  'Qu’est-ce qu’une pièce perd scientifiquement lorsqu’elle est séparée de son contexte de fouille ?',
- 'Les relations de dépôt, assemblages associés et indices de date et d’usage qui permettent de tester son histoire au-delà du style.'
+ 'Les relations de dépôt, assemblages associés et indices de date et d’usage qui permettent de tester son histoire au-delà du style.',
+ 'Pour les recherches sur Nok, au Nigeria central, les fouilleurs comparent la forme des poteries, la couche de découverte et des datations sur des matériaux associés. Dans cette enquête fictive, la première tête en terre cuite a un relevé de fouille qui la situe dans une couche documentée ; la seconde, ressemblante, n’a pas de provenance connue. Aucun âge direct des têtes n’est fourni.'
  ],
  'mesoamerique-tikal':[
  'Deux villes se trouvent reliées dans une exposition par des objets et une date. À quelles conditions cela montrerait-il une décision politique de l’une sur l’autre ?',
@@ -238,7 +261,8 @@ registerA1Inquiry({
  'Une chronique fictive attribue un changement de responsables à la visite d’un étranger ; des objets de sa région existaient bien avant. Quelle preuve rechercher pour départager échanges anciens et décision récente ?',
  'Attester une décision contemporaine (acte, succession documentée ou changement durable identifié) et relier ses acteurs à la visite, puis distinguer cette opération de la circulation matérielle antérieure. Les deux phénomènes peuvent coexister.',
  'Pourquoi une date inscrite ne date-t-elle pas forcément la construction du monument qui la porte ?',
- 'L’inscription peut commémorer un événement antérieur ; dater séparément l’événement mentionné, l’écriture et sa mise en contexte.'
+ 'L’inscription peut commémorer un événement antérieur ; dater séparément l’événement mentionné, l’écriture et sa mise en contexte.',
+ 'À Tikal, la date de 445 est celle de la dédicace de la stèle 31 ; le texte rappelle notamment un épisode de 378, l’arrivée de Siyaj K’ahk’ selon la lecture discutée par David Stuart. À Teotihuacan, les fouilles de Teopancazco renseignent l’organisation et les échanges d’un quartier. Il ne s’agit ni du même lieu ni d’une seconde archive directe de cet épisode à Tikal.'
  ],
  'andes-moche-nasca':[
  'Un sanctuaire est découvert près d’un canal. Cela suffit-il pour attribuer la distribution de l’eau à ses responsables ?',
@@ -248,7 +272,8 @@ registerA1Inquiry({
  'Dans un dossier fictif, deux places de même superficie sont entourées l’une de déchets d’habitat et l’autre de remblais presque vides. Quels indices départageraient fonction résidentielle et rassemblement périodique ?',
  'Comparer sols successifs, types et répartition des déchets, installations permanentes et biais de conservation. Une superficie identique peut accueillir des usages divers ; replacer les indices dans leur phase et chercher un ensemble convergent.',
  'Pourquoi un canal et un édifice proches ne peuvent-ils être comparés avant d’en examiner les phases ?',
- 'Ils peuvent appartenir à des époques ou à des usages très différents ; une connexion suppose au minimum une compatibilité chronologique.'
+ 'Ils peuvent appartenir à des époques ou à des usages très différents ; une connexion suppose au minimum une compatibilité chronologique.',
+ 'Pièce A : le rapport de fouille de 2016 décrit des vestiges dans le noyau urbain des Huacas de Moche, au Pérou. Pièce B : la fiche péruvienne de Cahuachi, dans la région de Nasca, décrit un ensemble monumental et ses espaces. Cas fictif à tester : on découvre un canal près d’un sanctuaire, sans preuve qu’ils fonctionnaient au même moment ni registre d’entretien.'
  ],
  'oceanie-lapita':[
  'Un fragment de poterie a une matière compatible avec une île éloignée. Combien d’étapes peux-tu réellement dessiner entre les deux îles ?',
@@ -258,7 +283,8 @@ registerA1Inquiry({
  'Sur une île fictive, deux outils de même forme ont des pierres de compositions différentes, et un débris de même composition que l’un est trouvé sur une île voisine. Construis deux lectures compatibles.',
  'Une forme peut être imitée avec une pierre locale ; l’autre matière peut circuler, sous forme brute ou finie, directement ou par relais. Pour trancher, comparer affleurements, déchets de façonnage et niveaux datés indépendants.',
  'Quel élément autorise à distinguer provenance de matière et lieu de fabrication ?',
- 'Des traces de fabrication en contexte, comme des ébauches ou déchets associés, permettent de localiser une étape que la seule matière ne localise pas.'
+ 'Des traces de fabrication en contexte, comme des ébauches ou déchets associés, permettent de localiser une étape que la seule matière ne localise pas.',
+ 'Pièce A : à Nukuleka (Tonga), Burley et Dickinson comparent les grains minéraux inclus dans la pâte du tesson 99-10 à ceux de tessons d’autres lieux, notamment Nëndo dans les îles Santa Cruz. Pièce B : Burley et ses collègues ont daté séparément des râpes de corail à Nukuleka. Le dossier ne fournit ni escales observées ni datation directe du tesson par ces râpes.'
  ],
  'routes-terrestres':[
  'Le nom d’une étape est inscrit sur une pièce trouvée ailleurs. Dois-tu dessiner un trajet réussi entre les deux points ?',
@@ -268,7 +294,8 @@ registerA1Inquiry({
  'Une lettre fictive trouvée dans une ville d’étape annonce quatre colis. Le registre de destination note « quatre caisses » ce mois-là. Que vérifier pour réunir les pièces ?',
  'Comparer expéditeur, dépositaire, marque du lot, contenu, dates et unités ; un nombre égal est faible seul. Garder les deux faits séparés tant que l’identification n’est pas indépendante.',
  'Que doit préciser la légende d’une carte des routes antiques ?',
- 'La différence entre points attestés, destinations annoncées et liens reconstruits ; la datation et la nature de chaque trace.'
+ 'La différence entre points attestés, destinations annoncées et liens reconstruits ; la datation et la nature de chaque trace.',
+ 'La lettre sogdienne no 2 est rédigée par Nanai-vandak pour des correspondants de Samarkand. Elle a été retrouvée près d’une tour à l’ouest de Dunhuang. Le lieu de rédaction est discuté et le dossier ne contient pas de reçu à Samarkand. Les listes et rapports de Xuanquan forment un autre corpus, consacré aux activités d’un relais Han.'
  ],
  'reseaux-maritimes':[
  'Deux ports exportent la même étoffe. Faut-il tracer un trajet direct entre eux ?',
@@ -278,7 +305,8 @@ registerA1Inquiry({
  'Un manuscrit fictif liste du vin dans deux mouillages, sans indiquer s’il entre ou sort. Un dépôt contient les mêmes amphores. Comment améliorer la carte ?',
  'Séparer la présence du vin rapportée et la présence matérielle des récipients. Vérifier contenus, ateliers, chronologie et contexte portuaire ; sans direction attestée, marquer une hypothèse plutôt qu’une flèche.',
  'Que peut prouver une liste de biens taxés dans un port sans reçus ni inventaires de cargaison ?',
- 'Elle établit les catégories que l’autorité entend taxer ; elle ne recense pas les volumes ni chaque opération.'
+ 'Elle établit les catégories que l’autorité entend taxer ; elle ne recense pas les volumes ni chaque opération.',
+ 'Extrait résumé du Périple de la mer Érythrée : pour Adulis (§§ 4–6), le texte décrit notamment l’acheminement de l’ivoire depuis l’intérieur ; à Barygaza (§§ 48–49), il cite du vin parmi les importations et des tissus de coton parmi les exportations. Le cas des deux ports exportant la même étoffe est une hypothèse pédagogique, pas un trajet relevé par le texte.'
  ],
  'religions-circulation':[
  'Un voyageur ne trouve pas de livre de règles dans plusieurs communautés. Faut-il en déduire qu’elles ne savaient pas écrire leurs règles ?',
@@ -288,7 +316,8 @@ registerA1Inquiry({
  'Une lettre fictive affirme qu’un élève n’a pu emprunter un manuel dans trois écoles. Un inventaire en mentionne un dans l’une des écoles. Comment les pièces peuvent-elles être compatibles ?',
  'Le livre peut être réservé, perdu depuis l’inventaire ou consultable sans prêt. Vérifier dates, règles d’accès et versions. La présence en inventaire n’équivaut ni à la disponibilité ni à la transmission effective.',
  'Quand copie d’un texte et apprentissage de son contenu doivent-ils être distingués ?',
- 'La copie atteste une transmission matérielle ; comprendre ou suivre la règle requiert des observations sur l’usage ou l’enseignement du texte.'
+ 'La copie atteste une transmission matérielle ; comprendre ou suivre la règle requiert des observations sur l’usage ou l’enseignement du texte.',
+ 'Faxian raconte au chapitre XXVII qu’il cherche des exemplaires écrits du Vinaya, des règles de vie monastique. Il rapporte avoir rencontré une transmission orale dans des communautés du Nord et décrit à Pataliputra des occasions d’obtenir et de copier des textes. Le récit présente son parcours ; on n’a ni inventaire général des livres ni liste de tous leurs lecteurs.'
  ],
  'techniques-matieres':[
  'L’instrument mesure deux compositions différentes à la surface de deux verres. Dois-tu en conclure que les artisans ont choisi deux recettes ?',
@@ -298,7 +327,8 @@ registerA1Inquiry({
  'Deux relevés fictifs d’un même tesson donnent des minéraux différents sur une zone brillante et une zone mate. Un catalogue propose deux ateliers. Quelle comparaison mettrait cette hypothèse à l’épreuve ?',
  'Reproduire les mesures sur des zones équivalentes et distinguer revêtement, pâte et altération. Comparer à des échantillons de référence ; avant d’attribuer un atelier, établir que l’on mesure une différence de fabrication et non la couche superficielle.',
  'Pourquoi signaler la taille et la sélection de l’échantillon dans une histoire de fabrication ?',
- 'L’échantillon détermine quelles périodes, formes et états sont représentés ; une fréquence observée ne généralise pas automatiquement à l’ensemble de la production.'
+ 'L’échantillon détermine quelles périodes, formes et états sont représentés ; une fréquence observée ne généralise pas automatiquement à l’ensemble de la production.',
+ 'Dong, Li et Liu ont analysé 41 objets sélectionnés en verre contenant du plomb et du baryum, au moyen de la fluorescence X portable. L’instrument donne une analyse élémentaire de la zone proche de la surface. Les auteurs examinent l’effet de l’altération de cette surface. On ne dispose ici ni des recettes écrites des artisans ni d’un inventaire de tous les verres de l’époque.'
  ],
  'transformations-imperiales':[
  'Une liste conserve le nom d’un bureau après un changement de régime. À quoi reconnaîtrais-tu qu’il travaille encore ?',
@@ -308,7 +338,8 @@ registerA1Inquiry({
  'Dans une cité fictive, un sceau de l’ancienne administration est retrouvé sur des reçus postérieurs à une réforme. Est-ce une continuité de personnel, de matériel ou de pratique ?',
  'Les reçus soutiennent le maintien d’un usage documentaire à vérifier, et au moins du sceau si l’empreinte est identifiée. Rechercher noms, compétences et séries d’actes pour distinguer continuité du personnel et réemploi technique.',
  'Pourquoi une date de déposition ne suffit-elle pas à dater la disparition de toutes les institutions d’un empire ?',
- 'Une déposition identifie un événement et un lieu ; certaines administrations et autorités persistent ou se transforment ailleurs à d’autres rythmes.'
+ 'Une déposition identifie un événement et un lieu ; certaines administrations et autorités persistent ou se transforment ailleurs à d’autres rythmes.',
+ 'Pièce A : la Notitia Dignitatum est une liste transmise et remaniée de charges et de bureaux, en Orient et en Occident. Pièce B : des constructions et des décisions du règne de Justinien (527–565) attestent une activité impériale au VIe siècle. Aucune des deux pièces ne dit à elle seule si un bureau précis avait conservé ses agents et ses compétences.'
  ],
  comparaison:[
  'Deux dossiers ont la même quantité d’objets « importés ». Peut-on en faire un classement général de l’ouverture des sociétés ?',
@@ -318,7 +349,8 @@ registerA1Inquiry({
  'Deux cités fictives ont autant de personnes inscrites dans un registre scolaire. Dans l’une il n’inclut que le centre, dans l’autre centre et faubourgs. Quel autre calcul ou dossier proposer ?',
  'Comparer des périmètres et des périodes équivalents, avec le nombre de personnes éligibles et les règles d’inscription. Si l’échantillon reste incomplet, expliquer la limite plutôt que conclure sur l’instruction de toute la population.',
  'Quel rôle joue un contre-exemple dans une comparaison historique ?',
- 'Il teste la portée de la relation proposée ; il peut obliger à reformuler l’indicateur ou à préciser les conditions auxquelles la thèse s’applique.'
+ 'Il teste la portée de la relation proposée ; il peut obliger à reformuler l’indicateur ou à préciser les conditions auxquelles la thèse s’applique.',
+ 'Deux ensembles fictifs : un habitat a livré 20 objets importés sur 40 objets identifiés ; un dépôt sélectionné dans un port a livré 20 objets importés sur 200 objets identifiés. Le statut « importé » est défini de la même façon dans les deux séries, mais le lieu et la fonction des dépôts diffèrent. On ne connaît pas la part de chaque site couverte par ces échantillons.'
  ]
  },
  antiquite:{
@@ -327,10 +359,11 @@ registerA1Inquiry({
  'Distingue d’abord la possibilité légale et les moyens réels d’être présent ; propose une trace pour chaque question.',
  'Dossier authentique, résumé : l’oraison attribuée à Périclès par Thucydide (II, 37, édition Perseus) présente un idéal civique ; les descriptions des institutions précisent le périmètre de la citoyenneté. Elles ne fournissent pas un relevé de présence à l’assemblée.',
  'L’éloge et les règles répondent à deux questions : les valeurs mises en avant et l’accès en droit. La présence réelle dépend aussi du temps, des trajets et des ressources ; elle demande des indices distincts. Ne pas étendre le statut de citoyen à l’ensemble des habitants.',
- 'Un conseil fictif ouvre ses séances à toutes les personnes éligibles, mais celles près de la salle viennent davantage. Que comparer avant d’attribuer l’écart à un désintérêt ?',
- 'Mesurer les temps de trajet, heures de travail, inscriptions, possibilités de remplacement et conditions d’accès. Comparer des séances et des groupes équivalents ; la distance ou le revenu peuvent expliquer l’écart sans désintérêt.',
+ 'Un dossier fictif d’une autre cité : un texte solennel dit que citoyens modestes et aisés peuvent participer. Trois listes indiquent 18 présents modestes et 12 aisés, sans dire s’il s’agit de personnes distinctes. Un historien veut en conclure que les citoyens modestes participaient davantage. Rédige une conclusion défendable, puis indique ce que tu demanderais ensuite.',
+ 'Le texte atteste une manière de proclamer l’accès, pas une fréquence de participation. Les listes donnent davantage de présences enregistrées pour les modestes, mais permettent des présences répétées et ne donnent aucun effectif des éligibles dans chaque groupe. Identifier les personnes, les effectifs de référence, les dates et la couverture des listes avant de comparer des taux.',
  'Pourquoi un éloge public de l’égalité n’est-il pas un recensement des participants ?',
- 'Le texte soutient un idéal et sélectionne ses exemples ; une mesure de participation nécessite des effectifs et un périmètre définis.'
+ 'Le texte soutient un idéal et sélectionne ses exemples ; une mesure de participation nécessite des effectifs et un périmètre définis.',
+ 'Dans l’oraison que rapporte Thucydide (II, 37), Périclès présente la pauvreté comme n’empêchant pas de servir la cité. Le passage porte sur un idéal politique. Le périmètre à étudier est celui des citoyens qui pouvaient assister à une assemblée donnée, pas celui de l’ensemble des habitants. Aucun registre de présence n’est fourni dans ce dossier.'
  ],
  'empire-athenien':[
  'Une cité verse chaque année sa contribution à une alliance. Comment savoir si elle conserve la possibilité de partir ?',
@@ -340,7 +373,8 @@ registerA1Inquiry({
  'Une coopérative portuaire fictive accepte une cotisation négociée, mais refuse le départ d’un membre. Quelles marges de décision distinguerais-tu ?',
  'La contribution et la sortie sont deux critères indépendants. Chercher statuts, décisions du membre et du groupe, et autres cas similaires ; on peut montrer une contrainte de sortie sans conclure que toute gestion interne est confisquée.',
  'Pourquoi un registre de paiements ne suffit-il pas pour distinguer alliance et domination ?',
- 'Le paiement est compatible avec plusieurs relations ; les conditions de décision, de négociation et de sortie doivent être documentées séparément.'
+ 'Le paiement est compatible avec plusieurs relations ; les conditions de décision, de négociation et de sortie doivent être documentées séparément.',
+ 'Selon Thucydide (I, 98–99), Naxos a tenté de quitter l’alliance menée par Athènes et a été contrainte d’y rester soumise. Imagine qu’un registre indique aussi des contributions annuelles : il montrerait des versements, pas à lui seul le droit de refuser ou de sortir. Le cas de Naxos n’est pas un inventaire des décisions internes de toutes les cités.'
  ],
  'republique-romaine':[
  'Deux assemblées donnent chacune une voix à tous leurs membres : peuvent-elles pourtant produire une décision différente ?',
@@ -350,7 +384,8 @@ registerA1Inquiry({
  'Dans une ligue fictive à quatre villes, le président obtient l’appui de la majorité des habitants, mais seules deux communes le soutiennent. Quelle règle supplémentaire permet de déterminer si la proposition passe ?',
  'Savoir si l’on compte habitants, communes pondérées, majorité absolue ou une voix de départage. Deux communes sur quatre ne constituent pas une majorité stricte. Ne pas assimiler nombre de personnes et votes institutionnels.',
  'Pourquoi la célébrité d’un responsable romain ne suffit-elle pas à expliquer ses pouvoirs ?',
- 'Il faut identifier l’acte d’attribution et les ressources ou compétences qu’il met à disposition, séparément de la réputation.'
+ 'Il faut identifier l’acte d’attribution et les ressources ou compétences qu’il met à disposition, séparément de la réputation.',
+ 'Onze personnes et trois groupes, dans un exemple fictif : le groupe A compte 5 oui et 0 non ; B, 1 oui et 2 non ; C, 1 oui et 2 non. Compare deux règles : une voix par personne, ou une seule voix par groupe suivant sa majorité interne. La lecture de Polybe (VI, 11–18) fournit un contexte sur les institutions romaines, pas les chiffres du vote.'
  ],
  auguste:[
  'Un dirigeant dit avoir rétabli les institutions. Comment saurais-tu s’il conserve des moyens de décision que ses collègues n’ont pas ?',
@@ -360,7 +395,8 @@ registerA1Inquiry({
  'Un gouverneur fictif rend la présidence d’une assemblée, mais garde le droit de nommer l’intendant et de dépenser sans vote sur une caisse distincte. Quelle conclusion formules-tu ?',
  'Il restitue une fonction identifiable ; l’autonomie de l’assemblée reste limitée selon les ressources et compétences qui lui échappent. Examiner l’étendue des dépenses et un cas de décision, plutôt que choisir entre restitution totale et mise en scène pure.',
  'Qu’est-ce qu’une déclaration de restitution de pouvoir prouve en premier lieu ?',
- 'Elle atteste qu’un acteur présente la restitution comme légitime ; l’exercice effectif se vérifie dans les compétences, ressources et actes.'
+ 'Elle atteste qu’un acteur présente la restitution comme légitime ; l’exercice effectif se vérifie dans les compétences, ressources et actes.',
+ 'Dans les Res Gestae (§ 34), Auguste affirme avoir remis la République au Sénat et au peuple romain. Il se présente comme supérieur en autorité, sans revendiquer davantage de pouvoir officiel que ses collègues dans chaque magistrature. C’est son propre récit : le passage ne donne pas une liste des budgets, des provinces et des nominations effectivement contrôlés.'
  ]
  }
 });
@@ -381,7 +417,7 @@ registerA1CharterInstaller(()=>{
    indus:[5,'Fragment de sceau authentique · objet 49.40.3, notice de collection','On peut décrire le support et les marques conservées sans lire un nom royal. Classe les faits montrés par la pièce et les conclusions qui réclameraient un rapprochement avec d’autres sceaux, lieux et couches datées.','Les signes n’ont pas de déchiffrement consensuel ; un fragment ne donne ni l’administration complète ni la fonction de tous les sceaux.',1,'Rappel : une proportion commune est une convention répétée ; une convention ne suffit pas à reconnaître qui la fixe.'],
    chine:[3,'Notice institutionnelle · Smithsonian, objets d’Anyang et archives des Shang','Dans une archive de consultation, distingue la question formulée, l’événement qu’elle envisage et la trace qui pourrait établir le résultat. Applique ce tri à une question sur les récoltes.','Une inscription de cour ne représente pas toute la population ni le volume réellement récolté.',1,'Rappel : la date de l’archive et celle du phénomène étudié peuvent différer ; des restes végétaux et des textes n’ont pas le même producteur.'],
    ameriques:[2,'Publication originale · Clayton, comparaison de pratiques funéraires à Teotihuacan','L’étude compare des contextes à l’échelle résidentielle, notamment La Ventilla 3 et Tlajinga 33. Pour comparer à Caral, ne mets pas dans la même colonne les dimensions d’un chantier et les pratiques d’un quartier sans définir une question commune.','Les sépultures ne décrivent qu’une partie des pratiques et ne classent pas globalement les villes.',3,'Rappel : comparer des chantiers, des phases d’occupation ou des quartiers demande d’abord de choisir l’échelle de comparaison.'],
-   'perse-achemenide':[2,'Édition d’une tablette authentique · Hallock, Persepolis Fortification Tablets, OIP 92 p. 374, PF 1321','Le compte donne 6 QA de farine pour un messager et trois compagnons. Six divisé par quatre donne 1,5 QA en moyenne. Compare maintenant ce calcul à ce que le document montre : la distribution totale et une destination indiquée, pas nécessairement les quatre parts ni l’arrivée.','Le document scellé mentionné n’est pas reproduit ici ; conserver QA, l’unité de l’édition, sans conversion spéculative.',2,'Rappel : un compte peut donner un total et un effectif sans donner les parts ni les règles qui s’appliquent ailleurs.'],
+   'perse-achemenide':[2,'Édition d’une tablette authentique · Hallock, Persepolis Fortification Tablets, OIP 92 p. 374, PF 1321','La traduction de Hallock donne 6 QA de farine et précise 1,5 QA pour chacun des quatre messagers. Distingue ce qu’on peut calculer avec la somme et l’effectif (6 ÷ 4 = 1,5 QA en moyenne), ce que le scribe atteste ici de plus (les quatre parts égales) et ce qu’un relevé à destination devrait confirmer (l’arrivée).','Le document scellé mentionné n’est pas reproduit ici ; conserver QA, l’unité de l’édition, sans conversion spéculative.',2,'Rappel : le total et l’effectif suffisent à la moyenne, pas aux parts individuelles ; l’égalité des parts est parfois indiquée explicitement.'],
    'inde-vedique':[0,'Texte primaire transmis · Ṛgveda 10.129, strophes 6–7 ; témoin Penn 390, item 48','Le texte poétique s’interroge sur qui peut connaître l’origine du monde. Distingue son contenu, les indices de langue et la date d’un témoin manuscrit ; chacun étaye une proposition différente.','La date d’un témoin ne date pas la composition orale. La traduction est une édition seconde à comparer, pas l’original physique.',3,'Rappel : l’âge d’une copie, d’une forme de langue et d’une couche archéologique sont des observations différentes.'],
    'maurya-ashoka':[1,'Édition d’inscriptions authentiques · Inscriptions of Aśoka, chapitre VIII','Identifier l’inscription par le lieu, les langues et le texte transmis avant de rapprocher deux versions. Le bilingue de Shar-i-Kuna et les fragments grecs des édits XII–XIII à Kandahar sont distincts.','Le choix linguistique révèle une adaptation de l’émetteur ; l’audience réelle ou son adhésion ne sont pas mesurées.',2,'Rappel : deux pièces du même lieu peuvent appartenir à des inscriptions et à des usages différents.'],
    'zhou-bronzes':[0,'Objet authentique · Grand ding de Yu, National Museum of China, inscription intérieure de 291 caractères','Distingue la personne à qui le roi parle, les dons nommés et l’usage commémoratif du bronze. Le dossier noue un acte de cour et un travail familial de mémoire.','Un cas commémoré ne donne ni toutes les nominations ni une continuité automatique avec les Shang.',1,'Rappel : identifier séparément qui parle, qui commande l’objet et qui peut le lire.'],
@@ -419,9 +455,92 @@ registerA1CharterInstaller(()=>{
    const [,title,,url]=lesson.sources[source];
    const existing=lesson.assessmentGuide||historyAssessmentGuidance[id]||{};
    lesson.assessmentGuide={...existing,quiz};
+   // Les passages annotables sont inchangés à leur emplacement ; seuls des paragraphes sont prolongés.
+   if(id==='evolution-humaine'){
+    lesson.sections[4][1]+=' Exemple de lecture : la thermoluminescence analyse ici des silex chauffés, pas la dent. Pour l’estimation de 315 000 ± 34 000 ans, soustrais puis ajoute 34 000 : les bornes sont 281 000 et 349 000 ans. La chauffe des silex renseigne les fossiles par leur association dans la couche. À l’inverse, la seconde estimation porte sur une dent. Tu peux comparer les deux intervalles sans leur faire dater à coup sûr un même événement.';
+    lesson.activity='Données du problème (Irhoud, d’après Richter et al. [4]) : silex chauffés, thermoluminescence 315 000 ± 34 000 ans ; dent, ESR/U 286 000 ± 32 000 ans. Calcule les deux intervalles, vérifie s’ils se recouvrent, puis explique pourquoi l’un des résultats renseigne indirectement le fossile. Peut-on en déduire un lieu de naissance unique de Homo sapiens ? '+lesson.activity.split('Atelier complémentaire :').slice(1).map(text=>'Atelier complémentaire :'+text).join(' ');
+    lesson.revision=(lesson.revision||1)+1;
+   }
+   if(id==='methodes-archeologiques'){
+    lesson.sections[1][1]+=' Coupe fictive à lire de bas en haut : un remblai B recouvre un sol A. Un creusement C coupe A et B. Des sédiments D se déposent ensuite dans le creux. La coupe montre donc quatre événements, dans l’ordre A → B → C → D. Même sans connaître l’âge du sol, on peut établir cet ordre, tant que les contacts n’ont pas été bouleversés.';
+    lesson.activity=lesson.activity.replace('dans la coupe fictive, ordonner A, B, C, D.', 'dans une coupe fictive, B recouvre le sol A. La fosse C coupe A et B, et le dépôt D remplit C. Ordonne A, B, C et D et justifie chaque relation.');
+    lesson.revision=(lesson.revision||1)+1;
+   }
+   if(id==='athenes'){
+    lesson.sections[3][1]+=' Exemple de lecture : chez Thucydide II, 37, Périclès tel que l’historien le fait parler présente la pauvreté comme n’empêchant pas de servir la cité. On peut attribuer cet idéal au discours rapporté, pas conclure de lui seul que chaque citoyen pauvre fréquentait l’Assemblée. Pour une mesure de participation, il faudrait des présences datées et le nombre de personnes éligibles dans chaque groupe.';
+    lesson.quiz=['Quelle paire de sources distingue le mieux l’idéal proclamé de la participation effective ?', ['Deux éloges réutilisant le même discours.','L’oraison rapportée et un relevé de présences daté dont le périmètre est connu.','Un relevé des seuls citoyens éligibles et un plan des sièges.'],1,'L’oraison indique ce qui est valorisé. Le relevé compte des présences dans un périmètre précis. Pour comparer des taux, il faut en plus les effectifs de référence et distinguer personnes et visites.'];
+    lesson.revision=(lesson.revision||1)+1;
+   }
+   if(id==='perse-achemenide'){
+    lesson.sections[2][1]+=' Point de méthode : dans la traduction Hallock, l’égalité des parts est écrite. Si le texte donnait uniquement 6 QA pour 4 personnes, 1,5 QA resterait une moyenne compatible avec plusieurs répartitions. Les deux affirmations n’ont pas la même preuve. Le mouvement vers Sardes est rapporté par cette archive de départ ; elle n’est pas un reçu d’arrivée.';
+    lesson.revision=(lesson.revision||1)+1;
+   }
+   if(id==='nubie-kerma'){
+    lesson.sections[2][1]+=' Lire les phases sans les additionner : dans l’exercice fictif, le mur fournit un repère. Sept fosses sont déjà comblées avant sa construction ; cinq autres sont associées à sa parcelle. On peut au minimum séparer les deux ensembles autour de ce repère. Ni les douze fosses ni même les sept premières ne sont pour autant douze ou sept stocks utilisés au même moment.';
+    lesson.revision=(lesson.revision||1)+1;
+   }
+   if(id==='inde-vedique'){
+    lesson.sections[3][1]+=' Le colophon est une indication que l’on trouve à la fin de certains manuscrits : il peut donner entre autres un nom, un lieu ou une date de copie. Utilise cette indication pour situer le témoin ; n’en tire pas directement la première récitation du poème.';
+    lesson.revision=(lesson.revision||1)+1;
+   }
    if(!lesson.prerequisite.includes(prerequisite))lesson.prerequisite=prerequisite+' '+lesson.prerequisite;
    compiled[key][id]=[nature,title,url,reading,limit+' Source liée, non reproduite.'];
   }
  }
  registerA1CharterCases(compiled);
+});
+
+/* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
+const historyProofReadings={
+ histoire:{
+ 'routes-terrestres':['Sur la carte : destination, trouvaille et étape attestée','Écris Samarkand dans la colonne « destinataires visés » et la tour près de Dunhuang dans « document retrouvé ». Les deux indications n’autorisent pas une flèche de livraison. Un récépissé identifiable à Samarkand ajouterait un point de réception ; il ne rendrait pas pour autant tous les arrêts intermédiaires connus. Un registre du relais de Xuanquan, lui, renseigne une opération locale, sans prouver que cette lettre y est passée.'],
+ 'reseaux-maritimes':['Lire le sens d’un flux avant de tracer une route','Pour Adulis, dessine d’abord « intérieur → port » pour l’ivoire tel que le texte le rapporte. Pour Barygaza, sépare « entrée : vin » et « sortie : tissus de coton ». Ne relie pas les deux ports sans preuve supplémentaire. Dans le cas fictif de deux ports exportant une étoffe, les deux flèches partent vers des destinataires inconnus : aucun des ports n’est nécessairement le destinataire de l’autre. Pour établir une liaison, cherche un départ et une réception attribuables à la même cargaison.'],
+ 'religions-circulation':['Ne pas trouver un livre ne prouve pas qu’il n’existe pas','Imagine un voyageur qui ne peut consulter un manuel dans trois institutions ; dans une quatrième, on lui permet de le copier. On peut comparer ses conditions d’accès, pas déduire que les trois autres ne possèdent aucun exemplaire. Un manuscrit pourrait être réservé ou sa transmission orale privilégiée. Chez Faxian, le geste bien documenté est sa recherche et la copie qu’il rapporte ; pour décrire les pratiques habituelles, il faudrait des inventaires, des copies ou d’autres témoignages situés dans le temps.'],
+ 'transformations-imperiales':['Deux signatures pour contrôler la continuité d’un service','Suppose qu’un registre fictif conserve le même intitulé de bureau avant et après une réforme ; un reçu postérieur est signé par une nouvelle personne. Le titre a persisté et le reçu indique au moins un acte si l’attribution est sûre. Les signataires différents ne disent pas, à eux seuls, si les compétences ont changé. Compare plusieurs actes comparables et leurs règles de ratification. Dans le dossier réel, la Notitia donne des charges, tandis que le règne de Justinien montre une autre phase d’activité : l’un ne complète pas automatiquement toutes les lacunes de l’autre.'],
+ comparaison:['Comparer un indicateur sans classer deux sociétés','Dans le cas fictif, 20/40 = 50 % et 20/200 = 10 %. Ces rapports répondent à « quelle part des objets identifiés ici est importée ? », pas à « quelle société est la plus ouverte ? ». Pour tester une hypothèse sur l’approvisionnement des foyers, compare par exemple deux séries d’habitats de même période et des catégories d’objets analogues, avec les mêmes règles d’identification. Si la comparaison change quand on choisit le port plutôt que l’habitat, précise le périmètre de la conclusion au lieu de choisir le chiffre qui conforte la thèse.'],
+ 'andes-moche-nasca':['Une proximité n’est ni une date ni un titre','Imaginons deux dates fictives : une portion du canal fonctionne entre 400 et 450 ; le premier sol daté du sanctuaire voisin se situe entre 500 et 550. Ces plages ne se recouvrent pas. Avant de parler de gestion commune, chercher une réfection du canal ou un sol antérieur, puis vérifier que ces indices correspondent au même usage. Même avec un chevauchement, il faudrait des traces de qui entretenait ou répartissait l’eau. Les deux plages sont inventées : elles ne datent ni Moche ni Cahuachi.'],
+ 'pheniciens-carthage':['Deux extrémités connues, deux itinéraires possibles','Dans le dossier fictif, écris Levant pour le lieu de fabrication et Carthage pour le lieu de découverte. Un transport direct et un passage par un autre port expliquent tous deux ces deux traces. Dans le dossier réel, la stèle votive AO 23981 du Louvre documente un geste religieux en punique, pas un trajet d’amphore. Pour départager les routes, cherche des assemblages du même type dans des étapes de date compatible ou un document de chargement relié au voyage. Une escale plausible n’est pas encore une escale attestée.'],
+ 'alexandre-royaumes-hellenistiques':['Un même portrait peut servir à deux émetteurs','Sur une monnaie, l’avers est la face principale, souvent celle du portrait ; le revers est l’autre face. Dans ce dossier, le profil d’Alexandre ne suffit pas : Ptolémée et Lysimaque l’emploient dans des types différents. Une tête coiffée d’une dépouille d’éléphant avec Athéna en mouvement ne se classe pas comme une tête cornue sans cette dépouille et Athéna assise. Lis aussi la légende et vérifie l’ensemble dans un catalogue : un symbole isolé ne constitue pas un identifiant unique.'],
+ 'koush-meroe':['Le dépôt du portrait et la lecture de la stèle','La tête de bronze découverte à Méroé indique où elle a été déposée, pas le chemin de son déplacement. Les noms identifiés sur la stèle de Hamadab appartiennent à une autre pièce. Pour relier les deux, il faudrait des contextes compatibles et un indice explicite que la même autorité a présidé à ces actes. Même un moulage moderne de la tête ne donnerait pas un second témoignage du dépôt : il documente le même objet original sous une autre forme.'],
+ 'aksoum-monnaie':['Compter les dépôts, pas seulement les pièces','Imagine deux fouilles fictives : quatre monnaies du même type dans un seul coffre, puis quatre autres du même type dans quatre niveaux d’usage distincts et datés d’un quartier. Dans les deux cas, on compte quatre pièces. Dans le premier, on n’observe qu’un contexte ; dans le second, quatre. Plusieurs pertes indépendantes appuieraient une circulation plus régulière, à condition d’avoir identifié la formation des niveaux et des unités de comparaison. Un coffre peut correspondre à un unique déplacement ; un type à croix n’indique pas davantage comment les personnes ont reçu son symbole.'],
+ 'nok-contextes':['Datation d’un échantillon et histoire de la figurine','Cas fictif : un charbon est trouvé près d’une figurine dans le remplissage d’un trou. La mesure renseigne l’âge du matériau carbonisé, pas directement le modelage de la terre cuite. Si le remplissage mélangeait des déchets anciens et récents, la proximité seule ne les rendrait pas contemporains. La ressemblance avec une autre figurine donne une piste de classement. Pour resserrer l’estimation, compare des associations répétées dans des couches intactes, en vérifiant à chaque fois le lien entre l’échantillon et l’objet.'],
+ 'mesoamerique-tikal':['Deux dates et deux échelles de preuve','Trace deux marques sur une frise : 378 pour l’épisode rappelé, puis 445 pour la dédicace de la stèle 31. L’écart est de 67 ans. Un récit inscrit plus tard peut donner un repère pour l’événement, mais il garde aussi le point de vue du moment où on l’a gravé. Les fouilles de Teopancazco apportent d’autres indices sur des échanges à Teotihuacan ; elles ne nomment pas les responsables d’une décision à Tikal. Pour vérifier ce dernier lien, il faudrait des traces indépendantes contemporaines des actes supposés.'],
+ 'perse-achemenide':['Un partage égal n’est pas écrit dans un simple total','Imagine un second compte, fictif, qui donne 6 QA pour quatre personnes sans préciser les parts. Les distributions (1, 1, 2, 2) et (1,5 ; 1,5 ; 1,5 ; 1,5) ont le même total et la même moyenne. Dans la vraie tablette PF 1321, le scribe précise la part par personne : ce détail, et non la division, établit l’égalité inscrite. De même, « à destination de Sardes » consigne une destination. Pour attester l’arrivée des mêmes personnes, il faudrait relier un document d’arrivée à ce convoi, pas simplement trouver une autre mention de Sardes.'],
+ 'inde-vedique':['Trois horloges qui ne datent pas la même chose','Dans un cas fictif, un poème emploie une formule ancienne, une copie mentionne son année de rédaction et une poterie provient d’une couche datée. L’année de la copie date ce témoin, pas l’invention du poème. La formule peut avoir été conservée ou imitée ; on la compare à d’autres textes pour discuter son ancienneté. La couche situe le dépôt des objets associés, non la langue des habitants à elle seule. Pour relier poème et poterie, il faudrait une preuve indépendante, comme une inscription lisible trouvée en place qui reprenne la formule ; même alors, elle attesterait un usage local, pas la première récitation.'],
+ 'maurya-ashoka':['Identifier le texte avant de comparer les langues','Les deux fragments grecs des édits XII–XIII à Kandahar et la pièce bilingue de Shar-i-Kuna ne sont pas un seul objet coupé en morceaux. Compare le support, le lieu précis et les passages reconnaissables : c’est ce travail qui empêche d’attribuer l’araméen de la pièce bilingue à l’édit XIII. Les langues montrent que le producteur du texte a adapté son expression. Pour savoir si quelqu’un l’a entendu puis appliqué, on chercherait une reprise datée du message ou une trace locale de son application.'],
+ 'zhou-bronzes':['Qui parle, qui commande, qui est compté ?','D’après la notice muséale, l’inscription du bronze présente une décision du roi en faveur de Yu. Le récipient, lui, conserve cette mémoire du côté de Yu et de sa famille. Ce n’est pas la même chose qu’une liste tenue et mise à jour par la cour. Imagine qu’un autre bronze nomme un bénéficiaire sans lien familial dans une charge comparable : ce serait un indice contre une transmission exclusivement familiale, à condition de vérifier la charge et la période. Un deuxième bronze de la même famille ne suffit pas à démontrer une règle héréditaire.'],
+ 'han-xuanquan':['Trois lignes d’archive, combien de chevaux ?','Registre fictif pour un seul relais : à 8 h il reste deux chevaux, A et B. À 9 h A sort ; à 10 h A revient ; à 11 h C arrive. Les trois lignes nouvelles correspondent à trois mouvements, mais ne concernent que deux chevaux différents : A et C. Si le relevé couvre tous les changements de 8 h à 11 h, le stock final est de trois chevaux (2 − 1 + 1 + 1). Sans état de départ ni assurance sur les mouvements manquants, on ne pourrait pas transformer ces trois lignes en inventaire.'],
+ nil:['Lire la palette sans transformer la scène en carte','Sur la palette, on peut décrire le roi, sa couronne et le captif. La notice du musée situe sa découverte à Nekhen : c’est un renseignement sur l’objet, pas forcément sur le lieu d’une bataille. Imagine qu’un vase moderne représentant un couronnement soit découvert loin de la capitale : le lieu où on le retrouve n’est pas celui où la scène s’est produite. À Nekhen aussi, commence par séparer trois questions : ce que montre l’image, ce que propose son interprétation et ce que la provenance atteste. Pour proposer une frontière datée, il faudrait des indices localisés ailleurs, par exemple des marques administratives contemporaines.'],
+ 'nubie-kerma':['Comparer une tombe et un monument urbain','Sur la fiche E24069, « tombe L24 » répond à une question de contexte : où l’objet a-t-il été retrouvé ? Un trait du décor est-il visible sur la pierre ou seulement sur une restitution ? Vérifie cela avant de comparer des motifs. La Deffufa de Kerma donne un autre indice : un ouvrage monumental s’insère dans un ensemble urbain. On peut comparer des traces d’investissement, mais ni la fonction des pièces ni leur époque ne coïncident. Pour faire de ces deux observations l’histoire d’une même institution, il faudrait des attestations qui relient les deux lieux dans le temps.'],
+ indus:['Même proportion ne veut pas dire même moule','Deux briques fictives mesurent 6 × 12 × 24 cm et 8 × 16 × 32 cm, suivant l’ordre épaisseur, largeur, longueur. Divise la première série par 6, la seconde par 8 : les deux donnent 1 : 2 : 4. Le rapport est commun, pas la taille. Il est compatible avec une recette de dimensions transmise entre ateliers, comme avec une norme imposée. Pour les départager, cherche dans des contextes datés comment les ateliers produisaient, et des traces distinctes de contrôle plutôt qu’une troisième brique du même rapport.'],
+ chine:['Une question, une trace de plante, un chiffre : trois preuves','Cas fictif : un os porte une question sur le millet ; un dépôt contient des phytolithes associés à cette plante ; un registre d’un grenier note dix paniers reçus. La première pièce indique qu’on s’interroge, la seconde qu’un indice végétal est conservé dans ce dépôt, la troisième qu’une réception de dix paniers a été enregistrée. Même le registre ne donne pas une récolte totale : il manque les autres livraisons, la période et le périmètre du relevé. Ces trois phrases sont inventées pour apprendre la méthode ; elles ne transcrivent pas les collections d’Anyang.'],
+ ameriques:['Changer d’échelle avant de comparer les villes','À Caral, une mesure sur un matériau lié à un remblai aide à situer une phase du chantier si l’association est sûre. Elle ne compte pas les ouvriers. À Teotihuacan, les sépultures de Tlajinga 33 éclairent les pratiques d’un ensemble résidentiel ; elles ne mesurent pas la population de toute la ville. Pour comparer une forme de coordination dans les deux sociétés, on pourrait relever des réfections datées d’espaces collectifs accessibles à des unités comparables. Si le fouilleur a surtout dégagé des plateformes d’un côté et des logements de l’autre, la comparaison doit l’indiquer et limiter sa conclusion.'],
+ 'evolution-humaine':['Lire deux indices sur un même fossile','Imagine le raisonnement du cartel : si les traits étaient tous apparus ensemble, les deux régions devraient ressembler de la même façon à celles des humains récents. Or, selon la comparaison publiée par Hublin et ses collègues, les ressemblances et les différences ne suivent pas ce schéma : la face est proche, la boîte crânienne est plus allongée. C’est cela, une évolution en mosaïque : différents traits ne se transforment pas d’un seul bloc. « Proche » ne veut dire ni identique ni descendant direct. Pour établir une filiation, cette comparaison ne suffit pas.'],
+ mobilites:['Chasser au printemps, vivre au village en hiver ?','Dans un site fictif, deux silos restent en place, mais les seuls dépôts datables contiennent des restes de chasse au printemps. Un silo atteste un aménagement destiné à stocker ; il ne dit pas quand ni pendant combien de temps on a puisé dedans. Pour départager résidence et retours, cherchons un indice indépendant d’activité hivernale, dans un dépôt lié à la même phase. Un reste prélevé en hiver pourrait aussi avoir été transporté et jeté plus tard : il faut vérifier le contexte avant d’en déduire une présence en hiver.'],
+ 'villages-neolithiques':['Compter les maisons d’une phase, pas celles de tout le site','Sur un tell fictif, le plan montre cinq maisons d’une première phase et huit d’une seconde. Les deux phases ne se chevauchent pas. Treize est le nombre de bâtiments repérés sur les deux plans, pas celui des logements occupés en même temps. Même dans la seconde phase, huit est un nombre de bâtiments connus : pour estimer une population, il faudrait vérifier lesquels étaient occupés ensemble, estimer la taille des foyers et ne pas oublier les maisons non fouillées. Le site fictif sert à lire les phases ; il ne donne pas les effectifs réels de Çatalhöyük.'],
+ 'methodes-archeologiques':['La date de la graine n’est pas celle du sol','Coupe fictive : un sol est coupé par un terrier, puis celui-ci se remplit. Une graine du remplissage donne un âge estimé. Si la graine était déjà ancienne quand elle a été entraînée dans le trou, le remplissage est plus récent que la matière datée. Même si la graine y tombe juste après avoir poussé, sa date se rapporte d’abord à elle : le sol existait déjà au moment du creusement, mais de combien le précédait-il ? La coupe ne le dit pas. Procède d’abord par ordre relatif, puis cherche un échantillon dont le lien avec la mise en place du sol est établi.'],
+ 'migrations-humaines':['White Sands : dater une couche, pas une traversée','Les premières estimations, d’environ 23 000 à 21 000 ans, s’appuyaient sur des graines aquatiques. Des plantes aquatiques peuvent assimiler du carbone plus ancien, ce qui peut faire paraître une graine trop vieille. Pigati et ses collègues ont donc analysé du pollen terrestre dans les mêmes horizons et daté des sédiments de la séquence par luminescence. La luminescence donne ici une estimation du temps écoulé depuis la dernière exposition utile des grains minéraux à la lumière, avant leur enfouissement. Les résultats convergent vers l’âge proposé pour les niveaux portant les empreintes. C’est une présence locale datée par plusieurs indices, pas le récit d’une traversée ni une datation directe de la personne qui a laissé la trace.'],
+ neolithiques:['Tianluoshan : que représentent 27 % et 39 % ?','Dans l’étude de Fuller et al., la part des bases d’épillets de riz non déhiscents passe d’environ 27 % à 39 % dans les échantillons de Tianluoshan. Un épi non déhiscent libère moins facilement ses grains à maturité : sa récolte peut donc favoriser la reproduction de ces plants. Sur ces valeurs arrondies, la différence est d’environ 12 points de pourcentage. Le dénominateur est l’ensemble des bases classées pour la comparaison, pas le nombre de terres cultivées, de repas ou d’habitants. La hausse soutient une sélection de ce caractère au fil du temps ; elle ne mesure ni toute la production ni la part des plantes cultivées dans tous les villages.'],
+ uruk:['Uruk : ce que le musée distingue de l’objet','La tablette 1988.433.3 est en argile et comporte des entrées qui concernent le malt et de l’orge concassée, d’après la lecture de la notice du Met. La notice marque Uruk comme provenance probable et propose aussi qu’un grand temple ait distribué les céréales. Ces deux éléments sont des attributions, non le nom et l’adresse d’un service écrits en toutes lettres. Un cartel solide peut donc parler d’un compte de denrées ; le responsable, le nombre de bénéficiaires et la portée de l’opération réclament des preuves supplémentaires.'],
+ 'qin-administration':['Compter les signatures sans inventer les deux feuilles manquantes','Reprenons les douze décisions fictives : huit ont deux signatures, deux n’en ont qu’une et deux sont coupées. Huit sur dix, soit 80 %, décrit les décisions dont la zone est lisible. Dans l’ensemble conservé, au moins 8 sur 12 et au plus 10 sur 12 pourraient avoir deux signatures : environ 66,7 % à 83,3 %. Ces bornes supposent que le statut de chaque document lisible est bien identifié. Elles ne donnent pas la proportion de toutes les décisions produites par le bureau, ni la preuve que les opérations signées ont été exécutées.'],
+ 'oceanie-lapita':['Nukuleka : deux analyses, deux questions','La pétrographie examine au microscope les composants et la texture d’un matériau. Dans l’étude de Burley et Dickinson, le sable ajouté à la pâte du tesson 99-10 est indiscernable, selon les critères employés, de celui d’un tesson trouvé à Nëndo, dans les îles Santa Cruz. La comparaison appuie une circulation à longue distance, sans fixer chaque arrêt ni identifier le transporteur. L’étude distincte de 2012 analyse par uranium-thorium des râpes de corail : leur datation est utilisée pour situer le niveau et l’occupation en fonction du lien archéologique, pas pour donner directement l’âge du tesson 99-10.'],
+ 'techniques-matieres':['Deux mesures de surface ne font pas deux recettes','La fluorescence X portable analyse les éléments détectables près de la surface. Dans l’étude de Dong, Li et Liu, les 41 objets sélectionnés sont des verres au plomb et au baryum : ce n’est pas un échantillon de tous les verres chinois. Cas fictif : une zone brillante et une zone mate donnent deux lectures différentes sur un même objet. Avant de conclure à deux matières fabriquées, compare plusieurs zones d’aspect comparable, vérifie le protocole et documente revêtement et altération possibles. Une différence entre zones n’est pas encore une différence entre ateliers.']
+ },
+ antiquite:{
+ 'empire-athenien':['Payer, négocier et sortir : trois questions à séparer','Imagine deux conventions fictives avec le même paiement annuel. Dans l’une, chaque ville peut quitter l’accord ; dans l’autre, la sortie est refusée. Le registre de versements présenterait le même aspect, mais le pouvoir de décision serait différent. Dans le récit de Thucydide, l’épisode de Naxos apporte une information sur la réaction à une tentative de sortie. Il ne suffit pas à établir qui gérait chaque affaire locale, ni à attribuer les mêmes conditions à toutes les cités.'],
+ auguste:['Le titre restitué et les moyens conservés','Un texte peut annoncer un transfert sans en détailler les effets. Cas fictif : un dirigeant rend la présidence d’une assemblée, mais conserve les nominations et un budget propre. Pour tester la portée du transfert, suis deux décisions datées : qui signe la nomination et qui autorise la dépense ? Une restitution peut être réelle pour un poste, sans l’être pour les moyens d’agir. Cette grille aide à relire le récit d’Auguste sans présenter l’exemple fictif comme un fait romain.'],
+ athenes:['Faire la différence entre un nombre de présences et un taux','Reprenons le dossier fictif, sans l’attribuer à Athènes. Les listes donnent 18 présences de citoyens modestes et 12 de citoyens aisés. Supposons maintenant qu’aucune personne ne soit répétée et que les listes couvrent la même période, avec 90 personnes éligibles dans le premier groupe et 24 dans le second. Le premier groupe compte davantage de présents, mais la part des présents y est de 18 sur 90, soit 20 %, contre 12 sur 24, soit 50 %. Sans ces hypothèses et dénominateurs, les listes seules ne permettent pas cette comparaison. L’oraison rapportée par Thucydide sert à étudier un idéal, pas à fournir ces nombres.'],
+ 'republique-romaine':['Trois groupes, deux résultats possibles','Observons les onze avis de l’enquête fictive. Si l’unité de vote est la personne, les oui sont 5 + 1 + 1 = 7 et les non sont 0 + 2 + 2 = 4. Si l’on vote d’abord dans chaque groupe et qu’ensuite chaque groupe a une voix de même poids, le groupe de cinq vote oui tandis que les deux groupes de trois votent non. Le résultat est alors 1 groupe pour et 2 contre. Les avis n’ont pas changé ; l’unité du dernier décompte a changé. Il faut vérifier la règle effectivement employée avant d’interpréter un résultat d’assemblée antique.']
+ }
+};
+registerA1CharterInstaller(()=>{
+ for(const [key,cases] of Object.entries(historyProofReadings)){
+  const course=key==='histoire'?histoire:antiquite;
+  for(const [id,section] of Object.entries(cases)){
+   const lesson=course.lessons.find(l=>l.id===id);
+   if(!lesson||lesson.historyProofReading||lesson.sections.at(-1)?.[0]!=='Synthèse')throw Error('Exemple historique incompatible : '+key+':'+id);
+   lesson.historyProofReading=section.slice();
+   lesson.revision=(lesson.revision||1)+1;
+  }
+ }
 });

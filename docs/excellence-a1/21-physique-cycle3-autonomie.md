@@ -1,0 +1,27 @@
+# Physique A1 · Cycle III : Matière et chaleur
+
+Relecture du 5 décembre 2026. Pour les six leçons, toutes les données nécessaires aux questions « Avant la théorie » sont visibles avant la tentative, dans le campus et dans le fichier de lecture hors connexion. Les exemples sont calculés ou fictifs, pas des mesures. Les titres, indices des passages historiques, évaluations et clés de stockage restent inchangés.
+
+| Notion | Professeur : résultat reproduit | Débutant : explication dans le cours | Examinateur : ce que le raisonnement doit justifier |
+|---|---|---|---|
+| `etats-matiere` : gaz idéal | 99,8 kPa dans 0,50 L et 49,9 kPa dans 1,00 L pour 0,020 mol à 300 K. À quantité de matière et volume fixes, 300→330 K donne 100→110 kPa. | Le premier exemple fixe la température ; le second fixe le volume. Dire d’abord ce qui ne change pas. | Donner une pression absolue et convertir les litres. Ne pas appliquer ce modèle à un liquide ou à une condensation. |
+| `pression-fluides` : pression et force | À 0,25 m, 2 452,5 Pa de différence de pression. Sur 10 et 20 cm² : 2,45 et 4,91 N nets. Autre exemple : 2 000 Pa sur 0,003 et 0,006 m² donne 6 et 12 N. | La pression est une grandeur scalaire ; la force est perpendiculaire à la surface. Convertir chaque aire avant de multiplier. | Compter les deux faces ; utiliser une pression uniforme seulement dans les conditions annoncées. |
+| `agitation-thermique` : température et moyenne quadratique | À 300 K, environ 6,21 × 10⁻²¹ J par atome pour les deux gaz idéaux monoatomiques ; vitesses quadratiques typiques 1 368 et 609 m/s. | Pour 100 et 300 m/s, la moyenne des vitesses vaut 200 m/s mais la racine de la moyenne des carrés vaut environ 224 m/s. | Le carré de la moyenne n’est pas utilisé dans l’énergie moyenne. Les moyennes n’imposent pas un ordre entre tous les atomes. |
+| `chaleur-changements` : fusion à température stable | À 10 W, 20 g fondent en 668 s et 40 g en 1 336 s. Sur 100 g de glace déjà à 0 °C, un apport effectif de 16,7 kJ fait fondre 50 g. | Même température, mais davantage d’eau liquide. Donner la puissance et l’énergie nécessaire par kilogramme avant le calcul. | Une courbe plate seule ne suffit pas à prouver la fusion ; vérifier la coexistence des phases ou la quantité fondue. |
+| `thermodynamique-premier` : échanges et signes | Avec 80 J reçus et 30 J fournis ou reçus en travail, ΔU = +50 ou +110 J. Deux écritures du même cas donnent 120 − 35 = +85 J. | Encadrer le gaz seul ; la flèche du travail sort pour la détente et entre pour la compression. | La convention choisie ne modifie pas le résultat. Des processus différents peuvent donner la même variation sans dire comment celle-ci s’est produite. |
+| `entropie-second` : sens de l’échange | 60 J de 350 à 280 K : +0,0429 J/K ; sens inverse : −0,0429 J/K. Réfrigérateur cyclique : 120 J extraits à 300 K, 60 J de travail, 180 J rejetés à 400 K, total +0,05 J/K. | Le premier principe vérifie les joules. Le second permet d’écarter le sens inverse spontané dans le système isolé. Un réfrigérateur reçoit un travail extérieur. | Utiliser les kelvins. Un bilan local négatif est possible ; ne pas assimiler le réfrigérateur à deux réservoirs isolés sans apport. |
+
+## Sources ciblées, consultées le 5 décembre 2026
+
+- Rafael Jaramillo, MIT 3.020 (2021), [cours 7, §1.1](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/mit3_020s21_l07.pdf) pour l’équation d’état, et [cours 3, §§4–5](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/mit3_020s21_l03.pdf) pour la frontière et les signes.
+- MIT 12.090 (2006), [chapitre 1, équation 1.1](https://ocw.mit.edu/courses/12-090-introduction-to-fluid-motions-sediment-transport-and-current-generated-sedimentary-structures-fall-2006/3e34a955bb11b113c29b172eeb7cb054_ch1.pdf) : pression hydrostatique et forces normales ; MIT 8.01SC, [chapitre 29, §29.4](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter29.pdf#page=12) : sens de la vitesse quadratique moyenne.
+- OpenStax / Rice, *University Physics* vol. 2, [§1.5, équation 1.7 et données de fusion](https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes), retenu pour la fusion, et Neville Hogan, MIT 2.141, [Heat Transfer and the Second Law, pp. 3–5](https://ocw.mit.edu/courses/2-141-modeling-and-simulation-of-dynamic-systems-fall-2006/5b5774760fca05d98c89ba06b88808d0_heat_transfer.pdf) pour les deux thermostats.
+- Sources en anglais, facultatives. Aucun panneau, passage ou fichier de référence reproduit par ce lot. Ce journal ne couvre pas toutes les autres références associées au cycle ni les résultats sur des copies réelles.
+
+## Contrôles et reprise
+
+`tests/physics-year1.cjs` : énoncés autonomes, calculs ci-dessus reproduits, 36 modèles et indices historiques. `tests/excellence-physique.cjs`, `tests/refonte-smoke.cjs` et inventaire : 342 clés de leçon et 12 liens de mission conservés. Le test Chromium des enquêtes couvre les 18 premières leçons, leur copie autonome et la lecture hors connexion avec conservation des brouillons.
+
+Les quatre suites Chromium (Enquêtes physiques, Physique annuelle, Problèmes scientifiques et Dossiers de transfert) sont passées sur mobile simulé. La CI GitHub du nouveau commit est à confirmer.
+
+Prochain lot : cycle IV « Vibrations, ondes et lumière ». Vérifier notamment le trajet d’un écho, la différence de marche et les conventions de signes des lentilles. Pas de fusion avant autorisation finale.

@@ -81,6 +81,41 @@ close(evaluate('integrateTrapezoids([[0,0],[1,1],[2,4]])'),3);
 close(evaluate('firstOrderStep(0,.3,.4,.4,1)[1].exact'),.3*(1-Math.exp(-1)));
 close(evaluate('engineeringLabs.instrumentation.calculate({source:5,upper:100,lower:100,meter:1000}).metrics[2][1]'),50/21);
 close(evaluate('engineeringLabs.tolerances.calculate({part:10,slot:10.25,partTol:.05,slotTol:.05,margin:.02}).metrics[1][1]'),.11);
+const workedCases={
+ 'mathematiques-appliquees:rang-projection':/a=5 et b=3/,
+ 'conception-numerique:reception-coupons':/0,26 et 0,32 mm/,
+ 'materiaux:energie-stockee':/180 J.*3 W/,
+ 'electronique:source-charge-reseau':/10 Ω.*4,5 V/,
+ 'genie-mecanique:axes-roulements':/R_B=8 N.*R_A=10−8=2 N/,
+ 'anglais-technique:revue-bilingue':/Neither displayed reading/,
+ 'robotique:cycle-validation':/80,1 mm.*n’établit pas la conformité/
+};
+for(const [ref,result] of Object.entries(workedCases)){
+ const [course,id]=ref.split(':');
+ const lesson=evaluate(`locateLesson('${course}','${id}').lesson`);
+ const position=lesson.sections.findIndex(([heading])=>heading.startsWith('Exemple guidé :'));
+ assert.ok(position>=4,ref);
+ assert.match(lesson.sections[position][1],result);
+ assert.equal(lesson.plan[position][0],position);
+}
+assert.match(evaluate("locateLesson('robotique','etalonnage-transformations').lesson.activity"),/y = 6 \+ 1,02x.*159 mm/);
+assert.match(evaluate("locateLesson('robotique','essais-banc-sol').lesson.correction"),/une répétition sur dix/);
+const [presetA,presetB]=[(8+2)/2,(8-2)/2];
+assert.deepEqual([presetA,presetB],[5,3]);
+close(.29-.03,.26);
+close(.29+.03,.32);
+const averageCycleWatts=(2*45+6*15)/60;
+close(averageCycleWatts,3);
+close(9/averageCycleWatts,3);
+const sourceSeriesOhms=(5-4)/.1;
+close(sourceSeriesOhms,10);
+close(5-.05*sourceSeriesOhms,4.5);
+const supportB=10*.080/.100,supportA=10-supportB;
+close(supportB,8);close(supportA,2);
+close(supportA*.100,10*.020);
+assert.equal([9.8,10.2].filter(v=>v>=9.9&&v<=10.1).length,0);
+close(79.9+.2,80.1);
+close((159-6)/1.02,150);
 console.log('Catalogue, références, barème et modèles mécatroniques vérifiés.');
 
 const modelChecks=evaluate(`Object.entries(engineeringLabs).flatMap(([id,lab])=>{

@@ -1,0 +1,24 @@
+# Mathématiques A1 · Cycle IV : Analyse et calcul infinitésimal
+
+Relecture du 5 décembre 2026. Six leçons, des suites aux équations différentielles. Les données utiles précèdent la réponse dans le campus et dans le document autonome de lecture. Les questions, corrigés, sujets de séminaire, notes, rappels et indices des sections d’origine sont préservés.
+
+| Leçon | Regard professeur : résultat reproduit | Regard débutant : explication dans le cours | Regard examinateur : confusion à éviter |
+|---|---|---|---|
+| `math-a1-19` · Suites, limites et séries | La géométrique partant de 1 de raison 1/2 a pour somme 2, et ses huit premiers termes valent 255/128. Dans l’harmonique chaque bloc de 2ᵏ termes apporte au moins 1/2. | Séparer la taille du dernier terme et la somme de tous les termes. Visualiser deux blocs concrets (5 à 8, puis 9 à 16). | Une condition nécessaire ne devient pas suffisante, et une somme finie ne prouve pas une limite. |
+| `math-a1-20` · Limites et continuité | Pour u(t)=2t+1 de part et d’autre de 2 : \|u(t)−5\|=2\|t−2\|. L’erreur est inférieure à 0,2 si 0<\|t−2\|<0,1. | On peut s’approcher de 2 sans prendre t=2. Donner 4, 5 ou aucune valeur à ce seul point ne change pas la limite. | Seul le choix 5 rend la fonction continue en 2. À un saut, corriger la seule valeur au point ne suffit pas. |
+| `math-a1-21` · Approximation locale | Pour t³ en 1, restes de 0,128 puis 0,031 ; rapport ≈4,13. Pour (1+x)² en 0, l’erreur vaut x² : tolérance ≤0,01 exactement pour \|x\|≤0,1. | Tester une borne, y compris du côté négatif. L’erreur est la différence avec la valeur exacte, pas la pente ni la distance au point. | Ne pas annoncer une réduction toujours par quatre ; distinguer la règle de calcul de la zone où elle convient. |
+| `math-a1-22` · Variations et optimisation | t² a un minimum en 0, t³ non, malgré deux dérivées nulles au point. Sur [0;2], 3−\|x−1\| a un maximum égal à 3 en 1, où la dérivée n’existe pas. | Une courbe peut monter puis descendre en faisant un coin. Vérifier les bornes, les coins et les changements de signe. | Une dérivée nulle n’est ni une garantie d’extremum ni une condition aux bornes ou à un coin. |
+| `math-a1-23` · Intégration | +2 m/s durant 1 s puis −1 m/s durant 2 s donne déplacement 0 et distance 4 m. Pour v(t)=(2 m/s²)t−2 m/s jusqu’à 3 s, le découpage à 1 s donne −1 puis +4 m ; déplacement +3 m, distance 5 m. | Dessiner les contributions signées puis prendre chacune en valeur absolue pour mesurer la distance. | Ne pas prendre la valeur absolue après avoir additionné les contributions ; vérifier les unités. |
+| `math-a1-24` · Équations différentielles | x′=−0,5(x−10) : solutions 10±4 exp(−0,5t) pour les deux valeurs initiales. L’équation u′=−ku implique que la dérivée de exp(kt)u(t) est nulle. | Isoler l’écart u, puis expliquer pourquoi la valeur à t=0 fixe le produit constant. | Vérifier l’équation et l’état initial séparément. Éviter la division par u lorsque u peut être nul ; l’équilibre reste une solution. |
+
+## Sources ciblées, consultées le 5 décembre 2026
+
+Gilbert Strang et Edwin Hermann, *Calculus*, OpenStax / Rice University : vol. 2 [§5.2](https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series) pour sommes géométriques et harmoniques et [§4.3](https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations) pour les équations séparables et solutions constantes ; vol. 1 [§2.4](https://openstax.org/books/calculus-volume-1/pages/2-4-continuity) pour limite et valeur au point, [§4.2](https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials) pour la tangente, [§4.3](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima) pour extrema, [§5.3](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus) pour primitive et accumulation. Lectures en anglais, facultatives ; aucun passage ni figure reproduit par ce lot.
+
+## Contrôles et reprise
+
+`tests/excellence-maths.cjs` : six données d’ouverture, calculs reproduits, huit champs historiques des enquêtes comparés, trente anciens sujets et trente séminaires complémentaires préservés. `tests/a1-programmes.cjs`, `tests/refonte-smoke.cjs` et inventaire : 342 clés de leçon et 12 liens de mission conservés. Le test Chromium couvre les 24 leçons des cycles I–IV, les données avant réponse, la copie hors connexion et la conservation des anciens brouillons.
+
+Les suites Chromium ciblée Mathématiques, Programmes A1 et Enquêtes A1 sont passées sur mobile simulé et hors connexion. Les contrôles GitHub restent à confirmer.
+
+Prochain lot : cycle V, **Probabilités et statistiques**, depuis `math-a1-25`. Rendre visibles la population et les dénominateurs, les règles de comptage, la différence entre moyenne, dispersion et précision, et l’hypothèse derrière chaque comparaison. Pas de fusion avant autorisation finale.
