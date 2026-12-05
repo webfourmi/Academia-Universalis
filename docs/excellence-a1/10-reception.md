@@ -1,5 +1,7 @@
 # Phase 10 · Réception de la candidate V0.64.0
 
+> Relevé historique des dix phases initiales. Le [bilan final après relecture de toutes les matières](57-reception-finale-v0640.md) actualise les effectifs révisés, les vérifications et les limites.
+
 **Décision éditoriale : candidate à examiner, non publiée.** L’ensemble des matières A1 est représenté dans les lots. La matrice recense exactement 342 leçons et 12 missions AU-01 ; elle établit la structure, pas la qualité de chacune des notions. Les rapports chiffrent les relectures réellement effectuées. Le processus de réception distingue : ce qui a été réécrit, ce qui a été vérifié et ce qui reste à établir. Rien ne constitue une validation scientifique indépendante.
 
 | Matière | Travail réalisé et preuve | Point encore ouvert |

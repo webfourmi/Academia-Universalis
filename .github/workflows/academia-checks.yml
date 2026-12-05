@@ -30,6 +30,7 @@ jobs:
       - run: node tests/excellence-chinois-methodologie.cjs
       - run: node tests/engineering.cjs
       - run: node tests/excellence-ingenieur-a1.cjs
+      - run: node tests/excellence-reception-a1.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
       - run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test
