@@ -186,7 +186,23 @@ const {chromium,devices}=require('playwright');
   const formerNovels=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryNovels.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerNovels)).digest('hex'),
     '4c3f9e3d74f2f655ae0605b7ffb6a410cc109834a6fc08940bb1da65c8ba992d');
-  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry,...literaryTheatre,...literaryNovels];
+  const literaryMemory=[
+   ['han-kang-memoire',/mars et avril.*12 mars.*8 avril.*sa visite n’y figurent/,/à la deuxième personne.*former des caractères dans une lettre/],
+   ['luxun-cho',/une préface juge le diariste trop soupçonneux.*sans donner les motifs.*la fermeture d’un guichet/i,/le cadre revendique.*la réaction de la mère à la naissance d’une fille/i],
+   ['achebe-salih',/se présente comme guide.*il figure comme visiteur.*il traduit leur échange/,/ce qui circule publiquement.*ce qu’une voix ressent en retrouvant un lieu/],
+   ['borges-marquez-morrison',/cloche a sonné avant l’aube.*dit ne plus savoir l’heure.*Aucun troisième témoin/,/qu’un chien vu de profil puis de face.*l’usage de la vache.*le numéro 124/i],
+   ['shelley-tolkien',/chapitre 1.*ne parlera jamais.*chapitre 2.*à voix entendue par une autre personne.*Aucun narrateur extérieur/i,/un soleil vert.*croyance du personnage, une règle bien établie ou une différence de circonstances/],
+   ['leguin-wright',/numéro 17.*« entrée ».*« veille ».*pas du droit de donner un nom officiel/,/le mouvement du serpent ancestral façonne des rivières/]
+  ];
+  const formerMemory=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryMemory.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(formerMemory)).digest('hex'),
+    '22b01a81b94dc4f538965e9e8cfa04df5b1b0ac1cf26ff4a7cd84933dc2fb70e');
+  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry,...literaryTheatre,...literaryNovels,...literaryMemory];
+  assert.equal(new Set(testedLiterature.map(([id])=>id)).size,scope.counts.litterature);
+  await p.evaluate(()=>spaceLesson('litterature','shelley-tolkien'));
+  const repairedUrl=await p.locator('#a1-charter-document a').getAttribute('href');
+  assert.match(repairedUrl,/en\.wikisource\.org.*First_Edition.*1818.*Volume_1\/Chapter_4$/);
+  assert.ok(await p.evaluate(url=>locateLesson('litterature','shelley-tolkien').lesson.sources.some(source=>source[3]===url),repairedUrl));
   const formerLiteraryFoundations=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literatureFoundations.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerLiteraryFoundations)).digest('hex'),
     'a5f759f7913bcc92df5615ce1e7b72908dfb856d85499415c63b48024468a47e');
@@ -228,6 +244,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et trente-trois dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et trente-neuf dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
