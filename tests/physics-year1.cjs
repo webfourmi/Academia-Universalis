@@ -160,6 +160,27 @@ assert.deepEqual(emfs.map(v=>v.toFixed(2)),['-0.40','0.20']);
 const weighted=values=>values.reduce((sum,v,i)=>sum+v*ramps[i][1],0)/(.1+.2);
 assert.ok(Math.abs(weighted(emfs))<1e-12);
 assert.equal(weighted(emfs.map(Math.abs)).toFixed(3),'0.267');
+// Cycle VI : calculer le modèle avant de le comparer à une observation.
+vm.runInContext(fs.readFileSync('physique-enquetes-cycle6.js','utf8'),ctx);
+const cycle6=vm.runInContext('physicsInquiryCycle6',ctx);
+assert.ok(groups[5].ids.every(id=>cycle6[id].setup.length>110));
+const gamma=beta=>1/Math.sqrt(1-beta**2);
+assert.deepEqual([.10,.15,.20].map(v=>(10*gamma(v)).toFixed(3)),['10.050','10.114','10.206']);
+assert.deepEqual([.10,.15,.20].map(v=>((gamma(v)-1)*100).toFixed(2)),['0.50','1.14','2.06']);
+const clockRest=2*.90/.30;
+assert.equal(clockRest.toFixed(1),'6.0');
+assert.equal((clockRest*gamma(.80)).toFixed(1),'10.0');
+assert.equal(4*gamma(.60),5);
+assert.deepEqual([1.5,3,3].map(E=>E<2?null:E-2),[null,1,1]);
+assert.equal((3-2.2).toFixed(1),'0.8');
+assert.deepEqual([1,2,3].map(n=>(.20*n*n).toFixed(2)),['0.20','0.80','1.80']);
+assert.deepEqual([1,2,3].map(n=>Math.abs(Math.sin(n*Math.PI/2))<1e-12),[false,true,false]);
+assert.equal(64*.5**2,16);
+assert.equal((100/Math.sqrt(2)).toFixed(1),'70.7');
+assert.equal((9-2)*300,2100);
+assert.equal(1200/300,4);
+assert.ok(5*300>1200);
+assert.match(cycle6['questions-contemporaines'].result,/14 septembre 2015.*11 février 2016.*6,9 ms/);
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);

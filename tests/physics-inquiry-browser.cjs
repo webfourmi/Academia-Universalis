@@ -31,7 +31,7 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
-  const firstFiveCycles=[
+  const annualReadings=[
    ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
    ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
    ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
@@ -62,12 +62,19 @@ const {chromium,devices}=require('playwright');
    ['kirchhoff-circuits',/6 V.*100 Ω.*300 Ω.*300 Ω est ouverte/,/courant de la source descend de 30 à 20 mA/],
    ['champs-magnetiques',/\+2 µC.*100 m\/s.*0,50 T.*vers l’est/,/pouce indique le haut.*force part vers le bas/],
    ['induction-ondes-em',/20 spires.*\+0,002 Wb.*0,10 s.*0,20 s/,/0,30 = 0 V.*≈ 0,267 V/],
+   ['limites-classique',/10 s.*0,10 c et 0,20 c.*1 %/,/10,114 s.*1,14 %/],
+   ['relativite',/0,90 m.*0,80 c.*0,30 m\/ns/,/horloges synchronisées.*5 s.*4 s/],
+   ['photons-photoelectrique',/2,0 eV.*1,5 eV.*3,0 eV/,/photon de 2,2 eV.*plafond de 0,8 eV/],
+   ['quantique-introduction',/2,0 nm.*1, 2 et 3 demi-ondes.*0,20 eV/,/milieu est un nœud.*chacune 1\/2/],
+   ['noyaux-radioactivite',/64 jetons.*tirages sont indépendants.*deux tours/,/1\/√2, soit environ 70,7 %/],
+   ['questions-contemporaines',/2 ms sur A et à 9 ms sur B.*300 km\/ms/,/1 200 ÷ 300 = 4 ms.*5 ms.*1 500 km/],
+
 
 
 
 
   ];
-  for (const [id,data,lesson] of firstFiveCycles){
+  for (const [id,data,lesson] of annualReadings){
    await page.evaluate(id=>spaceLesson('physique',id),id);
    assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
@@ -194,7 +201,7 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
-  for (const [id,data,lesson] of firstFiveCycles){
+  for (const [id,data,lesson] of annualReadings){
    assert.match(dump.copy,data);
    assert.match(dump.copy,lesson);
    await page.evaluate(id=>spaceLesson('physique',id),id);
