@@ -140,11 +140,25 @@ const {chromium,devices}=require('playwright');
    ['commentaire-litteraire',/La pluie les effaça avant l’aube.*Il les effaça lui-même.*l’identité de « il »/,/rien n’impose un éclair météorologique/i],
    ['achebe',/une réserve commune.*quand il sera ravitaillé.*Le contenu de cette ligne n’est pas donné/,/c’est un personnage qui imagine un autre récit/]
   ];
+  const literaryNarratives=[
+   ['tragedie',/La responsable.*autre moyen d’alerter.*obligations entreraient réellement en conflit/,/ce sont les raisons mises en regard qui le rendent explicite/],
+   ['heian',/doublure bleue.*sans jugement.*si c’est le même vêtement/,/la pluie et le beau temps/],
+   ['gilgamesh-enheduanna',/un survivant raconte à un ami.*adresse rituelle.*elle ne peut pas être traitée comme un mot lu/,/Uta-napishti raconte à Gilgamesh l’envoi successif d’oiseaux/],
+   ['mahabharata-ramayana',/elle lui est venue en aide.*il a reçu l’ordre.*Aucune autre raison/,/la différence entre respecter un engagement et préserver une forme d’équité/],
+   ['ovide-marie-france',/son serment.*seule une amie disparue.*n’est pas donnée dans B/,/l’un aide un personnage à tirer une conclusion fausse, l’autre remplit une condition/],
+   ['nuits-recit-cadre',/Cadre :.*Conte :.*lettre qu’il n’a pas encore ouverte.*reporte sa décision à demain/,/cette réponse ne change pas le passé raconté par le vieillard/],
+   ['soundiata-oralite',/cahier A, sans date.*captation B, datée et autorisée.*pas de captation de la scène notée dans A/,/Mamadou Kouyaté.*ne lui permet pas d’entendre une durée/],
+   ['popol-vuh-oceanie',/un lieu encore vide.*les lieux émergent avant.*Aucun document ne relie A et B/,/faire émerger et séparer ne jouent pas le même rôle/]
+  ];
+  const formerNarratives=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryNarratives.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(formerNarratives)).digest('hex'),
+    'c4328712909968810d28056056b00ed7637bca12c1278d0b97e98b8a1e68a741');
+  const testedLiterature=[...literatureFoundations,...literaryNarratives];
   const formerLiteraryFoundations=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literatureFoundations.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerLiteraryFoundations)).digest('hex'),
     'a5f759f7913bcc92df5615ce1e7b72908dfb856d85499415c63b48024468a47e');
   async function checkLiteratureFoundations(){
-   for(const [id,data,analysis] of literatureFoundations){
+   for(const [id,data,analysis] of testedLiterature){
     await p.evaluate(id=>spaceLesson('litterature',id),id);
     const opening=p.locator('#a1-inquiry-opening');
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
@@ -157,8 +171,8 @@ const {chromium,devices}=require('playwright');
   const literatureCopy=await p.evaluate(ids=>{
    const course=glossaryCourses().find(c=>c.key==='litterature');
    return offlineCourseDocument({...course,lessons:course.lessons.filter(l=>ids.includes(l.id))});
-  },literatureFoundations.map(([id])=>id));
-  for(const [id,data,analysis] of literatureFoundations){assert.match(literatureCopy,data,id);assert.match(literatureCopy,analysis,id);}
+  },testedLiterature.map(([id])=>id));
+  for(const [id,data,analysis] of testedLiterature){assert.match(literatureCopy,data,id);assert.match(literatureCopy,analysis,id);}
   const copy=await p.evaluate(ids=>{
    const course=glossaryCourses().find(c=>c.key==='philosophie');
    return offlineCourseDocument({...course,lessons:course.lessons.filter(l=>ids.includes(l.id))});
@@ -181,6 +195,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et sept dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et quinze dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
