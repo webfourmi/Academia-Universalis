@@ -1,0 +1,120 @@
+{
+  "id": "sappho-sor-juana",
+  "title": "Sappho et Sor Juana : les voix lyriques",
+  "year": 1,
+  "cycle": 3,
+  "status": "redigee",
+  "sources": [
+    "sappho",
+    "sor"
+  ],
+  "objective": "Distinguer la voix du poème, la personne à qui elle parle et les gestes qui orientent le regard.",
+  "openingQuestion": "Que se passe-t-il quand le poème fait d’abord regarder ou écouter, puis remet en cause cette première impression ?",
+  "sections": [
+    {
+      "title": "La voix n’est pas une biographie",
+      "text": "Dans la traduction de Vivien du fragment de Sappho étudié, une voix observe une personne qui écoute une femme ; la parole du poème se tourne ensuite vers ses propres symptômes. Cela ne suffit pas à identifier les personnes historiques ou à nommer une unique émotion. [1]"
+    },
+    {
+      "title": "Les sensations font événement",
+      "text": "La gêne affecte successivement la voix et différentes perceptions du sujet. L’accumulation peut faire entendre la perte de maîtrise. Une autre lecture peut insister sur le contraste entre aisance du tiers et difficulté du sujet, à condition d’en relever la disposition. [1]"
+    },
+    {
+      "title": "Un portrait qui trompe",
+      "text": "Dans le sonnet de Sor Juana, l’adresse invite d’abord à regarder un portrait. Le vocabulaire de l’artifice détourne ensuite la lecture de la ressemblance rassurante : le portrait ne fait pas échapper au temps. Observer l’articulation entre première description et dégradation finale, plutôt que de n’en retenir qu’une leçon morale. [2]"
+    },
+    {
+      "title": "Comparer deux situations de parole",
+      "text": "Chez Sappho, le corps du sujet fait vaciller la scène ; chez Sor Juana, une voix met à l’épreuve un objet offert au regard. Les deux textes travaillent la perception sans la même forme : on lit un fragment transmis et édité d’un côté, un sonnet en espagnol de l’autre. [1, 2]"
+    }
+  ],
+  "corpus": {
+    "paraphrases": [
+      {
+        "source": "sappho",
+        "text": "Dans le fragment, une première scène d’écoute cède la place à des signes corporels chez la personne qui parle."
+      },
+      {
+        "source": "sor",
+        "text": "Dans le sonnet, le portrait donné à voir est successivement décrit comme artifice, puis replacé sous l’horizon de la disparition."
+      }
+    ],
+    "note": "Reformulations en français, à vérifier dans les éditions indiquées. [1, 2]"
+  },
+  "comparison": {
+    "caption": "Décrire un changement",
+    "columns": [
+      "Texte",
+      "Premier objet",
+      "Déplacement"
+    ],
+    "rows": [
+      [
+        "Fragment de Sappho",
+        "La personne qui écoute",
+        "Le corps du sujet parlant"
+      ],
+      [
+        "Sonnet de Sor Juana",
+        "Le portrait",
+        "Le regard critique sur son illusion"
+      ]
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Énonciation",
+      "definition": "Organisation de la parole : source, destinataire et situation."
+    },
+    {
+      "term": "Apostrophe",
+      "definition": "Adresse directe à un être, un objet ou un destinataire."
+    },
+    {
+      "term": "Fragment",
+      "definition": "Texte conservé incomplètement, distinct d’une forme volontairement brève."
+    }
+  ],
+  "exercise": {
+    "prompt": "Note le premier objet perçu puis le déplacement dans chaque poème. Formule un effet précis sans attribuer automatiquement ces sentiments à l’autrice.",
+    "correction": "Les détails corporels déplacent la scène vers l’expérience de la voix qui énonce ; le portrait fait passer de l’apparence au travail de l’illusion. On peut comparer des mécanismes de déstabilisation, non conclure que les autrices ont éprouvé la même chose. Revenir aux passages « Les sensations font événement » et « Un portrait qui trompe »."
+  },
+  "quiz": {
+    "prompt": "Quel énoncé reste vérifiable dans le fragment ?",
+    "choices": [
+      "La scène établit l’identité civile de tous les personnages.",
+      "La succession des sensations modifie le centre de la scène.",
+      "Le fragment était nécessairement un sonnet."
+    ],
+    "correctIndex": 1,
+    "explanation": "On observe cet ordre dans le texte transmis. Il ne révèle pas à lui seul une identité historique et ne permet pas de lui attribuer la forme du sonnet."
+  },
+  "transfer": {
+    "prompt": "Que fait la voix du sonnet face au portrait ?",
+    "choices": [
+      "Elle enregistre seulement ses dimensions.",
+      "Elle prouve l’identité du peintre.",
+      "Elle remet en cause la confiance spontanée dans l’apparence."
+    ],
+    "correctIndex": 2,
+    "explanation": "Le lexique de l’artifice et le mouvement final réorientent l’objet du regard. Il faut relier la lecture à ces repères, pas inventer une donnée d’atelier."
+  },
+  "readingLab": {
+    "prompt": "Remplacer la succession des sensations par « je suis émue » conserve-t-il tout ?",
+    "options": [
+      {
+        "choice": "Non, les détails faisaient entendre une progression",
+        "feedback": "Exact : on peut nommer une émotion possible ensuite, sans effacer l’ordre des signes corporels."
+      },
+      {
+        "choice": "Oui, la forme n’ajoute rien",
+        "feedback": "Comparer rythme et degrés de précision : une étiquette générale supprime les étapes."
+      }
+    ]
+  },
+  "seminar": {
+    "prompt": "Compare la manière dont chaque poème déplace le regard en 250 à 350 mots. Propose un rapprochement, une différence formelle et une limite liée à l’édition.",
+    "guidance": "Une analyse peut partir du passage du tiers au corps de la voix chez Sappho et de l’image à son illusion chez Sor Juana. Elle précise la différence entre fragment et sonnet et ne transforme pas les effets en témoignages directs sur la vie des autrices. Une lecture centrée sur la distribution de la parole est également recevable."
+  },
+  "research": "Compare deux traductions autorisées du même fragment de Sappho. Choisis un verbe de perception ou deux fins de vers et indique ce que la différence change."
+}

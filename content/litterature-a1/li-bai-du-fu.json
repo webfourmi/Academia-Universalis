@@ -1,0 +1,120 @@
+{
+  "id": "li-bai-du-fu",
+  "title": "Li Bai et Du Fu : la poésie chinoise des Tang",
+  "year": 1,
+  "cycle": 3,
+  "status": "redigee",
+  "sources": [
+    "li",
+    "du"
+  ],
+  "objective": "Analyser le mouvement d’une image et distinguer observation du texte et décision du traducteur.",
+  "openingQuestion": "Que change le passage d’un paysage aperçu à un lieu aimé ou menacé ?",
+  "sections": [
+    {
+      "title": "Quatre vers et un double mouvement",
+      "text": "Dans la version courante de la pensée nocturne de Li Bai, une clarté est prise pour du givre ; le regard se lève vers la lune, puis s’abaisse, et la pensée revient au pays natal. Les gestes ordonnent la transition plutôt que de servir de simple décor. La page source signale des variantes : annoncer celle qu’on lit. [1]"
+    },
+    {
+      "title": "Une ville et un monde qui ne changent pas ensemble",
+      "text": "Au début du poème de Du Fu, l’atteinte au pays est opposée à la persistance des reliefs et à une végétation vigoureuse dans la ville au printemps. Ce printemps ne signifie pas automatiquement soulagement. La proximité des images rend le contraste plus vif. [2]"
+    },
+    {
+      "title": "Des formes que la traduction redistribue",
+      "text": "On peut compter les caractères dans les témoins proposés : quatre lignes de cinq caractères pour Li Bai dans la version retenue ; huit lignes de cinq pour Du Fu. Un retour à la ligne ou un pronom ajouté en français peut modifier des ambiguïtés sans invalider la traduction. [1, 2]"
+    },
+    {
+      "title": "Éviter le raccourci biographique",
+      "text": "Chez Li Bai, l’orientation du regard constitue un indice de lecture. Chez Du Fu, l’opposition entre le paysage durable et le désordre politique en constitue un autre. Ce sont deux échelles possibles de l’attachement, pas un partage automatique entre le poète privé et le poète public. [1, 2]"
+    }
+  ],
+  "corpus": {
+    "paraphrases": [
+      {
+        "source": "li",
+        "text": "Li Bai : clarté, givre supposé, lune, souvenir du pays natal."
+      },
+      {
+        "source": "du",
+        "text": "Du Fu : pays atteint, reliefs qui demeurent, végétation printanière ; le poème poursuit avec les séparations liées à la guerre."
+      }
+    ],
+    "note": "Deux reformulations, non deux traductions versifiées. [1, 2]"
+  },
+  "comparison": {
+    "caption": "Décrire la charnière",
+    "columns": [
+      "Texte",
+      "Indice",
+      "Effet à vérifier"
+    ],
+    "rows": [
+      [
+        "Li Bai",
+        "Regard levé puis baissé",
+        "Passage de la perception au souvenir"
+      ],
+      [
+        "Du Fu",
+        "Ruine et printemps rapprochés",
+        "Tension entre monde vivant et crise humaine"
+      ]
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Parallélisme",
+      "definition": "Organisation rapprochant deux constructions comparables."
+    },
+    {
+      "term": "Variante",
+      "definition": "Différence de leçon entre deux témoins d’un texte."
+    },
+    {
+      "term": "Explicitation",
+      "definition": "Ajout de précision en traduction, quand l’original laisse un lien moins déterminé."
+    }
+  ],
+  "exercise": {
+    "prompt": "Flèche le passage de la perception à l’attachement dans chaque document. Indique un lien qu’une traduction pourrait trop expliciter.",
+    "correction": "La suite verticale puis intérieure de Li Bai mène à la pensée du pays natal. Du Fu part d’un contraste entre une ruine humaine et la continuité d’éléments naturels. Traduire la première scène par « parce qu’il est seul » ajoute une cause qui n’est pas énoncée ; rendre le printemps automatiquement joyeux gomme la tension de la seconde."
+  },
+  "quiz": {
+    "prompt": "Quel repère soutient le passage de la perception à la mémoire chez Li Bai ?",
+    "choices": [
+      "Une preuve sur la date de composition.",
+      "L’alternance du regard levé et baissé, suivie de la pensée du pays natal.",
+      "L’absence complète de lumière."
+    ],
+    "correctIndex": 1,
+    "explanation": "L’ordre des gestes et des images marque un déplacement. Il ne permet pas à lui seul de dater le texte ni de fixer tous les détails de sa situation."
+  },
+  "transfer": {
+    "prompt": "Quel choix est à signaler si une traduction écrit « il pleure parce que les fleurs l’attristent » ?",
+    "choices": [
+      "Une possible explicitation causale.",
+      "Une mesure exacte des caractères.",
+      "Une date historique."
+    ],
+    "correctIndex": 0,
+    "explanation": "Une traduction peut expliciter sujet et cause. Il faut distinguer ces choix de la succession ou de la proximité effectivement observées dans le texte."
+  },
+  "readingLab": {
+    "prompt": "Si l’on remplace la végétation de Du Fu par un espace entièrement mort, que perd-on ?",
+    "options": [
+      {
+        "choice": "Le contraste initial entre ruine humaine et persistance du paysage",
+        "feedback": "Oui, la substitution rendrait les deux plans uniformément sombres."
+      },
+      {
+        "choice": "La seule allusion au pays natal de Li Bai",
+        "feedback": "Non : la modification concerne la construction du poème de Du Fu."
+      }
+    ]
+  },
+  "seminar": {
+    "prompt": "En 250 à 350 mots, compare la façon dont les deux paysages rendent un attachement perceptible. Justifie deux indices et signale une décision de traduction.",
+    "guidance": "Les gestes et le souvenir chez Li Bai peuvent être opposés à la coexistence du printemps et d’une crise humaine chez Du Fu. On peut aussi comparer les échelles du visible. Une décision de traduction doit être nommée et examinée, pas dénoncée sans exemple."
+  },
+  "research": "Compare deux versions ou traductions d’un des poèmes. Note édition et langue, et teste ce que change un lien causal ou un pronom ajouté."
+}

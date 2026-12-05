@@ -1,0 +1,130 @@
+{
+  "id": "baudelaire-harjo-bacon",
+  "title": "Baudelaire, Joy Harjo et Joséphine Bacon : mémoire et voix",
+  "year": 1,
+  "cycle": 3,
+  "status": "redigee",
+  "sources": [
+    "baud",
+    "harjo",
+    "bacon"
+  ],
+  "objective": "Comparer comment une voix construit un rapport au monde sensible, à la mémoire et à la transmission.",
+  "openingQuestion": "Un paysage fait-il le même travail dans un sonnet, dans un poème d’adresse et dans une parole de transmission ?",
+  "sections": [
+    {
+      "title": "Un espace de correspondances",
+      "text": "Dans le sonnet de Baudelaire, le rapprochement des perceptions construit une manière d’écouter et de lire le monde. On peut décrire le passage d’un espace traversé par l’humain aux rapprochements sensoriels. Il n’est pas nécessaire de transformer le poème en doctrine stable sur la nature. [1]"
+    },
+    {
+      "title": "Une adresse qui élargit la mémoire",
+      "text": "Dans « Remember » de Joy Harjo, la reprise d’un impératif relie plusieurs échelles : des phénomènes du ciel à la naissance, à la famille, à la terre et aux vivants. Le retour de l’injonction ne sert pas uniquement à se souvenir du passé ; il organise une manière de prendre place parmi les autres. [2]"
+    },
+    {
+      "title": "Transmission et contexte innu",
+      "text": "Dans la version française du poème de Joséphine Bacon, la voix évoque le fait de grandir avec l’espace, puis met côte à côte une deuxième et une première personne. La fin fait de l’écoute une relation à la Terre qui se noue chez le destinataire. Lyrikline propose une version en innu-aimun distincte : ne pas confondre proximité des versions et identité de leurs choix sonores. [3]"
+    },
+    {
+      "title": "Distinguer les types de preuve",
+      "text": "Le sonnet et le poème anglais peuvent être suivis dans leur étendue sur les sites sources. Pour Bacon, on peut comparer sur le site le texte et la lecture proposés, puis vérifier la version et la langue entendue. Distinguer une proximité visible des pronoms d’un accent ou d’une pause qui dépend d’une lecture précise. [1, 2, 3]"
+    }
+  ],
+  "corpus": {
+    "paraphrases": [
+      {
+        "source": "baud",
+        "text": "Baudelaire : le sonnet rapproche des expériences sensorielles."
+      },
+      {
+        "source": "harjo",
+        "text": "Harjo : l’adresse répétée fait passer l’attention du ciel et des astres à la famille et aux vivants."
+      },
+      {
+        "source": "bacon",
+        "text": "Bacon : la parole passe d’une évocation de l’espace à un face-à-face de deux personnes, puis à une écoute située."
+      }
+    ],
+    "note": "Reformulations, pas citations. [1, 2, 3]"
+  },
+  "comparison": {
+    "caption": "Le monde sensible et le support",
+    "columns": [
+      "Support",
+      "Indice",
+      "Ce que l’on peut avancer"
+    ],
+    "rows": [
+      [
+        "Sonnet de Baudelaire",
+        "Rapprochements sensoriels",
+        "Analyser leur place dans le sonnet"
+      ],
+      [
+        "Poème de Harjo",
+        "Départs de phrases répétés",
+        "Analyser la progression de l’adresse"
+      ],
+      [
+        "Poème de Bacon",
+        "Proximité de tu et je",
+        "Analyser leur place et identifier la version entendue"
+      ]
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Anaphore",
+      "definition": "Reprise d’un même élément au début d’unités successives."
+    },
+    {
+      "term": "Synesthésie",
+      "definition": "Rapprochement de domaines sensoriels dans un même énoncé."
+    },
+    {
+      "term": "Médiation éditoriale",
+      "definition": "Présentation du texte par une édition, une traduction, une notice ou un enregistrement."
+    }
+  ],
+  "exercise": {
+    "prompt": "Compare un détail de forme chez Baudelaire et chez Harjo. Chez Bacon, relève la proximité des deux pronoms puis compare l’effet d’une pause entre eux et d’une lecture liée.",
+    "correction": "Chez Baudelaire, rapprocher une perception sonore et une perception olfactive est une piste de lecture ; chez Harjo, les reprises lient des destinataires ou objets successifs de l’attention. Chez Bacon, deux lignes rapprochent les personnes ; on peut éprouver ce voisinage à l’écoute de la lecture française. Cette observation ne permet pas de déduire le débit d’une autre version."
+  },
+  "quiz": {
+    "prompt": "Quelle affirmation peut-on appuyer par le poème de Bacon retenu ?",
+    "choices": [
+      "Tous les poèmes suivent exactement le même mètre.",
+      "Le rapprochement de deux pronoms prépare une écoute située.",
+      "Chaque répétition du recueil apparaît au même endroit."
+    ],
+    "correctIndex": 1,
+    "explanation": "Le voisinage des pronoms est observable dans cette version française et peut être associé au geste d’écoute final. Ce passage ne fixe pas le mètre de l’ensemble du recueil."
+  },
+  "transfer": {
+    "prompt": "Une lecture de Harjo repère un même verbe d’adresse avant plusieurs images. Quel effet est plausible ?",
+    "choices": [
+      "Elle impose un sentiment identique à tout public.",
+      "Elle prouve que le texte a été traduit du français.",
+      "Elle relie des échelles différentes d’attention sans les confondre."
+    ],
+    "correctIndex": 2,
+    "explanation": "La reprise permet de traverser les images en gardant un geste commun. Vérifier la succession précise au lieu de supposer un effet universel."
+  },
+  "readingLab": {
+    "prompt": "Que perdrait-on en remplaçant les reprises de Harjo par une liste neutre ?",
+    "options": [
+      {
+        "choice": "Une partie du rapport d’adresse au lecteur",
+        "feedback": "Oui : l’effet ne tient pas qu’à ce qu’on nomme, mais aussi au geste répété qui relie ces éléments."
+      },
+      {
+        "choice": "La possibilité de relever les objets de la liste",
+        "feedback": "Les objets pourraient rester identiques ; c’est leur relation à une parole qui change."
+      }
+    ]
+  },
+  "seminar": {
+    "prompt": "Compare deux des trois poèmes sur 250 à 350 mots. Explique ce qui rapproche et distingue leur rapport à l’écoute, à l’espace ou à l’adresse, puis identifie les versions consultées.",
+    "guidance": "Deux approches possibles : comparer l’organisation de la perception ou la place donnée au destinataire. Citer les repères sans reproduire une traduction protégée. Ne pas assimiler la proximité de deux pronoms et la répétition d’un impératif : expliquer les deux gestes avant de les rapprocher."
+  },
+  "research": "Écoute sur Lyrikline la lecture française et la version en innu-aimun. Compare une impression de pause en distinguant l’observation auditive d’une affirmation sur la traduction."
+}

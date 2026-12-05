@@ -47,7 +47,8 @@ const releaseBaselines=[
   ['e68755377ddceafb9d6fefa442847786c16b1ab8','V0.64.2','academia-v0642'],
   ['1e0491b25c950d957305ed968dcf2e8be016e5b0','V0.64.3','academia-v0.64.3'],
   ['e1e1960f80043bf006cdaa6de0c76d494884b673','V0.64.4','academia-v0.64.4'],
-  ['a8f227cfe7e3427e01befda17919ae639a1d4ff0','V0.64.5','academia-v0.64.5']
+  ['a8f227cfe7e3427e01befda17919ae639a1d4ff0','V0.64.5','academia-v0.64.5'],
+  ['df9975234faf292081f57abf2ff75305c72858b7','V0.64.6','academia-v0.64.6']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -76,6 +77,16 @@ async function verifyUpgrade(base,version,oldCache){
     original.notes['synthese:math-cycle1-examen']='Ancien brouillon sur la récurrence.';
     original.adaptiveStates={[cycleLegacy]:{step:1,attempts:1,successes:1,streak:1,days:['2026-12-01'],last:'2026-12-01',due:'2026-12-07',history:[{date:'2026-12-01',rating:'good'}]}};
     original.adaptiveSession={version:1,created:'2026-12-01',mode:'free',minutes:15,queue:[cycleLegacy],cursor:0,answers:[]};
+  }
+  const literatureCycleUpgrade=oldCache==='academia-v0.64.6';
+  const litLesson='litterature:basho-hwang-jini', litExam='litterature-cycle3-examen';
+  if(literatureCycleUpgrade){
+    original.history[litLesson]=true;
+    original.notes[litLesson]='Ancienne annotation sur la coupure de la particule ya.';
+    original.notes[litLesson+':seminaire']='Ancienne copie sur l’attente dans le sijo.';
+    original.seminarGrades={[litLesson+':seminaire']:{first:3,revised:5}};
+    original.notes['synthese:'+litExam]='Ancienne comparaison de deux poèmes.';
+    original.notes['synthese:'+litExam+'-note-initiale']='14';
   }
   if(oldCache==='academia-v0.64.4'){
     original.notes['litterature:langage-poetique']='Annotation du cours avant la mise à jour.';
@@ -252,6 +263,49 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
+    if(literatureCycleUpgrade){
+      await page.evaluate(()=>showBackup());
+      page.once('dialog',dialog=>dialog.accept());
+      await page.locator('input[data-campus-change="restore"]').setInputFiles({
+        name:'academia-v0.64.6.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(original))
+      });
+      await page.waitForFunction(()=>localStorage.getItem('au-before-restore') !== null);
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.au)),original);
+      assert.deepEqual(await page.evaluate(()=>S.seminarGrades),original.seminarGrades);
+      assert.equal(await page.evaluate(key=>S.history[key],litLesson),true);
+      const cycle=page.locator('section[aria-labelledby=literature-cycle-three]');
+      async function openLiterature(){
+        await page.evaluate(()=>go(1));
+        await page.locator('#view').getByRole('button',{name:'Littérature',exact:true}).click();
+      }
+      await openLiterature();
+      const lessons=['langage-poetique','sappho-sor-juana','li-bai-du-fu','rumi-hafez-darwich','basho-hwang-jini','baudelaire-harjo-bacon'];
+      const expectedIndices=await page.evaluate(ids=>ids.map(id=>String(locateLesson('litterature',id).index)),lessons);
+      assert.deepEqual(await cycle.locator('[data-lesson]').evaluateAll(nodes=>nodes.map(node=>node.dataset.lesson)),expectedIndices);
+      for(const [position,id] of lessons.entries()){
+        await cycle.locator('[data-lesson]').nth(position).click();
+        assert.ok(await page.locator('#lesson-reading .lesson-table tr').count()>=3,id);
+        assert.equal(await page.locator('#seminar-course-guide').evaluate(details=>details.open),false,id);
+        if(id==='basho-hwang-jini'){
+          assert.equal(await page.locator('#history-notes').inputValue(),original.notes[litLesson]);
+          assert.equal(await page.locator('#seminar-answer').inputValue(),original.notes[litLesson+':seminaire']);
+        }
+        await page.locator('#history-back').click();
+      }
+      const openExam=()=>cycle.getByRole('button',{name:/Évaluation du cycle III/}).click();
+      await openExam();
+      const copy=page.locator('#project-'+litExam), initial=page.locator('#exam-first-'+litExam);
+      assert.equal(await copy.inputValue(),original.notes['synthese:'+litExam]);
+      assert.equal(await initial.inputValue(),'14');
+      const revised=page.locator('#exam-revised-'+litExam);
+      await revised.fill('Je distingue le mouvement de la voix dans le sonnet et le sijo.');
+      await revised.locator('xpath=following-sibling::button[1]').click();
+      await page.reload();
+      await openLiterature();
+      await openExam();
+      assert.match(await revised.inputValue(),/sonnet et le sijo/);
+      assert.equal(await initial.inputValue(),'14');
+    }
     if(mathsCycleUpgrade){
       // Import d'une sauvegarde de la version précédente, dans le navigateur hors ligne.
       await page.evaluate(()=>showBackup());
