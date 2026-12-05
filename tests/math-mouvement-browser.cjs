@@ -9,7 +9,8 @@ const {chromium,devices}=require('playwright');
     'math:math-a1-13':'Ancienne annotation sur la projection',
     'math-math-a1-13-seminaire':'Ancienne réponse sur la distance au segment',
     'math:vecteurs-trigonometrie-vitesse:annotation':'Note prise sur le dossier V0.64.8'
-   },done:{'math-math-a1-13':true},lessonRevisions:{'math-math-a1-13':1},hours:6
+   },a1Inquiry:{'math:math-a1-13':{start:'2026-03-26',opening:{draft:'Ancienne comparaison des longueurs',attempt:'Ancienne comparaison des longueurs'}}},
+   done:{'math-math-a1-13':true},lessonRevisions:{'math-math-a1-13':1},hours:6
   });});
   const p=await c.newPage(),errors=[];
   p.on('pageerror',err=>{errors.push(err.message);console.error(err);});
@@ -37,6 +38,14 @@ const {chromium,devices}=require('playwright');
   assert.equal(await p.locator('#math-lesson-note').count(),0);
   assert.equal(await p.locator('#mouv-annotation').inputValue(),'Note prise sur le dossier V0.64.8');
   assert.match(await p.locator('[data-learning-path]').textContent(),/mise à jour depuis ta validation/);
+  const opening=p.locator('#a1-inquiry-opening');
+  assert.match(await opening.textContent(),/120 m parcourus à 30°/);
+  assert.equal(await opening.locator('textarea').inputValue(),'');
+  await opening.locator('textarea').fill('Je prédis exactement 60 m.');
+  await opening.getByRole('button',{name:'Mettre ma réponse à l’épreuve'}).click();
+  assert.match(await opening.locator('[data-a1-inquiry-feedback]').innerText(),/sin 30°/);
+  assert.equal(await p.locator('[data-lesson-tutor]').count(),1);
+  assert.match(await p.locator('[data-lesson-tutor] textarea').inputValue(),/Vecteurs, trigonométrie et vitesse instantanée/);
   await p.getByText('Laboratoire interactif',{exact:true}).click();
   await p.getByLabel('Écart h (s)').selectOption('-0.1');
   assert.match(await p.locator('#mouv-h-result').innerText(),/11,8 m\/s/);
@@ -69,6 +78,8 @@ const {chromium,devices}=require('playwright');
   await p.locator('[data-learning-section=archive] > summary').click();
   await p.getByRole('button',{name:'Ouvrir l’ancienne version'}).click();
   assert.equal(await p.locator('#math-lesson-note').inputValue(),'Ancienne annotation sur la projection');
+  assert.equal(await opening.locator('textarea').inputValue(),'Ancienne comparaison des longueurs');
+  assert.equal(await p.evaluate(()=>S.a1Inquiry['math:vecteurs-trigonometrie-vitesse'].opening.attempt),'Je prédis exactement 60 m.');
   assert.equal(await p.locator('#math-seminar').inputValue(),'Ancienne réponse sur la distance au segment');
   assert.ok((await p.locator('#math-main-quiz fieldset legend').first().textContent()).includes(oldChoice));
   assert.equal(await p.locator('#math-main-quiz input:checked').count(),1);

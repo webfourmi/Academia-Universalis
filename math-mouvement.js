@@ -1,5 +1,17 @@
 /* Leçon actuelle de vecteurs ; les clés du dossier v0.64.8 restent inchangées. */
 const mathMouvementLessonId='math-a1-13', mathMouvementArchiveId='math-a1-13-archive';
+const mathMouvementInquiryId='vecteurs-trigonometrie-vitesse';
+const mathMouvementInquiry=Object.freeze([
+ 'Sur 120 m parcourus à 30° au-dessus de l’horizontale, le gain d’altitude vaut-il moins de 60 m, exactement 60 m, ou plus de 60 m ?',
+ 'Prédis la hauteur et justifie ton idée avant de regarder le calcul.',
+ 'Dessine un triangle rectangle avec le déplacement de 120 m pour hypoténuse. La hauteur est le côté opposé à 30°, donc elle vaut 120 × sin 30° = 120 × 1/2 = 60 m.',
+ 'Les 120 m mesurent le segment parcouru, non la montée. Ici, on connaît le segment complet et son angle ; on ne connaît pas la vitesse à un instant donné.',
+ 'Un ascenseur monte de 18 m en 6 s, puis redescend de 6 m en 3 s. En prenant le sens montant positif, calcule sa vitesse moyenne vectorielle sur l’ensemble du trajet et sa vitesse scalaire moyenne.',
+ 'Le déplacement est +18 − 6 = +12 m en 9 s : +4/3 m/s vers le haut. La distance parcourue est 24 m : 8/3 m/s. La seconde tient compte de l’aller et du retour.',
+ 'Sur une droite, la position d’un mobile est x(t) = t² en mètres, avec t ≥ 0 en secondes. À partir du quotient des accroissements, donne sa vitesse à t = 2 s.',
+ 'Pour h ≠ 0 et 2 + h ≥ 0, [(2 + h)² − 4]/h = 4 + h. La limite vaut 4 m/s, c’est la vitesse instantanée à 2 s.',
+ 'Le vol est rectiligne vers la droite. L’axe horizontal est orienté vers la droite et l’axe vertical vers le haut. L’inclinaison de 30° est mesurée depuis l’horizontale.'
+]);
 
 function mathMouvementMarkup(value){
  const sourceNumbers=new Map(mathMouvementDossier.sources.map((s,i)=>[s.id,i+1]));
@@ -36,13 +48,15 @@ function showMathMouvement(content,legacyLesson){
   learningSection('objectifs','Objectifs, prérequis et parcours','<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>'+
    '<h3>Objectifs</h3><ul>'+d.objectives.map(o=>'<li>'+e(o)+'</li>').join('')+'</ul><h3>Prérequis</h3>'+markup(d.prerequisites.notes)+
    '<p><strong>'+d.durationMinutes+' min environ, hors séminaire.</strong></p>',{open:true})+
-  learningSection('cours','Cours et connaissances','<h3>Introduction et problématique</h3>'+markup(d.overview)+
+  learningSection('cours','Cours et connaissances','<div id="a1-inquiry-reading" tabindex="-1">'+
+   a1InquiryCard('math',mathMouvementInquiryId,'opening')+'</div><h3>Introduction et problématique</h3>'+markup(d.overview)+
    '<nav aria-label="Plan de la leçon"><h3>Plan</h3><ol>'+d.sections.map((s,i)=>'<li><a href="#math-section-'+(i+1)+'" data-math-jump>'+e(s.title)+'</a></li>').join('')+'</ol></nav>'+
    mathMouvementReading(),{open:true})+
   learningSection('documents','Documents et sources','<h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>'+mathMouvementSources())+
   learningSection('exercices','Exercices d’application',d.activities.map((a,i)=>learningSection('mouv-'+a.id,
    i<2?exerciseHeading(i+1,'Exercice rédigé','',''): 'Transfert à J+7',
-   markup(a.prompt)+field(a.id,'Mon raisonnement')+'<div data-mouv-correction="'+a.id+'"></div>',{inner:true})).join(''))+
+   markup(a.prompt)+field(a.id,'Mon raisonnement')+'<div data-mouv-correction="'+a.id+'"></div>',{inner:true})).join('')+
+   a1InquiryTransfer('math',mathMouvementInquiryId))+
   learningSection('laboratoire','Laboratoire interactif','<h3 id="mouv-lab" tabindex="-1">Essayer la limite</h3><p>Dans x(t) = 2t², choisis h autour de t = 3 s.</p><label>Écart h (s) <select id="mouv-h">'+
    ['-1','-0.1','-0.01','0.01','0.1','1'].map(h=>'<option value="'+h+'">'+h.replace('.',',')+'</option>').join('')+
    '</select></label><p><output id="mouv-h-result" aria-live="polite"></output></p>')+
@@ -58,9 +72,17 @@ function showMathMouvement(content,legacyLesson){
    '<details><summary>Glossaire du cours</summary><dl>'+d.glossary.map(g=>'<dt>'+e(g.term)+'</dt><dd>'+e(g.definition)+'</dd>').join('')+'</dl></details>'+
    '<details><summary>Travail de recherche</summary><h3>Quand la vitesse ne donne plus la tangente</h3>'+
    '<p>Pour r(t) = (t³ ; t⁶), avec t réel, élimine le paramètre t pour obtenir l’équation de la trajectoire. Compare sa tangente à l’origine et le vecteur vitesse à t = 0. Explique pourquoi le vecteur nul n’indique aucune direction.</p>'+field('recherche','Ma production de recherche')+'</details>')+
+  '<div data-mouv-tutor></div>'+
   learningSection('annotations','Mes annotations',field('annotation','Mes annotations')+
    (historicalNote?'<details><summary>Relire mon annotation de l’ancienne version</summary>'+markup(historicalNote)+'</details>':''))+
   learningSection('archive','Ancienne version et réponses conservées','<p>Le texte, le quiz et les réponses de l’ancienne version restent accessibles séparément.</p><button type="button" data-mouv-archive>Ouvrir l’ancienne version</button>');
+ bindA1Inquiry(content,'math',mathMouvementInquiryId);
+ content.querySelector('[data-mouv-tutor]').replaceWith(tutorPanel({key:'math',title:'Mathématiques'},{
+  id:mathMouvementLessonId,title:d.title,goal:d.objectives.join(' '),
+  sections:d.sections.map(row=>[row.title,row.body]),activity:d.activities[0].prompt,correction:d.activities[0].correction,
+  overview:d.overview,dossier:d.overview,review:d.reviewSchedule,quiz:quiz[0],seminar:d.seminar.prompt,
+  seminarCorrection:d.seminar.correction,sources:d.sources.map(s=>[s.author,s.title,s.year,s.url,s.role])
+ },()=>[['Exercice',S.notes[note('a01')]],['Séminaire',S.notes[note('seminaire')]],['Recherche',S.notes[note('recherche')]]]));
  content.querySelector('[data-mouv-archive]').onclick=()=>showMath(mathMouvementArchiveId);
  content.querySelectorAll('[data-math-jump]').forEach(link=>link.onclick=event=>{event.preventDefault();jumpToStudySection(link.hash.slice(1));});
  const h=content.querySelector('#mouv-h'),output=content.querySelector('#mouv-h-result');

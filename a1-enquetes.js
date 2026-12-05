@@ -69,7 +69,10 @@ function registerA1Inquiry(courses){
     }
   }
 }
-function a1InquiryFor(course,lesson){return a1InquiryRegistry.get(course+':'+lesson);}
+function a1InquiryFor(course,lesson){
+ if(course==='math'&&typeof mathMouvementInquiryId!=='undefined'&&lesson===mathMouvementInquiryId)return mathMouvementInquiry;
+ return a1InquiryRegistry.get(course+':'+lesson);
+}
 function a1InquirySetupMarkup(data){
  return data?.[8]?'<p data-a1-inquiry-setup><strong>Données du problème.</strong> '+e(data[8])+'</p>':'';
 }
@@ -175,9 +178,10 @@ function bindA1Inquiry(view,course,id){
 function a1InquiryDashboard(){
  const due=Object.entries(S.a1Inquiry||{}).flatMap(([key,row])=>{
    const due=a1InquiryDue(row.start);
-   if(!a1InquiryRegistry.has(key)||!due||due>localStudyDate()||row.recall?.attempt)return [];
    const [course,id]=key.split(':');
-   const lesson=course==='math'?mathFoundationLessons.find(x=>x.id===id):locateLesson(course,id)?.lesson;
+   if(!a1InquiryFor(course,id)||!due||due>localStudyDate()||row.recall?.attempt)return [];
+   const lesson=course==='math'?(id===mathMouvementInquiryId?mathMouvementDossier:
+    mathFoundationLessons.find(x=>x.id===id)):locateLesson(course,id)?.lesson;
    return lesson?[[course,id,lesson.title,due]]:[];
  });
  if(!due.length)return '';
@@ -188,7 +192,7 @@ function a1InquiryDashboard(){
 function bindA1InquiryDashboard(view){
  view.querySelectorAll('[data-a1-due]').forEach(btn=>btn.onclick=()=>{
    const [course,id]=btn.dataset.a1Due.split(':');
-   if(course==='math'){showMath(id);jumpToStudySection('a1-inquiry-recall');}
+   if(course==='math'){showMath(id===mathMouvementLessonId?mathMouvementArchiveId:id);jumpToStudySection('a1-inquiry-recall');}
    else spaceLesson(course,id,'a1-inquiry-recall');
  });
 }

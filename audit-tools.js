@@ -3301,7 +3301,7 @@ function localTutorAnswers(lesson,mode){
  }
  return result;
 }
-function tutorPanel(course,lesson) {
+function tutorPanel(course,lesson,customWork) {
   const specialization=curriculumContains(course.key,lesson.id)?engineeringTutor:null;
   const panel=document.createElement('details');
   panel.className='card lesson-tutor';
@@ -3316,12 +3316,12 @@ function tutorPanel(course,lesson) {
   const workSelect=workLabel.querySelector('select');
   const math=course.key==='math';
   const base=math?'math-'+lesson.id:course.key+':'+lesson.id;
-  const choices=()=>[
+  const choices=()=>(customWork?customWork():[
     ['Exercice',math?S.notes[base+'-tentative']:S.exerciseEvidence?.[lessonProgressKey(course.key,lesson.id)]?.answer],
     ['Premier TD',S.notes[base+':td:0']],
     ['Séminaire',S.notes[base+(math?'-seminaire':':seminaire')]],
     ['Recherche',S.notes[base+':recherche']]
-  ].filter(([,text])=>text?.trim());
+  ]).filter(([,text])=>text?.trim());
   const updateWork=()=>{
     const chosen=workSelect.value;
     const data=choices();
