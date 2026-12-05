@@ -795,6 +795,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   rememberCampusRoute('lesson',{key,id:lesson.id,...(fromNote?{fromNote}:{})});
   const [caption, columns, rows] = lesson.diagram || [];
   const [question, options, answer, rationale] = historyQuiz(lesson);
+  const vectorApplied=isEngineeringVectorLesson(key,lesson.id);
+  const appliedQuiz=vectorApplied?engineeringVectorQuizItems():null;
+  const opening=vectorApplied?a1InquiryCard(key,lesson.id,'opening',{setupFirst:true}):'';
   const baseGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
   const explained = lesson.physicsExplained?.start;
   const assessmentGuide = Number.isInteger(explained)?{
@@ -819,7 +822,10 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
-  const reading=`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening')}${overview}
+  const reading=vectorApplied?`<article class="lesson" id="lesson-reading" tabindex="-1">
+    ${engineeringVectorReading()}
+    <details class="card"><summary>Ancienne lecture et annotations conservées</summary>${lessonPlan.body}</details>
+    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening')}${overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
@@ -838,7 +844,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         </table>
       </div>` : ''}
   </article>`;
-  const documents=`${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
+  const documents=`${vectorApplied?'<h3>Sources du nouveau cours</h3>'+mathMouvementSources():''}${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
     ${charterDocument}${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
       <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
@@ -857,7 +863,13 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     ${archaeologyInteractive(lesson)}
     ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
     ${key==='litterature'?literatureExperiment(lesson):''}</div>`;
-  const quiz=`<form id="history-quiz" tabindex="-1">
+  const quiz=vectorApplied?`<form id="history-quiz" tabindex="-1">${appliedQuiz.map(([prompt,choices],i)=>
+      `<fieldset style="min-inline-size:0"><legend>${i+1}. ${e(prompt)}</legend>${choices.map((choice,j)=>
+      `<label class="quiz-option"><input type="radio" name="vecteur-${i}" value="${j}" required> ${e(choice)}</label>`).join('')}
+      <p data-vector-feedback role="status"></p></fieldset>`).join('')}
+      <button>Vérifier mes réponses</button><p role="status" id="quiz-result"></p></form>
+      <details class="card"><summary>Relire l’ancien quiz</summary><p>${e(question)}</p><ul>${options.map(o=>'<li>'+e(o)+'</li>').join('')}</ul>
+      <details><summary>Voir son corrigé</summary><p>${e(options[answer])} · ${e(rationale)}</p></details></details>`:`<form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
           ${options.map((option, n) => `<label class="quiz-option"><input type="radio" name="answer" value="${n}" required> ${option}</label>`).join('')}
@@ -896,6 +908,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       `<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
       <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${(hasAnnualInquiry||lesson.physicsExplained)?a1CharterStudyTiming():''}${prerequisiteDetails(lesson,key)}`,{open:true})}
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
+      ${vectorApplied?'<button type="button" data-jump="a1-inquiry-opening">Avant la théorie</button>':''}
       <button type="button" data-jump="lesson-reading">Cours</button>
       ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':charterDocument?'<button type="button" data-jump="a1-charter-document">Documents</button>':''}
       ${application?'<button type="button" data-jump="lesson-exercise">Exercice</button>':''}
@@ -905,6 +918,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <button type="button" data-jump="lesson-tutor">Tuteur</button>
       <button type="button" data-jump="history-notes">Notes</button>
     </nav>
+    ${vectorApplied?learningSection('avant-theorie','Avant la théorie',opening,{open:true}):''}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${documents.trim()?learningSection('documents','Documents et sources',documents):''}
     ${application||drill||a1Tasks?learningSection('exercices','Exercices d’application',application+drill+physicsTasks+a1Tasks):''}
@@ -972,7 +986,10 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     lesson.practice.forEach((_,n)=>installSavedAnswer(practice.querySelector('#engineering-td-'+n),noteKey+':td:'+n));
   }
   if(exercise&&lesson.correction)exercise.replaceWith(writtenExercise(course,lesson));
-  v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,lesson));
+  const tutorLesson=vectorApplied?{...lesson,sections:mathMouvementDossier.sections.map(s=>[s.title,s.body]),
+    goal:mathMouvementDossier.objectives.join(' '),quiz:appliedQuiz[0],
+    sources:mathMouvementDossier.sources.map(s=>[s.author,s.title,s.year,s.url,s.role])}:lesson;
+  v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,tutorLesson));
   bindSeminarGuides(v);
   installReadingTools(course,lesson);
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
@@ -1008,7 +1025,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   };
   v.querySelector('#history-prev')?.addEventListener('click', () => openAdjacent(previous));
   v.querySelector('#history-next')?.addEventListener('click', () => openAdjacent(next));
-  bindChoiceQuiz(v.querySelector('#history-quiz'),{
+  if(vectorApplied){
+   const form=v.querySelector('#history-quiz'), feedback=form.querySelectorAll('[data-vector-feedback]');
+   bindChoiceQuiz(form,{key:lessonQuizKey(key,lesson.id),items:appliedQuiz,names:appliedQuiz.map((_,i)=>'vecteur-'+i),feedback:form.querySelector('#quiz-result'),
+    onResult:(choices,score,status)=>{
+      status.textContent=`${score} / ${appliedQuiz.length} réponses correctes.`;
+      appliedQuiz.forEach(([,options,answer,why],i)=>{
+        feedback[i].textContent=(choices[i]===answer?'Correct. ':'À revoir. ')+options[answer]+'. '+why;
+      });
+    },onReset:()=>feedback.forEach(node=>node.replaceChildren())});
+  }else bindChoiceQuiz(v.querySelector('#history-quiz'),{
     key:lessonQuizKey(key,lesson.id),items:[[question,options,answer,rationale]],names:['answer'],
     fields:([selected],score)=>lessonQuizEvidenceFields(course,lesson,selected,score===1),
     onResult:([selected],score,feedback)=>{
@@ -1037,7 +1063,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   });
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   bindPathResearch(v,noteKey);
-  bindLessonPath(v,course,lesson);
+  bindLessonPath(v,course,vectorApplied?{...lesson,quizItems:appliedQuiz,revision:(lesson.revision??1)+1}:lesson);
 }
 
 function guidedJourney() {

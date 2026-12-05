@@ -13,6 +13,21 @@ const mathMouvementInquiry=Object.freeze([
  'Le vol est rectiligne vers la droite. L’axe horizontal est orienté vers la droite et l’axe vertical vers le haut. L’inclinaison de 30° est mesurée depuis l’horizontale.'
 ]);
 
+function isEngineeringVectorLesson(courseKey,id){
+ return courseKey==='mathematiques-appliquees'&&id==='fonctions-vecteurs';
+}
+function engineeringVectorQuizItems(){
+ return mathMouvementDossier.quiz.map(q=>[q.prompt,q.options,q.answer,q.explanation]);
+}
+function engineeringVectorReading(){
+ const d=mathMouvementDossier;
+ return '<section aria-label="Introduction et problématique"><h3>Introduction et problématique</h3>'+
+  '<p>Pour décrire un déplacement, la distance seule ne suffit pas : il faut une direction. Cette leçon relie le dessin, les composantes d’un vecteur et la vitesse à un instant.</p></section>'+
+  '<details class="card lesson-plan" open><summary id="lesson-plan" tabindex="-1">Plan du cours</summary><ol>'+
+  d.sections.map((s,i)=>'<li><a href="#math-section-'+(i+1)+'" data-plan-link>'+e(s.title)+'</a></li>').join('')+'</ol></details>'+
+  mathMouvementReading().replaceAll('data-math-jump','data-plan-link');
+}
+
 function mathMouvementMarkup(value){
  const sourceNumbers=new Map(mathMouvementDossier.sources.map((s,i)=>[s.id,i+1]));
  return String(value).split(/\n\n/).map(part=>'<p style="white-space:pre-line">'+e(part)

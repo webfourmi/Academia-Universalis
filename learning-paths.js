@@ -36,7 +36,7 @@ function pathRequirements(course,lesson,view,mathQuiz) {
   const observed=(level,id,label,anchor,status)=>evidence.push({level,id,label,anchor,status});
   declaration(0,'lecture','Lire le cours',math?'math-section-1':'lesson-reading');
   if (math||lesson.dossier) declaration(0,'documents','Étudier les documents essentiels',math?'math-documents':'lesson-dossier');
-  const quiz=math?mathQuiz:lesson.quiz?[historyQuiz(lesson)]:null;
+  const quiz=math?mathQuiz:lesson.quizItems||(lesson.quiz?[historyQuiz(lesson)]:null);
   if(quiz?.length)observed(0,'quiz','Réussir le quiz principal',math?'math-main-quiz':'history-quiz',()=>
     currentQuizAttempts(lessonQuizKey(course.key,lesson.id),quiz).some(a=>quizResult(quiz,a.choices)===quiz.length)?'Quiz réussi':'');
   if(math){
