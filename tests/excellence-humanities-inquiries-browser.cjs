@@ -44,12 +44,25 @@ const {chromium,devices}=require('playwright');
    ['aristote-raisonnement',/tout triangle est un cercle.*tous les carrés sont des quadrilatères/,/une clarinette qui n’est pas une flûte réfute la conclusion/],
    ['doute-argumentation',/18 h.*19 h.*lu cette même page/,/trois publications, mais une seule chaîne d’information/]
   ];
-  const ids=philosophyOpenings.map(([id])=>id);
-  const old=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),ids);
+  const knowledgeOpenings=[
+   ['platon-connaissance',/calendrier officiel du jour.*ancienne affiche.*horaire ait changé/,/horloge bloquée sur 9 h.*À 9 h 10/],
+   ['nyaya-pramana',/deux traits distinctifs.*même catalogue.*reconnu/,/si tu conclus.*restauration parce que tu vois un ruban/i],
+   ['zhuangzi-perspective',/Qi wu lun.*Zhuang Zhou.*papillon.*transformation/,/un détail que sa rivale explique mieux/],
+   ['descartes',/écran, la table et tes souvenirs.*en train de douter/,/Cette tentative est encore un acte de pensée/i],
+   ['hume-induction',/tous les jours de cette semaine.*alimentation peut être coupée/,/absence d’avis est une raison pratique, pas une preuve logique/],
+   ['connaissance-scientifique-limites',/dix premières personnes.*5 min.*file vide.*2 min et B 8 min/,/2,3 min reste compatible avec A, pas avec B.*5 min ne cadre avec aucun/]
+  ];
+  const oldKnowledge=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),knowledgeOpenings.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(oldKnowledge)).digest('hex'),
+    'a2dc56fd20c9d9a0093b9612a4d03e5114f34c652d4aa1e8d68ffb456186cf20');
+  assert.deepEqual([2.3,5].map(x=>[2,8].filter(prediction=>Math.abs(x-prediction)<=.5)),[[2],[]]);
+  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings];
+  const legacyIds=philosophyOpenings.map(([id])=>id);
+  const old=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),legacyIds);
   assert.equal(createHash('sha256').update(JSON.stringify(old)).digest('hex'),
     '7c5e7d25202f635d0b5258f6dddca478eb08f0deb63fa31e959f4bb576de6ce3');
   async function checkPhilosophyOpenings(){
-   for(const [id,data,analysis] of philosophyOpenings){
+   for(const [id,data,analysis] of allPhilosophyOpenings){
     await p.evaluate(id=>spaceLesson('philosophie',id),id);
     const opening=p.locator('#a1-inquiry-opening');
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
@@ -61,8 +74,8 @@ const {chromium,devices}=require('playwright');
   const copy=await p.evaluate(ids=>{
    const course=glossaryCourses().find(c=>c.key==='philosophie');
    return offlineCourseDocument({...course,lessons:course.lessons.filter(l=>ids.includes(l.id))});
-  },ids);
-  for(const [id,data,analysis] of philosophyOpenings){assert.match(copy,data,id);assert.match(copy,analysis,id);}
+  },allPhilosophyOpenings.map(([id])=>id));
+  for(const [id,data,analysis] of allPhilosophyOpenings){assert.match(copy,data,id);assert.match(copy,analysis,id);}
   await p.evaluate(()=>spaceLesson('litterature','nuits-recit-cadre'));
   await p.evaluate(()=>jumpToStudySection('a1-inquiry-transfer'));
   const box=p.locator('#a1-inquiry-transfer'),feedback=box.locator('[data-a1-inquiry-feedback] details');
@@ -79,6 +92,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, six dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, douze dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

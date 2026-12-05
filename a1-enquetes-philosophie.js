@@ -74,7 +74,8 @@ registerA1Inquiry({philosophie:{
  'Deux jurys désignent correctement la voix d’une chanteuse : l’un vérifie la partition et le programme signé, l’autre se fie au numéro d’un fichier assigné au hasard. Accorde-leur ou refuse-leur le même statut.',
  'La réussite est symétrique, la justification ne l’est pas : changer le fichier pourrait conserver le numéro sans conserver la voix. Le premier jury apporte des indices qui peuvent suivre l’identité, à condition de vérifier programme, voix et concordance réelle. Le cas teste une attribution de savoir, pas la fiabilité absolue d’une signature.',
  'Pourquoi une croyance vraie peut-elle néanmoins être fragile dans une situation voisine ?',
- 'Si la méthode continuerait de produire la même croyance quand les faits changent, l’accord observé peut tenir à la chance.'
+ 'Si la méthode continuerait de produire la même croyance quand les faits changent, l’accord observé peut tenir à la chance.',
+ 'Deux personnes annoncent l’heure d’ouverture d’un bureau aujourd’hui. La première a consulté le calendrier officiel du jour ; la seconde s’appuie sur une ancienne affiche qui ne concerne pas ce jour-là. Leurs deux réponses correspondent à l’heure réelle. Compare les preuves dont elles disposent, puis imagine que l’horaire ait changé hier soir.'
 ],
 'nyaya-pramana':[
  'Reconnaître un instrument inconnu en entendant son nom et en voyant sa silhouette, est-ce faire une seule chose ?',
@@ -84,7 +85,8 @@ registerA1Inquiry({philosophie:{
  'Des visiteuses affirment qu’un atelier fonctionne : une voit de la lumière, une lit un registre et une autre répète le registre. Choisis l’indice décisif ou reporte la décision.',
  'La lumière peut fonctionner sans activité ; l’inférence a besoin d’un lien général pertinent. Le registre date et situe l’activité s’il est à jour ; la répétition ne le corrobore pas de manière indépendante. Demander une observation directe ciblée si l’enjeu exige davantage.',
  'Pourquoi vérifier le lien entre un signe et ce qu’il est censé indiquer, même si le signe est bien observé ?',
- 'Le signe peut aussi apparaître quand la conclusion est fausse. Le reconnaître et établir la règle qui le rend pertinent sont deux opérations.'
+ 'Le signe peut aussi apparaître quand la conclusion est fausse. Le reconnaître et établir la règle qui le rend pertinent sont deux opérations.',
+ 'Cas fictif : un guide t’indique le nom d’un instrument, décrit deux traits distinctifs et dit tenir ces informations d’un catalogue. Tu observes ensuite un instrument qui présente ces traits. Une autre personne, qui ne voit pas l’objet, te donne le même nom en lisant ce même catalogue. Distingue ce qui est vu, ce qui est transmis et ce qui est reconnu par ressemblance.'
 ],
 'zhuangzi-perspective':[
  'La certitude que l’on éprouve dans une situation suffit-elle à identifier cette situation ?',
@@ -94,7 +96,8 @@ registerA1Inquiry({philosophie:{
  'Dans une exposition immersive, deux personnes affirment avoir parcouru un lieu réel parce que leurs impressions concordent. Que peux-tu retenir sans rendre ton verdict certain à tort ?',
  'Le récit commun établit au mieux un accord sur l’apparence. Observer les conditions de production, la sortie du dispositif et des traces indépendantes permet de comparer des perspectives. Une contradiction entre indices oblige à hiérarchiser les vérifications, non à décréter toutes les perspectives équivalentes.',
  'Une hypothèse ne peut être distinguée de sa rivale par un premier indice. Qu’en conclure exactement ?',
- 'Cet indice est insuffisant pour les départager ; il ne rend ni l’une ni l’autre vraie par élimination.'
+ 'Cet indice est insuffisant pour les départager ; il ne rend ni l’une ni l’autre vraie par élimination.',
+ 'Repères du texte : à la fin du Qi wu lun, Zhuang Zhou raconte le rêve où il se vit en papillon, puis son réveil. Le récit met en question laquelle des figures rêve l’autre ; il maintient aussi une distinction entre Zhou et le papillon et parle de transformation. Demande-toi quelle partie du texte soutient chacune des deux lectures.'
 ],
 'descartes':[
  'Si tout ce que je crois percevoir m’induit en erreur, puis-je encore affirmer quelque chose ?',
@@ -104,7 +107,8 @@ registerA1Inquiry({philosophie:{
  'Une astronome en simulation croit observer le passage d’un satellite ; plus tard elle découvre que l’image était synthétique. Que peut-elle conserver de son jugement initial ?',
  'L’observation ne prouve plus qu’un satellite est passé. Elle peut en revanche établir qu’il y a eu une apparence ou une pensée d’observer, non que l’apparence était fidèle. La conclusion ne dispense pas de vérifier les journaux instrumentaux si une affirmation astronomique demeure.',
  'Qu’est-ce qui diffère entre nier que P soit certain et nier que P soit vrai ?',
- 'La première proposition porte sur le statut de la justification. La seconde porte sur le monde et requiert une raison supplémentaire.'
+ 'La première proposition porte sur le statut de la justification. La seconde porte sur le monde et requiert une raison supplémentaire.',
+ 'Expérience de pensée : tu as l’impression d’écrire devant un écran. Autorise l’hypothèse que l’écran, la table et tes souvenirs immédiats soient trompeurs. Dans le même instant, tu te demandes si tout cela est réel. Compare ce que cette hypothèse rend incertain et le fait même que tu sois en train de douter.'
 ],
 'hume-induction':[
  'Un phénomène s’est répété chaque jour ; qu’est-ce qui autorise à prévoir qu’il se répétera demain ?',
@@ -114,7 +118,8 @@ registerA1Inquiry({philosophie:{
  'Une classe lit dix lettres du même artisan dans un fonds fictif : elles portent toutes la même signature. L’archiviste déclare qu’une onzième lettre non consultée porte sûrement cette signature et assure que sa méthode est fiable parce qu’elle lui a réussi lors de précédents classements. Sépare ce qui est connu, ce qui ne l’est pas et ce qui rend ou non sa justification convaincante. Propose un contrôle.',
  'Le relevé des dix signatures ne décrit pas la onzième. La prévision suppose notamment que le fonds n’a pas mélangé les correspondants et que la pratique de signature est stable. Pour fonder cette stabilité par les anciens succès de la méthode, on prévoit déjà sa fiabilité future à partir du passé : le problème philosophique reste. Consulter la lettre, vérifier la provenance et tester d’autres pièces permet de réduire l’incertitude locale ; ne confonds pas ce progrès pratique avec une démonstration générale.',
  'Une personne répond à Hume : « Les prévisions basées sur le passé ont réussi jusqu’ici, donc c’est prouvé qu’elles réussiront demain. » Quelle étape emprunte-t-elle à la règle qu’elle cherche à prouver ?',
- 'Le passage de « jusqu’ici » à « demain » présuppose déjà que la réussite passée est un guide pour la réussite future. Le constat peut être exact et la prévision raisonnable, mais ce raisonnement ne démontre pas la règle sans s’en servir.'
+ 'Le passage de « jusqu’ici » à « demain » présuppose déjà que la réussite passée est un guide pour la réussite future. Le constat peut être exact et la prévision raisonnable, mais ce raisonnement ne démontre pas la règle sans s’en servir.',
+ 'Dans un bâtiment fictif, le même geste a allumé la lampe tous les jours de cette semaine. Demain le bâtiment ferme et l’alimentation peut être coupée ; on ne connaît pas son état à l’avance. Les observations passées ne portent que sur les jours déjà écoulés. Distingue la prévision sur demain de la raison que tu donnes pour lui faire confiance.'
 ],
 'connaissance-scientifique-limites':[
  'Quand deux modèles expliquent tous les faits déjà observés, quel type d’essai apprend quelque chose de plus ?',
@@ -124,7 +129,8 @@ registerA1Inquiry({philosophie:{
  'Deux techniciens expliquent le même bruit de ventilation, l’un par la vitesse, l’autre par la température. Construis une vérification qui ne favorise pas d’avance l’un des deux.',
  'Fixer la température et changer la vitesse, puis faire l’inverse si les paramètres sont séparables. Consigner ce que chaque modèle prédit et les limites de mesure. Si les deux conditions varient toujours ensemble, le contraste manque ; un résultat peut aussi signaler deux mécanismes.',
  'Quel risque court-on si on modifie les règles d’exclusion d’une mesure après l’avoir vue ?',
- 'On peut rendre artificiellement le modèle invulnérable à toute contradiction. Motiver l’exclusion indépendamment, et comparer résultats avec et sans cette décision.'
+ 'On peut rendre artificiellement le modèle invulnérable à toute contradiction. Motiver l’exclusion indépendamment, et comparer résultats avec et sans cette décision.',
+ 'Essai fictif dans une file d’attente. On mesure en minutes le délai de l’arrivée au début de la prise en charge, puis on calcule la moyenne des dix premières personnes. En arrivée régulière, A et B prédisent tous deux 5 min. Si dix personnes arrivent ensemble dans une file vide, avec le même personnel, A prédit 2 min et B 8 min. Aucun nouvel essai n’a encore été réalisé.'
 ],
 'aristote':[
  'Une action utile, accomplie par hasard, permet-elle de dire que l’on agit bien dans sa vie ?',
@@ -529,9 +535,9 @@ const philosophieCycleOneWorkedArguments={
  'aristote-raisonnement':['Trois épreuves d’un raisonnement','Exemple guidé. Tous les chats sont des mammifères ; tous les mammifères sont des animaux ; donc tous les chats sont des animaux. La conclusion est imposée par les inclusions. Essaie maintenant : toutes les clarinettes sont des instruments à vent ; toutes les flûtes sont des instruments à vent ; donc toutes les clarinettes sont des flûtes. Les prémisses sont vraies, mais une clarinette qui n’est pas une flûte réfute la conclusion. Cette distinction éclaire les Premiers Analytiques d’Aristote (I, 1) : examiner ce qui découle des prémisses est une étape ; une démonstration explicative au sens des Seconds Analytiques exige aussi des prémisses qui donnent la raison du fait.'],
  'doute-argumentation':['Traiter les explications concurrentes','Exemple guidé. Trois sites annoncent qu’un musée ferme le lundi. Deux recopient le troisième, qui reprend un ancien dépliant. Compte trois publications, mais une seule chaîne d’information. Un calendrier daté et publié directement par le musée pourrait faire réviser la croyance, en vérifiant que le lieu et la semaine sont bien les mêmes. Tant que ce contrôle manque, suspendre le jugement n’équivaut pas à affirmer que le musée ouvre. La première des Méditations de Descartes interroge la solidité de croyances bien plus générales ; ici le doute est local et peut être levé par une vérification concrète.']
 };
-registerA1CharterInstaller(()=>{
+function installPhilosophyWorkedArguments(examples){
  for(const lesson of philosophie){
-  const example=philosophieCycleOneWorkedArguments[lesson.id];
+  const example=examples[lesson.id];
   if(!example)continue;
   const [title,analysis]=example;
   const matches=lesson.sections.filter(([anchor])=>anchor===title);
@@ -539,4 +545,15 @@ registerA1CharterInstaller(()=>{
   matches[0][1]+=' '+analysis;
   lesson.revision=(lesson.revision||1)+1;
  }
-});
+}
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleOneWorkedArguments));
+
+const philosophieCycleTwoWorkedArguments={
+ 'platon-connaissance':['Une vérité obtenue par chance','Exemple guidé. Léa regarde une horloge en état à 9 h et dit qu’il est 9 h. Noé regarde une autre horloge bloquée sur 9 h depuis hier et donne la même réponse au même instant. À 9 h 10, leurs méthodes ne réagiraient pas pareil : celle de Noé donnerait encore 9 h. Objection : même l’horloge de Léa pourrait tomber en panne. Cela justifie de dire pourquoi on lui fait confiance maintenant, pas de mettre toutes les méthodes au même niveau. Le Théétète (201a–c) propose un autre test de la différence entre opinion vraie et savoir, celui des jurés persuadés sans avoir vu le fait. L’horloge est un exemple moderne, non une réponse définitive de Platon.'],
+ 'nyaya-pramana':['Quatre voies','Exemple guidé. Dans un musée fictif, un guide bien informé explique qu’un « lurin » ressemble à une petite harpe munie d’un chevalet particulier : c’est d’abord une information transmise. Dans la salle, tu vois les cordes et le chevalet : c’est la perception des traits. En rapprochant l’objet de la description pour relier ce nom à ce type, tu fais intervenir la comparaison, au sens illustré par le Nyāya-sūtra (I, 1, 3 et 6–7). Si tu conclus qu’un instrument est en cours de restauration parce que tu vois un ruban, il s’agit d’une inférence : elle dépend d’une règle sur le ruban. Objection : s’il signale aussi des objets récemment restaurés, le signe ne suffit plus.'],
+ 'zhuangzi-perspective':['Lecture de la transformation','Exemple guidé. En lisant la fin du Qi wu lun, distingue deux indices. Le papillon est convaincant de l’intérieur du rêve : cela soutient une objection au critère « je me sens certain, donc je sais ». Le texte garde aussi une différence entre le papillon et Zhou : cela donne du poids à la lecture par transformation. Un exemple moderne de jeu immersif peut éclairer le premier indice, pas à lui seul expliquer le second. Une bonne objection demande donc ce que la lecture retenue fait d’un détail que sa rivale explique mieux.'],
+ descartes:['Contenir la conclusion','Exemple guidé. « J’entends sonner la porte » peut être faux si je rêve. « Il me semble entendre sonner la porte » décrit l’apparence au moment présent. Essaie maintenant de nier que tu es en train de penser tout en menant cette épreuve : cette tentative est encore un acte de pensée. La deuxième Méditation rattache la certitude de l’existence à cet exercice. Objection : l’acte présent n’atteste ni une porte réelle ni une identité inchangée depuis hier. C’est une limite de la conclusion, pas une réfutation de ce que l’acte établit dans l’argument.'],
+ 'hume-induction':['Un carnet de lecture','Exemple guidé. Depuis six mardis, le bus du quartier est passé à 8 h. Tu prévois le même horaire mardi prochain. « Cela a toujours marché » ne démontre pas à lui seul que le prochain cas ressemblera aux précédents : le passage du constat à la prévision suppose déjà la stabilité qu’il faudrait justifier. Dans l’Enquête, IV, 2, Hume isole cette difficulté avec des exemples d’effets attendus à partir de cas passés. Un avis de changement de service ferait réviser la prévision locale ; l’absence d’avis est une raison pratique, pas une preuve logique que le bus passera.'],
+ 'connaissance-scientifique-limites':['Résultats et hypothèses auxiliaires','Exemple guidé. Deux modèles idéalisés d’une file prédisent exactement les moyennes 2 min et 8 min dans un cas annoncé. Avant l’essai, l’équipe définit un écart maximal de 0,5 min entre la moyenne mesurée et la prévision pour juger la compatibilité dans cet exemple. Une mesure de 2,3 min reste compatible avec A, pas avec B ; 5 min ne cadre avec aucun des deux. Objection : les deux modèles supposent le même mode de comptage. Vérifie que le chronomètre part bien de l’arrivée et pas de la distribution d’un ticket. Le test doit pouvoir mettre une prévision en défaut ; comme le souligne Popper, le succès d’une épreuve ne transforme pas le modèle en vérité prouvée.']
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleTwoWorkedArguments));
