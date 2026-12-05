@@ -25,7 +25,7 @@ for(const [id,rubric,answer] of result.rubrics){
 assert.match(result.inflation.sections[1][1],/baisse générale et durable.*variation isolée/);
 assert.match(result.inflation.sources[2][3],/c2023$/);
 assert.match(result.jobs.sections[2][1],/10\/70.*14,3 %.*5\/65.*7,7 %/);
-assert.match(result.jobsTransfer,/chômage selon la définition de l’enquête/);
+assert.match(result.jobsTransfer,/nombre de chômeurs au sens de l’enquête par le nombre d’actifs de référence/);
 assert.match(result.arbitrages.sections[3][1],/coût d’opportunité vaut 17 €.*non 2 €/);
 assert.match(result.russell.sections.find(([h])=>h==='Exercice guidé')[1],/Rₐ = \{∅, \{∅\}\} = A.*n’est pas la preuve générale/);
 assert.match(result.rule,/Q vrai impose P vrai/);
@@ -41,3 +41,32 @@ assert.equal(bounds.filter(b=>admitted(b,true)).length,0);
 assert.deepEqual(bounds.filter(b=>admitted(b,false)),[[false,true,false]]);
 assert.match(result.logicExam.correction,/E=faux, L=vrai, S=faux/);
 console.log('Excellence phase 6 : barèmes économie, calculs, transfert et réfutation vérifiés.');
+const eco=vm.runInContext(`({
+ ids: a1SubjectBlocks('economie').map(row=>row[2]),
+ rows: Object.keys(economieA1WorkedCases).map(id=>[id,a1InquiryFor('economie',id)]),
+ exams: writtenProjects.filter(p=>/^economie-.*examen/.test(p.id))
+})`,context);
+assert.deepEqual(Array.from(eco.ids,row=>row.length),[5,4,5,6]);
+assert.deepEqual(Array.from(eco.rows,([id])=>id).sort(),Array.from(eco.ids.flat()).sort());
+const legacy=eco.rows.map(([id,row])=>row.slice(0,8));
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(legacy)).digest('hex'),
+ '041bbebfa28f684b4faebc6b34ae6cb6c4c6df507c30417bed6c90ba232b7b6d');
+for(const [id,row] of eco.rows) assert.ok(row.length===9&&row[8].length>70,id);
+for(const {id,rubric} of eco.exams){
+ assert.equal(rubric.reduce((sum,s)=>sum+Number(s.match(/(\d+) points$/)[1]),0),20,id);
+}
+const byId=Object.fromEntries(eco.exams.map(x=>[x.id,x]));
+assert.deepEqual(Object.keys(byId).sort(),['economie-annuel-examen','economie-annuel-examen-v0640','economie-cycle1-examen','economie-s1-examen','economie-s2-examen'].sort());
+const pct=(a,b)=>100*(a/b-1),round=(x,n=2)=>Number(x.toFixed(n));
+assert.deepEqual([28/4,2*(28/4),28-2*5-2*5],[7,14,8]);
+assert.deepEqual([5,8,10].map(c=>12-c-5),[2,-1,-3]);
+assert.match(byId['economie-s1-examen'].correction,/P=7 et Q=14.*excès 8.*10, 13, 15/);
+assert.deepEqual([round(pct(110.16,108)),round(50/650*100,1),round(pct(1.06,1.02)),96-108],[2,7.7,3.92,-12]);
+assert.match(byId['economie-s2-examen'].correction,/3,92 %.*−5 puis −12/);
+assert.deepEqual([Math.floor(36/9),Math.floor(36/6),Math.floor(36/4),2*9+4*6,2*9+4*4,round(pct(103,105),1),round(pct(117,120),1),(4-8)-(5-7)],[4,6,9,42,34,-1.9,-2.5,-2]);
+assert.deepEqual([36/3,36-2*9-9,round((-10/95)/(4/12)),14*90,35-20,20+100-105-20],[12,9,-.32,1260,15,-5]);
+assert.match(byId['economie-cycle1-examen'].correction,/−0,32.*1 260 €.*35 − 20 = 15.*−5/);
+assert.equal(round((-25/87.5)/(2/9)),-1.29);
+assert.equal(round(pct(1.04,1.10)),-5.45);
+assert.deepEqual([round(66/120*100-60),4*130000,round(pct(520000,500000)),(42-30)-(42-35)],[-5,520000,4,5]);
+console.log('Économie A1 : 20 enquêtes autonomes, cinq examens historiques et présents vérifiés.');
