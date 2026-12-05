@@ -111,7 +111,7 @@ function a1InquiryFeedback(data,stage,course){
   const target=course==='math'?'a1-inquiry-reading':'lesson-reading';
   return `<p>${e(data[stage==='transfer'?5:7])}</p><p><a href="#${target}" data-a1-inquiry-reading>Revenir à la leçon</a></p>`;
 }
-function a1InquiryCard(course,id,stage){
+function a1InquiryCard(course,id,stage,{setupFirst=false}={}){
  const data=a1InquiryFor(course,id);if(!data)return '';
  const saved=a1InquiryRecord(course+':'+id);
  const due=a1InquiryDue(saved.start),open=stage!=='recall'||due&&due<=localStudyDate();
@@ -124,8 +124,9 @@ function a1InquiryCard(course,id,stage){
  return `<section class="card au-a1-inquiry" id="${focus}" data-a1-inquiry="${stage}" tabindex="-1" aria-labelledby="${focus}-title">
    <h3 id="${focus}-title">${title}</h3>
    ${!open?`<p>${due?'Disponible le '+e(a1InquiryDateLabel(due))+'.':'Le rappel sera disponible sept jours après ta première tentative.'} Ne relis pas le cours avant d’essayer.</p>`:
-     `<p${stage==='opening'?' class="a1-inquiry-question"':''}>${e(prompt)}</p>
-     ${stage==='opening'?a1InquirySetupMarkup(data)+'<p>'+e(data[1])+'</p>':''}
+     `${stage==='opening'&&setupFirst?a1InquirySetupMarkup(data):''}
+     <p${stage==='opening'?' class="a1-inquiry-question"':''}>${e(prompt)}</p>
+     ${stage==='opening'?(!setupFirst?a1InquirySetupMarkup(data):'')+'<p>'+e(data[1])+'</p>':''}
      <form>
      <label for="${focus}-draft">${stage==='opening'?'Ma première idée, et pourquoi':'Ma réponse et son raisonnement'}</label>
      <textarea id="${focus}-draft" rows="4" maxlength="6000" required>${e(attempt.draft||'')}</textarea>

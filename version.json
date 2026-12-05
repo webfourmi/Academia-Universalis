@@ -1,4 +1,4 @@
 {
-  "version": "0.64.9",
-  "note": "En maths A1, le nouveau cours sur les vecteurs et la vitesse remplace l’ancien cours de vecteurs dans le cycle III. Présentation habituelle, nouveau contenu et nouveau quiz ; ancienne version et réponses conservées."
+  "version": "0.64.10",
+  "note": "Le troisième cours de maths du parcours ingénieur, « Vecteurs, trigonométrie et vitesse instantanée », reprend le nouveau texte et le quiz dans sa présentation habituelle. L’énoncé est réuni dans « Avant la théorie », séparé de l’introduction."
 }
