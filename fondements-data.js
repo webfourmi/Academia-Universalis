@@ -79,7 +79,7 @@ const logicLessons = [
     dossier: 'Comparez les exemples d’arguments et d’énoncés simples dans [1].',
     activity: 'Analysez « La dépense dépasse la recette prévue, donc le projet nécessite une autre source de financement. » Ajoutez une prémisse implicite.',
     correction: 'La conclusion porte sur le financement. L’écart entre dépenses et recettes est la raison donnée. Il faut ajouter que les dépenses doivent être maintenues et que la recette annoncée constitue la seule source déjà prévue.',
-    quiz: ['Quel énoncé marque la conclusion dans cet exemple ?', ['La dépense dépasse la recette.', 'Le projet nécessite une autre source de financement.', 'Une source était prévue.'], 1, 'C’est la proposition déduite du diagnostic financier et des conditions implicites.'],
+    quiz: ['« La dépense dépasse la recette prévue, donc le projet nécessite une autre source de financement. » Quelle est la conclusion de ce raisonnement ?', ['La dépense dépasse la recette.', 'Le projet nécessite une autre source de financement.', 'Une source était prévue.'], 1, 'La personne donne le dépassement comme raison. Après « donc », elle dit ce qu’elle en conclut : le projet nécessite une autre source de financement.'],
     seminar: 'Une reformulation charitable peut-elle devenir trop généreuse avec l’auteur ?',
     review: 'À J+2, annotez un paragraphe. À J+7, exposez deux prémisses implicites possibles.',
     sources: [argumentation]

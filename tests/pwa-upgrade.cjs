@@ -223,6 +223,14 @@ async function verifyUpgrade(base,version,oldCache){
     await page.goto('http://127.0.0.1:'+server.address().port+'/');
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     assert.ok((await page.locator('#pwa strong').textContent()).includes(version));
+    if(logicUpgrade){
+      original.quizAttempts=await page.evaluate(()=>{
+        const {lesson}=locateLesson('logique','premisses');
+        const items=[historyQuiz(lesson)];
+        const key=lessonQuizKey('logique','premisses');
+        return {[key]:{[quizVersion(items)]:{items,attempts:[{date:'2026-12-01T10:00:00.000Z',choices:[1]}]}}};
+      });
+    }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
     if(['academia-v0640','academia-v0641','academia-v0642','academia-v0.64.3','academia-v0.64.4'].includes(oldCache))await page.evaluate(async()=>{
@@ -279,6 +287,16 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await opening.locator('textarea').inputValue(),logicDraft);
       assert.equal(await page.locator('#history-notes').inputValue(),original.notes[logicLesson]);
       assert.deepEqual(await page.evaluate(key=>S.a1Inquiry[key],logicLesson),original.a1Inquiry[logicLesson]);
+      await page.evaluate(()=>jumpToStudySection('history-quiz'));
+      const quiz=page.locator('#history-quiz');
+      assert.match(await quiz.textContent(),/« La dépense dépasse la recette prévue, donc le projet nécessite une autre source de financement\. » Quelle est la conclusion/);
+      const old=quiz.locator('.quiz-attempt-history');
+      await old.locator(':scope > summary').click();
+      assert.match(await old.getByText('Version antérieure', {exact:false}).textContent(),/dernier 1\/1/);
+      await quiz.locator('input[name=answer]').nth(1).check();
+      await quiz.getByRole('button',{name:'Vérifier ma réponse',exact:true}).click();
+      assert.match(await quiz.locator('#quiz-result').textContent(),/Réponse correcte.*dépassement comme raison/);
+      assert.equal(await page.evaluate(()=>Object.keys(S.quizAttempts['logique:premisses:principal']).length),2);
     }
     if(literatureCycleUpgrade){
       await page.evaluate(()=>showBackup());
