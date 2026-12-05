@@ -34,6 +34,13 @@ const {chromium,devices}=require('playwright');
    ['math-a1-16',/ℝ².*\(1 ; 0\), \(0 ; 1\) et \(1 ; 1\)/,/base du plan z = 0/],
    ['math-a1-17',/T\(x,y\) = \(x−y, x−y\).*\(4 ; 2\) et \(7 ; 5\)/,/F\(2×1\) = 4 alors que 2F\(1\) = 2/],
    ['math-a1-18',/\(2x ; −y\).*\(1 ; 0\), \(0 ; 1\) et \(1 ; 1\)/,/\(n,1\) après n pas/],
+   ['math-a1-19',/n ≥ 1.*premier pas de 1 m.*1\/n m/,/huit premiers termes.*255\/128/],
+   ['math-a1-20',/u\(t\) = 2t \+ 1.*u\(2\) = 4 ou u\(2\) = 5/,/0 < \|t−2\| < 0,1/],
+   ['math-a1-21',/f\(t\) = t³.*h = 0,2 et h = 0,1.*erreur absolue/,/tolérance d’au plus 0,01.*\|x\| ≤ 0,1/],
+   ['math-a1-22',/h\(t\) = t³ et k\(t\) = t²/,/maximum vaut 3 en x = 1.*pas dérivable/],
+   ['math-a1-23',/\+2 m\/s.*−1 m\/s.*3 s/,/déplacement total vaut \+3 m.*5 m/],
+   ['math-a1-24',/x′ = −0,5\(x−10\).*14 et x\(0\) = 6/,/e\^\(kt\)u\(t\).*y compris si u\(0\)=0/],
+
 
 
   ];
@@ -47,7 +54,7 @@ const {chromium,devices}=require('playwright');
    }
   }
   await checkOpeningCases();
-  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,18)}));
+  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,24)}));
   for (const [,data] of openingCases) assert.match(copy,data);
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);

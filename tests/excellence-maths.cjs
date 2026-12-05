@@ -10,7 +10,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  const ids=Object.keys(mathExcellenceCases);
- return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
+ return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),calculus:mathFoundationLessons.slice(18,24).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
  }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
@@ -45,6 +45,31 @@ assert.notEqual((2*1)**2,2*1**2);
 const shear=([x,y])=>[x+y,y];
 let eigenExample=[0,1];
 for(let step=1;step<=5;step++){eigenExample=shear(eigenExample);assert.deepEqual(eigenExample,[step,1]);}
+assert.ok(result.calculus.every(row=>row[8]?.length>110));
+assert.equal(createHash('sha256').update(JSON.stringify(result.calculus.map(row=>row.slice(0,8)))).digest('hex'),
+ '6f50a80658b283efccd460435b0ec73b9db6fc3a0a0de68ec7ef5bc766c13db9','Les consignes et corrigés historiques du cycle IV restent inchangés.');
+const geom8=Array.from({length:8},(_,n)=>2**(-n)).reduce((a,b)=>a+b,0);
+assert.equal(geom8,255/128);
+for(let k=0;k<8;k++){
+ const block=Array.from({length:2**k},(_,i)=>1/(2**k+i+1)).reduce((a,b)=>a+b,0);
+ assert.ok(block>=.5);
+}
+for(const t of [1.91,2.01,2.09]){
+ assert.ok(Math.abs((2*t+1)-5)<.2);
+}
+const err=x=>Math.abs((1+x)**2-(1+2*x));
+assert.ok(Math.abs(err(-.1)-.01)<1e-12&&err(-.2)>.01);
+const peak=x=>3-Math.abs(x-1);
+assert.deepEqual([0,1,2].map(peak),[2,3,2]);
+const primitive=t=>t*t-2*t;
+assert.equal(primitive(3)-primitive(0),3);
+assert.equal(Math.abs(primitive(1)-primitive(0))+Math.abs(primitive(3)-primitive(1)),5);
+for(const initial of [6,10,14]){
+ const u0=initial-10, k=.5;
+ const u=t=>u0*Math.exp(-k*t);
+ assert.equal(10+u(0),initial);
+ assert.ok(Math.abs(Math.exp(k*3)*u(3)-u0)<1e-12);
+}
 const cost=n=>8-3*n;
 assert.deepEqual([1,2,3].map(n=>Math.max(0,cost(n))),[5,2,0]);
 assert.equal(Math.sqrt(6-2*3),0);

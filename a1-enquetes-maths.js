@@ -206,7 +206,8 @@ registerA1Inquiry({math:{
  'Un mécanisme idéal parcourt d’abord 6 m, puis à chaque fois le tiers de la distance précédente. Quelle longueur au total serait défendable au bout d’une infinité d’étapes ? Quel contrôle simple permet de réfuter la valeur 18 m ?',
  'La somme géométrique est 6/(1−1/3)=9 m. Après le premier pas la somme restante est un tiers du total, d’où S=6+S/3. La valeur 18 contredit directement cette relation. Il s’agit d’une limite idéale, pas d’une réalisation infinie.',
  'Que peut-on conclure sur une série si ses termes ne tendent pas vers zéro ?',
- 'Elle ne converge pas : si ses sommes partielles tendaient vers une même limite, leur différence consécutive tendrait vers zéro.'
+ 'Elle ne converge pas : si ses sommes partielles tendaient vers une même limite, leur différence consécutive tendrait vers zéro.',
+ 'Les pas sont numérotés n ≥ 1. Série A : premier pas de 1 m et chaque pas suivant vaut la moitié du précédent. Série B : le pas de rang n vaut 1/n m. Compare les sommes des distances, pas seulement la longueur du dernier pas.'
  ],
  'math-a1-20':[
  'Un graphique peut-il rester continu quand une donnée manque exactement à une abscisse ?',
@@ -216,7 +217,8 @@ registerA1Inquiry({math:{
  'Un tarif vaut 8 € pour une quantité strictement inférieure à 10, puis 12 € dès qu’elle atteint 10. Est-il possible d’effacer le saut sans changer les prix à côté du seuil ?',
  'Non. La limite à gauche est 8 €, à droite 12 €. Changer la seule valeur à 10 ne les rapproche pas ; il faudrait une modification des tarifs dans un voisinage.',
  'Si une fonction continue en a vaut 7, que doivent donner ses limites à gauche et à droite lorsqu’elles existent des deux côtés ?',
- 'Elles valent toutes deux 7. La continuité impose que la limite bilatérale égale la valeur attribuée en a.'
+ 'Elles valent toutes deux 7. La continuité impose que la limite bilatérale égale la valeur attribuée en a.',
+ 'Pour tout t réel sauf 2, le fichier donne u(t) = 2t + 1. Aucune valeur n’est définie à t = 2 au départ. Compare deux compléments proposés à ce seul point : u(2) = 4 ou u(2) = 5.'
  ],
  'math-a1-21':[
  'Une approximation affine devient-elle toujours quatre fois meilleure quand l’écart au point de référence est divisé par deux ?',
@@ -226,7 +228,8 @@ registerA1Inquiry({math:{
  'Une commande convertit un réglage u en une valeur f(u)=1/(1+u), les deux sans unité. On veut annoncer f(0,1) à partir de la tangente au réglage u=0. Donne l’estimation puis décide si elle est suffisante pour une tolérance d’erreur absolue de 0,005.',
  'f(0)=1. Pour h non nul près de zéro, le taux de variation vaut ((1/(1+h))−1)/h=−1/(1+h), qui tend vers −1. La tangente donne 1−0,1=0,9. La valeur exacte est 10/11 et l’erreur vaut 10/11−9/10=1/110≈0,00909. Elle dépasse 0,005 ; l’estimation sous-estime et ne suffit pas.',
  'Une courbe continue fait un angle net en un point. Quel contrôle indique si une pente unique y existe ?',
- 'Comparer les limites des taux de variation à gauche et à droite. Des limites différentes empêchent la dérivée, même si la fonction est continue.'
+ 'Comparer les limites des taux de variation à gauche et à droite. Des limites différentes empêchent la dérivée, même si la fonction est continue.',
+ 'On prend f(t) = t³ et on l’approche par sa tangente en t = 1. La distance au point de référence est divisée par deux : compare h = 0,2 et h = 0,1. Par « meilleure », on entend une erreur absolue plus petite entre la valeur exacte et son approximation.'
  ],
  'math-a1-22':[
  'Une rampe a une pente nulle à un endroit. Cet endroit est-il forcément le plus haut ou le plus bas ?',
@@ -236,7 +239,8 @@ registerA1Inquiry({math:{
  'Un atelier modélise son bénéfice B en unités monétaires par B(q)=−q²+8q, où q est la quantité commandée et 0≤q≤3. La commande 4, suggérée par un collègue, est-elle utile pour décider ? Quelle commande conseiller dans ce modèle ?',
  'Le sommet sans contrainte est q=4, hors domaine. B′=8−2q reste positive sur [0;3] : le maximum admissible est q=3 et B=15 unités. Tester seulement les points stationnaires aurait manqué la borne.',
  'Dans g(x,y)=3x²+y, que donne le changement infinitésimal selon y à x fixe ?',
- 'La dérivée partielle par rapport à y vaut 1 ; le terme en x est constant pendant cette comparaison.'
+ 'La dérivée partielle par rapport à y vaut 1 ; le terme en x est constant pendant cette comparaison.',
+ 'On compare deux courbes sur un voisinage de 0 des deux côtés : h(t) = t³ et k(t) = t². Le paramètre t est réel. Cherche si les valeurs passent de la hausse à la baisse, de la baisse à la hausse, ou continuent dans le même sens autour de 0.'
  ],
  'math-a1-23':[
  'Un tapis avance puis recule. Son déplacement nul à la fin signifie-t-il qu’il n’a parcouru aucune distance ?',
@@ -246,7 +250,8 @@ registerA1Inquiry({math:{
  'Un débit mesuré dans un tuyau est q(t)=3(t/(1 min))² litres par minute de t=1 à t=2 min et ne change pas de sens. Entre deux lectures, de combien le réservoir se remplit-il ?',
  'En prenant u=t/(1 min), le volume en litres vaut l’intégrale de 3u² entre 1 et 2. Une primitive est u³, donc le volume vaut 7 L. Multiplier la valeur finale 12 L/min par 1 min supposerait à tort un débit déjà constant pendant tout l’intervalle.',
  'Une primitive reçoit une constante +12. Cette constante change-t-elle une intégrale entre deux bornes fixes ?',
- 'Non, elle figure dans les deux valeurs de la primitive et disparaît dans leur différence.'
+ 'Non, elle figure dans les deux valeurs de la primitive et disparaît dans leur différence.',
+ 'Sur le même axe, pendant la première seconde la vitesse vaut +2 m/s. Pendant les deux secondes suivantes elle vaut −1 m/s. Prends l’aller comme sens positif. On compare déplacement signé et distance parcourue sur les 3 s.'
  ],
  'math-a1-24':[
  'Un signal revient vers une valeur de repos : quelle quantité décroît vraiment selon le modèle ?',
@@ -256,7 +261,8 @@ registerA1Inquiry({math:{
  'Une sonde dans une pièce à 18 °C est initialement à 26 °C. Deux minutes plus tard, l’écart à la pièce est divisé par deux. Si la vitesse de retour est à chaque instant proportionnelle à l’écart avec un coefficient constant et que la pièce ne varie pas, que lira-t-elle à six minutes ?',
  'L’écart initial est 8 °C. Le modèle exponentiel et le même facteur chaque deux minutes donnent 8×(1/2)³=1 °C ; lecture prévue 19 °C. La conclusion ne tient que si les conditions et le taux restent fixes.',
  'Une solution vérifie l’équation différentielle mais ne passe pas par la valeur demandée à t=0. Est-ce une réponse au problème posé ?',
- 'Non. L’équation impose une famille de trajectoires, la condition initiale sélectionne le bon membre ; il faut contrôler les deux.'
+ 'Non. L’équation impose une famille de trajectoires, la condition initiale sélectionne le bon membre ; il faut contrôler les deux.',
+ 'Le signal x est sans unité et t est en secondes. Le modèle est x′ = −0,5(x−10), avec un taux de 0,5 s⁻¹ et un repos fixé à 10. Compare x(0) = 14 et x(0) = 6 pour t ≥ 0.'
  ],
  'math-a1-25':[
  'Combien de propositions différentes peut-on établir avec les mêmes trois ingrédients si leur ordre n’est pas évalué ?',
