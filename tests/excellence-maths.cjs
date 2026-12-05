@@ -10,7 +10,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  const ids=Object.keys(mathExcellenceCases);
- return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),calculus:mathFoundationLessons.slice(18,24).map(l=>a1InquiryFor('math',l.id)),probability:mathFoundationLessons.slice(24,30).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
+ return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),functions:mathFoundationLessons.slice(6,12).map(l=>a1InquiryFor('math',l.id)),linear:mathFoundationLessons.slice(12,18).map(l=>a1InquiryFor('math',l.id)),calculus:mathFoundationLessons.slice(18,24).map(l=>a1InquiryFor('math',l.id)),probability:mathFoundationLessons.slice(24,30).map(l=>a1InquiryFor('math',l.id)),modeling:mathFoundationLessons.slice(30,36).map(l=>a1InquiryFor('math',l.id)), ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
  }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
@@ -70,6 +70,37 @@ assert.deepEqual(medSamples5.map(xs=>[xs.filter(t=>t<10).length,xs.filter(t=>t>=
 assert.deepEqual(medSamples5.map(xs=>xs[2]),[11,17]);
 assert.equal((10+40)/(50+50),.50);
 assert.equal((800*(10/50)+200*(40/50))/1000,.32);
+assert.ok(result.modeling.every(row=>row[8]?.length>110));
+assert.equal(createHash('sha256').update(JSON.stringify(result.modeling.map(row=>row.slice(0,8)))).digest('hex'),
+ '88a90afe22ee40001dd55260ac7239497e68f21bc56ab9e8bf132c7bfa2d7056','Les consignes et corrigés historiques du cycle VI restent inchangés.');
+const gcd6=(a,b)=>b?gcd6(b,a%b):a;
+for(const m of [5,12,18,24]){
+ for(const d of [1,3,6,12,19]){
+  let x=0,steps=0;
+  do{x=(x+d)%m;steps++;}while(x);
+  assert.equal(steps,m/gcd6(m,d));
+ }
+}
+const graph6={A:['B','C'],B:['D'],C:['D'],D:['E'],E:[]};
+for(const neighbors of [['B','C'],['C','B']]){
+ const queue=['A'], seen=new Map([['A',null]]);
+ graph6.A=neighbors;
+ for(let i=0;i<queue.length;i++)for(const child of graph6[queue[i]])if(!seen.has(child)){
+  seen.set(child,queue[i]);queue.push(child);
+ }
+ const route=[];
+ for(let current='E';current!==null;current=seen.get(current))route.unshift(current);
+ assert.deepEqual(route,['A',neighbors[0],'D','E']);
+}
+assert.ok(3/2**8>.01&&3/2**9<=.01);
+assert.ok(Math.abs((1-.4)*(1+40/60)-1)<1e-12);
+assert.equal((1-.4)*(1+.4),.84);
+assert.ok([70,72].every(v=>Math.abs(v-71)<=2));
+assert.deepEqual([70,72].filter(v=>Math.abs(v-71.8)<=.3),[72]);
+const argmax6=(xs,f)=>xs.filter(x=>f(x)===Math.max(...xs.map(f)));
+const splits6=Array.from({length:12},(_,i)=>i);
+assert.deepEqual(argmax6(splits6,x=>x*(11-x)),[5,6]);
+assert.deepEqual(argmax6(splits6.filter(x=>x%2===0),x=>x*(11-x)),[6]);
 const geom8=Array.from({length:8},(_,n)=>2**(-n)).reduce((a,b)=>a+b,0);
 assert.equal(geom8,255/128);
 for(let k=0;k<8;k++){

@@ -50,6 +50,13 @@ const {chromium,devices}=require('playwright');
    ['math-a1-29',/5, 6, 6, 7, 8.*5, 6, 6, 7, 26/,/médianes de 11 et 17 minutes/],
    ['math-a1-30',/1 000 réponses.*200 invitations.*n’est pas une réponse/,/pèse les taux.*= 32 %/],
 
+   ['math-a1-31',/cases 0 à 11.*avance de 3.*par 12/,/0 → 12 → 6 → 0/],
+   ['math-a1-32',/A→D \(8 min\).*A→B \(2 min\).*B→D \(2 min\)/,/le chemin reconstruit change, pas la distance minimale/],
+   ['math-a1-33',/\[−1;1\].*g\(x\)=−1.*g\(x\)=\+1/,/3\/512 ≈ 0,00586/],
+   ['math-a1-34',/100 unités.*25 %.*20 % du nouveau montant/,/40\/60.*66⅔ %/],
+   ['math-a1-35',/50 au départ \(t=0\).*60.*1,2 à chaque pas/,/\[69;73\].*\[71,5;72,1\]/],
+   ['math-a1-36',/14 places.*effectifs entiers.*groupe A a au plus 4 places/,/A=6, B=5 devient alors l’unique optimum/],
+
   ];
   async function checkOpeningCases(){
    const opening=page.locator('#a1-inquiry-opening');
@@ -61,7 +68,7 @@ const {chromium,devices}=require('playwright');
    }
   }
   await checkOpeningCases();
-  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,30)}));
+  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,36)}));
   for (const [,data] of openingCases) assert.match(copy,data);
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);

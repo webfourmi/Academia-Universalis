@@ -338,7 +338,8 @@ registerA1Inquiry({math:{
  'Un code pédagogique à 10 valeurs applique x↦4x modulo 10. Le récepteur affirme qu’il retrouvera toujours x. Peut-on produire deux entrées différentes qui donnent le même résultat ? Explique ce que cela prouve.',
  '0 et 5 donnent tous deux 0 modulo 10 (4×5=20). La transformation n’est pas injective, donc l’inversion unique est impossible. Il s’agit d’un modèle de congruences, non d’un protocole de sécurité.',
  'Quel moyen rapide de vérifier que 49 et 7 ont le même reste modulo 6 ?',
- 'Leur différence 42 est divisible par 6 ; les deux restes valent 1.'
+ 'Leur différence 42 est divisible par 6 ; les deux restes valent 1.',
+ 'Le cadran comporte les cases 0 à 11. Pars de 0 et avance de 3 à chaque pas, toujours dans le même sens. Après 11 on revient à 0 : la case obtenue est le reste de la division du nombre total de cases parcourues par 12.'
  ],
  'math-a1-32':[
  'Quand le chemin avec le moins d’étapes est-il aussi le plus rapide ?',
@@ -348,7 +349,8 @@ registerA1Inquiry({math:{
  'Un service affirme que tout site joignable depuis l’accueil peut revenir à l’accueil. On a les liens A→B, A→C, B→D, D→A. Depuis quel site l’affirmation échoue-t-elle, et comment l’établir sans inventer des liens ?',
  'C est joignable depuis A mais n’a aucun arc sortant : aucun chemin de retour. Pour B, B→D→A ; pour D, D→A. Sur un graphe orienté les deux sens ne s’infèrent pas l’un de l’autre.',
  'Quelle information ajouter à un parcours en largeur pour expliquer le chemin découvert, pas seulement la distance ?',
- 'Enregistrer un prédécesseur pour chaque sommet lors de sa première découverte ; remonter ces liens pour reconstruire le chemin.'
+ 'Enregistrer un prédécesseur pour chaque sommet lors de sa première découverte ; remonter ces liens pour reconstruire le chemin.',
+ 'Le graphe est orienté ; les seuls trajets directs sont A→D (8 min), A→B (2 min) et B→D (2 min). Le départ est A et l’arrivée D. Chaque flèche compte pour une étape, quelle que soit sa durée.'
  ],
  'math-a1-33':[
  'Un programme détecte un changement de signe. Peut-il promettre une racine sans regarder le comportement entre les bornes ?',
@@ -358,7 +360,8 @@ registerA1Inquiry({math:{
  'Une fonction continue f est comparée à zéro par un appareil dont chaque indication a une erreur absolue au plus de 0,03. Aux entrées 2 et 6, il affiche −0,10 et +0,12. À l’entrée 4, il affiche +0,01. Quelle existence peut-on garantir, et peut-on réduire l’intervalle grâce à cette troisième indication ?',
  'Aux bornes les vraies valeurs sont dans [−0,13;−0,07] et [+0,09;+0,15] : signes certains et racine garantie dans [2;6] par continuité. Au milieu, l’intervalle [−0,02;+0,04] contient les deux signes et zéro. On ne peut pas garantir la conservation d’une racine dans une moitié en se fondant sur ce seul signe affiché. Il faut une meilleure précision ou une autre indication dont le signe soit certain.',
  'Pourquoi une erreur absolue de 0,01 peut-elle être faible dans un problème et forte dans un autre ?',
- 'Elle doit être comparée à l’échelle de la quantité : près de zéro une même erreur absolue représente une fraction beaucoup plus grande, si la valeur n’est pas nulle.'
+ 'Elle doit être comparée à l’échelle de la quantité : près de zéro une même erreur absolue représente une fraction beaucoup plus grande, si la valeur n’est pas nulle.',
+ 'Sur [−1;1], compare deux fonctions : f(x)=x ; g(x)=−1 lorsque x est strictement négatif, et g(x)=+1 lorsque x est positif ou nul. Leurs valeurs aux bornes sont négatives à gauche et positives à droite.'
  ],
  'math-a1-34':[
  'Deux variations de +25 % puis −20 % s’annulent-elles ?',
@@ -368,7 +371,8 @@ registerA1Inquiry({math:{
  'Deux filières réduisent un budget de 18 %. La première applique une unique remise de 18 %. La seconde propose deux remises de 9 % sur le montant courant. Sont-elles équivalentes ?',
  'Montants finaux : 0,82 du prix initial et 0,91²=0,8281. La seconde réduit de 17,19 %, un peu moins. Les deux remises n’ont pas la même base. C’est une comparaison arithmétique, pas une recommandation financière.',
  'Dans un modèle d’intérêt simple, sur quel capital applique-t-on chaque taux de période ?',
- 'Sur le capital initial. En capitalisation composée, le taux s’applique au capital de la période, intérêts précédents compris.'
+ 'Sur le capital initial. En capitalisation composée, le taux s’applique au capital de la période, intérêts précédents compris.',
+ 'On part d’un montant fictif de 100 unités. Il augmente d’abord de 25 %, puis baisse de 20 % du nouveau montant. Il n’y a ni frais, ni autre mouvement entre les deux variations.'
  ],
  'math-a1-35':[
  'Deux modèles collent aux deux premières observations. Leur accord suffit-il à prévoir la troisième ?',
@@ -378,7 +382,8 @@ registerA1Inquiry({math:{
  'Un particulier suit la température d’un contenant au fil de mesures fictives. Les changements observés deviennent plus faibles à l’approche de la pièce. Une règle de baisse de 5 degrés à chaque minute peut-elle convenir longtemps ? Quel essai pourrait départager deux modèles ?',
  'Une baisse absolue constante finirait par traverser la température de la pièce. Un retour proportionnel à l’écart prévoit au contraire un rapprochement. Relever des écarts à pas de temps réguliers, comparer différence constante et rapport constant sur des points qui n’ont pas servi au réglage, tenir compte du bruit et de la stabilité de la pièce.',
  'Pourquoi des résidus calculés sur les seules données de réglage ne valident-ils pas les prédictions futures ?',
- 'Un modèle se règle précisément sur ces données et peut apprendre leur bruit ou leur intervalle limité. Tester sur de nouvelles observations et annoncer les conditions.'
+ 'Un modèle se règle précisément sur ces données et peut apprendre leur bruit ou leur intervalle limité. Tester sur de nouvelles observations et annoncer les conditions.',
+ 'Deux mesures fictives d’une même quantité sont disponibles : 50 au départ (t=0) et 60 une période plus tard (t=1). Les périodes sont de même durée. Le premier modèle ajoute 10 à chaque pas ; le second multiplie la valeur courante par 1,2 à chaque pas.'
  ],
  'math-a1-36':[
  'Avoir optimisé un résultat sans contrainte suffit-il à prendre une décision réelle ?',
@@ -388,7 +393,8 @@ registerA1Inquiry({math:{
  'Une bibliothèque veut équilibrer deux plages de rendez-vous en répartissant exactement 15 créneaux, chacun indivisible. Son critère d’équilibre est de réduire l’écart d’effectif. Donne une recommandation et justifie pourquoi une solution continue ne suffit pas.',
  'Un partage continu donnerait 7,5 de chaque côté, irréalisable. Les entiers les plus proches sont 7 et 8, écart 1 ; écart 0 impossible car 15 est impair. Annoncer le critère choisi, vérifier la capacité des deux plages et noter que l’équilibre ne mesure pas leur fréquentation effective.',
  'Dans ton dossier, que doit pouvoir refaire un autre lecteur sans t’interroger ?',
- 'Retrouver question, domaine, données, hypothèses, calcul et contrôle, puis vérifier la portée et les limites de la conclusion.'
+ 'Retrouver question, domaine, données, hypothèses, calcul et contrôle, puis vérifier la portée et les limites de la conclusion.',
+ 'Répartis 14 places entre un groupe A et un groupe B sans laisser de place libre. Les effectifs entiers sont positifs ou nuls. Compare le meilleur produit des deux effectifs sans autre limite, puis si le groupe A a au plus 4 places.'
  ]
 }});
 
