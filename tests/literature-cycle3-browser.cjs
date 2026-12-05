@@ -8,6 +8,13 @@ const {chromium,devices}=require('playwright');
     const page=await context.newPage(),errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     const url=process.env.CAMPUS_URL||'http://localhost:8765/';
+    await context.addInitScript(()=>{
+      if(!localStorage.au)localStorage.au=JSON.stringify({
+        done:{},history:{'litterature:langage-poetique':true},hours:6,
+        notes:{'litterature:langage-poetique':'Ancienne annotation sur la coupe.',
+          'litterature:langage-poetique:seminaire':'Mon ancienne analyse des vers.'}
+      });
+    });
     await page.goto(url);
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     const open=async()=>{await page.evaluate(()=>go(1));await page.locator('#view').getByRole('button',{name:'Littérature',exact:true}).click();};
@@ -29,6 +36,11 @@ const {chromium,devices}=require('playwright');
       await page.locator('#history-back').click();
     }
     await cycle.getByRole('button',{name:titles[0]}).click();
+    assert.match(await page.locator('#lesson-reading').textContent(),/de vivants piliers \/ Laissent parfois sortir/);
+    assert.ok((await page.locator('li[id^=source-] a').allTextContents()).some(t=>t.includes('Correspondances')));
+    assert.equal(await page.locator('#history-notes').inputValue(),'Ancienne annotation sur la coupe.');
+    assert.equal(await page.locator('#seminar-answer').inputValue(),'Mon ancienne analyse des vers.');
+    assert.equal(await page.locator('#seminar-course-guide').evaluate(details=>details.open),false);
     await page.evaluate(()=>jumpToStudySection('history-quiz'));
     await page.locator('#history-quiz input').nth(0).check();
     await page.locator('#history-quiz').getByRole('button',{name:'Vérifier ma réponse'}).click();
@@ -50,6 +62,11 @@ const {chromium,devices}=require('playwright');
     await page.reload();
     await open();
     await cycle.getByRole('button',{name:titles[0]}).click();
+    assert.match(await page.locator('#lesson-reading').textContent(),/de vivants piliers \/ Laissent parfois sortir/);
+    assert.ok((await page.locator('li[id^=source-] a').allTextContents()).some(t=>t.includes('Correspondances')));
+    assert.equal(await page.locator('#history-notes').inputValue(),'Ancienne annotation sur la coupe.');
+    assert.equal(await page.locator('#seminar-answer').inputValue(),'Mon ancienne analyse des vers.');
+    assert.equal(await page.locator('#seminar-course-guide').evaluate(details=>details.open),false);
     await page.evaluate(()=>jumpToStudySection('history-quiz'));
     assert.equal(await page.locator('#quiz-result').innerText(),quizFeedback);
     await page.locator('#history-back').click();

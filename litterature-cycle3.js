@@ -16,29 +16,104 @@ const literatureCycleThreeSources = {
 };
 
 const literatureCycleThree = [
+ // BEGIN GENERATED LITERATURE PILOT
  {
-  id:'langage-poetique',title:'Comprendre le langage poétique',refs:['enj','baud'],
-  goal:'Distinguer rythme, syntaxe et image, puis tester une interprétation à la lecture à voix haute.',
-  overview:'Pourquoi déplacer un retour à la ligne peut-il faire entendre une autre relation entre les mêmes mots ?',
-  sections:[
-   ['La ligne et la phrase','Un vers est une unité de mise en forme ; la phrase est une unité syntaxique. En fin de vers, elles peuvent se terminer ensemble ou se dissocier. Enjambement ne veut pas dire qu’il est interdit de respirer : il nomme une relation entre séries de vers et syntaxe. [1]'],
-   ['Le rythme n’est pas le compte seul','La répétition, la ponctuation, la disposition des accents et la variation des groupes de souffle se combinent. Pour argumenter, note l’endroit où l’attente se forme, puis ce que la suite fait entendre. Le nombre de syllabes ne permet pas, à lui seul, de prédire une émotion.'],
-   ['Mettre une image à l’épreuve','Dans « Correspondances », un paysage prend la forme d’un lieu où les signes semblent s’adresser à l’humain ; plusieurs expériences sensorielles y entrent en rapport. Pour distinguer image et thème général, repère à quel moment le texte passe d’un domaine de perception à un autre. [2]'],
-   ['Une méthode réutilisable','Lis une fois en suivant la phrase, puis une fois en accentuant les fins de vers. Note un écart audible et confronte-le au texte. Une interprétation se justifie par des indices identifiables, non par la supposition que tout lecteur entend et ressent la même chose.']
-  ],
-  docs:'Document A, microtexte original : version 1 « La lampe attend / le retour du matin. » Version 2 « La lampe attend le retour / du matin. » Les mots sont identiques. Document B, Charles Baudelaire, « Correspondances », Les Fleurs du mal, 1857, v. 1 et 2 : « La Nature est un temple où de vivants piliers / Laissent parfois sortir de confuses paroles ; ». La barre oblique indique le changement de vers. Le lien donne les strophes complètes pour prolonger la lecture. [1, 2]',
-  table:['Analyser une coupe',['Test','Ce qu’on relève'],[['Lecture par la syntaxe','Les mots qui vont ensemble'],['Lecture par le vers','La forme provisoire du sens avant la ligne suivante']]],
-  terms:[['Enjambement','Poursuite d’une construction syntaxique au-delà de la fin d’un vers.'],['Rythme','Organisation perceptible des accents, durées, reprises et pauses.'],['Image','Relation construite par le langage entre des éléments ou domaines de perception.']],
-  task:'Lis les deux versions du microtexte. Indique quel mot porte l’attente à la fin de la première ligne et propose un effet sans le présenter comme obligatoire.',
-  correction:'Dans la première version, « attend » laisse provisoirement le complément ouvert. Dans la seconde, « retour » peut d’abord évoquer une personne ; le complément « du matin » réoriente la lecture. Il n’est pas nécessaire de marquer une longue pause : comparer une liaison fluide avec une légère suspension, puis expliquer ce que l’on entend.',
-  question:'Quel indice permet d’identifier un enjambement ?',opts:['La syntaxe se poursuit après la fin du vers.','Le vers doit faire exactement douze syllabes.','La lecture est toujours à voix basse.'],correct:0,
-  why:'Il faut suivre la relation syntaxique de part et d’autre de la limite. Le mètre ou le volume de la voix ne suffit pas.',
-  transfer:['Deux lecteurs ne marquent pas la même pause. Quel constat peut-on tout de même partager ?',['Ils doivent ressentir la même chose.','On peut décrire le lien syntaxique et comparer les rythmes produits.','L’enjambement n’existe plus.'],1,'La structure écrite reste comparable, alors que la durée et les accents de la lecture peuvent varier.'],
-  lab:['Après « La lampe attend », que peut faire une petite suspension ?', [['Maintenir un instant le complément ouvert','C’est un effet plausible de la coupe : la syntaxe sera complétée par la suite.'],['Changer le nombre de mots écrits','Non. Elle change la manière d’entendre des mots qui n’ont pas changé.']]],
-  seminar:'Compare, sur 250 à 350 mots, les deux dispositions du microtexte (document A) puis deux manières de lire les vers 1 et 2 reproduits dans le document B : accentuer la fin de chaque vers ou suivre la phrase. Situe l’endroit où le groupe sujet attend son verbe. Propose un effet et distingue-le du constat de forme. Tu peux faire le travail en silence, en indiquant sur le texte les pauses et accents que tu envisages.',
-  seminarKey:'Montre d’abord où se termine le vers et où se termine la phrase. Relie ensuite une suspension à un mot précis. Chez Baudelaire, « de vivants piliers » est le sujet et « Laissent » le verbe au vers suivant. Une légère suspension fait attendre ce que font les piliers ; une liaison plus continue maintient l’élan syntaxique et peut faire ressortir « paroles ». Le temple fait attendre une architecture inerte ; l’image des piliers qui parlent associe le lieu au langage. Une autre mise en voix reste recevable si ses choix sont reliés aux mots du texte.',
-  research:'Choisis deux enregistrements légalement accessibles d’un même poème public. Note l’édition lue, puis compare une pause et un accent sur les mêmes mots.'
+   "id": "langage-poetique",
+   "title": "Comprendre le langage poétique",
+   "refs": [
+     "enj",
+     "baud"
+   ],
+   "goal": "Distinguer rythme, syntaxe et image, puis tester une interprétation à la lecture à voix haute.",
+   "overview": "Pourquoi déplacer un retour à la ligne peut-il faire entendre une autre relation entre les mêmes mots ?",
+   "sections": [
+     [
+       "La ligne et la phrase",
+       "Un vers est une unité de mise en forme ; la phrase est une unité syntaxique. En fin de vers, elles peuvent se terminer ensemble ou se dissocier. Enjambement ne veut pas dire qu’il est interdit de respirer : il nomme une relation entre séries de vers et syntaxe. [1]"
+     ],
+     [
+       "Le rythme n’est pas le compte seul",
+       "La répétition, la ponctuation, la disposition des accents et la variation des groupes de souffle se combinent. Pour argumenter, note l’endroit où l’attente se forme, puis ce que la suite fait entendre. Le nombre de syllabes ne permet pas, à lui seul, de prédire une émotion."
+     ],
+     [
+       "Mettre une image à l’épreuve",
+       "Dans « Correspondances », un paysage prend la forme d’un lieu où les signes semblent s’adresser à l’humain ; plusieurs expériences sensorielles y entrent en rapport. Pour distinguer image et thème général, repère à quel moment le texte passe d’un domaine de perception à un autre. [2]"
+     ],
+     [
+       "Une méthode réutilisable",
+       "Lis une fois en suivant la phrase, puis une fois en accentuant les fins de vers. Note un écart audible et confronte-le au texte. Une interprétation se justifie par des indices identifiables, non par la supposition que tout lecteur entend et ressent la même chose."
+     ]
+   ],
+   "docs": "Document A, microtexte original : version 1 « La lampe attend / le retour du matin. » Version 2 « La lampe attend le retour / du matin. » Les mots sont identiques. Document B, Charles Baudelaire, « Correspondances », Les Fleurs du mal, 1857, v. 1 et 2 : « La Nature est un temple où de vivants piliers / Laissent parfois sortir de confuses paroles ; ». La barre oblique indique le changement de vers. Le lien donne les strophes complètes pour prolonger la lecture. [1, 2]",
+   "table": [
+     "Analyser une coupe",
+     [
+       "Test",
+       "Ce qu’on relève"
+     ],
+     [
+       [
+         "Lecture par la syntaxe",
+         "Les mots qui vont ensemble"
+       ],
+       [
+         "Lecture par le vers",
+         "La forme provisoire du sens avant la ligne suivante"
+       ]
+     ]
+   ],
+   "terms": [
+     [
+       "Enjambement",
+       "Poursuite d’une construction syntaxique au-delà de la fin d’un vers."
+     ],
+     [
+       "Rythme",
+       "Organisation perceptible des accents, durées, reprises et pauses."
+     ],
+     [
+       "Image",
+       "Relation construite par le langage entre des éléments ou domaines de perception."
+     ]
+   ],
+   "task": "Lis les deux versions du microtexte. Indique quel mot porte l’attente à la fin de la première ligne et propose un effet sans le présenter comme obligatoire.",
+   "correction": "Dans la première version, « attend » laisse provisoirement le complément ouvert. Dans la seconde, « retour » peut d’abord évoquer une personne ; le complément « du matin » réoriente la lecture. Il n’est pas nécessaire de marquer une longue pause : comparer une liaison fluide avec une légère suspension, puis expliquer ce que l’on entend.",
+   "question": "Quel indice permet d’identifier un enjambement ?",
+   "opts": [
+     "La syntaxe se poursuit après la fin du vers.",
+     "Le vers doit faire exactement douze syllabes.",
+     "La lecture est toujours à voix basse."
+   ],
+   "correct": 0,
+   "why": "Il faut suivre la relation syntaxique de part et d’autre de la limite. Le mètre ou le volume de la voix ne suffit pas.",
+   "transfer": [
+     "Deux lecteurs ne marquent pas la même pause. Quel constat peut-on tout de même partager ?",
+     [
+       "Ils doivent ressentir la même chose.",
+       "On peut décrire le lien syntaxique et comparer les rythmes produits.",
+       "L’enjambement n’existe plus."
+     ],
+     1,
+     "La structure écrite reste comparable, alors que la durée et les accents de la lecture peuvent varier."
+   ],
+   "lab": [
+     "Après « La lampe attend », que peut faire une petite suspension ?",
+     [
+       [
+         "Maintenir un instant le complément ouvert",
+         "C’est un effet plausible de la coupe : la syntaxe sera complétée par la suite."
+       ],
+       [
+         "Changer le nombre de mots écrits",
+         "Non. Elle change la manière d’entendre des mots qui n’ont pas changé."
+       ]
+     ]
+   ],
+   "seminar": "Compare, sur 250 à 350 mots, les deux dispositions du microtexte (document A) puis deux manières de lire les vers 1 et 2 reproduits dans le document B : accentuer la fin de chaque vers ou suivre la phrase. Situe l’endroit où le groupe sujet attend son verbe. Propose un effet et distingue-le du constat de forme. Tu peux faire le travail en silence, en indiquant sur le texte les pauses et accents que tu envisages.",
+   "seminarKey": "Montre d’abord où se termine le vers et où se termine la phrase. Relie ensuite une suspension à un mot précis. Chez Baudelaire, « de vivants piliers » est le sujet et « Laissent » le verbe au vers suivant. Une légère suspension fait attendre ce que font les piliers ; une liaison plus continue maintient l’élan syntaxique et peut faire ressortir « paroles ». Le temple fait attendre une architecture inerte ; l’image des piliers qui parlent associe le lieu au langage. Une autre mise en voix reste recevable si ses choix sont reliés aux mots du texte.",
+   "research": "Choisis deux enregistrements légalement accessibles d’un même poème public. Note l’édition lue, puis compare une pause et un accent sur les mêmes mots."
  },
+ // END GENERATED LITERATURE PILOT
  {
   id:'sappho-sor-juana',title:'Sappho et Sor Juana : les voix lyriques',refs:['sappho','sor'],
   goal:'Distinguer la voix du poème, la personne à qui elle parle et les gestes qui orientent le regard.',
