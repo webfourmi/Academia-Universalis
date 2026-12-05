@@ -590,7 +590,7 @@ function showMathAnnualIndex(content){
  const total=mathFoundationLessons.length;
  const catalogue=mathAnnualCycleLessons.map((lessons,i)=>
   '<section class="card" aria-labelledby="math-a1-c'+(i+1)+'"><h3 id="math-a1-c'+(i+1)+'">Cycle '+['I','II','III','IV','V','VI'][i]+' · '+e(mathAnnualTitles[i])+'</h3>'+
-  '<ol start="'+(i*6+1)+'">'+lessons.map(lesson=>'<li><button type="button" class="title-action" data-math-year-open="'+lesson.id+'">'+e(lesson.title)+pathBadge('math-'+lesson.id,S.done['math-'+lesson.id])+'</button></li>').join('')+
+  '<ol start="'+(i*6+1)+'">'+lessons.map(lesson=>'<li><button type="button" class="title-action" data-math-year-open="'+lesson.id+'">'+e(lesson.id===mathMouvementLessonId?mathMouvementDossier.title:lesson.title)+pathBadge('math-'+lesson.id,S.done['math-'+lesson.id])+'</button></li>').join('')+
   '</ol><button type="button" data-math-year-exam="math-cycle'+(i+1)+'-examen">Évaluation du cycle '+(i+1)+' · sur 20</button></section>'
  ).join('');
  content.innerHTML='<section class="card"><h3>Programme de première année</h3><p>'+done+' leçons autoévaluées sur '+total+'. Tu peux suivre les cycles dans l’ordre ou ouvrir une leçon directement.</p><p><a href="docs/Academia_Universalis_Mathematiques_Annee1.pdf" target="_blank" rel="noopener">Programme de référence (PDF)</a></p><button type="button" data-math-year-open="diagnostic">Diagnostic facultatif</button></section>'+catalogue+

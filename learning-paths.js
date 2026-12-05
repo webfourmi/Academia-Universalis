@@ -88,12 +88,12 @@ function pathRequirements(course,lesson,view,mathQuiz) {
   return evidence;
 }
 
-function bindLessonPath(view,course,lesson,mathQuiz) {
+function bindLessonPath(view,course,lesson,mathQuiz,customRequirements) {
   const root=view.querySelector('[data-learning-path]');
   if(!root)return;
   const math=course.key==='math';
   const key=math?'math-'+lesson.id:lessonProgressKey(course.key,lesson.id);
-  const requirements=pathRequirements(course,lesson,view,mathQuiz);
+  const requirements=customRequirements||pathRequirements(course,lesson,view,mathQuiz);
   const maxLevel=requirements.reduce((max,item)=>Math.max(max,item.level),0);
   const legacy=()=>math?S.done?.[key]:S.history?.[key];
   const state=()=>S.lessonPaths?.[key]||{};

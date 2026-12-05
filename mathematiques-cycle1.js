@@ -537,7 +537,7 @@ function mathLegacyTransferArchive(lesson,key){
     ${attempt?`<p><strong>Ancien corrigé :</strong> ${e(pair[1])}</p>`:''}</details>`;
 }
 
-function showMathFoundationLesson(content,lesson) {
+function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const key='math-'+lesson.id;
   const model=lesson.id==='fondements-1';
   const guide=mathFoundationGuides[lesson.id];
@@ -620,7 +620,7 @@ function showMathFoundationLesson(content,lesson) {
   bindMathAssessments(content,quiz,key);
   bindSeminarGrades(content);
   bindPathResearch(content,key,model?'Comparez la proposition d’Euclide et les conditions du cours. Expliquez dans quels cas la construction de C demande une justification supplémentaire.':guide.research);
-  bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
+  if(!archived)bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
   if(validReadingTools(S.readingTools)&&S.readingTools)applyLessonAppearance(content,S.readingTools);
   bindSeminarGuides(content);
   for(const seminarField of content.querySelectorAll('#math-seminar,#math-seminar-v064')){
@@ -640,6 +640,10 @@ function showMathFoundationLesson(content,lesson) {
   const solution=content.querySelector('[data-math-solution]');
   const first=content.querySelector('[data-math-first]');
   const assessed=content.querySelector('[data-math-assessed]');
+  if(archived){
+    assessed.disabled=true;
+    content.querySelector('[data-math-assessment-status]').textContent='Version précédente : la progression du cours actuel ne change pas.';
+  }
   function reveal(attempt) {
     renderScientificText(first,attempt);
     solution.hidden=false;

@@ -3473,7 +3473,22 @@ function offlineCourseDocument(course) {
     template.innerHTML=String(value??'');
     return e(template.content.textContent);
   };
+  const isMouvement=lesson=>course.key==='math'&&lesson.id===mathMouvementLessonId;
   const lessons=course.lessons.map((lesson,index)=>{
+    if(isMouvement(lesson)){
+      const d=mathMouvementDossier, markup=mathMouvementMarkup;
+      return `<article id="lecon-${index+1}"><h2>${e(d.title)}</h2>${markup(d.overview)}
+       <h3>Prérequis</h3>${markup(d.prerequisites.notes)}
+       <h3>Objectifs</h3><ul>${d.objectives.map(o=>'<li>'+e(o)+'</li>').join('')}</ul>
+       ${mathMouvementReading()}<h3>Exercices</h3>${d.activities.map(a=>markup(a.prompt)+
+        '<details><summary>Corrigé indicatif</summary>'+markup(a.correction)+'</details>').join('')}
+       <h3>Quiz</h3>${d.quiz.map(q=>markup(q.prompt)+'<ol>'+q.options.map(o=>'<li>'+e(o)+'</li>').join('')+
+        '</ol><details><summary>Réponse</summary>'+markup(q.options[q.answer]+' · '+q.explanation)+'</details>').join('')}
+       <h3>Séminaire</h3>${markup(d.seminar.prompt)}<ul>${d.seminar.rubric.map(r=>'<li>'+e(r.criterion)+' · '+r.points+' points</li>').join('')}</ul>
+       <details><summary>Corrigé indicatif</summary>${markup(d.seminar.correction)}</details>
+       <h3>Révision espacée</h3>${markup(d.reviewSchedule)}${d.review.map(q=>'<details><summary>'+e(q.prompt)+'</summary>'+markup(q.answer)+'</details>').join('')}
+       <h3>Références</h3>${mathMouvementSources()}<p><a href="#sommaire">Retour au sommaire</a></p></article>`;
+    }
     const [caption,columns,rows]=lesson.diagram||[];
     const table=lesson.diagram?`<table><caption>${text(caption)}</caption><thead><tr>${columns.map(col=>`<th scope="col">${text(col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${text(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
     const quiz=lesson.quiz?`<h3>Quiz</h3><p>${text(lesson.quiz[0])}</p><ol>${lesson.quiz[1].map(option=>`<li>${text(option)}</li>`).join('')}</ol><details><summary>Réponse</summary><p>${text(lesson.quiz[1][lesson.quiz[2]])} · ${text(lesson.quiz[3])}</p></details>`:'';
@@ -3498,7 +3513,7 @@ function offlineCourseDocument(course) {
   return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
     <style>body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}summary{cursor:pointer}</style>
     <h1>${text(course.title)}</h1><p>Academia Universalis · Année ${course.year||1} · Copie du ${localStudyDate()}</p><p>Les références externes s’ouvrent avec Internet. Pour retrouver tes notes et enregistrer ta progression, ouvre le campus.</p>
-    <h2 id="sommaire">Sommaire</h2><ol>${course.lessons.map((lesson,index)=>`<li><a href="#lecon-${index+1}">${text(lesson.title)}</a></li>`).join('')}</ol>${lessons}</html>`;
+    <h2 id="sommaire">Sommaire</h2><ol>${course.lessons.map((lesson,index)=>`<li><a href="#lecon-${index+1}">${text(isMouvement(lesson)?mathMouvementDossier.title:lesson.title)}</a></li>`).join('')}</ol>${lessons}</html>`;
 }
 
 function offlineCourseControls(course) {
