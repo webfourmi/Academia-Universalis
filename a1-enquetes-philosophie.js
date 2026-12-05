@@ -206,7 +206,8 @@ registerA1Inquiry({philosophie:{
  'Chaque bénévole laisse parfois son poste sans prévenir, mais l’association affirme que la confiance rend l’annonce inutile. Propose un jugement qui puisse être discuté.',
  'Une pratique ordinaire ne suffit pas à autoriser l’absence. Examiner l’engagement pris, les dommages réellement probables et les dispositions attendues dans l’équipe ; une règle d’avis simple et d’exception d’urgence peut servir plusieurs raisons. Distinguer accepter le diagnostic et approuver la réponse.',
  'Deux théories arrivent à la même interdiction. Comment découvrir si elles se fondent vraiment sur le même critère ?',
- 'Modifier un trait, par exemple les effets attendus, en gardant l’engagement ou la règle identiques. Comparer les arguments, pas seulement le verdict.'
+ 'Modifier un trait, par exemple les effets attendus, en gardant l’engagement ou la règle identiques. Comparer les arguments, pas seulement le verdict.',
+ 'Jury fictif : les membres disent tous que recommander leurs proches est acceptable. Ils s’étaient pourtant engagés à évaluer chaque candidature selon les mêmes critères. Les candidats extérieurs n’ont pas accès au même soutien, même si les conflits visibles sont rares. Distingue l’accord du jury, son engagement et les effets observés.'
 ],
 'kant':[
  'Une promesse faite sans intention de la tenir devient-elle acceptable si elle aide quelqu’un ?',
@@ -216,7 +217,8 @@ registerA1Inquiry({philosophie:{
  'Pour remplir une enquête, une équipe annonce que les réponses resteront privées alors qu’elle prévoit de les montrer pour aider un autre groupe. Discute son choix.',
  'Formuler la maxime avec le but réel, pas une exception inventée. L’engagement à la confidentialité ne peut remplir son rôle si servir une autre fin suffit à mentir ; le consentement est détourné. Chercher une autorisation séparée ne décide pas tout, mais rétablit un choix que l’annonce mensongère bloque.',
  'Pourquoi une maxime réduite à une date et à une personne précise peut-elle fausser l’examen ?',
- 'Une précision arbitraire dissimule le véritable motif. La maxime doit exprimer circonstances pertinentes, action et fin, pas une exception fabriquée pour éviter la généralisation.'
+ 'Une précision arbitraire dissimule le véritable motif. La maxime doit exprimer circonstances pertinentes, action et fin, pas une exception fabriquée pour éviter la généralisation.',
+ 'Cas fictif : deux personnes demandent un prêt pour le même besoin. La première promet de rembourser, alors qu’elle a déjà décidé de ne pas le faire. La seconde explique que le remboursement est incertain. Le prêteur ne connaît que ce que chacune lui dit et peut accepter ou refuser. Compare la règle d’action et le choix laissé au prêteur.'
 ],
 'bentham-mill-utilite':[
  'Une activité très populaire est-elle automatiquement celle qui apporte le plus de bien-être ?',
@@ -226,7 +228,8 @@ registerA1Inquiry({philosophie:{
  'Une école hésite entre un lot de récompenses immédiates pour chaque réponse et des ateliers gratuits que moins d’élèves commenceront. Quels résultats faudrait-il comparer ?',
  'Mesurer portée, durée et type de bénéfices, coûts et accès des élèves empêchés. Une satisfaction brève peut compter sans saisir l’autonomie construite par un atelier. Si le choix change avec des hypothèses fragiles sur la participation, ne pas annoncer un résultat définitif.',
  'Qu’est-ce qu’une grande somme de petits bénéfices ne révèle pas à elle seule ?',
- 'Elle ne montre ni leur répartition ni le poids d’un dommage concentré, ni les conditions de long terme qui pourraient modifier le verdict.'
+ 'Elle ne montre ni leur répartition ni le poids d’un dommage concentré, ni les conditions de long terme qui pourraient modifier le verdict.',
+ 'Une salle fictive a le budget pour une seule option : une soirée très appréciée qui accueille davantage de monde d’un coup, ou des séances calmes réparties dans l’année, accessibles à des personnes qui ne peuvent venir à la soirée. Aucun chiffre n’établit encore le bien-être total. Compare durée, intensité, accès et type d’expérience.'
 ],
 'mencius-xunzi-nature':[
  'Une personne apprend-elle à être juste en développant ce qu’elle possède déjà ou en construisant une règle nouvelle ?',
@@ -236,7 +239,8 @@ registerA1Inquiry({philosophie:{
  'Une médiation régulière fait reculer des disputes ; avant ce dispositif, l’entraide existait dans des petits groupes. Quelles explications restent défendables ?',
  'Le rituel peut cultiver une capacité déjà observable ou introduire de nouvelles attentes qui élargissent son champ. Examiner ce qui se maintient sans encadrement et dans des groupes nouveaux. Les comportements ne tranchent pas seuls les thèses historiques sur xing.',
  'Pourquoi l’accord sur le besoin d’éducation n’efface-t-il pas leur désaccord ?',
- 'Il reste à savoir si l’apprentissage favorise une orientation présente ou produit un ordre qui ne découle pas des impulsions initiales.'
+ 'Il reste à savoir si l’apprentissage favorise une orientation présente ou produit un ordre qui ne découle pas des impulsions initiales.',
+ 'Dans un groupe fictif, des jeunes aident spontanément un voisin mais négligent les inconnus. Après l’introduction d’une pratique collective d’entraide, ils aident aussi des personnes qu’ils ne connaissent pas. On ne sait pas encore si le comportement se maintient dans une nouvelle situation sans cet encadrement.'
 ],
 'care-responsabilite':[
  'Une règle identique pour tout le monde suffit-elle à rendre visible le travail qui permet d’y participer ?',
@@ -246,7 +250,8 @@ registerA1Inquiry({philosophie:{
  'Une structure veut placer un accompagnateur auprès de chaque débutant alors que certains préfèrent un contact choisi à distance. Que proposer sans abandonner les autres ?',
  'Donner un choix sans pénalité, vérifier qui accède réellement à chaque option et fournir des moyens à ceux qui accompagnent. Ne pas traiter la bonne intention comme preuve de qualité. Les protections communes et la réponse adaptée peuvent se renforcer.',
  'Pourquoi la seule intention d’aider ne prouve-t-elle ni l’efficacité ni la justice d’une aide ?',
- 'Il faut vérifier la réponse aux besoins, les possibilités d’accepter ou de refuser et la répartition des contraintes que l’aide entraîne.'
+ 'Il faut vérifier la réponse aux besoins, les possibilités d’accepter ou de refuser et la répartition des contraintes que l’aide entraîne.',
+ 'Dans une association fictive, la réunion est fixée tard pour tout le monde. Plusieurs personnes ne peuvent venir parce qu’elles s’occupent alors de proches. Trois options : garder l’horaire, alterner les créneaux, ou ajouter un canal écrit. On ne sait pas encore quelles options les personnes concernées pourraient réellement utiliser.'
 ],
 'bioethique-dilemmes':[
  'Un nouveau but d’intérêt collectif suffit-il à étendre un accord déjà donné ?',
@@ -256,7 +261,8 @@ registerA1Inquiry({philosophie:{
  'Un forum d’étudiants aide à l’orientation ; les animateurs veulent ensuite exploiter les témoignages pour une brochure accessible à tout l’établissement. Comment établir une règle défendable ?',
  'Rendre lisibles le nouvel usage et l’audience, proposer une autorisation séparée sans conséquence pour un refus, et réduire les informations. Vérifier si l’indépendance du choix est plausible. Si elle ne l’est pas, préférer un autre corpus ou renoncer ; le bénéfice attendu ne dispense pas de cette comparaison.',
  'Pourquoi un grand nombre d’accords ne démontre-t-il pas, à lui seul, le caractère libre du choix ?',
- 'Un même rapport de dépendance peut faire répondre oui à beaucoup. Examiner l’absence de sanction, l’information fournie et la possibilité réelle de dire non.'
+ 'Un même rapport de dépendance peut faire répondre oui à beaucoup. Examiner l’absence de sanction, l’information fournie et la possibilité réelle de dire non.',
+ 'Cas fictif sans décision médicale : les participants ont répondu à un questionnaire pour un usage interne à leur atelier. Une équipe veut désormais publier des résultats. Elle peut proposer un accord séparé sans perte d’accès à l’atelier. L’audience, les informations encore reconnaissables et les avantages espérés doivent être distingués.'
 ],
 'cite-justice-anciens':[
  'Une cité bien coordonnée donne-t-elle à chacun ce qui lui revient ?',
@@ -574,3 +580,14 @@ const philosophieCycleThreeWorkedArguments={
  'sens-existence':['Reconnaissance et pluralité','Exemple guidé. Deux personnes restaurent des enregistrements rares. La première aime profondément l’activité et apprécie que des familles puissent ensuite retrouver ces voix. La seconde obtient les mêmes résultats, mais accomplit la tâche sous contrainte et n’y adhère pas. L’intérêt vécu et la valeur pour autrui peuvent varier séparément. Dans Meaning in Life and Why It Matters, Susan Wolf défend une approche qui associe l’engagement de la personne et la valeur de ce à quoi elle s’attache. Objection : faut-il que le résultat soit largement reconnu ? Dans l’exemple, une faible audience ne mesure ni la valeur de la préservation ni l’engagement de la personne.']
 };
 registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleThreeWorkedArguments));
+
+
+const philosophieCycleFourWorkedArguments={
+ 'fondements-morale':['Comparer à partir du cas','Exemple guidé. Un club a promis que chaque membre pourrait emprunter la salle selon la même procédure. Tous les responsables approuvent pourtant la priorité à leurs amis. Pour évaluer le devoir, examine la promesse ; pour évaluer les effets, demande quels créneaux restent aux autres ; pour évaluer la disposition des responsables, demande s’ils font preuve d’équité lorsque personne ne les surveille. Fais maintenant varier le cas : tous obtiennent finalement le même nombre de créneaux. L’objection sur l’accès immédiat change ; celle qui concerne l’engagement envers une procédure commune peut demeurer. Dans le Traité de la nature humaine (III, I, I), Hume invite à justifier le passage de ce qui est à ce qui doit être : le vote des responsables ne fournit pas à lui seul ce passage.'],
+ kant:['Humanité et autonomie','Exemple guidé. Une association veut afficher le prénom d’un bénévole sur une affiche. Elle peut lui demander un accord libre ou lui dire qu’il est obligatoire de donner son nom alors que ce n’est pas vrai. L’aide profite à l’association dans les deux cas, mais dans le second, la tromperie supprime un choix pertinent pour le bénévole. La formule de l’humanité dans les Fondements (Ak. 4:429) ne condamne pas chaque coopération utile ; elle interdit de traiter une personne simplement comme un moyen. L’objection « l’affiche aura plus de succès » porte sur l’effet. Elle ne réfute pas, à elle seule, le problème de la manière dont la coopération a été obtenue.'],
+ 'bentham-mill-utilite':['Droits et distribution','Exemple guidé. Deux horaires de bibliothèque offrent chacun trente heures d’ouverture. L’un concentre toutes les heures en journée, l’autre en déplace une partie en soirée. Pour comparer à la manière de Bentham (Introduction, IV), les heures ne sont pas l’unité du bien-être : il faut identifier combien de personnes en bénéficient, la durée et l’intensité du bénéfice, ainsi que la probabilité qu’elles puissent venir. Pour Mill (L’Utilitarisme, II), demande aussi ce que la pratique permet et comment la jugent des personnes qui connaissent les deux expériences. Objection : si le changement exclut un groupe déjà mal desservi, une moyenne favorable ne montre pas qui supporte la perte. Compare la répartition avant de décider.'],
+ 'mencius-xunzi-nature':['Un même cas, deux explications','Exemple guidé. Imagine une chorale où l’on aide spontanément les voisins de pupitre, puis où un tour de rôle étend l’aide aux personnes isolées. L’analogie de l’eau chez Mengzi (6A.2) aide à comprendre comment une orientation initiale peut être cultivée ou contrariée. Chez Xunzi (chapitre 23), les règles apprises organisent des tendances qui ne suffisent pas à rendre l’entraide impartiale. Le succès du tour de rôle est compatible avec les deux lectures. Pour les éprouver, observe ce qui change dans une nouvelle activité sans règle écrite. Même cette observation ne décide pas à elle seule ce que chaque auteur entend historiquement par nature humaine.'],
+ 'care-responsabilite':['Écouter et vérifier la réponse','Exemple guidé. Une association propose de venir chercher tous les membres qui ne peuvent assister à la réunion. Une personne préfère répondre par écrit : elle tient à choisir ce qu’elle partage et ne veut pas d’un trajet. Suivant l’attention aux besoins et à la réponse des personnes chez Joan Tronto (Moral Boundaries), vérifie si chacun peut réellement utiliser l’une des options et qui doit organiser les trajets ou relire les contributions. Objection : multiplier les arrangements peut concentrer le travail sur les mêmes bénévoles. Dans ce cas, répartis la charge et vérifie aussi la possibilité de refuser l’aide sans perdre sa voix dans la réunion.'],
+ 'bioethique-dilemmes':['Consentement et dignité','Exemple guidé. Un club a demandé des retours pour améliorer ses séances. Une brochure publique serait un autre usage, même si les prénoms sont retirés. Vérifie séparément ce que les personnes savaient, si un refus serait réellement sans coût, et si un détail rare pourrait tout de même les rendre reconnaissables. La Déclaration de l’UNESCO (articles 5, 6 et 8) donne des repères sur autonomie, consentement et vulnérabilité. Objection : supprimer les détails réduit le risque, mais ne répond pas à la question de l’accord pour le nouvel usage. Le cas sert à comparer ces raisons, pas à prononcer un avis juridique ou médical.']
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleFourWorkedArguments));

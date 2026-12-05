@@ -67,7 +67,19 @@ const {chromium,devices}=require('playwright');
   const oldLiving=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),livingOpenings.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(oldLiving)).digest('hex'),
     '37cc208478b54c2d1bbe87de2c9880bb4e1056e174f02b1b1f0c14599142c53c');
-  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings];
+  const ethicsOpenings=[
+   ['fondements-morale',/Jury fictif.*recommander leurs proches.*mêmes critères.*candidats extérieurs/,/l’objection sur l’accès immédiat change/i],
+   ['kant',/deux personnes demandent un prêt.*décidé de ne pas le faire.*remboursement est incertain/,/la tromperie supprime un choix pertinent/],
+   ['bentham-mill-utilite',/budget pour une seule option.*soirée très appréciée.*séances calmes réparties dans l’année/,/les heures ne sont pas l’unité du bien-être/],
+   ['mencius-xunzi-nature',/aident spontanément un voisin.*aident aussi des personnes.*sans cet encadrement/,/le succès du tour de rôle est compatible avec les deux lectures/i],
+   ['care-responsabilite',/réunion est fixée tard.*s’occupent alors de proches.*canal écrit/,/vérifie aussi la possibilité de refuser l’aide sans perdre sa voix/],
+   ['bioethique-dilemmes',/sans décision médicale.*usage interne.*publier des résultats.*accord séparé/,/supprimer les détails réduit le risque, mais ne répond pas à la question de l’accord/]
+  ];
+  const oldEthics=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),ethicsOpenings.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(oldEthics)).digest('hex'),
+    '2b9473e5de8bd99a86cf732330d938a089809b4d326931d4860883c1adadbd64');
+  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings,...ethicsOpenings];
+
 
   const legacyIds=philosophyOpenings.map(([id])=>id);
   const old=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),legacyIds);
@@ -104,6 +116,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, dix-huit dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, vingt-quatre dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
