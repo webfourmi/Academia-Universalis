@@ -62,7 +62,7 @@ de la progression et les caches de packs stables lors de toute réorganisation.
 
 ## Pilote éditorial des Fondements (mathématiques A1)
 
-Les trois leçons `fondements-1` à `fondements-3` ont leur source JSON dans
+Les six leçons `fondements-1` à `fondements-6` ont leur source JSON dans
 `content/maths-a1/`. Le pilote couvre le contenu principal, l’exercice, le
 transfert et les rappels. Les outils interactifs, quiz de cours, guides et
 autres compléments restent dans leurs fichiers actuels. Le statut
@@ -73,7 +73,7 @@ dans `mathematiques-cycle1.js`. Le lanceur de tests vérifie le schéma du pilot
 les références au catalogue de sources et la synchronisation du bloc. Le
 navigateur lit toujours le format historique précaché, sans nouvelle requête.
 
-Les six questions du pilote ont un identifiant explicite. Pour une
+Douze cartes du cycle I ont un identifiant explicite (deux par leçon). Pour une
 reformulation qui n’évalue rien de nouveau, garder l’identifiant et conserver
 ses alias historiques. Pour une nouvelle compétence, créer un autre
 identifiant, sans alias. La migration relie les dates et réponses enregistrées
@@ -81,6 +81,11 @@ identifiant, sans alias. La migration relie les dates et réponses enregistrées
 dans le stockage. Si deux historiques existent déjà, la clé actuelle reste
 prioritaire et l’ancienne est conservée sans fusion des scores. Les cartes des
 autres leçons et les anciens quiz ne sont pas modifiés dans ce pilote.
+
+La V0.64.6 étend le format aux trois dernières leçons sans retoucher leur
+contenu. `tests/maths-cycle1-content.cjs` compare le contenu chargé à la
+V0.64.5 ; le test de mise à jour depuis cette version couvre la réimportation
+d’une sauvegarde et la reprise jusqu’à l’épreuve du cycle I hors connexion.
 
 ## Contre-épreuve littéraire (A1)
 

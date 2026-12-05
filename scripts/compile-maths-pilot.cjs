@@ -17,7 +17,8 @@ const strings = v => Array.isArray(v) && v.length && v.every(nonempty);
 const shape = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj) &&
   Object.keys(obj).sort().join(',') === keys.split(' ').sort().join(',');
 const keys = fs.readdirSync(sourceDir).filter(f => f.endsWith('.json')).sort();
-assert.deepEqual(keys, ['fondements-1.json','fondements-2.json','fondements-3.json'], 'Le périmètre pilote est fixé ; élargir explicitement son intégration.');
+assert.deepEqual(keys, Array.from({length:6}, (_, i) => 'fondements-'+(i+1)+'.json'),
+  'Le cycle I doit contenir exactement ses six leçons, dans l’ordre du programme.');
 const lessons = keys.map(file => {
   const d = JSON.parse(fs.readFileSync(path.join(sourceDir,file),'utf8'));
   const check = (v, name) => assert.ok(v, file+': '+name);
@@ -55,4 +56,4 @@ const generated=output.slice(0,from+start.length)+block+output.slice(to);
 assert.ok(process.argv.length===2 || (process.argv.length===3 && process.argv[2]==='--check'),'Usage : compile-maths-pilot.cjs [--check]');
 if(process.argv[2]==='--check')assert.equal(output===generated,true,'Relancer npm run content:generate');
 else if(output!==generated)fs.writeFileSync(outputPath,generated);
-console.log(lessons.length+' leçons du pilote validées.');
+console.log(lessons.length+' sources du cycle I vérifiées.');

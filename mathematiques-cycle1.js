@@ -175,58 +175,175 @@ const mathFoundationLessons = [
       }
     ]
   },
+  {
+    "id": "fondements-4",
+    "title": "Logique et quantificateurs",
+    "source": "logique",
+    "prerequisite": "Rappel facultatif : Savoir lire les symboles ∈ et ⊆.",
+    "objective": "Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.",
+    "sections": [
+      [
+        "Conditions nécessaires et suffisantes",
+        "Dans P⇒Q, P est suffisante pour Q et Q nécessaire pour P. Par exemple, être divisible par 6 suffit pour être divisible par 3, mais ne lui est pas nécessaire. Une équivalence exige les deux implications."
+      ],
+      [
+        "Quantifier",
+        "∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte. Si A a seulement accès à α et B seulement à β, chacun peut nommer son mentor, mais le nom donné par A ne convient pas à B. Pour nier « chacun a un mentor », il faudrait trouver un élève sans aucun mentor. Dans notre exemple, personne n’est dans ce cas : seule l’idée du mentor commun est réfutée."
+      ],
+      [
+        "Nier sans changer le domaine",
+        "La négation de ∀x P(x) est ∃x ¬P(x), et celle de ∃x P(x) est ∀x ¬P(x). On inverse chaque quantificateur dans le même ordre et on nie le prédicat final. Par exemple, la négation de « tous les x de A sont positifs ou nuls » est « au moins un x de A est strictement négatif »."
+      ],
+      [
+        "Relier deux propositions",
+        "P ⇒ Q est fausse exactement lorsque P est vraie et Q fausse. Sa réciproque est Q ⇒ P. Sa contraposée est ¬Q ⇒ ¬P et elle a toujours la même valeur de vérité que l’implication. Relis dans Exo7 la table de vérité et explique pourquoi un cas où P est fausse ne réfute pas l’implication."
+      ]
+    ],
+    "prompt": "Nie la phrase « Pour tout entier n, il existe un entier m tel que m > n ». Écris ensuite la réciproque de « si n est divisible par 6, alors n est divisible par 3 » et teste-la.",
+    "solution": "La négation est « il existe un entier n tel que, pour tout entier m, m ≤ n ». La réciproque affirme que tout multiple de 3 est multiple de 6, ce que contredit n = 9.",
+    "criterion": "J’ai inversé les deux quantificateurs dans le même ordre, nié correctement l’inégalité et testé la réciproque.",
+    "transfer": "Écris la contraposée de l’implication sur la divisibilité et explique pourquoi elle est vraie.",
+    "transferSolution": "Si n n’est pas divisible par 3, alors il n’est pas divisible par 6. En effet, tout n = 6k s’écrit aussi n = 3(2k).",
+    "recall": [
+      "Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?",
+      "∃x ∈ A, ∀y ∈ B, ¬P(x,y)."
+    ],
+    "recallIdentity": {
+      "id": "nier-quantificateurs",
+      "legacyPrompts": [
+        "Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?"
+      ]
+    },
+    "revisionQuestions": [
+      {
+        "kind": "recall",
+        "prompt": "Niez : pour tout entier n, il existe un entier m tel que m>n.",
+        "answer": "1. Conserver les domaines et l’ordre des variables.\n2. Remplacer le premier quantificateur universel par un existentiel.\n3. Remplacer le second existentiel par un universel.\n4. Nier m>n : m≤n.\nConclusion : il existe un entier n tel que pour tout entier m, m≤n. Cette négation est fausse : m=n+1 la contredit pour chaque n.",
+        "notionIds": [
+          "Négation des quantificateurs"
+        ],
+        "difficulty": "application",
+        "remediation": "Nier sans changer le domaine",
+        "id": "nier-proposition-entiere",
+        "legacyPrompts": [
+          "Niez : pour tout entier n, il existe un entier m tel que m>n."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fondements-5",
+    "title": "Démonstrations et contre-exemples",
+    "source": "logique",
+    "prerequisite": "Rappel facultatif : Manier l’implication et sa contraposée.",
+    "objective": "Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.",
+    "sections": [
+      [
+        "Démontrer une inégalité",
+        "Pour tout réel x, x²≥0. En appliquant cette propriété à x=a−b, on obtient a²+b²≥2ab. L’égalité a lieu exactement lorsque a=b. Cette méthode permet de construire une borne sans tester une liste de valeurs."
+      ],
+      [
+        "Preuve directe",
+        "Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition."
+      ],
+      [
+        "Contraposée et absurde",
+        "Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair."
+      ],
+      [
+        "Réfuter un énoncé universel",
+        "Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Regarde aussi « x² ≥ x » : 1/2 le réfute sur ℝ, car (1/2)² = 1/4 < 1/2, mais pas sur ℤ, dont 1/2 ne fait pas partie. Sur ℤ, x(x − 1) ≥ 0 : si x ≥ 1 les deux facteurs sont non négatifs ; si x ≤ 0 ils sont non positifs. Tout entier relève bien de l’un de ces cas. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée."
+      ]
+    ],
+    "prompt": "Prouve par contraposée que si le produit ab de deux entiers est impair, alors a et b sont impairs. Donne ensuite un contre-exemple à « si ab est pair, alors a et b sont pairs ». ",
+    "solution": "Si a ou b est pair, le produit est pair, car un facteur s’écrit 2k et ab est donc un multiple de 2. Cela prouve la première implication par contraposée. Avec a = 2 et b = 3, ab est pair et b est impair, ce qui réfute le second énoncé.",
+    "criterion": "J’ai bien nié « a et b sont impairs » et vérifié les hypothèses de mon contre-exemple.",
+    "transfer": "En utilisant le résultat sur n², montre par l’absurde qu’il n’existe pas d’entiers n et k tels que n² = 4k + 2.",
+    "transferSolution": "Cette égalité rend n² pair, donc n pair. Alors n = 2m et n² = 4m². L’égalité imposerait 4(m² − k) = 2, ce qui est impossible dans ℤ.",
+    "recall": [
+      "Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?",
+      "Il doit appartenir au domaine, vérifier P et rendre Q fausse."
+    ],
+    "recallIdentity": {
+      "id": "choisir-contre-exemple",
+      "legacyPrompts": [
+        "Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?"
+      ]
+    },
+    "revisionQuestions": [
+      {
+        "kind": "recall",
+        "prompt": "Prouvez par contraposée que si ab est impair, a et b sont impairs.",
+        "answer": "1. Nier la conclusion : a ou b est pair.\n2. Si a=2k, alors ab=2(kb), pair puisque kb est entier.\n3. Si b=2k, alors ab=2(ak), également pair.\n4. La contraposée est établie : si un facteur est pair, le produit est pair. L’implication initiale est donc vraie.",
+        "notionIds": [
+          "Contraposée"
+        ],
+        "difficulty": "application",
+        "remediation": "Contraposée et absurde",
+        "id": "prouver-par-contraposee",
+        "legacyPrompts": [
+          "Prouvez par contraposée que si ab est impair, a et b sont impairs."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fondements-6",
+    "title": "Récurrence, conjectures et résolution de problèmes",
+    "source": "logique",
+    "prerequisite": "Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.",
+    "objective": "Établir une conjecture par récurrence et expliquer le rôle du premier rang.",
+    "sections": [
+      [
+        "Invariant et algorithme",
+        "Une boucle qui additionne les entiers de 1 à n conserve l’invariant suivant : après k additions, la somme vaut k(k+1)/2. Initialiser à k=0, démontrer la conservation lors de chaque addition, puis utiliser la terminaison à k=n. La preuve de l’invariant seule ne garantit pas la terminaison."
+      ],
+      [
+        "Explorer un motif",
+        "Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1."
+      ],
+      [
+        "Initialiser et transmettre",
+        "Au rang 1, S₁ = 1 = 1 × 2/2. Pour un n ≥ 1 arbitraire, suppose Sₙ = n(n + 1)/2. Alors Sₙ₊₁ = Sₙ + (n + 1). En remplaçant seulement Sₙ par la formule supposée au rang n, on obtient n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue avec n + 1 au lieu de n, pas une hypothèse supplémentaire. Le principe de récurrence conclut pour tous les rangs à partir de 1."
+      ],
+      [
+        "Repérer une chaîne sans départ",
+        "L’implication P(n) ⇒ P(n + 1) peut être vraie alors même que P(1) est fausse. Pour P(n) : « n ≥ 10 », l’implication est vraie dès n ≥ 1, mais le premier rang où P devient vraie est 10. Dans Exo7 et au MIT, repère à quel rang commence chaque preuve et à quelles valeurs elle s’applique."
+      ]
+    ],
+    "prompt": "Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.",
+    "solution": "Pour n = 1, 2 = 1 × 2. Supposons l’égalité vraie au rang n. En ajoutant 2(n + 1), on obtient n(n + 1) + 2(n + 1) = (n + 1)(n + 2). C’est exactement l’égalité au rang n + 1. On conclut par récurrence.",
+    "criterion": "J’ai donné le premier rang, annoncé l’hypothèse au rang n et obtenu exactement la formule au rang n + 1.",
+    "transfer": "Démontre que 3ⁿ ≥ 1 + 2n pour tout entier n ≥ 0.",
+    "transferSolution": "Pour n = 0, les deux membres valent 1. Si 3ⁿ ≥ 1 + 2n, alors 3ⁿ⁺¹ ≥ 3 + 6n ≥ 3 + 2n = 1 + 2(n + 1), car n ≥ 0.",
+    "recall": [
+      "Quelles sont les deux vérifications d’une récurrence simple ?",
+      "Prouver le premier rang, puis établir P(n) ⇒ P(n + 1) pour un n arbitraire à partir de ce rang."
+    ],
+    "recallIdentity": {
+      "id": "etapes-recurrence",
+      "legacyPrompts": [
+        "Quelles sont les deux vérifications d’une récurrence simple ?"
+      ]
+    },
+    "revisionQuestions": [
+      {
+        "kind": "recall",
+        "prompt": "Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1.",
+        "answer": "1. Initialisation : pour n=1, U₁=1=1².\n2. Hypothèse : pour un entier n≥1 arbitraire, Uₙ=n².\n3. Ajouter le prochain impair, 2n+1 : Uₙ₊₁=n²+2n+1=(n+1)².\n4. L’hérédité est démontrée. Par récurrence, la formule vaut pour tout entier n≥1.",
+        "notionIds": [
+          "Récurrence"
+        ],
+        "difficulty": "application",
+        "remediation": "Reprendre l’initialisation et l’hérédité du cours",
+        "id": "somme-impairs-recurrence",
+        "legacyPrompts": [
+          "Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1."
+        ]
+      }
+    ]
+  },
   // END GENERATED MATH PILOT
-  {
-    id: 'fondements-4',
-    revisionQuestions: [{"kind":"recall","prompt":"Niez : pour tout entier n, il existe un entier m tel que m>n.","answer":"1. Conserver les domaines et l’ordre des variables.\n2. Remplacer le premier quantificateur universel par un existentiel.\n3. Remplacer le second existentiel par un universel.\n4. Nier m>n : m≤n.\nConclusion : il existe un entier n tel que pour tout entier m, m≤n. Cette négation est fausse : m=n+1 la contredit pour chaque n.","notionIds":["Négation des quantificateurs"],"difficulty":"application","remediation":"Nier sans changer le domaine"}], title: 'Logique et quantificateurs', source: 'logique', prerequisite: 'Rappel facultatif : Savoir lire les symboles ∈ et ⊆.',
-    objective: 'Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.',
-    sections: [
-      ["Conditions nécessaires et suffisantes","Dans P⇒Q, P est suffisante pour Q et Q nécessaire pour P. Par exemple, être divisible par 6 suffit pour être divisible par 3, mais ne lui est pas nécessaire. Une équivalence exige les deux implications."],
-      ['Quantifier', '∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte. Si A a seulement accès à α et B seulement à β, chacun peut nommer son mentor, mais le nom donné par A ne convient pas à B. Pour nier « chacun a un mentor », il faudrait trouver un élève sans aucun mentor. Dans notre exemple, personne n’est dans ce cas : seule l’idée du mentor commun est réfutée.'],
-      ['Nier sans changer le domaine', 'La négation de ∀x P(x) est ∃x ¬P(x), et celle de ∃x P(x) est ∀x ¬P(x). On inverse chaque quantificateur dans le même ordre et on nie le prédicat final. Par exemple, la négation de « tous les x de A sont positifs ou nuls » est « au moins un x de A est strictement négatif ».'],
-      ['Relier deux propositions', 'P ⇒ Q est fausse exactement lorsque P est vraie et Q fausse. Sa réciproque est Q ⇒ P. Sa contraposée est ¬Q ⇒ ¬P et elle a toujours la même valeur de vérité que l’implication. Relis dans Exo7 la table de vérité et explique pourquoi un cas où P est fausse ne réfute pas l’implication.']
-    ],
-    prompt: 'Nie la phrase « Pour tout entier n, il existe un entier m tel que m > n ». Écris ensuite la réciproque de « si n est divisible par 6, alors n est divisible par 3 » et teste-la.',
-    solution: 'La négation est « il existe un entier n tel que, pour tout entier m, m ≤ n ». La réciproque affirme que tout multiple de 3 est multiple de 6, ce que contredit n = 9.',
-    criterion: 'J’ai inversé les deux quantificateurs dans le même ordre, nié correctement l’inégalité et testé la réciproque.',
-    transfer: 'Écris la contraposée de l’implication sur la divisibilité et explique pourquoi elle est vraie.',
-    transferSolution: 'Si n n’est pas divisible par 3, alors il n’est pas divisible par 6. En effet, tout n = 6k s’écrit aussi n = 3(2k).',
-    recall: ['Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?', '∃x ∈ A, ∀y ∈ B, ¬P(x,y).']
-  },
-  {
-    id: 'fondements-5',
-    revisionQuestions: [{"kind":"recall","prompt":"Prouvez par contraposée que si ab est impair, a et b sont impairs.","answer":"1. Nier la conclusion : a ou b est pair.\n2. Si a=2k, alors ab=2(kb), pair puisque kb est entier.\n3. Si b=2k, alors ab=2(ak), également pair.\n4. La contraposée est établie : si un facteur est pair, le produit est pair. L’implication initiale est donc vraie.","notionIds":["Contraposée"],"difficulty":"application","remediation":"Contraposée et absurde"}], title: 'Démonstrations et contre-exemples', source: 'logique', prerequisite: 'Rappel facultatif : Manier l’implication et sa contraposée.',
-    objective: 'Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.',
-    sections: [
-      ["Démontrer une inégalité","Pour tout réel x, x²≥0. En appliquant cette propriété à x=a−b, on obtient a²+b²≥2ab. L’égalité a lieu exactement lorsque a=b. Cette méthode permet de construire une borne sans tester une liste de valeurs."],
-      ['Preuve directe', 'Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition.'],
-      ['Contraposée et absurde', 'Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair.'],
-      ['Réfuter un énoncé universel', 'Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Regarde aussi « x² ≥ x » : 1/2 le réfute sur ℝ, car (1/2)² = 1/4 < 1/2, mais pas sur ℤ, dont 1/2 ne fait pas partie. Sur ℤ, x(x − 1) ≥ 0 : si x ≥ 1 les deux facteurs sont non négatifs ; si x ≤ 0 ils sont non positifs. Tout entier relève bien de l’un de ces cas. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée.']
-    ],
-    prompt: 'Prouve par contraposée que si le produit ab de deux entiers est impair, alors a et b sont impairs. Donne ensuite un contre-exemple à « si ab est pair, alors a et b sont pairs ». ',
-    solution: 'Si a ou b est pair, le produit est pair, car un facteur s’écrit 2k et ab est donc un multiple de 2. Cela prouve la première implication par contraposée. Avec a = 2 et b = 3, ab est pair et b est impair, ce qui réfute le second énoncé.',
-    criterion: 'J’ai bien nié « a et b sont impairs » et vérifié les hypothèses de mon contre-exemple.',
-    transfer: 'En utilisant le résultat sur n², montre par l’absurde qu’il n’existe pas d’entiers n et k tels que n² = 4k + 2.',
-    transferSolution: 'Cette égalité rend n² pair, donc n pair. Alors n = 2m et n² = 4m². L’égalité imposerait 4(m² − k) = 2, ce qui est impossible dans ℤ.',
-    recall: ['Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?', 'Il doit appartenir au domaine, vérifier P et rendre Q fausse.']
-  },
-  {
-    id: 'fondements-6',
-    revisionQuestions: [{"kind":"recall","prompt":"Démontrez par récurrence que la somme des n premiers entiers impairs positifs vaut n² pour n≥1.","answer":"1. Initialisation : pour n=1, U₁=1=1².\n2. Hypothèse : pour un entier n≥1 arbitraire, Uₙ=n².\n3. Ajouter le prochain impair, 2n+1 : Uₙ₊₁=n²+2n+1=(n+1)².\n4. L’hérédité est démontrée. Par récurrence, la formule vaut pour tout entier n≥1.","notionIds":["Récurrence"],"difficulty":"application","remediation":"Reprendre l’initialisation et l’hérédité du cours"}], title: 'Récurrence, conjectures et résolution de problèmes', source: 'logique', prerequisite: 'Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.',
-    objective: 'Établir une conjecture par récurrence et expliquer le rôle du premier rang.',
-    sections: [
-      ["Invariant et algorithme","Une boucle qui additionne les entiers de 1 à n conserve l’invariant suivant : après k additions, la somme vaut k(k+1)/2. Initialiser à k=0, démontrer la conservation lors de chaque addition, puis utiliser la terminaison à k=n. La preuve de l’invariant seule ne garantit pas la terminaison."],
-      ['Explorer un motif', 'Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1.'],
-      ['Initialiser et transmettre', 'Au rang 1, S₁ = 1 = 1 × 2/2. Pour un n ≥ 1 arbitraire, suppose Sₙ = n(n + 1)/2. Alors Sₙ₊₁ = Sₙ + (n + 1). En remplaçant seulement Sₙ par la formule supposée au rang n, on obtient n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue avec n + 1 au lieu de n, pas une hypothèse supplémentaire. Le principe de récurrence conclut pour tous les rangs à partir de 1.'],
-      ['Repérer une chaîne sans départ', 'L’implication P(n) ⇒ P(n + 1) peut être vraie alors même que P(1) est fausse. Pour P(n) : « n ≥ 10 », l’implication est vraie dès n ≥ 1, mais le premier rang où P devient vraie est 10. Dans Exo7 et au MIT, repère à quel rang commence chaque preuve et à quelles valeurs elle s’applique.']
-    ],
-    prompt: 'Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.',
-    solution: 'Pour n = 1, 2 = 1 × 2. Supposons l’égalité vraie au rang n. En ajoutant 2(n + 1), on obtient n(n + 1) + 2(n + 1) = (n + 1)(n + 2). C’est exactement l’égalité au rang n + 1. On conclut par récurrence.',
-    criterion: 'J’ai donné le premier rang, annoncé l’hypothèse au rang n et obtenu exactement la formule au rang n + 1.',
-    transfer: 'Démontre que 3ⁿ ≥ 1 + 2n pour tout entier n ≥ 0.',
-    transferSolution: 'Pour n = 0, les deux membres valent 1. Si 3ⁿ ≥ 1 + 2n, alors 3ⁿ⁺¹ ≥ 3 + 6n ≥ 3 + 2n = 1 + 2(n + 1), car n ≥ 0.',
-    recall: ['Quelles sont les deux vérifications d’une récurrence simple ?', 'Prouver le premier rang, puis établir P(n) ⇒ P(n + 1) pour un n arbitraire à partir de ce rang.']
-  }
 ];
 
 const mathDiagnosticItems = [

@@ -1,0 +1,67 @@
+{
+  "id": "fondements-4",
+  "title": "Logique et quantificateurs",
+  "year": 1,
+  "status": "redigee",
+  "estimatedMinutes": 30,
+  "sources": [
+    "logique"
+  ],
+  "prerequisites": [
+    "Rappel facultatif : Savoir lire les symboles ∈ et ⊆."
+  ],
+  "objectives": [
+    "Nier une proposition quantifiée et distinguer implication, réciproque et contraposée."
+  ],
+  "sections": [
+    {
+      "title": "Conditions nécessaires et suffisantes",
+      "text": "Dans P⇒Q, P est suffisante pour Q et Q nécessaire pour P. Par exemple, être divisible par 6 suffit pour être divisible par 3, mais ne lui est pas nécessaire. Une équivalence exige les deux implications."
+    },
+    {
+      "title": "Quantifier",
+      "text": "∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte. Si A a seulement accès à α et B seulement à β, chacun peut nommer son mentor, mais le nom donné par A ne convient pas à B. Pour nier « chacun a un mentor », il faudrait trouver un élève sans aucun mentor. Dans notre exemple, personne n’est dans ce cas : seule l’idée du mentor commun est réfutée."
+    },
+    {
+      "title": "Nier sans changer le domaine",
+      "text": "La négation de ∀x P(x) est ∃x ¬P(x), et celle de ∃x P(x) est ∀x ¬P(x). On inverse chaque quantificateur dans le même ordre et on nie le prédicat final. Par exemple, la négation de « tous les x de A sont positifs ou nuls » est « au moins un x de A est strictement négatif »."
+    },
+    {
+      "title": "Relier deux propositions",
+      "text": "P ⇒ Q est fausse exactement lorsque P est vraie et Q fausse. Sa réciproque est Q ⇒ P. Sa contraposée est ¬Q ⇒ ¬P et elle a toujours la même valeur de vérité que l’implication. Relis dans Exo7 la table de vérité et explique pourquoi un cas où P est fausse ne réfute pas l’implication."
+    }
+  ],
+  "exercise": {
+    "prompt": "Nie la phrase « Pour tout entier n, il existe un entier m tel que m > n ». Écris ensuite la réciproque de « si n est divisible par 6, alors n est divisible par 3 » et teste-la.",
+    "solution": "La négation est « il existe un entier n tel que, pour tout entier m, m ≤ n ». La réciproque affirme que tout multiple de 3 est multiple de 6, ce que contredit n = 9.",
+    "criterion": "J’ai inversé les deux quantificateurs dans le même ordre, nié correctement l’inégalité et testé la réciproque."
+  },
+  "transfer": {
+    "prompt": "Écris la contraposée de l’implication sur la divisibilité et explique pourquoi elle est vraie.",
+    "solution": "Si n n’est pas divisible par 3, alors il n’est pas divisible par 6. En effet, tout n = 6k s’écrit aussi n = 3(2k)."
+  },
+  "recall": {
+    "id": "nier-quantificateurs",
+    "prompt": "Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?",
+    "answer": "∃x ∈ A, ∀y ∈ B, ¬P(x,y).",
+    "legacyPrompts": [
+      "Comment nier « ∀x ∈ A, ∃y ∈ B, P(x,y) » ?"
+    ]
+  },
+  "revisions": [
+    {
+      "kind": "recall",
+      "prompt": "Niez : pour tout entier n, il existe un entier m tel que m>n.",
+      "answer": "1. Conserver les domaines et l’ordre des variables.\n2. Remplacer le premier quantificateur universel par un existentiel.\n3. Remplacer le second existentiel par un universel.\n4. Nier m>n : m≤n.\nConclusion : il existe un entier n tel que pour tout entier m, m≤n. Cette négation est fausse : m=n+1 la contredit pour chaque n.",
+      "notionIds": [
+        "Négation des quantificateurs"
+      ],
+      "difficulty": "application",
+      "remediation": "Nier sans changer le domaine",
+      "id": "nier-proposition-entiere",
+      "legacyPrompts": [
+        "Niez : pour tout entier n, il existe un entier m tel que m>n."
+      ]
+    }
+  ]
+}

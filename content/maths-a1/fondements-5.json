@@ -1,0 +1,67 @@
+{
+  "id": "fondements-5",
+  "title": "Démonstrations et contre-exemples",
+  "year": 1,
+  "status": "redigee",
+  "estimatedMinutes": 30,
+  "sources": [
+    "logique"
+  ],
+  "prerequisites": [
+    "Rappel facultatif : Manier l’implication et sa contraposée."
+  ],
+  "objectives": [
+    "Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple."
+  ],
+  "sections": [
+    {
+      "title": "Démontrer une inégalité",
+      "text": "Pour tout réel x, x²≥0. En appliquant cette propriété à x=a−b, on obtient a²+b²≥2ab. L’égalité a lieu exactement lorsque a=b. Cette méthode permet de construire une borne sans tester une liste de valeurs."
+    },
+    {
+      "title": "Preuve directe",
+      "text": "Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition."
+    },
+    {
+      "title": "Contraposée et absurde",
+      "text": "Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair."
+    },
+    {
+      "title": "Réfuter un énoncé universel",
+      "text": "Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Regarde aussi « x² ≥ x » : 1/2 le réfute sur ℝ, car (1/2)² = 1/4 < 1/2, mais pas sur ℤ, dont 1/2 ne fait pas partie. Sur ℤ, x(x − 1) ≥ 0 : si x ≥ 1 les deux facteurs sont non négatifs ; si x ≤ 0 ils sont non positifs. Tout entier relève bien de l’un de ces cas. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée."
+    }
+  ],
+  "exercise": {
+    "prompt": "Prouve par contraposée que si le produit ab de deux entiers est impair, alors a et b sont impairs. Donne ensuite un contre-exemple à « si ab est pair, alors a et b sont pairs ». ",
+    "solution": "Si a ou b est pair, le produit est pair, car un facteur s’écrit 2k et ab est donc un multiple de 2. Cela prouve la première implication par contraposée. Avec a = 2 et b = 3, ab est pair et b est impair, ce qui réfute le second énoncé.",
+    "criterion": "J’ai bien nié « a et b sont impairs » et vérifié les hypothèses de mon contre-exemple."
+  },
+  "transfer": {
+    "prompt": "En utilisant le résultat sur n², montre par l’absurde qu’il n’existe pas d’entiers n et k tels que n² = 4k + 2.",
+    "solution": "Cette égalité rend n² pair, donc n pair. Alors n = 2m et n² = 4m². L’égalité imposerait 4(m² − k) = 2, ce qui est impossible dans ℤ."
+  },
+  "recall": {
+    "id": "choisir-contre-exemple",
+    "prompt": "Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?",
+    "answer": "Il doit appartenir au domaine, vérifier P et rendre Q fausse.",
+    "legacyPrompts": [
+      "Que doit vérifier un contre-exemple à « pour tout x, P(x) ⇒ Q(x) » ?"
+    ]
+  },
+  "revisions": [
+    {
+      "kind": "recall",
+      "prompt": "Prouvez par contraposée que si ab est impair, a et b sont impairs.",
+      "answer": "1. Nier la conclusion : a ou b est pair.\n2. Si a=2k, alors ab=2(kb), pair puisque kb est entier.\n3. Si b=2k, alors ab=2(ak), également pair.\n4. La contraposée est établie : si un facteur est pair, le produit est pair. L’implication initiale est donc vraie.",
+      "notionIds": [
+        "Contraposée"
+      ],
+      "difficulty": "application",
+      "remediation": "Contraposée et absurde",
+      "id": "prouver-par-contraposee",
+      "legacyPrompts": [
+        "Prouvez par contraposée que si ab est impair, a et b sont impairs."
+      ]
+    }
+  ]
+}
