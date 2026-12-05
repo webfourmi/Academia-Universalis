@@ -85,7 +85,7 @@ registerA1Inquiry({chinois:{
   'Propose un sens pour chacune. Note ce que tu changerais si la personne niait le lien plutôt que le rôle de la photo.',
   'Présentation fictive : 这是我的照片 (Zhè shì wǒ de zhàopiàn), 我有一个弟弟 (Wǒ yǒu yí ge dìdi), 她很高 (Tā hěn gāo). Compare 不是 et 没有 en les associant à la phrase où ils conviennent.',
   '的 permet de construire « ma photo » autour du nom ; 有 exprime ici l’existence d’un lien pour la personne, et se nie avec 没有. 弟弟 précise un frère cadet. 很 est devant l’adjectif et n’a pas toujours la force de « très » dans une description neutre. Rien dans ces phrases ne donne l’identité ni les coordonnées d’une personne réelle.',
-  'Sur la photo d’une association fictive, une étiquette attribue l’image à Mei et l’autre affirme qu’elle a une sœur aînée. Corrige seulement la seconde et demande l’autorisation d’utiliser la première information sans inventer de lien familial.',
+  'Sur la photo d’une association fictive, une étiquette attribue l’image à Mei et l’autre affirme qu’elle a une sœur aînée. Dans ce scénario, Mei confirme qu’elle n’a pas de sœur aînée. Corrige seulement la seconde et demande l’autorisation d’utiliser la première information sans inventer de lien familial.',
   'Par exemple : 她没有姐姐。 Tā méiyǒu jiějie (« elle n’a pas de sœur aînée »). Demander séparément 这是她的照片吗？ (« est-ce sa photo ? ») puis demander 我可以用这张照片吗？ Wǒ kěyǐ yòng zhè zhāng zhàopiàn ma? (« puis-je utiliser cette photo ? »). Attendre l’accord de la personne avant une publication réelle. 的 et 没有 répondent à deux questions différentes ; l’origine d’une image n’est pas automatiquement une autorisation de la réutiliser.',
   'J+7, sans notes : en quoi 不 et 没 ne sont-ils pas remplaçables l’un par l’autre dans les deux modèles de négation avec 是 et 有 ?',
   'Le modèle d’identification se nie par 不是 ; l’existence ou possession dans ces exemples se nie par 没有.'
@@ -239,4 +239,38 @@ registerA1CharterInstaller(()=>{
  tones.sections[1][1]+=' Exercice écrit sans prérequis audio : la marque de nǐ est la même que celle de hǎo. Dans la suite de deux troisièmes tons, le premier se réalise généralement montant ; garde les marques lexicales et indique séparément la réalisation. Une synthèse vocale donne un modèle à comparer, pas une mesure de ta prononciation.';
  const qin=lessons.find(item=>item.id==='qin');
  qin.dossier='Cas intégré : National Museums Scotland A.1911.506.2990 catalogue une pièce banliang en alliage de cuivre comme probablement Qin. Cet objet documente un type monétaire ; ni la masse du spécimen ni son contexte de fouille ne sont fournis dans le dossier. Pour tester une diffusion, comparer des pièces issues de contextes datés. L’article du musée [1] reste un prolongement.';
+});
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "chinois": {
+    "tons": [
+      "Ce que le pinyin indique et ce que l’oreille doit contrôler",
+      "Deux formes : 你 nǐ (« tu ») et 好 hǎo (« bien »), toutes deux marquées d’un troisième ton en citation. Dans la salutation écrite 你好, elles sont adjacentes.",
+      "Lis les marques pour identifier les tons lexicaux : le pinyin normal écrit nǐ hǎo. Dans la salutation prononcée, le premier troisième ton change normalement devant le second et se rapproche d’un deuxième ton. Cela ne transforme pas le mot 你 en un autre mot. Ce contraste peut être décrit à l’écrit ; reconnaître la réalisation dans une voix nécessite une écoute. La piste de synthèse n’est pas une preuve de bonne prononciation.",
+      "Julian K. Wheatley, MIT OpenCourseWare, Sounds and symbols · tons et graphie",
+      "https://ocw.mit.edu/courses/res-21g-003-learning-chinese-a-foundation-course-in-mandarin-spring-2011/01af9a25b804b7d58a26fa580691df4f_MITRES_21G_003S11_pinyin.pdf#page=5"
+    ],
+    "a1-questions": [
+      "Confirmer une affirmation ou demander un renseignement",
+      "Dialogue fictif : 她今天来吗？ Tā jīntiān lái ma? (« Est-ce qu’elle vient aujourd’hui ? ») ; 她什么时候来？ Tā shénme shíhou lái? (« Quand vient-elle ? »). Réponses possibles : 她今天不来 (« Elle ne vient pas aujourd’hui ») ou 她明天来 (« Elle vient demain »).",
+      "Dans la première question, tu peux conserver la proposition « elle vient aujourd’hui » et demander si elle est vraie : la réponse négative suffit. Dans la seconde, repère la place de 什么时候, le moment inconnu ; 明天 fournit le renseignement à cette place. Dire seulement qu’elle vient ne dit toujours pas quand. La question écrite aide à reconnaître la structure, pas à évaluer ton intonation.",
+      "Julian K. Wheatley, MIT OpenCourseWare, Learning Chinese · Unit 1",
+      "https://ocw.mit.edu/courses/res-21g-003-learning-chinese-a-foundation-course-in-mandarin-spring-2011/e997e90bb0ac79ea7d75c3d2f5fcf8b7_MITRES_21G_003S11_unit01.pdf#page=11"
+    ],
+    "a1-temps": [
+      "Revenir à la date d’envoi, pas à la date de lecture",
+      "Échange fictif local, sans changement de fuseau : vendredi 8 mai à 21 h, un contact écrit « 明天下午两点见 » (Míngtiān xiàwǔ liǎng diǎn jiàn). Le message est ouvert samedi 9 mai à 7 h.",
+      "明天 se rapporte au vendredi de l’envoi : le rendez-vous est samedi 9 mai. 下午 place 两点 à 14 h, pas 2 h du matin. En répondant dès samedi, écris la date ou dis « 今天下午两点 » (jīntiān xiàwǔ liǎng diǎn). Répéter 明天 samedi indiquerait dimanche. Le lieu n’est pas donné : il faut encore le demander si on ne le connaît pas.",
+      "Julian K. Wheatley, MIT OpenCourseWare, Learning Chinese · Unit 4, repères temporels",
+      "https://ocw.mit.edu/courses/res-21g-003-learning-chinese-a-foundation-course-in-mandarin-spring-2011/d235cb303b7d11e1e24cdcd322ac15bc_MITRES_21G_003S11_unit04.pdf#page=8"
+    ],
+    "a1-aspect-le": [
+      "Repérer le moment et l’état de l’action séparément",
+      "Trois lignes d’un carnet inventé : 昨天我写了一封信 (« hier j’ai écrit une lettre ») ; 昨天我没写信 (« hier je n’ai pas écrit de lettre ») ; 现在我在写信 (« maintenant je suis en train d’écrire »).",
+      "D’abord, souligne 昨天 ou 现在 : c’est le repère du temps. Ensuite, examine ce que la phrase affirme sur l’action : le premier 了 est après 写 et présente ici l’événement comme accompli ; 没写 nie que l’écriture ait eu lieu hier ; 在写 montre l’activité en cours. Les deux premières lignes concernent toutes deux le passé malgré des marqueurs différents. N’utilise donc pas 了 comme traduction mécanique d’un temps français.",
+      "Julian K. Wheatley, MIT OpenCourseWare, Learning Chinese · Unit 3",
+      "https://ocw.mit.edu/courses/res-21g-003-learning-chinese-a-foundation-course-in-mandarin-spring-2011/7413ef603a88dea457928c1f6f8230bc_MITRES_21G_003S11_unit03.pdf#page=5"
+    ]
+  }
 });

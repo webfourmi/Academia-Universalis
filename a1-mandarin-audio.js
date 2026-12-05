@@ -15,17 +15,21 @@ function mountA1CachedMandarin(root,lesson){
  audio.setAttribute('aria-label','Dialogue en mandarin, voix synthétique incluse');
  audio.controls=true;
  audio.preload='none';
+ audio.src='data:audio/mpeg;base64,'+a1MandarinClips[lesson.id];
  const control=document.createElement('button');
  control.type='button';
  control.textContent='Écouter la piste incluse hors connexion';
  control.onclick=()=>{
-   if(!audio.getAttribute('src'))audio.src='data:audio/mpeg;base64,'+a1MandarinClips[lesson.id];
-   audio.play().catch(()=>{status.textContent='Lecture automatique refusée : utilise le bouton Lecture du lecteur.';});
+   audio.play().catch(()=>{status.textContent='Si le lecteur ne démarre pas, réessaie avec son bouton Lecture. Sinon, ouvre la transcription pour travailler la lecture et indique « écoute non évaluée ».';});
  };
  const status=document.createElement('p');
  status.setAttribute('role','status');
  status.textContent='Voix synthétique intégrée. Utile pour repérer les mots et informations, pas pour évaluer finement l’accent ou la production orale.';
- section.append(control,audio,status);
+ audio.addEventListener('ended',()=>{status.textContent='Piste terminée. Note ce que tu as compris avant d’ouvrir la transcription. Le fait d’avoir lancé la piste ne valide ni ta compréhension ni ta prononciation.';});
+ audio.addEventListener('error',()=>{status.textContent='Piste indisponible : la transcription permet de travailler la lecture, pas de noter l’écoute.';});
+ const transcript=section.querySelector('details');
+ if(transcript)transcript.before(control,audio,status);
+ else section.append(control,audio,status);
 }
 
 /* Épreuve annuelle : phrase originale, synthèse hors ligne avec eSpeak NG 1.52.0 (cmn, -s 125). */

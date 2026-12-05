@@ -25,7 +25,7 @@ assert.equal(domain.some(z=>M('Ana',z)),true);
   const scope=await p.evaluate(()=>{
    const courses=glossaryCourses().filter(c=>['economie','logique'].includes(c.key));
    return {counts:Object.fromEntries(courses.map(c=>[c.key,c.lessons.filter(l=>a1InquiryFor(c.key,l.id)?.length===8).length])),
-    rows:[...a1WorkedExamples].map(([key,[title,data,reasoning,,url]])=>[key.split(':'),title,data,reasoning,url])};
+    rows:[...a1WorkedExamples].filter(([key])=>/^(economie|logique):/.test(key)).map(([key,[title,data,reasoning,,url]])=>[key.split(':'),title,data,reasoning,url])};
   });
   assert.deepEqual(scope.counts,{economie:20,logique:19});
   assert.equal(scope.rows.length,8);

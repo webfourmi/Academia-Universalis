@@ -184,3 +184,37 @@ registerA1CharterInstaller(()=>{
  const compar=studyMethods.lessons.find(item=>item.id==='a1-comparer-methodes');
  compar.sections[1][1]+=' L’annulation des écarts de signes opposés concerne la moyenne signée. La valeur absolue traite la taille de chaque erreur, même négative ; calculer d’abord l’erreur absolue de chaque observation puis faire leur moyenne.';
 });
+
+// Cas résolus distincts des transferts existants.
+registerA1WorkedExamples({
+  "methode": {
+    "verification": [
+      "Une source nouvelle répond-elle à la même question ?",
+      "Dossier fictif : le registre A compte 20 passages devant une porte. La note B cite précisément A et répète 20. Une enquête indépendante C compte 13 personnes différentes à partir de badges, au même endroit et au même moment.",
+      "B ne vérifie pas A indépendamment : l’information d’origine est la même. C apporte une mesure indépendante, mais compte des personnes distinctes et non des passages. Elle ne réfute pas 20 : une même personne peut repasser. Pour contrôler le nombre de passages, il faudrait une mesure indépendante des passages dans le même périmètre et avec la même règle de comptage.",
+      "Wineburg et McGrew, Lateral Reading and the Nature of Expertise",
+      "https://doi.org/10.1177/016146811912101102"
+    ],
+    "a1-donnees-reproductibles": [
+      "Zéro, valeur absente et borne ne se remplacent pas",
+      "Capteur fictif, temps d’attente en secondes : A = 0 (démarrage immédiat), B = 8, C = NA (registre illisible), D ≥12 (observation arrêtée à 12 s avant l’événement). Le critère est « strictement avant 10 s ».",
+      "A et B satisfont le critère, D ne le satisfait pas et C est indéterminé. Cela donne deux réussites parmi trois statuts déterminables ; sur les quatre essais, il peut y avoir deux ou trois réussites, soit 50 % à 75 %. La moyenne de A et B est 4 s : c’est celle des deux temps exacts seulement. Remplacer C par zéro ou D par 12 inventerait une durée. Conserve dans les données brutes la valeur, son unité et son statut.",
+      "National Academies, Reproducibility and Replicability in Science · données et procédures",
+      "https://www.nationalacademies.org/read/25303/chapter/6"
+    ],
+    "a1-comparer-methodes": [
+      "Pourquoi l’erreur moyenne signée peut être nulle",
+      "Référence fictive de 50 mm. Instrument A : 47, 50, 53 mm ; instrument B : 51, 51, 51 mm. On suppose la référence exacte pour ce cas ; trois répétitions sont faites dans les mêmes conditions par instrument.",
+      "Pour A, les écarts signés −3, 0 et +3 donnent une moyenne de 0 mm ; la demi-étendue vaut (53−47)/2 = 3 mm. Pour B, les écarts +1, +1 et +1 donnent une moyenne de +1 mm ; la demi-étendue des lectures vaut 0 mm. B est plus répétable dans ces trois essais, mais il est décalé par rapport à la référence. Si on exige chaque lecture à ±2 mm, seules les trois lectures de B passent. Rien n’établit ici une incertitude totale ou une performance future.",
+      "JCGM, Vocabulaire international de métrologie · justesse, fidélité et biais",
+      "https://www.bipm.org/en/committees/jc/jcgm/publications"
+    ],
+    "a1-relecture": [
+      "Changer l’unité jusqu’au bout",
+      "Rapport fictif : mesures 15 mm, 17 mm, 19 mm, écart maximal à la cible de 17 mm : 2 mm. Le graphique est encore en millimètres ; le correcteur demande une présentation en centimètres.",
+      "Divise chaque longueur par 10 : 1,5 cm, 1,7 cm, 1,9 cm ; cible 1,7 cm et écart maximal 0,2 cm. Change l’axe, le tableau et le texte du résultat sans modifier les observations brutes. Vérifie une valeur témoin dans les deux sens (0,2 cm redonne 2 mm) et note la convention dans la version révisée. Une conversion cohérente ne change pas la décision si le seuil est converti lui aussi.",
+      "BIPM, Le Système international d’unités · préfixes décimaux",
+      "https://www.bipm.org/en/publications/si-brochure"
+    ]
+  }
+});
