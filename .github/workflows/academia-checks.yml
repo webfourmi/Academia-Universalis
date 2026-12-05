@@ -57,6 +57,7 @@ jobs:
           node tests/excellence-litterature-psychologie-browser.cjs
           node tests/excellence-economics-logic-browser.cjs
           node tests/excellence-economie-revision-browser.cjs
+          node tests/excellence-logique-revision-browser.cjs
           node tests/excellence-chinois-methodologie-suite-browser.cjs
           node tests/excellence-informatique-ingenierie-browser.cjs
           node tests/excellence-transfer-browser.cjs

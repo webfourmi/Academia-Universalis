@@ -70,3 +70,36 @@ assert.equal(round((-25/87.5)/(2/9)),-1.29);
 assert.equal(round(pct(1.04,1.10)),-5.45);
 assert.deepEqual([round(66/120*100-60),4*130000,round(pct(520000,500000)),(42-30)-(42-35)],[-5,520000,4,5]);
 console.log('Économie A1 : 20 enquêtes autonomes, cinq examens historiques et présents vérifiés.');
+const logic=vm.runInContext(`({
+ ids: campusCatalog().find(c=>c.key==='logique').lessons.map(l=>l.id),
+ rows:Object.keys(logiqueA1WorkedCases).map(id=>[id,a1InquiryFor('logique',id)]),
+ exams: writtenProjects.filter(p=>/^logique-.*examen/.test(p.id))
+})`,context);
+assert.equal(logic.ids.length,19);
+assert.deepEqual(Array.from(logic.rows,([id])=>id).sort(),Array.from(logic.ids).sort());
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(logic.rows.map(([,row])=>row.slice(0,8)))).digest('hex'),
+ 'fabf8c155273df179f5c7f695a3876203a0ccf6036524e187ee2c12df716b444');
+for(const [id,row] of logic.rows) assert.ok(row.length===9&&row[8].length>70,id);
+for(const {id,rubric} of logic.exams) assert.equal(rubric.reduce((sum,s)=>sum+Number(s.match(/(\d+) points$/)[1]),0),20,id);
+assert.deepEqual(Array.from(logic.exams,x=>x.id).sort(),['logique-annee1-examen','logique-annee1-examen-v0640','logique-cycle1-examen','logique-cycle2-examen'].sort());
+assert.match(result.logicExam.question,/n=a=r=0.*Accepter ajoute 1 à n et à a.*attendre ne change rien/);
+assert.match(result.oldLogic.question,/prouve par maintien que n=a\+r/);
+const implies=(a,b)=>!a||b, bool=[false,true];
+const pairs=bool.flatMap(p=>bool.map(q=>[p,q]));
+const triples=pairs.flatMap(([p,q])=>bool.map(r=>[p,q,r]));
+assert.equal(pairs.filter(([p,q])=>implies(p,q)!==implies(q,p)).length,2);
+assert.ok(pairs.every(([p,q])=>implies(p,q)===implies(!q,!p)));
+assert.ok(triples.every(([a,b,c])=>!(implies(a,b)&&implies(b,c)) || implies(a,c)));
+assert.ok(triples.some(([a,b,c])=>implies(a,b)&&implies(b,c)&&!c));
+assert.ok(triples.every(([k,l,m])=>(k||(l&&m))===((k||l)&&(k||m))));
+assert.deepEqual(triples.filter(([f,c,b])=>(f&&c&&!b)!==(f&&(c||!b))),[[true,false,false],[true,true,true]]);
+const days=[['Nora','Sam'],['Sam','Li'],['Nora','Li']];
+assert.ok(days.every(day=>day.length>0));
+assert.ok(!days[0].some(person=>days.every(day=>day.includes(person))));
+assert.deepEqual(pairs.filter(([u,v])=>(u||v)&&!u&&!v),[]);
+assert.deepEqual(pairs.filter(([u,v])=>(u||v)&&!u),[[false,true]]);
+for(const a of [0,1,2]) for(const r of [0,1,2]){
+ const n=a+r;
+ for(const [dn,da,dr] of [[1,1,0],[1,0,1],[0,0,0]]) assert.equal(n+dn,a+da+r+dr);
+}
+console.log('Logique A1 : 19 enquêtes, quatre évaluations, implications, résolution, témoins et invariant.');
