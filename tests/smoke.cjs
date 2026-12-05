@@ -15,7 +15,7 @@ for (const icon of manifest.icons) assert.ok(fs.existsSync(icon.src));
 assert.ok(fs.existsSync(manifest.start_url));
 const version = html.match(/Campus numérique · V(\d+)\.(\d+)\.(\d+)/);
 assert.ok(version, 'Version affichée absente');
-assert.ok(sw.includes('academia-v'+version.slice(1).join('')), 'Version du cache incohérente');
+assert.ok(sw.includes('academia-v'+version.slice(1).join('.')), 'Version du cache incohérente');
 console.log('Contrôles statiques réussis');
 const mathRefonte=fs.readFileSync('mathematiques-cycle1.js','utf8');
 const mathSandbox={e:x=>String(x)};

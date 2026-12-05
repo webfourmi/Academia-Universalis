@@ -1,0 +1,14 @@
+{
+  "name": "academia-universalis",
+  "private": true,
+  "scripts": {
+    "release:generate": "node scripts/generate-release.cjs",
+    "release:check": "node scripts/generate-release.cjs --check",
+    "test": "node tests/run-all.cjs",
+    "test:static": "node tests/run-all.cjs --static",
+    "test:browser": "node tests/run-all.cjs --browser"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
