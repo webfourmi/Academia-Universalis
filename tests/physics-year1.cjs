@@ -107,6 +107,36 @@ assert.deepEqual([30,-30].map(w=>80-w),[50,110]);
 assert.equal(120-35,85);
 assert.equal((60/280-60/350).toFixed(4),'0.0429');
 assert.equal((180/400-120/300).toFixed(2),'0.05');
+// Cycle IV : modèles à petits angles, trajet d’écho et convention des lentilles.
+vm.runInContext(fs.readFileSync('physique-enquetes-cycle4.js','utf8'),ctx);
+const cycle4=vm.runInContext('physicsInquiryCycle4',ctx);
+assert.ok(groups[3].ids.every(id=>cycle4[id].setup.length>110));
+assert.equal(pendulum(1)/pendulum(.25),2);
+assert.equal((pendulum(1)/2).toFixed(2),'1.00');
+assert.deepEqual([5,10].map(f=>3/f),[.6,.3]);
+assert.equal(.5/.25,2);
+assert.deepEqual([.020,.040].map(s=>343*s/2),[3.43,6.86]);
+assert.equal((1000*(4+3)/343).toFixed(1),'20.4');
+const fringe=(nm,b)=>nm*1e-9*2/(b*.001);
+assert.deepEqual([500,600].map(nm=>(1000*fringe(nm,.50)).toFixed(2)),['2.00','2.40']);
+assert.equal((fringe(500,.10)/fringe(500,.50)).toFixed(1),'5.0');
+const degrees=x=>Math.asin(x)*180/Math.PI;
+assert.deepEqual([degrees(.5/1.5),degrees(.5*1.5),degrees(1/1.5)].map(x=>x.toFixed(1)),['19.5','48.6','41.8']);
+assert.ok(1.5*Math.sin(Math.PI/4)>1);
+const inverseImage=(d,f)=>1/f-1/d;
+assert.deepEqual([30,5].map(d=>Math.round(1/inverseImage(d,10))),[15,-10]);
+assert.deepEqual([30,5].map(d=>-Math.round(1/inverseImage(d,10))/d),[-.5,2]);
+assert.equal(inverseImage(10,10),0);
+// Tracé indépendant : rayon 1 sort de (0, 2) pour rejoindre (10, 0) ;
+// rayon 2 traverse (0, 0) depuis le sommet de l’objet (−d, 2).
+const rays=d=>{
+ const slope1=-2/10, slope2=-2/d;
+ const x=2/(slope2-slope1);
+ return [Math.round(x),Math.round(slope2*x)];
+};
+assert.deepEqual(rays(30),[15,-1]);
+assert.deepEqual(rays(5),[-10,4]);
+
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);

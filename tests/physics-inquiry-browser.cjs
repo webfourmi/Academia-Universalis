@@ -31,7 +31,7 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
-  const firstThreeCycles=[
+  const firstFourCycles=[
    ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
    ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
    ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
@@ -50,10 +50,17 @@ const {chromium,devices}=require('playwright');
    ['chaleur-changements',/20 g et 40 g.*0 °C.*10 W.*334 kJ/,/16,7 ÷ 334 = 0,050 kg/],
    ['thermodynamique-premier',/80 J.*30 J de travail au piston.*30 J au gaz/,/120 − 35 = \+85 J/],
    ['entropie-second',/350 K et 280 K.*60 J/,/180 J.*\+0,05 J\/K/],
+   ['oscillations-pendules',/0,250 m et 1,000 m.*9,81 m\/s².*5°/,/gauche en environ 2,0 s/],
+   ['ondes',/3,0 m\/s.*5 Hz puis à 10 Hz/,/avancé de 0,50 m en 0,25 s/],
+   ['son-acoustique',/343 m\/s.*20 ms et 40 ms/,/4 \+ 3 = 7 m.*20,4 ms/],
+   ['interference-diffraction',/2,0 m.*0,50 mm.*500 nm puis 600 nm/,/10 mm.*cinquième frange claire/],
+   ['reflexion-refraction',/1,00.*1,50.*30°.*45°/,/environ 41,8°/],
+   ['lentilles-images',/focale \+10 cm.*2 cm de haut.*30 cm puis 5 cm/,/pas d’image à distance finie/],
+
 
 
   ];
-  for (const [id,data,lesson] of firstThreeCycles){
+  for (const [id,data,lesson] of firstFourCycles){
    await page.evaluate(id=>spaceLesson('physique',id),id);
    assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
@@ -180,7 +187,7 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
-  for (const [id,data,lesson] of firstThreeCycles){
+  for (const [id,data,lesson] of firstFourCycles){
    assert.match(dump.copy,data);
    assert.match(dump.copy,lesson);
    await page.evaluate(id=>spaceLesson('physique',id),id);
