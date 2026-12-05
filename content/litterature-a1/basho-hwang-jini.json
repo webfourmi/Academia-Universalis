@@ -1,0 +1,120 @@
+{
+  "id": "basho-hwang-jini",
+  "title": "Bashō et Hwang Jini : haïku et sijo",
+  "year": 1,
+  "cycle": 3,
+  "status": "redigee",
+  "sources": [
+    "basho",
+    "hwang"
+  ],
+  "objective": "Comparer le rôle d’une coupe et celui d’un retournement, sans transposer mécaniquement les mètres.",
+  "openingQuestion": "Comment un poème bref peut-il modifier notre perception du temps en quelques groupes de mots ?",
+  "sections": [
+    {
+      "title": "Situer les formes avant de compter",
+      "text": "Dans l’étude de Bashō, on dit souvent haïku par commodité ; son texte appartient historiquement à la pratique du hokku. Le rythme japonais se décrit en unités sonores qui ne correspondent pas automatiquement aux syllabes françaises. Le sijo relève d’une autre tradition : le découpage en trois lignes dans une présentation moderne ne suffit pas à définir son mètre. [1, 2]"
+    },
+    {
+      "title": "Une coupe et un événement bref",
+      "text": "Dans le poème de l’étang, une ouverture installe un lieu ancien ; la particule ya marque une coupure, puis un saut et le bruit de l’eau arrivent. On peut en entendre le contraste sans ajouter un silence absolu ou une émotion que le texte n’énonce pas. [1]"
+    },
+    {
+      "title": "L’hiver déplacé par un geste imaginaire",
+      "text": "Dans le sijo de Hwang Jini, le long temps d’une nuit d’hiver est traité comme une matière que l’on peut découper, plier puis déployer quand l’être aimé viendra. Le changement de direction compte plus qu’une simple plainte de longueur : il transforme une durée subie en réserve à employer. [2]"
+    },
+    {
+      "title": "Comparer sans réduire",
+      "text": "L’instant acoustique de Bashō et la durée manipulée de Hwang Jini ne remplissent pas la même fonction. En traduction, le nombre de lignes ou de syllabes ne décide pas si la coupe japonaise ou le retournement du sijo demeure perceptible. Tester sur une lecture à voix haute. [1, 2]"
+    }
+  ],
+  "corpus": {
+    "paraphrases": [
+      {
+        "source": "basho",
+        "text": "Bashō : un étang d’abord, puis un mouvement et un bruit."
+      },
+      {
+        "source": "hwang",
+        "text": "Hwang Jini : la nuit d’hiver devient une matière gardée puis dépliée au moment souhaité."
+      }
+    ],
+    "note": "Les descriptions ne sont pas des vers des autrices ou auteurs. [1, 2]"
+  },
+  "comparison": {
+    "caption": "La brièveté et ses pivots",
+    "columns": [
+      "Texte",
+      "Pivot formel",
+      "Effet possible"
+    ],
+    "rows": [
+      [
+        "Bashō",
+        "Coupure après l’installation du lieu",
+        "Rendre le bruit soudain"
+      ],
+      [
+        "Hwang Jini",
+        "Retour du temps gardé",
+        "Changer la valeur de l’attente"
+      ]
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Hokku",
+      "definition": "Verset d’ouverture dans la tradition liée au haikai ; le terme haïku s’est imposé plus tard."
+    },
+    {
+      "term": "Sijo",
+      "definition": "Forme versifiée coréenne liée au chant, organisée traditionnellement en trois grandes unités."
+    },
+    {
+      "term": "Mora",
+      "definition": "Unité rythmique japonaise ; elle ne se superpose pas toujours à la syllabe française."
+    }
+  ],
+  "exercise": {
+    "prompt": "Pratique deux lectures du dossier : marque le basculement de Bashō par une pause et celui de Hwang Jini par un accent. Explique à quoi chaque choix fait attention.",
+    "correction": "La coupe chez Bashō oppose ou rapproche l’installation du lieu et l’irruption du bruit. Chez Hwang Jini, un accent sur le déploiement fait entendre le changement d’usage de la nuit. On peut préférer une lecture plus liée, à condition de montrer quel contraste reste perceptible. Un compte français en cinq-sept-cinq ne suffit pas."
+  },
+  "quiz": {
+    "prompt": "Quel est l’effet à examiner dans le sijo du dossier ?",
+    "choices": [
+      "Le seul nombre de lignes en français.",
+      "Le retournement qui donne un autre usage à la durée.",
+      "L’obligation d’imiter le cri d’une grenouille."
+    ],
+    "correctIndex": 1,
+    "explanation": "Le poème convertit la longueur de la nuit en matière gardée puis retrouvée. Le découpage typographique informe, mais n’explique pas le retournement."
+  },
+  "transfer": {
+    "prompt": "Une version française n’a pas le même compte sonore que le japonais. Que conclure ?",
+    "choices": [
+      "La traduction est automatiquement fautive.",
+      "Le poème perd nécessairement tout contraste.",
+      "Il faut vérifier comment elle fait entendre la coupe et l’événement."
+    ],
+    "correctIndex": 2,
+    "explanation": "Les langues n’offrent pas les mêmes unités ni les mêmes particules. Ponctuation, retour à la ligne ou ordre des mots peuvent jouer un rôle analogue."
+  },
+  "readingLab": {
+    "prompt": "Si les deux moments de Bashō sont lus avec le même débit, quel essai faire ?",
+    "options": [
+      {
+        "choice": "Comparer avec une légère suspension avant le mouvement",
+        "feedback": "Oui, compare la netteté de l’apparition du bruit avec et sans cette suspension."
+      },
+      {
+        "choice": "Ajouter une obligation de compter des syllabes françaises",
+        "feedback": "Cela ne mesure pas, à lui seul, l’écart d’effet à l’oreille."
+      }
+    ]
+  },
+  "seminar": {
+    "prompt": "Fais deux lectures à voix haute, puis explique en 250 à 350 mots une différence entre le temps de l’instant et celui de l’attente. Distingue coupe, choix de mise en voix et mètre.",
+    "guidance": "Une courte rupture peut isoler le lieu du bruit dans le dossier Bashō. Dans le sijo, l’opération imaginaire change le rapport du sujet à une durée qui paraissait excessive. Une analyse sur les reprises plutôt que sur la pause est recevable si elle décrit un pivot dans chacun des supports."
+  },
+  "research": "Localise la particule ya et compare deux choix de ponctuation ou de disposition dans des traductions publiées. Explique le résultat sans compter les syllabes françaises à la place du texte japonais."
+}

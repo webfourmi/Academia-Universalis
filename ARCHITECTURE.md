@@ -87,20 +87,35 @@ contenu. `tests/maths-cycle1-content.cjs` compare le contenu chargé à la
 V0.64.5 ; le test de mise à jour depuis cette version couvre la réimportation
 d’une sauvegarde et la reprise jusqu’à l’épreuve du cycle I hors connexion.
 
-## Contre-épreuve littéraire (A1)
+## Cycle III de littérature (A1)
 
-`content/litterature-a1/langage-poetique.json` est la source éditoriale de
-« Comprendre le langage poétique ». À la différence du gabarit maths, il
-distingue microtexte original, citation (auteur, œuvre, édition, repère,
-vers séparés) et activité de lecture. Il conserve le tableau d’analyse,
-les références, l’exercice, le séminaire et son corrigé replié. La proximité
-des deux gabarits justifie des conventions communes (identifiant, statut,
-sources) sans imposer la même liste de champs aux deux disciplines.
+Les six sources JSON de `content/litterature-a1/` alimentent le bloc généré
+dans `litterature-cycle3.js`. L’ordre du programme reste explicite dans le
+compilateur et ne dépend pas du tri des noms de fichiers.
 
-La même commande `npm run content:generate` compile le bloc dédié dans
-`litterature-cycle3.js`. L’objet compilé est identique à la version précédente
-du cours. Les identifiants de leçon, d’annotation et d’évaluation n’ont pas
-été modifiés. Les sources externes restent facultatives pour suivre le dossier
-hors connexion. Le validateur contrôle les champs et la cohérence interne
-des références, pas la qualité de l’interprétation ni l’état des liens
-externes.
+Le premier dossier sépare microtexte original et citation littérale (auteur,
+œuvre, édition, repère et vers). Les cinq autres distinguent les paraphrases
+et les rattachent chacune à leur référence, dans l’ordre du dossier. Les
+paraphrases restent des reformulations, jamais des citations attribuées.
+Les deux formats partagent la structure de leçon, pas la structure de corpus.
+
+Après modification, utiliser `npm run content:generate` et versionner source et
+bloc généré. Le compilateur vérifie les champs et la cohérence interne des
+références, pas l’interprétation du texte ou l’état des liens externes. Le
+navigateur ne charge aucun fichier de plus. Pour la V0.64.7, un test compare
+les six leçons compilées et leurs références à la V0.64.6 ; un test de mise
+à niveau ouvre le cycle et reprend une ancienne copie hors connexion.
+
+## Ordre des prochains lots
+
+1. Étendre le format par cycle, à pédagogie et rendu constants. Choisir le
+   prochain cycle sur l’inventaire réel ; ne pas déduire le statut d’un cours
+   du nombre de mots, ni mêler cette migration à une réécriture.
+2. Ajouter un suivi de couverture séparant structure, relecture interne et
+   expertise indépendante. N’attribuer un statut qu’avec une preuve datée.
+3. Avant de normaliser les références ou de rapprocher deux leçons, vérifier
+   leurs différences et tester une ancienne sauvegarde. Ne pas supprimer de
+   clés historiques simplement parce que deux titres se ressemblent.
+
+Chaque lot se vérifie sur trois plans : contenu inchangé, anciennes données
+récupérées, parcours terminé hors ligne. Publier sur demande après CI.

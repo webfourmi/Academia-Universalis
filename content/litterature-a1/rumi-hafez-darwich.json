@@ -1,0 +1,130 @@
+{
+  "id": "rumi-hafez-darwich",
+  "title": "Rūmī, Hāfez et Mahmoud Darwich : trois adresses",
+  "year": 1,
+  "cycle": 3,
+  "status": "redigee",
+  "sources": [
+    "rumi",
+    "hafez",
+    "darwish"
+  ],
+  "objective": "Distinguer trois formes d’adresse et comparer leurs effets sans confondre langue, époque et genre.",
+  "openingQuestion": "Comment reconnaître ce que fait une adresse poétique sans plaquer la même interprétation sur trois poèmes ?",
+  "sections": [
+    {
+      "title": "Séparer d’abord les situations",
+      "text": "Rūmī et Hāfez écrivent ici en persan et à des époques différentes ; Darwich écrit en arabe, dans un autre contexte historique. Comparer un geste de parole ne signifie pas que les textes appartiennent à une même tradition ou poursuivent un même but. [1, 2, 3]"
+    },
+    {
+      "title": "Le roseau fait entendre une séparation",
+      "text": "Au début du Masnavī, l’invitation à écouter précède l’évocation de l’arrachement du roseau à son lieu d’origine. Les traductions peuvent ouvrir sur des liens différents entre plainte et récit. Identifier le locuteur et l’ordre des gestes avant de décider s’il faut entendre une parabole de l’exil ou de la séparation spirituelle. [1]"
+    },
+    {
+      "title": "Le ghazal adresse et relance",
+      "text": "Le premier ghazal de Hāfez adresse son ouverture à l’échanson. Le passage du vin et du service à la difficulté de l’amour change le ton de l’adresse. Observer une reprise sonore ou une fin de distique. Fixer un sens unique aux images du vin à partir de cette seule ouverture fermerait trop vite la lecture. [2]"
+    },
+    {
+      "title": "La reprise dans un autre présent",
+      "text": "Dans le poème de Darwich sur Jérusalem, la reprise de la marche fait traverser plusieurs époques à la voix. Des voix religieuses et des récits divergents traversent sa pensée. À la fin, une soldate l’interpelle : le dialogue fait brusquement passer de la traversée intérieure à une scène de confrontation. On décrit ces effets dans la traduction de Fady Joudah, sans les attribuer automatiquement aux mêmes mots en arabe. [3]"
+    }
+  ],
+  "corpus": {
+    "paraphrases": [
+      {
+        "source": "rumi",
+        "text": "Rūmī : le roseau séparé de son milieu fait entendre son histoire."
+      },
+      {
+        "source": "hafez",
+        "text": "Hāfez : l’invocation à l’échanson ouvre un ghazal qui introduit les difficultés de l’amour."
+      },
+      {
+        "source": "darwish",
+        "text": "Darwich : la marche revient tandis que le sujet traverse des époques ; une interpellation finale change la situation de parole."
+      }
+    ],
+    "note": "Paraphrases françaises. [1, 2, 3]"
+  },
+  "comparison": {
+    "caption": "Trois usages de la parole",
+    "columns": [
+      "Séquence",
+      "Geste",
+      "Point de vigilance"
+    ],
+    "rows": [
+      [
+        "Rūmī",
+        "Inviter à écouter",
+        "Ne pas réduire l’image à une seule clé"
+      ],
+      [
+        "Hāfez",
+        "S’adresser à l’échanson",
+        "Ne pas uniformiser les distiques"
+      ],
+      [
+        "Darwich",
+        "Reprendre la marche puis basculer au dialogue",
+        "Ne pas effacer l’histoire ni la forme"
+      ]
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Ghazal",
+      "definition": "Genre lyrique composé de distiques, aux conventions variables selon la langue et l’époque."
+    },
+    {
+      "term": "Distique",
+      "definition": "Unité de deux vers dans une présentation en traduction ; pour le beyt persan, deux hémistiches composent l’unité."
+    },
+    {
+      "term": "Reprise",
+      "definition": "Retour reconnaissable d’un mot, d’un geste ou d’un segment dans l’organisation du poème."
+    }
+  ],
+  "exercise": {
+    "prompt": "Relève un geste de parole par document : inviter à écouter, apostropher ou répéter. Pour deux d’entre eux, montre comment ce geste change le rapport au destinataire.",
+    "correction": "Dans l’ouverture du Masnavī, écouter place le destinataire face à la plainte du roseau. Chez Hāfez, l’échanson est directement appelé, puis l’amour donne une autre portée au service. Chez Darwich, la marche organise différents temps, puis l’interpellation réoriente le poème. On compare un fonctionnement, pas trois intentions biographiques."
+  },
+  "quiz": {
+    "prompt": "Quelle comparaison évite de confondre les textes ?",
+    "choices": [
+      "Traiter les trois auteurs comme contemporains.",
+      "Attribuer les trois poèmes à la même langue.",
+      "Comparer les gestes d’adresse en précisant leur situation et leur effet."
+    ],
+    "correctIndex": 2,
+    "explanation": "L’adresse donne un axe commun sans effacer les langues, les formes ou les époques. Il reste à établir l’effet dans chaque passage."
+  },
+  "transfer": {
+    "prompt": "Le vin apparaît dans un ghazal. Quelle démarche faut-il privilégier ?",
+    "choices": [
+      "Lire les distiques voisins avant de choisir une approche symbolique, matérielle ou plurielle.",
+      "Décréter un sens spirituel obligatoire.",
+      "Ignorer l’organisation des distiques."
+    ],
+    "correctIndex": 0,
+    "explanation": "Une image ne s’interprète pas hors de ses mises en relation. La lecture spirituelle est possible, mais doit être argumentée."
+  },
+  "readingLab": {
+    "prompt": "Si on retire une répétition structurante dans le dossier sur Darwich, que peut-on examiner ?",
+    "options": [
+      {
+        "choice": "Les liens perdus entre des scènes dispersées",
+        "feedback": "Oui, la reprise peut produire de la continuité sans effacer les différences entre les images."
+      },
+      {
+        "choice": "La preuve que le texte était écrit en persan",
+        "feedback": "Non, retirer un procédé ne renseigne pas sur la langue du texte."
+      }
+    ]
+  },
+  "seminar": {
+    "prompt": "Compare deux gestes d’adresse de ton choix sur 250 à 350 mots. Justifie-les avec le dossier et explique l’utilité d’identifier la langue et l’édition.",
+    "guidance": "L’entrée par l’écoute et la reprise de la marche permettent de comparer deux manières de guider le destinataire dans une expérience. L’apostrophe peut constituer un autre axe, à condition de nommer le destinataire ou le déplacement d’adresse. Inclure une limite liée à la traduction ou au contexte sans ramener l’analyse à la biographie."
+  },
+  "research": "Choisis deux traductions autorisées du même début du Masnavī. Localise un déplacement entre plainte et récit et indique quelle observation reste commune."
+}
