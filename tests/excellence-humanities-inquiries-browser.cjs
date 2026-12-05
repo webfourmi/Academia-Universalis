@@ -175,7 +175,18 @@ const {chromium,devices}=require('playwright');
   const formerTheatre=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryTheatre.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerTheatre)).digest('hex'),
     '3e01286ba1c87549f9c6e0867e315387e193155b98f6259821eb45ef62167cb8');
-  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry,...literaryTheatre];
+  const literaryNovels=[
+   ['cervantes-quichotte',/devant témoins pour contester ce portrait.*ignore que le livre existe.*une autre personne a écrit le livre/,/Carrasco rend compte d’un livre.*le livre représente les aventures/],
+   ['austen-sand',/les hôtes éloignent les chaises.*L’invité ne dit rien de ses préférences/,/le détenteur de l’intérêt.*une réaction corporelle discrète d’Indiana/],
+   ['cao-xueqin-pavillon',/cousine B.*aucun lien familial entre C et A.*Non attesté.*inexistant/,/le lien annoncé entre la nièce et la maison.*invitation, hésitation, indication/],
+   ['mahfouz-el-saadawi',/quatre répliques.*une seule phrase.*la porte ne s’ouvre pas/,/Le refus modifie qui a accès à la parole.*pas de compter ses répliques/],
+   ['dostoievski-woolf',/tout le monde le dévisage.*ses clés.*ne décrit pas les autres regards/,/le locuteur qui se reprend.*d’une perception présente à un souvenir/],
+   ['grace-wendt',/le même terme est rendu par « cousine ».*la seconde à la porte.*le lien exact dans l’original/,/la maîtrise de l’arbre.*aux souvenirs et aux jugements de Teuila/]
+  ];
+  const formerNovels=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literaryNovels.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(formerNovels)).digest('hex'),
+    '4c3f9e3d74f2f655ae0605b7ffb6a410cc109834a6fc08940bb1da65c8ba992d');
+  const testedLiterature=[...literatureFoundations,...literaryNarratives,...literaryPoetry,...literaryTheatre,...literaryNovels];
   const formerLiteraryFoundations=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('litterature',id).slice(0,8)),literatureFoundations.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(formerLiteraryFoundations)).digest('hex'),
     'a5f759f7913bcc92df5615ce1e7b72908dfb856d85499415c63b48024468a47e');
@@ -217,6 +228,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et vingt-sept dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, trente-sept dossiers de philosophie et trente-trois dossiers littéraires complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
