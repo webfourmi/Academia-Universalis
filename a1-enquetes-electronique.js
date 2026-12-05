@@ -8,7 +8,8 @@ registerA1Inquiry({electronique:{
     'Une source idéale de 3 V voit deux branches de 1 kΩ et 2 kΩ. Quel effet l’ouverture de la branche 2 kΩ a-t-elle sur l’autre branche et sur le total ?',
     'La tension reste de 3 V aux bornes de la branche de 1 kΩ, que l’autre branche soit ouverte ou fermée. Cette branche reste donc à 3 mA. La branche 2 kΩ n’ajoute plus ses 1,5 mA : le total passe de 4,5 à 3 mA. Le maintien de 3 V repose sur l’hypothèse de source idéale.',
     'À J+7 : quel contrôle indépendant aide à déceler un résultat de courant incompatible avec une charge passive ?',
-    'Comparer la puissance fournie aux dissipations calculées par branche. Un bilan non nul, en modèle idéal stationnaire, demande de vérifier topologie, signes et unités.'
+    'Comparer la puissance fournie aux dissipations calculées par branche. Un bilan non nul, en modèle idéal stationnaire, demande de vérifier topologie, signes et unités.',
+   "Deux circuits de papier partagent une source idéale de 3 V et deux résistances linéaires de 1 kΩ chacune. A : une seule boucle passant par les deux résistances à la suite. B : chaque résistance est directement reliée aux deux bornes de la source. Les fils sont idéaux. Comparez les courants de branche et le courant total ; vérifiez la puissance dissipée."
   ],
   'commande-et-protection':[
     'Une commande annoncée comme désactivée suffit-elle à prouver qu’une charge ne reçoit plus de puissance ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({electronique:{
     'Deux rapports donnent 0 V à la fin de l’essai sur une maquette, mais seul l’un contient le relevé entre le changement de commande et la fin. Peuvent-ils attester la même chose ?',
     'Ils attestent la même valeur finale ; le second seul permet de discuter un transitoire dans les limites de ses mesures. Ni l’un ni l’autre ne valide un montage réel ou un dispositif de protection.',
     'À J+7 : quelles trois choses distinguer avant de conclure à l’état d’une charge ?',
-    'La consigne demandée, l’état observé aux bornes de la charge et la période effectivement observée par l’instrument.'
+    'La consigne demandée, l’état observé aux bornes de la charge et la période effectivement observée par l’instrument.',
+   "Deux observations ponctuelles d’une maquette virtuelle à charge purement résistive de résistance positive et finie. Le bit de commande affiché vaut 0 dans A et B ; la tension aux bornes de la charge vaut 0 V en A et 2 V en B. Aucun état de l’interrupteur n’est observé et le journal ne résout pas les transitions. Peut-on déduire une absence de puissance à partir du bit ?"
   ],
   'composants-rc':[
     'Deux courbes ont la même tension finale. Cela prouve-t-il qu’elles répondent aussi vite ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({electronique:{
     'Un condensateur modèle part de 1 V et tend vers 3 V avec τ = 50 ms. Quelle tension permet de repérer une constante de temps depuis le départ ?',
     'La variation totale vaut 2 V. À τ, le condensateur a parcouru 1−e⁻¹ ≈ 63,2 % de ces 2 V, donc 1 + 1,264 ≈ 2,26 V. Prendre 63,2 % de 3 V oublierait la charge initiale.',
     'À J+7 : quel seuil sur une courbe permet d’estimer τ sans connaître séparément R et C ?',
-    'Pour un premier ordre idéal, le moment où la variation observée atteint 63,2 % de la variation entre la valeur initiale et le plateau ; il faut estimer ces deux valeurs.'
+    'Pour un premier ordre idéal, le moment où la variation observée atteint 63,2 % de la variation entre la valeur initiale et le plateau ; il faut estimer ces deux valeurs.',
+   "Deux modèles RC idéaux de charge à partir de 0 V, soumis au même échelon de 3 V à t = 0. Constantes de temps : A = 40 ms, B = 80 ms. Pour les deux, Uc(t) = 3 V × (1 − exp(−t/τ)). Comparez Uc à 40 ms, puis le premier instant où Uc vaut 75 % de sa valeur finale."
   ],
   'instrumentation-basse-tension':[
     'Si deux voltmètres simulés affichent des valeurs différentes sur le même diviseur, la résolution suffit-elle à l’expliquer ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({electronique:{
     'Sur ce même modèle, passer de deux à quatre décimales sans changer la résistance d’entrée de A permet-il d’approcher 1,50 V ? Quel changement de modèle tester ?',
     'Non ; on décrira plus finement une tension déjà modifiée par la charge. Augmenter la résistance d’entrée vers l’idéal réduit sa perturbation : parallèle avec 100 kΩ tend alors vers 100 kΩ, et la tension vers 1,50 V.',
     'À J+7 : distinguez résolution et effet de charge dans une phrase pour chacun.',
-    'La résolution décrit le plus petit incrément affiché ; la charge décrit comment l’instrument lui-même modifie le réseau au point observé.'
+    'La résolution décrit le plus petit incrément affiché ; la charge décrit comment l’instrument lui-même modifie le réseau au point observé.',
+   "Source idéale de 3 V, diviseur composé de 100 kΩ en haut et 100 kΩ en bas. Le voltmètre se branche entre le nœud central et la borne basse, en parallèle sur la résistance basse. Les deux affichages arrondissent au centième de volt ; résistances d’entrée : appareil A, 100 kΩ ; B, 1 MΩ. Calculez la résistance basse chargée et la tension lue pour chaque appareil."
   ],
   'source-charge-reseau':[
     'Deux modèles donnent 4 V à vide. Peut-on les départager sans regarder leur schéma ?',
@@ -48,7 +52,8 @@ registerA1Inquiry({electronique:{
     'Une autre source fictive donne 4,0 V à vide et 3,8 V à 2 mA. Que prévoir à 3 mA avec le modèle linéaire et que ferait une lecture confirmée de 3,3 V ?',
     'La pente locale vaut (4,0−3,8)/0,002 = 100 Ω ; elle prédit 3,7 V à 3 mA. Une lecture confirmée de 3,3 V justifie de réexaminer l’hypothèse de pente constante et de contrôler les conditions de mesure, sans attribuer automatiquement l’écart à une cause précise.',
     'À J+7 : pourquoi un point à vide ne détermine-t-il pas la résistance interne d’un modèle linéaire ?',
-    'À courant nul, la chute rI est nulle quelle que soit r. Il faut au moins un point sous charge au courant connu, puis d’autres pour éprouver la constance de la pente.'
+    'À courant nul, la chute rI est nulle quelle que soit r. Il faut au moins un point sous charge au courant connu, puis d’autres pour éprouver la constance de la pente.',
+   "Deux sources fictives ont une tension de 4 V à vide. A est idéale ; B comporte une résistance interne de 100 Ω en série avec une f.é.m. idéale de 4 V. Branchez tour à tour une résistance de charge idéale de 900 Ω puis de 300 Ω entre les bornes, sans effet d’instrument. Où la tension aux bornes distingue-t-elle les modèles ?"
   ]
 }});
 
@@ -142,4 +147,39 @@ registerA1WorkedExamples({
       "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
     ]
   }
+});
+
+// Approfondissement : les exemples complètent les passages sans déplacer leurs annotations.
+const electroniqueA1WorkedCases={
+ "circuits": [
+  "Série et parallèle",
+  "Exemple guidé. Avec 6 V et deux résistances idéales de 1 kΩ et 2 kΩ, la série présente 3 kΩ : le même courant de 2 mA traverse les deux résistances, et les tensions de 2 V et 4 V s’additionnent. En parallèle, chacune a 6 V : les courants de 6 mA et 3 mA s’additionnent en 9 mA au nœud. La source fournit alors 6 V × 9 mA = 54 mW ; les branches dissipent 36 et 18 mW. La différence vient de la connexion des composants ; cela ne prédit pas le comportement d’une source réelle si sa tension chute."
+ ],
+ "commande-et-protection": [
+  "Commande et puissance",
+  "Exemple guidé. Sur le schéma idéal d’un voyant pédagogique remplacé par une résistance de 100 Ω, l’afficheur annonce « arrêt » et un relevé ponctuel donne 1 V aux bornes de la résistance. Au même instant, le modèle donne I = 1 V / 100 Ω = 10 mA et P = 1 V × 10 mA = 10 mW, même si la demande affichée est nulle. Avec 0 V sur la même résistance, P = 0 à l’instant du relevé. Ni la cause de l’écart ni l’énergie totale ne se déduisent de ces instantanés ; il manque l’évolution dans le temps."
+ ],
+ "composants-rc": [
+  "Exercice corrigé : délai de seuil",
+  "Exemple guidé. Une charge RC idéale a une constante de temps de 30 ms, une valeur finale de 5 V et une tension initiale nulle. Pour atteindre 4 V, il faut que 20 % de l’écart initial reste : exp(−t/τ) = 1/5, d’où t = τ ln(5) ≈ 48,3 ms. Si le condensateur part au contraire de 2 V, l’écart initial vaut 3 V et l’écart résiduel au seuil 1 V : le délai devient τ ln(3) ≈ 33,0 ms. La proportion restante concerne l’écart à la valeur finale, pas toujours la tension finale elle-même."
+ ],
+ "instrumentation-basse-tension": [
+  "Charge introduite par le voltmètre",
+  "Exemple guidé. Source idéale 5 V et deux résistances de 10 kΩ : à vide, le milieu est à 2,50 V. Un appareil de 10 kΩ en parallèle avec la branche basse ramène celle-ci à 5 kΩ : le milieu passe à 5 × 5/(10+5) ≈ 1,67 V. Avec une résistance d’entrée de 90 kΩ, la branche vaut 9 kΩ et le modèle donne 45/19 ≈ 2,37 V. Une résolution commune de 0,01 V ne peut expliquer l’écart de 0,70 V : celui-ci vient de la charge dans ce modèle, qui ne traite pas l’étalonnage."
+ ],
+ "source-charge-reseau": [
+  "Interpréter et limiter",
+  "Exemple guidé. Deux modèles donnent 5 V à vide ; l’un est idéal, l’autre possède 50 Ω en série. Sur 200 Ω, le deuxième modèle prédit 5 V × 200/(50+200) = 4,0 V et le premier 5 V. Si 4,0 V est une donnée simulée, elle est compatible avec 50 Ω dans le modèle choisi, mais pas une preuve d’une résistance constante. Avec 450 Ω, le même modèle prédit 4,5 V : un second point permet de rechercher un écart au modèle à résistance fixe."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==="electronique")?.lessons||[];
+ for(const lesson of lessons){
+  const example=electroniqueA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre de cours indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
 });

@@ -29,6 +29,7 @@ jobs:
       - run: node tests/excellence-economie-logique.cjs
       - run: node tests/excellence-chinois-methodologie.cjs
       - run: node tests/engineering.cjs
+      - run: node tests/excellence-ingenieur-a1.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
       - run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic docs/au01/test_controller.cpp -o /tmp/au01-test && /tmp/au01-test
@@ -64,6 +65,7 @@ jobs:
           node tests/excellence-methodologie-revision-browser.cjs
           node tests/excellence-informatique-ingenierie-browser.cjs
           node tests/excellence-informatique-revision-browser.cjs
+          node tests/excellence-ingenieur-a1-browser.cjs
           node tests/excellence-transfer-browser.cjs
           node tests/excellence-maths-browser.cjs
           node tests/excellence-chinois-methodologie-browser.cjs

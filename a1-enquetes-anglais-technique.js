@@ -8,7 +8,8 @@ registerA1Inquiry({'anglais-technique':{
   'Sur une fiche fictive différente, le modèle R3 Rev C donne « accuracy ±0.5 °C over 20–30 °C » et une ligne « resolution 0.1 °C ». Le rapport prétend une exactitude de ±0.1 °C à 35 °C. Reformule en anglais ce qui est indiqué et ce qu’il faut encore vérifier.',
   'Par exemple : « The stated accuracy is ±0.5 °C over 20–30 °C (R3, Rev C). The 0.1 °C entry is the displayed resolution, not the accuracy. Accuracy at 35 °C is not specified in the supplied excerpt. » Le cas distingue résolution, exactitude annoncée, domaine et absence d’information ; on cherche la ligne pertinente au lieu de choisir la valeur la plus petite.',
   'J+7, sans fiche : traduis « recommended operating conditions » et « absolute maximum ratings », puis explique en une phrase en anglais pourquoi ils ne se remplacent pas.',
-  '« Conditions de fonctionnement recommandées » et « limites absolues ». Exemple : « Absolute limits are not recommended operating conditions. »'
+  '« Conditions de fonctionnement recommandées » et « limites absolues ». Exemple : « Absolute limits are not recommended operating conditions. »',
+  "Fiche fictive du modèle LM‑P, révision B. L’alimentation envisagée vaut 3,4 V. Tableau A : « Recommended supply voltage: 2.7–3.3 V » (tension d’alimentation recommandée). Tableau B : « Absolute maximum supply voltage: 3.6 V » (limite absolue). Tableau C : « Typical reading error at 25 °C: 0.2 °C » (erreur typique de l’indication à 25 °C). Seules ces trois lignes sont disponibles ; il s’agit de lire une fiche, pas de réaliser un montage."
  ],
  'rapport-laboratoire':[
   'Un rapport écrit « the marker was short because the room was warm ». Le seul tableau contient longueur cible, longueur mesurée et température. Le lien formulé en anglais est-il une observation ou une cause démontrée ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({'anglais-technique':{
   'Pour un rapport différent sur un essai d’affichage, la cible était 1.50 s, le résultat 1.67 s, et le test a eu lieu hors connexion. Un brouillon dit « the Wi-Fi caused a severe delay ». Propose trois phrases anglaises qui séparent l’écart, la limite et la prochaine vérification.',
   'Par exemple : « The offline test returned a response time of 1.67 s, which was 0.17 s above the 1.50 s target. No network effect can be established from this offline test alone. We will compare online and offline results under otherwise matched conditions. » Aucune tolérance ni mesure de gravité n’étant donnée, ne pas qualifier l’écart de severe ni annoncer failure par défaut.',
   'J+7, sans exemple : quelle différence entre « was measured at » et « may be due to », et où places-tu un essai non encore réalisé ?',
-  'La première formule présente une mesure, la seconde une cause possible. Écrire un contrôle futur sous « Next test », avec « we will… », et ne pas lui attribuer un résultat avant exécution.'
+  'La première formule présente une mesure, la seconde une cause possible. Écrire un contrôle futur sous « Next test », avec « we will… », et ne pas lui attribuer un résultat avant exécution.',
+  "Données fictives : longueur cible 50,0 mm ; lecture unique 49,4 mm ; température de l’air 26 °C. Le critère de cet exercice est un écart absolu de 0,5 mm au plus entre la lecture et la cible. Aucune mesure à une autre température ni incertitude n’est fournie. Pour rédiger, Expected désigne la cible, Observed le constat, Next test le contrôle à effectuer."
  ],
  'revue-bilingue':[
   'Une relectrice anglophone demande « Did all trials pass? ». Dans ton tableau, tu vois deux lectures correctes et une ligne « no reading ». Quelle réponse bilingue donne les mêmes limites sans transformer une absence en réussite ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({'anglais-technique':{
   'Une autre relecture cite tes résultats d’un test de contraste sur écran : quatre lectures en salle sombre, zéro vérification en plein jour. Rédige une réponse courte en anglais puis résume-la en français à une équipe qui s’apprête à afficher « works in all lighting conditions ».',
   'Par exemple : « We observed four usable readings in a dark room. Daylight conditions were not tested. We will run a separate test before making a wider claim. » En français, mentionner quatre lectures utilisables en salle sombre, l’absence d’essai en lumière du jour et le contrôle futur, sans supposer une panne prévue. Un partenaire peut juger la clarté d’une version orale ; l’échange écrit ne valide pas à lui seul l’intelligibilité.',
   'J+7, sans notes : quelle formulation anglaise permet d’accueillir la remarque tout en conservant la portée du résultat, et quelle information ne dois-tu jamais omettre en traduction ?',
-  'Par exemple « Thank you for the comment. We have limited the claim to the conditions tested. » Conserver effectifs, résultats non disponibles et conditions, ainsi que l’incertitude éventuelle.'
+  'Par exemple « Thank you for the comment. We have limited the claim to the conditions tested. » Conserver effectifs, résultats non disponibles et conditions, ainsi que l’incertitude éventuelle.',
+  "Dossier fictif, version X2 d’un lecteur de repères papier. Trois essais ont été tentés sous le même éclairage. La règle compare chaque lecture obtenue à la plage de l’essai : essais 1 et 2, lecture dans la plage ; essai 3, « no reading » (aucune lecture obtenue). Le dossier ne donne aucune valeur pour l’essai 3 et ne définit pas de réussite globale sur le lot."
  ]
 }});
 
@@ -80,4 +83,31 @@ registerA1WorkedExamples({
       "https://www.nist.gov/publications/traceability-considerations-characterization-and-use-measuring-systems"
     ]
   }
+});
+
+// Approfondissement : les exemples complètent les passages sans déplacer leurs annotations.
+const anglaisTechniqueA1WorkedCases={
+ "datasheet": [
+  "Lire les colonnes",
+  "Exemple guidé. Fiche fictive d’un transmetteur, modèle F8, révision C : courant absorbé de 12 mA typique et de 19 mA maximum à 25 °C, alimentation de 3,0 V et mode actif stabilisé. Un budget de 15 mA est-il suffisant dans ces conditions ? « The typical supply current is 12 mA, but the specified maximum is 19 mA under the stated conditions. A 15 mA budget is therefore not guaranteed to be sufficient. » En français : un budget de 15 mA dépasse la valeur typique, mais reste 4 mA sous la borne annoncée. On ne dit pas que tous les exemplaires absorbent 19 mA. Cet extrait ne renseigne ni le courant au démarrage ni le courant à une autre température."
+ ],
+ "rapport-laboratoire": [
+  "Rédiger une anomalie",
+  "Exemple guidé. À 22 °C, un essai fictif d’une minuterie donne 5,18 s pour une cible de 5,00 s. La règle compare l’unique lecture à la cible et accepte un écart absolu d’au plus 0,20 s. « At 22 °C, the measured interval was 5.18 s, 0.18 s above the 5.00 s target. This reading met the stated ±0.20 s criterion. We will repeat the test at 30 °C using the same procedure. » En français : la lecture dépasse la cible de 0,18 s, mais l’écart reste admissible pour cet essai. Above the target ne veut pas dire outside the acceptance limits. Le second essai est prévu, pas réalisé ; on ne connaît ni la répétabilité ni l’effet de la température. La règle fictive ne tient pas compte d’une incertitude de mesure."
+ ],
+ "revue-bilingue": [
+  "Faire une courte restitution",
+  "Exemple guidé. Une relectrice demande « Were all readings in range? » Critère fictif : chaque lecture entre 7,9 et 8,1 mm inclus ; quatre essais au même niveau d’éclairage donnent 8,00 mm, 8,15 mm, 7,95 mm et aucune lecture. Réponse : « Four trials were attempted. Of the three trials that produced a reading, two were within the stated range and one was above it. The fourth trial produced no reading. » En français : quatre essais ont été tentés ; parmi les trois qui ont donné une lecture, deux sont dans la plage et une est au-dessus. Le quatrième n’a donné aucune lecture. On peut écrire « two of three readings », mais pas « the fourth reading was out of range » : 8,15 mm est une valeur hors plage, tandis que le quatrième essai n’a fourni aucune valeur. Rien n’établit ici un taux de réussite en général."
+ ]
+};
+registerA1CharterInstaller(()=>{
+ const lessons=campusCatalog().find(course=>course.key==="anglais-technique")?.lessons||[];
+ for(const lesson of lessons){
+  const example=anglaisTechniqueA1WorkedCases[lesson.id];if(!example)continue;
+  const [title,analysis]=example;
+  const matches=lesson.sections.filter(([anchor])=>anchor===title);
+  if(matches.length!==1)throw Error('Ancre de cours indisponible : '+lesson.id+' / '+title);
+  matches[0][1]+=' '+analysis;
+  lesson.revision=(lesson.revision||1)+1;
+ }
 });
