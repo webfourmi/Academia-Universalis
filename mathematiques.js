@@ -266,7 +266,7 @@ function showMathNotebook(content) {
     const notes={...S.notes};
     for (const [id,value] of new FormData(form)) notes[`math-carnet-${id}`]=value;
     try {
-      localStorage.au=JSON.stringify({...S,notes});
+      persistCampusState({...S,notes});
       S.notes=notes;
       form.querySelector('[role="status"]').textContent='Carnet enregistré sur cet appareil.';
     } catch {

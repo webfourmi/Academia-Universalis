@@ -4,7 +4,7 @@ let readingTimer;
 function readingPosition() {
   try {
     const record = JSON.parse(localStorage.getItem('auReading'));
-    if (record && Number.isFinite(record.offset) && record.offset>=0) return record;
+    if (record && typeof record.courseKey==='string' && typeof record.lessonId==='string' && Number.isFinite(record.offset) && record.offset>=0) return record;
   } catch {
     // Un repère illisible ne doit pas bloquer l’accueil.
   }

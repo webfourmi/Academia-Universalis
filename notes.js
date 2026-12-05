@@ -298,7 +298,7 @@ async function restore(input) {
     const previous = JSON.stringify(S);
     localStorage.setItem('au-before-restore', previous);
     if(data.studySession)data.studySession.started=null;
-    localStorage.au=JSON.stringify(data);
+    persistCampusState(data);
     S = data;
     render();
     v.querySelector('#notes-import-status')?.append('Sauvegarde restaurée.');
@@ -349,7 +349,7 @@ async function importNotes(input, parsedData) {
     for(const [key,mark] of Object.entries(incoming?.marks||{})){if(Object.hasOwn(marks,key)){if(JSON.stringify(marks[key])!==JSON.stringify(mark))conflicts++;}else{marks[key]=mark;added++;}}
     if (added) {
       const next = {...S, notes:Object.fromEntries(merged),noteDates,readingTools:{...existing,marks}};
-      localStorage.au = JSON.stringify(next);
+      persistCampusState(next);
       S = next;
     }
     if (tab !== 6 && tab !== 15) return;
@@ -516,7 +516,7 @@ function showNotebook() {
       }
       try {
         const next = {...S,notes:{...S.notes,[key]:input.value},noteDates:updatedNoteDates(key)};
-        localStorage.au = JSON.stringify(next);
+        persistCampusState(next);
         S = next;
         renderScientificText(preview,input.value);
         closeEditor();
@@ -565,11 +565,13 @@ function backupControls() {
 }
 
 function showBackup() {
+  let lastExport;try{lastExport=localStorage.getItem('au-export-date');}catch{}
   v.innerHTML=`<h2>Mes données</h2>
-    <p id="last-export" role="status">${localStorage.getItem('au-export-date')?'Dernier export lancé le '+e(localStorage.getItem('au-export-date'))+'.':'Aucun export enregistré sur cet appareil.'}</p>
+    <p id="last-export" role="status">${lastExport?'Dernier export lancé le '+e(lastExport)+'.':'Aucun export enregistré sur cet appareil.'}</p>
     <p>Pour changer d’appareil, exporte le fichier complet puis importe-le sur l’autre appareil.</p>
     <p>La sauvegarde complète contient tes notes, ta progression et tes évaluations. Tu peux aussi exporter uniquement tes notes.</p>
     ${backupControls()}`;
+  try{appendCampusRecoveryCopies(v,localStorage);}catch{}
   refreshBackupFolder();
   refreshRestoreFolder();
 }
@@ -615,6 +617,8 @@ function appendPassageNotebook(){
       if(card.querySelector('.annotation-editor'))return;
       const editor=document.createElement('div');editor.className='annotation-editor';editor.contentEditable='true';editor.setAttribute('role','textbox');editor.setAttribute('aria-label','Annotation');
       editor.append(...[...note.childNodes].map(n=>n.cloneNode(true)));
+      editor.setAttribute('aria-multiline','true');
+      bindAnnotationTextIngress(editor);
       const toolbar=document.createElement('div');
       for(const [label,cmd] of [['Gras','bold'],['Italique','italic']]){
         const b=document.createElement('button');b.type='button';b.textContent=label;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{editor.focus();document.execCommand(cmd);};toolbar.append(b);
@@ -623,7 +627,7 @@ function appendPassageNotebook(){
       const cancel=document.createElement('button');cancel.textContent='Annuler';cancel.type='button';
       const form=document.createElement('div');form.append(toolbar,editor,commit,cancel);card.append(form);edit.hidden=true;editor.focus();
       cancel.onclick=()=>{form.remove();edit.hidden=false;};
-      commit.onclick=()=>{const clean=cleanAnnotation(editor.innerHTML);const plain=clean.textContent;if(plain.length>10000||clean.innerHTML.length>40000)return;
+      commit.onclick=()=>{const clean=cleanAnnotation(editor.innerHTML);const plain=editor.innerText;if(plain.length>10000||clean.innerHTML.length>40000)return;
         const current=S.readingTools.marks[key];const next={...current,note:plain,rich:clean.innerHTML,createdAt:current.createdAt||null,updatedAt:new Date().toISOString()};
         if(auditSave({readingTools:{...S.readingTools,marks:{...S.readingTools.marks,[key]:next}}}))showNotebook();
       };

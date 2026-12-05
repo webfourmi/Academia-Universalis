@@ -1,4 +1,4 @@
-const C = 'academia-v0641';
+const C = 'academia-v0642';
 // All scripts, stylesheets, the entry page and the manifest/icons must be
 // available together: otherwise the active worker would serve a broken campus.
 // Supplementary documents, models and custom font files are best-effort.
@@ -15,7 +15,7 @@ const ASSETS=[
   './a1-programmes.js', './a1-psychologie-complement.js', './active-notebook.js',
   './adaptive-interface.js', './adaptive-learning.js', './adaptive-planning.js',
   './annee1-complements.js', './annee1-suite.js', './antiquite-data.js',
-  './audit-tools.js', './campus-events.js', './campus-history.js',
+  './audit-tools.js', './campus-storage.js', './campus-events.js', './campus-history.js',
   './campus-search.js', './campus.js', './civilisations-data.js',
   './civilisations.css', './civilisations.js', './curriculum-data.js',
   './curriculum.js', './cycles-data.js', './cycles-suite.js',

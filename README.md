@@ -14,6 +14,7 @@ Université personnelle indépendante et cosmopolite, sans diplôme officiel. Le
 
 | Jalon | Ce qui a changé | Documentation |
 | --- | --- | --- |
+| **V0.64.2 · Intégrité des données locales** | Validation au démarrage, conservation des données d’origine si un champ est illisible, et collage en texte dans les annotations. | Les copies de récupération sont dans **Mes données**. |
 | **V0.64.1 · Hors connexion et sécurité** | Séparation du cache critique et des documents facultatifs ; politique de sécurité du contenu et sécurisation du chargement des scripts. | [Politique et maintenance](#hors-connexion-et-politique-de-sécurité) |
 | **V0.64.0 · Excellence pédagogique** | Reprise de 342 leçons de première année, dont 42 du parcours ingénieur : les enquêtes présentent le dossier de départ avant la réponse ; des exercices de transfert proposent des situations inédites. | [Fusion dans main](https://github.com/webfourmi/Academia-Universalis/pull/91) · [Bilan par matière, tests et limites](docs/excellence-a1/57-reception-finale-v0640.md) |
 | **V0.63 · Consolidation de la première année** | Renforcement des explications en physique, audit des données et solutions des problèmes scientifiques, enrichissement du glossaire et ajout d’exemples tirés d’œuvres en littérature et en philosophie. | [Audits des problèmes](docs/audit-problemes/) · [Journal des nouveautés dans le campus](https://webfourmi.github.io/Academia-Universalis/) |

@@ -446,7 +446,7 @@ function studentDesk() {
   v.append(memoryPanel(),bookmarkPanel(),glossaryPanel());
   v.querySelectorAll('[data-desk-review]').forEach(button=>button.onclick=()=>{const item=due[Number(button.dataset.deskReview)];showQuickReview(item.course,item.index);});
   v.querySelector('#desk-hours').onchange=event=>{S.hours=Number(event.target.value);save();studentDesk();};
-  v.querySelector('#desk-time').onsubmit=event=>{event.preventDefault();const n=Number(v.querySelector('#desk-minutes').value);if(!Number.isInteger(n)||n<0||n>1440)return;const next={...S,studyMinutes:{...log,[today]:n}};try{localStorage.au=JSON.stringify(next);S=next;studentDesk();v.querySelector('#desk-time [role="status"]').textContent='Temps enregistré.';}catch{v.querySelector('#desk-time [role="status"]').textContent='Enregistrement impossible.';}};
+  v.querySelector('#desk-time').onsubmit=event=>{event.preventDefault();const n=Number(v.querySelector('#desk-minutes').value);if(!Number.isInteger(n)||n<0||n>1440)return;const next={...S,studyMinutes:{...log,[today]:n}};try{persistCampusState(next);S=next;studentDesk();v.querySelector('#desk-time [role="status"]').textContent='Temps enregistré.';}catch{v.querySelector('#desk-time [role="status"]').textContent='Enregistrement impossible.';}};
 }
 
 function validMemoryCards(cards){
@@ -523,7 +523,7 @@ function practicePanel(kind){
  const projects=validPracticeProjects(S.practiceProjects)?S.practiceProjects||[]:[];
  panel.innerHTML='<h3>Mes dossiers de travail</h3><p>Rédige tes étapes, conserve tes preuves et indique tes limites. Les dossiers restent sur cet appareil.</p><form><label>Titre du dossier <input name="title" maxlength="200" required></label><button>Créer un dossier</button></form><div data-projects></div>';
  const form=panel.querySelector('form'),list=panel.querySelector('[data-projects]');
- function persist(next){try{localStorage.au=JSON.stringify({...S,practiceProjects:next});S.practiceProjects=next;return true;}catch{alert('Enregistrement impossible. Exporte une sauvegarde et vérifie l’espace disponible.');return false;}}
+ function persist(next){try{persistCampusState({...S,practiceProjects:next});S.practiceProjects=next;return true;}catch{alert('Enregistrement impossible. Exporte une sauvegarde et vérifie l’espace disponible.');return false;}}
  function redraw(){panel.replaceWith(practicePanel(kind));}
  form.onsubmit=event=>{event.preventDefault();const title=form.elements.title.value.trim();if(!title||projects.length>=500)return;const id=globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);if(persist([...projects,{id,kind,title,steps:['','','',''],status:'draft'}]))redraw();};
  projects.filter(p=>kind==='Projets universitaires'||p.kind===kind).forEach(p=>{
@@ -554,7 +554,7 @@ const literaryBooks=[
 function validLiteraryState(x){return x===undefined||!!(x&&typeof x==="object"&&!Array.isArray(x)&&["light","sepia","dark"].includes(x.theme)&&[100,115,130,150].includes(x.size)&&x.entries&&typeof x.entries==="object"&&!Array.isArray(x.entries)&&Object.keys(x.entries).length<=500&&Object.entries(x.entries).every(([k,e])=>k.length<=100&&e&&["todo","reading","read"].includes(e.status)&&["impressions","quotes","analysis","characters"].every(p=>typeof e[p]==="string"&&e[p].length<=20000)&&Number.isFinite(e.position)&&e.position>=0&&e.position<=1));}
 function literaryState(){return validLiteraryState(S.literary)&&S.literary?S.literary:{theme:"sepia",size:115,entries:{}};}
 function literaryEntry(state,id){return state.entries[id]||{status:"todo",impressions:"",quotes:"",analysis:"",characters:"",position:0};}
-function persistLiterary(state){if(!validLiteraryState(state))return false;try{localStorage.au=JSON.stringify({...S,literary:state});S.literary=state;return true;}catch{return false;}}
+function persistLiterary(state){if(!validLiteraryState(state))return false;try{persistCampusState({...S,literary:state});S.literary=state;return true;}catch{return false;}}
 function literaryPanel(name,selected,container=v){
  if(name==='Carnet littéraire'&&container===v){openSubjectNotebook('Littérature',selected);return;}
  const state=literaryState(),book=literaryBooks.find(b=>b.id===selected)||literaryBooks[0],entry=literaryEntry(state,book.id);
