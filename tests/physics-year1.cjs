@@ -88,6 +88,25 @@ const momentum=1*4+3*(-2);
 assert.equal(momentum/4,-.5);
 assert.equal(.5*1*4**2+.5*3*2**2-.5*4*.5**2,13.5);
 assert.equal(6+(-4*.5),4);
+// Cycle III : recalculer les différences de pression et les bilans thermiques.
+vm.runInContext(fs.readFileSync('physique-enquetes-cycle3.js','utf8'),ctx);
+const cycle3=vm.runInContext('physicsInquiryCycle3',ctx);
+assert.ok(groups[2].ids.every(id=>cycle3[id].setup.length>110));
+const pGas=liters=>.020*8.314*300/(liters*.001);
+assert.deepEqual([.5,1].map(L=>(pGas(L)/1000).toFixed(1)),['99.8','49.9']);
+assert.equal(100*330/300,110);
+assert.deepEqual([10,20].map(A=>(1000*g*.25*A*.0001).toFixed(2)),['2.45','4.91']);
+assert.deepEqual([.003,.006].map(A=>2000*A),[6,12]);
+const kB=1.380649e-23;
+assert.equal((1.5*kB*300).toExponential(2),'6.21e-21');
+assert.deepEqual([6.64e-27,3.35e-26].map(m=>Math.round(Math.sqrt(3*kB*300/m))),[1368,609]);
+assert.equal(Math.round(Math.sqrt((100**2+300**2)/2)),224);
+assert.deepEqual([.02,.04].map(m=>m*334000/10),[668,1336]);
+assert.equal(16700/334000,.05);
+assert.deepEqual([30,-30].map(w=>80-w),[50,110]);
+assert.equal(120-35,85);
+assert.equal((60/280-60/350).toFixed(4),'0.0429');
+assert.equal((180/400-120/300).toFixed(2),'0.05');
 vm.runInContext(fs.readFileSync('syntheses.js','utf8'),ctx);
 for (const id of ['physique-cycle2-examen','physique-cycle3-examen','physique-cycle4-examen','physique-cycle5-examen','physique-cycle6-examen','physique-annee1-examen']){
  const p=vm.runInContext('writtenProjects.find(p=>p.id==='+JSON.stringify(id)+')',ctx);

@@ -31,7 +31,7 @@ const {chromium,devices}=require('playwright');
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,id);
   }
-  const firstTwoCycles=[
+  const firstThreeCycles=[
    ['intro-physique',/0,20 m et 0,80 m/,/Un simulateur.*n’a rien mesuré/],
    ['mesures',/15,0 cm/,/demi-étendue de B est 0,2 ÷ 2 = 0,1 cm/],
    ['maths-physicien',/4, 5 et 6 m.*7, 5 et 3 m/,/allure moyenne est 6 m ÷ 6 s = 1 m\/s/],
@@ -44,9 +44,16 @@ const {chromium,devices}=require('playwright');
    ['energie',/1,5 m.*8 N.*0°, 90° et 180°/,/travail total vaut 10 − 6 = \+4 J/],
    ['conservation-energie',/0,50 kg.*0,20 m.*0,18 m.*0,12 m/,/7,0 J passent en énergie cinétique.*environ 2,8 J/],
    ['quantite-mouvement',/1 kg.*\+4 m\/s.*3 kg.*−2 m\/s/,/−2 N·s.*deviendrait \+4 kg·m\/s/],
+   ['etats-matiere',/0,50 L et 1,00 L.*0,020 mol.*300 K/,/330 ÷ 300 = 1,10/],
+   ['pression-fluides',/10 et 20 cm².*0,25 m.*1 000 kg\/m³/,/2 000 × 0,003 = 6 N.*12 N/],
+   ['agitation-thermique',/300 K.*6,64 × 10⁻²⁷ kg.*3,35 × 10⁻²⁶ kg/,/√50 000 ≈ 224 m\/s/],
+   ['chaleur-changements',/20 g et 40 g.*0 °C.*10 W.*334 kJ/,/16,7 ÷ 334 = 0,050 kg/],
+   ['thermodynamique-premier',/80 J.*30 J de travail au piston.*30 J au gaz/,/120 − 35 = \+85 J/],
+   ['entropie-second',/350 K et 280 K.*60 J/,/180 J.*\+0,05 J\/K/],
+
 
   ];
-  for (const [id,data,lesson] of firstTwoCycles){
+  for (const [id,data,lesson] of firstThreeCycles){
    await page.evaluate(id=>spaceLesson('physique',id),id);
    assert.match(await panel.getByText('Données du problème.').locator('..').textContent(),data,id);
    assert.equal(await feedback.locator('.au-inquiry-result').count(),0,id);
@@ -173,7 +180,7 @@ const {chromium,devices}=require('playwright');
   assert.match(dump.copy,/Les trois lectures de chaque appareil/);
   assert.match(dump.copy,/plus régulières/);
   assert.match(dump.copy,/plus proche de 15,0 cm/);
-  for (const [id,data,lesson] of firstTwoCycles){
+  for (const [id,data,lesson] of firstThreeCycles){
    assert.match(dump.copy,data);
    assert.match(dump.copy,lesson);
    await page.evaluate(id=>spaceLesson('physique',id),id);
