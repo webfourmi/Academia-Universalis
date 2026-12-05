@@ -10,7 +10,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
  const ids=Object.keys(mathExcellenceCases);
- return {scope:mathFoundationLessons.map(l=>l.id),ids, rows:ids.map(id=>{
+ return {scope:mathFoundationLessons.map(l=>l.id),foundation:mathFoundationLessons.slice(0,6).map(l=>a1InquiryFor('math',l.id)),ids, rows:ids.map(id=>{
   const l=mathFoundationLessons.find(x=>x.id===id), guide=mathFoundationGuides[id], inq=a1InquiryFor('math',id);
   return {id,prompts:[l.prompt,l.transfer,guide.excellenceSeminar[0],l.revisionQuestions[0].prompt,inq[0],inq[4],inq[6]],rubric:guide.excellenceSeminar[1],legacy:guide.seminar[0],section:guide.quiz[0][1]};
  }), legacy:mathFoundationLessons.slice(6).map(({id})=>[id,mathFoundationGuides[id].seminar]), root:mathFoundationLessons.find(l=>l.id==='fondements-2').sections[0][1],
@@ -19,6 +19,27 @@ const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
 })())`,context));
 assert.deepEqual(result.scope,[...Array.from({length:6},(_,i)=>'fondements-'+(i+1)),...Array.from({length:30},(_,i)=>'math-a1-'+String(i+7).padStart(2,'0'))]);
 assert.deepEqual([...result.ids].sort(),result.scope.slice(6));
+assert.ok(result.foundation.every(row=>row[8]?.length>110));
+assert.equal(createHash('sha256').update(JSON.stringify(result.foundation.map(row=>row.slice(0,8)))).digest('hex'),
+ 'b6f8fb40806a0faaef15575e8e1a2bf888c8624280305be4bcb4801e4aa48210','Les questions et corrigés d’enquête historiques du cycle I restent inchangés.');
+// Éprouver les exemples du cycle I indépendamment du rendu.
+for(const d of [1,2,7]){
+ assert.ok(Math.abs((d/2)**2+(Math.sqrt(3)*d/2)**2-d*d)<1e-10);
+ assert.ok(Math.abs((d/2-d)**2+(Math.sqrt(3)*d/2)**2-d*d)<1e-10);
+}
+assert.equal(2*(3+5),16);
+assert.equal((3*5)%2,1);
+assert.equal(100*3/4,75);
+const images=[1,1,2];
+assert.equal(new Set(images).size,2);
+assert.ok([1,2].every(x=>images.includes(x))&&![1,2,3].every(x=>images.includes(x)));
+const accessible=[[true,false],[false,true]];
+assert.ok(accessible.every(row=>row.some(Boolean)));
+assert.ok(![0,1].some(i=>accessible.every(row=>row[i])));
+assert.ok(.5**2<.5);
+for(let n=-10;n<=10;n++)assert.ok(n*(n-1)>=0);
+for(let n=1;n<10;n++)assert.equal(n*(n+1)/2+(n+1),(n+1)*(n+2)/2);
+
 assert.ok(result.rows.every(r=>r.prompts.every(Boolean)&&r.prompts.filter(x=>x===r.prompts[2]).length===1
   &&r.rubric.length===3&&r.rubric.every(Boolean)&&r.legacy.includes('Cas A :')&&r.legacy!==r.prompts[2]&&r.section>0&&r.section<6));
 assert.equal(new Set(result.rows.map(r=>r.prompts[2])).size,30);

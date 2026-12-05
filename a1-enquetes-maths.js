@@ -8,7 +8,8 @@ registerA1Inquiry({math:{
  'Un élève affirme que tout carré d’entier laisse un reste 0 ou 1 dans la division par 4 après avoir testé les entiers de 0 à 9. Quel statut donner à l’affirmation, et comment l’établir ou la contester ?',
  'Les essais suggèrent une conjecture. Tout entier est pair (2k) ou impair (2k+1). Les carrés valent 4k² ou 4k(k+1)+1 ; les restes sont donc 0 ou 1. La preuve vaut aussi pour les entiers négatifs, contrairement au seul tableau observé.',
  'Une machine produit des résultats plausibles pour cent entrées, mais se trompe à la cent-unième. Que sait-on de la règle « elle réussit pour chaque entrée » ?',
- 'Le cas en échec contredit la règle si l’entrée est dans le domaine. Les cent réussites restent des observations et non une démonstration universelle.'
+ 'Le cas en échec contredit la règle si l’entrée est dans le domaine. Les cent réussites restent des observations et non une démonstration universelle.',
+ 'On considère des rectangles dont les longueurs des deux côtés sont des entiers strictement positifs. Pour des côtés a et b, le périmètre vaut 2(a + b) et l’aire vaut a × b. Les huit premiers cas observés ne sont pas un inventaire de tous les rectangles.'
  ],
  'fondements-2':[
  'Partager trois litres en quatre parts impose-t-il de quitter l’ensemble des entiers ?',
@@ -18,7 +19,8 @@ registerA1Inquiry({math:{
  'Un registre n’accepte que des variations de stock entières. Peut-il enregistrer le résultat de toute différence de deux variations admissibles ? Peut-il partager sans perte n’importe quelle variation totale entre six équipes en gardant cette contrainte ?',
  'La différence de deux entiers est entière, y compris si elle est négative. En revanche une variation de 5 ne peut donner six parts entières égales : 5/6 n’est pas entier. Le partage est exact dans cet ensemble seulement quand le total est multiple de 6.',
  'Dans quel plus petit ensemble usuel vit le quotient −9/3 ? Que garantit le fait que les deux opérandes soient entiers ?',
- 'Le quotient vaut −3, entier relatif mais non naturel. Des opérandes entiers avec dénominateur non nul garantissent un rationnel, pas un entier en général.'
+ 'Le quotient vaut −3, entier relatif mais non naturel. Des opérandes entiers avec dénominateur non nul garantissent un rationnel, pas un entier en général.',
+ 'On partage exactement 3 L entre 4 récipients, sans perte et en quantités égales. On demande d’abord si chaque valeur est un nombre entier de litres ; on peut ensuite écrire la même mesure en centilitres, avec 1 L = 100 cL.'
  ],
  'fondements-3':[
  'Chaque clé ouvre un seul casier, mais deux clés ouvrent le même. La correspondance permet-elle de retrouver une clé unique ?',
@@ -28,7 +30,8 @@ registerA1Inquiry({math:{
  'Sur des fiches de bibliothèque, chaque personne est associée à sa première lettre de nom. On souhaite reconstituer le nom entier à partir de la seule initiale. Explique pourquoi l’opération ne peut pas être fiable même si toutes les lettres sont utilisées.',
  'Que toutes les lettres soient atteintes est une propriété de l’arrivée, pas de l’unicité des entrées. Deux noms comme Martin et Moreau partagent M. Sans information supplémentaire, cette sortie n’isole pas un nom. Il faut une clé qui distingue les personnes ou admettre plusieurs candidats.',
  'Un graphe de correspondances omet une entrée. Peut-il tout de même définir une fonction sur le domaine entier annoncé ?',
- 'Non si l’entrée annoncée n’a pas d’image : chaque élément du domaine doit en recevoir exactement une. On peut redéfinir un domaine plus petit, pas ignorer cette condition.'
+ 'Non si l’entrée annoncée n’a pas d’image : chaque élément du domaine doit en recevoir exactement une. On peut redéfinir un domaine plus petit, pas ignorer cette condition.',
+ 'Départ : trois clés a, b et c. Arrivée annoncée : trois casiers 1, 2 et 3. La règle fournit a → 1, b → 1 et c → 2. Un casier peut avoir zéro, une ou plusieurs clés.'
  ],
  'fondements-4':[
  '« Chaque élève peut appeler un mentor » implique-t-il qu’un seul mentor répond à tous ?',
@@ -38,7 +41,8 @@ registerA1Inquiry({math:{
  'Un rapport promet « pour tout chapitre publié, il existe une relecture datée ». Quel constat précis suffirait pour contredire cette promesse, et pourquoi n’a-t-on pas besoin d’inspecter tous les chapitres ?',
  'Il suffit d’un chapitre publié pour lequel aucune relecture datée n’existe. Nier ∀chapitre ∃date inverse chacun des quantificateurs sans changer leur ordre : ∃chapitre ∀date, la propriété échoue. Un chapitre non publié ne constitue pas un contre-exemple.',
  'Quelle différence entre « si j’ai un ticket, je peux entrer » et « si je peux entrer, j’ai un ticket » ?',
- 'Ce sont une implication et sa réciproque. On peut imaginer une entrée autorisée par invitation sans ticket : la première règle n’est pas contredite mais la seconde l’est.'
+ 'Ce sont une implication et sa réciproque. On peut imaginer une entrée autorisée par invitation sans ticket : la première règle n’est pas contredite mais la seconde l’est.',
+ 'Deux élèves A et B et deux mentors α et β. A peut appeler uniquement α ; B peut appeler uniquement β. On compare « pour chaque élève, au moins un mentor accessible » et « un même mentor accessible à tous ».'
  ],
  'fondements-5':[
  'Si le carré d’un entier est un multiple de 4, que peut-on affirmer de l’entier ?',
@@ -48,7 +52,8 @@ registerA1Inquiry({math:{
  'Un registre enregistre le produit de deux entiers sans indiquer les facteurs. Le produit est divisible par 6. Peut-on garantir qu’un facteur est lui-même divisible par 6 ? Que suffirait-il d’observer ?',
  'Non : 2×3=6 alors que 2 et 3 ne sont pas divisibles par 6. Un seul couple dans le domaine suffit. Les facteurs 2 et 3 peuvent se trouver dans des membres distincts ; ce n’est pas pareil qu’un produit par un nombre premier.',
  'Pour réfuter « tous les objets de A ont P », quel type de cas faut-il exhiber ?',
- 'Un objet appartenant à A qui ne satisfait pas P. Un objet extérieur à A ou un seul exemple favorable ne réfute rien.'
+ 'Un objet appartenant à A qui ne satisfait pas P. Un objet extérieur à A ou un seul exemple favorable ne réfute rien.',
+ 'n désigne un entier relatif. On suppose que n² est divisible par 4, c’est-à-dire n² = 4m pour un entier m. Tout entier est soit pair (2k), soit impair (2k + 1), avec k entier.'
  ],
  'fondements-6':[
  'Un pavage a deux cases au rang 0 et gagne trois cases à chaque étape. Peut-on justifier la formule 2+3n à tous les rangs entiers n≥0 ?',
@@ -58,7 +63,8 @@ registerA1Inquiry({math:{
  'Une borne d’un jeu donne deux jetons à chaque nouvelle étape et n’en retire jamais. Elle démarre avec cinq jetons. Un total pair est-il possible après un nombre entier d’étapes ? Justifie sans lister toutes les parties.',
  'L’état initial 5 est impair. Ajouter 2 à un impair donne encore un impair. Par maintien de cette propriété, aucun total pair n’est atteint pour ce modèle. Changer la règle de retrait ou d’ajout peut faire disparaître la garantie.',
  'Si une propriété se transmet de n à n+1, mais est seulement vérifiée au rang 4, que peut-on conclure sur les rangs 0 à 3 ?',
- 'Rien par ce seul raisonnement ; on établit la propriété à tous les rangs ≥4, pas rétroactivement.'
+ 'Rien par ce seul raisonnement ; on établit la propriété à tous les rangs ≥4, pas rétroactivement.',
+ 'Les rangs sont les entiers n ≥ 0. Le pavage a deux cases au rang 0 et gagne exactement trois cases à chaque passage au rang suivant, sans retrait. On cherche à justifier Aₙ = 2 + 3n.'
  ],
  'math-a1-07':[
  'Un abonnement prélève 8 € de base et rembourse 3 € par bon. Combien de bons faut-il pour ne payer au plus que 2 € selon ce modèle ?',

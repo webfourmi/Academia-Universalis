@@ -16,6 +16,7 @@ jobs:
       - run: node tests/adaptive.cjs
       - run: node tests/refonte-smoke.cjs
       - run: node tests/excellence-transfer.cjs
+      - run: node tests/excellence-maths.cjs
       - run: node tests/history-cycle.cjs
       - run: node tests/literature-cycle2.cjs
       - run: node tests/literature-cycle3.cjs
@@ -53,6 +54,7 @@ jobs:
           node tests/excellence-chinois-methodologie-suite-browser.cjs
           node tests/excellence-informatique-ingenierie-browser.cjs
           node tests/excellence-transfer-browser.cjs
+          node tests/excellence-maths-browser.cjs
           node tests/excellence-chinois-methodologie-browser.cjs
           node tests/literature-cycle2-browser.cjs
           node tests/literature-cycle3-browser.cjs

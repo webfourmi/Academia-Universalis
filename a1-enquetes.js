@@ -62,7 +62,7 @@ function registerA1Inquiry(courses){
   for(const [course,lessons] of Object.entries(courses)){
     for(const [lesson,row] of Object.entries(lessons)){
       const key=course+':'+lesson;
-      if(a1InquiryRegistry.has(key)||!Array.isArray(row)||row.length!==8||row.some(x=>typeof x!=='string'||!x.trim())){
+      if(a1InquiryRegistry.has(key)||!Array.isArray(row)||![8,9].includes(row.length)||row.some(x=>typeof x!=='string'||!x.trim())){
         throw Error('Enquête éditoriale invalide : '+key);
       }
       a1InquiryRegistry.set(key,Object.freeze(row.slice()));
@@ -70,6 +70,9 @@ function registerA1Inquiry(courses){
   }
 }
 function a1InquiryFor(course,lesson){return a1InquiryRegistry.get(course+':'+lesson);}
+function a1InquirySetupMarkup(data){
+ return data?.[8]?'<p data-a1-inquiry-setup><strong>Données du problème.</strong> '+e(data[8])+'</p>':'';
+}
 function a1InquiryDate(s){
   if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
   const d=new Date(s+'T12:00:00Z');
@@ -119,7 +122,7 @@ function a1InquiryCard(course,id,stage){
    <h3 id="${focus}-title">${title}</h3>
    ${!open?`<p>${due?'Disponible le '+e(a1InquiryDateLabel(due))+'.':'Le rappel sera disponible sept jours après ta première tentative.'} Ne relis pas le cours avant d’essayer.</p>`:
      `<p${stage==='opening'?' class="a1-inquiry-question"':''}>${e(prompt)}</p>
-     ${stage==='opening'?'<p>'+e(data[1])+'</p>':''}
+     ${stage==='opening'?a1InquirySetupMarkup(data)+'<p>'+e(data[1])+'</p>':''}
      <form>
      <label for="${focus}-draft">${stage==='opening'?'Ma première idée, et pourquoi':'Ma réponse et son raisonnement'}</label>
      <textarea id="${focus}-draft" rows="4" maxlength="6000" required>${e(attempt.draft||'')}</textarea>

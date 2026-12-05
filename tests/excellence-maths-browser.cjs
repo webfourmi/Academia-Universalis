@@ -15,6 +15,27 @@ const {chromium,devices}=require('playwright');
       seminarArchive:{...S.seminarArchive,'math-math-a1-27-seminaire':[{date:new Date().toISOString(),stage:'first',text:'Mon archive sur P(B)=0.',feedback:'',grade:4}]}});
     showMath('fondements-2');
   });
+  const cycle1=[
+   ['fondements-1',/côtés.*entiers strictement positifs.*2\(a \+ b\)/,/C = \(d\/2 ; √3 × d\/2\)/],
+   ['fondements-2',/3 L.*4 récipients.*100 cL/,/1 ÷ 0 n’est défini/],
+   ['fondements-3',/trois clés.*trois casiers.*b → 1/,/répare un élément manquant, pas une collision/],
+   ['fondements-4',/A peut appeler uniquement α.*B peut appeler uniquement β/,/il faudrait trouver un élève sans aucun mentor/],
+   ['fondements-5',/n² = 4m.*2k \+ 1/,/Tout entier relève bien de l’un de ces cas/],
+   ['fondements-6',/n ≥ 0.*deux cases.*trois cases/,/2\(n \+ 1\)\/2 = \(n \+ 1\)\(n \+ 2\)\/2/],
+  ];
+  async function checkFoundation(){
+   const opening=page.locator('#a1-inquiry-opening');
+   for(const [id,data,reading] of cycle1){
+    await page.evaluate(id=>showMath(id),id);
+    assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
+    assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),0,id);
+    assert.match(await page.locator('#view').textContent(),reading,id);
+   }
+  }
+  await checkFoundation();
+  const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,6)}));
+  for (const [,data] of cycle1) assert.match(copy,data);
+  await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);
   const oldTransfer=page.locator('[data-math-transfer-feedback]');
   await page.evaluate(()=>jumpToStudySection('math-transfer'));
@@ -62,6 +83,7 @@ const {chromium,devices}=require('playwright');
   await recall.getByRole('button',{name:'Enregistrer ma tentative'}).click();
   assert.match(await recall.locator('[data-a1-inquiry-feedback]').textContent(),/12\/30=40 %/);
   assert.match(await page.evaluate(()=>S.a1Inquiry['math:math-a1-27'].transfer.attempt),/catégories/);
+  await checkFoundation();
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await note.inputValue(),/dénominateur/);
   assert.match(await page.evaluate(()=>S.notes['math-fondements-2-transfert-v064-tentative']),/divisible/);
