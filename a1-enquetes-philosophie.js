@@ -140,7 +140,8 @@ registerA1Inquiry({philosophie:{
  'Deux personnes réussissent un débat : l’une sait interpeller et écouter au bon moment ; l’autre a trouvé la formule qui gagne toujours face à ce public. Quelle compétence leur attribuer ?',
  'Comparer ce qu’elles feraient devant un public différent ou une objection sérieuse. Le slogan gagne un résultat sans démontrer le discernement. Le premier comportement peut manifester un jugement exercé, mais un exemple ne certifie pas la disposition sur toute une vie.',
  'Comment distinguer une vertu de la réussite d’un geste unique ?',
- 'Examiner la pratique dans le temps, les raisons du choix et l’ajustement à des situations différentes, pas seulement l’issue favorable.'
+ 'Examiner la pratique dans le temps, les raisons du choix et l’ajustement à des situations différentes, pas seulement l’issue favorable.',
+ 'Cas fictif : deux délégués prennent la parole et défendent la même personne mise en cause. Le premier a vérifié les preuves et changerait d’avis si elles changeaient. Le second recherche les applaudissements et ferait le même discours si les preuves étaient inversées. Le résultat est utile à la personne dans les deux cas ; on ne connaît pas les autres actions des délégués.'
 ],
 'epicure-plaisir':[
  'Suivre chaque envie agréable conduit-il nécessairement à la vie la plus agréable ?',
@@ -150,7 +151,8 @@ registerA1Inquiry({philosophie:{
  'Une étudiante hésite entre un loisir tranquille, un stage exigeant mais désiré et l’inscription à un concours qu’elle ne veut que pour dépasser ses collègues. Comment comparer ?',
  'Ne pas faire du soulagement immédiat le critère unique : le stage peut soutenir un projet sans installer un nouveau trouble. Examiner si le concours a une fin concrète ou relance indéfiniment la rivalité ; comparer les coûts et bénéfices effectifs plutôt que moraliser le choix.',
  'Quand une peine à court terme peut-elle être choisie dans une conception qui donne de la valeur au plaisir ?',
- 'Si elle permet raisonnablement un plaisir durable ou évite un trouble plus grand. L’anticipation doit être justifiée par sa portée et ses coûts.'
+ 'Si elle permet raisonnablement un plaisir durable ou évite un trouble plus grand. L’anticipation doit être justifiée par sa portée et ses coûts.',
+ 'Après une longue marche fictive, trois choix sont possibles : boire l’eau disponible, partager une boisson raffinée sans dépasser son budget, ou acheter à crédit celle qui impressionnerait le groupe. L’eau suffit à apaiser la soif. L’achat à crédit laisserait une dette après le moment agréable. Compare besoin, plaisir et conséquences annoncées.'
 ],
 'epictete-maitrise':[
  'Un concours raté prouve-t-il que les choix du candidat étaient mauvais ?',
@@ -160,7 +162,8 @@ registerA1Inquiry({philosophie:{
  'Une erreur se répand sur le travail d’une équipe et le public peut ne jamais la corriger. Que peut-elle raisonnablement prendre pour objectif ?',
  'Vérifier et expliquer le fait avec une preuve, puis choisir un canal et un moment raisonnables. L’évolution de l’opinion reste une conséquence espérée, pas un résultat maîtrisable par l’équipe ; l’action de répondre peut être examinée indépendamment.',
  'Pourquoi une impression désagréable n’oblige-t-elle pas à adopter le jugement qui l’accompagne ?',
- 'Une impression peut apparaître sans choix. Accorder l’assentiment au récit que l’on en tire demande des raisons, qu’on peut réexaminer.'
+ 'Une impression peut apparaître sans choix. Accorder l’assentiment au récit que l’on en tire demande des raisons, qu’on peut réexaminer.',
+ 'Deux refus fictifs. Dans le premier, la candidate a fourni le dossier demandé à temps ; le projet est refusé parce que le budget a disparu. Dans le second, la sélection continue mais le dossier est écarté faute d’une pièce que la candidate pouvait envoyer. Aucun des deux résultats n’est décidé par la candidate seule.'
 ],
 'laozi-non-agir':[
  'Une organisation agit-elle parfois mieux quand elle renonce à tout régler elle-même ?',
@@ -170,7 +173,8 @@ registerA1Inquiry({philosophie:{
  'Un chef d’atelier veut répartir lui-même chaque tâche pour éviter les retards, tandis que les novices craignent d’être oubliés. Propose un moyen d’agir et sa limite.',
  'Essayer un cadre léger : objectifs visibles, accès à un soutien et point commun de coordination. Vérifier si le retard baisse et si les novices participent ; une domination persistante appelle une intervention plus forte. Ne pas confondre aide indirecte et abandon des personnes.',
  'Quel risque y a-t-il à définir le non-agir comme ne jamais intervenir ?',
- 'On perd la distinction entre intervention attentive et action forcée. S’abstenir peut aussi laisser une nuisance prospérer ; le contexte compte.'
+ 'On perd la distinction entre intervention attentive et action forcée. S’abstenir peut aussi laisser une nuisance prospérer ; le contexte compte.',
+ 'Dans une boîte à livres fictive, chaque déplacement de livre doit être approuvé ; les échanges se bloquent. Un collectif propose un rayonnage clairement organisé et un moyen de signaler les abus, sans autorisation pour chaque mouvement. Il ignore encore si cela facilitera l’accès de tous ou seulement celui des personnes les plus présentes.'
 ],
 'bouddhisme-attachement':[
  'Pourquoi le même changement peut-il provoquer un trouble qui ne coïncide pas avec la perte elle-même ?',
@@ -180,7 +184,8 @@ registerA1Inquiry({philosophie:{
  'Une troupe voit changer la salle où elle répétait. Comment distinguer une action utile pour préserver sa mémoire et une demande impossible à satisfaire ?',
  'Documenter les répétitions ou entretenir les liens poursuit une intention concrète. Exiger que la situation passée demeure sans aucun changement ajoute une condition qui n’est pas sous le contrôle de la troupe. La distinction n’interdit ni de contester une décision ni d’éprouver une perte.',
  'Pourquoi ne faut-il pas assimiler le renoncement à la soif et l’absence de tout projet ?',
- 'Une voie peut orienter un effort. Elle vise une modalité d’appropriation ou de fixation, et non toute intention ni toute relation.'
+ 'Une voie peut orienter un effort. Elle vise une modalité d’appropriation ou de fixation, et non toute intention ni toute relation.',
+ 'Une personne perd un carnet auquel elle tient. Elle regrette cet objet et les traces qu’il contenait. Elle se dit aussi qu’aucun souvenir ne devrait jamais changer ni se perdre. Distingue la perte réelle et ce que cette exigence supplémentaire suppose, sans nier que perdre le carnet puisse faire de la peine.'
 ],
 'sens-existence':[
  'Ce qui compte profondément pour moi a-t-il besoin de compter autrement que pour moi ?',
@@ -190,7 +195,8 @@ registerA1Inquiry({philosophie:{
  'Une traductrice préfère restaurer des lettres que presque personne ne lira. Un critique juge son projet sans intérêt au vu de l’audience. Analyse le désaccord.',
  'Une faible audience ne réfute ni l’engagement de la traductrice ni une valeur patrimoniale. Demander quels critères le critique privilégie : plaisir individuel, préservation, utilité immédiate ou reconnaissance. Même une hypothèse objective demande une raison de retenir l’audience comme indicateur unique.',
  'Donne une différence entre un plaisir ponctuel et une activité signifiante.',
- 'Le premier est un état ou un moment agréable ; une activité signifiante peut organiser des engagements, relations ou valeurs sur la durée et rester parfois pénible.'
+ 'Le premier est un état ou un moment agréable ; une activité signifiante peut organiser des engagements, relations ou valeurs sur la durée et rester parfois pénible.',
+ 'Trois cas fictifs : A compile avec passion des listes qu’elle ne relie à aucun autre but ; B rend un service apprécié qu’il n’a pas choisi et auquel il ne s’identifie pas ; C choisit un travail culturel auquel il tient et dont d’autres peuvent reconnaître la valeur. Compare intérêt personnel, valeur du projet et engagement libre.'
 ],
 'fondements-morale':[
  'Toutes les personnes d’un jury s’accordent sur une pratique. Est-ce une raison suffisante pour l’approuver ?',
@@ -557,3 +563,14 @@ const philosophieCycleTwoWorkedArguments={
  'connaissance-scientifique-limites':['Résultats et hypothèses auxiliaires','Exemple guidé. Deux modèles idéalisés d’une file prédisent exactement les moyennes 2 min et 8 min dans un cas annoncé. Avant l’essai, l’équipe définit un écart maximal de 0,5 min entre la moyenne mesurée et la prévision pour juger la compatibilité dans cet exemple. Une mesure de 2,3 min reste compatible avec A, pas avec B ; 5 min ne cadre avec aucun des deux. Objection : les deux modèles supposent le même mode de comptage. Vérifie que le chronomètre part bien de l’arrivée et pas de la distribution d’un ticket. Le test doit pouvoir mettre une prévision en défaut ; comme le souligne Popper, le succès d’une épreuve ne transforme pas le modèle en vérité prouvée.']
 };
 registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleTwoWorkedArguments));
+
+
+const philosophieCycleThreeWorkedArguments={
+ aristote:['Activité et dispositions','Exemple guidé. Deux choristes aident une nouvelle venue à trouver sa place. L’un l’écoute et adapte son aide au besoin, même quand personne ne le regarde ; l’autre lit par hasard la bonne indication sur une affiche. Le résultat du jour est le même, mais il ne montre qu’une action réussie, pas encore une disposition. Dans l’Éthique à Nicomaque (I, 7 et II, 4–6), Aristote distingue l’activité d’une vie et les conditions du choix vertueux. Pour distinguer les deux conduites, observe ce que chacun ferait dans d’autres cas. Objection : une bonne disposition ne garantit pas une bonne issue, surtout si les moyens d’agir font défaut.'],
+ 'epicure-plaisir':['Évaluer un plateau de choix','Exemple guidé. Après une répétition, Sam peut rentrer pour se reposer, rester un peu avec ses amis ou prolonger la soirée uniquement pour ne pas sembler moins enthousiaste. Dans la Lettre à Ménécée (§§127–132), Épicure distingue les désirs et demande d’évaluer les suites : rester un peu peut procurer un plaisir sans créer de difficulté ; rester trop tard pour être admiré peut ajouter fatigue et rivalité. Objection : ne faut-il donc jamais choisir un effort ou un plaisir coûteux ? Le critère n’est pas d’éviter chaque coût ; c’est de le comparer au bien que ce choix permet et de ne pas confondre plaisir et obligation de satisfaire chaque envie.'],
+ 'epictete-maitrise':['Impression et assentiment','Exemple guidé. Tu reçois un message très court : une impression de rejet surgit. Le jugement « cette personne me méprise » va plus loin : elle pouvait être pressée ou avoir mal compris la question. Dans le Manuel d’Épictète (§§1 et 5), examiner le jugement aide à séparer ce que tu peux travailler et la réaction que tu ne décides pas seul. Tu peux demander une précision ou proposer un échange. Objection : ne faut-il jamais contester ce qui dépend aussi des autres ? Non : reconnaître cette limite ne retire ni la possibilité d’agir ni la réalité d’une injustice.'],
+ 'laozi-non-agir':['Attention aux transformations','Exemple guidé. Dans un jardin partagé, deux personnes décident de la place de chaque outil, si bien que les autres attendent leur retour avant d’arroser. Une autre manière d’agir consiste à rendre visibles les emplacements et l’accès à l’eau, puis à observer si chacun peut s’organiser. Cela aide sans prescrire chaque geste. Le Dao de jing (chapitres 37 et 48) fait travailler la différence entre contrainte supplémentaire et action qui laisse advenir. Objection : si quelques personnes gardent la clé, l’accès n’est pas réellement partagé. Une correction ciblée reste nécessaire ; le jardin est un exemple moderne, pas une règle de gouvernement chez Laozi.'],
+ 'bouddhisme-attachement':['Portée et diversité','Exemple guidé. Une troupe change de salle. La première difficulté est réelle : le lieu familier disparaît. On peut conserver des photos ou retrouver le groupe ailleurs. Exiger que la vie de la troupe reste exactement comme avant est une demande différente, qu’une nouvelle salle ne peut satisfaire. Dans le discours SN 56.11, le diagnostic lie dukkha, soif, cessation et voie ; notre exemple distingue un effort concret d’une exigence de fixité. Objection : ce travail sur le jugement n’empêche pas de contester une décision injuste. Il ne rend pas la perte imaginaire et ne résume pas toutes les traditions bouddhiques.'],
+ 'sens-existence':['Reconnaissance et pluralité','Exemple guidé. Deux personnes restaurent des enregistrements rares. La première aime profondément l’activité et apprécie que des familles puissent ensuite retrouver ces voix. La seconde obtient les mêmes résultats, mais accomplit la tâche sous contrainte et n’y adhère pas. L’intérêt vécu et la valeur pour autrui peuvent varier séparément. Dans Meaning in Life and Why It Matters, Susan Wolf défend une approche qui associe l’engagement de la personne et la valeur de ce à quoi elle s’attache. Objection : faut-il que le résultat soit largement reconnu ? Dans l’exemple, une faible audience ne mesure ni la valeur de la préservation ni l’engagement de la personne.']
+};
+registerA1CharterInstaller(()=>installPhilosophyWorkedArguments(philosophieCycleThreeWorkedArguments));

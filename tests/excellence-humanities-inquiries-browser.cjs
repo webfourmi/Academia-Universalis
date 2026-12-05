@@ -56,7 +56,19 @@ const {chromium,devices}=require('playwright');
   assert.equal(createHash('sha256').update(JSON.stringify(oldKnowledge)).digest('hex'),
     'a2dc56fd20c9d9a0093b9612a4d03e5114f34c652d4aa1e8d68ffb456186cf20');
   assert.deepEqual([2.3,5].map(x=>[2,8].filter(prediction=>Math.abs(x-prediction)<=.5)),[[2],[]]);
-  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings];
+  const livingOpenings=[
+   ['aristote',/deux délégués.*applaudissements.*preuves étaient inversées/,/action réussie, pas encore une disposition/],
+   ['epicure-plaisir',/longue marche.*eau disponible.*à crédit.*une dette/,/ne pas confondre plaisir et obligation de satisfaire chaque envie/],
+   ['epictete-maitrise',/dossier demandé à temps.*budget a disparu.*faute d’une pièce/,/« cette personne me méprise » va plus loin/],
+   ['laozi-non-agir',/boîte à livres.*chaque déplacement.*rayonnage clairement organisé/,/si quelques personnes gardent la clé/],
+   ['bouddhisme-attachement',/perd un carnet.*aucun souvenir ne devrait jamais changer/,/ne rend pas la perte imaginaire/],
+   ['sens-existence',/Trois cas fictifs.*des listes.*service apprécié.*travail culturel/,/une faible audience ne mesure ni la valeur de la préservation ni l’engagement/]
+  ];
+  const oldLiving=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),livingOpenings.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(oldLiving)).digest('hex'),
+    '37cc208478b54c2d1bbe87de2c9880bb4e1056e174f02b1b1f0c14599142c53c');
+  const allPhilosophyOpenings=[...philosophyOpenings,...knowledgeOpenings,...livingOpenings];
+
   const legacyIds=philosophyOpenings.map(([id])=>id);
   const old=await p.evaluate(ids=>ids.map(id=>a1InquiryFor('philosophie',id).slice(0,8)),legacyIds);
   assert.equal(createHash('sha256').update(JSON.stringify(old)).digest('hex'),
@@ -92,6 +104,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await box.locator('textarea').inputValue(),draft);
   assert.ok(await p.getByLabel('Pourquoi deux attentes se superposent',{exact:true}).isVisible());
   assert.deepEqual(errors,[]);
-  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, douze dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
+  console.log('Humanités : 76 enquêtes, 8 exemples ancrés, dix-huit dossiers de philosophie complétés, corrigé après tentative et copie hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
