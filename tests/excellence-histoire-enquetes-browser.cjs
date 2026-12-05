@@ -16,7 +16,7 @@ const {chromium,devices}=require('playwright');
   });
   assert.equal(scope.count,36);
   assert.equal(scope.complete,36);
-  assert.equal(scope.rows.length,17);
+  assert.equal(scope.rows.length,22);
   assert.equal(Math.round((8/12)*1000)/10,66.7);
   assert.equal(Math.round((10/12)*1000)/10,83.3);
   assert.equal(18/90*100,20);
@@ -51,11 +51,26 @@ const {chromium,devices}=require('playwright');
   assert.equal(createHash('sha256').update(JSON.stringify(citiesHistoric)).digest('hex'),
     '0d2599ee3ec3b59e1062f5c269054946a9d7f092ada8dc2def48300654fb020b');
   assert.deepEqual([[6,12,24],[8,16,32]].map(([h,...sizes])=>[1,...sizes.map(x=>x/h)]),[[1,2,4],[1,2,4]]);
+  const administration=[
+   ['perse-achemenide',/DB I, § 6.*6 QA.*quatre messagers.*1,5 QA.*Sardes.*aucun reçu/],
+   ['inde-vedique',/10\.129.*Bhagwanpura.*Aucun vers/],
+   ['maurya-ashoka',/édit XIII.*Kalinga.*Shar-i-Kuna.*en grec et en araméen.*édits XII et XIII/],
+   ['zhou-bronzes',/grand ding de Yu.*291 caractères.*Anyang/],
+   ['qin-administration',/8-157.*Qiling.*Qianling.*circulation du courrier/],
+   ['han-xuanquan',/Xuanquan.*cheval postal.*âge.*aucun inventaire complet/]
+  ];
+  const administrationHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),administration.map(([id])=>id));
+  assert.equal(createHash('sha256').update(JSON.stringify(administrationHistoric)).digest('hex'),
+    '53810eac57c69386eb76a8f4a93cfaa98faca6116df9a0a42387333ab03aa6ff');
+  assert.equal([1,1,2,2].reduce((x,y)=>x+y)/4,1.5);
+  const horses=new Set(['A','B']);
+  horses.delete('A'); horses.add('A'); horses.add('C');
+  assert.equal(horses.size,3);
   const originsHistoric=await page.evaluate(ids=>ids.map(id=>a1InquiryFor('histoire',id).slice(0,8)),origins.map(([id])=>id));
   assert.equal(createHash('sha256').update(JSON.stringify(originsHistoric)).digest('hex'),
     '9d3a6527eeb0ba687349a4aad706f354b0c39571359e5cab875dba5987386a76');
   async function checkOrigins(reopened=false){
-   for(const [id,data] of [...cities,...origins]){
+   for(const [id,data] of [...administration,...cities,...origins]){
     await page.evaluate(id=>spaceLesson('histoire',id),id);
     const opening=page.locator('#a1-inquiry-opening');
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
@@ -65,8 +80,8 @@ const {chromium,devices}=require('playwright');
    }
   }
   await checkOrigins();
-  const copy=await page.evaluate(()=>offlineCourseDocument({...histoire,lessons:histoire.lessons.slice(0,12)}));
-  for (const [id,data] of [...origins,...cities]){
+  const copy=await page.evaluate(()=>offlineCourseDocument({...histoire,lessons:histoire.lessons}));
+  for (const [id,data] of [...origins,...cities,...administration]){
    assert.match(copy,data,id);
    const reading=scope.rows.find(([course,key])=>course==='histoire'&&key===id);
    assert.ok(reading&&copy.includes(reading[2]),id);
@@ -88,6 +103,6 @@ const {chromium,devices}=require('playwright');
   assert.ok(await page.getByRole('heading',{name:'Compter les signatures sans inventer les deux feuilles manquantes',exact:true}).isVisible());
   assert.match(await page.locator('#a1-inquiry-transfer textarea').inputValue(),/zones illisibles/);
   assert.deepEqual(errors,[]);
-  console.log('Histoire : 36 enquêtes, dix-sept exemples visibles, données des deux premiers cycles et tentatives hors connexion.');
+  console.log('Histoire : 36 enquêtes, vingt-deux exemples visibles, données des trois premiers cycles et tentatives hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -140,7 +140,8 @@ registerA1Inquiry({
  'Deux comptes fictifs d’un port dans une autre société : A indique 12 mesures de grain remises à trois bateliers en tout ; B indique que chacun des trois bateliers du second convoi reçoit 4 mesures. Ni l’un ni l’autre ne comporte de reçu à destination. Le musée veut écrire : « Tous ont reçu autant et les deux convois sont arrivés ». Corrige ce cartel en expliquant tes preuves.',
  'Dans les deux convois la moyenne vaut 12 ÷ 3 = 4 mesures. Dans A, des parts de 3, 4 et 5 produiraient aussi ce total ; le partage égal reste une hypothèse. Dans B, les parts égales sont écrites. Aucun des comptes de départ n’atteste la réception du grain à destination : il faudrait par exemple un reçu daté et attribuable au même convoi.',
  'Quel élément d’un compte de ration permet de distinguer somme, moyenne et règle ?',
- 'La somme et l’effectif suffisent à la moyenne ; des parts explicites attestent les distributions individuelles, et une règle demande une prescription ou des observations répétées et comparables.'
+ 'La somme et l’effectif suffisent à la moyenne ; des parts explicites attestent les distributions individuelles, et une règle demande une prescription ou des observations répétées et comparables.',
+ 'Pièce A : dans l’inscription royale de Bisotun (DB I, § 6), Darius cite la Lydie parmi les pays qu’il dit gouverner. Pièce B : la tablette PF 1321 enregistre 6 QA de farine pour quatre messagers, avec 1,5 QA explicitement attribuée à chacun et Sardes, en Lydie, comme destination. Le document mentionne une autorisation du roi ; aucun reçu d’arrivée ne fait partie du dossier.'
  ],
  'inde-vedique':[
  'Une poterie peut-elle donner la date à laquelle un poème récité a été inventé ?',
@@ -150,7 +151,8 @@ registerA1Inquiry({
  'Un chant fictif utilise des mots anciens, mais ses premiers exemplaires datés sont beaucoup plus récents. Que rechercher pour savoir si ces mots sont anciens dans le chant ou réemployés ?',
  'Comparer d’autres versions et la répartition des mots dans des corpus datables. Un copiste ou un chanteur peut conserver ou imiter une formule : l’âge d’un mot, de la version et du manuscrit ne coïncident pas nécessairement.',
  'Pourquoi la date d’un manuscrit n’est-elle pas forcément la date d’une tradition orale ?',
- 'Le manuscrit atteste une version à son époque ; les textes peuvent avoir été transmis, remaniés ou composés avant la copie.'
+ 'Le manuscrit atteste une version à son époque ; les textes peuvent avoir été transmis, remaniés ou composés avant la copie.',
+ 'Pièce A : dans les strophes 6 et 7 de l’hymne 10.129 du Ṛgveda, la voix du poème demande qui peut connaître l’origine du monde. Pièce B : le rapport de Bhagwanpura décrit des céramiques grises trouvées en contexte de fouille. Aucun vers n’est inscrit sur ces poteries ; on n’a pas de document qui relie leurs fabricants à la composition du poème.'
  ],
  'maurya-ashoka':[
  'Un souverain fait graver ses messages dans plusieurs langues. Comment saurais-tu qui en a effectivement reçu un ?',
@@ -160,7 +162,8 @@ registerA1Inquiry({
  'Dans une ville fictive, deux plaques municipales en langues différentes donnent des délais différents sans numéro d’édition. Que comparer avant d’attribuer cet écart à des publics distincts ?',
  'Comparer matériaux, lieux, datation, émetteur et structure du texte. Il peut s’agir de décisions différentes, d’une version abrégée ou d’une erreur de copie. Rechercher un exemplaire contemporain correspondant et un registre d’application.',
  'Qu’est-ce qu’une traduction officielle permet d’affirmer à propos des lecteurs ?',
- 'Elle atteste un choix d’expression ou d’adaptation du producteur, pas automatiquement qui a lu, entendu, compris ou accepté le texte.'
+ 'Elle atteste un choix d’expression ou d’adaptation du producteur, pas automatiquement qui a lu, entendu, compris ou accepté le texte.',
+ 'Trois pièces distinctes : le grand édit XIII évoque la conquête de Kalinga ; l’inscription de Shar-i-Kuna, près de Kandahar, porte un texte en grec et en araméen ; d’autres fragments trouvés à Kandahar portent en grec des passages des édits XII et XIII. Le dossier ne contient ni liste des lecteurs ni témoignage de leur réaction.'
  ],
  'zhou-bronzes':[
  'Une inscription au fond d’un vase dit qu’un homme reçoit une charge. Ce vase est-il l’équivalent d’un annuaire de l’administration ?',
@@ -170,7 +173,8 @@ registerA1Inquiry({
  'Une famille fictive conserve des plaques honorant deux générations de titulaires. Quel dossier pourrait contredire l’idée que la charge était héréditaire ?',
  'Chercher des nominations contemporaines à d’autres familles, les critères officiels ou les vacances de poste. La famille a sélectionné son patrimoine ; une répétition familiale est compatible avec transmission, faveur ou sélection mémorielle.',
  'Pourquoi distinguer le commanditaire d’un objet et la personne dont les paroles sont rapportées ?',
- 'Le commanditaire choisit les mots à retenir et le contexte d’exposition ; les propos attribués ne rendent pas l’objet neutre.'
+ 'Le commanditaire choisit les mots à retenir et le contexte d’exposition ; les propos attribués ne rendent pas l’objet neutre.',
+ 'Pièce A : le grand ding de Yu est un récipient en bronze des Zhou occidentaux. Selon la notice du Musée national de Chine, son inscription intérieure compte 291 caractères : elle rapporte notamment qu’un roi confère un titre à Yu et lui accorde des dons. Pièce B : des os inscrits d’Anyang transmettent des consultations des Shang. Aucun de ces objets ne liste tous les titulaires de charges.'
  ],
  'qin-administration':[
  'Une procédure très précise est retrouvée dans des archives : est-ce la preuve qu’elle a été suivie chaque fois ?',
@@ -180,7 +184,8 @@ registerA1Inquiry({
  'Dans un bureau fictif, une notice prescrit deux signatures. Sur douze décisions conservées, huit ont deux signatures, deux en ont une et deux feuilles sont coupées. Que peux-tu compter sans extrapoler ?',
  'Au moins huit des douze pièces conservées portent deux signatures. Parmi dix documents lisibles à cet endroit, huit en donnent deux. Les deux coupés restent inconnus ; ni le taux complet ni toutes les décisions du bureau ne sont établis.',
  'Quelle différence sépare une trace de transmission d’une trace d’exécution ?',
- 'Une première atteste l’envoi ou la réception de l’ordre ; seule une trace d’action accomplie, reliée au dossier, appuie son exécution.'
+ 'Une première atteste l’envoi ou la réception de l’ordre ; seule une trace d’action accomplie, reliée au dossier, appuie son exécution.',
+ 'À Liye, la lamelle 8-157 conserve une demande du bureau local de Qiling et une réponse du magistrat adjoint de Qianling ; elles portent sur des fonctions à pourvoir. Les annotations signalent des étapes de circulation du courrier. Le dossier n’inclut pas de preuve que les personnes désignées ont commencé leur travail.'
  ],
  'han-xuanquan':[
  'Une liste enregistre des opérations d’un relais. Peux-tu y compter les chevaux réellement présents un jour donné ?',
@@ -190,7 +195,8 @@ registerA1Inquiry({
  'Dans un port fictif, un reçu nomme trois navires arrivés lundi, une note mentionne deux départs mardi et un état de lundi matin compte six navires. Comment estimer l’effectif mardi soir ?',
  'Si les trois arrivées sont postérieures à l’état initial et si les deux départs leur succèdent sans autre changement, l’effectif serait 6 + 3 − 2 = 7. Vérifier dates, identifiants, autres mouvements et périmètre avant d’appeler ce résultat un comptage observé.',
  'Que faut-il pour convertir une série de mouvements en effectif à un instant ?',
- 'Un effectif de départ identifié, une chronologie des entrées et sorties, des unités cohérentes et une couverture suffisante du périmètre.'
+ 'Un effectif de départ identifié, une chronologie des entrées et sorties, des unités cohérentes et une couverture suffisante du périmètre.',
+ 'À Xuanquan, sous les Han, des pièces rapportent des opérations liées au service des chevaux. Par exemple, un rapport identifie un cheval postal par son âge et d’autres caractéristiques pour signaler la dégradation de son état. Une liste d’opérations peut compter plusieurs passages d’un même animal ; aucun inventaire complet à une heure précise ne figure dans ce dossier.'
  ],
  'pheniciens-carthage':[
  'Une amphore du Levant est retrouvée à Carthage. Est-ce le billet d’un voyage direct ?',
@@ -469,6 +475,11 @@ registerA1CharterInstaller(()=>{
 /* Réception complémentaire A1 : les passages existants et les sujets enregistrés ne changent pas. */
 const historyProofReadings={
  histoire:{
+ 'perse-achemenide':['Un partage égal n’est pas écrit dans un simple total','Imagine un second compte, fictif, qui donne 6 QA pour quatre personnes sans préciser les parts. Les distributions (1, 1, 2, 2) et (1,5 ; 1,5 ; 1,5 ; 1,5) ont le même total et la même moyenne. Dans la vraie tablette PF 1321, le scribe précise la part par personne : ce détail, et non la division, établit l’égalité inscrite. De même, « à destination de Sardes » consigne une destination. Pour attester l’arrivée des mêmes personnes, il faudrait relier un document d’arrivée à ce convoi, pas simplement trouver une autre mention de Sardes.'],
+ 'inde-vedique':['Trois horloges qui ne datent pas la même chose','Dans un cas fictif, un poème emploie une formule ancienne, une copie mentionne son année de rédaction et une poterie provient d’une couche datée. L’année de la copie date ce témoin, pas l’invention du poème. La formule peut avoir été conservée ou imitée ; on la compare à d’autres textes pour discuter son ancienneté. La couche situe le dépôt des objets associés, non la langue des habitants à elle seule. Pour relier poème et poterie, il faudrait une preuve indépendante, comme une inscription lisible trouvée en place qui reprenne la formule ; même alors, elle attesterait un usage local, pas la première récitation.'],
+ 'maurya-ashoka':['Identifier le texte avant de comparer les langues','Les deux fragments grecs des édits XII–XIII à Kandahar et la pièce bilingue de Shar-i-Kuna ne sont pas un seul objet coupé en morceaux. Compare le support, le lieu précis et les passages reconnaissables : c’est ce travail qui empêche d’attribuer l’araméen de la pièce bilingue à l’édit XIII. Les langues montrent que le producteur du texte a adapté son expression. Pour savoir si quelqu’un l’a entendu puis appliqué, on chercherait une reprise datée du message ou une trace locale de son application.'],
+ 'zhou-bronzes':['Qui parle, qui commande, qui est compté ?','D’après la notice muséale, l’inscription du bronze présente une décision du roi en faveur de Yu. Le récipient, lui, conserve cette mémoire du côté de Yu et de sa famille. Ce n’est pas la même chose qu’une liste tenue et mise à jour par la cour. Imagine qu’un autre bronze nomme un bénéficiaire sans lien familial dans une charge comparable : ce serait un indice contre une transmission exclusivement familiale, à condition de vérifier la charge et la période. Un deuxième bronze de la même famille ne suffit pas à démontrer une règle héréditaire.'],
+ 'han-xuanquan':['Trois lignes d’archive, combien de chevaux ?','Registre fictif pour un seul relais : à 8 h il reste deux chevaux, A et B. À 9 h A sort ; à 10 h A revient ; à 11 h C arrive. Les trois lignes nouvelles correspondent à trois mouvements, mais ne concernent que deux chevaux différents : A et C. Si le relevé couvre tous les changements de 8 h à 11 h, le stock final est de trois chevaux (2 − 1 + 1 + 1). Sans état de départ ni assurance sur les mouvements manquants, on ne pourrait pas transformer ces trois lignes en inventaire.'],
  nil:['Lire la palette sans transformer la scène en carte','Sur la palette, on peut décrire le roi, sa couronne et le captif. La notice du musée situe sa découverte à Nekhen : c’est un renseignement sur l’objet, pas forcément sur le lieu d’une bataille. Imagine qu’un vase moderne représentant un couronnement soit découvert loin de la capitale : le lieu où on le retrouve n’est pas celui où la scène s’est produite. À Nekhen aussi, commence par séparer trois questions : ce que montre l’image, ce que propose son interprétation et ce que la provenance atteste. Pour proposer une frontière datée, il faudrait des indices localisés ailleurs, par exemple des marques administratives contemporaines.'],
  'nubie-kerma':['Comparer une tombe et un monument urbain','Sur la fiche E24069, « tombe L24 » répond à une question de contexte : où l’objet a-t-il été retrouvé ? Un trait du décor est-il visible sur la pierre ou seulement sur une restitution ? Vérifie cela avant de comparer des motifs. La Deffufa de Kerma donne un autre indice : un ouvrage monumental s’insère dans un ensemble urbain. On peut comparer des traces d’investissement, mais ni la fonction des pièces ni leur époque ne coïncident. Pour faire de ces deux observations l’histoire d’une même institution, il faudrait des attestations qui relient les deux lieux dans le temps.'],
  indus:['Même proportion ne veut pas dire même moule','Deux briques fictives mesurent 6 × 12 × 24 cm et 8 × 16 × 32 cm, suivant l’ordre épaisseur, largeur, longueur. Divise la première série par 6, la seconde par 8 : les deux donnent 1 : 2 : 4. Le rapport est commun, pas la taille. Il est compatible avec une recette de dimensions transmise entre ateliers, comme avec une norme imposée. Pour les départager, cherche dans des contextes datés comment les ateliers produisaient, et des traces distinctes de contrôle plutôt qu’une troisième brique du même rapport.'],
