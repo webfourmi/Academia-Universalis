@@ -131,9 +131,12 @@ dimensions des tableaux et empreinte de révision. Pour une modification
 `node scripts/compile-vector-dossier.cjs --record-hash` et
 `npm run content:generate`.
 
-Le dossier est accessible depuis l’accueil des maths et les cours de
-trigonométrie, de vecteurs et de dérivation. Il dispose de ses propres
-clés pour les réponses, notes, quiz et rappels : aucun cours ni résultat
-précédent n’est réassigné. Les deux scripts du dossier sont précachés.
-Ce lot n’installe pas le script de migration de l’archive et ne remplace
-pas le cours d’histoire.
+Depuis la V0.64.9, le dossier est le contenu courant de `math-a1-13`,
+au cycle III. Le routeur garde l’ancienne adresse du dossier comme alias.
+Cours, quiz, exercices et révisions reprennent les rubriques mathématiques
+habituelles. Les clés des activités du dossier V0.64.8 sont conservées ; les
+anciennes clés et les productions du cours de vecteurs restent accessibles sous
+« Ancienne version et réponses conservées ». Les validations acquises ne sont
+pas réattribuées au nouveau quiz, et une copie de cours téléchargeable
+actualisée propose le nouveau texte. Aucune ancienne copie n’est écrasée
+automatiquement. Les scripts du nouveau cours restent précachés.

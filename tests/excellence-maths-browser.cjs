@@ -61,7 +61,7 @@ const {chromium,devices}=require('playwright');
   async function checkOpeningCases(){
    const opening=page.locator('#a1-inquiry-opening');
    for(const [id,data,reading] of openingCases){
-    await page.evaluate(id=>showMath(id),id);
+    await page.evaluate(id=>showMath(id==='math-a1-13'?mathMouvementArchiveId:id),id);
     assert.match(await opening.locator('[data-a1-inquiry-setup]').textContent(),data,id);
     assert.equal(await opening.locator('[data-a1-inquiry-feedback] details').count(),0,id);
     assert.match(await page.locator('#view').textContent(),reading,id);
@@ -69,7 +69,8 @@ const {chromium,devices}=require('playwright');
   }
   await checkOpeningCases();
   const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,36)}));
-  for (const [,data] of openingCases) assert.match(copy,data);
+  for (const [id,data] of openingCases) if(id!=='math-a1-13')assert.match(copy,data);
+  assert.match(copy,/Un drone suit un segment de 120 m/);
   await page.evaluate(()=>showMath('fondements-2'));
   assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);
   const oldTransfer=page.locator('[data-math-transfer-feedback]');
@@ -124,7 +125,7 @@ const {chromium,devices}=require('playwright');
   assert.match(await page.evaluate(()=>S.notes['math-fondements-2-transfert-v064-tentative']),/divisible/);
   assert.equal(await page.locator('#view').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
   for(const id of await page.evaluate(()=>mathFoundationLessons.slice(6).map(l=>l.id))){
-   await page.evaluate(id=>showMath(id),id);
+   await page.evaluate(id=>showMath(id==='math-a1-13'?mathMouvementArchiveId:id),id);
    assert.equal(await freshSeminar.count(),1,id);
    assert.equal(await priorSeminar.count(),1,id);
    assert.equal(await freshSeminar.locator('..').getAttribute('data-seminar-key'),'math-'+id+'-seminaire-v064');
