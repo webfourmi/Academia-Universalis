@@ -10,7 +10,7 @@ const {chromium,devices}=require('playwright');
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   const scope=await p.evaluate(()=>{
    const courses=glossaryCourses().filter(c=>['chinois','methode'].includes(c.key));
-   return {counts:Object.fromEntries(courses.map(c=>[c.key,c.lessons.filter(l=>a1InquiryFor(c.key,l.id)?.length===8).length])),
+   return {counts:Object.fromEntries(courses.map(c=>[c.key,c.lessons.filter(l=>[8,9].includes(a1InquiryFor(c.key,l.id)?.length)).length])),
     rows:[...a1WorkedExamples].filter(([key])=>/^(chinois|methode):/.test(key))
      .map(([key,[title,data,reasoning,,url]])=>[key.split(':'),title,data,reasoning,url]),
     clips:Object.keys(a1MandarinClips)};

@@ -171,7 +171,7 @@ function mountA1MandarinListening(root,lesson){
  const exercise=a1ChinoisSupplement.audio[lesson.id]; if(!exercise)return;
  const [phrase,pinyin,task,answer]=exercise;
  const section=document.createElement('section');
- section.className='card a1-mandarin-audio';section.id='a1-mandarin-audio';
+ section.className='card a1-mandarin-audio';section.id='a1-mandarin-audio';section.tabIndex=-1;
  const mk=(type,txt)=>{const el=document.createElement(type);el.textContent=txt;return el;};
  section.append(mk('h3','Écouter et vérifier'),mk('p',task));
  const btn=mk('button','Écouter le dialogue');btn.type='button';
@@ -195,5 +195,19 @@ function mountA1MandarinListening(root,lesson){
   }catch{status.textContent='Lecture audio indisponible. Utilise la transcription comme exercice de lecture.';}
  };
  section.append(btn,status,transcript);
+ const opening=root.querySelector('#a1-inquiry-opening');
+ const form=opening?.querySelector('form');
+ if(form){
+  const linkTo=(id,label)=>{
+   const link=mk('a',label);link.href='#'+id;
+   link.onclick=event=>{event.preventDefault();jumpToStudySection(id);};
+   return link;
+  };
+  const entry=mk('p','');
+  entry.append(linkTo(section.id,'Aller à l’écoute de l’atelier'));
+  if(lesson.id!=='a1-ecoute-reparation')entry.append(' : entraînement distinct du dossier écrit.');
+  form.before(entry);
+  const back=mk('p','');back.append(linkTo(opening.id,'Revenir à ma première réponse'));section.append(back);
+ }
  (root.querySelector('#lesson-labs')??root).append(section);
 }

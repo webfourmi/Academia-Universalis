@@ -27,6 +27,7 @@ jobs:
       - run: node tests/a1-programmes.cjs
       - run: node tests/excellence-psychologie-examens.cjs
       - run: node tests/excellence-economie-logique.cjs
+      - run: node tests/excellence-chinois-methodologie.cjs
       - run: node tests/engineering.cjs
       - run: node tests/engineering-code.cjs
       - run: node tests/engineering-project-state.cjs
@@ -59,6 +60,7 @@ jobs:
           node tests/excellence-economie-revision-browser.cjs
           node tests/excellence-logique-revision-browser.cjs
           node tests/excellence-chinois-methodologie-suite-browser.cjs
+          node tests/excellence-chinois-revision-browser.cjs
           node tests/excellence-informatique-ingenierie-browser.cjs
           node tests/excellence-transfer-browser.cjs
           node tests/excellence-maths-browser.cjs

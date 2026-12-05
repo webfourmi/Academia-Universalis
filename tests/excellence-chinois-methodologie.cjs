@@ -39,3 +39,26 @@ const mean=x=>x.reduce((a,b)=>a+b)/x.length, target=x=>x.filter(v=>v<10).length;
 assert.equal(target([6,9,12]),target([4,15,7]));
 assert.ok(mean([4,15,7])<9&&mean([4,18,7])>9);
 console.log('Excellence phase 7 : audio inédit, alignement, indépendance et données bornées vérifiés.');
+const chinese=vm.runInContext(`({
+ rows:campusCatalog().find(c=>c.key==='chinois').lessons.map(l=>[l.id,a1InquiryFor('chinois',l.id)]),
+ blocks:a1SubjectBlocks('chinois').map(x=>x[2]),
+ exams:writtenProjects.filter(p=>/^chinois-.*examen/.test(p.id)),
+ audio:a1ChinoisSupplement.audio
+})`,context);
+assert.equal(chinese.rows.length,17);
+assert.deepEqual(Array.from(chinese.blocks,b=>b.length),[5,5,3,4]);
+assert.deepEqual(Array.from(chinese.blocks.flat()).sort(),Array.from(chinese.rows,([id])=>id).sort());
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(chinese.rows.map(([,row])=>row.slice(0,8)))).digest('hex'),
+ 'c9ff7956a5b1fce4b5f3b368de05afd0f7904dd507b92d054ba70f45a1202d3b');
+for(const [id,row] of chinese.rows)assert.ok(row.length===9&&row[8].length>=70,id);
+assert.equal(chinese.exams.length,5);
+for(const {id,rubric} of chinese.exams) assert.equal(rubric.reduce((sum,s)=>sum+Number(s.match(/(\d+) points$/)[1]),0),20,id);
+assert.equal(Object.keys(chinese.audio).length,6);
+assert.match(chinese.audio.tons[1],/mā · mǎ · má · mà/);
+assert.match(chinese.audio['a1-questions'][1],/Bú shì/);
+assert.match(chinese.audio['a1-nombres'][3],/Deux tasses de thé et un verre d’eau/);
+assert.match(chinese.audio['a1-temps'][3],/Demain, 10 h 30, entrée de l’école/);
+assert.match(chinese.audio['a1-itineraire'][3],/Tourner à droite, puis bibliothèque à gauche/);
+assert.match(chinese.audio['a1-ecoute-reparation'][3],/Demain à 11 h, à l’entrée de la bibliothèque/);
+assert.doesNotMatch(chinese.rows.find(([id])=>id==='a1-ecoute-reparation')[1][8],/明天|十一点|11 h|bibliothèque/);
+console.log('Chinois A1 : 17 dossiers, cinq barèmes sur 20, six activités d’écoute et aucune réponse divulguée dans l’énoncé d’écoute.');
