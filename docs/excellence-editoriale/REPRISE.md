@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Candidate **V0.65.1**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -18,8 +18,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 
 | 11 · quiz | [Priorités](11-priorites-quiz.md). Enchaînement établi à partir de l’inventaire et des cycles. |
 
+| 12 · lot 1 | [Quiz des pilotes et du cycle I de logique](12-lot1-quiz.md). Trois cours complétés, sept cours au seuil. 31 suites statiques et test ciblé Chromium mobile réussis. |
+
 ## Prochain point de reprise
 
-Phase 12, lot 1. Compléter les trois leçons du cycle I de logique, donner les données nécessaires dans la question d’Irhoud et vérifier les quiz des deux parcours de vecteurs. Poursuivre l’audit éditorial des autres chapitres par matière.
+Phase 12, lot 2. Compléter les six cours du cycle II de logique. Poursuivre l’audit éditorial des autres chapitres par matière.
 
 La fusion relève de la phase 14 après les contrôles globaux et nouvelle validation.

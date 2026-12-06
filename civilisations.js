@@ -207,8 +207,16 @@ function evolutionAnatomy(){
 return '<figure class="history-overview"><svg viewBox="0 0 340 150" width="100%" role="img" aria-label="Comparaison schématique de deux formes de boîte crânienne"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 85 Q5 20 85 25 Q145 25 145 75 L125 95 L125 116 L90 116 L70 96 Z"/><path d="M190 85 Q165 12 235 12 Q300 12 305 75 L285 95 L285 116 L250 116 L230 96 Z"/><path d="M82 89 L112 89 M242 89 L272 89"/></g><g fill="currentColor" font-size="10" text-anchor="middle"><text x="83" y="135">Forme allongée</text><text x="247" y="135">Forme plus globulaire</text></g></svg><figcaption>Schéma conceptuel, non métrique, non reproduction de fossiles : évolution en mosaïque de la face et de la boîte crânienne. Voir Hublin et al. [3].</figcaption></figure>';
 }
 const evolutionQuizItems=[['Que date la thermoluminescence du silex ?',['La dernière chauffe suffisante','La naissance du fabricant','La formation de la roche'],0,'Le signal est réinitialisé par une chauffe suffisante.'],['Quel est le recouvrement des deux intervalles publiés ?',['254 000–349 000','281 000–318 000','286 000–315 000'],1,'Le maximum des bornes basses et le minimum des bornes hautes donnent 281 000–318 000.'],['Que signifie évolution en mosaïque ?',['Tous les caractères changent ensemble','Les caractères évoluent à des rythmes différents','Les espèces suivent une échelle'],1,'La face et la boîte crânienne peuvent évoluer différemment.'],['Que démontre le génome étudié par Slon et al. ?',['Une origine unique de Sapiens','Une filiation directe de tous les humains','Une reproduction entre Néandertaliens et Denisoviens'],2,'Cet individu avait une mère néandertalienne et un père denisovien.']];
+const evolutionQuizIntervals='Âges publiés à Jebel Irhoud. Silex chauffés de la couche 7 : 281 000 à 349 000 ans. Dent d’Irhoud 3 : 254 000 à 318 000 ans.';
+
 function evolutionQuiz(lesson){
-return '<h3>Quiz complémentaire</h3>'+evolutionQuizItems.map(([q,opts,a,why],i)=>'<fieldset><legend>'+e(q)+'</legend>'+opts.map((o,j)=>'<label class="quiz-option"><input type="radio" name="evo-extra-'+i+'" value="'+j+'"> '+e(o)+'</label>').join('')+'<button type="button" data-evo-answer="'+a+'" data-evo-why="'+e(why)+'">Vérifier</button><p role="status"></p>'+historySectionLinks(lesson, [[4],[4],[3],[5]][i], 'Passage du cours.')+'</fieldset>').join('');
+  const sections=[4,4,3,5];
+  return '<h3>Quiz complémentaire</h3>'+evolutionQuizItems.map(([question,options,answer,why],index)=>
+    `<fieldset><legend>${e(question)}</legend>${index===1?`<p>${e(evolutionQuizIntervals)}</p>`:''}
+      ${options.map((option,i)=>`<label class="quiz-option"><input type="radio" name="evo-extra-${index}" value="${i}"> ${e(option)}</label>`).join('')}
+      <button type="button" data-evo-answer="${answer}" data-evo-why="${e(why)}">Vérifier</button><p role="status"></p>
+      ${historySectionLinks(lesson,[sections[index]],'Passage du cours.')}</fieldset>`
+  ).join('');
 }
 
 function migrationCardDefinitions(){return [["Que prouve une occupation datée ?","Une présence locale, pas une filiation ni un itinéraire."],["Où se trouve Dmanisi ?","Dans le Caucase, en Géorgie."],["Âge des occupations de Dmanisi selon l’étude de 2022 ?","Environ 1,80–1,76 Ma."],["Volume endocrânien de D4500 ?","546 cm³."],["Que désigne le Sahul ?","Australie et Nouvelle-Guinée réunies lors des bas niveaux marins."],["Quel fossile a été découvert à Misliya ?","Un maxillaire attribué à Homo sapiens."],["Datation proposée de Misliya ?","194–177 ka, estimation discutée."],["Datation proposée de Madjedbebe ?","Environ 65 ka, estimation discutée."],["Que trouve-t-on à White Sands ?","Des empreintes humaines datées vers 23–21 ka."],["Que mesure la luminescence OSL ?","Le temps depuis la dernière exposition lumineuse des grains."],["Quel biais affecte les graines aquatiques ?","Le carbone ancien peut augmenter leur âge apparent."],["1,80 Ma équivaut à combien de ka ?","1 800 ka."]];}
@@ -423,6 +431,19 @@ function renderPracticeQuiz([question, options]) {
     ).join('')}</fieldset>
     <button>Vérifier cet exercice</button>
     <p role="status"></p>
+  </form>`;
+}
+
+function renderQuizComplement(lesson) {
+  return `<form id="lesson-quiz-complement">
+    <h3>Questions complémentaires</h3>
+    ${lesson.quizComplement.map(([question,options,,,section],index)=>`
+      <fieldset style="min-inline-size:0"><legend>${e(question)}</legend>
+        ${options.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="complement-${index}" value="${choice}" required> ${e(option)}</label>`).join('')}
+        ${historySectionLinks(lesson,Number.isInteger(section)?[section]:[],'Passage du cours.')}
+        <p data-complement-feedback></p>
+      </fieldset>`).join('')}
+    <button>Vérifier mes réponses</button><p role="status"></p>
   </form>`;
 }
 
@@ -893,7 +914,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <p role="status" id="quiz-result"></p>
       </form>
       ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
-      ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}`;
+      ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}
+      ${lesson.quizComplement?.length?renderQuizComplement(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
         ${historyWorkMarkup(directedWork,noteKey+':td:0')}</section>`:''}
       ${lesson.seminar ? `<h3 class="au-activity-heading au-seminar-heading" id="lesson-seminar" tabindex="-1">Séminaire</h3><p>${lesson.seminar}</p>${seminarAnswer("seminar-answer", noteKey+":seminaire",{question:seminarQuestionText(lesson.seminar),correction:assessmentGuide?.rubric?"seminar-course-guide":seminarCorrection?"seminar-course-correction":""})}${historySeminarFeedback(lesson,assessmentGuide,key==='histoire')}${seminarCorrection?`<details class="card" id="seminar-course-correction"><summary>Corrigé indicatif du séminaire</summary>${seminarModelAnswer(`<p data-seminar-rubric>${e(seminarCorrection)}</p>`)}<p>Ce corrigé pré-rédigé ne constitue pas une évaluation individualisée.</p></details>`:""}` : ''}
@@ -1076,6 +1098,22 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(lesson.practiceQuiz)bindChoiceQuiz(v.querySelector('#lesson-practice-quiz'),{
     key:lessonQuizKey(key,lesson.id,'application'),items:[lesson.practiceQuiz],names:['practice-answer']
   });
+  const complement=v.querySelector('#lesson-quiz-complement');
+  if(complement){
+    const items=lesson.quizComplement.map(item=>item.slice(0,4));
+    const corrections=complement.querySelectorAll('[data-complement-feedback]');
+    bindChoiceQuiz(complement,{
+      key:lessonQuizKey(key,lesson.id,'complement'),items,names:items.map((_,index)=>'complement-'+index),
+      onResult:(choices,score,feedback)=>{
+        items.forEach(([,options,answer,why],index)=>{
+          const prefix=choices[index]===answer?'Réponse correcte. ':'Réponse attendue. ';
+          corrections[index].textContent=prefix+options[answer]+' '+why;
+        });
+        feedback.textContent=`${score} / ${items.length} réponses correctes.`;
+      },
+      onReset:()=>corrections.forEach(node=>node.replaceChildren())
+    });
+  }
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   bindPathResearch(v,noteKey);
   bindLessonPath(v,course,vectorApplied?{...lesson,quizItems:appliedQuiz,revision:(lesson.revision??1)+1}:lesson);

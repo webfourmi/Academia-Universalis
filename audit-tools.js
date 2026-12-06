@@ -3495,9 +3495,18 @@ function offlineCourseDocument(course) {
     const [caption,columns,rows]=lesson.diagram||[];
     const table=lesson.diagram?`<table><caption>${text(caption)}</caption><thead><tr>${columns.map(col=>`<th scope="col">${text(col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${text(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
     const vectorApplied=isEngineeringVectorLesson(course.key,lesson.id);
-    const quiz=vectorApplied?'<h3>Quiz</h3>'+engineeringVectorQuizItems().map(([question,options,index,why])=>
-      '<p>'+e(question)+'</p><ol>'+options.map(option=>'<li>'+e(option)+'</li>').join('')+'</ol>'+
-      '<details><summary>Réponse</summary><p>'+e(options[index])+' · '+e(why)+'</p></details>').join(''):lesson.quiz?`<h3>Quiz</h3><p>${text(lesson.quiz[0])}</p><ol>${lesson.quiz[1].map(option=>`<li>${text(option)}</li>`).join('')}</ol><details><summary>Réponse</summary><p>${text(lesson.quiz[1][lesson.quiz[2]])} · ${text(lesson.quiz[3])}</p></details>`:'';
+    const evolution=course.key==='histoire'&&lesson.id==='evolution-humaine';
+    const quizItems=vectorApplied?engineeringVectorQuizItems():[
+      lesson.quiz?historyQuiz(lesson):null,lesson.practiceQuiz,...(lesson.quizComplement||[])
+    ].filter(Boolean);
+    const intervalQuestion=evolution?quizItems.length+1:-1;
+    if(evolution)quizItems.push(...evolutionQuizItems);
+    const quiz=quizItems.length?'<h3>Quiz</h3>'+quizItems.map(([question,options,answer,why,section],itemIndex)=>`
+      <p>${text(question)}</p>${itemIndex===intervalQuestion?`<p>${text(evolutionQuizIntervals)}</p>`:''}
+      <ol>${options.map(option=>`<li>${text(option)}</li>`).join('')}</ol>
+      <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p>
+        ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
+      </details>`).join(''):'';
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
     const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
       lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():

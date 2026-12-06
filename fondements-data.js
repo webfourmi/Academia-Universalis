@@ -81,6 +81,20 @@ const logicLessons = [
     activity: "Analysez « La dépense dépasse la recette prévue, donc le projet nécessite une autre source de financement. » Repérez la raison donnée et la conclusion. Expliquez quelle condition rend nécessaire le financement supplémentaire. Donnez enfin un cas où la raison est vraie mais où le financement supplémentaire pourrait être évité.",
     correction: "La raison donnée est que la dépense dépasse la recette prévue. La conclusion propose une solution précise : trouver une autre source de financement. Si les dépenses prévues doivent être maintenues et que la recette annoncée représente toutes les ressources déjà disponibles, il reste une somme à couvrir. Imaginez maintenant que la dépense soit de 1 050 € pour 1 000 € de recettes et qu’on puisse supprimer une dépense facultative de 50 €. L’écart annoncé était réel mais le budget révisé est équilibré. Le raisonnement a besoin d’une contrainte qui exclut cette révision. Si vous avez écrit « dépassement » dans la conclusion, reprenez la distinction entre la raison et la décision dans la première partie.",
     quiz: ['« La dépense dépasse la recette prévue, donc le projet nécessite une autre source de financement. » Quelle est la conclusion de ce raisonnement ?', ['La dépense dépasse la recette.', 'Le projet nécessite une autre source de financement.', 'Une source était prévue.'], 1, 'La personne donne le dépassement comme raison. Après « donc », elle dit ce qu’elle en conclut : le projet nécessite une autre source de financement.'],
+    quizComplement: [
+      ['« Il faudrait prolonger les horaires au rez-de-chaussée, puisque l’étage de la bibliothèque ferme. » Quelle raison la personne donne-t-elle ?', [
+        'L’étage ferme.', 'Il faut prolonger les horaires.', 'Le rez-de-chaussée est complet.'
+      ], 0, '« Puisque » introduit ici la raison. La fermeture est donc la prémisse explicite, même si elle vient après la conclusion. Le texte ne donne aucune information sur l’occupation du rez-de-chaussée.', 0],
+      ['« L’étage ferme. Des lecteurs n’auront plus de place aux heures habituelles. Il faudrait donc ouvrir plus tard en bas. » Quelle hypothèse relie le manque de places à cette solution ?', [
+        'L’étage fermera sans interruption.', 'Les lecteurs concernés pourront venir sur les heures ajoutées.', 'Tous les lecteurs préfèrent le rez-de-chaussée.'
+      ], 1, 'Le problème est déjà formulé. Il reste à établir que des lecteurs concernés pourront utiliser les nouveaux horaires. Les deux autres propositions ne disent rien sur l’utilité de ce créneau pour ces lecteurs.', 1],
+      ['« La salle B est libre ce soir, donc déplaçons-y la réunion de 25 personnes. » Quel cas met en défaut ce conseil tout en laissant vraie la raison donnée ?', [
+        'La salle B est réservée et peut accueillir 30 personnes.', 'La salle B est libre et remplit toutes les conditions de la réunion.', 'La salle B est libre et ne peut accueillir que 12 personnes.'
+      ], 2, 'Les 12 places laissent 13 personnes sans place. La salle reste libre, mais sa disponibilité ne suffit pas à justifier le déplacement. Une réservation contredirait plutôt la prémisse.', 2],
+      ['« Le laboratoire a reçu 20 cartouches, donc toutes les équipes pourront faire leur essai demain. » Chaque essai utilise une cartouche et tous nécessitent le même modèle. Que faut-il vérifier pour établir que la livraison suffit ?', [
+        'Le nombre d’essais prévus et combien des 20 cartouches sont du modèle requis.', 'La date de la livraison et le nombre de cartons.', 'Le nom du fournisseur et le prix de la livraison.'
+      ], 0, 'Il faut une cartouche du bon modèle par essai. Pour 18 essais et 16 cartouches du bon modèle, deux essais resteraient sans cartouche malgré la livraison de 20. Le nombre d’essais et le stock utilisable permettent ce contrôle.', 2]
+    ],
     seminar: "Une reformulation charitable peut-elle devenir trop généreuse avec l’auteur ? Reprenez l’argument de budget qui précède. Proposez une hypothèse plausible et une autre qui renforcerait le texte au-delà de ce qu’il dit. Pour chacune, précisez quelle information aiderait à en juger.",
     review: "À J+2, expliquer comment reconnaître la conclusion même lorsqu’elle apparaît en premier. À J+7, reconstruire l’argument sur le vernissage proposé dans le rappel actif, puis traiter le cas inédit de la numérisation.",
     sources: [argumentation, ["P. D. Magnus et al.", "forall x: Calgary · chapitre 1, Arguments", "2019", "https://openlogicproject.org/wp-content/uploads/2019/03/forallxyyc.pdf#page=11", "Comparer les rôles de la prémisse et de la conclusion à partir des exemples d’ouverture.", "anglais", "06/12/2026"]]
@@ -100,6 +114,20 @@ const logicLessons = [
     activity: 'Donnez un contre-exemple à « Si le projet est adopté, un rapport est publié. Un rapport est publié. Donc le projet est adopté. »',
     correction: 'Le règlement impose un rapport après tout vote, y compris en cas de rejet. Un projet rejeté peut donc donner lieu à un rapport alors que la conclusion est fausse.',
     quiz: ['Pour invalider une forme, il suffit d’un cas où…', ['les prémisses et la conclusion sont vraies.', 'les prémisses sont vraies et la conclusion est fausse.', 'les prémisses sont fausses.'], 1, 'Ce cas montre que la conclusion ne découle pas nécessairement des prémisses.'],
+    quizComplement: [
+      ['« Tous les livres sont rouges. Ce volume est un livre. Donc il est rouge. » La première prémisse est fausse dans notre bibliothèque. Comment classer l’argument ?', [
+        'Solide, si le volume examiné se trouve être rouge.', 'Invalide, puisque la première prémisse est fausse.', 'Valide, avec une prémisse fausse, donc non solide.'
+      ], 2, 'Si tous les livres étaient rouges et si le volume était un livre, il serait rouge dans toute situation où ces prémisses sont vraies. La forme est valide. La solidité exige aussi que les prémisses soient effectivement vraies.', 0],
+      ['Le règlement dit « Toute inscription confirmée donne droit à un courriel ». L’inscription de Sam est confirmée. Quelle conclusion suit nécessairement ?', [
+        'Sam a droit à un courriel.', 'Sam a déjà reçu le courriel.', 'Les personnes sans confirmation ne reçoivent aucun courriel.'
+      ], 0, 'Le règlement relie la confirmation au droit à un courriel. La confirmation étant donnée, ce droit suit. La réception du courriel et le traitement des autres inscriptions demandent des informations supplémentaires.', 1],
+      ['« Toute fiche validée est datée. Cette fiche est datée. Donc elle est validée. » Quel cas est un contre-exemple à cette inférence ?', [
+        'Une fiche validée et datée.', 'Un brouillon daté, jamais validé.', 'Une fiche validée et non datée.'
+      ], 1, 'Le brouillon est daté et peut exister avec la règle qui exige une date pour les fiches validées. Les deux prémisses peuvent donc être vraies malgré une conclusion fausse. La fiche validée et non datée enfreindrait déjà la règle.', 2],
+      ['« Si un atelier est complet, les inscriptions sont fermées. Les inscriptions sont fermées. Donc l’atelier est complet. » Quelle règle supplémentaire suffirait à rendre ce raisonnement valide ?', [
+        'Un atelier complet accueille au moins un participant.', 'Les inscriptions à un atelier sont parfois ouvertes le matin.', 'Lorsque les inscriptions sont fermées, l’atelier est complet.'
+      ], 2, 'La règle ajoutée relie la fermeture au fait que l’atelier est complet dans le sens requis. Dès lors, la fermeture suffit à conclure. Il reste à vérifier que ce nouveau règlement correspond bien à la pratique.', 2]
+    ],
     seminar: 'En quoi une bonne déduction peut-elle être un mauvais argument dans la pratique ?',
     review: 'À J+2, construisez un autre exemple. À J+7, expliquez validité et vérité en deux phrases.',
     sources: [argumentation]
@@ -119,6 +147,20 @@ const logicLessons = [
     activity: 'Un sondage dans un club de lecture trouve que 85 % des répondants lisent chaque semaine. Proposez une conclusion prudente et un recrutement pour étudier toute l’université.',
     correction: 'Parmi les membres du club interrogés, 85 % déclarent lire chaque semaine. Tirer des invitations dans différentes filières et années, puis documenter la non-réponse, améliorerait la portée de l’enquête sur l’ensemble de l’université.',
     quiz: ['Quel changement traite en priorité le biais de sélection ?', ['Interroger plus de membres du même club.', 'Recruter dans la population visée.', 'Arrondir le pourcentage.'], 1, 'Le recrutement doit permettre d’atteindre d’autres groupes que les lecteurs du club.'],
+    quizComplement: [
+      ['Un club de lecture compte 80 répondants, dont 60 déclarent lire chaque semaine. Quelle conclusion est directement étayée par ces réponses ?', [
+        '75 % des répondants du club déclarent lire chaque semaine.', '75 % de tous les membres du club lisent chaque semaine.', '75 % des étudiants de l’université lisent chaque semaine.'
+      ], 0, '60 divisé par 80 donne 0,75. Cette proportion porte sur les répondants et sur leurs déclarations. Pour l’étendre aux autres membres ou à toute l’université, il faut examiner comment ils ont été recrutés et qui a répondu.', 0],
+      ['Pour estimer la fréquentation de la bibliothèque dans toute l’université, on interroge 1 000 étudiants en les abordant uniquement à l’entrée de la bibliothèque. Quel problème persiste malgré les 1 000 réponses ?', [
+        'Une proportion ne peut pas être calculée avec 1 000 réponses.', 'Le recrutement exclut les étudiants qui ne viennent jamais sur place.', 'Le résultat est forcément trop faible.'
+      ], 1, 'Les étudiants absents du lieu de recrutement ne peuvent pas entrer dans cet échantillon. Augmenter le nombre d’entretiens au même endroit ne donne aucune chance de répondre à ceux qui ne viennent jamais.', 1],
+      ['Chaque filière est invitée à un sondage sur le temps de lecture. Dans chaque filière, les étudiants déjà inscrits à un club répondent bien plus souvent. Quelle vérification aide à juger la portée du résultat ?', [
+        'Compter combien de mots contient le questionnaire.', 'Comparer les deux dernières réponses reçues.', 'Calculer les taux de réponse des membres et des non-membres du club, lorsque ces statuts sont connus.'
+      ], 2, 'Une invitation large couvre les filières, mais la participation peut encore favoriser un groupe. Les taux de réponse par groupe aident à repérer ce déséquilibre. Ils ne donnent pas à eux seuls le temps de lecture des absents.', 1],
+      ['Deux groupes reçoivent des questions différentes sur la lecture. Le groupe de lettres lit « Lisez-vous régulièrement ? », le groupe de sciences lit « Lisez-vous au moins un livre par semaine ? ». Quel suivi aide à distinguer un effet de filière d’un effet de formulation ?', [
+        'Répartir au hasard les deux formulations à l’intérieur de chaque filière, puis comparer les réponses.', 'Augmenter les effectifs en gardant une seule formulation par filière.', 'Moyenner les deux taux obtenus.'
+      ], 0, 'Dans le premier sondage, la filière et la formulation changent ensemble. Donner chaque formulation à une partie de chaque filière permet de comparer les mots à filière identique et les filières à formulation identique.', 2]
+    ],
     seminar: 'Un public volontaire peut-il être exactement le public pertinent pour une question ?',
     review: 'À J+2, redéfinissez population et échantillon. À J+7, auditez une statistique publique.',
     sources: [argumentation]
