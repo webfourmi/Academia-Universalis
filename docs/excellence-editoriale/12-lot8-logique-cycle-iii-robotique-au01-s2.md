@@ -48,7 +48,12 @@ Les 14 chapitres proposent cinq questions corrigées chacun. Les 56 nouvelles qu
 - 31 suites statiques réussies. Les 131 ressources critiques et les 51 facultatives figurent dans le manifeste généré. Le contrôle C++ du projet AU‑01 réussit.
 - La FNC, la résolution, le passage par zéro du compteur, les résidus, le seuil par essai et le calcul du délai ont été contrôlés par un calcul indépendant.
 - Le test Chromium mobile contrôle l’accès aux deux parcours, ouvre les 14 cours et soumet les 70 questions. Il vérifie les renvois, les copies et la reprise hors connexion.
+- Les 54 suites navigateur réussissent avec Chromium en contextes isolés. Le scénario de migration depuis la V0.70.0 retrouve trois tentatives historiques et trois annotations, y compris après un rechargement hors connexion.
+
+## Mise à jour
+
+La V0.71.0 a passé la recette locale. [Demande de fusion n° 108](https://github.com/webfourmi/Academia-Universalis/pull/108).
 
 ## Point de reprise
 
-Terminer la recette générale et contrôler la publication. Le prochain lot reprend deux matières de première année. Le cycle II de physique commence par `physique:forces`. Les mathématiques appliquées du premier semestre reprennent à `mathematiques-appliquees:equations-calibrage`.
+Contrôler la publication. Le cycle II de physique commence par `physique:forces`. Les mathématiques appliquées du premier semestre reprennent à `mathematiques-appliquees:equations-calibrage`.
