@@ -10,9 +10,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 | 3 | [Guides par matière](03-guides.md). Correspondance vérifiée avec les 43 registres chargés et repérage des modules ingénieur A1–A5. |
 | 4 | [Architecture des chapitres](04-architecture.md). Projection vérifiée dans les lecteurs existants et les générateurs. |
 | 5 | [Comité éditorial virtuel](05-comite.md). Six passes et six preuves attendues, statut des évaluations explicite. |
+| 6 | [Comparaison avant/après](06-avant-apres.md). Trois chapitres intégrés, générateurs vérifiés, 31/31 suites statiques. |
 
 ## Prochain point de reprise
 
-Phase 6. Réécrire les trois leçons localisées dans 00-etat-des-lieux.md. Vérifier leurs sources, réexécuter les exemples, garder les activités et produire le comparatif.
+Phase 7. Exécuter six lectures distinctes sur le texte livré, intégrer leurs observations et appliquer le barème sur 100 aux trois pilotes.
 
 La phase 9 demande la validation personnelle du style sur les trois pilotes. La phase 10 et la fusion sont soumises à cette décision.

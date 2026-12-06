@@ -40,6 +40,12 @@ async function check(browser,width) {
       await page.evaluate(id=>spaceLesson('histoire',id,'lesson-history-td'),id);
       assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-history-td');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3));
+      if(id==='evolution-humaine'){
+        const figure=page.getByRole('img',{name:/Humains, chimpanzés et bonobos/});
+        assert.equal(await figure.count(),1);
+        assert.match(await figure.getAttribute('viewBox'),/0 0 360 132/);
+        assert.match(await figure.locator('..').locator('figcaption').textContent(),/Prüfer/);
+      }
       const key='histoire:'+id+':td:0';
       const panel=page.locator('#lesson-history-td').locator('..');
       await submitWork(panel,key);

@@ -1,0 +1,23 @@
+# Phase 6 · Les trois chapitres pilotes
+
+Comparaison avec la V0.64.11 au commit `5f8a1b0`. La comparaison porte sur les chapitres et leurs activités associées. La version antérieure comportait déjà des dossiers, des questions d’ouverture, des activités et des exemples.
+
+| Pilote | Avant | Après |
+|---|---|---|
+| **Histoire. L’évolution humaine : un arbre, non une échelle** | La partie Parentés résumait le principe d’une bifurcation. La chronologie du cours réunissait quinze taxons dans un paragraphe, avant une frise. Les deux dates d’Irhoud étaient déjà présentées et accompagnées d’un calcul de recouvrement. | Le chapitre fait remonter l’étudiant jusqu’à deux bifurcations puis lire la période commune de deux barres. Il explique successivement ce que l’anatomie compare, ce que les matériaux datent et comment un génome renseigne une rencontre. Le nouvel arbre des espèces actuelles guide la première lecture. Les schémas, le TD, le laboratoire, les enquêtes, les cartes et les deux évaluations du séminaire restent accessibles. |
+| **Mathématiques. Vecteurs, trigonométrie et vitesse instantanée** | La version 2 du dossier proposait déjà des calculs de projection, une limite bilatérale, un exemple dans le plan, six items et un laboratoire. Le premier quiz donnait 60° « avec l’axe x » sans orientation explicite. Le travail de recherche n’avait pas de corrigé intégré. | Les calculs suivent le cas du drone, l’aller-retour et le chariot, avec des étapes justifiées et des contrôles de signes. Deux figures originales montrent la projection et la différence entre sécante et tangente. Un modèle à deux limites différentes explique pourquoi une vitesse instantanée peut manquer. Une borne d’erreur relie les mesures au choix du pas. Le quiz précise l’angle et les unités du quotient. Le travail de recherche donne accès à son corrigé après tentative. |
+| **Logique. Reconstruire un argument** | Le problème de bibliothèque et les deux questions de la V0.64.11 étaient complets. Le cours définissait les termes en trois paragraphes courts. Son tableau énumérait les rôles et les questions à poser. | Les trois sections reprennent la bibliothèque, font déplacer « puisque », séparent l’hypothèse sur le manque de places de celle sur les horaires et comparent un exemple où la salle libre est inutilisable. Le tableau relie chaque morceau de l’argument à une vérification concrète. Le budget, le séminaire et le transfert utilisent la même distinction sur d’autres contextes. |
+
+## Trois passages à lire côte à côte
+
+- **Histoire, datation.** La version initiale donnait « Une estimation recalculée combinant séries de l’uranium et résonance de spin électronique […] donne 286 000 ± 32 000 ans ». La candidate définit le signal de l’émail, décrit le besoin d’un modèle pour passer de la dose à un âge, puis explique le rôle de la couche et la portée de l’intervalle.
+- **Mathématiques, vitesse instantanée.** Le cours disait déjà « C’est |h| qui diminue ». Le chapitre guide d’abord la soustraction dans le même ordre de part et d’autre de 3 s, développe le carré, puis confronte l’expérience à la forme 12 + 2h. Dans l’approfondissement, ce raisonnement est repris sur le cas où les deux côtés ne se rejoignent pas.
+- **Logique, étape implicite.** La version publiée analysait surtout un exemple de publication rétractée. Le chapitre revient au problème affiché avant la théorie : « Premier lien possible : la fermeture laissera des lecteurs sans possibilité de venir étudier. Même dans ce cas, ouvrir plus longtemps ne serait utile que si certains lecteurs pouvaient venir au nouveau créneau. » Chaque hypothèse fournit une question que le lecteur peut vérifier.
+
+## Identités et copies
+
+Les identifiants de leçon, les positions des sections et les clés d’activité sont conservés. Les questions de logique et les cartes des trois pilotes ont conservé leur identité. Le nouveau libellé de deux items mathématiques modifie l’empreinte du quiz ; le moteur existant conserve les anciennes tentatives sous « Version antérieure ». Les deux parcours utilisent la même réécriture théorique de vecteurs, chacun avec son entrée d’enquête et son stockage propres. Les exports générés par l’application reprennent le texte révisé. Une copie précédemment enregistrée demeure disponible.
+
+## Contrôles de ce lot
+
+Le calcul des exemples et la compilation de la révision 3 du dossier de maths ont été exécutés. `npm run test:static` a réussi sur les 31 suites après mise à jour de la vérification des références. Le seuil éditorial et les contrôles de navigation, de reprise et de mise à jour sont traités aux phases suivantes.

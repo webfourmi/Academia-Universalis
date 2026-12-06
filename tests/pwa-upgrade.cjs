@@ -49,7 +49,8 @@ const releaseBaselines=[
   ['e1e1960f80043bf006cdaa6de0c76d494884b673','V0.64.4','academia-v0.64.4'],
   ['a8f227cfe7e3427e01befda17919ae639a1d4ff0','V0.64.5','academia-v0.64.5'],
   ['df9975234faf292081f57abf2ff75305c72858b7','V0.64.6','academia-v0.64.6'],
-  ['3e6fb6f3dc3a05e2faa895ad0447af7b4c7d0034','V0.64.10','academia-v0.64.10']
+  ['3e6fb6f3dc3a05e2faa895ad0447af7b4c7d0034','V0.64.10','academia-v0.64.10'],
+  ['5f8a1b00475c1a3099780bbd1c97f528f7d31d50','V0.64.11','academia-v0.64.11']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -80,6 +81,22 @@ async function verifyUpgrade(base,version,oldCache){
     original.adaptiveSession={version:1,created:'2026-12-01',mode:'free',minutes:15,queue:[cycleLegacy],cursor:0,answers:[]};
   }
   const logicUpgrade=oldCache==='academia-v0.64.10';
+  const editorialUpgrade=oldCache==='academia-v0.64.11';
+  const vectorsKey='math:vecteurs-trigonometrie-vitesse';
+  const historyNoteKey='histoire:evolution-humaine';
+  if(editorialUpgrade){
+    original.history['evolution-humaine']=true;
+    original.lessonRevisions={'evolution-humaine':2,'math-math-a1-13':2};
+    original.done['math-math-a1-13']=true;
+    original.notes[historyNoteKey]='Une note sur les branches.';
+    original.notes[historyNoteKey+':seminaire']='Copie originale sur Irhoud.';
+    original.notes[vectorsKey+':a01']='Le premier vecteur vaut (80 ; 60).';
+    original.notes['logique:premisses']='Une raison pour prolonger les horaires.';
+    original.seminarGrades={[historyNoteKey+':seminaire']:{first:12,revised:16}};
+    original.readingTools={theme:'sepia',size:115,marks:{[historyNoteKey+':0']:{highlight:true,note:'Annotation sur la parenté'}}};
+    original.bookmarks=[{courseKey:'histoire',lessonId:'evolution-humaine',section:0,title:'Parentés'}];
+  }
+
   const logicLesson='logique:premisses';
   const logicDraft='Il faut vérifier si les places du bas sont occupées.';
   if(logicUpgrade){
@@ -231,6 +248,13 @@ async function verifyUpgrade(base,version,oldCache){
         return {[key]:{[quizVersion(items)]:{items,attempts:[{date:'2026-12-01T10:00:00.000Z',choices:[1]}]}}};
       });
     }
+    if(editorialUpgrade){
+      original.quizAttempts=await page.evaluate(()=>{
+        const items=mathMouvementDossier.quiz.map(q=>[q.prompt,q.options,q.answer,q.explanation]);
+        const key=lessonQuizKey('math','vecteurs-trigonometrie-vitesse');
+        return {[key]:{[quizVersion(items)]:{items,attempts:[{date:'2026-12-05T10:00:00.000Z',choices:items.map(item=>item[2])}]}}};
+      });
+    }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
     if(['academia-v0640','academia-v0641','academia-v0642','academia-v0.64.3','academia-v0.64.4'].includes(oldCache))await page.evaluate(async()=>{
@@ -297,6 +321,22 @@ async function verifyUpgrade(base,version,oldCache){
       await quiz.getByRole('button',{name:'Vérifier ma réponse',exact:true}).click();
       assert.match(await quiz.locator('#quiz-result').textContent(),/Réponse correcte.*dépassement comme raison/);
       assert.equal(await page.evaluate(()=>Object.keys(S.quizAttempts['logique:premisses:principal']).length),2);
+    }
+    if(editorialUpgrade){
+      await page.evaluate(()=>spaceLesson('histoire','evolution-humaine'));
+      assert.equal(await page.locator('#history-notes').inputValue(),original.notes[historyNoteKey]);
+      assert.equal(await page.getByRole('img',{name:/Humains, chimpanzés et bonobos/}).count(),1);
+      assert.equal(await page.evaluate(key=>S.readingTools.marks[key+':0'].note,historyNoteKey),'Annotation sur la parenté');
+      assert.equal(await page.evaluate(key=>S.seminarGrades[key+':seminaire'].revised,historyNoteKey),16);
+      await page.evaluate(()=>spaceLesson('logique','premisses'));
+      assert.equal(await page.locator('#history-notes').inputValue(),original.notes['logique:premisses']);
+      await page.evaluate(()=>showMath('math-a1-13'));
+      assert.equal(await page.locator('#mouv-a01').inputValue(),original.notes[vectorsKey+':a01']);
+      await page.locator('[data-learning-section=quiz] > summary').click();
+      const history=page.locator('.quiz-attempt-history');
+      await history.locator(':scope > summary').click();
+      assert.match(await history.getByText('Version antérieure', {exact:false}).textContent(),/dernier 6\/6/);
+      assert.equal(await page.locator('#math-main-quiz input:checked').count(),0);
     }
     if(literatureCycleUpgrade){
       await page.evaluate(()=>showBackup());

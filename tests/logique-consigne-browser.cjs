@@ -32,6 +32,11 @@ const {chromium,devices}=require('playwright');
   assert.deepEqual(position,[true,true,true]);
   assert.match(await opener.locator('textarea').inputValue(),/places du bas/);
   assert.equal(await opener.locator('[data-a1-inquiry-feedback] details').count(),0);
+  const reading=p.locator('#lesson-reading');
+  assert.match(await reading.innerText(),/contre-exemple/);
+  assert.equal(await reading.getByRole('table').filter({hasText:'Hypothèse sur le besoin'}).count(),1);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3));
+
   await opener.getByRole('button',{name:'Mettre ma réponse à l’épreuve'}).click();
   await opener.getByRole('heading',{name:'Conclusion et limites'}).waitFor();
   await c.setOffline(true);

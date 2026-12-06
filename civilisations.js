@@ -306,6 +306,19 @@ function historyCriticalDocuments(lesson){
  return '<section class="card" id="history-critical-documents" tabindex="-1"><h3>Atelier de lecture critique des publications</h3><p>Consignes de lecture, non extraits des articles. Notez votre hypothèse avant de consulter le corrigé. Les publications peuvent nécessiter une connexion ou un accès institutionnel.</p>'+items.map(([ref,title,q,answer],i)=>{const source=lesson.sources[ref-1];return '<article id="history-document-'+i+'" tabindex="-1"><h4>'+e(title)+'</h4><p><a href="'+e(historyReferenceUrl(source[3]))+'" target="_blank" rel="noopener">'+e(source[0]+' · '+source[1]+' ('+source[2]+')')+'</a></p><p>'+e(q)+'</p><details><summary>Repères de correction</summary><p>'+e(answer)+'</p></details></article>';}).join('')+'</section>';
 }
 
+function evolutionLivingKinship(){
+ return historyEvidenceFigure('Humains, chimpanzés et bonobos',
+  'Un premier embranchement sépare la lignée humaine de celle du genre Pan. Un second sépare la lignée des chimpanzés de celle des bonobos.',
+  `<path d="M170 27V48H62V102 M170 48H230V73H178V102 M230 73H286V102" fill="none" stroke="currentColor" stroke-width="2"/>
+    <g fill="currentColor" text-anchor="middle" font-size="12">
+     <text x="170" y="19">Population ancestrale commune</text>
+     <text x="62" y="119">Humains</text>
+     <text x="178" y="119">Chimpanzés</text>
+     <text x="286" y="119">Bonobos</text>
+    </g>`,
+  132,'Schéma original de parenté, sans échelle de temps, d’après Prüfer et al. [9]. La position des extrémités peut changer quand on pivote une branche. Les bifurcations restent les mêmes.');
+}
+
 function evolutionKinship(){
  return '<section class="card"><h3>Parentés génétiques : trois lignées</h3><figure><svg viewBox="0 0 340 190" width="100%" role="img" aria-label="Sapiens est une lignée sœur du groupe Néandertal et Denisova ; des échanges génétiques relient ces lignées"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M170 28 V48 H60 V128 M170 48 H235 V75 H175 V128 M235 75 H290 V128"/><path stroke="#b37a35" stroke-dasharray="5 4" d="M60 116 H175 M175 105 H290"/></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="170" y="18">Population ancestrale commune</text><text x="60" y="145">Sapiens</text><text x="175" y="145">Néandertal</text><text x="290" y="145">Denisova</text><text x="170" y="172">Pointillés : échanges génétiques documentés</text></g></svg><figcaption>Schéma simplifié, non daté, non exhaustif. Les branches représentent des divergences de populations, non des individus.</figcaption></figure><details><summary>Que démontre le génome étudié par Green et al. ?</summary><p>Des échanges génétiques entre Néandertaliens et ancêtres de certaines populations humaines actuelles. <a href="https://doi.org/10.1126/science.1188021" target="_blank" rel="noopener">Étude [2]</a>.</p></details><details><summary>Que démontre le fossile étudié par Slon et al. ?</summary><p>Un individu avait une mère néandertalienne et un père denisovien. <a href="https://doi.org/10.1038/s41586-018-0455-x" target="_blank" rel="noopener">Étude [5]</a>.</p></details></section>';
 }
@@ -370,7 +383,7 @@ function renderLessonPlan(lesson, cite, courseKey) {
   const proofMarkup=proof?`<aside class="card" aria-labelledby="history-proof-reading"><h4 id="history-proof-reading">${e(proof[0])}</h4><p>${e(proof[1])}</p></aside>`:'';
   const body = parts.map(({title, sections}, part) => `<section aria-labelledby="lesson-part-${part}">
     <h3 id="lesson-part-${part}" tabindex="-1">${part + 1}. ${e(title)}</h3>
-    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
+    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3>${paragraph.split('\n\n').map(block=>`<p>${cite(block)}</p>`).join('')}${lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():''}${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
     <p><a href="#lesson-plan" data-plan-link>Retour au plan du cours</a></p>
   </section>`).join('');
 
@@ -812,6 +825,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     return refs.map(number => `<a class="citation-ref" id="citation-${++citationIndex}" href="#source-${number}" aria-label="Voir la référence ${number}">[${number}]</a>`).join(' ');
   });
   const overview = lesson.overview ? cite(lesson.overview) : '';
+  const pilotIntro=key==='logique'&&lesson.id==='premisses'?'<h3>Introduction et problématique</h3><p>'+
+    'À partir de la question sur la bibliothèque, cherche ce qui fait tenir une proposition. Le chapitre suit trois gestes : repérer la raison, formuler ce que le texte laisse implicite, puis examiner ce que cette raison permet vraiment de conclure.</p>':'';
   const engineeringCode = lesson.code ? `<details class="card"><summary>Programme commenté</summary><pre><code>${e(lesson.code)}</code></pre></details>` : '';
   const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
   const glossary = lessonGlossaryEntries(course,lesson);
@@ -825,7 +840,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const reading=vectorApplied?`<article class="lesson" id="lesson-reading" tabindex="-1">
     ${engineeringVectorReading()}
     <details class="card"><summary>Ancienne lecture et annotations conservées</summary>${lessonPlan.body}</details>
-    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening',{setupFirst:key==='logique'&&lesson.id==='premisses'})}${overview}
+    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening',{setupFirst:key==='logique'&&lesson.id==='premisses'})}${pilotIntro||overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}

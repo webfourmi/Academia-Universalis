@@ -1,7 +1,7 @@
 const civilisations = [
 {
   "id": "evolution-humaine",
-  "revision": 2,
+  "revision": 3,
   "questionMetadata": [
     {
       "kind": "quiz",
@@ -59,43 +59,43 @@ const civilisations = [
   ],
   "title": "L’évolution humaine : un arbre, non une échelle",
   "goal": "Expliquer divergence, coexistence et évolution en mosaïque ; interpréter deux datations.",
-  "prerequisite": "Point de départ du cycle. Lire une frise de gauche à droite et distinguer un spécimen de l’espèce à laquelle il est attribué. Rappel : ka signifie millier d’années. Compter environ 2 heures hors TD et séminaire.",
+  "prerequisite": "Ce chapitre ouvre le cycle. Il suffit de savoir lire une frise et additionner ou soustraire des nombres. Les dates sont données en années avant le présent, en milliers d’années (ka) ou en millions d’années (Ma). Compter environ deux heures pour le cours et ses exemples, avant le TD et le séminaire.",
   "sections": [
     [
       "Parentés",
-      "Humains, chimpanzés et bonobos partagent un ancêtre commun. Les humains ne descendent pas des chimpanzés actuels. L’évolution est ramifiée, non une marche vers la perfection. [7] Imaginez une bifurcation : deux populations issues d’une même population ancestrale suivent des trajectoires différentes. Chaque branche peut à son tour se diviser, se maintenir ou disparaître. Les espèces actuelles se situent aux extrémités des branches survivantes. On peut donc représenter un proche parent à côté d’une lignée, sans le placer sur le chemin qui mène à cette lignée."
+      "Un arbre de parenté se lit d’abord à ses bifurcations. Chacune représente une population ancestrale dont descendent plusieurs lignées. Une population est un ensemble d’individus appartenant à une même espèce à une époque donnée et liés par des relations de reproduction. Une lignée désigne ici une suite de populations reliées par la descendance. Lorsque deux branches se différencient au fil des générations, on parle de divergence. Le dessin résume une histoire de populations, souvent graduelle, par une bifurcation commode.\n\nDans le schéma Humains, chimpanzés et bonobos proposé dans le chapitre, pars des deux extrémités « chimpanzés » et « bonobos », puis remonte jusqu’à leur première jonction. Remonte ensuite depuis cette jonction vers celle qui relie aussi les humains. La première jonction est plus récente que la seconde. Voilà ce que signifie ici « plus proches parents » : un ancêtre commun plus récent. Si on fait pivoter un embranchement et que les noms changent de place sur la page, les jonctions restent les mêmes. Une espèce de chimpanzé actuelle représente donc une branche cousine de la nôtre. [9]\n\nComparer les branches demande de comparer des caractères, c’est-à-dire des traits observables comme la forme d’une dent ou la courbure d’un os, et de chercher ensemble ceux qu’explique une descendance commune. L’ancienneté d’un fossile en fait un témoin précieux, mais sa place parmi les branches demande une étude à part. Le crâne de Toumaï, décrit au Tchad par Brunet et ses collègues, situe ainsi un débat sur les premiers hominines, le groupe qui rassemble les humains et les formes fossiles plus proches de nous que des chimpanzés actuels. À lui seul, ce spécimen ne permet pas de désigner un ancêtre direct. [1, 7]"
     ],
     [
       "Les preuves",
-      "Fossiles, empreintes, outils et ADN ancien apportent des indices complémentaires. Un outil ne permet pas toujours d’identifier son fabricant. La conservation différentielle limite les inférences. Commencez par nommer la trace, puis la conclusion qu’elle autorise. Une mâchoire permet de comparer des caractères anatomiques, tandis qu’un fragment de génome permet de tester certaines parentés. Des outils dans une même couche que des os peuvent éclairer leur contexte, sous réserve que la couche n’ait pas mêlé plusieurs épisodes. Une région où l’ADN se conserve mal peut être sous-représentée dans les études génétiques."
+      "Une mandibule est l’os de la mâchoire inférieure. En étudier les dents permet de comparer des formes et des dimensions entre spécimens. Un silex taillé renseigne d’abord sur des gestes techniques. Quant à l’ADN ancien, quand il est suffisamment conservé, il permet de comparer des fragments hérités et d’éprouver des hypothèses de parenté. Chacun de ces indices répond ainsi à une question différente. La difficulté consiste à savoir quand on peut les rapporter à la même population.\n\nPrenons l’exemple de deux objets trouvés dans une même couche, des fragments d’os et un outil. Avant de conclure que l’individu dont viennent les os a utilisé cet outil, demandons-nous comment les objets se sont retrouvés là. Un seul dépôt peu remanié peut rendre plausible une association. Un dépôt où l’eau a déplacé des fragments de plusieurs épisodes affaiblit ce rapprochement. L’examen des couches et de leurs relations s’appelle la stratigraphie. L’étude de ce qui arrive aux restes entre la mort et leur découverte s’appelle la taphonomie. Ces deux enquêtes changent la conclusion que l’on peut tirer des mêmes objets. [4]\n\nMême une fouille bien conduite travaille sur une archive incomplète. Certaines matières, certains milieux et certains sites laissent plus de traces que d’autres. Si l’ADN manque dans un échantillon, une première question est de savoir s’il aurait pu se conserver et être récupéré. Cette étape permet de distinguer absence de preuve et preuve d’absence."
     ],
     [
       "Chronologie indicative",
-      "En millions d’années avant le présent : Sahelanthropus 7–6 ; Orrorin 6,1–5,7 ; Ardipithecus kadabba 5,8–5,2 ; A. ramidus 4,4 ; Australopithecus anamensis 4,2–3,8 ; A. afarensis 3,85–2,95 ; A. africanus 3,3–2,1 ; Paranthropus boisei 2,3–1,2 ; Homo habilis 2,4–1,4 ; H. erectus 1,89–0,11 ; H. heidelbergensis 0,7–0,2 (classification discutée) ; Néandertal 0,4–0,04 ; H. naledi 0,335–0,236 ; H. floresiensis 0,1–0,06 ; H. sapiens environ 0,3 à aujourd’hui. Intervalles fossiles arrondis, non dates exactes de spéciation. [7] Sur la frise, comparez la position et la longueur des barres. Le chevauchement entre Néandertal et les premiers Sapiens indique un chevauchement dans le temps. Pour inférer une rencontre, il faut aussi établir une proximité géographique et, si possible, une preuve indépendante. L’absence de barre au-delà d’une limite indique ici une limite des observations disponibles."
+      "Une frise répond à la question « quand ces formes sont-elles attestées ? ». Une barre va ici de l’âge fossile ancien à l’âge fossile récent retenu. Elle ne contient pas les dates de tous les individus ayant vécu entre les deux. Dans la frise du cours, 1 Ma représente un million d’années, soit 1 000 ka. L’extrémité 0 désigne le présent. Les bornes arrondies dépendent des découvertes et des classifications qui les rattachent à un groupe. [7]\n\nUtilisons le zoom sur le dernier million d’années. La barre de Néandertal couvre approximativement 400 à 40 ka, celle des fossiles attribués à Sapiens atteint environ 300 ka vers le passé. Pour trouver la partie commune, on peut avancer depuis l’âge le plus ancien jusqu’à ce que les deux barres soient présentes, à environ 300 ka. On cesse de les voir ensemble vers 40 ka. Les deux ensembles sont donc attestés pendant une partie des mêmes périodes. Le scénario où chaque lignée disparaît avant que la suivante apparaisse est incompatible avec cette lecture.\n\nReste à savoir ce que « coexister » signifie. Au sens de la frise, les groupes peuvent vivre aux mêmes époques tout en étant éloignés. Établir une rencontre demanderait des traces à des dates et dans des lieux compatibles, puis un indice d’interaction. De même, la position d’une barre au-dessus d’une autre ne donne aucune filiation. La sélection des taxons sur la frise permet d’éprouver cette distinction en changeant de paire."
     ],
     [
       "Jebel Irhoud : anatomie",
-      "Les fossiles marocains associent une face relativement moderne et une boîte crânienne plus allongée. Cette évolution en mosaïque soutient une attribution à une phase ancienne de Sapiens. [3] La morphologie du visage et celle de la boîte crânienne sont deux séries de caractères. Leur combinaison à Irhoud montre que des caractères associés aux humains actuels ont pu apparaître à des rythmes différents. Hublin et ses collègues discutent cette attribution à partir de comparaisons anatomiques. Leur correctif de 2018 rectifie notamment les pourcentages des axes de la figure 3a et l’identification de spécimens comparatifs de Qafzeh. Ce correctif concerne les comparaisons morphologiques ; les estimations d’âge relèvent de l’étude de Richter. [3, 4, 8]"
+      "Si tous les caractères associés à notre anatomie avaient pris leur forme actuelle au même moment, des fossiles anciens devraient présenter les traits attendus ensemble. Les spécimens de Jebel Irhoud déplacent le problème. Au Maroc, Hublin et ses collègues ont comparé séparément la géométrie de la face et celle de la boîte crânienne, la partie osseuse qui entoure le cerveau. La face de ces fossiles ressemble, sur plusieurs aspects, à celle de Sapiens récents. La boîte crânienne reste plus allongée que la forme généralement globulaire, c’est-à-dire plus arrondie, des humains actuels. [3]\n\nReprenons le cartel du début du chapitre. Son hypothèse prédit que les deux régions présentent ensemble les mêmes affinités avec les humains actuels. La comparaison donne deux résultats différents. Cette combinaison permet de comprendre l’évolution en mosaïque : des régions anatomiques ou des caractères peuvent se transformer à des rythmes et à des moments différents. Ce raisonnement ne mesure pas à quelle vitesse chaque région a changé. Il faudrait pour cela davantage de populations échantillonnées à des dates différentes. Le schéma du cours aide à repérer les formes, puis la publication précise comment elles ont été comparées. [3]\n\nL’attribution des fossiles à une phase ancienne de Sapiens est une interprétation construite à partir de ces comparaisons. Elle peut être discutée à la lumière du nombre de spécimens et du choix des groupes comparés. En 2018, un correctif a notamment rectifié des pourcentages portés sur les axes de la figure 3a et la numérotation de spécimens de Qafzeh. Il porte sur la comparaison anatomique. Pour examiner l’âge des restes, il faut ouvrir un autre dossier. [3, 4, 8]"
     ],
     [
       "Jebel Irhoud : datation",
-      "Pour les silex chauffés de la couche 7, Richter et al. (2017) donnent une moyenne pondérée de 315 000 ± 34 000 ans (incertitude totale à un écart-type, d’après les méthodes et le tableau 1). Cette méthode estime le temps écoulé depuis une chauffe suffisante pour réinitialiser le signal. Une estimation recalculée combinant séries de l’uranium et résonance de spin électronique sur une dent de la mandibule Irhoud 3 donne 286 000 ± 32 000 ans. Ces deux résultats ne datent pas directement la naissance de notre espèce. Les silex et les nouveaux restes sont associés par leur contexte, dans un sédiment hétérogène. Pour la mandibule fouillée anciennement, la position exacte d’Irhoud 3 est inconnue. L’âge de 286 ± 32 ka correspond à un modèle de captation rapide de l’uranium suivi d’un système fermé ; l’article présente aussi un modèle de captation continue. [4] Exemple résolu avec des valeurs fictives : 100 ± 10 ka donne l’intervalle 90–110 ka et 108 ± 6 ka donne 102–114 ka. La borne basse commune est la plus grande des deux bornes basses (102) et la borne haute commune la plus petite des bornes hautes (110). Le recouvrement est donc 102–110 ka. Ce recouvrement descriptif ne constitue pas un test statistique d’accord : il faut connaître la définition des incertitudes, leurs éventuelles corrélations et les biais des méthodes. Le lien entre les événements dépend aussi de ce que chaque méthode date et du contexte de fouille. Appliquez ensuite la même méthode aux estimations du tableau."
+      "Dater un objet revient à identifier un événement qui a laissé un signal mesurable. Dans les silex, une chauffe suffisante remet à zéro le signal que la thermoluminescence permet d’estimer. La mesure donne donc le temps écoulé depuis cette chauffe. Pour les silex de la couche 7 de Jebel Irhoud, Richter et ses collègues obtiennent une moyenne pondérée de 315 ± 34 ka. Le poids donne davantage d’influence à une mesure plus précise dans le calcul de la moyenne. L’étude exprime l’incertitude totale à un écart-type, une mesure de dispersion. Le lien avec les nouveaux fossiles repose sur le contexte de la couche. [4]\n\nLa seconde estimation, 286 ± 32 ka, provient d’une dent de la mandibule Irhoud 3, découverte lors de fouilles anciennes. La résonance de spin électronique (ESR) permet d’évaluer la dose de rayonnement accumulée par l’émail. Pour relier cette dose à un âge, il faut estimer son rythme d’accumulation. Les mesures sur les séries de l’uranium aident à examiner quand la dent a absorbé de l’uranium, qui contribue à la dose. Le résultat cité suppose une absorption rapide, puis un système fermé. Les auteurs comparent aussi une absorption continue. La position exacte de cette mandibule dans la stratigraphie n’est pas connue. [4]\n\nPour voir comment comparer deux résultats écrits sous la forme « âge ± incertitude », prenons deux dates fictives, 100 ± 10 ka et 108 ± 6 ka. En soustrayant puis en ajoutant l’incertitude de la première, on obtient 90 et 110 ka. La seconde donne 102 et 114 ka. À 101 ka, seule la première fourchette est présente. De 102 à 110 ka, les deux y sont. Au-delà de 110 ka, seule la seconde demeure. Le recouvrement est donc 102–110 ka. Le tableau d’Irhoud applique la même opération à des données publiées.\n\nCette intersection est descriptive. Elle ne constitue pas un test statistique et elle ne date ni une naissance ni l’apparition d’une espèce. Pour discuter ensemble ces âges, il faut encore vérifier ce que chaque mesure date, comment l’incertitude est construite et ce qui relie les objets à la fouille. Un âge peut également jouer le rôle d’une borne. À Omo Kibish, en Éthiopie, Vidal et ses collègues ont associé les cendres déposées au-dessus du fossile Omo I à une éruption estimée à 233 ± 22 ka. Puisque le niveau fossilifère précède ce dépôt, l’âge de l’éruption contraint l’âge minimal du fossile. [6]"
     ],
     [
       "Populations et échanges",
-      "Les génomes anciens montrent des échanges entre Sapiens et Néandertal ; un individu avait une mère néandertalienne et un père denisovien. [2, 5] Omo I est stratigraphiquement antérieur à une couche de cendres attribuée à une éruption datée de 233 000 ± 22 000 ans : cette estimation contraint son âge minimal, sans dater directement le fossile. [6] Une origine africaine ne désigne pas un lieu de naissance unique. Une origine à l’échelle africaine peut être étudiée comme une histoire de populations présentant des caractères et des âges différents. Pour l’étayer, on confronte plusieurs sites et on explicite les lacunes géographiques du registre fossile. De même, les échanges génétiques indiqués ici relient des populations déjà différenciées et complètent l’image d’un arbre ramifié. [2, 5, 6]"
+      "Jusqu’ici, les comparaisons ont servi à distinguer des branches et à les placer dans le temps. Les génomes anciens permettent aussi de demander si certaines de ces branches se sont rencontrées. Un génome est l’ensemble de l’information portée par l’ADN d’un individu. Pour rechercher un lien, on peut comparer des variantes, c’est-à-dire les différentes versions d’un même segment, dans plusieurs génomes.\n\nGreen et ses collègues ont constaté que le génome néandertalien étudié partageait davantage de variantes avec les humains actuels d’Eurasie de leur échantillon qu’avec les humains actuels d’Afrique subsaharienne de leur échantillon. Ils ont interprété ce déséquilibre comme un indice de transmission génétique entre Néandertaliens et ancêtres de populations non africaines. Un génome est plus informatif ici qu’une simple paire de barres qui se chevauchent sur la frise. Dans un autre dossier, l’ADN de l’individu de Denisova 11 permet à Slon et ses collègues de conclure que sa mère était néandertalienne et son père denisovien. Un tel individu atteste une rencontre et une descendance. La part de ces échanges dans les générations ultérieures demande d’autres données. [2, 5]\n\nLorsque des variantes passent d’un groupe à l’autre par croisement puis restent dans la descendance, on parle d’introgression. L’arbre rappelle la divergence des populations, et des liens entre certaines branches représentent les échanges. Cette image à deux traits évite d’imaginer des lignées isolées en permanence. Elle prépare aussi une question de recherche : comment répartir l’origine de Sapiens entre plusieurs populations africaines ? Irhoud et Omo situent des témoins dans des régions distinctes. Les comparer renseigne les variations anciennes et les lacunes du registre fossile. Les deux sites ne suffisent pas à établir la part de chaque région ni une localité unique d’origine. [2, 3, 5, 6]"
     ],
     [
       "Glossaire",
-      "Phylogénie : relations évolutives. Stratigraphie : relations entre couches. Taphonomie : transformations des restes après la mort. Introgression : transfert génétique par hybridation et croisements ultérieurs. Évolution en mosaïque : rythmes différents selon les caractères."
+      "La phylogénie étudie les relations évolutives entre lignées. La divergence décrit leur différenciation depuis une population ancestrale. La coexistence indique que des groupes sont attestés pendant une partie de la même période. Ces notions répondent à trois questions différentes : qui est apparenté, comment les lignées se sont différenciées et quand elles ont vécu.\n\nEn fouille, la stratigraphie examine les couches et la taphonomie l’histoire des restes. L’évolution en mosaïque décrit des caractères qui ne changent pas au même rythme ou au même moment. L’introgression décrit un transfert génétique transmis au-delà du croisement initial. Reviens à la section correspondante si tu hésites entre le signal observé et ce qu’il permet d’inférer."
     ],
     [
       "Synthèse",
-      "Pour défendre une hypothèse sur les origines humaines, distinguez la parenté, la coexistence et les échanges entre lignées. À Jebel Irhoud, l’anatomie permet une attribution, tandis que les datations situent des matériaux et des événements. L’accord de plusieurs indices renforce une interprétation à condition de respecter leurs limites."
+      "Retrouvons les trois questions qui ont guidé l’enquête. Pour la parenté, remonter jusqu’à une bifurcation permet de comparer des ancêtres communs. Pour la coexistence, lire une frise permet d’établir un recouvrement chronologique. Pour les échanges, certaines données génétiques permettent de relier des groupes déjà différenciés. Chacune de ces conclusions repose sur un type de preuve et a sa propre portée.\n\nÀ Jebel Irhoud, j’examinerais d’abord ce qui a été comparé pour attribuer les fossiles. J’identifierais ensuite ce que datent le silex et la dent avant de rapprocher les deux valeurs. Cette séparation explique à la fois la force du dossier et ses limites. Elle donne une méthode réutilisable dès qu’un cartel ou un article présente un nouvel âge comme une histoire entière."
     ]
   ],
   "diagram": [
-    "Jebel Irhoud : comparer les estimations",
+    "Jebel Irhoud · Deux matériaux, deux estimations. Calcul à partir de Richter et al. (2017), tableau 1 et méthodes [4]",
     [
       "Méthode",
       "Estimation (ans)",
@@ -115,8 +115,8 @@ const civilisations = [
     ]
   ],
   "dossier": "Deux notices intégrées : Hublin et ses collègues décrivent une face relativement moderne associée à une boîte crânienne allongée [3]. Richter et ses collègues datent les silex chauffés associés aux fossiles, avec une estimation de 315 000 ± 34 000 ans [4]. Classez les observations selon qu’elles éclairent l’attribution anatomique ou la datation. Les articles originaux prolongent l’exercice.",
-  "activity": "Calculez les intervalles des deux datations. Se recouvrent-ils ? Pourquoi un silex ne date-t-il pas directement un fossile ? Pourquoi ne peut-on identifier un lieu de naissance unique de Sapiens ?\n\nAtelier complémentaire : Comparer les deux méthodes de datation dans un tableau : matériau, événement daté, intervalle, limite. Conclure en deux phrases.",
-  "correction": "1. Thermoluminescence : 315 000 − 34 000 = 281 000 ; 315 000 + 34 000 = 349 000 ans.\n2. Dent ESR/U : 286 000 − 32 000 = 254 000 ; 286 000 + 32 000 = 318 000 ans.\n3. Intersection : retenir la plus grande borne inférieure (281 000) et la plus petite borne supérieure (318 000). Le recouvrement vaut 318 000 − 281 000 = 37 000 ans. Il ne démontre pas un accord statistique.\n4. Le silex date une chauffe ; son association au fossile dépend du contexte stratigraphique.\n5. Le registre fossile incomplet ne permet pas de désigner un premier individu ou un lieu unique d’origine.\n\nAtelier complémentaire : Silex : chauffe, 281–349 ka ; dent : estimation ESR/U, 254–318 ka. Les événements et modèles de mesure diffèrent. Le contexte permet de discuter leur association, sans établir une identité d’âge.",
+  "activity": "Compare les estimations de Richter et ses collègues. Les silex chauffés de la couche 7 donnent 315 000 ± 34 000 ans et la dent d’Irhoud 3 donne 286 000 ± 32 000 ans. Calcule les deux intervalles, leurs bornes communes et la largeur du recouvrement. Indique ensuite ce que date le silex, ce que suppose le calcul de l’âge de la dent et pourquoi ces éléments ne suffisent pas à fixer un lieu unique d’origine de Sapiens. Atelier complémentaire : résume dans un tableau le matériau, l’événement ou le signal mesuré, l’intervalle et la limite de chaque méthode. Termine par une phrase qui distingue compatibilité descriptive et identité d’âge.",
+  "correction": "Pour les silex, on calcule 315 000 − 34 000 = 281 000 et 315 000 + 34 000 = 349 000 ans. Pour la dent, 286 000 − 32 000 = 254 000 et 286 000 + 32 000 = 318 000 ans. Le premier âge commun est 281 000, le plus grand des deux débuts numériques. Le dernier est 318 000, le plus petit des deux fins. L’intervalle commun mesure 318 000 − 281 000 = 37 000 ans. L’intervalle formé par les bornes les plus éloignées mélangerait des âges qui ne sont jamais communs aux deux estimations.\n\nLes silex donnent l’âge de la dernière chauffe suffisante. Ils éclairent l’âge des nouveaux restes par leur association dans la couche. La dent renseigne un autre signal et le calcul dépend de l’absorption de l’uranium. Les deux estimations situent des témoins du registre fossile. L’identité de leur âge, l’accord statistique des mesures et l’origine géographique unique d’une espèce demanderaient d’autres démonstrations.\n\nTableau attendu : silex, thermoluminescence et dernière chauffe, 281–349 ka, lien stratigraphique à établir ; dent, dose accumulée et modèle de captation rapide de l’uranium, 254–318 ka, position stratigraphique exacte inconnue pour Irhoud 3. Reprends la partie « Jebel Irhoud : datation » si tu as interprété le recouvrement comme une date commune démontrée.",
   "quiz": [
     "Quel modèle décrit le mieux l’évolution humaine ?",
     [
@@ -135,60 +135,84 @@ const civilisations = [
       "A new hominid from the Upper Miocene of Chad, Central Africa",
       "2002",
       "https://doi.org/10.1038/nature00879",
-      "Toumaï et débat sur les origines",
-      "anglais"
+      "Comparer la description du crâne de Toumaï à la question distincte de sa place parmi les hominines.",
+      "anglais",
+      "06/12/2026"
     ],
     [
       "Green et al.",
       "A Draft Sequence of the Neandertal Genome",
       "2010",
       "https://doi.org/10.1126/science.1188021",
-      "Échanges génétiques",
-      "anglais"
+      "Lire le raisonnement qui relie un partage asymétrique de variantes à l’hypothèse d’un flux génétique.",
+      "anglais",
+      "06/12/2026"
     ],
     [
       "Hublin et al.",
       "New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens",
       "2017",
       "https://doi.org/10.1038/nature22336",
-      "Anatomie",
-      "anglais"
+      "Examiner les comparaisons de la face et de la boîte crânienne et la portée de l’attribution des fossiles.",
+      "anglais",
+      "06/12/2026"
     ],
     [
       "Richter et al.",
       "The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age",
       "2017",
       "https://doi.org/10.1038/nature22335",
-      "Datations",
-      "anglais"
+      "Lire le tableau 1 et les méthodes pour distinguer l’âge de chauffe et les deux hypothèses d’absorption de l’uranium.",
+      "anglais",
+      "06/12/2026"
     ],
     [
       "Slon et al.",
       "The genome of the offspring of a Neanderthal mother and a Denisovan father",
       "2018",
       "https://doi.org/10.1038/s41586-018-0455-x",
-      "Parentés génétiques",
-      "anglais"
+      "Voir comment le génome de Denisova 11 renseigne les ascendances maternelle et paternelle.",
+      "anglais",
+      "06/12/2026"
     ],
     [
       "Vidal et al.",
       "Age of the oldest known Homo sapiens from eastern Africa",
       "2022",
       "https://doi.org/10.1038/s41586-021-04275-8",
-      "Omo I",
-      "anglais"
+      "Vérifier dans la figure stratigraphique pourquoi une cendre au-dessus du fossile contraint son âge minimal.",
+      "anglais",
+      "06/12/2026"
     ],
     [
       "Smithsonian Institution",
       "Human Family Tree",
       "s.d.",
       "https://humanorigins.si.edu/evidence/human-family-tree",
-      "Chronologie indicative",
-      "anglais"
+      "Lire les barres chronologiques et leurs limites comme outil de repérage des fossiles.",
+      "anglais",
+      "06/12/2026"
     ],
-    ["Hublin et al.", "Author Correction · New fossils from Jebel Irhoud", "2018", "https://doi.org/10.1038/s41586-018-0166-3", "Rectifications morphométriques et précisions sur les spécimens de comparaison", "anglais"]
+    [
+      "Hublin et al.",
+      "Author Correction · New fossils from Jebel Irhoud",
+      "2018",
+      "https://doi.org/10.1038/s41586-018-0166-3",
+      "Vérifier la rectification des axes de la figure 3a et des numéros des fossiles de Qafzeh.",
+      "anglais",
+      "06/12/2026"
+    ],
+    [
+      "Prüfer et al.",
+      "The bonobo genome compared with the chimpanzee and human genomes",
+      "2012",
+      "https://doi.org/10.1038/nature11128",
+      "Lire la comparaison des génomes pour situer les bifurcations entre humains, chimpanzés et bonobos.",
+      "anglais",
+      "06/12/2026"
+    ]
   ],
-  "overview": "<p><strong>Introduction.</strong> Les fossiles ne livrent que des fragments de populations dispersées dans le temps et l’espace. Comment passer de ces fragments à une histoire des parentés humaines ? On examinera d’abord les indices de parenté et de coexistence, puis on dissociera, à Jebel Irhoud, l’identification des fossiles de la mesure de leur âge.</p><p><strong>Passerelle facultative et approfondissement :</strong> Génétique et physique : comparer fossiles, génomes et datations.</p>"
+  "overview": "<p>Une face et une boîte crânienne donnent-elles toujours la même réponse quand on interroge un fossile sur ses origines ? À Jebel Irhoud, les chercheurs ont dû examiner séparément la forme des os, le contexte de fouille et le signal laissé dans les matériaux. Ce chapitre reprend le chemin de leur enquête. Une même méthode aidera à lire une frise, comparer deux datations et comprendre où les génomes ajoutent une preuve de rencontre.</p>"
 },
 {
   "id": "migrations-humaines",

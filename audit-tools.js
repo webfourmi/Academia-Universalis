@@ -3496,7 +3496,7 @@ function offlineCourseDocument(course) {
       '<p>'+e(question)+'</p><ol>'+options.map(option=>'<li>'+e(option)+'</li>').join('')+'</ol>'+
       '<details><summary>Réponse</summary><p>'+e(options[index])+' · '+e(why)+'</p></details>').join(''):lesson.quiz?`<h3>Quiz</h3><p>${text(lesson.quiz[0])}</p><ol>${lesson.quiz[1].map(option=>`<li>${text(option)}</li>`).join('')}</ol><details><summary>Réponse</summary><p>${text(lesson.quiz[1][lesson.quiz[2]])} · ${text(lesson.quiz[3])}</p></details>`:'';
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
-    const sectionText=sections=>sections.map(([title,body])=>`<h3>${text(title)}</h3><p>${text(body)}</p>`).join('');
+    const sectionText=sections=>sections.map(([title,body])=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}`).join('');
     const chapter=lesson.physicsExplained;
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);

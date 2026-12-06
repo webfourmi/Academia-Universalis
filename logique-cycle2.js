@@ -246,10 +246,10 @@ if(typeof firstYearCourses!=='undefined'&&firstYearCourses[6]){
 const logicCycleOneConformity={
  premisses:{
   opening:'Comment distinguer ce qu’un texte cherche à faire admettre du fait qui sert de raison ?',
-  recap:'Distingue la raison donnée, la conclusion défendue et la règle qui permet de passer de l’une à l’autre.',
+  recap:'Pour relire un argument, isole la raison et la conclusion. Formule l’hypothèse qui les relie. Demande enfin quel exemple laisserait la raison vraie sans justifier la conclusion.',
   quiz:0,exercise:[0,1,2],seminar:[1,2],
   rubric:['Restituer fidèlement les deux énoncés · 6 points','Expliciter une prémisse plausible et une trop forte · 8 points','Indiquer quelle preuve départagerait les deux · 6 points'],
-  answer:'Une interprétation charitable explicite la contrainte de financement déjà suggérée par le passage. Ajouter une obligation de conserver toutes les dépenses est défendable seulement si le contexte le montre ; la présenter comme certaine renforcerait indûment l’argument. Distinguer « l’auteur affirme » de « l’argument serait solide si… » et demander le détail des autres sources ou réductions possibles.'
+  answer:'Pour restituer le texte, distinguer les dépenses qui dépassent les recettes prévues et la proposition de trouver un financement. L’argument peut supposer que les dépenses utiles ne peuvent être réduites et qu’aucune réserve n’est disponible. Ces hypothèses rendent l’inférence compréhensible. En revanche, affirmer que chaque poste a été imposé par contrat ajouterait un fait que le texte ne donne pas.\n\nUn budget détaillé et la liste des postes obligatoires permettent d’éprouver la première hypothèse ; la situation de trésorerie permet d’évaluer la seconde. Si 50 € de dépenses facultatives équivalent à l’écart, une révision du budget pourrait suffire. Cette lecture charitable rétablit le passage logique et garde visibles les deux points à vérifier.'
  },
  validite:{
   opening:'Un document satisfait la conséquence d’une règle. Est-ce suffisant pour connaître son origine ?',
