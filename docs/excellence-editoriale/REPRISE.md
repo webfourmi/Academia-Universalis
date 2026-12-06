@@ -37,7 +37,7 @@ Branche `excellence-editoriale`. Version publiée **V0.74.0**. Base V0.64.11, co
 
 | 12 · lot 11 | [Physique IV et électronique du semestre II](12-lot11-physique-cycle-iv-electronique-s2.md). Onze chapitres et 55 questions. 31 suites statiques et 57 suites navigateur réussies. Migration depuis la V0.73.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 12 | [Physique V et sciences des matériaux du semestre II](12-lot12-physique-cycle-v-materiaux-s2.md). Dix chapitres réécrits et 50 questions corrigées. Contrôles ciblés et migration depuis la V0.74.0 réussis. Recette générale et publication en cours. |
+| 12 · lot 12 | [Physique V et sciences des matériaux du semestre II](12-lot12-physique-cycle-v-materiaux-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 58 suites navigateur réussies. Migration depuis la V0.74.0 vérifiée. Publication en cours. |
 
 ## Prochain point de reprise
 

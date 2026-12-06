@@ -45,6 +45,7 @@ Quatre tableaux d’origine relient les grandeurs des exemples aux résultats de
 - Les données du catalogue ont été comparées à la V0.74.0. Les identifiants, activités, éléments d’évaluation, titres et positions des sections et quiz historiques correspondent.
 - 38 résultats numériques ont été reproduits dans un calcul indépendant, de la force entre charges à l’intervalle de flèche. L’inventaire dénombre 138 leçons sur 379 au seuil des cinq questions.
 - 31 suites statiques réussies. Le générateur a contrôlé 139 ressources critiques et 51 facultatives. La compilation et le test C++ d’AU‑01 réussissent.
+- 58 suites navigateur réussies. Les contrôles incluent le campus, la navigation, la progression, les annotations, les restaurations et le service worker.
 - Le test Chromium mobile ouvre les dix chapitres, soumet les 50 réponses et les retrouve après un rechargement hors connexion. Il contrôle les copies, les renvois et les quatre tableaux. Les trois laboratoires ingénieur ont recalculé leurs résultats et enregistré des comptes rendus. Celui de traction a aussi été rouvert hors connexion.
 - Les six laboratoires de physique sont accessibles. Les six comparaisons entre prédiction et résultat simulé ont été vérifiées sur les valeurs des exemples.
 - La migration ciblée depuis la V0.74.0 a retrouvé quatre annotations et six tentatives historiques, dont deux quiz d’application de physique. Le scénario vérifie aussi l’installation, le manifeste et la reprise hors connexion.
