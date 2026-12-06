@@ -56,8 +56,8 @@ Ces passes constituent une relecture interne.
 
 ## Mise à jour
 
-La V0.69.0 a passé la recette locale. [Demande de fusion n° 106](https://github.com/webfourmi/Academia-Universalis/pull/106).
+La V0.69.0 est publiée depuis le 6 décembre 2026. La [demande de fusion n° 106](https://github.com/webfourmi/Academia-Universalis/pull/106) a intégré le lot dans `main` au commit `fa0c1c6ab595a7fceeec0b8ee4a27bd2d60b7cbc`. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47666461290) · [Application publique](https://webfourmi.github.io/Academia-Universalis/).
 
 ## Point de reprise
 
-Contrôler la publication V0.69.0 et consigner le résultat sur ce document. Le lot 7 reprendra la phase 12 sur la V0.69.0. Dans l’ordre de priorité documenté, le cycle II de logique commence par `logique:connecteurs-logiques` dans `logique-cycle2.js`.
+Ce lot et sa publication sont terminés. Le lot 7 reprendra la phase 12 sur la V0.69.0, selon le périmètre choisi par l’utilisateur. Dans l’ordre de priorité documenté, le cycle II de logique commence par `logique:connecteurs-logiques` dans `logique-cycle2.js`.

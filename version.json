@@ -1,4 +1,4 @@
 {
-  "version": "0.69.0",
-  "note": "Les trois chapitres de Méthode I et les douze chapitres du premier semestre d’informatique sont réécrits. Chaque chapitre comporte cinq questions corrigées. Les exemples montrent comment remonter aux sources, lire des preuves et tester des traitements de données pas à pas."
+  "version": "0.70.0",
+  "note": "Quatorze chapitres de première année sont réécrits dans les deux parcours. Le cycle II de logique, ses deux prolongements appliqués et les six chapitres du robot AU-01 au premier semestre proposent cinq questions corrigées chacun."
 }

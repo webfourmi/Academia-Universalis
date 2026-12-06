@@ -53,7 +53,8 @@ const releaseBaselines=[
   ['5f8a1b00475c1a3099780bbd1c97f528f7d31d50','V0.64.11','academia-v0.64.11'],
   ['0fdde0752ca8806db1eb1662f7b02ee6c2b82d30','V0.66.0','academia-v0.66.0'],
   ['d358fe4f78253cd538d472e44c8acdbff2d8f10d','V0.67.0','academia-v0.67.0'],
-  ['4f8c8ce0d53dfb6a774b5cb1f10ab09831898084','V0.68.0','academia-v0.68.0']
+  ['4f8c8ce0d53dfb6a774b5cb1f10ab09831898084','V0.68.0','academia-v0.68.0'],
+  ['fa0c1c6ab595a7fceeec0b8ee4a27bd2d60b7cbc','V0.69.0','academia-v0.69.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -90,7 +91,9 @@ async function verifyUpgrade(base,version,oldCache){
     oldCache==='academia-v0.67.0'?
       [['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']]:
     oldCache==='academia-v0.68.0'?
-      [['methode','verification'],['informatique','fichiers-csv'],['informatique','recherche-dichotomique']]:[];
+      [['methode','verification'],['informatique','fichiers-csv'],['informatique','recherche-dichotomique']]:
+    oldCache==='academia-v0.69.0'?
+      [['logique','contre-modeles-predicats'],['logique','boole'],['robotique','reperes-odometrie']]:[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
       const key=course+':'+id;
@@ -272,15 +275,18 @@ async function verifyUpgrade(base,version,oldCache){
       });
     }
     if(editedChapters.length){
-      original.quizAttempts=await page.evaluate(chapters=>{
-        return Object.fromEntries(chapters.map(([course,id])=>{
+      original.quizAttempts=await page.evaluate(({chapters,includeApplications})=>{
+        return Object.fromEntries(chapters.flatMap(([course,id])=>{
           const {lesson}=locateLesson(course,id);
-          const items=[historyQuiz(lesson)];
-          return [lessonQuizKey(course,id),{[quizVersion(items)]:{
-            items,attempts:[{date:'2026-12-06T09:00:00.000Z',choices:[items[0][2]]}]
-          }}];
+          const quizzes=[['principal',historyQuiz(lesson)]];
+          if(includeApplications&&lesson.practiceQuiz)quizzes.push(['application',lesson.practiceQuiz]);
+          return quizzes.map(([kind,item])=>[
+            lessonQuizKey(course,id,kind),{[quizVersion([item])]:{
+              items:[item],attempts:[{date:'2026-12-06T09:00:00.000Z',choices:[item[2]]}]
+            }}
+          ]);
         }));
-      },editedChapters);
+      },{chapters:editedChapters,includeApplications:oldCache==='academia-v0.69.0'});
     }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
@@ -338,6 +344,11 @@ async function verifyUpgrade(base,version,oldCache){
         const principal=page.locator('#history-quiz');
         assert.equal(await principal.locator('input:checked').count(),1);
         assert.match(await principal.locator('#quiz-result').textContent(),/Réponse correcte/);
+        if(original.quizAttempts[course+':'+id+':application']){
+          const application=page.locator('#lesson-practice-quiz');
+          assert.equal(await application.locator('input:checked').count(),1);
+          assert.match(await application.getByRole('status').textContent(),/Réponse correcte/);
+        }
         assert.equal(await page.locator('#history-quiz fieldset,#lesson-practice-quiz fieldset,#lesson-quiz-complement fieldset').count(),5);
       }
     }
