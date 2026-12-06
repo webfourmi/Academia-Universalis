@@ -8,16 +8,24 @@ const {chromium,devices}=require('playwright');
   p.on('pageerror',err=>errors.push(err.message));
   await p.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
-  const scope=await p.evaluate(()=>[
-   ['mathematiques-appliquees',mathematiquesAppliqueesA1WorkedCases],
-   ['conception-numerique',conceptionNumeriqueA1WorkedCases],
-   ['materiaux',materiauxA1WorkedCases],['electronique',electroniqueA1WorkedCases],
-   ['genie-mecanique',genieMecaniqueA1WorkedCases],['anglais-technique',anglaisTechniqueA1WorkedCases],
-   ['robotique',robotiqueA1WorkedCases]
-  ].map(([key,cases])=>[key,Object.entries(cases).map(([id,[anchor,text]])=>{
-   const l=locateLesson(key,id).lesson;
-   return [id,anchor,text,a1InquiryFor(key,id)[8],l.sections.findIndex(s=>s[0]===anchor)];
-  })]));
+  const scope=await p.evaluate(()=>{
+   const rewrittenEnglishExamples={
+    datasheet:'the typical current is 12 mA and the specified maximum is 19 mA',
+    'rapport-laboratoire':'It was 0.18 s above the target and met the stated criterion.',
+    'revue-bilingue':'Three produced a reading, and two of those readings were within range.'
+   };
+   return [
+     ['mathematiques-appliquees',mathematiquesAppliqueesA1WorkedCases],
+     ['conception-numerique',conceptionNumeriqueA1WorkedCases],
+     ['materiaux',materiauxA1WorkedCases],['electronique',electroniqueA1WorkedCases],
+     ['genie-mecanique',genieMecaniqueA1WorkedCases],['anglais-technique',anglaisTechniqueA1WorkedCases],
+     ['robotique',robotiqueA1WorkedCases]
+    ].map(([key,cases])=>[key,Object.entries(cases).map(([id,[anchor,text]])=>{
+     const l=locateLesson(key,id).lesson;
+     const workedExample=key==='anglais-technique'?rewrittenEnglishExamples[id]:text;
+     return [id,anchor,workedExample,a1InquiryFor(key,id)[8],l.sections.findIndex(s=>s[0]===anchor)];
+    })]);
+  });
   assert.equal(scope.reduce((n,[,a])=>n+a.length,0),42);
   const check=async(answered)=>{
    for(const [key,rows] of scope)for(const [id,anchor,example,setup,section] of rows){
