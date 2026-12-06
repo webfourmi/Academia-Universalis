@@ -50,6 +50,10 @@ Quatre tableaux d’origine relient les grandeurs des exemples aux résultats de
 - Les six laboratoires de physique sont accessibles. Les six comparaisons entre prédiction et résultat simulé ont été vérifiées sur les valeurs des exemples.
 - La migration ciblée depuis la V0.74.0 a retrouvé quatre annotations et six tentatives historiques, dont deux quiz d’application de physique. Le scénario vérifie aussi l’installation, le manifeste et la reprise hors connexion.
 
+## Mise à jour
+
+La V0.75.0 est en ligne depuis le 7 décembre 2026. La [demande de fusion n° 112](https://github.com/webfourmi/Academia-Universalis/pull/112) a intégré le lot dans `main` au commit `474f9a63a6438919b6ffe4df2e598f95892f4638`. L’arbre fusionné correspond à celui testé. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
-Une fois ce lot publié, poursuivre avec le cycle VI de physique « Aux frontières de la physique », à partir de `physique:limites-classique`. Dans le parcours ingénieur, reprendre le génie mécanique du second semestre à partir de `genie-mecanique:transmissions`.
+Ce lot et sa publication sont terminés. Poursuivre avec le cycle VI de physique « Aux frontières de la physique », à partir de `physique:limites-classique`. Dans le parcours ingénieur, reprendre le génie mécanique du second semestre à partir de `genie-mecanique:transmissions`.
