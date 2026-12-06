@@ -12,9 +12,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 | 5 | [Comité éditorial virtuel](05-comite.md). Six passes et six preuves attendues, statut des évaluations explicite. |
 | 6 | [Comparaison avant/après](06-avant-apres.md). Trois chapitres intégrés, générateurs vérifiés, 31/31 suites statiques. |
 | 7 | [Réception éditoriale](07-reception-editoriale.md). Six rapports, barèmes recalculés 93, 96 et 95/100. Contrôles techniques à confirmer en phase 8. |
+| 8 | [Recette technique](08-tests.md). 31/31 suites statiques, 49/49 suites navigateur après reprises, 43 scénarios de migration, scénario V0.64.11 rejoué sur le code final. |
 
 ## Prochain point de reprise
 
-Phase 8. Achever les essais de navigation, lecture, stockage, mise à niveau et hors connexion, y compris depuis la V0.64.11. Corriger toute régression et documenter les limites.
+Phase 9. Attendre la validation explicite du style à partir des trois chapitres et du [dossier de validation](09-validation.md). Si une retouche est demandée, reprendre le passage visé et rejouer ses contrôles. Après accord, commencer la phase 10 par l’inventaire et l’audit des cours, toutes années et parcours confondus.
 
 La phase 9 demande la validation personnelle du style sur les trois pilotes. La phase 10 et la fusion sont soumises à cette décision.
