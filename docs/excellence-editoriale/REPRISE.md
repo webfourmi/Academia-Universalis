@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.71.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.72.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -31,8 +31,8 @@ Branche `excellence-editoriale`. Version publiée **V0.71.0**. Base V0.64.11, co
 
 | 12 · lot 8 | [Logique III et robotique AU‑01, semestre II](12-lot8-logique-cycle-iii-robotique-au01-s2.md). 14 chapitres et 70 questions intégrés. 31 suites statiques et 54 suites navigateur réussies. Migration depuis V0.70.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 9 | [Physique II et mathématiques appliquées du semestre I](12-lot9-physique-cycle-ii-maths-appliquees-s1.md). 9 chapitres et 45 questions intégrés. 31 suites statiques et 55 suites navigateur réussies. Migration depuis V0.71.0 vérifiée. Publication en cours. |
+| 12 · lot 9 | [Physique II et mathématiques appliquées du semestre I](12-lot9-physique-cycle-ii-maths-appliquees-s1.md). 9 chapitres et 45 questions intégrés. 31 suites statiques et 55 suites navigateur réussies. Migration depuis V0.71.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Contrôler la mise en ligne de la V0.72.0. Les chapitres, les contrôles et les identifiants de reprise figurent dans le [bilan du lot 9](12-lot9-physique-cycle-ii-maths-appliquees-s1.md).
+La V0.72.0 est accessible. Reprendre la phase 12 au lot 10. Le [bilan du lot 9](12-lot9-physique-cycle-ii-maths-appliquees-s1.md) précise les prochains identifiants de cours, les contrôles et la preuve de publication.

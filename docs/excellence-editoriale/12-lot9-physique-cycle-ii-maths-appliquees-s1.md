@@ -47,8 +47,8 @@ Les neuf chapitres proposent cinq questions corrigées chacun. Les 32 nouvelles 
 
 ## Mise à jour
 
-La V0.72.0 a passé la recette locale. [Demande de fusion n° 109](https://github.com/webfourmi/Academia-Universalis/pull/109).
+La V0.72.0 est publiée depuis le 6 décembre 2026. La [demande de fusion n° 109](https://github.com/webfourmi/Academia-Universalis/pull/109) a intégré le lot dans `main` au commit `4f37242a333d3e791151eebe949684e25328188e`. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47701906954) · [Application publique](https://webfourmi.github.io/Academia-Universalis/).
 
 ## Point de reprise
 
-Contrôler la publication de la V0.72.0. Pour poursuivre les mêmes disciplines, le cycle III de physique débute à `physique:etats-matiere` et les mathématiques appliquées du semestre II à `mathematiques-appliquees:integration-matrices`.
+Ce lot et sa publication sont terminés. Le cycle III de physique débute à `physique:etats-matiere` et les mathématiques appliquées du semestre II à `mathematiques-appliquees:integration-matrices`.
