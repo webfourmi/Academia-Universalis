@@ -848,13 +848,13 @@ const mathFoundationGuides = {
   'fondements-2': {
     question: 'Pourquoi une opération familière peut-elle faire sortir d’un ensemble de nombres ?',
     objectives: ['Identifier le plus petit ensemble contenant un nombre donné après simplification.', 'Justifier une stabilité ou la réfuter par un contre-exemple admissible.'],
-    exercise: [1, 2],
+    exercise: [2, 3],
     method: ['Choisir le domaine avant de calculer', 'La fermeture doit être vérifiée pour tous les couples autorisés. Pour démontrer la stabilité de ℚ par addition, écris a/b + c/d = (ad + bc)/(bd). Les deux termes du quotient sont entiers et bd ≠ 0. Pour réfuter une stabilité, un seul résultat extérieur suffit. La division exige toujours un deuxième opérande non nul.'],
     table: [['Addition dans ℕ','2 + 3 = 5','La somme de deux naturels est toujours naturelle.'],['Soustraction dans ℕ','2 − 3 = −1','Ce résultat extérieur réfute la stabilité.'],['Division dans ℤ','1 ÷ 2 = 1/2','Le diviseur est autorisé, mais le quotient sort de ℤ.']],
     quiz: [
-      [0,1,'Quel est le plus petit ensemble qui contient −12/4 ?',['ℕ','ℤ','ℚ'],1,'La fraction vaut −3, entier négatif.'],
-      [1,2,'Quel calcul réfute la stabilité de ℕ par soustraction ?',['4 − 2','0 − 1','2 + 1'],1,'Les deux opérandes sont naturels et le résultat −1 ne l’est pas.'],
-      [1,4,'Pourquoi la somme de deux rationnels reste-t-elle rationnelle ?',['Le dénominateur commun bd est non nul','Toute somme est entière','Les dénominateurs sont forcément égaux'],0,'La mise au même dénominateur donne un quotient d’entiers dont le dénominateur est non nul.']
+      [0,2,'Quel est le plus petit ensemble qui contient −12/4 ?',['ℕ','ℤ','ℚ'],1,'La fraction vaut −3, entier négatif.'],
+      [1,3,'Quel calcul réfute la stabilité de ℕ par soustraction ?',['4 − 2','0 − 1','2 + 1'],1,'Les deux opérandes sont naturels et le résultat −1 ne l’est pas.'],
+      [1,5,'Pourquoi la somme de deux rationnels reste-t-elle rationnelle ?',['Le dénominateur commun bd est non nul','Toute somme est entière','Les dénominateurs sont forcément égaux'],0,'La mise au même dénominateur donne un quotient d’entiers dont le dénominateur est non nul.']
     ],
     seminar: ['Un corrigé annonce que 0,75 appartient seulement à ℝ, que la soustraction est interne dans ℕ et que le produit de rationnels est rationnel. Examine séparément les trois affirmations.', ['0,75 = 3/4. Son plus petit ensemble dans la chaîne est ℚ (section 1).','0 − 1 = −1 réfute la stabilité par soustraction (section 2).','Le produit ac/bd est rationnel puisque a, b, c et d sont entiers et bd ≠ 0 (sections 2 et 4).']],
     research: 'À partir de la lecture Exo7, distingue les propriétés du produit dans ℝ et celles de la division restreinte aux diviseurs non nuls. Rédige un tableau et justifie deux propriétés.',
@@ -863,12 +863,12 @@ const mathFoundationGuides = {
   'fondements-3': {
     question: 'Comment déterminer si un tableau de correspondances définit une application, et ce qu’elle atteint ?',
     objectives: ['Déterminer union, intersection et différence à partir d’ensembles donnés.', 'Contrôler l’existence et l’unicité des images, puis l’injectivité et la surjectivité.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 4],
     method: ['Contrôler une correspondance dans les deux sens', 'Sur A = {a, b, c} et B = {1, 2, 3}, lis une fois chaque ligne du tableau. Après avoir constaté une image unique par élément de A, compte les antécédents par élément de B. Une image répétée réfute l’injectivité et une valeur de B absente des images réfute la surjectivité. Modifier B en {1, 2} rend cette application surjective, mais ne supprime pas la collision.'],
     table: [['a','1','1 possède deux antécédents.'],['b','1','La collision entre a et b réfute l’injectivité.'],['c','2','Aucune ligne ne donne 3 comme image.']],
     quiz: [
-      [0,1,'Pour A = {1,2} et B = {2,4}, que vaut A ∩ B ?',['{1,2,4}','{2}','{4}'],1,'Seul 2 appartient simultanément à A et à B.'],
-      [1,2,'Quand une relation de A vers B est-elle une application ?',['Chaque a de A a exactement une image dans B','Chaque b a un antécédent unique','Deux images par a sont nécessaires'],0,'L’existence et l’unicité concernent les éléments de départ.'],
+      [0,2,'Pour A = {1,2} et B = {2,4}, que vaut A ∩ B ?',['{1,2,4}','{2}','{4}'],1,'Seul 2 appartient simultanément à A et à B.'],
+      [1,3,'Quand une relation de A vers B est-elle une application ?',['Chaque a de A a exactement une image dans B','Chaque b a un antécédent unique','Deux images par a sont nécessaires'],0,'L’existence et l’unicité concernent les éléments de départ.'],
       [1,4,'Quel changement rend la correspondance du tableau surjective sans la rendre injective ?',['Ajouter 4 à l’arrivée','Retirer 1 de l’arrivée','Prendre {1,2} comme ensemble d’arrivée'],2,'Chaque valeur restante est atteinte, et a et b ont toujours la même image.']
     ],
     seminar: ['Soit f de {0,1,2} vers {4,5,6}, donnée par f(0)=4, f(1)=5 et f(2)=4. Justifie que f est une application, détermine les propriétés qui échouent, puis modifie une image pour rendre f bijective.', ['Chaque élément initial possède exactement une image dans l’ensemble d’arrivée (section 2).','0 et 2 ont la même image, et 6 n’est jamais atteint (sections 3 et 4).','Poser f(2)=6 donne trois images distinctes et couvre l’arrivée (sections 3 et 4).']],
@@ -878,13 +878,13 @@ const mathFoundationGuides = {
   'fondements-4': {
     question: 'Comment contester précisément une affirmation contenant « tous », « il existe » ou « si » ?',
     objectives: ['Nier une proposition quantifiée sans changer les domaines.', 'Distinguer implication, réciproque et contraposée à partir de leur sens.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 4],
     method: ['Chercher le cas qui décide', 'Pour nier « pour tout a de A, il existe b de B avec b > a », cherche un a dans A tel qu’aucun b de B ne soit plus grand. Avec A = {1,3} et B = {2,3}, a = 3 suffit, car les deux valeurs de B sont inférieures ou égales à 3. Pour réfuter P ⇒ Q, cherche le cas P vrai et Q faux indiqué dans le tableau.'],
     table: [['P vraie','Q vraie','P ⇒ Q vraie.'],['P vraie','Q fausse','P ⇒ Q fausse.'],['P fausse','Q vraie ou fausse','P ⇒ Q vraie dans les deux cas.']],
     quiz: [
-      [0,1,'Quel ordre permet de choisir m = n + 1 ?',['Il existe m tel que, pour tout n, m > n','Pour tout n, il existe m tel que m > n','Pour tout m, pour tout n, m > n'],1,'m peut dépendre de n lorsqu’il est quantifié après n.'],
-      [0,2,'Quelle est la négation de « tout entier de A est strictement positif » ?',['Tout entier de A est négatif','Un entier de A vaut nécessairement zéro','Il existe un entier de A inférieur ou égal à zéro'],2,'On échange ∀ et ∃, puis on nie strictement positif.'],
-      [1,3,'Quelle formule est la contraposée de P ⇒ Q ?',['¬Q ⇒ ¬P','Q ⇒ P','¬P ⇒ ¬Q'],0,'La contraposée inverse l’ordre et nie les deux propositions.']
+      [0,2,'Quel ordre permet de choisir m = n + 1 ?',['Il existe m tel que, pour tout n, m > n','Pour tout n, il existe m tel que m > n','Pour tout m, pour tout n, m > n'],1,'m peut dépendre de n lorsqu’il est quantifié après n.'],
+      [0,3,'Quelle est la négation de « tout entier de A est strictement positif » ?',['Tout entier de A est négatif','Un entier de A vaut nécessairement zéro','Il existe un entier de A inférieur ou égal à zéro'],2,'On échange ∀ et ∃, puis on nie strictement positif.'],
+      [1,4,'Quelle formule est la contraposée de P ⇒ Q ?',['¬Q ⇒ ¬P','Q ⇒ P','¬P ⇒ ¬Q'],0,'La contraposée inverse l’ordre et nie les deux propositions.']
     ],
     seminar: ['Dans A = {1,4} et B = {2,3}, examine « tout a admet un b > a ». Écris sa négation et un témoin. Pour l’implication « multiple de 10 ⇒ multiple de 5 », écris la contraposée puis réfute la réciproque.', ['La négation est ∃a ∈ A, ∀b ∈ B, b ≤ a. Le témoin a = 4 convient (sections 2 et 4).','Si n n’est pas multiple de 5, alors n n’est pas multiple de 10 (section 3).','La réciproque échoue pour n = 5, multiple de 5 mais pas de 10 (section 3).']],
     research: 'Compare la table de vérité du cours avec celle d’Exo7. Construis les quatre lignes pour l’implication et sa contraposée, puis explique leur équivalence ligne par ligne.',
@@ -893,13 +893,13 @@ const mathFoundationGuides = {
   'fondements-5': {
     question: 'Quelle méthode choisir pour démontrer une implication ou réfuter une règle universelle ?',
     objectives: ['Construire une preuve directe ou une preuve par contraposée ou par l’absurde.', 'Construire un contre-exemple qui respecte les hypothèses et contredit la conclusion.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 4],
     method: ['Rédiger et contrôler le point de départ', 'Pour prouver que n² impair entraîne n impair, le départ direct n = 2k + 1 supposerait déjà la conclusion. Par contraposée, on prend n pair, n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Par l’absurde, on ajoute à cette hypothèse n² impair et on obtient une contradiction. Le même calcul peut servir aux deux raisonnements si le rôle des hypothèses est correctement annoncé. Attention : une preuve par contraposée ne consiste pas à prouver la réciproque. Par exemple, être divisible par 4 implique être pair, mais 6 est pair sans être divisible par 4. Rappel : tout entier est pair ou impair par division euclidienne par 2. Dans le transfert, un carré d’un entier pair vaut 4m². Il ne peut différer d’un autre multiple de 4 de seulement 2.'],
     table: [['Preuve directe','Supposer P','Déduire Q.'],['Contraposée','Supposer ¬Q','Déduire ¬P.'],['Absurde','Supposer P et ¬Q','Déduire une contradiction.']],
     quiz: [
-      [0,1,'Comment commencer une preuve directe de « divisible par 4 ⇒ pair » ?',['Écrire n = 4k pour un entier k','Écrire n = 2k + 1','Supposer n pair'],0,'La preuve directe traduit l’hypothèse de départ.'],
-      [0,2,'Que suppose une preuve par l’absurde de P ⇒ Q ?',['Q seule','P et ¬Q','¬P et Q'],1,'On combine l’hypothèse et la négation de la conclusion.'],
-      [1,3,'Quel nombre réfute « tout entier positif impair est premier » ?',['2','7','9'],2,'9 est positif, impair et composé.']
+      [0,2,'Comment commencer une preuve directe de « divisible par 4 ⇒ pair » ?',['Écrire n = 4k pour un entier k','Écrire n = 2k + 1','Supposer n pair'],0,'La preuve directe traduit l’hypothèse de départ.'],
+      [0,3,'Que suppose une preuve par l’absurde de P ⇒ Q ?',['Q seule','P et ¬Q','¬P et Q'],1,'On combine l’hypothèse et la négation de la conclusion.'],
+      [1,4,'Quel nombre réfute « tout entier positif impair est premier » ?',['2','7','9'],2,'9 est positif, impair et composé.']
     ],
     seminar: ['Prouve de deux manières que n² impair entraîne n impair, puis teste la règle « tout entier composé est pair ». Explique le rôle de chaque hypothèse et donne un contre-exemple si nécessaire.', ['Par contraposée, n = 2k entraîne n² = 2(2k²), pair (sections 2 et 4).','Par l’absurde, supposer n² impair et n pair donne n² pair et impair (sections 2 et 4).','9 est composé (3 × 3) et impair. C’est un contre-exemple admissible (section 3).']],
     research: 'Compare deux démonstrations du chapitre Exo7. Pour chacune, écris le domaine, les hypothèses et la conclusion, puis explique le choix de méthode sans reprendre le texte.',
@@ -908,13 +908,13 @@ const mathFoundationGuides = {
   'fondements-6': {
     question: 'Comment prouver une formule pour tous les rangs sans vérifier une infinité de cas ?',
     objectives: ['Rédiger une récurrence complète et annoncer son domaine de validité.', 'Repérer le rôle du premier rang et distinguer des essais d’une preuve.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 5],
     method: ['Choisir la bonne expression au rang suivant', 'Pour une somme, isole son dernier terme. Si Tₙ = 2 + 4 + ⋯ + 2n, alors Tₙ₊₁ = Tₙ + 2(n + 1). Une fois l’hypothèse de récurrence substituée, factorise jusqu’à obtenir la formule attendue au rang n + 1. Pour une inégalité, vérifie aussi le signe des multiplicateurs et les conditions du rang.'],
     table: [['Motif','1, 3, 6','Ces premiers calculs suggèrent une formule.'],['Initialisation','S₁ = 1','Le premier rang est prouvé directement.'],['Hérédité','Sₙ₊₁ = Sₙ + n + 1','On déduit la propriété au rang suivant.']],
     quiz: [
-      [0,2,'Pour prouver une propriété pour tout n ≥ 1, quels contrôles sont nécessaires ?',['P(1) et l’hérédité pour tout n ≥ 1','L’hérédité seule','P(1), P(2) et P(3) seulement'],0,'Le premier rang démarre la chaîne et l’hérédité la prolonge.'],
-      [1,3,'Si P(n) signifie n ≥ 10, que constate-t-on à partir de 1 ?',['P(1) est vraie','L’hérédité est vraie mais P(1) est fausse','L’hérédité échoue pour n = 10'],1,'Dès que la propriété est vraie, elle reste vraie, mais la chaîne ne peut pas démarrer à 1.'],
-      [0,4,'Quel terme ajouter à Tₙ = 2 + 4 + ⋯ + 2n pour obtenir Tₙ₊₁ ?',['2n','n + 1','2(n + 1)'],2,'Le nouveau dernier terme est le double du rang n + 1.']
+      [0,3,'Pour prouver une propriété pour tout n ≥ 1, quels contrôles sont nécessaires ?',['P(1) et l’hérédité pour tout n ≥ 1','L’hérédité seule','P(1), P(2) et P(3) seulement'],0,'Le premier rang démarre la chaîne et l’hérédité la prolonge.'],
+      [1,4,'Si P(n) signifie n ≥ 10, que constate-t-on à partir de 1 ?',['P(1) est vraie','L’hérédité est vraie mais P(1) est fausse','L’hérédité échoue pour n = 10'],1,'Dès que la propriété est vraie, elle reste vraie, mais la chaîne ne peut pas démarrer à 1.'],
+      [0,5,'Quel terme ajouter à Tₙ = 2 + 4 + ⋯ + 2n pour obtenir Tₙ₊₁ ?',['2n','n + 1','2(n + 1)'],2,'Le nouveau dernier terme est le double du rang n + 1.']
     ],
     seminar: ['Les premières sommes 1, 1+3 et 1+3+5 valent 1, 4 et 9. Établis la formule Uₙ = n² pour les n premiers impairs positifs, puis explique pourquoi les trois essais ne suffisent pas.', ['Au premier rang, U₁ = 1 = 1² (section 2).','Si Uₙ = n², alors Uₙ₊₁ = n² + (2n + 1) = (n + 1)², pour un n ≥ 1 arbitraire (sections 2 et 4).','Les essais suggèrent la règle. L’initialisation et l’hérédité la prouvent pour chaque n ≥ 1 (sections 1 à 3).']],
     research: 'Compare la récurrence sur les sommes avec une preuve par récurrence de la lecture du MIT. Repère le rang initial, l’hypothèse utilisée et la transition.',

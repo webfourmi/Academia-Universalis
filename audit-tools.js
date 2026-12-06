@@ -3510,10 +3510,12 @@ function offlineCourseDocument(course) {
         <h3>Transfert</h3><p>${text(lesson.transfer)}</p><details><summary>Corrigé</summary><p>${text(lesson.transferSolution)}</p></details>
         ${inquiry?`<h3>Réutiliser la notion</h3><p>${text(inquiry[4])}</p>
           <p>Le retour corrigé et le rappel différé sont disponibles dans le campus.</p>`:''}
-        <h3>Quiz</h3>${quiz.map(([,,question,options,answer,why],i)=>`<p>${text(question)}</p>
+        <h3>Quiz</h3>${quiz.map(([,section,question,options,answer,why],i)=>`<p>${text(question)}</p>
           ${contexts[i]?`<p>${text(contexts[i])}</p>`:''}
           <ol>${options.map(option=>`<li>${text(option)}</li>`).join('')}</ol>
-          <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p></details>`).join('')}
+          <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p>
+            <p><a href="#copie-${index+1}-math-section-${section}">Revoir la section ${section}</a></p>
+          </details>`).join('')}
         <h3>Références</h3>${mathFoundationSource(lesson.source)}
         ${lesson.id==='fondements-6'?mathSource('recurrence'):''}<p><a href="#sommaire">Retour au sommaire</a></p></article>`;
     }

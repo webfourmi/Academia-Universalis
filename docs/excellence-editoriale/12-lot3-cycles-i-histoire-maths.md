@@ -48,7 +48,12 @@ Relectures réalisées en interne. Les références secondaires et les accès re
 
 ## Contrôles effectués
 
-- Inventaire recalculé. Douze cours sur douze au seuil dans les deux cycles, avec 60 questions en tout. Les 342 identifiants de leçons et les 12 missions A1 contrôlés sont conservés.
-- 31 suites statiques réussies pendant la recette. Reprises ciblées consignées avant la publication.
-- Contrôle Chromium du cycle I d’histoire en vues mobile et ordinateur, des TD, de l’évaluation, des notes et de la reprise hors connexion réussi. Le scénario de mise à jour depuis la V0.64.11 vers la V0.66.0 a réussi avec un profil historique.
-- Suite navigateur globale en cours au moment de ce relevé. La mise en ligne de la version suit la recette.
+- Inventaire recalculé. Douze cours sur douze au seuil dans les deux cycles, avec 60 questions en tout. Les 342 identifiants de leçons et les 12 missions A1 contrôlés sont conservés. Comparaison avant/après des douze clés, des quiz principaux, des exercices et des rappels.
+- 31 suites statiques réussies. Générateurs de contenu, version et précache vérifiés. Test du contrôleur AU-01 sous C++ réussi.
+- 49 suites navigateur réussies après reprise. Une assertion attendait 74 cours d’ingénierie avec glossaire et barème. « Validité, vérité et contre-exemple » est le 75e depuis sa réécriture. La vérification inclut explicitement sa présence et la suite du cursus a réussi à la reprise.
+- Contrôles ciblés des cycles I, des renvois dans les copies HTML, du campus, du parcours ingénieur et de la reprise des productions hors connexion. La version V0.66.0 a été essayée en vues mobile et ordinateur. Les nouveaux renvois de mathématiques ont été rejoués dans la suite des copies.
+- Le scénario PWA depuis la V0.64.11 a vérifié la migration, le manifeste, la conservation du profil existant et la reprise hors connexion.
+
+## Mise à jour
+
+La [demande de fusion n° 103](https://github.com/webfourmi/Academia-Universalis/pull/103) porte la V0.66.0. Le prochain contrôle de livraison consiste à confirmer que GitHub Pages sert le nouveau numéro de version et le cache correspondant.

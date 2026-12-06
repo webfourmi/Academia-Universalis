@@ -19,8 +19,8 @@ Branche `excellence-editoriale`. Candidate **V0.66.0**. Base V0.64.11, commit `5
 | 12 · lot 1 | [Quiz des pilotes et du cycle I de logique](12-lot1-quiz.md). Trois cours complétés, sept cours au seuil. 31 suites statiques et test ciblé Chromium mobile réussis. |
 | 12 · lot 2 | [Réécriture de la fin du cycle I de logique](12-lot2-chapitres-logique.md). Deux chapitres réécrits et cinq questions par cours. 31 suites statiques, deux tests ciblés de logique et mise à jour PWA réussis. |
 
-| 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. Recette de mise à jour V0.66.0. |
+| 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. 31 suites statiques et 49 suites navigateur réussies après reprise. Mise à jour PWA depuis V0.64.11 contrôlée. |
 
 ## Prochain point de reprise
 
-Terminer la recette V0.66.0, vérifier le déploiement et la version de la PWA. La réécriture de cette livraison porte sur les deux cycles I demandés. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.
+Vérifier le déploiement de la V0.66.0 et le cache servi par GitHub Pages. La réécriture de cette livraison porte sur les deux cycles I demandés. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.

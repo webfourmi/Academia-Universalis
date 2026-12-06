@@ -76,7 +76,7 @@ const {chromium,devices}=require('playwright');
    const articles=Array.from(doc.querySelectorAll('article')).slice(0,6);
    return articles.map(article=>({
     answers:Array.from(article.querySelectorAll('summary')).filter(summary=>summary.textContent==='Réponse').length,
-    links:Array.from(article.querySelectorAll('[data-math-jump]')).every(link=>article.querySelector(link.hash))
+    links:Array.from(article.querySelectorAll('a[href^="#copie-"]')).every(link=>article.querySelector(link.hash))
    }));
   },copy);
   assert.deepEqual(foundationCopy,Array.from({length:6},()=>({answers:5,links:true})));
