@@ -27,6 +27,8 @@ Branche `excellence-editoriale`. Version publiée **V0.69.0**. Base V0.64.11, co
 
 | 12 · lot 6 | [Méthode I et informatique du premier semestre](12-lot6-cycle-i-methodologie-informatique.md). 15 chapitres et 75 questions intégrés. 31 suites statiques et 52 suites navigateur réussies. Migration ciblée depuis V0.68.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
+| 12 · lot 7 | [Logique et robotique AU‑01](12-lot7-logique-cycle-ii-robotique-au01.md). 14 chapitres et 70 questions dans les deux parcours. Recette ciblée et migration depuis V0.69.0 réussies. Recette générale et publication en cours. |
+
 ## Prochain point de reprise
 
-La V0.69.0 est accessible. Reprendre la phase 12 au lot 7 selon le périmètre choisi par l’utilisateur. Le [bilan du lot 6](12-lot6-cycle-i-methodologie-informatique.md) recense les chapitres, les références, les contrôles et la preuve de publication.
+Terminer la recette générale et contrôler la mise en ligne de la V0.70.0. Les chapitres et les contrôles sont recensés dans le [bilan du lot 7](12-lot7-logique-cycle-ii-robotique-au01.md).
