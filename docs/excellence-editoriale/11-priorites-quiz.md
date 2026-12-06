@@ -2,11 +2,13 @@
 
 L’[audit initial](10-audit-quiz.md) fournit le besoin par leçon. L’ordre de travail suit les prérequis, puis les cycles des parcours. La reprise éditoriale complète de chaque matière utilise ses [guides rédactionnels](03-guides.md), ses sources et ses enchaînements de cours.
 
-| Ordre | Périmètre du lot | Critère de passage |
-|---|---|---|
-| 1 | Trois pilotes et premier cycle de logique, avec contrôle du même chapitre de vecteurs dans les deux parcours | Plancher atteint, quatre compléments en logique par leçon, énoncé d’Irhoud autonome, corrections et tentatives vérifiées |
-| 2 | Logique A1, cycle suivant « De la formule au contre-modèle » puis cycles suivants | Distinguer à chaque étape identification, formalisation et transfert sur un exemple inédit |
-| 3 | Histoire Cycle I et Mathématiques Cycle I | Interroger les preuves en histoire et les étapes du raisonnement en mathématiques |
-| 4 | Autres cycles A1 et modules ingénieur publiés, puis années suivantes | Suivre les prérequis et vérifier l’intégration à chaque lot |
+La décision du 6 décembre 2026 fixe la priorité à la réécriture des cours sur le modèle des pilotes. Le quota de cinq questions est un critère de réception de chaque chapitre réécrit. Le nombre de questions recensées renseigne la charge de travail du chapitre.
 
-L’ordre a été contrôlé contre les identifiants du relevé et les regroupements de la logique. Pour réceptionner un lot, associer chaque question à un objectif du chapitre, relire le raisonnement du corrigé et essayer le quiz dans le lecteur. Les compléments disposent de leur propre identifiant de tentative. Le quiz principal garde le sien et fournit les mêmes données à la progression. Contrôler aussi les copies HTML et le service worker quand des fichiers précachés changent.
+| Ordre | Chapitres | Travail à livrer |
+|---|---|---|
+| 1 | Logique A1, terminer le cycle I après le pilote « Reconstruire un argument » | Réécrire « Validité, vérité et contre-exemple », puis « Induction et qualité des preuves ». Relire et raccorder leurs cinq questions aux sections révisées. |
+| 2 | Logique A1, cycle II « De la formule au contre-modèle », puis cycle III | Développer les chapitres dans l’ordre des prérequis, de la traduction aux preuves et aux contre-modèles, avec une mise à jour des quiz pour chaque chapitre. |
+| 3 | Histoire Cycle I et Mathématiques Cycle I | Reprendre les leçons qui prolongent les pilotes et vérifier les transitions entre chapitres. |
+| 4 | Autres cycles A1 et modules ingénieur publiés, puis années suivantes | Poursuivre la réécriture à partir de l’audit de chaque matière. |
+
+La réception examine ensemble la lecture autonome, la justesse des sources, les exemples résolus, les cinq questions et leurs corrections, les activités, et la compatibilité des tentatives. Chaque lot consigne l’état avant/après, les contrôles réellement exécutés et le prochain chapitre. Les compléments de quiz disposent de leur propre identifiant de tentative. Le quiz principal garde le sien et fournit les mêmes données à la progression.

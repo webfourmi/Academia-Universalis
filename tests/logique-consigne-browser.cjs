@@ -61,8 +61,28 @@ const {chromium,devices}=require('playwright');
   ).length),1);
   for(const [lessonIndex,answers] of [[1,[2,0,1,2]],[2,[0,1,2,0]]]){
    await open(lessonIndex);
+   if(lessonIndex===1){
+    assert.match(await reading.innerText(),/Dans un dossier d’archives.*fiche porte une date/s);
+    assert.match(await reading.innerText(),/modus ponens.*affirmation du conséquent/s);
+    assert.equal(await reading.getByRole('heading',{name:'Réutiliser le test',exact:true}).count(),1);
+    const tableau=reading.getByRole('table').filter({hasText:'Situation du brouillon'});
+    assert.match(await tableau.innerText(),/Conclusion P.*Fausse/s);
+    await p.evaluate(()=>jumpToStudySection('lesson-exercise'));
+    assert.equal(await correction.getAttribute('hidden'),'');
+    await exercise.locator('textarea[name=answer]').fill('Un rapport est publié pour chaque vote. Le projet est rejeté.');
+    await exercise.getByRole('button',{name:'Enregistrer ma réponse'}).click();
+    assert.equal(await correction.getAttribute('hidden'),null);
+    assert.match(await correction.textContent(),/seuls les projets adoptés donnent lieu à un rapport/);
+   }else{
+    assert.match(await reading.innerText(),/36 personnes sur 40.*échantillonnage stratifié/s);
+    assert.match(await reading.innerText(),/80 % et 40 %.*deux tiers des répondants/s);
+    assert.equal(await reading.getByRole('heading',{name:'Rédiger une conclusion à la mesure des preuves',exact:true}).count(),1);
+    const tableau=reading.getByRole('table').filter({hasText:'Ce que l’on sait'});
+    assert.match(await tableau.innerText(),/90 % des répondants/);
+   }
    await openQuiz();
    assert.equal(await principal.locator('fieldset').count(),1);
+   if(lessonIndex===2)assert.match(await principal.innerText(),/tous les étudiants.*uniquement des membres du club/);
    await assertQuiz(answers,'4 / 4',/Réponse correcte/);
   }
   async function assertQuiz(answers,score,lastFeedback){
@@ -87,17 +107,29 @@ const {chromium,devices}=require('playwright');
   assert.equal(await complement.locator('input:checked').count(),0);
   assert.deepEqual(await feedback.allTextContents(),['','','','']);
   await assertQuiz([0,1,2,0],'4 / 4',/Réponse correcte/);
-  const [html,historyHtml]=await p.evaluate(()=>{
+  const [html,historyHtml,validityHtml,inductionHtml]=await p.evaluate(()=>{
    const {course,lesson}=locateLesson('logique','premisses');
    const history=locateLesson('histoire','evolution-humaine');
+   const validity=locateLesson('logique','validite');
+   const induction=locateLesson('logique','induction');
    return [offlineCourseDocument({...course,lessons:[lesson]}),
-    offlineCourseDocument({...history.course,lessons:[history.lesson]})];
+    offlineCourseDocument({...history.course,lessons:[history.lesson]}),
+    offlineCourseDocument({...validity.course,lessons:[validity.lesson]}),
+    offlineCourseDocument({...induction.course,lessons:[induction.lesson]})];
   });
   assert.match(html,/Une bibliothèque ferme son étage.*Quel fait la personne donne-t-elle comme raison.*Que faudrait-il vérifier/s);
   assert.match(html,/20 cartouches.*Passage du cours/s);
   assert.equal((html.match(/<summary>Réponse<\/summary>/g)||[]).length,5);
   assert.equal((historyHtml.match(/<summary>Réponse<\/summary>/g)||[]).length,5);
   assert.match(historyHtml,/recouvrement des deux intervalles publiés.*281 000 à 349 000 ans.*254 000 à 318 000 ans/s);
+  assert.equal((validityHtml.match(/<summary>Réponse<\/summary>/g)||[]).length,5);
+  assert.match(validityHtml,/Réutiliser le test.*Situation du brouillon/s);
+  assert.equal((inductionHtml.match(/<summary>Réponse<\/summary>/g)||[]).length,5);
+  assert.match(inductionHtml,/non-réponse.*Quel changement traite en priorité.*uniquement des membres du club/s);
+  await open(1);
+  await openQuiz();
+  assert.match(await complement.getByRole('status').textContent(),/4 \/ 4/);
+  assert.match(await exercise.locator('textarea[name=answer]').inputValue(),/projet est rejeté/);
   assert.deepEqual(errors,[]);
   console.log('Logique : cinq questions dans chaque cours du cycle I, tentatives distinctes, reprise hors ligne et copies HTML vérifiées.');
  }finally{await browser.close();}

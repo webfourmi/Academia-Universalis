@@ -101,18 +101,46 @@ const logicLessons = [
   },
   {
     id: 'validite',
+    revision: 2,
+    correctionAfterAttempt: true,
     revisionQuestions: [{"kind":"recall","prompt":"Si P implique Q et Q est vraie, peut-on conclure P ?","answer":"1. Tester P fausse et Q vraie.\n2. Dans ce cas P implique Q est vraie et Q est vraie.\n3. La conclusion P est pourtant fausse.\n4. Ce contre-modèle réfute la validité de l’affirmation du conséquent.","notionIds":["Validité déductive"],"difficulty":"analysis","remediation":"Construire un échec"}], title: 'Validité, vérité et contre-exemple',
-    goal: 'Trouver un contre-exemple à une inférence déductive invalide.',
-    prerequisite: 'Reconstruire un argument.',
+    goal: 'Distinguer vérité, validité et solidité, appliquer le modus ponens et contrôler une déduction par un contre-modèle.',
+    prerequisite: 'Savoir repérer les prémisses et la conclusion d’un argument. Le chapitre Reconstruire un argument peut servir de rappel.',
     sections: [
-      ['Tester une forme', 'Un argument déductif est valide s’il est impossible que ses prémisses soient vraies et sa conclusion fausse dans une même interprétation. La vérité effective des prémisses se juge séparément. Un argument valide dont les prémisses sont vraies est solide.'],
-      ['Reconnaître une forme valide', 'Si P, alors Q. P. Donc Q. Supposons que toute fiche validée porte une date et que cette fiche est validée. Dans le modèle, elle porte nécessairement une date.'],
-      ['Construire un échec', 'Si P, alors Q. Q. Donc P est invalide. Une fiche peut porter une date parce qu’elle est un brouillon daté. Dans ce cas, les deux prémisses peuvent être vraies alors que la conclusion est fausse.']
+      ['Tester une forme', [
+        'Dans un dossier d’archives, une fiche porte une date. Le règlement dit que toute fiche validée doit être datée. Peut-on classer cette fiche parmi les documents validés ? La date serait une excellente piste pour orienter une recherche. Pour trancher à partir de cette seule information, il faut toutefois savoir si une fiche peut être datée avant sa validation.',
+        'Dans le chapitre précédent, tu as appris à distinguer la raison donnée et la conclusion. Reprenons ce geste. La règle sur les fiches validées est la première prémisse. Le fait que la fiche devant nous est datée est la seconde. La conclusion est que cette fiche est validée. Un raisonnement déductif prétend que la conclusion doit suivre dès que toutes ses prémisses sont vraies. On dit qu’il est valide quand aucune situation ne permet d’avoir à la fois toutes les prémisses vraies et une conclusion fausse. [1, 2]',
+        'La vérité concerne un énoncé. Pour savoir si la fiche est validée, on pourrait consulter le registre de validation. La validité concerne le passage des prémisses à la conclusion. Pour la tester, on examine les situations compatibles avec les prémisses, y compris celles qui diffèrent de ce que l’on observe. Si le passage est valide et que les prémisses sont établies, on dit que l’argument est solide. [1, 2]'
+      ].join('\n\n')],
+      ['Reconnaître une forme valide', [
+        'Changeons une seule chose. Imaginons que le registre confirme la validation de la fiche. La règle dit toujours que toute fiche validée porte une date. Appliquée à cette fiche, elle donne « si cette fiche est validée, alors elle porte une date ». Si la fiche est validée et qu’elle ne porte aucune date, la règle a été violée. Il est donc impossible de garder la règle et le constat de validation vrais dans un cas où la date serait absente.',
+        'Notons P « cette fiche est validée » et Q « cette fiche porte une date ». La flèche de P → Q se lit « si P, alors Q ». Dans ce conditionnel, P est l’antécédent et Q le conséquent. Nous avons P → Q, puis P, et nous concluons Q. C’est le modus ponens. Le raisonnement a la même force lorsqu’on change le sujet. Si le règlement prévoit un courriel pour chaque inscription confirmée et si ton inscription est confirmée, le règlement te donne droit à un courriel. Pour établir qu’il est effectivement arrivé, il faut une information sur sa réception. [1, 2]',
+        'On peut même raisonner correctement avec une règle qui se révélera fausse. Suppose que le règlement annonce à tort que tous les locaux autorisés ont été inspectés. À partir de cette règle et d’une autorisation particulière, l’inspection suit formellement. L’argument échoue comme preuve de l’inspection tant que la règle reste douteuse. Voilà pourquoi, dans un dossier réel, on vérifie aussi le contenu des prémisses.'
+      ].join('\n\n')],
+      ['Construire un échec', [
+        'Reprenons la fiche datée du début. Pour éprouver le raisonnement, construis une situation qui préserve chacune des deux prémisses. Imaginons une fiche validée mardi, datée comme le règlement l’exige, et un brouillon créé mercredi, dont la date a été inscrite à la création. La fiche que nous étudions est le brouillon. Toutes les fiches validées sont datées dans cet exemple. Le brouillon étudié est lui aussi daté. Pourtant il est encore en attente de validation.',
+        'Nous avons obtenu un contre-modèle, c’est-à-dire une situation où les prémisses sont toutes vraies et la conclusion fausse. La forme P → Q, Q, donc P est appelée affirmation du conséquent. Pour la réfuter, le tableau réunit les trois vérifications dans la même situation. Imaginer à la place une fiche validée sans date contredirait la règle. Cela renseignerait sur sa vérité, sans éprouver l’inférence à partir de cette règle. [1, 2]',
+        'Supposons maintenant que le registre confirme effectivement la validation de la fiche datée. Cette confirmation rend la conclusion vraie dans le cas étudié. Le brouillon reste un contre-modèle qui montre ce que les prémisses auraient permis dans un autre cas. Pour déduire la validation à partir de la date, on pourrait ajouter « toute fiche datée est validée » ou « seules les fiches validées portent une date ». Cette dernière phrase signifie que la validation est nécessaire pour qu’une fiche soit datée. Elle impose Q → P, la réciproque du conditionnel de départ. Dans une archive qui date aussi ses brouillons, il faudrait écarter cette réciproque et chercher une autre preuve.'
+      ].join('\n\n')],
+      ['Réutiliser le test', [
+        'Un rapport public indique qu’un vote a eu lieu. Le règlement garantit la publication d’un rapport si un projet est adopté. Pour évaluer l’inférence « le projet a été adopté », cherche une autre raison de publier un rapport. Un rejet peut laisser une trace au même endroit si le vote fait lui aussi l’objet d’une publication. Vérifie ensuite séparément le règlement, la présence du rapport et l’absence d’adoption. L’exercice te propose de mener ce raisonnement jusqu’au bout.',
+        'Au moment de relire une déduction, écris les prémisses et la conclusion dans des phrases séparées. Demande-toi ensuite quelle situation rendrait la conclusion fausse tout en respectant toutes les prémisses. Si tu en construis une, précise pour chaque prémisse pourquoi elle reste vraie. Si tu défends la validité, explique quelle prémisse serait violée si la conclusion était fausse. Au prochain chapitre, on examinera des raisonnements qui soutiennent une conclusion avec des observations et dont la force peut changer avec de nouvelles données.'
+      ].join('\n\n')]
     ],
-    diagram: ['Deux formes proches', ['Données', 'Conclusion'], [['Si P alors Q, et P', 'Q suit.'], ['Si P alors Q, et Q', 'P peut être faux.']]],
-    dossier: 'Dans [1], identifiez un exemple valide et réécrivez-le avec des lettres.',
-    activity: 'Donnez un contre-exemple à « Si le projet est adopté, un rapport est publié. Un rapport est publié. Donc le projet est adopté. »',
-    correction: 'Le règlement impose un rapport après tout vote, y compris en cas de rejet. Un projet rejeté peut donc donner lieu à un rapport alors que la conclusion est fausse.',
+    diagram: ['Vérifier un contre-modèle · Exemple construit pour ce chapitre à partir du test de validité [1, 2]', ['À vérifier', 'Situation du brouillon', 'Valeur'], [
+      ['Règle P → Q', 'Toute fiche validée porte une date.', 'Vraie'],
+      ['Prémisse Q', 'Le brouillon étudié porte une date.', 'Vraie'],
+      ['Conclusion P', 'Le brouillon a été validé.', 'Fausse']
+    ]],
+    glossary: [
+      ['Validité déductive', 'Impossibilité d’avoir toutes les prémisses vraies et la conclusion fausse dans une même situation.'],
+      ['Solidité', 'Dans un argument déductif, validité et vérité de toutes les prémisses.'],
+      ['Modus ponens', 'Passage de P → Q et P à Q.'],
+      ['Contre-modèle', 'Situation où toutes les prémisses sont vraies et la conclusion est fausse.']
+    ],
+    dossier: 'Dans [1], suivre l’exemple qui oppose validité et solidité. Dans [2], lire la définition de validité puis construire un exemple personnel où toutes les phrases sont vraies dans la situation observée, alors que le raisonnement est invalide.',
+    activity: 'Examine « Si le projet est adopté, un rapport est publié. Un rapport sur ce projet a été publié. Donc le projet a été adopté. » Construis un contre-modèle. Justifie la vérité des deux prémisses et la fausseté de la conclusion dans ce même cas. Quelle règle supplémentaire suffirait pour rendre ce passage valide ?',
+    correction: 'Imaginons un règlement qui impose un rapport après chaque vote, adoption ou rejet. Le projet est rejeté et le rapport est publié. La règle qui figure dans la première prémisse est respectée : les projets adoptés donnent lieu à un rapport. La seconde prémisse est vraie puisque le rapport sur le projet rejeté existe. La conclusion est fausse puisque le vote a rejeté le projet. Si l’on pouvait établir que seuls les projets adoptés donnent lieu à un rapport, la publication impliquerait l’adoption. Notre contre-modèle montre précisément ce que cette nouvelle règle exclurait.',
     quiz: ['Pour invalider une forme, il suffit d’un cas où…', ['les prémisses et la conclusion sont vraies.', 'les prémisses sont vraies et la conclusion est fausse.', 'les prémisses sont fausses.'], 1, 'Ce cas montre que la conclusion ne découle pas nécessairement des prémisses.'],
     quizComplement: [
       ['« Tous les livres sont rouges. Ce volume est un livre. Donc il est rouge. » La première prémisse est fausse dans notre bibliothèque. Comment classer l’argument ?', [
@@ -128,24 +156,55 @@ const logicLessons = [
         'Un atelier complet accueille au moins un participant.', 'Les inscriptions à un atelier sont parfois ouvertes le matin.', 'Lorsque les inscriptions sont fermées, l’atelier est complet.'
       ], 2, 'La règle ajoutée relie la fermeture au fait que l’atelier est complet dans le sens requis. Dès lors, la fermeture suffit à conclure. Il reste à vérifier que ce nouveau règlement correspond bien à la pratique.', 2]
     ],
-    seminar: 'En quoi une bonne déduction peut-elle être un mauvais argument dans la pratique ?',
-    review: 'À J+2, construisez un autre exemple. À J+7, expliquez validité et vérité en deux phrases.',
-    sources: [argumentation]
+    seminar: '« Tout local autorisé a été inspecté. Ce local est autorisé. Il a donc été inspecté. » Explique pourquoi la déduction est valide, puis indique ce que tu vérifierais pour l’employer comme preuve d’une inspection effective.',
+    review: 'À J+2, construis un contre-modèle pour l’affirmation du conséquent. À J+7, compare une déduction valide avec prémisse incertaine et une inférence invalide dont la conclusion se trouve être vraie.',
+    sources: [argumentation, ['P. D. Magnus et al.', 'forall x: Calgary · chapitre 2, Valid arguments', '2019', 'https://openlogicproject.org/wp-content/uploads/2019/03/forallxyyc.pdf#page=17', 'Vérifier le test de validité, puis distinguer arguments valides et solides.', 'anglais', '06/12/2026']]
   },
   {
     id: 'induction',
+    revision: 2,
+    correctionAfterAttempt: true,
     revisionQuestions: [{"kind":"recall","prompt":"Un club de lecture compte 85 % de lecteurs hebdomadaires parmi les répondants. Peut-on généraliser à toute l’université ?","answer":"1. Définir la population visée : toute l’université.\n2. Identifier le recrutement : répondants du club de lecture.\n3. Le recrutement peut favoriser les lecteurs réguliers.\n4. Limiter la conclusion aux répondants ; recruter dans les différentes filières et documenter la non-réponse.","notionIds":["Biais de sélection"],"difficulty":"analysis","remediation":"Tester la sélection"}], title: 'Induction et qualité des preuves',
-    goal: 'Évaluer la portée d’une généralisation et proposer une donnée qui pourrait la fragiliser.',
-    prerequisite: 'Validité, vérité et contre-exemple.',
+    goal: 'Délimiter la portée d’une généralisation, diagnostiquer sélection et non-réponse, et concevoir une comparaison qui départage deux explications.',
+    prerequisite: 'Revoir la distinction entre prémisses et conclusion. Savoir calculer une proportion en divisant un effectif par le total.',
     sections: [
-      ['Mesurer la portée', 'Une conclusion inductive peut être bien soutenue et rester révisable. Un échantillon observé en bibliothèque peut renseigner sur les personnes présentes dans ce lieu à ce moment, avec une portée incertaine pour les étudiants absents ou d’une autre filière.'],
-      ['Tester la sélection', 'Un très grand nombre de réponses peut améliorer la précision dans un échantillon tout en laissant subsister un biais de recrutement. Pour juger une enquête, identifiez la population visée, la façon de recruter et les motifs plausibles de non-réponse.'],
-      ['Comparer les explications', 'Une préférence rapportée peut dépendre du sujet interrogé, de la formulation et de l’ordre des questions. Vérifiez si une explication concurrente peut produire le même résultat. Une meilleure preuve permet de prévoir une différence entre ces explications.']
+      ['Mesurer la portée', [
+        'À l’entrée d’une bibliothèque universitaire, 36 personnes sur 40 déclarent être venues au moins trois fois cette semaine. Le résultat paraît impressionnant. Si la direction veut décider des horaires pour ses usagers actuels, ces réponses offrent un début d’enquête. Si elle veut savoir combien d’étudiants n’utilisent jamais la bibliothèque, le lieu où elle a posé la question devient un problème.',
+        'La population est le groupe sur lequel on veut conclure. Ici, on peut viser les étudiants inscrits ce semestre. L’échantillon est la partie de ce groupe qu’on observe. Dans notre exemple, si les 40 répondants sont bien inscrits, la proportion observée est 36 ÷ 40 = 0,90, soit 90 %. C’est une proportion calculée sur leurs déclarations. Pour la présenter comme une estimation de la fréquentation de tous les étudiants, il faudrait justifier le passage des répondants à la population. [2]',
+        'Ce passage relève de l’induction. Les observations apportent une raison d’accepter une conclusion plus large, avec une force qui dépend des conditions de l’enquête. Dans la déduction étudiée au chapitre précédent, une conclusion valide doit suivre si les prémisses sont vraies. Ici, les 36 réponses positives sont compatibles aussi bien avec une université où la bibliothèque est largement fréquentée qu’avec une université où un petit noyau revient souvent. Les données disponibles orientent une hypothèse. Une enquête adaptée peut l’affermir ou la faire réviser. [1, 2]'
+      ].join('\n\n')],
+      ['Tester la sélection', [
+        'Reprenons l’enquête à l’entrée. Les étudiants qui ne viennent jamais ne peuvent pas y être abordés. Ceux qui passent tous les jours ont davantage d’occasions de rencontrer l’enquêteur que ceux qui viennent une fois par mois. On appelle biais de sélection une distorsion systématique liée à la manière dont les observations entrent dans l’étude. Porter l’échantillon à 1 000 au même endroit et par le même procédé laisse intact le mécanisme de sélection. [2]',
+        'Pour élargir le recrutement, on peut utiliser la liste des étudiants du semestre et tirer des invitations au sort dans chaque filière. Cette manière de faire s’appelle un échantillonnage stratifié lorsque les filières forment des sous-groupes définis à l’avance et que l’on tire dans chacun. Si l’on invite la même proportion dans chaque filière, les invitations suivent les effectifs. Si l’on en invite autant dans une petite filière que dans une grande, il faut tenir compte de leurs tailles avant d’agréger les résultats de l’université. [2]',
+        'Le tirage règle une partie du problème. Suppose qu’on invite 100 étudiants inscrits à un club et 100 autres. Si 80 membres et 40 non-membres répondent, les taux de réponse sont respectivement 80 % et 40 %. Les membres passent de la moitié des invités aux deux tiers des répondants. Si l’appartenance au club est liée aux habitudes étudiées, la non-réponse peut déplacer le résultat. Cette comparaison révèle un écart de participation. Elle ne permet pas de reconstituer les déclarations des 80 invités qui n’ont pas répondu.'
+      ].join('\n\n')],
+      ['Comparer les explications', [
+        'Deux filières affichent des taux de lecture différents. En lettres, on a demandé « Lisez-vous régulièrement ? ». En sciences, on a demandé « Lisez-vous au moins un livre par semaine ? ». Certaines personnes peuvent se dire lectrices régulières en lisant deux livres par mois. Une différence de taux peut donc tenir à la formulation, aux pratiques des étudiants ou aux deux. La comparaison initiale fait varier la filière et la question en même temps.',
+        'Pour examiner l’effet des mots, répartis au hasard les deux formulations à l’intérieur de chaque filière. Dans une même filière, une différence qui se répète entre les questionnaires rend l’explication par les mots plus plausible. Avec une formulation identique dans les deux filières, tu peux ensuite comparer leurs taux déclarés. Cette seconde comparaison ne prouve pas qu’étudier dans une filière cause une pratique de lecture. Les étudiants peuvent y arriver avec des habitudes différentes. La répartition aléatoire des questionnaires et le recrutement des personnes répondent à deux problèmes différents. [2]',
+        'Avant de collecter, note quelle observation affaiblirait chacune des explications. Si les deux formulations donnent des résultats proches dans les deux filières, les mots seuls expliqueront mal un écart important entre filières. Si l’écart disparaît quand les filières répondent à la même question, une différence de pratiques rend moins bien compte du premier résultat. Dans les deux cas, indique combien de personnes ont été interrogées et quelle incertitude demeure.'
+      ].join('\n\n')],
+      ['Rédiger une conclusion à la mesure des preuves', [
+        'Commence par le nombre de réponses, le groupe observé et ce que la question mesure. Dans l’enquête d’entrée, écris « 36 des 40 étudiants interrogés à l’entrée déclarent trois visites ou plus cette semaine ». Pour une affirmation plus large, nomme la population et indique quelle partie du recrutement l’autorise. Si le public cible est précisément les répondants d’un club, leur participation volontaire délimite la conclusion. Si tu veux parler de tous les étudiants, elle devient un facteur à examiner.',
+        'Tu disposes maintenant de trois points d’appui pour lire un résultat. Le recrutement détermine qui peut entrer dans l’étude. La non-réponse détermine qui répond parmi les personnes sollicitées. La formulation détermine en partie ce que leurs réponses signifient. Reprends les chiffres de départ avec ces trois questions, puis essaie le cas du club de lecture. Il te demande de séparer un calcul exact d’une généralisation à justifier.'
+      ].join('\n\n')]
     ],
-    diagram: ['Évaluer une généralisation', ['Question', 'Vérification'], [['Qui est visé ?', 'Population de référence.'], ['Qui a répondu ?', 'Recrutement et non-réponse.'], ['Que mesure-t-on ?', 'Formulation et conditions.']]],
-    dossier: 'Comparez déduction et induction dans [1]. Puis relisez « Méthodes » en psychologie pour distinguer représentativité et affectation aléatoire.',
-    activity: 'Un sondage dans un club de lecture trouve que 85 % des répondants lisent chaque semaine. Proposez une conclusion prudente et un recrutement pour étudier toute l’université.',
-    correction: 'Parmi les membres du club interrogés, 85 % déclarent lire chaque semaine. Tirer des invitations dans différentes filières et années, puis documenter la non-réponse, améliorerait la portée de l’enquête sur l’ensemble de l’université.',
+    diagram: ['De l’enquête à la conclusion · Cas fictif de la bibliothèque, construit d’après les principes d’échantillonnage [2]', ['Étape', 'Ce que l’on sait', 'Vérification utile'], [
+      ['Population', 'Tous les étudiants inscrits ce semestre sont visés.', 'Préciser le semestre et les filières.'],
+      ['Recrutement', 'On aborde seulement des personnes à l’entrée.', 'Inviter aussi des étudiants qui ne fréquentent pas les lieux.'],
+      ['Réponse', '36 étudiants sur 40 déclarent venir souvent.', 'Définir « souvent » et relever qui a été sollicité sans répondre.'],
+      ['Conclusion', '90 % des répondants déclarent trois visites ou plus.', 'Établir la portée du résultat avant de l’étendre à toute l’université.']
+    ]],
+    glossary: [
+      ['Induction empirique', 'Inférence qui étend une observation à une conclusion plus large et révisable.'],
+      ['Population', 'Groupe sur lequel porte la conclusion recherchée.'],
+      ['Échantillon', 'Partie de la population retenue pour l’étude.'],
+      ['Biais de sélection', 'Distorsion systématique liée aux conditions d’inclusion dans l’étude.'],
+      ['Non-réponse', 'Absence de réponse d’une personne sollicitée.']
+    ],
+    dossier: 'Dans [1], comparer argument déductif et argument inductif. Dans [2], lire les exemples de recrutement aléatoire, stratifié et de convenance, puis décrire ce que chacun changerait dans l’enquête de la bibliothèque.',
+    activity: 'Un club de lecture interroge 20 de ses membres. Les 20 répondent, et 17 déclarent lire chaque semaine. Calcule la proportion observée et rédige une conclusion limitée à ces réponses. Propose ensuite un recrutement pour étudier toute l’université et indique comment tu examinerais la non-réponse.',
+    correction: '17 divisé par 20 donne 0,85, soit 85 %. Sur les 20 membres interrogés, 17 déclarent lire chaque semaine. Ce résultat porte sur les membres interrogés et sur leurs déclarations. Pour viser tous les étudiants, tire des invitations dans la liste des inscrits en couvrant plusieurs filières et années. Pose à tous la même question et utilise la même période de rappel. Pour chaque filière, relève le nombre d’invités et de répondants, puis calcule leur rapport. Si des groupes répondent moins, indique ce déséquilibre et limite la portée du résultat en fonction du recrutement et des réponses.',
+    quizContext: 'On cherche à étudier les habitudes de lecture de tous les étudiants de l’université. Jusqu’ici, les réponses proviennent uniquement des membres du club de lecture.',
     quiz: ['Quel changement traite en priorité le biais de sélection ?', ['Interroger plus de membres du même club.', 'Recruter dans la population visée.', 'Arrondir le pourcentage.'], 1, 'Le recrutement doit permettre d’atteindre d’autres groupes que les lecteurs du club.'],
     quizComplement: [
       ['Un club de lecture compte 80 répondants, dont 60 déclarent lire chaque semaine. Quelle conclusion est directement étayée par ces réponses ?', [
@@ -161,9 +220,9 @@ const logicLessons = [
         'Répartir au hasard les deux formulations à l’intérieur de chaque filière, puis comparer les réponses.', 'Augmenter les effectifs en gardant une seule formulation par filière.', 'Moyenner les deux taux obtenus.'
       ], 0, 'Dans le premier sondage, la filière et la formulation changent ensemble. Donner chaque formulation à une partie de chaque filière permet de comparer les mots à filière identique et les filières à formulation identique.', 2]
     ],
-    seminar: 'Un public volontaire peut-il être exactement le public pertinent pour une question ?',
-    review: 'À J+2, redéfinissez population et échantillon. À J+7, auditez une statistique publique.',
-    sources: [argumentation]
+    seminar: 'Un club veut d’abord améliorer son offre pour les membres qui répondent à ses enquêtes. L’université veut ensuite comprendre les habitudes de lecture de tous ses étudiants. Dans laquelle de ces deux enquêtes les mêmes réponses volontaires couvrent-elles le public visé ? Propose un moyen de mieux couvrir le second public.',
+    review: 'À J+2, distingue invités, répondants et population dans le cas du club. À J+7, reprends un chiffre d’enquête et vérifie le recrutement, la non-réponse et la formulation.',
+    sources: [argumentation, ['Barbara Illowsky et Susan Dean · OpenStax', 'Introductory Statistics 2e · Data, Sampling, and Variation in Data and Sampling', '2023', 'https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling', 'Comparer échantillonnage aléatoire, stratifié et de convenance, puis relever les biais d’enquête.', 'anglais', '06/12/2026']]
   }
 ];
 

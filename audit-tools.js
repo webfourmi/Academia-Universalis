@@ -3502,7 +3502,7 @@ function offlineCourseDocument(course) {
     const intervalQuestion=evolution?quizItems.length+1:-1;
     if(evolution)quizItems.push(...evolutionQuizItems);
     const quiz=quizItems.length?'<h3>Quiz</h3>'+quizItems.map(([question,options,answer,why,section],itemIndex)=>`
-      <p>${text(question)}</p>${itemIndex===intervalQuestion?`<p>${text(evolutionQuizIntervals)}</p>`:''}
+      <p>${text(question)}</p>${itemIndex===0&&lesson.quizContext?`<p>${text(lesson.quizContext)}</p>`:''}${itemIndex===intervalQuestion?`<p>${text(evolutionQuizIntervals)}</p>`:''}
       <ol>${options.map(option=>`<li>${text(option)}</li>`).join('')}</ol>
       <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p>
         ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}

@@ -907,6 +907,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       <details class="card"><summary>Relire l’ancien quiz</summary><p>${e(question)}</p><ul>${options.map(o=>'<li>'+e(o)+'</li>').join('')}</ul>
       <details><summary>Voir son corrigé</summary><p>${e(options[answer])} · ${e(rationale)}</p></details></details>`:`<form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
+          ${lesson.quizContext?`<p>${e(lesson.quizContext)}</p>`:''}
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
           ${options.map((option, n) => `<label class="quiz-option"><input type="radio" name="answer" value="${n}" required> ${option}</label>`).join('')}
         </fieldset>

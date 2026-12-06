@@ -1,4 +1,4 @@
 {
-  "version": "0.65.1",
-  "note": "Les trois cours du premier cycle de logique proposent chacun cinq questions corrigées. Le quiz d’histoire sur Jebel Irhoud fournit les intervalles nécessaires au calcul. Les deux parcours du chapitre de vecteurs conservent leurs six questions."
+  "version": "0.65.2",
+  "note": "Les chapitres « Validité, vérité et contre-exemple » et « Induction et qualité des preuves » sont réécrits sur le modèle des pilotes. Chacun propose des exemples développés, un exercice résolu et cinq questions corrigées."
 }
