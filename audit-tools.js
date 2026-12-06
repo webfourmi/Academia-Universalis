@@ -284,19 +284,22 @@ function writtenExercise(course,lesson) {
   const key=lessonProgressKey(course.key,lesson.id);
   const saved=S.exerciseEvidence?.[key];
   const revision=lesson.revision??1;
+  const requiresAttempt=course.key==='physique'||lesson.correctionAfterAttempt;
+  const correction=lesson.correctionAfterAttempt?lesson.correction.split('\n\n').map(part=>'<p>'+e(part)+'</p>').join(''):'<p>'+lesson.correction+'</p>';
   form.innerHTML=`<label>Ma réponse à l’exercice <textarea name="answer" maxlength="12000" required rows="6"></textarea></label>
     <button id="save-exercise">Enregistrer ma réponse</button>
-    <details><summary>Lire le corrigé et relire ma réponse</summary><p>${lesson.correction}</p>
+    <details><summary>Lire le corrigé et relire ma réponse</summary>${correction}
     <fieldset><legend>Autoévaluation</legend>${exerciseCriteria.map((criterion,index)=>`<p><label>${criterion}
       <select name="criterion-${index}"><option value="">Choisir</option><option value="0">À revoir</option><option value="1">Partiellement atteint</option><option value="2">Atteint</option></select></label></p>`).join('')}
     <button type="button" id="save-exercise-review">Enregistrer mon autoévaluation</button></fieldset></details>
     <p role="status"></p>`;
   const status=form.querySelector('[role=status]');
+  const correctionPanel=form.querySelector('details');
   const answer=form.elements.answer;
   const picks=exerciseCriteria.map((_,index)=>form.elements['criterion-'+index]);
   answer.value=saved?.answer||'';
   const redraw=record=>{
-    if(course.key==='physique')form.querySelector('details').hidden=!record?.answer?.trim();
+    if(requiresAttempt)correctionPanel.hidden=!record?.answer?.trim();
     status.textContent=exercisePracticeLabel(record,lesson);
     const heading=form.closest('.lesson-item')?.querySelector('[data-exercise-state]');
     if(heading)heading.textContent=status.textContent;
@@ -3496,7 +3499,10 @@ function offlineCourseDocument(course) {
       '<p>'+e(question)+'</p><ol>'+options.map(option=>'<li>'+e(option)+'</li>').join('')+'</ol>'+
       '<details><summary>Réponse</summary><p>'+e(options[index])+' · '+e(why)+'</p></details>').join(''):lesson.quiz?`<h3>Quiz</h3><p>${text(lesson.quiz[0])}</p><ol>${lesson.quiz[1].map(option=>`<li>${text(option)}</li>`).join('')}</ol><details><summary>Réponse</summary><p>${text(lesson.quiz[1][lesson.quiz[2]])} · ${text(lesson.quiz[3])}</p></details>`:'';
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
-    const sectionText=sections=>sections.map(([title,body])=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}`).join('');
+    const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
+      lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():
+      index===2&&lesson.periodOverview?lesson.periodOverview:
+      lesson.id==='evolution-humaine'&&index===4?historyCycleEvidence(lesson):''}`).join('');
     const chapter=lesson.physicsExplained;
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);

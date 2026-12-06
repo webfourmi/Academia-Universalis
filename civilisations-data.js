@@ -212,7 +212,38 @@ const civilisations = [
       "06/12/2026"
     ]
   ],
-  "overview": "<p>Une face et une boîte crânienne donnent-elles toujours la même réponse quand on interroge un fossile sur ses origines ? À Jebel Irhoud, les chercheurs ont dû examiner séparément la forme des os, le contexte de fouille et le signal laissé dans les matériaux. Ce chapitre reprend le chemin de leur enquête. Une même méthode aidera à lire une frise, comparer deux datations et comprendre où les génomes ajoutent une preuve de rencontre.</p>"
+  "overview": "<p>Une face et une boîte crânienne donnent-elles toujours la même réponse quand on interroge un fossile sur ses origines ? À Jebel Irhoud, les chercheurs ont dû examiner séparément la forme des os, le contexte de fouille et le signal laissé dans les matériaux. Ce chapitre reprend le chemin de leur enquête. Une même méthode aidera à lire une frise, comparer deux datations et comprendre où les génomes ajoutent une preuve de rencontre.</p>",
+  "glossary": [
+    [
+      "Phylogénie",
+      "Relations évolutives entre lignées et étude de ces relations."
+    ],
+    [
+      "Divergence",
+      "Différenciation de lignées issues d’une population ancestrale."
+    ],
+    [
+      "Coexistence",
+      "Attestation de plusieurs groupes durant une partie des mêmes périodes."
+    ],
+    [
+      "Stratigraphie",
+      "Étude des couches, de leur disposition et de leurs relations."
+    ],
+    [
+      "Taphonomie",
+      "Étude de l’histoire des restes entre la mort et leur découverte."
+    ],
+    [
+      "Évolution en mosaïque",
+      "Transformation de caractères à des rythmes ou à des moments différents."
+    ],
+    [
+      "Introgression",
+      "Transmission durable de variantes entre populations par croisement et descendance."
+    ]
+  ],
+  "correctionAfterAttempt": true
 },
 {
   "id": "migrations-humaines",

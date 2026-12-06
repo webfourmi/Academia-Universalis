@@ -39,6 +39,13 @@ const {chromium,devices}=require('playwright');
 
   await opener.getByRole('button',{name:'Mettre ma réponse à l’épreuve'}).click();
   await opener.getByRole('heading',{name:'Conclusion et limites'}).waitFor();
+  await p.evaluate(()=>jumpToStudySection('lesson-exercise'));
+  const exercise=p.locator('form.written-exercise');
+  const correction=exercise.getByText('Lire le corrigé et relire ma réponse',{exact:true}).locator('..');
+  assert.equal(await correction.getAttribute('hidden'),'');
+  await exercise.locator('textarea[name=answer]').fill('La dépense dépasse les recettes prévues, mais on peut revoir un poste.');
+  await exercise.getByRole('button',{name:'Enregistrer ma réponse'}).click();
+  assert.equal(await correction.getAttribute('hidden'),null);
   await c.setOffline(true);
   await p.reload();
   await open();

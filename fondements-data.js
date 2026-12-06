@@ -67,6 +67,7 @@ const economicsLessons = [
 const logicLessons = [
   {
     id: 'premisses',
+    correctionAfterAttempt: true,
     revisionQuestions: [{"kind":"recall","prompt":"Un projet coûte plus que les recettes prévues. Faut-il nécessairement trouver un financement supplémentaire ?","answer":"1. Identifier la prémisse explicite : dépenses supérieures aux recettes.\n2. Identifier la conclusion proposée : financement supplémentaire nécessaire.\n3. Ajouter les conditions : dépenses maintenues, aucune autre recette disponible.\n4. Sans ces conditions, réduire les dépenses est une alternative. La conclusion est donc conditionnelle.","notionIds":["Prémisses implicites"],"difficulty":"analysis","remediation":"Restaurer une étape implicite"}], title: 'Reconstruire un argument',
     goal: 'Identifier une conclusion, une prémisse explicite et une prémisse implicite.',
     prerequisite: "Aucun prérequis technique. Savoir reformuler une phrase avec ses propres mots suffit. Prévois une première lecture suivie de l’exercice de budget.",

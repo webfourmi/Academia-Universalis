@@ -103,7 +103,9 @@ async function check(browser,width) {
     await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-history-td'));
     const key='histoire:evolution-humaine:td:0';
     assert.equal(await page.locator(`[data-history-copy="${key}"]`).inputValue(),'Premier travail '+key);
-    assert.equal(await page.locator('[data-history-evidence] svg').count(),1);
+    assert.equal(await page.getByRole('img',{name:/Deux matériaux, deux estimations/}).count(),1);
+    assert.equal(await page.getByRole('img',{name:/Humains, chimpanzés et bonobos/}).count(),1);
+    assert.equal(await page.locator('#pleistocene-title').count(),1);
     await page.evaluate(()=>openHistoryCycleOneExam());
     assert.match(await page.locator('#history-cycle-one-assessment').textContent(),/Origines et méthodes/);
     assert.deepEqual(errors,[]);
