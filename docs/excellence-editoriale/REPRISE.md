@@ -6,8 +6,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 |---|---|
 | 0 | [État des lieux](00-etat-des-lieux.md). Version active et dépôt concordants, trois cours identifiés, 31/31 suites statiques sur la base. |
 
+| 1 | [Charte, §4 sexies](../CHARTE.md#4-sexies-excellence-éditoriale-des-chapitres). Douze principes, règles impératives et conservation à l’identique des articles précédents contrôlée. |
+
 ## Prochain point de reprise
 
-Phase 1. Ajouter le complément éditorial dans `docs/CHARTE.md` à la suite du §4 quinquies. Conserver la question avant la théorie, les preuves d’apprentissage et les exigences scientifiques. Comparer à la base pour vérifier qu’aucun texte normatif n’a été retiré.
+Phase 2. Examiner des leçons, chapitres et corrigés internationaux accessibles. Identifier le passage lu, ce que le document permet réellement de comparer et la transposition proposée.
 
 La phase 9 demande la validation personnelle du style sur les trois pilotes. La phase 10 et la fusion sont soumises à cette décision.

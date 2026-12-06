@@ -252,6 +252,27 @@ Dans chaque leçon de littérature et de philosophie, et pour chaque notion ou r
 
 **Philosophie, exemple guidé :** Hume demande si le fait qu’un pain nous ait nourris permet de conclure qu’un autre pain semblable nous nourrira aussi (paraphrase de [David Hume, *Enquête sur l’entendement humain*, § 4.16, texte anglais](https://davidhume.org/texts/e/full)). L’observation porte sur le pain déjà mangé ; la conclusion porte sur un autre pain. Pour passer de l’une à l’autre, on suppose que la ressemblance observée s’accompagne d’effets semblables. Ce pas illustre l’induction : le passé motive l’attente, mais n’en fait pas une certitude logique.
 
+## 4 sexies. Excellence éditoriale des chapitres
+
+Complément applicable aux quatre années et au parcours ingénieur. Les obligations scientifiques, les niveaux de lecture, la question avant la théorie, les activités, la correction formative et l’évaluation de la maîtrise prescrits aux articles précédents s’appliquent à chaque réécriture.
+
+1. **Rigueur scientifique.** Fonder les affirmations importantes sur des sources consultées. Donner le domaine de validité d’un résultat et distinguer observation, convention, hypothèse, démonstration et interprétation.
+2. **Clarté rédactionnelle.** Donner à chaque terme son sens au premier usage ou indiquer le prérequis précis. Formuler une consigne que l’étudiant peut exécuter avec les seules informations disponibles.
+3. **Progressivité des apprentissages.** Partir d’un problème, recueillir une première réponse, construire les outils au moment où ils deviennent nécessaires, puis revenir à la réponse initiale. Expliciter les étapes intermédiaires.
+4. **Fluidité des textes.** Construire chaque paragraphe autour d’une idée. Relier les paragraphes par la question ou le résultat qui motive la suite. Employer une liste lorsqu’elle facilite réellement une action ou une comparaison.
+5. **Curiosité intellectuelle.** Ouvrir sur une question vérifiable, un document situé ou un cas annoncé comme construit. Éviter les anecdotes inventées et les effets sensationnalistes.
+6. **Profondeur universitaire.** Enseigner l’origine d’un problème, les raisons d’une méthode et ses limites. Faire apparaître les hypothèses, les objections et les conditions qui justifient un approfondissement.
+7. **Autonomie de l’étudiant.** Fournir sur place les documents, données, définitions et raisons nécessaires. Permettre un premier essai, une correction argumentée, un rappel différé et un transfert.
+8. **Concrétisation des concepts abstraits.** Associer à une notion centrale un cas résolu pas à pas. Montrer comment passer de l’observation au schéma, au modèle ou au texte, puis revenir à ce que le résultat signifie.
+9. **Illustrations pédagogiques.** Donner à chaque figure une question de lecture, une légende, une provenance et un équivalent textuel pertinent. Distinguer une source originale d’un schéma explicatif ou de données fictives.
+10. **Esprit critique.** Faire examiner la force des preuves, les hypothèses concurrentes et les erreurs plausibles. Préciser ce qui permettrait de départager deux interprétations.
+11. **Cohérence interdisciplinaire.** Harmoniser unités, vocabulaire et acquis préalables. Expliquer les conventions qui changent selon la discipline et relier le chapitre à un autre usage si cela éclaire le raisonnement.
+12. **Élégance rédactionnelle.** Privilégier des phrases précises, des verbes concrets et un rythme lisible. Choisir le mot technique quand il apporte une distinction nécessaire et l’expliquer en contexte.
+
+Un chapitre ne peut passer en réception s’il comporte un saut de raisonnement, une notion indispensable sans définition ou prérequis identifiable, un exercice incomplet, une simplification trompeuse ou une référence inventée. Une succession de faits ou de définitions sans problème directeur appelle une réécriture. La lecture doit faire comprendre pourquoi et comment une conclusion s’obtient. Chaque formule ou jugement décisif doit pouvoir être repris et justifié.
+
+Le [dossier de mise en œuvre](excellence-editoriale/REPRISE.md) consigne les contrôles éditoriaux et techniques. Les passes assistées sont datées et décrites comme telles. La décision sur le style et une éventuelle expertise humaine indépendante ont chacune leur propre statut.
+
 ## 5. Feuille de route
 V0.1 : socle, 32 matières et 40 thèmes de première année. V0.2 : charte, atlas documentaire,
 méthode et grille qualité. V0.3 : premier cycle d’histoire. V0.4 : philosophie et littérature. V0.5 :
