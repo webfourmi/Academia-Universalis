@@ -50,7 +50,12 @@ Les 14 chapitres proposent cinq questions corrigées chacun. Les 50 compléments
 - Les tables de vérité, deux ordres de quantificateurs, l’odométrie, les phases de freinage et la correction affine ont été vérifiés par un calcul indépendant.
 - Le test Chromium mobile contrôle l’accès aux deux parcours, ouvre les 14 chapitres et soumet leurs 70 réponses, puis vérifie la remédiation, les copies HTML et la reprise hors connexion.
 - La migration ciblée depuis la V0.69.0 retrouve quatre tentatives historiques, dont une au quiz d’application de logique, et les trois annotations correspondantes, y compris après un rechargement hors connexion.
+- Les 53 suites navigateur réussissent avec Chromium. Les 18 premières ont été contrôlées dans le passage général et les 35 suivantes dans un passage parallèle avec des contextes isolés. Le scénario de migration locale sélectionne la V0.69.0. Un contrôle ciblé supplémentaire confirme la migration directe depuis la V0.68.0.
+
+## Mise à jour
+
+La V0.70.0 a passé la recette locale. [Demande de fusion n° 107](https://github.com/webfourmi/Academia-Universalis/pull/107).
 
 ## Point de reprise
 
-Terminer la recette navigateur générale et vérifier la publication de la V0.70.0. Pour poursuivre les mêmes séquences, les points de départ sont `logique:logique-portee-substitution` au cycle III et `robotique:actionneurs-integration` au deuxième semestre d’AU‑01.
+Contrôler la publication de la V0.70.0 et consigner le résultat sur ce document. Pour poursuivre les mêmes séquences, les points de départ sont `logique:logique-portee-substitution` au cycle III et `robotique:actionneurs-integration` au deuxième semestre d’AU‑01.
