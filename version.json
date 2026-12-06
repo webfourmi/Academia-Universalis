@@ -1,4 +1,4 @@
 {
-  "version": "0.68.0",
-  "note": "Les cycles I de physique, d’économie et de mandarin, ainsi que l’anglais technique de première année, proposent dix-neuf chapitres retravaillés et cinq questions corrigées par cours. Ils approfondissent la mesure et le mouvement, l’analyse des marchés, les premiers dialogues en mandarin et la communication technique."
+  "version": "0.69.0",
+  "note": "Les trois chapitres de Méthode I et les douze chapitres du premier semestre d’informatique sont réécrits. Chaque chapitre comporte cinq questions corrigées. Les exemples montrent comment remonter aux sources, lire des preuves et tester des traitements de données pas à pas."
 }

@@ -29,7 +29,7 @@ assert.ok(audio&&Buffer.from(audio,'base64').length>15000);
 assert.notEqual(audio,result.oldClip);
 assert.doesNotMatch(result.chineseExam.question,/今天下午四点半|16 h 30|Jours, heures et rendez-vous|A1-EXAM-LISTENING/);
 assert.match(result.chineseExam.correction,/今天下午四点半.*16 h 30/);
-assert.match(result.verif.sections[1][1],/C ← B ← A.*fréquentation des jeunes n’est pas mesurée/);
+assert.match(result.verif.sections[1][1],/C ← B ← A.*un seul relevé.*le nombre de jeunes effectivement présents/s);
 assert.match(result.verif.sections[1][1],/18 puis 24.*36 puis 30/);
 assert.match(result.verif.seminar,/le rappel actif double la réussite/);
 assert.match(result.data.sections[1][1],/2 lectures numériques \/ 3.*ne se place pas à zéro/);

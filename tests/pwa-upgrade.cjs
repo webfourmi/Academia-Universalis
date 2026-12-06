@@ -52,7 +52,8 @@ const releaseBaselines=[
   ['3e6fb6f3dc3a05e2faa895ad0447af7b4c7d0034','V0.64.10','academia-v0.64.10'],
   ['5f8a1b00475c1a3099780bbd1c97f528f7d31d50','V0.64.11','academia-v0.64.11'],
   ['0fdde0752ca8806db1eb1662f7b02ee6c2b82d30','V0.66.0','academia-v0.66.0'],
-  ['d358fe4f78253cd538d472e44c8acdbff2d8f10d','V0.67.0','academia-v0.67.0']
+  ['d358fe4f78253cd538d472e44c8acdbff2d8f10d','V0.67.0','academia-v0.67.0'],
+  ['4f8c8ce0d53dfb6a774b5cb1f10ab09831898084','V0.68.0','academia-v0.68.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -87,7 +88,9 @@ async function verifyUpgrade(base,version,oldCache){
   const editedChapters=oldCache==='academia-v0.66.0'?
     [['philosophie','socrate'],['litterature','odyssee'],['psychologie','methodes']]:
     oldCache==='academia-v0.67.0'?
-      [['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']]:[];
+      [['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']]:
+    oldCache==='academia-v0.68.0'?
+      [['methode','verification'],['informatique','fichiers-csv'],['informatique','recherche-dichotomique']]:[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
       const key=course+':'+id;

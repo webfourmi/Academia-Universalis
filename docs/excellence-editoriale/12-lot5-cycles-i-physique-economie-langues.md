@@ -56,12 +56,12 @@ Ces passes constituent une relecture interne.
 - Chromium mobile a ouvert les 19 chapitres, contrôlé les renvois et les corrections, puis vérifié la présence des 95 questions corrigées dans les copies HTML.
 - La migration ciblée depuis la V0.67.0 a retrouvé une tentative de quiz et une annotation dans chaque discipline, y compris après un rechargement hors connexion.
 
-- 51 suites navigateur vérifiées avec Chromium après reprise. Le passage général en réussit 49. Les deux assertions qui recherchaient l’ancienne formulation d’un exemple d’anglais et de la définition de l’étendue ont été actualisées, puis leurs suites intégrales ont réussi. Les activités, essais, annotations et copies déjà couverts par ces suites ont de nouveau été vérifiés. La suite PWA a sélectionné la V0.67.0 pour la recette locale de ce lot.
+- 51 suites navigateur sur 51 réussies lors du passage final avec Chromium. Au premier passage, deux assertions portaient encore sur l’ancienne formulation d’un exemple d’anglais et de la définition de l’étendue. Les vérifications ciblées ont réussi après actualisation, avec les mêmes contrôles sur les activités, les tentatives et les copies. La suite PWA a sélectionné la V0.67.0 pour la recette locale de ce lot.
 
 ## Mise à jour
 
-La V0.68.0 est prête pour la mise en ligne. [Demande de fusion n° 105](https://github.com/webfourmi/Academia-Universalis/pull/105).
+La V0.68.0 est publiée depuis le 6 décembre 2026. La [demande de fusion n° 105](https://github.com/webfourmi/Academia-Universalis/pull/105) a intégré le lot dans `main` au commit `4f8c8ce0d53dfb6a774b5cb1f10ab09831898084`. La version, la page d’entrée, le service worker, le lecteur de physique et les quatre fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47664124199) · [Application publique](https://webfourmi.github.io/Academia-Universalis/).
 
 ## Point de reprise
 
-Contrôler la publication V0.68.0 et ajouter le résultat du contrôle public. Poursuivre les prochains chapitres selon le périmètre choisi par l’utilisateur.
+Ce lot et sa publication sont terminés. Poursuivre la réécriture des prochains chapitres selon le périmètre choisi par l’utilisateur, avec cinq questions corrigées et un contrôle de persistance à chaque lot.
