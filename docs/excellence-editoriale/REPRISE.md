@@ -33,7 +33,7 @@ Branche `excellence-editoriale`. Version publiée **V0.72.0**. Base V0.64.11, co
 
 | 12 · lot 9 | [Physique II et mathématiques appliquées du semestre I](12-lot9-physique-cycle-ii-maths-appliquees-s1.md). 9 chapitres et 45 questions intégrés. 31 suites statiques et 55 suites navigateur réussies. Migration depuis V0.71.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 10 | [Physique III et mathématiques appliquées du semestre II](12-lot10-physique-cycle-iii-maths-appliquees-s2.md). Douze chapitres réécrits et 60 questions corrigées. Recette et publication en cours. |
+| 12 · lot 10 | [Physique III et mathématiques appliquées du semestre II](12-lot10-physique-cycle-iii-maths-appliquees-s2.md). Douze chapitres et 60 questions. 31 suites statiques et 56 suites navigateur réussies. Migration depuis la V0.72.0 vérifiée. Publication en cours. |
 
 ## Prochain point de reprise
 

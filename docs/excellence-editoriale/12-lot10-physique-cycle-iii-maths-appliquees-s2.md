@@ -41,12 +41,18 @@ Trois tableaux d’origine relient les unités et les grandeurs des exemples sur
 - Intégration et rotations. [OpenStax, théorème fondamental](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus), [trapèzes et erreur](https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration) et [produits en forme polaire](https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers).
 - Dynamique et ajustement. [MIT OpenCourseWare, réponse du premier ordre](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/f53b0774d29ae27ae2092e3c97a573fe_MIT18_03SCF11_s9_1text.pdf) et [projections sur un sous-espace](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/).
 - Répétitions et incertitudes. [NIST, méthode de type A](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-3-type-evaluation-standard-uncertainty), [incertitude combinée](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty) et [élargissement](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty).
-- Séries de réussites. [OpenStax, loi binomiale](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) et [documentation de R, test exact et intervalle de Clopper–Pearson](https://cran.r-project.org/doc/manuals/r-release/packages/stats/refman/stats.html#Exact-Binomial-Test).
+- Séries de réussites. [OpenStax, loi binomiale](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) et [documentation de R, test exact et intervalle de Clopper–Pearson](https://cran.r-project.org/doc/manuals/r-release/packages/stats/refman/stats.html#binom.test).
 
 ## Contrôles effectués
 
 - Les données de catalogue ont été comparées avec la V0.72.0. Les identifiants, les activités, les éléments d’évaluation, les titres et indices de section et les questions historiques correspondent. Les 29 résultats numériques testés ont été reproduits dans un calcul indépendant.
 - Les contrôles historiques du chapitre « Rang et projections » ont signalé la reformulation de son exemple guidé. Son texte de référence est conservé dans sa section et précédé d’une démonstration. La section de réglage affiche aussi les deux valeurs trouvées dans le même bilan.
+
+- Inventaire recalculé. Les douze chapitres du lot ont cinq questions. Les dix chapitres de mathématiques appliquées de l’année 1 sont désormais au seuil. Le catalogue général compte 117 leçons sur 379 au seuil.
+- 31 suites statiques réussies. Le générateur a contrôlé 135 ressources critiques et 51 facultatives. La compilation et le test C++ d’AU‑01 réussissent.
+- 56 suites navigateur réussies après relance ciblée de deux suites. Le test des enquêtes de physique vérifie les 40 ouvertures et les repères numériques historiques. Le test ingénieur vérifie les exemples guidés, les copies et une tentative hors connexion.
+- Le test Chromium mobile ouvre les deux parcours et les douze chapitres concernés. Il vérifie les 60 réponses, les renvois, les trois tableaux, les copies de cours et la reprise de toutes les réponses hors connexion.
+- La migration ciblée depuis la V0.72.0 retrouve quatre annotations et six tentatives historiques, dont deux quiz d’application de physique. Le scénario vérifie aussi l’installation, la version du manifeste et la reprise hors connexion.
 
 ## Point de reprise
 
