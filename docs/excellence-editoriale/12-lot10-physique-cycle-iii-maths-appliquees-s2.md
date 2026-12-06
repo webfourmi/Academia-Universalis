@@ -54,6 +54,10 @@ Trois tableaux d’origine relient les unités et les grandeurs des exemples sur
 - Le test Chromium mobile ouvre les deux parcours et les douze chapitres concernés. Il vérifie les 60 réponses, les renvois, les trois tableaux, les copies de cours et la reprise de toutes les réponses hors connexion.
 - La migration ciblée depuis la V0.72.0 retrouve quatre annotations et six tentatives historiques, dont deux quiz d’application de physique. Le scénario vérifie aussi l’installation, la version du manifeste et la reprise hors connexion.
 
+## Mise à jour
+
+La V0.73.0 est publiée depuis le 6 décembre 2026. La [demande de fusion n° 110](https://github.com/webfourmi/Academia-Universalis/pull/110) a intégré le lot dans `main` au commit `43b4218606e3ed1fd2ae467c591a21edc5b245cc`. L’arbre fusionné correspond à celui testé. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
-Une fois ce lot publié, poursuivre avec le cycle IV de physique « Vibrations, ondes et lumière », à partir de `physique:oscillations-pendules`. Dans le parcours ingénieur, reprendre l’audit des cours de S2 de génie électrique et d’électronique à partir de `electronique:circuits`, avec vérification des laboratoires et des activités existantes, puis réécrire et porter chaque quiz à cinq questions corrigées.
+Ce lot et sa publication sont terminés. Poursuivre avec le cycle IV de physique « Vibrations, ondes et lumière », à partir de `physique:oscillations-pendules`. Dans le parcours ingénieur, reprendre l’audit des cours de S2 de génie électrique et d’électronique à partir de `electronique:circuits`, avec vérification des laboratoires et des activités existantes, puis réécrire et porter chaque quiz à cinq questions corrigées.
