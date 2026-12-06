@@ -40,12 +40,35 @@ async function check(browser,width) {
       await page.evaluate(id=>spaceLesson('histoire',id,'lesson-history-td'),id);
       assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-history-td');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3));
+      if(id==='evolution-humaine'){
+        const figure=page.getByRole('img',{name:/Humains, chimpanzés et bonobos/});
+        assert.equal(await figure.count(),1);
+        assert.match(await figure.getAttribute('viewBox'),/0 0 360 132/);
+        assert.match(await figure.locator('..').locator('figcaption').textContent(),/Prüfer/);
+      }
       const key='histoire:'+id+':td:0';
       const panel=page.locator('#lesson-history-td').locator('..');
       await submitWork(panel,key);
       const citation=page.locator('li[id^=source-] a').first();
       assert.equal(await citation.getAttribute('target'),'_blank');
       assert.equal(await citation.getAttribute('rel'),'noopener');
+      if(width<500){
+        await page.evaluate(()=>jumpToStudySection('history-quiz'));
+        const principal=page.locator('#history-quiz');
+        assert.equal(await principal.locator('fieldset').count(),1,id);
+        const complement=page.locator('#lesson-quiz-complement');
+        if(id==='evolution-humaine'){
+          assert.equal(await page.locator('[data-evo-answer]').count(),4);
+        }else{
+          assert.equal(await complement.locator('fieldset').count(),4,id);
+          for(const input of await complement.locator('fieldset input:first-of-type').all()){
+            if((await input.getAttribute('value'))==='0')await input.check();
+          }
+          await complement.getByRole('button',{name:'Vérifier mes réponses'}).click();
+          assert.match(await complement.getByRole('status').textContent(),/[0-4] \/ 4/,id);
+          assert.equal(await complement.locator('[data-complement-feedback]').filter({hasText:/Réponse/}).count(),4,id);
+        }
+      }
     }
 
     await page.evaluate(()=>showSpace('Atelier'));
@@ -97,7 +120,9 @@ async function check(browser,width) {
     await page.evaluate(()=>spaceLesson('histoire','evolution-humaine','lesson-history-td'));
     const key='histoire:evolution-humaine:td:0';
     assert.equal(await page.locator(`[data-history-copy="${key}"]`).inputValue(),'Premier travail '+key);
-    assert.equal(await page.locator('[data-history-evidence] svg').count(),1);
+    assert.equal(await page.getByRole('img',{name:/Deux matériaux, deux estimations/}).count(),1);
+    assert.equal(await page.getByRole('img',{name:/Humains, chimpanzés et bonobos/}).count(),1);
+    assert.equal(await page.locator('#pleistocene-title').count(),1);
     await page.evaluate(()=>openHistoryCycleOneExam());
     assert.match(await page.locator('#history-cycle-one-assessment').textContent(),/Origines et méthodes/);
     assert.deepEqual(errors,[]);

@@ -10,25 +10,26 @@ const mathFoundationLessons = [
   {
     "id": "fondements-1",
     "title": "Qu’est-ce que les mathématiques ?",
+    "revision": 2,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Savoir reconnaître un nombre entier pair.",
     "objective": "Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.",
     "sections": [
       [
         "Modèle et preuve",
-        "Une preuve établit une conséquence des hypothèses ; elle ne démontre pas que ces hypothèses décrivent le monde. Par exemple, une trajectoire calculée sans glissement doit encore être comparée à des mesures."
+        "Un modèle mathématique commence par un choix. Sur une feuille quadrillée, un point n’a pas d’épaisseur et une unité peut représenter un mètre. Ces règles permettent de calculer. Pour expliquer le mouvement d’un objet, il faut ensuite vérifier la correspondance entre le modèle et des mesures.\n\nDans ce cours, la question est plus élémentaire : comment une idée tirée de quelques exemples devient-elle un résultat général ? On suivra le cas de la parité, puis une construction géométrique où le dessin aide à repérer une étape qui demande sa propre justification."
       ],
       [
         "Définir et poser les règles",
-        "Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes."
+        "Une définition fixe le sens d’un terme et donne souvent un outil de travail. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. On peut ainsi expliquer pourquoi −6 est pair : choisir k = −3 suffit. Pour démontrer qu’un entier est impair, on peut chercher à l’écrire sous la forme 2k + 1. Par exemple −5 = 2 × (−3) + 1.\n\nUn axiome est un point de départ admis dans une théorie. En géométrie euclidienne, l’existence d’un segment joignant deux points sert de point de départ à une construction. Selon le résultat que l’on cherche, la preuve peut aussi invoquer une propriété déjà établie, comme la distributivité de la multiplication sur l’addition dans les entiers."
       ],
       [
         "Observer puis démontrer",
-        "Une conjecture est un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration. Les exemples 2 + 4 et 6 + 8 suggèrent que deux entiers pairs ont une somme paire. Pour le prouver, prends deux entiers pairs quelconques a = 2k et b = 2m. Alors a + b = 2(k + m), et k + m est entier."
+        "Les calculs 2 + 4 = 6 et 6 + 8 = 14 suggèrent que la somme de deux entiers pairs est toujours paire. Cet énoncé proposé est une conjecture. Vérifier un nouveau couple donne un exemple utile, mais a priori il reste des couples jamais testés. Pour obtenir un théorème, il faut une preuve qui fonctionne pour tout couple autorisé.\n\nChoisis deux entiers pairs a et b sans les fixer. Le premier s’écrit 2k et le second 2m, avec k et m entiers. On additionne puis on factorise : a + b = 2k + 2m = 2(k + m). La somme k + m est entière. On retrouve donc l’écriture qui définit un entier pair. Les exemples n’ont pas disparu : ils montrent comment l’idée s’est formée. La preuve explique pourquoi ils obéissent à une règle commune."
       ],
       [
         "Contrôler la portée",
-        "La même démonstration couvre les nombres pairs négatifs. Elle ne suffit pas pour établir un résultat sur des nombres impairs. Une preuve doit préciser les objets auxquels s’appliquent ses hypothèses. Dans la lecture Exo7, repère comment le choix des mots « tout » et « il existe » change la portée d’une phrase."
+        "Les paramètres k et m peuvent être négatifs, nuls ou positifs. Le raisonnement a donc la portée annoncée, même pour les entiers pairs négatifs. Pour obtenir un résultat sur une autre famille, il faut reprendre ses hypothèses. Si le premier entier est pair et le second impair, la somme s’écrit 2k + (2m + 1) = 2(k + m) + 1. Cette fois, la définition obtenue est celle d’un impair.\n\nEn relisant une preuve, souligne la première ligne où les objets sont choisis et la dernière où la conclusion se rattache à une définition ou à un théorème. Entre les deux, vérifie que chaque opération est autorisée dans le domaine. En géométrie, ce même contrôle oblige à expliquer pourquoi un point que l’on voit sur le dessin existe dans la construction."
       ]
     ],
     "prompt": "Démontre que la somme de deux entiers impairs est paire. Explique pourquoi les exemples 3 + 5 et 7 + 9 ne suffisent pas.",
@@ -66,25 +67,26 @@ const mathFoundationLessons = [
   {
     "id": "fondements-2",
     "title": "Nombres, opérations et structures numériques",
+    "revision": 2,
     "source": "reels",
     "prerequisite": "Rappel facultatif : Savoir comparer et simplifier des fractions.",
     "objective": "Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.",
     "sections": [
       [
         "Irrationalité et approximation",
-        "Supposons que √2 s’écrive a/b. On peut simplifier la fraction jusqu’à ce que a et b n’aient plus de diviseur commun supérieur à 1 (b>0). En élevant au carré, a²=2b² est pair. Un entier impair s’écrit 2k+1 et son carré, 4k²+4k+1, est impair : a doit donc être pair. Posons a=2m. Alors 4m²=2b² donne b²=2m² ; le même argument rend b pair. Le diviseur 2 serait commun aux deux termes de la fraction supposée simplifiée : contradiction. √2 n’est pas rationnel, même si 1,414=1414/1000 en est une approximation rationnelle. En effet, 1,414²=1,999396, pas 2."
+        "La diagonale d’un carré de côté 1 a pour longueur √2, puisque son carré vaut 1² + 1². On peut approcher cette longueur par 1,41 ou 1,414. Une question reste ouverte : existe-t-il deux entiers a et b, avec b non nul, tels que la longueur soit exactement a/b ? Un nombre qui possède cette écriture est rationnel. Pour tester √2, il faut un argument qui porte sur toutes les fractions possibles.\n\nSupposons √2 = a/b, avec b > 0 et la fraction simplifiée. Simplifiée signifie que a et b n’ont aucun diviseur commun supérieur à 1. En élevant au carré et en multipliant par b², on obtient a² = 2b². Le carré de a est pair. Si a était impair, il s’écrirait 2k + 1 et son carré vaudrait 4k²+4k+1, un entier impair car 4k² + 4k est pair. Donc a est pair. Posons a = 2m. On obtient 4m² = 2b² et donc b²=2m². Le même test montre que b est pair. La divisibilité commune par 2 contredit le choix d’une fraction simplifiée.\n\nLa racine √2 existe comme longueur réelle et aucune fraction d’entiers ne lui est égale. L’écriture décimale approchée reste utile pour mesurer. Par exemple, 1,41² = 1,9881 et 1,42² = 2,0164 : puisque ces nombres sont positifs, on en déduit 1,41 < √2 < 1,42 sans confondre l’encadrement et la valeur exacte. Pour un réglage plus fin, 1,414² = 1,999396 reste inférieur à 2."
       ],
       [
         "Des ensembles emboîtés",
-        "On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2."
+        "Nous prenons ici ℕ = {0, 1, 2, …}. L’ensemble ℤ réunit tous les entiers, en ajoutant les négatifs. L’ensemble ℚ contient tous les quotients a/b d’entiers avec b non nul. L’ensemble ℝ contient les rationnels et les irrationnels, dont √2. En notant ⊂ l’inclusion stricte, on écrit ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est inclus dans le suivant, qui possède au moins un élément de plus. Pour le vérifier, prends −1, puis 1/2, puis √2.\n\nPour classer un nombre, simplifie son écriture avant de choisir le plus petit ensemble. Par exemple 16/4 = 4 relève de ℕ et appartient aussi aux trois ensembles plus grands. Le décimal 0,15 vaut 15/100 = 3/20, un rationnel non entier. Une notation avec une racine peut elle aussi désigner un entier, comme √9 = 3."
       ],
       [
         "Stabilité d’une opération",
-        "Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul. Il y a donc deux questions à se poser : le calcul est-il défini pour le couple choisi, et le résultat reste-t-il dans l’ensemble ? Par exemple 1 ÷ 0 n’est défini ni dans ℚ ni dans ℝ. En revanche 1 ÷ 2 est défini et vaut 1/2 : ce résultat est dans ℚ mais pas dans ℤ. Ce sont deux raisons différentes de ne pas avoir une division interne sur ℤ."
+        "Un ensemble est stable par une opération lorsque chaque couple autorisé donne un résultat dans cet ensemble. Une opération interne exige en plus qu’elle soit définie pour tous les couples du domaine retenu. L’addition dans ℕ est interne. La soustraction peut faire sortir de ℕ : 2 et 5 sont naturels, mais 2 − 5 = −3 ne l’est pas.\n\nExamine maintenant la division dans ℚ avec un diviseur non nul. Si a/b et c/d sont rationnels et c ≠ 0, alors (a/b) ÷ (c/d) = ad/(bc). Le dénominateur bc est non nul et le résultat est un quotient d’entiers. Cela établit la stabilité pour les couples autorisés. La même méthode échoue dans ℤ : il suffit de 1 ÷ 2 pour réfuter la stabilité, avec un diviseur bien autorisé. La condition de non-nullité est indispensable : 1 ÷ 0 n’est défini dans aucun des ensembles étudiés. En effet, multiplier par zéro donne toujours zéro et ne peut pas redonner 1."
       ],
       [
         "Propriétés de calcul",
-        "La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ."
+        "La commutativité permet de permuter les termes d’une somme ou les facteurs d’un produit. L’associativité permet de déplacer les parenthèses sans changer leur ordre. La soustraction ne possède pas ces propriétés : (8 − 3) − 2 = 3, tandis que 8 − (3 − 2) = 7.\n\nLa distributivité permet de développer a(b + c) en ab + ac, ou de factoriser en sens inverse. Dans la preuve de parité du chapitre précédent, elle permettait de reconnaître 2k + 2m comme le double d’un entier. Quand tu choisis une opération pour une preuve, vérifie les trois points dans l’ordre : les entrées sont dans le domaine, l’écriture est définie et le résultat possède la forme requise."
       ]
     ],
     "prompt": "Donne le plus petit ensemble parmi ℕ, ℤ, ℚ et ℝ contenant chacun de ces nombres. −15/3, 0, √9 et 0,125. Explique ensuite pourquoi ℤ n’est pas stable par division de deux entiers dont le diviseur est non nul.",
@@ -122,25 +124,26 @@ const mathFoundationLessons = [
   {
     "id": "fondements-3",
     "title": "Ensembles, relations et applications",
+    "revision": 2,
     "source": "ensembles",
     "prerequisite": "Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.",
     "objective": "Calculer une union et une intersection, puis déterminer si une relation est une application.",
     "sections": [
       [
         "Composition et inverse",
-        "Pour f:A→B et g:B→C, (g∘f)(x)=g(f(x)). Si f est bijective, son inverse associe à chaque y son unique antécédent. Une mesure saturée peut associer plusieurs distances à la même indication : elle ne permet alors pas une inversion unique."
+        "Un club remet un numéro à chaque inscrit, puis utilise ce numéro pour retrouver son groupe. On peut décrire les deux correspondances séparément. Si f va de l’ensemble des inscrits vers les numéros et g des numéros vers les groupes, la composition g ∘ f applique f d’abord, puis g. La formule (g ∘ f)(x) = g(f(x)) permet de suivre le même inscrit jusqu’au groupe. Elle suppose que chaque numéro produit par f appartient au domaine sur lequel g est définie.\n\nPour lire la correspondance en sens inverse, la situation change. Plusieurs inscrits peuvent avoir le même groupe. Connaître ce groupe ne détermine alors pas un inscrit unique. Ce petit exemple pose les questions que l’on va formaliser : quel est le domaine, qu’atteint-on et à quelles conditions peut-on revenir du résultat au point de départ ?"
       ],
       [
         "Appartenance et inclusion",
-        "La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}."
+        "Un ensemble rassemble des éléments selon un critère. On écrit x ∈ A si x est un élément de A. On écrit A ⊆ B si tout élément de A appartient à B. Pour A = {1, 2}, 1 ∈ A et {1} ⊆ A. L’objet 1 et l’ensemble {1} jouent des rôles différents dans ces écritures.\n\nSi B = {2, 4}, l’intersection A ∩ B comprend les éléments communs, donc {2}. L’union A ∪ B contient les éléments de l’un ou l’autre, donc {1, 2, 4}, sans répéter 2. La différence A ∖ B conserve les éléments de A absents de B, donc {1}. On obtient B ∖ A = {4} en inversant les ensembles. Ces opérations répondent à des questions distinctes, même lorsque les listes d’éléments se ressemblent."
       ],
       [
         "Des couples aux applications",
-        "Une relation entre A et B est un sous-ensemble de A × B, l’ensemble des couples (a, b). Elle représente une application A → B si chaque a de A possède exactement une image dans B. Sur A = {0, 1}, les couples (0, 2) et (1, 2) définissent une application vers {2, 3}. L’image vaut {2}, alors que l’ensemble d’arrivée vaut {2, 3}. Avec les mêmes flèches mais une arrivée réduite à {2}, la fonction devient surjective : chaque casier annoncé est atteint. Elle n’est toujours pas injective, car les deux entrées donnent encore 2. Réduire l’arrivée répare un élément manquant, pas une collision."
+        "Une relation de A vers B peut être décrite par des couples (a, b), où a est dans A et b dans B. Une application exige que chaque a de A soit associé à exactement un b dans B. Avec A = {a, b, c}, les couples (a, 1) et (b, 2) ne suffisent pas : c n’a pas d’image. Ajouter (c, 2) répare cette difficulté. Ajouter ensuite (a, 2) ferait échouer l’unicité pour a.\n\nLe nombre de flèches qui partent de chaque élément contrôle ainsi l’existence et l’unicité de son image. Une fois l’application définie, on examine les flèches qui arrivent dans B pour répondre à une autre question. Le tableau du chapitre effectue ces deux lectures sur le même exemple. Donner une image à c répare un élément manquant, pas une collision entre a et b si leurs images sont déjà égales."
       ],
       [
         "Comparer les images",
-        "Une application est injective si des éléments distincts ont des images distinctes. Elle est surjective si chaque élément d’arrivée est atteint, et bijective si les deux conditions sont réunies. Une relation peut aussi servir à regrouper des éléments. Sur ℤ, avoir la même parité forme deux classes, celle des pairs et celle des impairs. Dans Exo7, compare les diagrammes des applications injectives et surjectives."
+        "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux."
       ]
     ],
     "prompt": "Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?",
@@ -178,25 +181,26 @@ const mathFoundationLessons = [
   {
     "id": "fondements-4",
     "title": "Logique et quantificateurs",
+    "revision": 2,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Savoir lire les symboles ∈ et ⊆.",
     "objective": "Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.",
     "sections": [
       [
         "Conditions nécessaires et suffisantes",
-        "Dans P⇒Q, P est suffisante pour Q et Q nécessaire pour P. Par exemple, être divisible par 6 suffit pour être divisible par 3, mais ne lui est pas nécessaire. Une équivalence exige les deux implications."
+        "Un étudiant soutient que « si un entier est multiple de 10, il est multiple de 5 ». Il connaît ensuite un multiple de 5. Peut-il remonter à la première propriété ? Prenons 15 : 15 = 5 × 3, mais 15 n’est pas un multiple de 10. Un seul exemple suffit ici parce que le raisonnement proposé promettait de fonctionner pour tous les entiers.\n\nÉcrire P ⇒ Q signifie que dans les cas où P est vraie, Q doit être vraie. On dit que P est suffisante pour Q et Q nécessaire pour P. Ainsi être multiple de 10 suffit pour être multiple de 5, puisque 10k = 5(2k). Être multiple de 5 reste nécessaire pour être multiple de 10. Le nombre 15 montre pourquoi permuter P et Q change l’affirmation."
       ],
       [
         "Quantifier",
-        "∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte. Si A a seulement accès à α et B seulement à β, chacun peut nommer son mentor, mais le nom donné par A ne convient pas à B. Pour nier « chacun a un mentor », il faudrait trouver un élève sans aucun mentor. Dans notre exemple, personne n’est dans ce cas : seule l’idée du mentor commun est réfutée."
+        "Le symbole ∀ se lit « pour tout ». Il exige qu’une propriété vaille pour chaque élément du domaine indiqué. Le symbole ∃ se lit « il existe ». Il demande au moins un témoin. Sur les entiers naturels, « pour tout n, il existe un m tel que m > n » est vrai : après avoir reçu n, prends m = n + 1.\n\nChange l’ordre et demande « il existe un m tel que, pour tout n, m > n ». Il faudrait choisir m avant d’examiner n. On peut alors prendre n = m et constater l’échec. La même inégalité donne deux propositions différentes parce que l’ordre détermine le moment où le témoin est choisi."
       ],
       [
         "Nier sans changer le domaine",
-        "La négation de ∀x P(x) est ∃x ¬P(x), et celle de ∃x P(x) est ∀x ¬P(x). On inverse chaque quantificateur dans le même ordre et on nie le prédicat final. Par exemple, la négation de « tous les x de A sont positifs ou nuls » est « au moins un x de A est strictement négatif »."
+        "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés."
       ],
       [
         "Relier deux propositions",
-        "P ⇒ Q est fausse exactement lorsque P est vraie et Q fausse. Sa réciproque est Q ⇒ P. Sa contraposée est ¬Q ⇒ ¬P et elle a toujours la même valeur de vérité que l’implication. Relis dans Exo7 la table de vérité et explique pourquoi un cas où P est fausse ne réfute pas l’implication."
+        "En logique classique, une implication P ⇒ Q n’échoue que si P est vraie et Q fausse. Sa réciproque Q ⇒ P peut échouer dans un autre cas. Sa contraposée ¬Q ⇒ ¬P échoue exactement quand Q est fausse et P vraie, c’est-à-dire sur la même ligne que l’implication. Le symbole ¬ indique la négation.\n\nOn retrouve ainsi que, si un entier n’est pas multiple de 5, il ne peut pas être multiple de 10. Cette conclusion est la contraposée de la règle de départ. Le tableau du chapitre explique leur équivalence par les valeurs de vérité. La démarche suivante consiste à utiliser cette équivalence pour choisir le point de départ d’une preuve."
       ]
     ],
     "prompt": "Nie la phrase « Pour tout entier n, il existe un entier m tel que m > n ». Écris ensuite la réciproque de « si n est divisible par 6, alors n est divisible par 3 » et teste-la.",
@@ -234,25 +238,26 @@ const mathFoundationLessons = [
   {
     "id": "fondements-5",
     "title": "Démonstrations et contre-exemples",
+    "revision": 2,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Manier l’implication et sa contraposée.",
     "objective": "Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.",
     "sections": [
       [
         "Démontrer une inégalité",
-        "Pour tout réel x, x²≥0. En appliquant cette propriété à x=a−b, on obtient a²+b²≥2ab. L’égalité a lieu exactement lorsque a=b. Cette méthode permet de construire une borne sans tester une liste de valeurs."
+        "On veut prouver que, pour deux réels a et b, la quantité a² + b² est au moins égale à 2ab. Quelques essais indiquent que cela fonctionne même lorsque l’un des nombres est négatif. Pour expliquer pourquoi, cherchons la différence entre les deux membres. En développant (a − b)², on obtient a² − 2ab + b². Or le carré d’un réel est positif ou nul. Donc a² + b² − 2ab ≥ 0, et ajouter 2ab aux deux membres donne l’inégalité.\n\nLa condition d’égalité apparaît au même endroit. Elle demande un carré nul, donc a − b = 0, soit a = b. Le choix de la différence transforme une comparaison en une propriété déjà connue, avec un cas d’égalité que les essais auraient pu laisser caché."
       ],
       [
         "Preuve directe",
-        "Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition."
+        "Dans une preuve directe de P ⇒ Q, on suppose P et on enchaîne des étapes jusqu’à Q. Pour montrer que tout entier divisible par 4 est pair, soit n = 4k, avec k entier. Le produit 2k est entier, donc n = 2(2k) satisfait la définition de pair. La conclusion est lue dans l’écriture finale.\n\nContrôle d’abord le premier choix de la preuve. Si tu commences en écrivant directement n = 2m « puisque n est pair », tu as admis le résultat recherché. Si tu commences par n = 4k, tu traduis la seule divisibilité qui a été donnée. Dans une preuve, le sens du raisonnement compte autant que le calcul."
       ],
       [
         "Contraposée et absurde",
-        "Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair."
+        "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1."
       ],
       [
         "Réfuter un énoncé universel",
-        "Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Regarde aussi « x² ≥ x » : 1/2 le réfute sur ℝ, car (1/2)² = 1/4 < 1/2, mais pas sur ℤ, dont 1/2 ne fait pas partie. Sur ℤ, x(x − 1) ≥ 0 : si x ≥ 1 les deux facteurs sont non négatifs ; si x ≤ 0 ils sont non positifs. Tout entier relève bien de l’un de ces cas. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée."
+        "Pour réfuter « tout entier positif impair est premier », on cherche un entier à la fois positif, impair et composé, c’est-à-dire égal à un produit de deux entiers strictement supérieurs à 1. Le nombre 9 convient, puisque 9 = 2 × 4 + 1 et 9 = 3 × 3. Le nombre 2 ne conviendrait pas : il est hors du domaine des entiers impairs. Le nombre 7 appartient au domaine, mais satisfait la conclusion.\n\nQuand tu relis un argument, contrôle le domaine, l’hypothèse et la conclusion. Une preuve directe part de l’hypothèse, une contraposée part de la conclusion niée, et un contre-exemple garde l’hypothèse vraie tout en faisant échouer la conclusion. Choisis ensuite la méthode qui donne une première étape exploitable."
       ]
     ],
     "prompt": "Prouve par contraposée que si le produit ab de deux entiers est impair, alors a et b sont impairs. Donne ensuite un contre-exemple à « si ab est pair, alors a et b sont pairs ». ",
@@ -290,25 +295,26 @@ const mathFoundationLessons = [
   {
     "id": "fondements-6",
     "title": "Récurrence, conjectures et résolution de problèmes",
+    "revision": 2,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.",
     "objective": "Établir une conjecture par récurrence et expliquer le rôle du premier rang.",
     "sections": [
       [
         "Invariant et algorithme",
-        "Une boucle qui additionne les entiers de 1 à n conserve l’invariant suivant : après k additions, la somme vaut k(k+1)/2. Initialiser à k=0, démontrer la conservation lors de chaque addition, puis utiliser la terminaison à k=n. La preuve de l’invariant seule ne garantit pas la terminaison."
+        "Un algorithme additionne les entiers en les parcourant dans l’ordre. Le total après le rang n doit être la somme des termes effectivement lus. Une relation que l’on montre vraie au départ puis conservée à chaque étape s’appelle un invariant. Son intérêt est de donner une raison valable à chaque rang, même si on ne peut pas essayer toutes les entrées.\n\nOn va suivre la somme Sₙ = 1 + 2 + ⋯ + n pour n entier au moins égal à 1. Entre les rangs n et n + 1, le total reçoit exactement un nouveau terme, n + 1. Cette petite règle donne le passage sur lequel reposera la démonstration par récurrence."
       ],
       [
         "Explorer un motif",
-        "Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1."
+        "Les premières sommes valent S₁ = 1, S₂ = 3, S₃ = 6 et S₄ = 10. Ces nombres comptent les points d’un triangle rempli par rangées de longueurs 1, 2, …, n. Deux triangles de ce type peuvent former un rectangle de n rangées et n + 1 colonnes. Son nombre de points est n(n + 1), d’où la conjecture Sₙ = n(n + 1)/2.\n\nLes quatre premiers calculs permettent de contrôler la conjecture. Pour n = 4, la formule donne 4 × 5 ÷ 2 = 10. Ils ne couvrent que quatre rangs. La preuve doit expliquer comment obtenir la formule au rang suivant à partir de la formule au rang précédent."
       ],
       [
         "Initialiser et transmettre",
-        "Au rang 1, S₁ = 1 = 1 × 2/2. Pour un n ≥ 1 arbitraire, suppose Sₙ = n(n + 1)/2. Alors Sₙ₊₁ = Sₙ + (n + 1). En remplaçant seulement Sₙ par la formule supposée au rang n, on obtient n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue avec n + 1 au lieu de n, pas une hypothèse supplémentaire. Le principe de récurrence conclut pour tous les rangs à partir de 1."
+        "Écrivons P(n) pour « Sₙ = n(n + 1)/2 ». Initialiser signifie vérifier le premier rang annoncé. Pour n = 1, la somme vaut 1 et la formule donne 1 × 2 ÷ 2 = 1. Pour l’hérédité, fixe un entier n quelconque avec n ≥ 1 et suppose P(n). En utilisant la relation entre les sommes, on obtient Sₙ₊₁ = Sₙ + (n + 1) = n(n + 1)/2 + (n + 1).\n\nMets les deux termes au même dénominateur puis factorise : n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue quand on remplace n par n + 1. L’hypothèse s’utilise au rang n. La ligne de calcul démontre la propriété au rang suivant. L’initialisation et cette implication pour tout n ≥ 1 établissent la formule sur le domaine annoncé. Le calcul clé se lit aussi comme une seule ligne : n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2."
       ],
       [
         "Repérer une chaîne sans départ",
-        "L’implication P(n) ⇒ P(n + 1) peut être vraie alors même que P(1) est fausse. Pour P(n) : « n ≥ 10 », l’implication est vraie dès n ≥ 1, mais le premier rang où P devient vraie est 10. Dans Exo7 et au MIT, repère à quel rang commence chaque preuve et à quelles valeurs elle s’applique."
+        "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. L’exercice et le transfert permettent d’appliquer ces contrôles à d’autres sommes."
       ]
     ],
     "prompt": "Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.",
@@ -542,12 +548,13 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const model=lesson.id==='fondements-1';
   const guide=mathFoundationGuides[lesson.id];
   const quiz=model ? mathModelQuiz : guide.quiz;
+  const complement=mathFoundationQuizComplements[lesson.id];
   const cards=mathFoundationCards(lesson);
   const lab=mathVisualLab(lesson)+mathExplorationPanel(lesson);
   const initial=S.notes[key+'-tentative'] || '';
   const reading=`<div id="a1-inquiry-reading" tabindex="-1">${a1InquiryCard('math',lesson.id,'opening')}</div>
     <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
-    ${model ? mathModelCourse() : mathFoundationCourse(lesson,guide)}
+    ${model ? mathModelCourse(lesson) : mathFoundationCourse(lesson,guide)}
 `;
   const documents=`    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}${a1CharterDocument('math',lesson.id)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
@@ -596,7 +603,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
     ${learningSection('documents','Documents et sources',documents)}
     ${learningSection('exercices','Exercices d’application',proof+transferSection+a1InquiryTransfer('math',lesson.id)+mathLegacyInquiryArchive(lesson))}
     ${lab?learningSection('laboratoire','Laboratoire interactif',lab):''}
-    ${learningSection('quiz','Quiz',mathModelQuizMarkup(quiz))}
+    ${learningSection('quiz','Quiz',mathModelQuizMarkup(quiz,false,mathFoundationQuizContexts[lesson.id])+(complement?mathModelQuizMarkup(complement,true):''))}
     ${learningSection('travaux','Séminaire',model?mathModelSeminar():guide.excellenceSeminar?mathFoundationSeminar(key,guide,true)+'<details class="card"><summary>Sujet précédent, réponses et notes conservées</summary>'+mathFoundationSeminar(key,guide)+'</details>':mathFoundationSeminar(key,guide))}
     ${learningSection('recherche','Approfondissement et recherche',further)}
     <div data-lesson-tutor-slot></div>
@@ -618,6 +625,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   bindMathVisualLab(content);
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
+  if(complement)bindMathLessonQuiz(content.querySelector('#math-quiz-complement'),complement,lessonQuizKey('math',lesson.id,'complement'));
   bindSeminarGrades(content);
   bindPathResearch(content,key,model?'Comparez la proposition d’Euclide et les conditions du cours. Expliquez dans quels cas la construction de C demande une justification supplémentaire.':guide.research);
   if(!archived)bindLessonPath(content,{key:'math'},lesson,quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]));
@@ -735,9 +743,13 @@ function mathModelCards(lesson) {
   ];
 }
 
-function mathModelCourse() {
+function mathCourseParagraphs(body){
+  return body.split('\n\n').map(paragraph=>`<p>${e(paragraph)}</p>`).join('');
+}
+
+function mathModelCourse(lesson) {
   return `<section aria-labelledby="math-problem"><h3 id="math-problem">Problématique</h3>
-    <p>Qu’est-ce qui autorise à dire qu’une règle est vraie pour tous les cas ? On suivra un résultat depuis les premiers essais jusqu’à une preuve, puis on examinera un exemple de construction géométrique.</p>
+    ${mathCourseParagraphs(lesson.sections[0][1])}
     <p><strong>Objectifs</strong></p><ol>${mathModelObjectives.map(text=>`<li>${text}</li>`).join('')}</ol>
     <nav aria-label="Plan de la leçon"><h3>Plan</h3><ol>
       <li><a href="#math-section-1" data-math-jump>Définir et poser les règles</a></li>
@@ -748,14 +760,11 @@ function mathModelCourse() {
     </ol></nav></section>
     <p><strong>Socle essentiel · 30 à 45 min</strong> · Sections 1 à 3 et synthèse, quiz et exercice rédigé.</p>
     <section><h3 id="math-section-1" tabindex="-1">1. Définir et poser les règles</h3>
-    <p>Une définition fixe le sens d’un terme. Un entier pair s’écrit 2k et un entier impair s’écrit 2k + 1, avec k entier. Par exemple, −5 = 2 × (−3) + 1 est impair. Une définition permet de reconnaître un objet ou de traduire une propriété en écriture exploitable.</p>
-    <p>Un axiome est un énoncé admis comme point de départ d’une théorie. Il sert de prémisse dans une démonstration. En géométrie euclidienne, on admet par exemple qu’on peut tracer un segment joignant deux points. On rencontre aussi le terme « postulat » pour une règle initiale de ce type.</p></section>
+    ${mathCourseParagraphs(lesson.sections[1][1])}</section>
     <section><h3 id="math-section-2" tabindex="-1">2. Passer de l’observation à la preuve</h3>
-    <p>Les sommes 2 + 4 et 6 + 8 sont paires. Elles suggèrent une conjecture, c’est-à-dire un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration.</p>
-    <p>Prenons deux entiers pairs quelconques a et b. Par définition, il existe des entiers k et m tels que a = 2k et b = 2m. Par distributivité, a + b = 2(k + m). Comme la somme k + m est entière, a + b est pair. Le raisonnement couvre tous les choix de a et b qui satisfont l’hypothèse.</p></section>
+    ${mathCourseParagraphs(lesson.sections[2][1])}</section>
     <section><h3 id="math-section-3" tabindex="-1">3. Contrôler la portée d’une preuve</h3>
-    <p>Avant d’utiliser une preuve, relève ses hypothèses et sa conclusion. La preuve de la section 2 couvre les nombres pairs négatifs, puisque k et m peuvent être négatifs. Pour les impairs, l’écriture de départ change. Entraîne-toi à poser a = 2k + 1 et b = 2m + 1, puis à regrouper les termes constants avant de factoriser par 2.</p>
-    <p>Une preuve universelle explique pourquoi aucun cas autorisé n’échappe à l’argument. Un contre-exemple suffit à réfuter une règle universelle dès lors qu’il satisfait les hypothèses et contredit la conclusion.</p></section>
+    ${mathCourseParagraphs(lesson.sections[3][1])}</section>
     <p><strong>Approfondissement universitaire · 1 h 30 à 2 h au total</strong> · Ajoute l’étude du document, le problème de transfert et le séminaire.</p>
     <section><h3 id="math-section-4" tabindex="-1">4. Étudier une construction d’Euclide</h3>
     <p><strong>Document étudié</strong> · Euclide, <cite>Éléments</cite>, livre I, proposition 1. L’édition numérique commentée de David E. Joyce (Clark University) est citée par lien. Le résumé ci-dessous est une reformulation pédagogique. </p>
@@ -774,13 +783,15 @@ function mathModelCourse() {
     <p>Compare la proposition, les définitions et le commentaire de Joyce. Repère les étapes d’Euclide qui mobilisent une définition ou une règle initiale. Discute ce qu’il faudrait ajouter pour justifier l’existence de C. La recherche externe et cette extension sont facultatives.</p></section>`;
 }
 
-function mathModelQuizMarkup(quiz) {
-  return `<section><h3>Quiz de compréhension</h3><form data-math-model-quiz id="math-main-quiz" tabindex="-1">
+function mathModelQuizMarkup(quiz,complement=false,contexts={}) {
+  return `<section><h3>${complement?'Questions complémentaires':'Quiz de compréhension'}</h3>
+    <form ${complement?'id="math-quiz-complement"':'data-math-model-quiz id="math-main-quiz"'} tabindex="-1">
   ${quiz.map(([objective,section,question,options],i)=>`<fieldset style="min-inline-size:0"><legend>${i+1}. ${question}</legend>
+    ${contexts[i]?`<p>${e(contexts[i])}</p>`:''}
     <p>Objectif ${objective+1} · <a href="#math-section-${section}" data-math-jump>Section ${section}</a></p>
     ${options.map((option,j)=>`<p><label><input required type="radio" name="item${i}" value="${j}"> ${option}</label></p>`).join('')}
     <p data-math-quiz-feedback role="status"></p></fieldset>`).join('')}
-    <button type="submit">Corriger le quiz</button><p data-math-quiz-score role="status"></p></form></section>`;
+    <button type="submit">${complement?'Corriger les questions complémentaires':'Corriger le quiz'}</button><p data-math-quiz-score role="status"></p></form></section>`;
 }
 
 function mathModelSeminar() {
@@ -800,15 +811,9 @@ function mathModelSeminar() {
   </details></section>`;
 }
 
-function bindMathAssessments(content,quiz,key) {
-  content.querySelectorAll('[data-math-jump]').forEach(link=>link.onclick=event=>{
-    event.preventDefault();
-    const heading=content.querySelector(link.getAttribute('href'));
-    if(heading)jumpToStudySection(heading.id);
-  });
-  const form=content.querySelector('[data-math-model-quiz]');
+function bindMathLessonQuiz(form,quiz,key) {
   const feedback=form.querySelectorAll('[data-math-quiz-feedback]');
-  bindChoiceQuiz(form,{key:lessonQuizKey('math',key.slice(5)),
+  bindChoiceQuiz(form,{key,
     items:quiz.map(([,,question,options,correct,explanation])=>[question,options,correct,explanation]),
     names:quiz.map((_,i)=>'item'+i),feedback:form.querySelector('[data-math-quiz-score]'),
     onResult:(choices,score,status)=>{
@@ -819,6 +824,15 @@ function bindMathAssessments(content,quiz,key) {
     },
     onReset:()=>feedback.forEach(node=>node.replaceChildren())
   });
+}
+
+function bindMathAssessments(content,quiz,key) {
+  content.querySelectorAll('[data-math-jump]').forEach(link=>link.onclick=event=>{
+    event.preventDefault();
+    const heading=content.querySelector(link.getAttribute('href'));
+    if(heading)jumpToStudySection(heading.id);
+  });
+  bindMathLessonQuiz(content.querySelector('[data-math-model-quiz]'),quiz,lessonQuizKey('math',key.slice(5)));
   for(const seminar of content.querySelectorAll('#math-seminar,#math-seminar-v064')){
     const storage=seminar.closest('[data-seminar-key]')?.dataset.seminarKey||key+'-seminaire';
     updateSeminarWordCount(seminar);
@@ -834,13 +848,13 @@ const mathFoundationGuides = {
   'fondements-2': {
     question: 'Pourquoi une opération familière peut-elle faire sortir d’un ensemble de nombres ?',
     objectives: ['Identifier le plus petit ensemble contenant un nombre donné après simplification.', 'Justifier une stabilité ou la réfuter par un contre-exemple admissible.'],
-    exercise: [1, 2],
+    exercise: [2, 3],
     method: ['Choisir le domaine avant de calculer', 'La fermeture doit être vérifiée pour tous les couples autorisés. Pour démontrer la stabilité de ℚ par addition, écris a/b + c/d = (ad + bc)/(bd). Les deux termes du quotient sont entiers et bd ≠ 0. Pour réfuter une stabilité, un seul résultat extérieur suffit. La division exige toujours un deuxième opérande non nul.'],
     table: [['Addition dans ℕ','2 + 3 = 5','La somme de deux naturels est toujours naturelle.'],['Soustraction dans ℕ','2 − 3 = −1','Ce résultat extérieur réfute la stabilité.'],['Division dans ℤ','1 ÷ 2 = 1/2','Le diviseur est autorisé, mais le quotient sort de ℤ.']],
     quiz: [
-      [0,1,'Quel est le plus petit ensemble qui contient −12/4 ?',['ℕ','ℤ','ℚ'],1,'La fraction vaut −3, entier négatif.'],
-      [1,2,'Quel calcul réfute la stabilité de ℕ par soustraction ?',['4 − 2','0 − 1','2 + 1'],1,'Les deux opérandes sont naturels et le résultat −1 ne l’est pas.'],
-      [1,4,'Pourquoi la somme de deux rationnels reste-t-elle rationnelle ?',['Le dénominateur commun bd est non nul','Toute somme est entière','Les dénominateurs sont forcément égaux'],0,'La mise au même dénominateur donne un quotient d’entiers dont le dénominateur est non nul.']
+      [0,2,'Quel est le plus petit ensemble qui contient −12/4 ?',['ℕ','ℤ','ℚ'],1,'La fraction vaut −3, entier négatif.'],
+      [1,3,'Quel calcul réfute la stabilité de ℕ par soustraction ?',['4 − 2','0 − 1','2 + 1'],1,'Les deux opérandes sont naturels et le résultat −1 ne l’est pas.'],
+      [1,5,'Pourquoi la somme de deux rationnels reste-t-elle rationnelle ?',['Le dénominateur commun bd est non nul','Toute somme est entière','Les dénominateurs sont forcément égaux'],0,'La mise au même dénominateur donne un quotient d’entiers dont le dénominateur est non nul.']
     ],
     seminar: ['Un corrigé annonce que 0,75 appartient seulement à ℝ, que la soustraction est interne dans ℕ et que le produit de rationnels est rationnel. Examine séparément les trois affirmations.', ['0,75 = 3/4. Son plus petit ensemble dans la chaîne est ℚ (section 1).','0 − 1 = −1 réfute la stabilité par soustraction (section 2).','Le produit ac/bd est rationnel puisque a, b, c et d sont entiers et bd ≠ 0 (sections 2 et 4).']],
     research: 'À partir de la lecture Exo7, distingue les propriétés du produit dans ℝ et celles de la division restreinte aux diviseurs non nuls. Rédige un tableau et justifie deux propriétés.',
@@ -849,12 +863,12 @@ const mathFoundationGuides = {
   'fondements-3': {
     question: 'Comment déterminer si un tableau de correspondances définit une application, et ce qu’elle atteint ?',
     objectives: ['Déterminer union, intersection et différence à partir d’ensembles donnés.', 'Contrôler l’existence et l’unicité des images, puis l’injectivité et la surjectivité.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 4],
     method: ['Contrôler une correspondance dans les deux sens', 'Sur A = {a, b, c} et B = {1, 2, 3}, lis une fois chaque ligne du tableau. Après avoir constaté une image unique par élément de A, compte les antécédents par élément de B. Une image répétée réfute l’injectivité et une valeur de B absente des images réfute la surjectivité. Modifier B en {1, 2} rend cette application surjective, mais ne supprime pas la collision.'],
     table: [['a','1','1 possède deux antécédents.'],['b','1','La collision entre a et b réfute l’injectivité.'],['c','2','Aucune ligne ne donne 3 comme image.']],
     quiz: [
-      [0,1,'Pour A = {1,2} et B = {2,4}, que vaut A ∩ B ?',['{1,2,4}','{2}','{4}'],1,'Seul 2 appartient simultanément à A et à B.'],
-      [1,2,'Quand une relation de A vers B est-elle une application ?',['Chaque a de A a exactement une image dans B','Chaque b a un antécédent unique','Deux images par a sont nécessaires'],0,'L’existence et l’unicité concernent les éléments de départ.'],
+      [0,2,'Pour A = {1,2} et B = {2,4}, que vaut A ∩ B ?',['{1,2,4}','{2}','{4}'],1,'Seul 2 appartient simultanément à A et à B.'],
+      [1,3,'Quand une relation de A vers B est-elle une application ?',['Chaque a de A a exactement une image dans B','Chaque b a un antécédent unique','Deux images par a sont nécessaires'],0,'L’existence et l’unicité concernent les éléments de départ.'],
       [1,4,'Quel changement rend la correspondance du tableau surjective sans la rendre injective ?',['Ajouter 4 à l’arrivée','Retirer 1 de l’arrivée','Prendre {1,2} comme ensemble d’arrivée'],2,'Chaque valeur restante est atteinte, et a et b ont toujours la même image.']
     ],
     seminar: ['Soit f de {0,1,2} vers {4,5,6}, donnée par f(0)=4, f(1)=5 et f(2)=4. Justifie que f est une application, détermine les propriétés qui échouent, puis modifie une image pour rendre f bijective.', ['Chaque élément initial possède exactement une image dans l’ensemble d’arrivée (section 2).','0 et 2 ont la même image, et 6 n’est jamais atteint (sections 3 et 4).','Poser f(2)=6 donne trois images distinctes et couvre l’arrivée (sections 3 et 4).']],
@@ -864,13 +878,13 @@ const mathFoundationGuides = {
   'fondements-4': {
     question: 'Comment contester précisément une affirmation contenant « tous », « il existe » ou « si » ?',
     objectives: ['Nier une proposition quantifiée sans changer les domaines.', 'Distinguer implication, réciproque et contraposée à partir de leur sens.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 4],
     method: ['Chercher le cas qui décide', 'Pour nier « pour tout a de A, il existe b de B avec b > a », cherche un a dans A tel qu’aucun b de B ne soit plus grand. Avec A = {1,3} et B = {2,3}, a = 3 suffit, car les deux valeurs de B sont inférieures ou égales à 3. Pour réfuter P ⇒ Q, cherche le cas P vrai et Q faux indiqué dans le tableau.'],
     table: [['P vraie','Q vraie','P ⇒ Q vraie.'],['P vraie','Q fausse','P ⇒ Q fausse.'],['P fausse','Q vraie ou fausse','P ⇒ Q vraie dans les deux cas.']],
     quiz: [
-      [0,1,'Quel ordre permet de choisir m = n + 1 ?',['Il existe m tel que, pour tout n, m > n','Pour tout n, il existe m tel que m > n','Pour tout m, pour tout n, m > n'],1,'m peut dépendre de n lorsqu’il est quantifié après n.'],
-      [0,2,'Quelle est la négation de « tout entier de A est strictement positif » ?',['Tout entier de A est négatif','Un entier de A vaut nécessairement zéro','Il existe un entier de A inférieur ou égal à zéro'],2,'On échange ∀ et ∃, puis on nie strictement positif.'],
-      [1,3,'Quelle formule est la contraposée de P ⇒ Q ?',['¬Q ⇒ ¬P','Q ⇒ P','¬P ⇒ ¬Q'],0,'La contraposée inverse l’ordre et nie les deux propositions.']
+      [0,2,'Quel ordre permet de choisir m = n + 1 ?',['Il existe m tel que, pour tout n, m > n','Pour tout n, il existe m tel que m > n','Pour tout m, pour tout n, m > n'],1,'m peut dépendre de n lorsqu’il est quantifié après n.'],
+      [0,3,'Quelle est la négation de « tout entier de A est strictement positif » ?',['Tout entier de A est négatif','Un entier de A vaut nécessairement zéro','Il existe un entier de A inférieur ou égal à zéro'],2,'On échange ∀ et ∃, puis on nie strictement positif.'],
+      [1,4,'Quelle formule est la contraposée de P ⇒ Q ?',['¬Q ⇒ ¬P','Q ⇒ P','¬P ⇒ ¬Q'],0,'La contraposée inverse l’ordre et nie les deux propositions.']
     ],
     seminar: ['Dans A = {1,4} et B = {2,3}, examine « tout a admet un b > a ». Écris sa négation et un témoin. Pour l’implication « multiple de 10 ⇒ multiple de 5 », écris la contraposée puis réfute la réciproque.', ['La négation est ∃a ∈ A, ∀b ∈ B, b ≤ a. Le témoin a = 4 convient (sections 2 et 4).','Si n n’est pas multiple de 5, alors n n’est pas multiple de 10 (section 3).','La réciproque échoue pour n = 5, multiple de 5 mais pas de 10 (section 3).']],
     research: 'Compare la table de vérité du cours avec celle d’Exo7. Construis les quatre lignes pour l’implication et sa contraposée, puis explique leur équivalence ligne par ligne.',
@@ -879,13 +893,13 @@ const mathFoundationGuides = {
   'fondements-5': {
     question: 'Quelle méthode choisir pour démontrer une implication ou réfuter une règle universelle ?',
     objectives: ['Construire une preuve directe ou une preuve par contraposée ou par l’absurde.', 'Construire un contre-exemple qui respecte les hypothèses et contredit la conclusion.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 4],
     method: ['Rédiger et contrôler le point de départ', 'Pour prouver que n² impair entraîne n impair, le départ direct n = 2k + 1 supposerait déjà la conclusion. Par contraposée, on prend n pair, n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Par l’absurde, on ajoute à cette hypothèse n² impair et on obtient une contradiction. Le même calcul peut servir aux deux raisonnements si le rôle des hypothèses est correctement annoncé. Attention : une preuve par contraposée ne consiste pas à prouver la réciproque. Par exemple, être divisible par 4 implique être pair, mais 6 est pair sans être divisible par 4. Rappel : tout entier est pair ou impair par division euclidienne par 2. Dans le transfert, un carré d’un entier pair vaut 4m². Il ne peut différer d’un autre multiple de 4 de seulement 2.'],
     table: [['Preuve directe','Supposer P','Déduire Q.'],['Contraposée','Supposer ¬Q','Déduire ¬P.'],['Absurde','Supposer P et ¬Q','Déduire une contradiction.']],
     quiz: [
-      [0,1,'Comment commencer une preuve directe de « divisible par 4 ⇒ pair » ?',['Écrire n = 4k pour un entier k','Écrire n = 2k + 1','Supposer n pair'],0,'La preuve directe traduit l’hypothèse de départ.'],
-      [0,2,'Que suppose une preuve par l’absurde de P ⇒ Q ?',['Q seule','P et ¬Q','¬P et Q'],1,'On combine l’hypothèse et la négation de la conclusion.'],
-      [1,3,'Quel nombre réfute « tout entier positif impair est premier » ?',['2','7','9'],2,'9 est positif, impair et composé.']
+      [0,2,'Comment commencer une preuve directe de « divisible par 4 ⇒ pair » ?',['Écrire n = 4k pour un entier k','Écrire n = 2k + 1','Supposer n pair'],0,'La preuve directe traduit l’hypothèse de départ.'],
+      [0,3,'Que suppose une preuve par l’absurde de P ⇒ Q ?',['Q seule','P et ¬Q','¬P et Q'],1,'On combine l’hypothèse et la négation de la conclusion.'],
+      [1,4,'Quel nombre réfute « tout entier positif impair est premier » ?',['2','7','9'],2,'9 est positif, impair et composé.']
     ],
     seminar: ['Prouve de deux manières que n² impair entraîne n impair, puis teste la règle « tout entier composé est pair ». Explique le rôle de chaque hypothèse et donne un contre-exemple si nécessaire.', ['Par contraposée, n = 2k entraîne n² = 2(2k²), pair (sections 2 et 4).','Par l’absurde, supposer n² impair et n pair donne n² pair et impair (sections 2 et 4).','9 est composé (3 × 3) et impair. C’est un contre-exemple admissible (section 3).']],
     research: 'Compare deux démonstrations du chapitre Exo7. Pour chacune, écris le domaine, les hypothèses et la conclusion, puis explique le choix de méthode sans reprendre le texte.',
@@ -894,13 +908,13 @@ const mathFoundationGuides = {
   'fondements-6': {
     question: 'Comment prouver une formule pour tous les rangs sans vérifier une infinité de cas ?',
     objectives: ['Rédiger une récurrence complète et annoncer son domaine de validité.', 'Repérer le rôle du premier rang et distinguer des essais d’une preuve.'],
-    exercise: [1, 2, 3],
+    exercise: [2, 3, 5],
     method: ['Choisir la bonne expression au rang suivant', 'Pour une somme, isole son dernier terme. Si Tₙ = 2 + 4 + ⋯ + 2n, alors Tₙ₊₁ = Tₙ + 2(n + 1). Une fois l’hypothèse de récurrence substituée, factorise jusqu’à obtenir la formule attendue au rang n + 1. Pour une inégalité, vérifie aussi le signe des multiplicateurs et les conditions du rang.'],
     table: [['Motif','1, 3, 6','Ces premiers calculs suggèrent une formule.'],['Initialisation','S₁ = 1','Le premier rang est prouvé directement.'],['Hérédité','Sₙ₊₁ = Sₙ + n + 1','On déduit la propriété au rang suivant.']],
     quiz: [
-      [0,2,'Pour prouver une propriété pour tout n ≥ 1, quels contrôles sont nécessaires ?',['P(1) et l’hérédité pour tout n ≥ 1','L’hérédité seule','P(1), P(2) et P(3) seulement'],0,'Le premier rang démarre la chaîne et l’hérédité la prolonge.'],
-      [1,3,'Si P(n) signifie n ≥ 10, que constate-t-on à partir de 1 ?',['P(1) est vraie','L’hérédité est vraie mais P(1) est fausse','L’hérédité échoue pour n = 10'],1,'Dès que la propriété est vraie, elle reste vraie, mais la chaîne ne peut pas démarrer à 1.'],
-      [0,4,'Quel terme ajouter à Tₙ = 2 + 4 + ⋯ + 2n pour obtenir Tₙ₊₁ ?',['2n','n + 1','2(n + 1)'],2,'Le nouveau dernier terme est le double du rang n + 1.']
+      [0,3,'Pour prouver une propriété pour tout n ≥ 1, quels contrôles sont nécessaires ?',['P(1) et l’hérédité pour tout n ≥ 1','L’hérédité seule','P(1), P(2) et P(3) seulement'],0,'Le premier rang démarre la chaîne et l’hérédité la prolonge.'],
+      [1,4,'Si P(n) signifie n ≥ 10, que constate-t-on à partir de 1 ?',['P(1) est vraie','L’hérédité est vraie mais P(1) est fausse','L’hérédité échoue pour n = 10'],1,'Dès que la propriété est vraie, elle reste vraie, mais la chaîne ne peut pas démarrer à 1.'],
+      [0,5,'Quel terme ajouter à Tₙ = 2 + 4 + ⋯ + 2n pour obtenir Tₙ₊₁ ?',['2n','n + 1','2(n + 1)'],2,'Le nouveau dernier terme est le double du rang n + 1.']
     ],
     seminar: ['Les premières sommes 1, 1+3 et 1+3+5 valent 1, 4 et 9. Établis la formule Uₙ = n² pour les n premiers impairs positifs, puis explique pourquoi les trois essais ne suffisent pas.', ['Au premier rang, U₁ = 1 = 1² (section 2).','Si Uₙ = n², alors Uₙ₊₁ = n² + (2n + 1) = (n + 1)², pour un n ≥ 1 arbitraire (sections 2 et 4).','Les essais suggèrent la règle. L’initialisation et l’hérédité la prouvent pour chaque n ≥ 1 (sections 1 à 3).']],
     research: 'Compare la récurrence sur les sommes avec une preuve par récurrence de la lecture du MIT. Repère le rang initial, l’hypothèse utilisée et la transition.',
@@ -920,20 +934,67 @@ function mathExcellenceTable(table,section){
   </div>`;
 }
 
+const mathFoundationQuizContexts = {
+  'fondements-3':{2:'Le départ est {a, b, c}, l’arrivée {1, 2, 3} et les images sont a ↦ 1, b ↦ 1, c ↦ 2.'},
+  'fondements-4':{0:'On cherche à comparer m et n dans l’inégalité m > n, pour des entiers naturels.'}
+};
+
+const mathFoundationQuizComplements = {
+  'fondements-2': [
+    [0,1,'Pour montrer que √2 est irrationnel, on suppose √2 = a/b avec une fraction simplifiée. Quelle conclusion contredit cette hypothèse de simplification ?',
+      ['Le carré de a est pair.','a et b ont tous deux 2 pour diviseur.','b est strictement positif.'],1,'Le facteur 2 commun à a et b permettrait de réduire la fraction. La parité du seul numérateur n’est pas contradictoire.'],
+    [1,3,'On divise deux rationnels a/b et c/d, avec b et d non nuls. Quelle autre condition suffit pour que la division soit définie et donne un rationnel ?',
+      ['c doit être non nul.','a doit être différent de 1.','b et d doivent être égaux.'],0,'Si c ≠ 0, le diviseur c/d est non nul. Le quotient ad/(bc) a un numérateur entier et un dénominateur entier non nul.']
+  ],
+  'fondements-3': [
+    [1,1,'On a f(a) = 2 pour une application des inscrits vers les numéros, et g(2) = « B » pour une application des numéros vers les groupes. Que vaut (g ∘ f)(a) ?',
+      ['a','2','« B »'],2,'f fournit le numéro 2. g prend ce numéro et fournit le groupe « B ». La composition effectue ces deux opérations dans cet ordre.'],
+    [1,4,'Une application de {a,b} vers {1,2,3} est définie par a ↦ 1 et b ↦ 3. Quelles sont ses propriétés ?',
+      ['Injective et non surjective.','Surjective et non injective.','Bijective.'],0,'Les deux images sont distinctes, ce qui donne l’injectivité. La valeur 2 est dans l’arrivée et n’a aucun antécédent, ce qui exclut la surjectivité.']
+  ],
+  'fondements-4': [
+    [1,1,'Pour un entier n, être multiple de 10 entraîne être multiple de 5. Comment qualifier la seconde condition pour la première ?',
+      ['Suffisante, car 15 est un multiple de 5.','Nécessaire, car tout multiple de 10 est multiple de 5.','Équivalente, car 10 est plus grand que 5.'],1,'Pour que n soit multiple de 10, il faut qu’il soit multiple de 5. Le nombre 15 montre que cette condition ne suffit pas.'],
+    [0,3,'On pose A = {1, 3} et B = {2, 3}. Quel a dans A permet de réfuter « pour tout a, il existe b dans B tel que b > a » ?',
+      ['a = 1','a = 2','a = 3'],2,'Pour a = 3, aucun élément de B n’est strictement plus grand. Le nombre 2 ne peut pas être choisi comme témoin puisqu’il n’est pas dans A.']
+  ],
+  'fondements-5': [
+    [0,1,'Pourquoi a² + b² ≥ 2ab pour deux réels a et b, et dans quel cas y a-t-il égalité ?',
+      ['La différence vaut (a − b)², qui est positive ou nulle et s’annule exactement quand a = b.','La somme de a et b vaut toujours zéro.','La différence vaut (a + b)² et s’annule quand a = −b.'],0,'Développer (a − b)² donne a² − 2ab + b². Un carré réel est nul exactement quand sa base vaut zéro.'],
+    [1,4,'On veut réfuter « tout entier positif dont le carré est supérieur à 20 est supérieur à 10 ». Quel entier convient ?',
+      ['3','5','11'],1,'5 est positif et 5² = 25 dépasse 20. Pourtant 5 n’est pas supérieur à 10. Le nombre 3 échoue à l’hypothèse et 11 vérifie la conclusion.']
+  ],
+  'fondements-6': [
+    [0,3,'Dans la récurrence pour Sₙ = 1 + 2 + ⋯ + n, on suppose Sₙ = n(n + 1)/2. Quand on ajoute n + 1, quelle expression factorisée obtient-on ?',
+      ['n(n + 2)/2','(n + 1)²/2','(n + 1)(n + 2)/2'],2,'On écrit n(n + 1)/2 + 2(n + 1)/2. Mettre n + 1 en facteur donne (n + 1)(n + 2)/2.'],
+    [1,4,'Une preuve vérifie P(3) puis P(n) ⇒ P(n + 1) pour tout entier n ≥ 3. Qu’a-t-elle établi ?',
+      ['P(n) pour tout entier n ≥ 3.','P(n) pour tout entier n ≥ 1.','P(3) et P(4) seulement.'],0,'La chaîne démarre au rang 3 et atteint chaque entier suivant. Elle ne contient aucune étape qui remonte aux rangs 1 ou 2.']
+  ]
+};
+
+const mathFoundationSummaries = {
+  'fondements-2':'Simplifie l’écriture avant de classer le nombre. Pour une opération, vérifie le domaine des deux entrées, les cas où elle est définie et l’ensemble auquel appartient le résultat.',
+  'fondements-3':'Lis d’abord les flèches qui partent et vérifie que chaque départ a une image unique. Lis ensuite les flèches qui arrivent pour repérer les collisions et les valeurs manquantes.',
+  'fondements-4':'Fixe les domaines et le moment où chaque témoin est choisi. Pour contester un universel, cherche un témoin qui échoue. Pour une implication, examine le cas où l’hypothèse tient et la conclusion échoue.',
+  'fondements-5':'Une preuve directe développe la prémisse, la contraposée part de la conclusion niée, et l’absurde repère deux conséquences incompatibles. Un contre-exemple garde l’hypothèse et contredit la conclusion.',
+  'fondements-6':'Vérifie le premier rang, puis établis la transition d’un rang arbitraire au suivant. Ensemble, ces deux étapes couvrent tous les rangs du domaine.'
+};
+
 function mathFoundationCourse(lesson,guide) {
-  const synthese = ['Synthèse et glossaire',lesson.objective];
+  const synthese = ['Synthèse et glossaire',mathFoundationSummaries[lesson.id]||lesson.objective];
   const sections = [...lesson.sections,guide.method,synthese];
+  const foundation=/^fondements-/.test(lesson.id);
   const renderSection = ([title,body],index)=>`<section><h3 id="math-section-${index+1}" tabindex="-1">${index+1}. ${title}</h3>
-    <p>${body}</p>${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
+    ${foundation?mathCourseParagraphs(body):`<p>${body}</p>`}${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
       <table><caption>Tableau pédagogique original</caption><thead><tr><th scope="col">Cas</th><th scope="col">Repère</th><th scope="col">Interprétation</th></tr></thead>
       <tbody>${guide.table.map(([label,example,meaning])=>`<tr><th scope="row">${label}</th><td>${example}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`:''}
-    ${index===4?`<dl>${guide.terms.map(([term,definition])=>`<dt>${term}</dt><dd>${definition}</dd>`).join('')}</dl>`:''}</section>`;
+    ${index===sections.length-1?`<dl>${guide.terms.map(([term,definition])=>`<dt>${term}</dt><dd>${definition}</dd>`).join('')}</dl>`:''}</section>`;
   return `<h3>Introduction et problématique</h3><p>${guide.question}</p>
     <h3>Objectifs</h3><ol>${guide.objectives.map(objective=>`<li>${objective}</li>`).join('')}</ol>
     <nav aria-label="Plan de la leçon"><h3>Plan</h3><ol>
-      <li>Notions du socle<ol>${sections.slice(0,3).map(([title],i)=>`<li><a href="#math-section-${i+1}" data-math-jump>1.${i+1} ${title}</a></li>`).join('')}</ol></li>
-      <li><a href="#math-section-4" data-math-jump>${guide.method[0]}</a></li>
-      <li><a href="#math-section-5" data-math-jump>Synthèse et glossaire</a></li>
+      <li>Notions du socle<ol>${lesson.sections.map(([title],i)=>`<li><a href="#math-section-${i+1}" data-math-jump>1.${i+1} ${title}</a></li>`).join('')}</ol></li>
+      <li><a href="#math-section-${lesson.sections.length+1}" data-math-jump>${guide.method[0]}</a></li>
+      <li><a href="#math-section-${sections.length}" data-math-jump>Synthèse et glossaire</a></li>
     </ol></nav>
     <p><strong>Socle essentiel · 30 à 45 min</strong> · Lis le cours, puis fais le quiz et l’exercice rédigé.</p>
     ${sections.map(renderSection).join('')}

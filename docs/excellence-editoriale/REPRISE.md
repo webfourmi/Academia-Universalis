@@ -1,0 +1,26 @@
+# Excellence éditoriale · Reprise
+
+Branche `excellence-editoriale`. Candidate **V0.66.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+
+| Phase | État, preuves et résultat |
+|---|---|
+| 0 | [État des lieux](00-etat-des-lieux.md). Version active et dépôt concordants, trois cours identifiés, 31/31 suites statiques sur la base. |
+| 1 | [Charte, §4 sexies](../CHARTE.md#4-sexies-excellence-éditoriale-des-chapitres). Douze principes, règles impératives et conservation à l’identique des articles précédents contrôlée. |
+| 2 | [Comparatif international](02-comparatif.md), liens et passages contrôlés. Les limites d’accès sont consignées. |
+| 3 | [Guides par matière](03-guides.md). Correspondance vérifiée avec les 43 registres chargés et repérage des modules ingénieur A1–A5. |
+| 4 | [Architecture des chapitres](04-architecture.md). Projection vérifiée dans les lecteurs existants et les générateurs. |
+| 5 | [Comité éditorial virtuel](05-comite.md). Six passes et six preuves attendues, statut des évaluations explicite. |
+| 6 | [Comparaison avant/après](06-avant-apres.md). Trois chapitres intégrés, générateurs vérifiés, 31/31 suites statiques. |
+| 7 | [Réception éditoriale](07-reception-editoriale.md). Six rapports, barèmes recalculés 93, 96 et 95/100. Contrôles techniques à confirmer en phase 8. |
+| 8 | [Recette technique](08-tests.md). 31/31 suites statiques, 49/49 suites navigateur après reprises, 43 scénarios de migration, scénario V0.64.11 rejoué sur le code final. |
+| 9 | [Validation](09-validation.md). Style des trois pilotes accepté. Règle des cinq questions de quiz inscrite dans la charte. |
+| 10 · quiz | [Audit](10-audit-quiz.md) et [relevé](10-inventaire-quiz.tsv). 379 clés contrôlées, quatre cours au seuil, 1 422 questions à compléter. |
+| 11 | [Priorités](11-priorites-quiz.md). Réécrire chaque chapitre sur le modèle des pilotes et reprendre son quiz dans le même lot. |
+| 12 · lot 1 | [Quiz des pilotes et du cycle I de logique](12-lot1-quiz.md). Trois cours complétés, sept cours au seuil. 31 suites statiques et test ciblé Chromium mobile réussis. |
+| 12 · lot 2 | [Réécriture de la fin du cycle I de logique](12-lot2-chapitres-logique.md). Deux chapitres réécrits et cinq questions par cours. 31 suites statiques, deux tests ciblés de logique et mise à jour PWA réussis. |
+
+| 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. 31 suites statiques et 49 suites navigateur réussies après reprise. Mise à jour PWA depuis V0.64.11 contrôlée. |
+
+## Prochain point de reprise
+
+Vérifier le déploiement de la V0.66.0 et le cache servi par GitHub Pages. La réécriture de cette livraison porte sur les deux cycles I demandés. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.

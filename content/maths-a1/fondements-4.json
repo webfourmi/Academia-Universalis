@@ -2,6 +2,7 @@
   "id": "fondements-4",
   "title": "Logique et quantificateurs",
   "year": 1,
+  "revision": 2,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -16,19 +17,19 @@
   "sections": [
     {
       "title": "Conditions nécessaires et suffisantes",
-      "text": "Dans P⇒Q, P est suffisante pour Q et Q nécessaire pour P. Par exemple, être divisible par 6 suffit pour être divisible par 3, mais ne lui est pas nécessaire. Une équivalence exige les deux implications."
+      "text": "Un étudiant soutient que « si un entier est multiple de 10, il est multiple de 5 ». Il connaît ensuite un multiple de 5. Peut-il remonter à la première propriété ? Prenons 15 : 15 = 5 × 3, mais 15 n’est pas un multiple de 10. Un seul exemple suffit ici parce que le raisonnement proposé promettait de fonctionner pour tous les entiers.\n\nÉcrire P ⇒ Q signifie que dans les cas où P est vraie, Q doit être vraie. On dit que P est suffisante pour Q et Q nécessaire pour P. Ainsi être multiple de 10 suffit pour être multiple de 5, puisque 10k = 5(2k). Être multiple de 5 reste nécessaire pour être multiple de 10. Le nombre 15 montre pourquoi permuter P et Q change l’affirmation."
     },
     {
       "title": "Quantifier",
-      "text": "∀ signifie « pour tout » et ∃ signifie « il existe au moins un ». Il faut indiquer le domaine. « Pour tout entier n, il existe un entier m tel que m > n » est vrai avec m = n + 1. « Il existe un entier m plus grand que tous les entiers n » est faux, en prenant n = m. L’ordre des quantificateurs compte. Si A a seulement accès à α et B seulement à β, chacun peut nommer son mentor, mais le nom donné par A ne convient pas à B. Pour nier « chacun a un mentor », il faudrait trouver un élève sans aucun mentor. Dans notre exemple, personne n’est dans ce cas : seule l’idée du mentor commun est réfutée."
+      "text": "Le symbole ∀ se lit « pour tout ». Il exige qu’une propriété vaille pour chaque élément du domaine indiqué. Le symbole ∃ se lit « il existe ». Il demande au moins un témoin. Sur les entiers naturels, « pour tout n, il existe un m tel que m > n » est vrai : après avoir reçu n, prends m = n + 1.\n\nChange l’ordre et demande « il existe un m tel que, pour tout n, m > n ». Il faudrait choisir m avant d’examiner n. On peut alors prendre n = m et constater l’échec. La même inégalité donne deux propositions différentes parce que l’ordre détermine le moment où le témoin est choisi."
     },
     {
       "title": "Nier sans changer le domaine",
-      "text": "La négation de ∀x P(x) est ∃x ¬P(x), et celle de ∃x P(x) est ∀x ¬P(x). On inverse chaque quantificateur dans le même ordre et on nie le prédicat final. Par exemple, la négation de « tous les x de A sont positifs ou nuls » est « au moins un x de A est strictement négatif »."
+      "text": "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés."
     },
     {
       "title": "Relier deux propositions",
-      "text": "P ⇒ Q est fausse exactement lorsque P est vraie et Q fausse. Sa réciproque est Q ⇒ P. Sa contraposée est ¬Q ⇒ ¬P et elle a toujours la même valeur de vérité que l’implication. Relis dans Exo7 la table de vérité et explique pourquoi un cas où P est fausse ne réfute pas l’implication."
+      "text": "En logique classique, une implication P ⇒ Q n’échoue que si P est vraie et Q fausse. Sa réciproque Q ⇒ P peut échouer dans un autre cas. Sa contraposée ¬Q ⇒ ¬P échoue exactement quand Q est fausse et P vraie, c’est-à-dire sur la même ligne que l’implication. Le symbole ¬ indique la négation.\n\nOn retrouve ainsi que, si un entier n’est pas multiple de 5, il ne peut pas être multiple de 10. Cette conclusion est la contraposée de la règle de départ. Le tableau du chapitre explique leur équivalence par les valeurs de vérité. La démarche suivante consiste à utiliser cette équivalence pour choisir le point de départ d’une preuve."
     }
   ],
   "exercise": {

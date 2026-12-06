@@ -92,7 +92,9 @@ for(const [fg,bg] of [['f0f3ed','293936'],['a7e4d4','293936'],['233b36','f2f7f5'
 
 vm.runInContext(fs.readFileSync('civilisations-data.js','utf8'),sandbox);
 assert.equal(vm.runInContext('civilisations.filter(l=>l.id==="evolution-humaine").length',sandbox),1);
-assert.equal(vm.runInContext('civilisations.find(l=>l.id==="evolution-humaine").sources.length',sandbox),8);
+const evolutionSources=vm.runInContext('civilisations.find(l=>l.id==="evolution-humaine").sources.map(s=>s[3])',sandbox);
+assert.equal(evolutionSources.length,9);
+assert.ok(evolutionSources.includes('https://doi.org/10.1038/nature11128'));
 assert.match(readingSource,/function evolutionQuiz\(/);
 assert.ok(readingSource.includes("function evolutionAnatomy()"));
 

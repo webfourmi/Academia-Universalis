@@ -2,7 +2,7 @@
   "$schema": "../../schema/lesson.schema.json",
   "schemaVersion": 1,
   "id": "math:vecteurs-trigonometrie-vitesse",
-  "revision": 2,
+  "revision": 3,
   "status": "redigee",
   "title": "Vecteurs, trigonométrie et vitesse instantanée : décrire un mouvement",
   "year": 1,
@@ -14,51 +14,51 @@
     "Calculer une vitesse instantanée comme limite de vitesses moyennes, en dimension 1 puis dans le plan."
   ],
   "prerequisites": {
-    "notes": "Triangle rectangle et théorème de Pythagore, repère cartésien, calcul algébrique sur des polynômes du second degré. Aucune notion de dérivée n’est supposée : elle est construite dans la leçon."
+    "notes": "Savoir lire des coordonnées cartésiennes, utiliser le théorème de Pythagore et développer le carré d’une somme. Les angles des exemples sont en degrés. Le sinus, le cosinus et la dérivée sont construits dans le chapitre."
   },
-  "overview": "Un drone suit un segment de 120 m incliné de 30° au-dessus de l’horizontale vers la droite. Il le parcourt en 8 s. Avant de calculer : a-t-il gagné moins, autant ou plus de 60 m d’altitude ? Les mêmes 8 s permettent-elles de connaître sa vitesse exactement au départ ? On va relier un dessin, des coordonnées et une mesure qui dépend du temps.",
+  "overview": "Un drone suit un segment de 120 m incliné de 30° au-dessus de l’horizontale vers la droite. Il le parcourt en 8 s. Si tu devais indiquer sa hauteur à l’arrivée sur un plan, que ferais-tu des 120 m ? Si l’on te demandait ensuite la vitesse au départ, voudrais-tu des indications supplémentaires ? Ces deux questions conduisent du dessin aux coordonnées, puis du déplacement global au mouvement instantané.",
   "sections": [
     {
       "id": "vecteur-longueur-direction",
       "title": "Un vecteur : une longueur et une direction",
-      "body": "Un déplacement de 5 m ne dit pas où l’on va. On le décrit par un vecteur, qui, s’il est non nul, indique une longueur, une direction et un sens. Dans un repère orthonormé (axes perpendiculaires et même unité sur les deux axes), le vecteur qui mène du point A(xA ; yA) au point B(xB ; yB) a pour composantes (xB − xA ; yB − yA). Sa norme est ‖AB‖ = √(Δx² + Δy²), d’après le théorème de Pythagore.\n\nPour additionner deux vecteurs, on additionne leurs composantes : (a ; b) + (c ; d) = (a + c ; b + d). Exemple : 3 m vers l’est puis 4 m vers le nord donnent le déplacement (3 ; 4), de norme √(9 + 16) = 5 m. Les normes ne s’additionnent pas : 3 + 4 = 7 mesure le chemin parcouru, pas la distance entre le départ et l’arrivée. [@s1]"
+      "body": "Un compte rendu dit que le drone s’est déplacé de 120 m. Un autre précise que son altitude a augmenté. Ces renseignements ne répondent pas à la même question. Pour décrire le changement de position, on dessine une flèche du point de départ A au point d’arrivée B. Le vecteur déplacement associé permet de décrire cette translation. Une autre flèche, posée plus loin sur le dessin, peut représenter le même vecteur si elle donne le même déplacement.\n\nPrenons un repère orthonormé. Les axes y sont perpendiculaires et une même longueur représente un mètre sur les deux axes. À chaque point correspondent deux coordonnées. Pour isoler le déplacement horizontal, on retranche l’abscisse de départ xA à l’abscisse d’arrivée xB. On fait de même avec les ordonnées. Les différences Δx = xB − xA et Δy = yB − yA sont les composantes du vecteur. Un signe moins indique un déplacement contraire au sens positif de l’axe.\n\nEssaie avec A(2 ; 1) et B(5 ; 5), en mètres. De 2 à 5, on avance de 3 m horizontalement. De 1 à 5, on monte de 4 m. Le déplacement vaut (3 ; 4) m. Les côtés de 3 m et 4 m sont perpendiculaires, et le segment AB est leur hypoténuse. Sa longueur, appelée norme du vecteur, est √(3² + 4²) = 5 m. Si le mobile a d’abord avancé de 3 m puis monté de 4 m, les deux déplacements (3 ; 0) et (0 ; 4) s’additionnent composante par composante. La route fait alors 7 m pour le même déplacement total de norme 5 m. Le dessin du triangle explique pourquoi ces nombres diffèrent. [@s1]"
     },
     {
       "id": "trigonometrie-composantes",
       "title": "Trigonométrie : de la norme et de l’angle aux composantes",
-      "body": "On mesure θ depuis l’axe x positif, dans le sens inverse des aiguilles d’une montre. Pour voir pourquoi vₓ = r cos θ et vᵧ = r sin θ, dessine le triangle de projection : la longueur r est l’hypoténuse, la projection horizontale est le côté adjacent et la verticale est le côté opposé. Sur tout le cercle, les signes des composantes suivent ceux de cos θ et sin θ.\n\nPour retrouver l’angle, calcule d’abord r = √(vₓ² + vᵧ²). Si vₓ ≠ 0, tan θ = vᵧ/vₓ ; vérifie les signes pour retrouver le bon quadrant. Exemple : (−3 ; 4) pointe vers le haut et la gauche. Sa norme vaut 5, et l’angle depuis x positif vaut environ 126,9°, pas −53,1°. Si vₓ = 0, le vecteur pointe à 90° quand vᵧ > 0 et à 270° quand vᵧ < 0 ; le vecteur nul n’a pas d’angle.\n\nExemple : Δx = 120 cos 30° = 60√3 ≈ 103,9 m ; Δy = 120 sin 30° = 60 m. La norme retrouvée vaut √(10 800 + 3 600) = 120 m. Attention : une erreur degrés/radians peut changer l’angle sans changer la norme. Vérifie le mode « degrés » et retrouve une montée de 60 m, la moitié de 120 m. [@s1]"
+      "body": "Comment retrouver les composantes si l’on connaît seulement la norme et la direction ? Reprenons la montée du drone. Dans la figure, le pied de la verticale qui passe par l’arrivée donne le point C sur l’axe horizontal. Le triangle ACB est rectangle en C. L’angle θ au départ est l’angle de la flèche avec l’axe horizontal positif. Dans un triangle rectangle, le cosinus d’un angle aigu est le rapport du côté adjacent à l’hypoténuse, et le sinus le rapport du côté opposé à l’hypoténuse. Les rapports restent les mêmes dans les triangles de même forme. Multiplier chaque rapport par la longueur de l’hypoténuse r redonne les longueurs des deux côtés.\n\nPour un angle quelconque, imagine maintenant la flèche sur un cercle centré au départ. Sur le cercle de rayon 1, l’abscisse et l’ordonnée de la pointe définissent cos θ et sin θ. Changer le rayon multiplie les deux coordonnées par r. On retrouve les mêmes formules et, cette fois, les composantes portent le signe du côté où tombe la projection. On compte les angles positifs dans le sens inverse des aiguilles d’une montre. [@s1]\n\nDans notre triangle, r = 120 m et θ = 30°. Pour l’horizontale, 120 cos 30° = 60√3 m, soit environ 103,9 m. Pour la verticale, 120 sin 30° = 60 m. Pour vérifier le calcul, élevons les deux valeurs exactes au carré. On obtient 10 800 + 3 600 = 14 400 m², d’où une norme de 120 m. Ce contrôle vérifie la longueur. La direction et le sens exigent de regarder aussi les signes et le mode de la calculatrice.\n\nInversement, pour le vecteur (−3 ; 4), la norme vaut 5. Le rapport 4/3 des longueurs du petit triangle donne un angle aigu de 53,1° depuis l’horizontale dirigée vers la gauche. Depuis l’axe x positif, l’angle est donc 180° − 53,1° = 126,9°. Une calculatrice à laquelle on donne seulement la tangente −4/3 renvoie couramment −53,1°, qui pointe dans le quadrant opposé. Sur l’axe vertical, la direction vaut 90° vers le haut et 270° vers le bas. Le vecteur nul a une norme nulle et ne fournit aucun sens."
     },
     {
       "id": "vitesse-moyenne",
       "title": "Vitesse moyenne : un déplacement divisé par une durée",
-      "body": "Entre deux instants t₁ et t₂, la vitesse moyenne est le vecteur v̄ = Δr / Δt : le déplacement divisé par la durée. Le drone passe de (0 ; 0) à (103,9 ; 60) en 8 s. Sa vitesse moyenne est (13,0 ; 7,5) m/s, de norme 15 m/s et de direction 30°.\n\nIl ne faut pas la confondre avec la vitesse scalaire moyenne, égale à la distance parcourue divisée par la durée. Un coureur qui fait un tour complet de piste (400 m en 80 s) a une vitesse scalaire moyenne de 5 m/s, mais une vitesse moyenne vectorielle nulle : son déplacement entre le départ et l’arrivée est nul. [@s2]"
+      "body": "Le drone a parcouru son segment dans un intervalle de 8 s. Divise chacune des composantes du déplacement par cette durée : 60√3/8 ≈ 13,0 m/s horizontalement et 60/8 = 7,5 m/s verticalement. Le quotient donne la vitesse moyenne vectorielle. Il résume le déplacement par seconde qu’aurait produit un mouvement uniforme dans la même direction. Sa norme vaut ici 120/8 = 15 m/s, car les deux composantes ont été divisées par le même nombre positif. Son angle reste 30°. [@s2]\n\nFais un détour par une piste d’athlétisme. Une personne parcourt 400 m en 80 s et revient au départ. Si l’on inscrit au tableau les deux positions, elles sont égales. Les deux composantes du déplacement valent donc zéro, et la vitesse moyenne vectorielle aussi. Si l’on tient compte des pas parcourus sur la piste, la distance est de 400 m et la vitesse scalaire moyenne vaut 400/80 = 5 m/s. Le mot scalaire signifie ici qu’on exprime une grandeur par un nombre et une unité. Le calcul à faire dépend de la question : comment l’arrivée se situe-t-elle par rapport au départ, ou quelle longueur le mobile a-t-il parcourue ?\n\nRevenons au drone. On connaît son trajet et son temps total, et donc sa vitesse moyenne. Une série de positions relevées au cours des 8 s permettrait de distinguer deux vols ayant la même moyenne : un vol uniforme et un vol qui commence lentement avant d’accélérer. Pour parler de la vitesse au départ, il faut préciser comment on exploite une position proche de cet instant."
     },
     {
       "id": "vitesse-instantanee",
       "title": "Vitesse instantanée : la limite des vitesses moyennes",
-      "body": "Une vitesse se calcule sur une durée. Comment parler de la vitesse « à l’instant t » ? On calcule des vitesses moyennes sur des intervalles de plus en plus courts et on observe leur comportement.\n\nPrenons x(t) = 2t² (x en mètres, t en secondes) et l’instant t = 3 s. Entre 3 s et 3 + h s, la vitesse moyenne vaut [2(3 + h)² − 2 × 3²] / h = (12h + 2h²) / h = 12 + 2h. Le tableau compare deux côtés du même instant : à h = −0,1 s (de 2,9 s à 3 s), on trouve 11,8 m/s ; à h = +0,1 s (de 3 s à 3,1 s), 12,2 m/s. C’est |h| qui diminue. Le tableau suggère 12 m/s ; l’expression 12 + 2h le démontre.\n\nOn définit donc la vitesse instantanée comme la limite, si elle existe, quand h tend vers 0 sans être nul, de [x(t₀ + h) − x(t₀)] / h. Graphiquement, c’est la pente de la tangente à la courbe de x(t) en t₀.\n\nRemarquez l’ordre des opérations : on simplifie pour h ≠ 0, puis on calcule la limite ; on ne substitue pas 0 dans le quotient initial, car pour h = 0 le quotient s’écrirait 0 / 0, ce qui n’a pas de sens. Le même calcul en un instant t quelconque donne [2(t + h)² − 2t²] / h = 4t + 2h, donc v(t) = 4t, et l’on retrouve v(3) = 12 m/s. La vitesse instantanée est la dérivée de la position. [@s3]"
+      "body": "Sur un rail, un chariot a pour position x(t) = 2t², avec t en secondes et x en mètres. Nous cherchons sa vitesse à l’instant 3 s. Entre 3 et 4 s, sa position passe de 18 à 32 m. La vitesse moyenne est 14 m/s. Entre 3 et 3,1 s, il ne gagne que 1,22 m, mais la durée est 0,1 s. La vitesse moyenne vaut alors 12,2 m/s. Une mesure rapprochée donne une autre valeur parce qu’elle décrit une portion différente du trajet.\n\nAppelons h l’écart à 3 s. Pour h négatif, le deuxième point de mesure se trouve dans le passé. En écrivant l’écart de position et celui de temps dans le même ordre, on obtient encore une vitesse moyenne signée. À h = −0,1 s, le numérateur vaut −1,18 m et le dénominateur −0,1 s, d’où 11,8 m/s. Il s’agit du même résultat que si on avait ordonné les deux relevés de 2,9 à 3 s. On compare donc les deux côtés de 3 s en réduisant la valeur absolue de h.\n\nPour comprendre ce que le tableau suggère, développons le carré. Puisque (3 + h)² = 9 + 6h + h², le numérateur 2(3 + h)² − 18 devient 12h + 2h². Pour h différent de zéro, le quotient est 12 + 2h. Lorsque h s’approche de zéro, le terme 2h s’approche de zéro. Les vitesses moyennes se rapprochent donc de 12 m/s. Ce nombre est la limite. Le quotient initial, lui, reste indéfini à h = 0. Simplifier pour h non nul puis calculer la limite sont deux étapes distinctes. [@s3]\n\nOn appelle dérivée de x en t₀ la limite, si elle existe, de ce quotient quand h tend vers zéro. Elle est la vitesse instantanée sur le rail. Dans le graphique de position en fonction du temps, le quotient est la pente de la droite qui joint deux points de la courbe, appelée sécante. La pente limite est celle de la tangente. Il s’agit ici du graphique temps-position : la tangente n’est pas le dessin du rail. En généralisant l’égalité à un t quelconque, on trouve [2(t + h)² − 2t²]/h = 4t + 2h, puis v(t) = 4t à l’intérieur de l’intervalle de mouvement. À une borne comme le départ, les mesures peuvent n’exister que d’un seul côté."
     },
     {
       "id": "mouvement-plan",
       "title": "Assembler : un mouvement dans le plan",
-      "body": "Dans un plan, la position est un vecteur r(t) = (x(t) ; y(t)). La vitesse instantanée est le vecteur v(t) = (x′(t) ; y′(t)), obtenu en appliquant la définition à chaque composante. Quand la vitesse est non nulle, elle indique la direction tangente à la trajectoire ; sa norme est la vitesse scalaire instantanée.\n\n**Exemple.** r(t) = (3t ; 4t − t²). Pour y : [4(t + h) − (t + h)² − 4t + t²] / h = 4 − 2t − h, donc y′(t) = 4 − 2t et v(t) = (3 ; 4 − 2t). À t = 1 s, v = (3 ; 2) : norme √13 ≈ 3,6 m/s, angle d’environ 33,7° au-dessus de l’axe x. À t = 2 s, v = (3 ; 0) m/s : la composante verticale s’annule, la vitesse est horizontale, et c’est le sommet de la trajectoire, où y atteint 4 m. [@s2, @s3]"
+      "body": "Quand un mobile se déplace dans le plan, son vecteur position r(t) contient deux coordonnées x(t) et y(t). Pour passer à la vitesse instantanée on soustrait d’abord les deux positions, puis on divise chaque différence par h. Si les deux quotients ont une limite, leur couple donne la vitesse v(t) = (x′(t) ; y′(t)). Les primes signalent les dérivées. Quand ce vecteur est non nul, il donne la direction tangente et le sens du mouvement. Sa norme est la vitesse scalaire instantanée. [@s2, @s3]\n\nPrenons le modèle r(t) = (3t ; 4t − t²), avec t en secondes et des positions en mètres. Pour x, la variation est 3(t + h) − 3t = 3h : pour tout h non nul, le quotient vaut 3. Pour y, la variation vaut 4h − 2th − h² après développement de (t + h)². La division par h donne 4 − 2t − h. Quand h se rapproche de zéro, il reste 4 − 2t. Les deux calculs donnent donc v(t) = (3 ; 4 − 2t) m/s.\n\nÀ t = 1 s, v(1) = (3 ; 2) m/s. Par Pythagore, la norme vaut √13 m/s, soit environ 3,6 m/s. Le petit triangle des composantes donne tan θ = 2/3, soit un angle de 33,7° au-dessus de l’horizontale. Une seconde plus tard la composante y est nulle alors que la composante x reste égale à 3 m/s. Le point continue vers la droite. Comme la composante verticale passe de positive à négative, le point atteint un maximum d’altitude. On peut le vérifier avec y(t) = 4 − (t − 2)² : le carré est toujours positif ou nul, donc y atteint bien son maximum de 4 m à t = 2 s.\n\nLes deux tangentes rencontrées dans ce cours correspondent à des dessins différents. Dans le graphique temps-position, la pente indique la vitesse signée sur un axe. Sur le dessin de la trajectoire dans le plan, la tangente indique une direction géométrique et le vecteur vitesse ajoute le sens et la norme. Confondre les axes de ces deux figures revient à confondre une seconde écoulée avec une distance horizontale."
     },
     {
       "id": "erreurs-frequentes",
-      "title": "Cinq erreurs fréquentes",
-      "body": "- **Additionner des normes** au lieu des composantes : 3 m + 4 m ne font 7 m que pour des déplacements alignés et de même sens.\n- **Permuter cos et sin** : avec un angle mesuré depuis l’axe x, la composante horizontale utilise le cosinus et la verticale le sinus.\n- **Laisser la calculatrice dans le mauvais mode** : 60 degrés et 60 radians ne donnent pas le même résultat.\n- **Annuler h trop tôt** : remplacer h par 0 dans le quotient donne 0 / 0. Il faut d’abord simplifier.\n- **Confondre vitesse moyenne vectorielle et vitesse scalaire moyenne** : la première dépend seulement du départ et de l’arrivée, la seconde de tout le chemin."
+      "title": "Quand le modèle ou les mesures imposent une limite",
+      "body": "Un niveau plus approfondi consiste à se demander si une vitesse existe à chaque instant. Supposons que x(t) = |t − 2| pour t ≥ 0, les valeurs de x étant en mètres et les temps en secondes. Les barres indiquent une valeur absolue : avant t = 2 s, x vaut 2 − t ; après, x vaut t − 2. À t = 2 s justement, x vaut zéro. Dans le quotient autour de cet instant, on divise donc |h| par h. Pour h < 0, le résultat est −1 m/s. Pour h > 0, il est +1 m/s. Les valeurs venant des deux côtés ne se rejoignent pas : ce modèle continu a un changement brutal de sens et aucune vitesse instantanée bilatérale à cet instant. Arriver à la même position depuis deux côtés ne suffit pas à obtenir la même pente.\n\nLe laboratoire de ce chapitre utilise une loi exacte, x(t) = 2t². Des positions relevées sur un appareil ont une précision limitée. Supposons que chacune de deux mesures ait une erreur d’au plus 0,01 m. Leur différence peut alors comporter une erreur de 0,02 m. Diviser cette erreur maximale par un pas de 0,1 s donne 0,2 m/s ; avec un pas de 0,01 s, la borne monte à 2 m/s. Un pas plus petit réduit la portion de trajet utilisée mais peut amplifier l’erreur des relevés. C’est une raison de distinguer le calcul d’une limite sur un modèle et l’estimation d’une vitesse à partir de mesures. [@s4]"
     },
     {
       "id": "synthese",
       "title": "Synthèse",
-      "body": "Un vecteur se décrit par ses composantes ; la trigonométrie relie composantes, norme et angle (vx = r cos θ, vy = r sin θ). La vitesse moyenne est un déplacement divisé par une durée. La vitesse instantanée est la limite de ces vitesses moyennes quand l’intervalle tend vers 0 : une dérivée, qui donne dans le plan un vecteur qui, s’il n’est pas nul, donne la direction tangente à la trajectoire. La compétence centrale est de passer d’une représentation à l’autre et de vérifier un résultat en contrôlant la norme, mais aussi le sens et l’angle."
+      "body": "Le problème du drone posait deux questions. Pour la hauteur gagnée, il suffisait de projeter un déplacement connu sur l’axe vertical. Pour la vitesse au départ, le temps total et le segment ne suffisaient pas. Une loi de position ou des relevés rapprochés sont nécessaires pour estimer le changement local. Le premier calcul relève de la géométrie des vecteurs, le second mobilise la variation dans le temps.\n\nPour choisir une méthode, commence par nommer l’information demandée. Deux positions donnent un déplacement. Si elles sont datées, leur différence divisée par la durée donne une vitesse moyenne vectorielle. La longueur du chemin détermine plutôt une vitesse scalaire moyenne. Avec la loi de position, le quotient sur un intervalle de durée variable mène à la vitesse instantanée si sa limite existe. Dans le plan, la norme et le sens du vecteur final permettent de contrôler le retour à la situation initiale."
     }
   ],
   "visuals": [
     {
       "id": "v01",
       "type": "table",
-      "title": "Valeurs remarquables du cosinus et du sinus",
+      "title": "Projection d’un vecteur unitaire · valeurs calculées à partir de la définition (§2, source [1])",
       "columns": [
         "Angle",
         "cos",
@@ -95,13 +95,18 @@
     {
       "id": "v02",
       "type": "table",
-      "title": "Vitesses moyennes de x(t) = 2t² entre t = 3 s et t = 3 s + h",
+      "title": "À gauche et à droite de 3 s · valeurs du modèle x(t) = 2t² calculées dans ce chapitre",
       "columns": [
         "h (s)",
         "x(3 + h) − x(3) (m)",
         "Vitesse moyenne (m/s)"
       ],
       "rows": [
+        [
+          "−0,01",
+          "−0,1198",
+          "11,98"
+        ],
         [
           "−0,1",
           "−1,18",
@@ -143,7 +148,7 @@
       "kind": "exercice",
       "estimatedMinutes": 25,
       "prompt": "La position d’un chariot sur un rail est x(t) = t² − 4t (en mètres, t en secondes, pour t ≥ 0).\n1. Calculez la vitesse moyenne entre t = 1 s et t = 1 s + h pour h = 1, 0,1 puis 0,01.\n2. Donnez l’expression de cette vitesse moyenne en fonction de h, puis la vitesse instantanée à t = 1 s.\n3. Déterminez v(t) pour t > 0.\n4. À quel instant la vitesse instantanée est-elle nulle ? Décrivez le mouvement avant et après cet instant.",
-      "correction": "1. x(1) = −3 m. Pour h = 1 : x(2) = −4, donc v̄ = (−4 + 3) / 1 = −1 m/s. Pour h = 0,1 : x(1,1) = 1,21 − 4,4 = −3,19, donc v̄ = −0,19 / 0,1 = −1,9 m/s. Pour h = 0,01 : v̄ = −1,99 m/s.\n2. [(1 + h)² − 4(1 + h) − (1 − 4)] / h = (2h + h² − 4h) / h = −2 + h. Quand h tend vers 0, on obtient v(1) = −2 m/s.\n3. Pour un t quelconque : [(t + h)² − 4(t + h) − t² + 4t] / h = 2t − 4 + h, donc v(t) = 2t − 4.\n4. v(t) = 0 pour t = 2 s, avec x(2) = −4 m. Avant 2 s, v < 0 : le chariot recule vers les x négatifs. À 2 s, il s’arrête un instant à sa position minimale sur l’axe x, puis v > 0 : il repart vers les x positifs."
+      "correction": "1. x(1) = −3 m. Pour h = 1 : x(2) = −4, donc v̄ = (−4 + 3) / 1 = −1 m/s. Pour h = 0,1 : x(1,1) = 1,21 − 4,4 = −3,19, donc v̄ = −0,19 / 0,1 = −1,9 m/s. Pour h = 0,01 : x(1,01) = 1,0201 − 4,04 = −3,0199 m. L’écart −0,0199 m, divisé par 0,01 s, donne −1,99 m/s.\n2. [(1 + h)² − 4(1 + h) − (1 − 4)] / h = (2h + h² − 4h) / h = −2 + h. Quand h tend vers 0, on obtient v(1) = −2 m/s.\n3. Pour un t quelconque : [(t + h)² − 4(t + h) − t² + 4t] / h = 2t − 4 + h, donc v(t) = 2t − 4.\n4. v(t) = 0 pour t = 2 s, avec x(2) = −4 m. Avant 2 s, v < 0 : le chariot recule vers les x négatifs. À 2 s, il s’arrête un instant à sa position minimale sur l’axe x, puis v > 0 : il repart vers les x positifs."
     },
     {
       "id": "a03",
@@ -176,12 +181,12 @@
         "points": 5
       }
     ],
-    "correction": "Attendus. Définitions : la vitesse moyenne est un déplacement divisé par une durée ; pour une durée nulle, le quotient devient 0 / 0, sans valeur. Limite : on étudie [x(t₀ + h) − x(t₀)] / h pour h non nul de plus en plus petit. Exemple : pour x(t) = 2t² en t₀ = 3, le quotient vaut 12 + 2h, valeurs 14 ; 12,2 ; 12,02…, qui tendent vers 12 m/s ; la simplification par h précède le passage à h = 0. Interprétation : pente de la tangente à x(t). Plan : on applique la définition à chaque composante, v(t) = (x′(t) ; y′(t)), et, si le vecteur obtenu est non nul, les directions des cordes s’approchent de sa direction, celle de la tangente. Distinction : la norme de v(t) est la vitesse scalaire instantanée ; la vitesse moyenne vectorielle sur un aller-retour est nulle alors que la vitesse scalaire moyenne ne l’est pas. Pour le cas plan, v(2) = (3 ; 0) m/s : mouvement horizontal vers x positif, vitesse scalaire 3 m/s. Sur la boucle, le déplacement est nul mais la distance vaut 400 m : vitesse moyenne vectorielle nulle et vitesse scalaire moyenne 5 m/s."
+    "correction": "Pour l’exemple sur le rail, le déplacement de 3 s à 3,1 s est 2 × 3,1² − 18 = 1,22 m. Diviser par 0,1 s donne 12,2 m/s. Entre 3 s et 2,9 s, l’écart de position vaut −1,18 m. On le divise par −0,1 s, ce qui donne 11,8 m/s. Les durées et les écarts doivent être écrits dans le même ordre. En développant le quotient pour h ≠ 0 on obtient 12 + 2h, dont la limite est 12 m/s. Le quotient de départ n’a aucune valeur à h = 0.\n\nDans le plan, le quotient horizontal vaut 3. Le quotient vertical vaut 4 − 2t − h, donc sa limite à t = 2 s vaut zéro. Le vecteur (3 ; 0) m/s pointe vers les x positifs et a une norme de 3 m/s. Sur la boucle du cycliste, le départ et l’arrivée coïncident et le déplacement vaut zéro. Les 400 m parcourus en 80 s donnent une vitesse scalaire moyenne de 5 m/s. Une bonne rédaction associe chaque valeur à la quantité étudiée, montre au moins une étape intermédiaire pour chaque méthode et précise l’unité. Reprends les parties 3 à 5 si tu as utilisé la position à la place du déplacement ou la norme d’une moyenne à la place de la distance parcourue divisée par la durée."
   },
   "quiz": [
     {
       "id": "q01",
-      "prompt": "Un vecteur de norme 10 fait un angle de 60° avec l’axe x. Quelle est sa composante verticale ?",
+      "prompt": "Dans un repère orthonormé, un vecteur de norme 10 forme un angle de +60° mesuré de l’axe x positif dans le sens inverse des aiguilles d’une montre. Quelle est sa composante verticale ?",
       "options": [
         "5, car 10 × cos 60° = 5",
         "5√3 ≈ 8,7, car 10 × sin 60° = 5√3",
@@ -217,7 +222,7 @@
     },
     {
       "id": "q03",
-      "prompt": "Pour x(t) = 2t², la vitesse moyenne entre 3 s et 3 + h s vaut 12 + 2h (m/s). Que vaut la vitesse instantanée à t = 3 s ?",
+      "prompt": "Pour un mobile sur un axe, la vitesse moyenne entre 3 s et 3 + h s vaut 12 + 2h (en m/s, avec h en s et h ≠ 0). Que vaut la vitesse instantanée à t = 3 s ?",
       "options": [
         "12 m/s, valeur dont 12 + 2h se rapproche quand h → 0",
         "14 m/s, valeur obtenue avec l’intervalle h = 1 seconde",
@@ -225,7 +230,7 @@
         "Elle n’existe pas, car on ne peut pas diviser par zéro"
       ],
       "answer": 0,
-      "explanation": "La vitesse instantanée est la limite des vitesses moyennes quand h tend vers 0 : 12 + 2h tend vers 12. Les 14 m/s ne sont que la vitesse moyenne pour h = 1. Annuler h trop tôt ne donne pas 0 m/s : après simplification par h, l’expression est bien définie et vaut 12 pour h = 0.",
+      "explanation": "Quand h se rapproche de 0, 2h se rapproche de 0 aussi. La limite de la vitesse moyenne est donc 12 m/s. Les 14 m/s décrivent l’intervalle h = 1 s. Le quotient d’origine est indéfini à h = 0, mais cela n’empêche pas les vitesses de se rapprocher de la même valeur de part et d’autre.",
       "notions": [
         "Vitesse instantanée",
         "Limite"
@@ -395,7 +400,7 @@
       "language": "anglais",
       "access": "ouvert",
       "license": "CC BY (mention affichée sur le chapitre 2)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-06"
     },
     {
       "id": "s2",
@@ -407,7 +412,7 @@
       "language": "anglais",
       "access": "ouvert",
       "license": "CC BY (mention affichée sur le chapitre 4)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-06"
     },
     {
       "id": "s3",
@@ -419,7 +424,19 @@
       "language": "anglais",
       "access": "ouvert",
       "license": "CC BY-NC-SA (mention affichée sur le chapitre 3)",
-      "accessed": "2026-12-05"
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "author": "Cours MATH-251(b), EPFL",
+      "title": "Numerical Differentiation · Numerical stability",
+      "year": "s. d.",
+      "url": "https://teaching.matmat.org/numerical-analysis/09_Numerical_differentiation.pdf",
+      "role": "Étudier la sensibilité d’une différence divisée au pas et aux erreurs de calcul.",
+      "language": "anglais",
+      "access": "ouvert",
+      "license": "Lien de consultation du cours, aucun visuel reproduit",
+      "accessed": "2026-12-06"
     }
   ],
   "history": [
@@ -434,6 +451,12 @@
       "date": "2026-12-05",
       "summary": "Précisions sur le contrôle des angles, la limite bilatérale, le vecteur nul et transfert inédit.",
       "hash": "e3d2daa34fdb9990df581c9b9c666cc8c11f325fab0e5698f87b909985c83a6e"
+    },
+    {
+      "revision": 3,
+      "date": "2026-12-06",
+      "summary": "Réécriture du chapitre. Projection commentée, dérivée construite des deux côtés, limites de mesure, corrections détaillées et angle orienté dans le quiz.",
+      "hash": "b1dffd47267eb03214d8a155b75623fbeaeadfd30794270e998c6750024d9c82"
     }
   ]
 }

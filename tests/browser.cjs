@@ -112,6 +112,7 @@ async function verifyMath(browser,viewport) {
   assert.equal(await page.evaluate(()=>S.notes['math-fondements-1-seminaire']),'Deux exemples ne suffisent pas.');
   await open('Retour au cycle I');
   await page.getByText('1 / 6 leçons autoévaluées').waitFor();
+  const complementAnswers={'fondements-2':[1,0],'fondements-3':[2,0],'fondements-4':[1,2],'fondements-5':[0,1],'fondements-6':[2,0]};
   for (const id of ['fondements-2','fondements-3','fondements-4','fondements-5','fondements-6']) {
     await page.locator(`[data-math-open="${id}"]`).click();
     await page.locator('[data-learning-section=laboratoire] > summary').click();
@@ -124,9 +125,9 @@ async function verifyMath(browser,viewport) {
     if(id==='fondements-6'){await lab.locator('[data-n]').fill('4');assert.equal(await lab.locator('rect').count(),25);}
     const explore=page.locator('[data-math-exploration]');await explore.locator('input').first().check();await explore.locator('[data-explore-check]').click();assert.notEqual(await explore.getByRole('status').innerText(),'');await explore.getByRole('button',{name:'Refaire le quiz'}).click();assert.equal(await explore.locator('input:checked').count(),0);
     const plan=page.getByRole('navigation',{name:'Plan de la leçon'});
-    assert.equal(await plan.getByRole('link').count(),5);
+    assert.equal(await plan.getByRole('link').count(),6);
     await plan.getByRole('link').last().click();
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'math-section-5');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'math-section-6');
     await page.evaluate(()=>jumpToStudySection('math-main-quiz'));
     const lessonQuiz=page.locator('[data-math-model-quiz]');
     for(const question of await lessonQuiz.locator('fieldset').all()) {
@@ -134,6 +135,13 @@ async function verifyMath(browser,viewport) {
     }
     await open('Corriger le quiz');
     assert.equal(await lessonQuiz.locator('[data-math-quiz-feedback]').filter({hasText:/Voir section/}).count(),3);
+    const complement=page.locator('#math-quiz-complement');
+    assert.equal(await complement.locator('fieldset').count(),2,id);
+    for(const [index,answer] of complementAnswers[id].entries()){
+      await complement.locator(`input[name=item${index}][value="${answer}"]`).check();
+    }
+    await complement.getByRole('button',{name:'Corriger les questions complémentaires'}).click();
+    assert.match(await complement.locator('[data-math-quiz-score]').textContent(),/2 \/ 2/,id);
     await page.evaluate(()=>jumpToStudySection('math-seminar'));
   await page.getByLabel('Ma réponse au séminaire').fill('Démarche et justification.');
     if(id==='fondements-5'){

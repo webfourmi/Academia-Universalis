@@ -2,6 +2,7 @@
   "id": "fondements-1",
   "title": "Qu’est-ce que les mathématiques ?",
   "year": 1,
+  "revision": 2,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -16,19 +17,19 @@
   "sections": [
     {
       "title": "Modèle et preuve",
-      "text": "Une preuve établit une conséquence des hypothèses ; elle ne démontre pas que ces hypothèses décrivent le monde. Par exemple, une trajectoire calculée sans glissement doit encore être comparée à des mesures."
+      "text": "Un modèle mathématique commence par un choix. Sur une feuille quadrillée, un point n’a pas d’épaisseur et une unité peut représenter un mètre. Ces règles permettent de calculer. Pour expliquer le mouvement d’un objet, il faut ensuite vérifier la correspondance entre le modèle et des mesures.\n\nDans ce cours, la question est plus élémentaire : comment une idée tirée de quelques exemples devient-elle un résultat général ? On suivra le cas de la parité, puis une construction géométrique où le dessin aide à repérer une étape qui demande sa propre justification."
     },
     {
       "title": "Définir et poser les règles",
-      "text": "Une définition fixe le sens d’un terme. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. Un axiome est un énoncé admis comme point de départ dans une théorie. Sa fonction est de permettre des déductions. Par exemple, la commutativité de l’addition des entiers permet de permuter deux termes."
+      "text": "Une définition fixe le sens d’un terme et donne souvent un outil de travail. Dire que n est pair signifie qu’il existe un entier k tel que n = 2k. On peut ainsi expliquer pourquoi −6 est pair : choisir k = −3 suffit. Pour démontrer qu’un entier est impair, on peut chercher à l’écrire sous la forme 2k + 1. Par exemple −5 = 2 × (−3) + 1.\n\nUn axiome est un point de départ admis dans une théorie. En géométrie euclidienne, l’existence d’un segment joignant deux points sert de point de départ à une construction. Selon le résultat que l’on cherche, la preuve peut aussi invoquer une propriété déjà établie, comme la distributivité de la multiplication sur l’addition dans les entiers."
     },
     {
       "title": "Observer puis démontrer",
-      "text": "Une conjecture est un énoncé proposé dont on cherche une preuve ou une réfutation. Un théorème est un énoncé établi par une démonstration. Les exemples 2 + 4 et 6 + 8 suggèrent que deux entiers pairs ont une somme paire. Pour le prouver, prends deux entiers pairs quelconques a = 2k et b = 2m. Alors a + b = 2(k + m), et k + m est entier."
+      "text": "Les calculs 2 + 4 = 6 et 6 + 8 = 14 suggèrent que la somme de deux entiers pairs est toujours paire. Cet énoncé proposé est une conjecture. Vérifier un nouveau couple donne un exemple utile, mais a priori il reste des couples jamais testés. Pour obtenir un théorème, il faut une preuve qui fonctionne pour tout couple autorisé.\n\nChoisis deux entiers pairs a et b sans les fixer. Le premier s’écrit 2k et le second 2m, avec k et m entiers. On additionne puis on factorise : a + b = 2k + 2m = 2(k + m). La somme k + m est entière. On retrouve donc l’écriture qui définit un entier pair. Les exemples n’ont pas disparu : ils montrent comment l’idée s’est formée. La preuve explique pourquoi ils obéissent à une règle commune."
     },
     {
       "title": "Contrôler la portée",
-      "text": "La même démonstration couvre les nombres pairs négatifs. Elle ne suffit pas pour établir un résultat sur des nombres impairs. Une preuve doit préciser les objets auxquels s’appliquent ses hypothèses. Dans la lecture Exo7, repère comment le choix des mots « tout » et « il existe » change la portée d’une phrase."
+      "text": "Les paramètres k et m peuvent être négatifs, nuls ou positifs. Le raisonnement a donc la portée annoncée, même pour les entiers pairs négatifs. Pour obtenir un résultat sur une autre famille, il faut reprendre ses hypothèses. Si le premier entier est pair et le second impair, la somme s’écrit 2k + (2m + 1) = 2(k + m) + 1. Cette fois, la définition obtenue est celle d’un impair.\n\nEn relisant une preuve, souligne la première ligne où les objets sont choisis et la dernière où la conclusion se rattache à une définition ou à un théorème. Entre les deux, vérifie que chaque opération est autorisée dans le domaine. En géométrie, ce même contrôle oblige à expliquer pourquoi un point que l’on voit sur le dessin existe dans la construction."
     }
   ],
   "exercise": {
