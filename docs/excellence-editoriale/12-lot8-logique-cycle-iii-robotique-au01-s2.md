@@ -52,8 +52,8 @@ Les 14 chapitres proposent cinq questions corrigées chacun. Les 56 nouvelles qu
 
 ## Mise à jour
 
-La V0.71.0 a passé la recette locale. [Demande de fusion n° 108](https://github.com/webfourmi/Academia-Universalis/pull/108).
+La V0.71.0 est publiée depuis le 6 décembre 2026. La [demande de fusion n° 108](https://github.com/webfourmi/Academia-Universalis/pull/108) a intégré le lot dans `main` au commit `74eafa00b2c11c715df69b588c9bde718cc8c740`. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47700636727) · [Application publique](https://webfourmi.github.io/Academia-Universalis/).
 
 ## Point de reprise
 
-Contrôler la publication. Le cycle II de physique commence par `physique:forces`. Les mathématiques appliquées du premier semestre reprennent à `mathematiques-appliquees:equations-calibrage`.
+Ce lot et sa publication sont terminés. Le cycle II de physique commence par `physique:forces`. Les mathématiques appliquées du premier semestre reprennent à `mathematiques-appliquees:equations-calibrage`.

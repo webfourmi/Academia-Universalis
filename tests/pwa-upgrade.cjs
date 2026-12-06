@@ -55,7 +55,8 @@ const releaseBaselines=[
   ['d358fe4f78253cd538d472e44c8acdbff2d8f10d','V0.67.0','academia-v0.67.0'],
   ['4f8c8ce0d53dfb6a774b5cb1f10ab09831898084','V0.68.0','academia-v0.68.0'],
   ['fa0c1c6ab595a7fceeec0b8ee4a27bd2d60b7cbc','V0.69.0','academia-v0.69.0'],
-  ['866dd354eaf60aa740635214d9f786d4b5cb43b2','V0.70.0','academia-v0.70.0']
+  ['866dd354eaf60aa740635214d9f786d4b5cb43b2','V0.70.0','academia-v0.70.0'],
+  ['74eafa00b2c11c715df69b588c9bde718cc8c740','V0.71.0','academia-v0.71.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -92,13 +93,14 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.67.0':[['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']],
     'academia-v0.68.0':[['methode','verification'],['informatique','fichiers-csv'],['informatique','recherche-dichotomique']],
     'academia-v0.69.0':[['logique','contre-modeles-predicats'],['logique','boole'],['robotique','reperes-odometrie']],
-    'academia-v0.70.0':[['logique','logique-portee-substitution'],['robotique','automate-latence'],['robotique','portfolio-reception']]
+    'academia-v0.70.0':[['logique','logique-portee-substitution'],['robotique','automate-latence'],['robotique','portfolio-reception']],
+    'academia-v0.71.0':[['physique','forces'],['physique','gravitation-chute'],['mathematiques-appliquees','equations-calibrage']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
       const key=course+':'+id;
       original.history[key]=true;
-      original.notes[key]='Annotation enregistrée avant la réécriture.';
+      original.notes[key]??='Annotation enregistrée avant la réécriture.';
     }
   }
   const vectorsKey='math:vecteurs-trigonometrie-vitesse';
@@ -286,7 +288,7 @@ async function verifyUpgrade(base,version,oldCache){
             }}
           ]);
         }));
-      },{chapters:editedChapters,includeApplications:oldCache==='academia-v0.69.0'});
+      },{chapters:editedChapters,includeApplications:['academia-v0.69.0','academia-v0.71.0'].includes(oldCache)});
     }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
