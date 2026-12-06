@@ -50,12 +50,12 @@ Les 14 chapitres proposent cinq questions corrigées chacun. Les 50 compléments
 - Les tables de vérité, deux ordres de quantificateurs, l’odométrie, les phases de freinage et la correction affine ont été vérifiés par un calcul indépendant.
 - Le test Chromium mobile contrôle l’accès aux deux parcours, ouvre les 14 chapitres et soumet leurs 70 réponses, puis vérifie la remédiation, les copies HTML et la reprise hors connexion.
 - La migration ciblée depuis la V0.69.0 retrouve quatre tentatives historiques, dont une au quiz d’application de logique, et les trois annotations correspondantes, y compris après un rechargement hors connexion.
-- Les 53 suites navigateur réussissent avec Chromium. Les 18 premières ont été contrôlées dans le passage général et les 35 suivantes dans un passage parallèle avec des contextes isolés. Le scénario de migration locale sélectionne la V0.69.0. Un contrôle ciblé supplémentaire confirme la migration directe depuis la V0.68.0.
+- Les 53 suites navigateur réussissent avec Chromium. Le passage général a confirmé les 53 résultats. Une seconde exécution a vérifié 35 suites en parallèle avec des contextes isolés. Le scénario de migration locale sélectionne la V0.69.0. Un contrôle ciblé supplémentaire confirme la migration directe depuis la V0.68.0.
 
 ## Mise à jour
 
-La V0.70.0 a passé la recette locale. [Demande de fusion n° 107](https://github.com/webfourmi/Academia-Universalis/pull/107).
+La V0.70.0 est publiée depuis le 6 décembre 2026. La [demande de fusion n° 107](https://github.com/webfourmi/Academia-Universalis/pull/107) a intégré le lot dans `main` au commit `866dd354eaf60aa740635214d9f786d4b5cb43b2`. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47695694987) · [Application publique](https://webfourmi.github.io/Academia-Universalis/).
 
 ## Point de reprise
 
-Contrôler la publication de la V0.70.0 et consigner le résultat sur ce document. Pour poursuivre les mêmes séquences, les points de départ sont `logique:logique-portee-substitution` au cycle III et `robotique:actionneurs-integration` au deuxième semestre d’AU‑01.
+Ce lot et sa publication sont terminés. Le lot 8 reprend la phase 12 sur la V0.70.0. Pour poursuivre les mêmes séquences, les points de départ sont `logique:logique-portee-substitution` au cycle III et `robotique:actionneurs-integration` au deuxième semestre d’AU‑01.
