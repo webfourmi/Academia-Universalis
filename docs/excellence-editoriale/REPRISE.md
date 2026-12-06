@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.75.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.76.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -39,8 +39,8 @@ Branche `excellence-editoriale`. Version publiée **V0.75.0**. Base V0.64.11, co
 
 | 12 · lot 12 | [Physique V et sciences des matériaux du semestre II](12-lot12-physique-cycle-v-materiaux-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 58 suites navigateur réussies. Migration depuis la V0.74.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 13 | [Physique VI et génie mécanique du semestre II](12-lot13-physique-cycle-vi-mecanique-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 59 suites navigateur réussies. Migration depuis la V0.75.0 vérifiée. Publication en cours. |
+| 12 · lot 13 | [Physique VI et génie mécanique du semestre II](12-lot13-physique-cycle-vi-mecanique-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 59 suites navigateur réussies. Migration depuis la V0.75.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-La V0.75.0 est accessible. Terminer la recette générale et la publication de la V0.76.0. Le [bilan du lot 13](12-lot13-physique-cycle-vi-mecanique-s2.md) donne les résultats disponibles ainsi que les prochains identifiants de cours.
+La V0.76.0 est accessible. Reprendre la phase 12 au lot 14 avec les quatre applications de physique du parcours ingénieur et le cycle II de mathématiques. Le [bilan du lot 13](12-lot13-physique-cycle-vi-mecanique-s2.md) donne les résultats disponibles ainsi que les prochains identifiants de cours.

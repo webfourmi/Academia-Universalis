@@ -52,6 +52,10 @@ Trois tableaux d’origine relient les grandeurs aux résultats dans les exemple
 - Les six laboratoires de physique sont accessibles. Les cinq laboratoires au format de prédiction numérique commun ont vérifié les résultats des exemples.
 - La migration ciblée depuis la V0.75.0 a retrouvé quatre annotations et six tentatives historiques, dont deux quiz d’application de physique. Le scénario vérifie aussi l’installation, le manifeste et la reprise hors connexion.
 
+## Mise à jour
+
+La V0.76.0 est en ligne depuis le 7 décembre 2026. La [demande de fusion n° 113](https://github.com/webfourmi/Academia-Universalis/pull/113) a intégré le lot dans `main` au commit `a8ed4d95af75e48edc83528a406cc336b4e4fc48`. L’arbre fusionné correspond à celui testé. La version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondent octet pour octet aux fichiers testés. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
-Une fois ce lot publié, poursuivre avec les quatre applications de physique du parcours ingénieur, à partir de `physique:puissance`, et le cycle II de mathématiques, à partir de `math:math-a1-07`. Pour les mathématiques, vérifier la persistance et l’export dans le lecteur spécifique de la matière.
+Ce lot et sa publication sont terminés. Poursuivre avec les quatre applications de physique du parcours ingénieur, à partir de `physique:puissance`, et le cycle II de mathématiques, à partir de `math:math-a1-07`. Pour les mathématiques, vérifier la persistance et l’export dans le lecteur spécifique de la matière.
