@@ -16,6 +16,6 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 
 ## Prochain point de reprise
 
-Phase 9. Attendre la validation explicite du style à partir des trois chapitres et du [dossier de validation](09-validation.md). Si une retouche est demandée, reprendre le passage visé et rejouer ses contrôles. Après accord, commencer la phase 10 par l’inventaire et l’audit des cours, toutes années et parcours confondus.
+Phase 9. Le style des pilotes d’histoire et de mathématiques a été accepté le 6 décembre 2026. Reprendre au retour sur « Reconstruire un argument », fourni en PDF séparé. Le [dossier de validation](09-validation.md) consigne les décisions par chapitre. Si une retouche est demandée, reprendre le passage visé et rejouer ses contrôles. Après accord, commencer la phase 10 par l’inventaire et l’audit des cours, toutes années et parcours confondus.
 
 La phase 9 demande la validation personnelle du style sur les trois pilotes. La phase 10 et la fusion sont soumises à cette décision.
