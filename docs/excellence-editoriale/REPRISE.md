@@ -13,11 +13,11 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 | 6 | [Comparaison avant/après](06-avant-apres.md). Trois chapitres intégrés, générateurs vérifiés, 31/31 suites statiques. |
 | 7 | [Réception éditoriale](07-reception-editoriale.md). Six rapports, barèmes recalculés 93, 96 et 95/100. Contrôles techniques à confirmer en phase 8. |
 | 8 | [Recette technique](08-tests.md). 31/31 suites statiques, 49/49 suites navigateur après reprises, 43 scénarios de migration, scénario V0.64.11 rejoué sur le code final. |
-
 | 9 | [Validation](09-validation.md). Style des trois pilotes accepté. Règle des cinq questions de quiz inscrite dans la charte. |
+| 10 · quiz | [Audit](10-audit-quiz.md) et [relevé](10-inventaire-quiz.tsv). 379 clés contrôlées, quatre cours au seuil, 1 422 questions à compléter. |
 
 ## Prochain point de reprise
 
-Phase 10. Mesurer la couverture réelle des quiz de cours dans le catalogue V0.65.0. Repérer les écarts au minimum de cinq, puis établir l’ordre des compléments et préserver les tentatives déjà enregistrées.
+Phase 11, volet quiz. Prioriser les compléments des pilotes et du premier cycle de logique. Poursuivre l’audit éditorial des autres chapitres par matière.
 
 La fusion relève de la phase 14 après les contrôles globaux et nouvelle validation.
