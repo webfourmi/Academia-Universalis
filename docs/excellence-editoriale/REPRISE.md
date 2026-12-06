@@ -39,7 +39,7 @@ Branche `excellence-editoriale`. Version publiée **V0.75.0**. Base V0.64.11, co
 
 | 12 · lot 12 | [Physique V et sciences des matériaux du semestre II](12-lot12-physique-cycle-v-materiaux-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 58 suites navigateur réussies. Migration depuis la V0.74.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 13 | [Physique VI et génie mécanique du semestre II](12-lot13-physique-cycle-vi-mecanique-s2.md). Dix chapitres réécrits et 50 questions corrigées. Contrôles ciblés et migration depuis la V0.75.0 réussis. Recette générale et publication en cours. |
+| 12 · lot 13 | [Physique VI et génie mécanique du semestre II](12-lot13-physique-cycle-vi-mecanique-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 59 suites navigateur réussies. Migration depuis la V0.75.0 vérifiée. Publication en cours. |
 
 ## Prochain point de reprise
 
