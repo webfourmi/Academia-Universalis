@@ -132,12 +132,12 @@ const {chromium,devices}=require('playwright');
    }
   }
   const literatureFoundations=[
-   ['intro-litterature',/silence de deux secondes.*répète la phrase.*une fois pour chaque relevé/,/Cendrillon de Charles Perrault.*Le public ne reçoit pas nécessairement/i],
-   ['genres-litteraires',/« Deux hivers passent. \/ Le fleuve garde nos noms. ».*n’est pas prononcée/,/Phèdre de Jean Racine.*l’aveu présent à Œnone/],
-   ['odyssee',/Mon nom est Aucun.*n’entendent pas cette annonce.*Un inconnu m’enferme/,/nom d’abord caché → nom retrouvé → destinataire de la demande désormais identifié/],
-   ['fable',/ne pouvait pas accéder à la liste à distance.*aucun nouvel indice/,/pouvoir de conclure et incapacité de prouver/],
-   ['japon-heian',/imitations originales.*Les objets sont les mêmes.*avant la tasse/i,/Kiritsubo.*la relie à l’hostilité de son entourage/],
-   ['commentaire-litteraire',/La pluie les effaça avant l’aube.*Il les effaça lui-même.*l’identité de « il »/,/rien n’impose un éclair météorologique/i],
+   ['intro-litterature',/silence de deux secondes.*répète la phrase.*une fois pour chaque relevé/,/Cendrillon.*suspendre la phrase juste avant minuit.*le public peut attendre la révélation/s],
+   ['genres-litteraires',/« Deux hivers passent. \/ Le fleuve garde nos noms. ».*n’est pas prononcée/,/Phèdre de Racine.*rencontre passée.*public assiste à l’aveu présent/s],
+   ['odyssee',/Mon nom est Aucun.*n’entendent pas cette annonce.*Un inconnu m’enferme/,/Le Cyclope peut nommer l’auteur de l’attaque.*masquer l’identité.*désigner la personne/s],
+   ['fable',/ne pouvait pas accéder à la liste à distance.*aucun nouvel indice/,/changeant ce qu’il faudrait prouver.*la conduite du débat qui le place en position de coupable/s],
+   ['japon-heian',/imitations originales.*Les objets sont les mêmes.*avant la tasse/i,/Kiritsubo.*faveur de l’empereur.*réaction de son entourage/s],
+   ['commentaire-litteraire',/La pluie les effaça avant l’aube.*Il les effaça lui-même.*l’identité de « il »/,/L’éclair peut décrire une intensité sans désigner un événement météorologique/],
    ['achebe',/une réserve commune.*quand il sera ravitaillé.*Le contenu de cette ligne n’est pas donné/,/c’est un personnage qui imagine un autre récit/]
   ];
   const literaryNarratives=[

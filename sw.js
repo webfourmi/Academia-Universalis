@@ -1,12 +1,13 @@
 // BEGIN GENERATED CACHE VERSION
-const C = 'academia-v0.66.0';
+const C = 'academia-v0.67.0';
 // END GENERATED CACHE VERSION
 // All scripts, stylesheets, the entry page and the manifest/icons must be
 // available together: otherwise the active worker would serve a broken campus.
 // Supplementary documents, models and custom font files are best-effort.
 // BEGIN GENERATED PRECACHE
 const ASSETS=[
-  './a1-chinois-complement.js', './a1-economie-complement.js', './a1-enquetes-anglais-technique.js',
+  './a1-chinois-complement.js', './a1-economie-complement.js', './a1-edition-litterature.js',
+  './a1-edition-philosophie.js', './a1-edition-psychologie.js', './a1-enquetes-anglais-technique.js',
   './a1-enquetes-chinois.js', './a1-enquetes-conception-numerique.js', './a1-enquetes-economie.js',
   './a1-enquetes-electronique.js', './a1-enquetes-genie-mecanique.js', './a1-enquetes-histoire.js',
   './a1-enquetes-informatique.js', './a1-enquetes-litterature.js', './a1-enquetes-logique.js',
@@ -64,8 +65,8 @@ const ASSETS=[
   './vendor/katex/fonts/KaTeX_Size2-Regular.woff2', './vendor/katex/fonts/KaTeX_Size3-Regular.woff2', './vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
   './vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
 ];
-const CRITICAL = ASSETS.slice(0, 118);
-const OPTIONAL = ASSETS.slice(118);
+const CRITICAL = ASSETS.slice(0, 121);
+const OPTIONAL = ASSETS.slice(121);
 // END GENERATED PRECACHE
 
 self.addEventListener('install', event => event.waitUntil(installCampus()));

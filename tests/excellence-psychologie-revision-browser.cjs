@@ -4,7 +4,7 @@ const {chromium,devices}=require('playwright');
 
 const rows=[
  ['intro-psychologie',/10 erreurs.*repère 7.*repère 5/,/écart descriptif de 1 document n’atteint pas le seuil annoncé/],
- ['methodes',/24 volontaires.*12 avec surlignage.*13\/20.*12\/20/,/ne rend pas les volontaires représentatifs/],
+ ['methodes',/24 volontaires.*12 avec surlignage.*13\/20.*12\/20/,/sans représenter toute l’université/],
  ['mesures-psy',/presque dans le même ordre deux fois.*leur langue habituelle/,/Répéter une mesure avec le même clavier ne retire pas ce doute/],
  ['ethique-psy',/même durée.*n’est pas annoncée.*motif personnel inutile/,/Un code ne rend pas anonyme/],
  ['prereg-psy',/18 participants chacun.*2 paires en AB et 5 en BA/,/11 \+ 8 = 19 paires sur 24/],

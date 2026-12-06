@@ -424,9 +424,9 @@ function historySeminarFeedback(lesson, guidance, isHistory) {
     </details>`;
 }
 
-function renderPracticeQuiz([question, options]) {
+function renderPracticeQuiz([question, options],context) {
   return `<form id="lesson-practice-quiz">
-    <fieldset><legend>${e(question)}</legend>${options.map((option, index) =>
+    <fieldset><legend>${e(question)}</legend>${context?`<p>${e(context)}</p>`:''}${options.map((option, index) =>
       `<label class="quiz-option"><input type="radio" name="practice-answer" value="${index}" required> ${e(option)}</label>`
     ).join('')}</fieldset>
     <button>Vérifier cet exercice</button>
@@ -914,7 +914,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <button>Vérifier ma réponse</button>
         <p role="status" id="quiz-result"></p>
       </form>
-      ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz) : ''}
+      ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz,lesson.practiceQuizContext) : ''}
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}
       ${lesson.quizComplement?.length?renderQuizComplement(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>

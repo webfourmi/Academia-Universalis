@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Candidate **V0.66.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Candidate **V0.67.0**. Dernière publication **V0.66.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -19,8 +19,10 @@ Branche `excellence-editoriale`. Candidate **V0.66.0**. Base V0.64.11, commit `5
 | 12 · lot 1 | [Quiz des pilotes et du cycle I de logique](12-lot1-quiz.md). Trois cours complétés, sept cours au seuil. 31 suites statiques et test ciblé Chromium mobile réussis. |
 | 12 · lot 2 | [Réécriture de la fin du cycle I de logique](12-lot2-chapitres-logique.md). Deux chapitres réécrits et cinq questions par cours. 31 suites statiques, deux tests ciblés de logique et mise à jour PWA réussis. |
 
-| 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. 31 suites statiques et 49 suites navigateur réussies après reprise. Mise à jour PWA depuis V0.64.11 contrôlée. |
+| 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. 31 suites statiques et 49 suites navigateur réussies après reprise. Mise à jour PWA depuis V0.64.11 contrôlée. GitHub Pages sert la V0.66.0 depuis la fusion du 6 décembre 2026. |
+
+| 12 · lot 4 | [Cycles I de philosophie, de littérature et de psychologie](12-lot4-cycles-i-philosophie-litterature-psychologie.md). 17 chapitres et 85 questions. 31 suites statiques et 50 suites navigateur réussies après reprise. Migration depuis V0.66.0 vérifiée. |
 
 ## Prochain point de reprise
 
-Vérifier le déploiement de la V0.66.0 et le cache servi par GitHub Pages. La réécriture de cette livraison porte sur les deux cycles I demandés. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.
+Vérifier le déploiement de la V0.67.0 et le cache servi par GitHub Pages. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.
