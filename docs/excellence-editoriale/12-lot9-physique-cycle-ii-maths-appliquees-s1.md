@@ -43,7 +43,12 @@ Les neuf chapitres proposent cinq questions corrigées chacun. Les 32 nouvelles 
 - Les exemples de forces, de chute, de frottement, de travail, de conservation, de moindres carrés, de maximum et de tolérance ont été contrôlés par un calcul indépendant.
 - Le test Chromium mobile ouvre les deux parcours et les neuf cours, soumet les 45 réponses et vérifie les renvois, les copies et la reprise hors connexion.
 - La migration ciblée depuis la V0.71.0 retrouve quatre tentatives historiques, dont une au quiz d’application de physique, et les annotations de trois chapitres, y compris après un rechargement hors connexion.
+- Les 55 suites navigateur réussissent avec Chromium en contextes isolés. Les contrôles statiques ont aussi vérifié le rendu des citations après reformulation de la notation d’un intervalle. Dans le test de migration, les deux vérifications portant sur la même annotation utilisent la même valeur de départ.
+
+## Mise à jour
+
+La V0.72.0 a passé la recette locale. [Demande de fusion n° 109](https://github.com/webfourmi/Academia-Universalis/pull/109).
 
 ## Point de reprise
 
-Terminer la recette générale et vérifier la publication de la V0.72.0. Pour poursuivre les mêmes disciplines, le cycle III de physique débute à `physique:etats-matiere` et les mathématiques appliquées du semestre II à `mathematiques-appliquees:integration-matrices`.
+Contrôler la publication de la V0.72.0. Pour poursuivre les mêmes disciplines, le cycle III de physique débute à `physique:etats-matiere` et les mathématiques appliquées du semestre II à `mathematiques-appliquees:integration-matrices`.
