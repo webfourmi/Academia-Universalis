@@ -5,11 +5,11 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 | Phase | État, preuves et résultat |
 |---|---|
 | 0 | [État des lieux](00-etat-des-lieux.md). Version active et dépôt concordants, trois cours identifiés, 31/31 suites statiques sur la base. |
-
 | 1 | [Charte, §4 sexies](../CHARTE.md#4-sexies-excellence-éditoriale-des-chapitres). Douze principes, règles impératives et conservation à l’identique des articles précédents contrôlée. |
+| 2 | [Comparatif international](02-comparatif.md), liens et passages contrôlés. Les limites d’accès sont consignées. |
 
 ## Prochain point de reprise
 
-Phase 2. Examiner des leçons, chapitres et corrigés internationaux accessibles. Identifier le passage lu, ce que le document permet réellement de comparer et la transposition proposée.
+Phase 3. Extraire les matières du catalogue chargé et de son parcours ingénieur. Écrire un guide par matière, y compris les modules des années supérieures.
 
 La phase 9 demande la validation personnelle du style sur les trois pilotes. La phase 10 et la fusion sont soumises à cette décision.
