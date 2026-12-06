@@ -114,7 +114,7 @@ const {chromium,devices}=require('playwright');
   assert.ok(await feedback.getByRole('heading',{name:'Pourquoi ?'}).isVisible());
   assert.ok(await feedback.getByText(/15,3 − 15,0 = \+0,3 cm/).isVisible());
   assert.ok(await feedback.getByText(/mesurer dix fois ne fera pas disparaître ces 3 mm/).isVisible());
-  assert.match(await page.locator('#lesson-reading').textContent(),/la dispersion est la largeur du groupe de lectures/);
+  assert.match(await page.locator('#lesson-reading').textContent(),/l’étendue donne la différence entre le maximum et le minimum/);
   const thirdRule=page.locator('#physics-check');
   assert.match(await thirdRule.textContent(),/La pièce de référence mesure 15,0 cm/);
   assert.match(await thirdRule.textContent(),/14,8 cm ; 14,8 cm ; 14,8 cm/);
