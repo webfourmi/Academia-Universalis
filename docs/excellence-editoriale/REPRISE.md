@@ -31,6 +31,8 @@ Branche `excellence-editoriale`. Version publiée **V0.71.0**. Base V0.64.11, co
 
 | 12 · lot 8 | [Logique III et robotique AU‑01, semestre II](12-lot8-logique-cycle-iii-robotique-au01-s2.md). 14 chapitres et 70 questions intégrés. 31 suites statiques et 54 suites navigateur réussies. Migration depuis V0.70.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
+| 12 · lot 9 | [Physique II et mathématiques appliquées du semestre I](12-lot9-physique-cycle-ii-maths-appliquees-s1.md). 9 chapitres et 45 questions intégrés. Recette ciblée et migration depuis V0.71.0 réussies. Recette générale et publication en cours. |
+
 ## Prochain point de reprise
 
-La V0.71.0 est accessible. Reprendre la phase 12 au lot 9. Le [bilan du lot 8](12-lot8-logique-cycle-iii-robotique-au01-s2.md) précise les prochains identifiants de cours, les contrôles et la preuve de publication.
+Terminer la recette générale et contrôler la mise en ligne de la V0.72.0. Les chapitres, les contrôles et les identifiants de reprise figurent dans le [bilan du lot 9](12-lot9-physique-cycle-ii-maths-appliquees-s1.md).
