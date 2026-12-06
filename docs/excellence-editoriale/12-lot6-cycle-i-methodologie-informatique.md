@@ -52,6 +52,12 @@ Ces passes constituent une relecture interne.
 - Le test Chromium mobile ouvre les 15 chapitres, soumet leurs 75 questions, contrôle les renvois vers le cours, les copies HTML et la reprise hors connexion.
 - La migration ciblée depuis la V0.68.0 retrouve trois tentatives de quiz et trois annotations enregistrées parmi les chapitres modifiés. Le manifeste d’installation et la reprise hors connexion sont vérifiés.
 
+- 52 suites navigateur sur 52 réussies. La recette locale a ciblé la V0.68.0 pour la suite de migration historique.
+
+## Mise à jour
+
+La V0.69.0 a passé la recette locale. [Demande de fusion n° 106](https://github.com/webfourmi/Academia-Universalis/pull/106).
+
 ## Point de reprise
 
-Terminer la recette navigateur générale, puis contrôler la mise en ligne de la V0.69.0. Pour la suite du chantier, sélectionner le cycle ou le parcours à reprendre selon le périmètre choisi par l’utilisateur.
+Contrôler la publication V0.69.0 et consigner le résultat sur ce document. Le lot 7 reprendra la phase 12 sur la V0.69.0. Dans l’ordre de priorité documenté, le cycle II de logique commence par `logique:connecteurs-logiques` dans `logique-cycle2.js`.

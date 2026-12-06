@@ -25,8 +25,8 @@ Branche `excellence-editoriale`. Version publiée **V0.68.0**. Base V0.64.11, co
 
 | 12 · lot 5 | [Physique, économie et langues](12-lot5-cycles-i-physique-economie-langues.md). 19 chapitres et 95 questions intégrés. 31 suites statiques et 51 suites navigateur réussies après reprise. Migration ciblée depuis V0.67.0 réussie. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 6 | [Méthode I et informatique du premier semestre](12-lot6-cycle-i-methodologie-informatique.md). 15 chapitres et 75 questions intégrés. Recette ciblée et migration depuis V0.68.0 réussies. Recette générale et publication en cours. |
+| 12 · lot 6 | [Méthode I et informatique du premier semestre](12-lot6-cycle-i-methodologie-informatique.md). 15 chapitres et 75 questions intégrés. 31 suites statiques et 52 suites navigateur réussies. Migration ciblée depuis V0.68.0 vérifiée. Publication en cours. |
 
 ## Prochain point de reprise
 
-Terminer la recette générale et contrôler la mise en ligne de la V0.69.0. Le [bilan du lot 6](12-lot6-cycle-i-methodologie-informatique.md) recense les chapitres, les références et les contrôles.
+Contrôler la mise en ligne de la V0.69.0. Le [bilan du lot 6](12-lot6-cycle-i-methodologie-informatique.md) recense les chapitres, les références et les contrôles.
