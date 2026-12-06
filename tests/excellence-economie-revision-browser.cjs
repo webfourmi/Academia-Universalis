@@ -9,8 +9,14 @@ const {chromium,devices}=require('playwright');
   await p.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   const scope=await p.evaluate(()=>{
+   const rewrittenExamples={
+    "consommateur-budget":"Le prix relatif d’un livre est donc de deux places par livre.",
+    "equilibre":"Qd = 20 − 2P et les vendeurs offrent Qs = 2P",
+    "elasticite":"Diviser la seconde par la première donne environ −0,58.",
+    "firme-couts":"le coût moyen est 90 ÷ 2 = 45 € par lot.",
+   };
    const course=glossaryCourses().find(c=>c.key==='economie');
-   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(economieA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,text,a1InquiryFor('economie',id)[8]])};
+   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(economieA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,rewrittenExamples[id]||text,a1InquiryFor('economie',id)[8]])};
   });
   assert.equal(scope.rows.length,20);
   assert.deepEqual(scope.catalogue.sort(),scope.rows.map(([id])=>id).sort());

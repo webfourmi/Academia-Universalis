@@ -51,7 +51,8 @@ const releaseBaselines=[
   ['df9975234faf292081f57abf2ff75305c72858b7','V0.64.6','academia-v0.64.6'],
   ['3e6fb6f3dc3a05e2faa895ad0447af7b4c7d0034','V0.64.10','academia-v0.64.10'],
   ['5f8a1b00475c1a3099780bbd1c97f528f7d31d50','V0.64.11','academia-v0.64.11'],
-  ['0fdde0752ca8806db1eb1662f7b02ee6c2b82d30','V0.66.0','academia-v0.66.0']
+  ['0fdde0752ca8806db1eb1662f7b02ee6c2b82d30','V0.66.0','academia-v0.66.0'],
+  ['d358fe4f78253cd538d472e44c8acdbff2d8f10d','V0.67.0','academia-v0.67.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -83,10 +84,12 @@ async function verifyUpgrade(base,version,oldCache){
   }
   const logicUpgrade=oldCache==='academia-v0.64.10';
   const editorialUpgrade=oldCache==='academia-v0.64.11';
-  const humanitiesUpgrade=oldCache==='academia-v0.66.0';
-  const humanities=[['philosophie','socrate'],['litterature','odyssee'],['psychologie','methodes']];
-  if(humanitiesUpgrade){
-    for(const [course,id] of humanities){
+  const editedChapters=oldCache==='academia-v0.66.0'?
+    [['philosophie','socrate'],['litterature','odyssee'],['psychologie','methodes']]:
+    oldCache==='academia-v0.67.0'?
+      [['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']]:[];
+  if(editedChapters.length){
+    for(const [course,id] of editedChapters){
       const key=course+':'+id;
       original.history[key]=true;
       original.notes[key]='Annotation enregistrée avant la réécriture.';
@@ -265,7 +268,7 @@ async function verifyUpgrade(base,version,oldCache){
         return {[key]:{[quizVersion(items)]:{items,attempts:[{date:'2026-12-05T10:00:00.000Z',choices:items.map(item=>item[2])}]}}};
       });
     }
-    if(humanitiesUpgrade){
+    if(editedChapters.length){
       original.quizAttempts=await page.evaluate(chapters=>{
         return Object.fromEntries(chapters.map(([course,id])=>{
           const {lesson}=locateLesson(course,id);
@@ -274,7 +277,7 @@ async function verifyUpgrade(base,version,oldCache){
             items,attempts:[{date:'2026-12-06T09:00:00.000Z',choices:[items[0][2]]}]
           }}];
         }));
-      },humanities);
+      },editedChapters);
     }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
@@ -324,8 +327,8 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(humanitiesUpgrade){
-      for(const [course,id] of humanities){
+    if(editedChapters.length){
+      for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
         await page.evaluate(()=>jumpToStudySection('history-quiz'));

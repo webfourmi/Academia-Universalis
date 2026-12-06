@@ -23,6 +23,8 @@ Branche `excellence-editoriale`. Version publiée **V0.67.0**. Base V0.64.11, co
 
 | 12 · lot 4 | [Cycles I de philosophie, de littérature et de psychologie](12-lot4-cycles-i-philosophie-litterature-psychologie.md). 17 chapitres et 85 questions. 31 suites statiques et 50 suites navigateur réussies après reprise. Migration depuis V0.66.0 vérifiée. Mise en ligne contrôlée après la fusion. |
 
+| 12 · lot 5 | [Physique, économie et langues](12-lot5-cycles-i-physique-economie-langues.md). 19 chapitres et 95 questions intégrés. Migration ciblée depuis V0.67.0 réussie. Recette et publication en cours. |
+
 ## Prochain point de reprise
 
-La livraison des trois cycles I est terminée. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur. Les [preuves de publication](12-lot4-cycles-i-philosophie-litterature-psychologie.md#mise-à-jour) figurent dans le bilan du lot.
+Terminer la recette navigateur du lot 5 et contrôler la mise en ligne de la V0.68.0.
