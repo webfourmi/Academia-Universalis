@@ -2,6 +2,7 @@
   "id": "fondements-2",
   "title": "Nombres, opérations et structures numériques",
   "year": 1,
+  "revision": 2,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -16,19 +17,19 @@
   "sections": [
     {
       "title": "Irrationalité et approximation",
-      "text": "Supposons que √2 s’écrive a/b. On peut simplifier la fraction jusqu’à ce que a et b n’aient plus de diviseur commun supérieur à 1 (b>0). En élevant au carré, a²=2b² est pair. Un entier impair s’écrit 2k+1 et son carré, 4k²+4k+1, est impair : a doit donc être pair. Posons a=2m. Alors 4m²=2b² donne b²=2m² ; le même argument rend b pair. Le diviseur 2 serait commun aux deux termes de la fraction supposée simplifiée : contradiction. √2 n’est pas rationnel, même si 1,414=1414/1000 en est une approximation rationnelle. En effet, 1,414²=1,999396, pas 2."
+      "text": "La diagonale d’un carré de côté 1 a pour longueur √2, puisque son carré vaut 1² + 1². On peut approcher cette longueur par 1,41 ou 1,414. Une question reste ouverte : existe-t-il deux entiers a et b, avec b non nul, tels que la longueur soit exactement a/b ? Un nombre qui possède cette écriture est rationnel. Pour tester √2, il faut un argument qui porte sur toutes les fractions possibles.\n\nSupposons √2 = a/b, avec b > 0 et la fraction simplifiée. Simplifiée signifie que a et b n’ont aucun diviseur commun supérieur à 1. En élevant au carré et en multipliant par b², on obtient a² = 2b². Le carré de a est pair. Si a était impair, il s’écrirait 2k + 1 et son carré vaudrait 4k²+4k+1, un entier impair car 4k² + 4k est pair. Donc a est pair. Posons a = 2m. On obtient 4m² = 2b² et donc b²=2m². Le même test montre que b est pair. La divisibilité commune par 2 contredit le choix d’une fraction simplifiée.\n\nLa racine √2 existe comme longueur réelle et aucune fraction d’entiers ne lui est égale. L’écriture décimale approchée reste utile pour mesurer. Par exemple, 1,41² = 1,9881 et 1,42² = 2,0164 : puisque ces nombres sont positifs, on en déduit 1,41 < √2 < 1,42 sans confondre l’encadrement et la valeur exacte. Pour un réglage plus fin, 1,414² = 1,999396 reste inférieur à 2."
     },
     {
       "title": "Des ensembles emboîtés",
-      "text": "On prend ici ℕ = {0, 1, 2, …}. ℤ y ajoute les entiers négatifs. ℚ contient les quotients a/b d’entiers avec b ≠ 0. ℝ contient ℚ et des nombres irrationnels, par exemple √2. Les inclusions ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ sont strictes, comme le montrent −1, 1/2 et √2."
+      "text": "Nous prenons ici ℕ = {0, 1, 2, …}. L’ensemble ℤ réunit tous les entiers, en ajoutant les négatifs. L’ensemble ℚ contient tous les quotients a/b d’entiers avec b non nul. L’ensemble ℝ contient les rationnels et les irrationnels, dont √2. En notant ⊂ l’inclusion stricte, on écrit ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est inclus dans le suivant, qui possède au moins un élément de plus. Pour le vérifier, prends −1, puis 1/2, puis √2.\n\nPour classer un nombre, simplifie son écriture avant de choisir le plus petit ensemble. Par exemple 16/4 = 4 relève de ℕ et appartient aussi aux trois ensembles plus grands. Le décimal 0,15 vaut 15/100 = 3/20, un rationnel non entier. Une notation avec une racine peut elle aussi désigner un entier, comme √9 = 3."
     },
     {
       "title": "Stabilité d’une opération",
-      "text": "Une opération interne prend deux éléments de l’ensemble et y donne un résultat pour chaque couple. L’addition et la multiplication sont internes sur ℕ. La soustraction ne l’est pas, car 1 − 3 donne −2. La division entre rationnels reste rationnelle lorsque le diviseur est non nul. Il y a donc deux questions à se poser : le calcul est-il défini pour le couple choisi, et le résultat reste-t-il dans l’ensemble ? Par exemple 1 ÷ 0 n’est défini ni dans ℚ ni dans ℝ. En revanche 1 ÷ 2 est défini et vaut 1/2 : ce résultat est dans ℚ mais pas dans ℤ. Ce sont deux raisons différentes de ne pas avoir une division interne sur ℤ."
+      "text": "Un ensemble est stable par une opération lorsque chaque couple autorisé donne un résultat dans cet ensemble. Une opération interne exige en plus qu’elle soit définie pour tous les couples du domaine retenu. L’addition dans ℕ est interne. La soustraction peut faire sortir de ℕ : 2 et 5 sont naturels, mais 2 − 5 = −3 ne l’est pas.\n\nExamine maintenant la division dans ℚ avec un diviseur non nul. Si a/b et c/d sont rationnels et c ≠ 0, alors (a/b) ÷ (c/d) = ad/(bc). Le dénominateur bc est non nul et le résultat est un quotient d’entiers. Cela établit la stabilité pour les couples autorisés. La même méthode échoue dans ℤ : il suffit de 1 ÷ 2 pour réfuter la stabilité, avec un diviseur bien autorisé. La condition de non-nullité est indispensable : 1 ÷ 0 n’est défini dans aucun des ensembles étudiés. En effet, multiplier par zéro donne toujours zéro et ne peut pas redonner 1."
     },
     {
       "title": "Propriétés de calcul",
-      "text": "La commutativité permet de permuter les facteurs ou les termes. L’associativité permet de déplacer les parenthèses dans une somme ou un produit. La distributivité donne a(b + c) = ab + ac. Ces propriétés dépendent de l’opération. Par exemple, (8 − 3) − 2 = 3 tandis que 8 − (3 − 2) = 7. Dans Exo7, relève les propriétés de la somme et du produit dans ℝ."
+      "text": "La commutativité permet de permuter les termes d’une somme ou les facteurs d’un produit. L’associativité permet de déplacer les parenthèses sans changer leur ordre. La soustraction ne possède pas ces propriétés : (8 − 3) − 2 = 3, tandis que 8 − (3 − 2) = 7.\n\nLa distributivité permet de développer a(b + c) en ab + ac, ou de factoriser en sens inverse. Dans la preuve de parité du chapitre précédent, elle permettait de reconnaître 2k + 2m comme le double d’un entier. Quand tu choisis une opération pour une preuve, vérifie les trois points dans l’ordre : les entrées sont dans le domaine, l’écriture est définie et le résultat possède la forme requise."
     }
   ],
   "exercise": {

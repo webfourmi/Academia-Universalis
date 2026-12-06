@@ -2,6 +2,7 @@
   "id": "fondements-3",
   "title": "Ensembles, relations et applications",
   "year": 1,
+  "revision": 2,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -16,19 +17,19 @@
   "sections": [
     {
       "title": "Composition et inverse",
-      "text": "Pour f:A→B et g:B→C, (g∘f)(x)=g(f(x)). Si f est bijective, son inverse associe à chaque y son unique antécédent. Une mesure saturée peut associer plusieurs distances à la même indication : elle ne permet alors pas une inversion unique."
+      "text": "Un club remet un numéro à chaque inscrit, puis utilise ce numéro pour retrouver son groupe. On peut décrire les deux correspondances séparément. Si f va de l’ensemble des inscrits vers les numéros et g des numéros vers les groupes, la composition g ∘ f applique f d’abord, puis g. La formule (g ∘ f)(x) = g(f(x)) permet de suivre le même inscrit jusqu’au groupe. Elle suppose que chaque numéro produit par f appartient au domaine sur lequel g est définie.\n\nPour lire la correspondance en sens inverse, la situation change. Plusieurs inscrits peuvent avoir le même groupe. Connaître ce groupe ne détermine alors pas un inscrit unique. Ce petit exemple pose les questions que l’on va formaliser : quel est le domaine, qu’atteint-on et à quelles conditions peut-on revenir du résultat au point de départ ?"
     },
     {
       "title": "Appartenance et inclusion",
-      "text": "La notation x ∈ A concerne un élément, alors que A ⊆ B indique que chaque élément de A appartient à B. Pour A = {1, 2} et B = {2, 3}, A ∪ B = {1, 2, 3} et A ∩ B = {2}. La différence A ∖ B vaut {1}."
+      "text": "Un ensemble rassemble des éléments selon un critère. On écrit x ∈ A si x est un élément de A. On écrit A ⊆ B si tout élément de A appartient à B. Pour A = {1, 2}, 1 ∈ A et {1} ⊆ A. L’objet 1 et l’ensemble {1} jouent des rôles différents dans ces écritures.\n\nSi B = {2, 4}, l’intersection A ∩ B comprend les éléments communs, donc {2}. L’union A ∪ B contient les éléments de l’un ou l’autre, donc {1, 2, 4}, sans répéter 2. La différence A ∖ B conserve les éléments de A absents de B, donc {1}. On obtient B ∖ A = {4} en inversant les ensembles. Ces opérations répondent à des questions distinctes, même lorsque les listes d’éléments se ressemblent."
     },
     {
       "title": "Des couples aux applications",
-      "text": "Une relation entre A et B est un sous-ensemble de A × B, l’ensemble des couples (a, b). Elle représente une application A → B si chaque a de A possède exactement une image dans B. Sur A = {0, 1}, les couples (0, 2) et (1, 2) définissent une application vers {2, 3}. L’image vaut {2}, alors que l’ensemble d’arrivée vaut {2, 3}. Avec les mêmes flèches mais une arrivée réduite à {2}, la fonction devient surjective : chaque casier annoncé est atteint. Elle n’est toujours pas injective, car les deux entrées donnent encore 2. Réduire l’arrivée répare un élément manquant, pas une collision."
+      "text": "Une relation de A vers B peut être décrite par des couples (a, b), où a est dans A et b dans B. Une application exige que chaque a de A soit associé à exactement un b dans B. Avec A = {a, b, c}, les couples (a, 1) et (b, 2) ne suffisent pas : c n’a pas d’image. Ajouter (c, 2) répare cette difficulté. Ajouter ensuite (a, 2) ferait échouer l’unicité pour a.\n\nLe nombre de flèches qui partent de chaque élément contrôle ainsi l’existence et l’unicité de son image. Une fois l’application définie, on examine les flèches qui arrivent dans B pour répondre à une autre question. Le tableau du chapitre effectue ces deux lectures sur le même exemple. Donner une image à c répare un élément manquant, pas une collision entre a et b si leurs images sont déjà égales."
     },
     {
       "title": "Comparer les images",
-      "text": "Une application est injective si des éléments distincts ont des images distinctes. Elle est surjective si chaque élément d’arrivée est atteint, et bijective si les deux conditions sont réunies. Une relation peut aussi servir à regrouper des éléments. Sur ℤ, avoir la même parité forme deux classes, celle des pairs et celle des impairs. Dans Exo7, compare les diagrammes des applications injectives et surjectives."
+      "text": "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux."
     }
   ],
   "exercise": {

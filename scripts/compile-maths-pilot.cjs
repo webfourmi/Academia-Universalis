@@ -22,7 +22,8 @@ assert.deepEqual(keys, Array.from({length:6}, (_, i) => 'fondements-'+(i+1)+'.js
 const lessons = keys.map(file => {
   const d = JSON.parse(fs.readFileSync(path.join(sourceDir,file),'utf8'));
   const check = (v, name) => assert.ok(v, file+': '+name);
-  check(shape(d,'id title year status estimatedMinutes sources prerequisites objectives sections exercise transfer recall revisions'),'champs de la leçon');
+  check(shape(d,'id title year revision status estimatedMinutes sources prerequisites objectives sections exercise transfer recall revisions'),'champs de la leçon');
+  check(Number.isInteger(d.revision) && d.revision >= 1,'révision du chapitre');
   check(slug(d.id) && file === d.id+'.json' && nonempty(d.title) && d.year === 1 && d.status === 'redigee', 'identité et statut');
   check(Number.isInteger(d.estimatedMinutes) && d.estimatedMinutes > 0 && d.estimatedMinutes <= 180,'durée estimée');
   check(strings(d.sources) && d.sources.length === 1 && Object.hasOwn(sources,d.sources[0]),'source existante (le format historique en affiche une)');
@@ -44,7 +45,7 @@ const lessons = keys.map(file => {
       ['recall','understanding','application','analysis','argumentation','transfer'].includes(q.difficulty) && nonempty(q.remediation),'métadonnées de révision');
   }
   return {
-    id:d.id, title:d.title, source:d.sources[0], prerequisite:d.prerequisites.join(' '),
+    id:d.id, title:d.title, revision:d.revision, source:d.sources[0], prerequisite:d.prerequisites.join(' '),
     objective:d.objectives.join(' '), sections:d.sections.map(s=>[s.title,s.text]),
     prompt:d.exercise.prompt,solution:d.exercise.solution,criterion:d.exercise.criterion,
     transfer:d.transfer.prompt,transferSolution:d.transfer.solution,recall:[d.recall.prompt,d.recall.answer],

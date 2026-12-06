@@ -2,6 +2,7 @@
   "id": "fondements-6",
   "title": "Récurrence, conjectures et résolution de problèmes",
   "year": 1,
+  "revision": 2,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -16,19 +17,19 @@
   "sections": [
     {
       "title": "Invariant et algorithme",
-      "text": "Une boucle qui additionne les entiers de 1 à n conserve l’invariant suivant : après k additions, la somme vaut k(k+1)/2. Initialiser à k=0, démontrer la conservation lors de chaque addition, puis utiliser la terminaison à k=n. La preuve de l’invariant seule ne garantit pas la terminaison."
+      "text": "Un algorithme additionne les entiers en les parcourant dans l’ordre. Le total après le rang n doit être la somme des termes effectivement lus. Une relation que l’on montre vraie au départ puis conservée à chaque étape s’appelle un invariant. Son intérêt est de donner une raison valable à chaque rang, même si on ne peut pas essayer toutes les entrées.\n\nOn va suivre la somme Sₙ = 1 + 2 + ⋯ + n pour n entier au moins égal à 1. Entre les rangs n et n + 1, le total reçoit exactement un nouveau terme, n + 1. Cette petite règle donne le passage sur lequel reposera la démonstration par récurrence."
     },
     {
       "title": "Explorer un motif",
-      "text": "Les sommes 1, 1 + 2 et 1 + 2 + 3 donnent 1, 3 et 6. On peut conjecturer que la somme Sₙ des entiers de 1 à n vaut n(n + 1)/2. L’égalité doit encore être établie pour tous les entiers n ≥ 1."
+      "text": "Les premières sommes valent S₁ = 1, S₂ = 3, S₃ = 6 et S₄ = 10. Ces nombres comptent les points d’un triangle rempli par rangées de longueurs 1, 2, …, n. Deux triangles de ce type peuvent former un rectangle de n rangées et n + 1 colonnes. Son nombre de points est n(n + 1), d’où la conjecture Sₙ = n(n + 1)/2.\n\nLes quatre premiers calculs permettent de contrôler la conjecture. Pour n = 4, la formule donne 4 × 5 ÷ 2 = 10. Ils ne couvrent que quatre rangs. La preuve doit expliquer comment obtenir la formule au rang suivant à partir de la formule au rang précédent."
     },
     {
       "title": "Initialiser et transmettre",
-      "text": "Au rang 1, S₁ = 1 = 1 × 2/2. Pour un n ≥ 1 arbitraire, suppose Sₙ = n(n + 1)/2. Alors Sₙ₊₁ = Sₙ + (n + 1). En remplaçant seulement Sₙ par la formule supposée au rang n, on obtient n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue avec n + 1 au lieu de n, pas une hypothèse supplémentaire. Le principe de récurrence conclut pour tous les rangs à partir de 1."
+      "text": "Écrivons P(n) pour « Sₙ = n(n + 1)/2 ». Initialiser signifie vérifier le premier rang annoncé. Pour n = 1, la somme vaut 1 et la formule donne 1 × 2 ÷ 2 = 1. Pour l’hérédité, fixe un entier n quelconque avec n ≥ 1 et suppose P(n). En utilisant la relation entre les sommes, on obtient Sₙ₊₁ = Sₙ + (n + 1) = n(n + 1)/2 + (n + 1).\n\nMets les deux termes au même dénominateur puis factorise : n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2. C’est la formule attendue quand on remplace n par n + 1. L’hypothèse s’utilise au rang n. La ligne de calcul démontre la propriété au rang suivant. L’initialisation et cette implication pour tout n ≥ 1 établissent la formule sur le domaine annoncé. Le calcul clé se lit aussi comme une seule ligne : n(n + 1)/2 + 2(n + 1)/2 = (n + 1)(n + 2)/2."
     },
     {
       "title": "Repérer une chaîne sans départ",
-      "text": "L’implication P(n) ⇒ P(n + 1) peut être vraie alors même que P(1) est fausse. Pour P(n) : « n ≥ 10 », l’implication est vraie dès n ≥ 1, mais le premier rang où P devient vraie est 10. Dans Exo7 et au MIT, repère à quel rang commence chaque preuve et à quelles valeurs elle s’applique."
+      "text": "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. L’exercice et le transfert permettent d’appliquer ces contrôles à d’autres sommes."
     }
   ],
   "exercise": {

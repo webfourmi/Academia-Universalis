@@ -1,5 +1,5 @@
 // BEGIN GENERATED CACHE VERSION
-const C = 'academia-v0.65.2';
+const C = 'academia-v0.66.0';
 // END GENERATED CACHE VERSION
 // All scripts, stylesheets, the entry page and the manifest/icons must be
 // available together: otherwise the active worker would serve a broken campus.

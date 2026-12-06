@@ -247,7 +247,53 @@ const civilisations = [
 },
 {
   "id": "migrations-humaines",
-  "revision": 2,
+  "revision": 3,
+  "quizComplement": [
+    [
+      "Combien valent 1,78 Ma en ka, sachant que 1 Ma = 1 000 ka ?",
+      [
+        "178 ka",
+        "1 780 ka",
+        "17 800 ka"
+      ],
+      1,
+      "On multiplie 1,78 par 1 000. On change d’unité en conservant le même âge.",
+      1
+    ],
+    [
+      "À Dmanisi, les outils des niveaux anciens précèdent les couches à fossiles. Quelle preuve soutient la présence la plus ancienne décrite ici ?",
+      [
+        "Les outils en contexte",
+        "Le seul volume du crâne D4500",
+        "La datation de White Sands"
+      ],
+      0,
+      "L’occupation ancienne est inférée à partir des outils et de leur place dans les couches datées. Les fossiles renseignent des niveaux ultérieurs.",
+      1
+    ],
+    [
+      "À Madjedbebe, l’OSL porte sur des grains du dépôt. Quelle vérification relie l’âge mesuré à une occupation ?",
+      [
+        "Identifier l’embarcation",
+        "Compter les sites du continent",
+        "Établir l’association des objets avec le sable daté"
+      ],
+      2,
+      "L’OSL renseigne les grains. Stratigraphie et remontages permettent d’évaluer si les objets se trouvent dans leur contexte de dépôt.",
+      4
+    ],
+    [
+      "Les premières dates de White Sands reposent sur des graines aquatiques susceptibles d’incorporer du carbone ancien. Quel contrôle teste directement cette difficulté ?",
+      [
+        "Dater une autre graine du même ensemble uniquement",
+        "Comparer avec du pollen terrestre et la luminescence des sédiments",
+        "Tracer deux itinéraires possibles"
+      ],
+      1,
+      "Les deux contrôles portent sur d’autres matériaux et dépendent de biais différents. Ils éprouvent l’hypothèse d’un âge artificiellement augmenté par le carbone des graines.",
+      5
+    ]
+  ],
     "revisionQuestions": [{"kind":"recall","prompt":"Convertissez 1,85–1,78 Ma en ka et expliquez ce que cette datation établit.","answer":"1. 1 Ma=1000 ka.\n2. 1,85×1000=1850 ka ; 1,78×1000=1780 ka.\n3. La borne 1850 ka est la plus ancienne.\n4. Les outils attestent une occupation locale dans les couches concernées, non la date du premier départ d’Afrique ni un itinéraire précis.","notionIds":["Datation et dispersion"],"difficulty":"application","remediation":"Dmanisi : premiers Homo en Eurasie"}],
   "title": "Les premières migrations humaines",
   "goal": "Distinguer dispersions du genre Homo et de Sapiens ; comparer quatre dossiers datés ; argumenter sur les limites des preuves.",
@@ -255,31 +301,31 @@ const civilisations = [
   "sections": [
     [
       "Une histoire de populations",
-      "Une dispersion désigne une extension géographique, non un voyage unique. Une présence archéologique établit une occupation, non la continuité d'une population ni son ascendance. Problématique : comment reconstruire des déplacements sans témoignages écrits ? Distinguez trois affirmations qui exigent chacune des preuves différentes : une population était présente dans un lieu, elle est arrivée par tel trajet, ses descendants sont restés dans la région. Une carte de sites répond d’abord à la première. Pour identifier un itinéraire, il faudrait relier des occupations successives dans l’espace et le temps et écarter les scénarios concurrents."
+      "Sur une carte de la préhistoire, quelques points séparés par des océans invitent à tracer des flèches. Pourtant, que sait-on entre deux points ? À Dmanisi, en Géorgie, les fouilles placent des occupations beaucoup plus anciennes que les populations dont on parle à Misliya, au Levant. La distance entre les deux sites est mesurable. Les relier par le même voyage confondrait des groupes et des événements séparés par plus d’un million d’années.\n\nUne dispersion est l’extension géographique de populations au fil des générations. Une occupation indique que des humains ont laissé une trace en un lieu. Pour passer de ce constat à un trajet, il faut relier des indices répartis dans l’espace et le temps. Pour démontrer une filiation, il faut encore des données de parenté. Nous allons interroger quatre points avec la même question : quel événement a laissé la trace, et jusqu’où cette trace autorise-t-elle à remonter ?"
     ],
     [
       "Dmanisi : premiers Homo en Eurasie",
-      "En Géorgie, les outils des couches anciennes ont été datés en 2011 entre 1,85 et 1,78 million d'années ; les fossiles de couches ultérieures avoisinent 1,77 million d'années. Ce cadre reste une estimation de la séquence de dépôts et de l’occupation locale. Les études de formation du site examinent aussi comment les niveaux fossilifères et les traces d’occupation ont été constitués. [1, 2] Pour comparer des dates, utilisez une unité commune : 1 Ma vaut 1 000 ka. Exemple résolu : 1,75 Ma × 1 000 = 1 750 ka. Dans le dossier de Dmanisi, distinguez les outils des niveaux les plus anciens et les fossiles provenant de niveaux ultérieurs. La présence d’un site à une date donnée fournit une borne pour la présence locale. La date du premier départ d’Afrique reste une autre question. [1, 2]"
+      "Dans les niveaux anciens de Dmanisi, l’étude de Ferring et ses collègues place des occupations entre 1,85 et 1,78 Ma. La chronologie fait notamment appel au paléomagnétisme, qui rapproche la polarité magnétique de dépôts de la succession connue des inversions du champ terrestre. Les outils de ces niveaux témoignent d’occupations antérieures aux couches à fossiles humains, situées vers 1,77 Ma. Il faut donc distinguer présence attestée par des objets et découverte de restes humains. [1, 2]\n\nMa signifie million d’années, ka millier d’années. Pour exprimer 1,78 Ma en ka, on multiplie le nombre de millions par mille, soit 1 780 ka. La valeur de 1,85 Ma devient de même 1 850 ka. Ces bornes situent les occupations étudiées. Pour rechercher une première sortie d’Afrique, il faudrait des indices antérieurs et une comparaison régionale, puisque l’existence du site suppose déjà des déplacements."
     ],
     [
       "Le crâne D4500",
-      "Associé à la mandibule D2600, ce crâne présente un volume endocrânien de 546 cm³ et une face projetée vers l'avant. Les cinq crânes du site documentent une diversité anatomique. Les auteurs proposent une seule lignée évolutive pour les premiers Homo : c'est une interprétation taxonomique, non une certitude. [3] La capacité endocrânienne donne une mesure approximative du volume qu’occupait le cerveau. Avec D4500, elle sert à tester une hypothèse simple : un volume élevé était-il indispensable à une présence ancienne hors d’Afrique ? Le crâne fragilise cette condition supposée. À lui seul, il ne précise ni l’itinéraire ni les techniques qui ont rendu cette présence possible. [3]"
+      "Un crâne et une mandibule peuvent renseigner la diversité de la population locale. Le crâne D4500, associé à la mandibule D2600, a une capacité endocrânienne d’environ 546 cm³, qui estime le volume de la cavité occupée par le cerveau. Avec les autres crânes du gisement, il pose une question de classification. Les différences observées pourraient-elles relever de la variabilité au sein d’une même population ? Les auteurs envisagent, plus largement, une seule lignée pour plusieurs fossiles attribués aux premiers Homo. Leurs mesures sont une observation. L’étendue de la lignée proposée est une interprétation qu’il faut encore confronter à d’autres séries. [3]\n\nLa présence de fossiles de petit volume endocrânien hors d’Afrique fragilise l’idée qu’un volume élevé était indispensable à la dispersion. Elle laisse ouvertes les réponses sur les itinéraires et les comportements qui l’ont rendue possible."
     ],
     [
       "Sapiens au Levant",
-      "Une étude de 2018 propose 177–194 milliers d'années pour le maxillaire Misliya-1. Sharp et Paces contestent l'interprétation de certaines mesures uranium-thorium. Leur réanalyse concerne les croûtes calcitiques : ils proposent un âge minimal de 60–70 ka, ce qui ne constitue pas une datation du décès de l’individu. Dans leur réponse de 2018, Hershkovitz et ses collègues maintiennent une estimation proche de 185 ka en s’appuyant notamment sur les silex chauffés et les autres éléments du dossier. [9] Le débat porte sur le poids des différentes preuves, pas seulement sur deux nombres opposés. Une date de présence ne suffit pas à démontrer une filiation avec les populations actuelles. [4, 5] Placez la plage 177–194 ka sur une droite des âges : 194 ka représente la borne la plus ancienne. Comparez ensuite avec une seconde plage, dans la même unité, avant de parler d’antériorité. La discussion sur Misliya porte aussi sur les matériaux et événements datés. La chronologie et l’identification du fossile doivent donc être examinées ensemble, avec leurs incertitudes respectives. [4, 5]"
+      "À Misliya, le maxillaire est attribué à Homo sapiens. L’équipe de Hershkovitz a proposé 177–194 ka en 2018. Sharp et Paces ont réexaminé les mesures uranium-thorium de croûtes calcitiques. Leur estimation de 60–70 ka est une proposition d’âge minimal tirée de ces croûtes. Ce nombre et l’intervalle publié pour le fossile ne datent donc pas exactement le même événement. Dans leur réponse, les premiers auteurs maintiennent une estimation proche de 185 ka en s’appuyant aussi sur d’autres indices, dont les silex chauffés. [4, 5, 9]\n\nPour lire le désaccord, relève d’abord la nature de chaque matériau. Demande ensuite s’il est plus ancien, contemporain ou plus récent que l’événement recherché. Une plage numérique étroite renseigne peu sur la présence humaine si le rapport entre le matériau et le fossile reste discuté."
     ],
     [
       "Sahul",
-      "Lorsque les mers étaient plus basses, Australie et Nouvelle-Guinée formaient le Sahul. Des traversées maritimes restaient nécessaires. À Madjedbebe, Clarkson et ses collègues associent des objets d’une bande stratigraphique à une chronologie OSL sur le sédiment et proposent un début d’occupation vers 65 ka. Cette date dépend de l’association des objets au sable daté. Les auteurs mobilisent des remontages et la stratigraphie pour défendre l’intégrité du contexte ; une discussion publiée porte sur le déplacement possible d’objets dans les dépôts. [6, 10] Sur la carte, distinguez l’étendue du Sahul aux basses mers, l’emplacement du site et un itinéraire hypothétique. Le contexte maritime rend les franchissements plausibles et nécessaires pour atteindre le Sahul, mais la position du site ne permet pas de choisir un point de départ, une traversée précise ou un type d’embarcation. [6]"
+      "Lorsque le niveau marin était plus bas, l’Australie et la Nouvelle-Guinée formaient le Sahul. Plusieurs passages maritimes restaient à franchir depuis l’Asie du Sud-Est. Ce contexte explique pourquoi une occupation ancienne du Sahul soulève une question sur les traversées. Il laisse une marge importante entre les passages physiquement possibles et une route démontrée.\n\nÀ Madjedbebe, Clarkson et ses collègues proposent une occupation remontant à environ 65 ka. La luminescence stimulée optiquement, ou OSL, estime le temps écoulé depuis la dernière exposition à la lumière qui a suffisamment remis à zéro le signal de grains minéraux. Ici, le matériau daté est le dépôt sableux. Pour associer cet âge aux objets, les auteurs discutent les couches et les remontages de fragments. D’autres travaux interrogent le déplacement possible des objets. Ce débat change la force du lien entre un âge du sédiment et une occupation. [6, 10]"
     ],
     [
       "Amériques",
-      "À White Sands, des empreintes humaines sont associées à des couches datées vers 23–21 milliers d'années. La datation de graines aquatiques pouvait être biaisée par du carbone ancien. Des mesures indépendantes sur pollen terrestre et sédiments confortent cette estimation. Elles ne fixent pas la route d'arrivée. [7] Une plante aquatique peut incorporer du carbone dont une partie est plus ancienne que la plante elle-même. Sa datation peut alors vieillir artificiellement l’horizon. À White Sands, les chercheurs ont testé ce problème avec du pollen terrestre et avec la luminescence de sédiments. Comparer ces résultats revient à comparer des méthodes dont les biais ne sont pas identiques. [7, 8]"
+      "À White Sands, des empreintes humaines sont associées à des niveaux situés vers 23–21 ka. Une première chronologie utilisait des graines de plantes aquatiques. Certaines plantes incorporent du carbone provenant de réservoirs plus anciens. Leur âge radiocarbone peut donc paraître trop élevé pour le moment où elles ont poussé.\n\nLes chercheurs ont soumis l’estimation à des contrôles sur du pollen terrestre et par luminescence des sédiments. La convergence renforce l’âge proposé parce que les mesures dépendent de matériaux et de biais différents. On peut ainsi défendre une présence près de White Sands au cours de cette période. La région d’origine des marcheurs et leur itinéraire relèvent d’autres preuves. [7, 8]"
     ],
     [
       "Méthodes et limites",
-      "La stratigraphie ordonne les dépôts ; le paléomagnétisme rapproche des inversions du champ terrestre de chronologies calibrées ; la luminescence stimulée optiquement (OSL) estime le temps écoulé depuis la dernière remise à zéro suffisante du signal par la lumière ; la thermoluminescence peut dater une chauffe. Le radiocarbone date du carbone organique et dépend de sa provenance. La génétique peut renseigner des parentés et des mélanges, mais non restituer seule un itinéraire exact. Application à la carte du cours : notez pour chacun des quatre points le nom, la date ou la plage, la nature de la preuve et une limite. Une légende doit préciser que les contours sont schématiques. Sans donnée reliant des points, évitez les flèches de déplacement. Pour comparer deux sites, exprimez leurs dates dans la même unité et précisez quels événements elles représentent."
+      "Compare Dmanisi et White Sands. Dans le premier dossier, les outils attestent une activité humaine et la chronologie porte sur les couches anciennes. Dans le second, les empreintes attestent le passage de personnes et plusieurs mesures situent les dépôts auxquels elles sont associées. Pour chaque dossier, la preuve de présence et la mesure d’âge sont deux étapes à raccorder.\n\nSur la carte du cours, associe à chaque point un âge, une trace et un événement daté. Un intervalle comme 177–194 ka se lit avec 194 ka du côté le plus ancien. Les distances et les âges donnent une chronologie des preuves disponibles. Une flèche d’itinéraire demanderait des données entre les points et une raison de retenir ce passage plutôt qu’un autre."
     ],
     [
       "Glossaire",
@@ -287,7 +333,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Comparer des dispersions suppose de convertir les unités, d’identifier ce que date chaque méthode et de replacer la trace dans son contexte. Une occupation datée établit une présence locale. L’itinéraire, la continuité et la filiation exigent chacun des indices supplémentaires."
+      "Le raisonnement part d’un objet, d’un fossile ou d’une empreinte. Il situe son contexte, explique la mesure et établit le lien avec une présence locale. Fixer un trajet, une continuité ou une parenté demande ensuite un autre dossier. Le prochain chapitre utilise la même démarche à une autre échelle : celle des déplacements autour de lieux de séjour."
     ]
   ],
   "diagram": [
@@ -407,7 +453,53 @@ const civilisations = [
 },
   {
   "id": "mobilites",
-  "revision": 2,
+  "revision": 3,
+  "quizComplement": [
+    [
+      "Des foyers quittent la vallée pour vivre en altitude. Deux personnes vont ensuite chercher de la pierre et reviennent au camp. Quel déplacement est logistique ?",
+      [
+        "La sortie de collecte avec retour",
+        "Le déplacement initial de la résidence",
+        "Les deux au même sens"
+      ],
+      0,
+      "La sortie se fait depuis un lieu de vie que les personnes rejoignent. Le premier trajet déplace le lieu de résidence.",
+      1
+    ],
+    [
+      "Des glands récoltés en automne peuvent être stockés puis grillés en hiver. Que renseigne un foyer où ils ont été grillés ?",
+      [
+        "La saison de la récolte à elle seule",
+        "L’activité de grillage",
+        "Le déplacement de tout le groupe"
+      ],
+      1,
+      "Le foyer documente la transformation. Le stockage peut séparer dans le temps la récolte et la cuisson.",
+      2
+    ],
+    [
+      "Quatre dents sur dix sont attribuées à l’automne, et plusieurs dents peuvent provenir du même animal. Que vaut la proportion directement calculable ?",
+      [
+        "40 % des animaux",
+        "60 % des animaux",
+        "40 % des dents étudiées"
+      ],
+      2,
+      "Le numérateur et le dénominateur comptent les dents. Pour calculer une proportion d’animaux, il faudrait identifier les individus distincts.",
+      5
+    ],
+    [
+      "Deux saisons de chasse sont attestées dans des couches mélangées. Quelle observation aiderait à tester une occupation continue ?",
+      [
+        "Des indices saisonniers indépendants dans une séquence de dépôts bien reliés",
+        "La taille d’une pierre isolée",
+        "Un foyer sans contexte"
+      ],
+      0,
+      "Une séquence lisible permet de vérifier si les indices appartiennent au même épisode ou à plusieurs visites.",
+      5
+    ]
+  ],
   "revisionQuestions": [{"kind":"recall","prompt":"Dix dents sont étudiées, quatre attribuées à l’automne. Calculez la proportion et discutez la résidence.","answer":"1. Diviser 4 par 10 : 0,4.\n2. Multiplier par 100 : 40 % des dents.\n3. Plusieurs dents peuvent appartenir au même animal ; ce n’est pas nécessairement 40 % des animaux.\n4. Des visites automnales répétées peuvent produire le même dépôt. Examiner les unités stratigraphiques et des indices saisonniers indépendants.","notionIds":["Mobilité saisonnière"],"difficulty":"analysis","remediation":"Comparer les preuves"}],
   "title": "Chasseurs-cueilleurs et mobilités",
   "goal": "Distinguer mobilité résidentielle et logistique, interpréter trois indices archéologiques et défendre une hypothèse réfutable.",
@@ -416,35 +508,35 @@ const civilisations = [
   "sections": [
     [
       "Habiter un territoire",
-      "La subsistance par chasse, pêche et collecte ne détermine pas une forme unique de résidence. Un territoire comprend des lieux de séjour, de prélèvement, de rencontre et de circulation. Les déplacements peuvent répondre aux variations des ressources, aux relations sociales ou aux besoins techniques. Un campement n’est qu’une partie de ce système. Pour raisonner à l’échelle d’un territoire, séparez le lieu d’habitation, le lieu de prélèvement et le lieu où les ressources sont préparées ou consommées. Un ensemble d’os découvert dans le lieu d’habitation n’implique pas que la chasse se soit pratiquée sur place. Les déplacements de personnes, de matériaux et de denrées posent donc des questions distinctes."
+      "Un foyer et quelques os indiquent qu’une activité s’est déroulée à cet endroit. Ils permettent plus difficilement de dire qui y a dormi, à quelle saison et pendant combien de temps. Pour répondre, il faut quitter l’échelle de l’objet et envisager un territoire, avec des lieux de séjour, de prélèvement, de rencontre et de circulation.\n\nDes chasseurs-cueilleurs peuvent déplacer leur résidence ou effectuer des sorties depuis un point stable. Le régime alimentaire renseigne les ressources exploitées. Pour reconstruire la mobilité, on cherche où elles ont été prélevées, transportées et consommées. Des restes de gibier près d’un foyer pourraient provenir d’une chasse à distance."
     ],
     [
       "Deux échelles de mobilité",
-      "Binford distingue les déplacements de résidence et les sorties spécialisées depuis une base. Dans le premier cas, le groupe déplace son lieu de vie ; dans le second, certains membres rapportent des ressources. Ces stratégies se combinent : elles ne constituent ni deux peuples figés ni deux stades d’évolution. [1] Exemple fictif : plusieurs foyers quittent leur vallée pour un séjour saisonnier en altitude. C’est un déplacement résidentiel. Deux personnes quittent ensuite ce camp et y rapportent des matières premières. Cette sortie est logistique. La recherche de vestiges doit porter sur la relation entre ces lieux, car un seul site peut conserver surtout la trace d’une des deux activités. [1]"
+      "Binford distingue deux échelles qui peuvent se combiner dans un même groupe. Lors d’un déplacement résidentiel, le lieu où vivent les personnes change. Une sortie logistique part d’un lieu de vie et le rejoint pour y rapporter une ressource ou y accomplir une tâche. [1]\n\nImagine des foyers quittant une vallée pour gagner un camp d’altitude. Ils changent de lieu de vie. Deux personnes vont ensuite chercher de la pierre et reviennent au camp. La seconde sortie ne crée pas une nouvelle résidence pour l’ensemble du groupe. L’archéologue peut retrouver beaucoup de déchets de taille sur le lieu du prélèvement et des objets finis au camp. Pour relier ces dépôts, il faudrait établir la provenance de la pierre et vérifier que les deux activités sont compatibles dans le temps."
     ],
     [
       "Calendriers et stockage",
-      "Le stockage peut différer la consommation et rendre avantageux le retour à un lieu. Mais il nécessite du travail, de la protection et des contenants adaptés. Une ressource abondante à une saison ne garantit pas sa disponibilité annuelle. Les décisions dépendent aussi du coût du transport et des risques. Construisez un calendrier avec trois colonnes : moment où la ressource est disponible, moment où elle est transportée et moment où elle est consommée. Un stockage peut dissocier ces moments. Ainsi, un déchet de consommation ne donne pas à lui seul la saison de récolte. Le calendrier constitue une hypothèse à confronter à des traces indépendantes."
+      "Le calendrier des ressources est une première contrainte. Un groupe peut se rendre sur place quand une ressource est disponible, déplacer celle-ci vers un autre lieu, ou la stocker. Le stockage sépare la récolte de la consommation. Un reste trouvé dans un foyer d’hiver peut provenir d’un prélèvement automnal.\n\nAvant d’interpréter une couche, écris les moments possibles de prélèvement, d’apport et de dépôt. S’ils peuvent tomber à des saisons différentes, il faut préciser lequel est éclairé par chaque reste. Cette distinction permet de comparer un retour saisonnier et une occupation plus longue avec des provisions."
     ],
     [
       "Le Levant à la fin du Pléistocène",
-      "Le Natoufien précède les premières sociétés agricoles du Levant. Des séjours prolongés sont compatibles avec une alimentation principalement issue de ressources sauvages. Le degré de mobilité varie selon les sites et les moments : une architecture durable ne suffit pas à démontrer une résidence continue. Le Natoufien fournit un contre-exemple à une succession simple qui ferait de l’agriculture la condition préalable de tout séjour prolongé. Sur un site donné, comparez la fréquence des réfections, la continuité des dépôts et les indices saisonniers. Un bâtiment entretenu suggère un investissement durable, compatible aussi avec des retours réguliers."
+      "Le Natoufien précède les premières sociétés agricoles du Levant. Des constructions durables et une économie qui exploite surtout des ressources sauvages peuvent coexister. La durée d’une occupation se discute par site et par phase. Un mur réparé atteste un entretien, mais une réparation pourrait avoir lieu au retour d’un groupe qui avait quitté le site.\n\nPour parler de séjours prolongés, rapproche les indices de plusieurs saisons de leur contexte de dépôt. La continuité des couches et de leurs surfaces aide à déterminer si ces indices appartiennent au même épisode. On peut alors examiner le cas de Hayonim, où l’indice saisonnier provient de la chasse."
     ],
     [
       "Étude originale : Hayonim",
-      "Lieberman (1991) analyse les couches de cément des dents de gazelles de Hayonim pour estimer leur saison de mort. L’auteur présente les résultats comme un argument en faveur d’une occupation annuelle de Hayonim. Dans son introduction (p. 47), il définit toutefois la sédentarité au sens large, par une occupation relativement longue sur plusieurs saisons et une modification anthropique du milieu. [2] Il faut distinguer cette définition de la résidence ininterrompue d’un même groupe. Elle repose sur la relation entre croissance dentaire et cycle annuel, ainsi que sur la qualité de conservation et du contexte. Une accumulation de visites distinctes reste à examiner. [2] Dans l’étude, la dent sert à estimer la saison de mort de la gazelle, à partir de la relation entre croissance du cément et cycle annuel. Présentez d’abord cette observation biologique. Pour en faire un indice de résidence, il faut ensuite relier la chasse, l’apport de la carcasse et le dépôt à une même séquence. Plusieurs saisons représentées sont compatibles avec plusieurs modalités d’occupation. [2]"
+      "À Hayonim, Lieberman étudie les couches du cément, le tissu qui recouvre la racine des dents de gazelles. Leur croissance varie au cours de l’année. L’état observé dans la dent peut servir à estimer la saison de mort. L’étude mobilise les saisons ainsi identifiées pour discuter une occupation étendue dans l’année. L’auteur précise dès l’introduction qu’il emploie la sédentarité au sens d’une occupation relativement longue sur plusieurs saisons avec modification du milieu. [2]\n\nPour passer de la gazelle au séjour humain, il faut un lien entre la mort, l’apport de l’animal et le dépôt des restes. Un ensemble plurisaisonnier peut provenir d’un séjour long ou de plusieurs visites réparties sur les saisons. Une couche issue de dépôts remaniés mélange parfois de tels épisodes. Le dossier invite donc à regarder comment les dents ont rejoint la couche étudiée."
     ],
     [
       "Comparer les preuves",
-      "Un mur renseigne sur l’investissement ; une pierre distante sur la circulation ; une dent sur un événement biologique. Aucun indice isolé ne démontre à lui seul un calendrier résidentiel. Les couches remaniées et les dépôts mêlés peuvent produire une fausse impression de continuité. Exemple fictif : sur dix dents provenant d’un même dépôt, quatre sont attribuées à l’automne. La proportion est 4 ÷ 10 × 100, soit 40 % des dents étudiées, et non nécessairement 40 % des animaux : plusieurs dents peuvent provenir du même individu. Ce résultat décrit l’échantillon. Si l’on ajoute des dents d’une autre couche, le total peut agréger deux occupations. Pour départager fréquentation longue et visites séparées, comparez les couches et recherchez des indices saisonniers indépendants."
+      "Prenons dix dents fictives dont quatre sont attribuées à l’automne. Le calcul 4 ÷ 10 donne 40 % des dents étudiées. Plusieurs dents pourraient provenir d’une seule gazelle. Le dénominateur changerait si l’on comptait des animaux distincts. Pour contrôler le calcul, identifie l’unité de comptage avant d’interpréter le pourcentage.\n\nUne trace de foyer confirme une activité dans une couche. Un mur indique un investissement. Une pierre provenant de loin indique une circulation du matériau. Cherche les observations qui réunissent ces indices de durée et de saison dans le même contexte. Une surface scellée, des remontages ou un autre indice saisonnier pourraient aider à départager les deux scénarios."
     ],
     [
       "Réseaux sociaux et ethnographie",
-      "Migliano et ses collègues ont mesuré les contacts de proximité chez des Agta et BaYaka contemporains. Les liens non familiaux peuvent favoriser les échanges de connaissances. Cette enquête constitue une comparaison méthodologique, non une observation de la préhistoire ; elle ne permet pas de transposer directement les pratiques actuelles aux populations anciennes. [3] L’ethnographie peut suggérer des relations à tester. Par exemple, si des contacts hors parenté facilitent des échanges, on peut chercher si la circulation d’une matière première s’accorde avec plusieurs réseaux plausibles. Le matériau seul laisse ouvertes des possibilités comme le déplacement, l’échange direct ou un transfert par étapes. [3]"
+      "Une étude des contacts chez des Agta et BaYaka contemporains examine comment les relations de proximité peuvent faciliter la transmission de connaissances. Elle montre l’intérêt d’observer des réseaux au-delà des seuls foyers. Ce terrain contemporain sert à formuler des hypothèses pour la préhistoire. Pour tester ces hypothèses, on chercherait des circulations de matières et des contextes compatibles avec des transferts directs, indirects ou des déplacements de personnes. [3]"
     ],
     [
       "Climat : tester plutôt que supposer",
-      "Une étude isotopique des dents de gazelles de deux sites de Galilée indique que le Dryas récent (environ 12 900 à 11 500 ans BP) y fut plus frais, sans preuve de diminution locale de la disponibilité en eau. Un changement climatique global ne se traduit donc pas partout par les mêmes contraintes. [4] Posez une prédiction testable avant d’attribuer la mobilité au climat. Une hypothèse de pénurie d’eau suppose des indices locaux compatibles avec une telle baisse, à rapprocher de la chronologie des occupations. L’étude de Galilée illustre l’intérêt de tester séparément température et disponibilité en eau. [4]"
+      "Supposons que des changements d’occupation résultent d’un manque d’eau. L’idée entraîne une prédiction : on devrait trouver un indice local de moindre disponibilité de l’eau, à la période des changements. Un refroidissement global permet de poser cette question sans fournir à lui seul la réponse locale.\n\nÀ partir de dents de gazelles, une étude en Galilée conclut à un refroidissement au Dryas récent sans trouver le signal attendu d’un assèchement local. Le dossier incite à distinguer température et eau disponible, puis à vérifier la chronologie avant de relier le climat à une pratique de mobilité. [4]"
     ],
     [
       "Glossaire",
@@ -452,7 +544,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Une dent peut renseigner une saison de chasse, un foyer une activité et un bâtiment un investissement. Pour reconstruire un calendrier de résidence, reliez les traces au sein de chaque couche, puis confrontez au moins deux scénarios et précisez l’observation qui permettrait de les départager."
+      "Une dent, un foyer et une construction éclairent chacun un événement différent. Pour les utiliser ensemble, identifie les unités de comptage, la saison des événements et la relation entre les couches. Le chapitre suivant applique cette prudence à un autre changement : la culture de plantes et les transformations des populations végétales."
     ]
   ],
   "diagram": [
@@ -619,7 +711,53 @@ const civilisations = [
 },
   {
   "id": "neolithiques",
-  "revision": 2,
+  "revision": 3,
+  "quizComplement": [
+    [
+      "Des personnes sèment chaque année une plante encore de type sauvage. Quel processus est directement décrit ?",
+      [
+        "Une domestication héréditaire établie",
+        "Une culture",
+        "Une dépendance alimentaire totale"
+      ],
+      1,
+      "Le semis est une intervention sur la croissance ou la reproduction. Une évolution héréditaire de la population demande une preuve supplémentaire.",
+      1
+    ],
+    [
+      "À Tianluoshan, les bases de type domestique passent de 27 % à 39 %. Quel est l’écart en points de pourcentage ?",
+      [
+        "12 points",
+        "44 points",
+        "39 points"
+      ],
+      0,
+      "On soustrait 27 de 39. Le résultat proche de 44 % est la variation relative quand on rapporte ces 12 points à 27 %.",
+      4
+    ],
+    [
+      "Le riz représente 24 % des restes végétaux comptés. Quelle affirmation les données soutiennent-elles directement ?",
+      [
+        "24 % des calories venaient du riz",
+        "24 % des habitants cultivaient du riz",
+        "24 % des restes végétaux du corpus sont du riz"
+      ],
+      2,
+      "Le dénominateur est un nombre de restes étudiés. Les différences de conservation et de comptage empêchent de le convertir directement en apport calorique.",
+      4
+    ],
+    [
+      "Des fossés sont documentés autour de parcelles humides. Que permettent-ils d’étudier en premier ?",
+      [
+        "L’aménagement du milieu",
+        "La fréquence d’un gène de la plante",
+        "La ration d’un habitant"
+      ],
+      0,
+      "Les fossés renseignent l’organisation du sol et de l’eau. Les caractères de la plante et les pratiques de consommation demandent d’autres indices.",
+      6
+    ]
+  ],
   "revisionQuestions": [{"kind":"recall","prompt":"À Tianluoshan, un caractère passe de 27 % à 39 %. Calculez l’écart en points et la hausse relative.","answer":"1. Soustraire : 39−27=12 points de pourcentage.\n2. Rapporter l’écart à la valeur initiale : 12÷27≈0,4444.\n3. Multiplier par 100 : hausse relative d’environ 44,4 %.\n4. Il s’agit de la fréquence du caractère dans les restes étudiés, pas de la part calorique du riz ni de la date initiale de domestication.","notionIds":["Indicateurs de domestication"],"difficulty":"analysis","remediation":"Chine : Tianluoshan"}],
   "title": "Néolithiques et domestications",
   "goal": "Distinguer collecte, culture, domestication et agriculture ; comparer quatre régions ; interpréter une série archéobotanique quantitative.",
@@ -628,39 +766,39 @@ const civilisations = [
   "sections": [
     [
       "Des néolithisations au pluriel",
-      "Le terme Néolithique désigne des configurations historiques variables. La poterie, la résidence durable, la production alimentaire et les outils polis ne constituent pas partout un ensemble simultané. La transition est étudiée régionalement, sans hiérarchie entre sociétés. Pour comparer deux régions, fixez une seule variable à la fois : présence de plantes, transformation de leurs caractères, aménagement du milieu ou dépendance de l’alimentation. Les dates correspondant à ces variables peuvent être différentes pour une même région. C’est à partir de cette distinction qu’on parlera de plusieurs néolithisations."
+      "Au bord d’un marais, des personnes aménagent un sol où poussent des plantes utiles. Dans un autre site, des restes végétaux témoignent de changements de la population cultivée. Ces traces racontent deux étapes possibles d’une histoire de la production. Selon la région, elles peuvent être séparées par une longue période ou apparaître dans un ordre différent.\n\nLe Néolithique désigne des configurations historiques variables. La résidence durable, la céramique, les outils polis et l’agriculture n’apparaissent pas partout ensemble. Pour comparer des néolithisations, précise le phénomène étudié et demande quel indice permet de le situer. [1]"
     ],
     [
       "Quatre concepts",
-      "Collecter consiste à prélever des ressources ; cultiver implique de favoriser la croissance des plantes ; domestiquer implique une transformation héréditaire de populations sous influence humaine ; une économie agricole repose principalement sur la production de ressources végétales cultivées et/ou animales élevées. Une plante cultivée peut encore présenter des caractères sauvages. [1] Exemple de raisonnement : une graine dans un foyer atteste qu’une plante est parvenue jusqu’au site. Une préparation répétée du sol peut étayer une hypothèse de culture. Une série de caractères héréditaires devenant plus fréquents apporte un autre type de preuve, utile pour discuter la domestication. La place de ces plantes dans l’alimentation exige des données supplémentaires. [1]"
+      "Collecter revient à prélever une ressource. Cultiver, c’est intervenir pour favoriser la croissance ou la reproduction de plantes, par exemple en semant ou en aménageant un sol. La domestication implique une transformation héréditaire de la population sous l’effet de relations durables avec les humains. L’agriculture renvoie ici à une organisation de la production alimentaire, dont l’importance pour la subsistance demande une enquête propre.\n\nSuppose qu’un groupe ressème des graines d’une plante encore morphologiquement sauvage. Cette action soutient une interprétation en termes de culture. Pour conclure à une domestication, il faut par exemple documenter un changement transmissible dans plusieurs échantillons successifs. Une meule peut documenter une transformation alimentaire sans distinguer une plante sauvage et une plante domestiquée. [1, 5]"
     ],
     [
       "Sélection et transmission",
-      "Lorsqu'une récolte favorise certains individus et que ceux-ci fournissent les semences suivantes, leur caractère héréditaire peut devenir plus fréquent. La sélection n'implique pas nécessairement un projet conscient. Chez certaines céréales, la rétention des graines facilite leur récolte mais limite leur dispersion naturelle. Lors de la récolte de certaines céréales, les grains qui se détachent spontanément peuvent tomber avant le passage du récolteur. Les plants dont les grains restent fixés peuvent alors contribuer davantage aux semences conservées. Si le caractère est transmis, plusieurs cycles peuvent modifier sa fréquence. Le mécanisme proposé doit être confronté aux échantillons et aux pratiques possibles."
+      "Chez certaines céréales sauvages, les graines se dispersent facilement à maturité. Si des personnes récoltent et ressèment surtout des épis dont les graines restent attachées, ces plantes peuvent contribuer davantage à la génération suivante. Il suffit que la méthode de récolte crée régulièrement cette différence de reproduction. Un choix explicite de caractères par les cultivateurs est une autre possibilité.\n\nPour mesurer une telle transformation, l’archéobotaniste compare des restes végétaux bien identifiés, situés dans les couches et rapportés à un ensemble de comparaison. Un changement de conservation ou un tri des échantillons peut modifier la proportion observée. La trajectoire est plus convaincante si plusieurs traces indépendantes indiquent des changements compatibles. [1, 2]"
     ],
     [
       "Proche-Orient : plantes et animaux",
-      "Les céréales, légumineuses et troupeaux ont des histoires distinctes. La synthèse de Zeder situe des pratiques de gestion de populations encore morphologiquement sauvages vers 11 500 ans calendaires BP ou auparavant. Les trajectoires concernent plusieurs secteurs du Proche-Orient plutôt qu'un unique village fondateur. [5] Pour étudier une plante ou un troupeau, organisez les observations dans l’ordre suivant : première présence attestée, premiers indices de gestion, indices de transformation biologique. La série repose sur des sites différents et sur des couches successives. Ce cadre explique pourquoi une date de gestion ne vaut pas à elle seule date de domestication. [5]"
+      "Au Proche-Orient, les données sur les céréales, les légumineuses et les animaux montrent l’intérêt de raisonner par espèce et par région. Dans l’argumentation de Zeder, la gestion des animaux peut être visible dans des profils d’âge et de sexe avant que certains changements morphologiques soient nettement documentés. Les rythmes diffèrent selon les matériaux étudiés. [5]\n\nCompare un troupeau où l’on conserve des femelles reproductrices à un assemblage de chasse. Une différence de mortalité peut orienter l’interprétation vers une gestion, si l’on maîtrise les autres causes possibles de sélection et la formation de l’assemblage. Il faut donc préciser l’indicateur et le processus attendu, avant d’utiliser un même seuil pour l’ensemble du Proche-Orient."
     ],
     [
       "Chine : Tianluoshan",
-      "Dans le Zhejiang, Fuller et ses collègues comparent des bases d'épillets de riz. Entre environ 6 900 et 6 600 ans avant le présent, le caractère de rétention des grains devient plus fréquent : 27 % puis 39 %. La part des restes de riz parmi les restes végétaux passe de 8 % à 24 %. Ces deux indicateurs ne mesurent pas la même chose. [2] Exemple résolu sur des chiffres fictifs : un caractère passe de 20 % à 30 %. L’écart est 30 − 20 = 10 points de pourcentage. La hausse relative, rapportée à la valeur de départ, vaut 10 ÷ 20 × 100 = 50 %. À Tianluoshan, calculez séparément ces deux grandeurs pour les deux indicateurs. Le nombre de restes dépend aussi de leur conservation, du prélèvement et du traitement des plantes. Il ne mesure donc pas directement leur apport calorique. Une hausse de fréquence des caractères de domestication ne permet pas non plus de dater précisément le début de la domestication. [2]"
+      "À Tianluoshan, dans le bas Yangzi, la base d’un épillet de riz peut renseigner la manière dont le grain s’est détaché. Fuller et ses collègues observent entre environ 6 900 et 6 600 ans une hausse de 27 % à 39 % des bases de type domestique. Ils relèvent aussi la hausse de 8 % à 24 % du riz parmi les restes de plantes et examinent les herbes qui accompagnent les cultures. [2]\n\nLe premier écart vaut 39 − 27 = 12 points de pourcentage. Rapporté à la valeur de départ, il vaut 12 ÷ 27, soit environ 44 %. Le second écart vaut 16 points, soit 200 % d’augmentation relative. Le premier calcul porte sur les bases de riz examinées. Le second compare le riz aux autres restes végétaux. Aucun des deux ne mesure directement la part des calories consommées : les plantes et leurs restes ne se conservent et ne se comptent pas de façon identique."
     ],
     [
       "Mexique : Xihuatoxtla",
-      "Dans le bassin du Balsas, des résidus microscopiques conservés sur des outils et dans des sédiments renseignent sur la présence précoce du maïs, vers 8 700 ans calendaires BP au moins. Les dates concernent le contexte étudié : elles ne désignent pas la première plante domestiquée. [3, 4] Comparez ce dossier à celui de Tianluoshan : à Xihuatoxtla on étudie des microrestes dans un contexte stratifié, tandis que l’évolution de la proportion des bases d’épillets est au centre du dossier sur le riz. La présence d’une plante, la fréquence d’un caractère et la dépendance alimentaire se discutent avec des séries différentes. [2, 3, 4]"
+      "Dans l’abri de Xihuatoxtla, au Mexique, les chercheurs identifient de l’amidon et des phytolithes associés à des outils et à leurs contextes. Les phytolithes sont de petites structures minérales produites par des plantes. Leur forme et la comparaison avec des séries de référence aident à reconnaître certains groupes végétaux. Ce dossier illustre l’intérêt de microvestiges quand les restes visibles à l’œil nu sont rares. [3, 4]\n\nLa chronologie du contexte et l’identification du microvestige restent deux arguments distincts. Pour dater l’usage d’une plante, précise comment le reste a rejoint l’outil ou la couche et comment cet ensemble est daté. Les preuves peuvent appuyer une présence dans ce contexte avec une portée différente de celle d’une série de caractères héréditaires bien conservés."
     ],
     [
       "Afrique occidentale et Nouvelle-Guinée",
-      "La synthèse comparative de Fuller aborde le mil perlé africain et les cultures à multiplication végétative des régions tropicales. Dans la vallée du Tilemsi, au Mali, des restes archéobotaniques documentent du mil perlé identifié comme domestiqué vers 2500–2000 avant notre ère. Ce repère local ne date pas la première culture ou domestication du mil dans l’ensemble du Sahara. [8] Les tubercules et plantes reproduites par fragments posent des problèmes différents des céréales : les critères fondés sur la dispersion des graines ne sont pas universels. [1] À Kuk, Denham et ses collègues associent stratigraphie, datations et microrestes végétaux. Ils distinguent trois étapes : exploitation végétale et certaines pratiques culturales vers 10 220–9 910 cal BP, culture sur buttes vers 6 950–6 440 cal BP, puis réseaux de fossés de culture vers 4 350–3 980 cal BP. [6] Denham, Golson et Hughes (2004) s’accordent sur l’exploitation végétale ancienne mais divergent sur le seuil à partir duquel parler d’agriculture : environ 10 000 cal BP pour Golson et Hughes, au moins 6 950–6 440 cal BP pour Denham. [7] Ces dates décrivent des aménagements et leurs interprétations, pas l’apparition d’un caractère domestique précis. Comparez cette archive du sol avec celle des bases d’épillets à Tianluoshan : la première renseigne d’abord sur la gestion du milieu et la seconde sur des caractères du riz. Dans les deux cas, la datation doit porter sur un contexte associé aux traces. [2, 6]"
+      "Au Mali, le dossier de la vallée du Tilemsi documente le mil perlé domestiqué avec des restes végétaux étudiés au regard de la chronologie du site. En Nouvelle-Guinée, Kuk Swamp offre une autre sorte de preuve. Des aménagements du marais, des buttes et plus tard des fossés permettent de discuter la gestion du milieu. [6, 7, 8]\n\nLes auteurs ont discuté du seuil à retenir pour parler d’agriculture à Kuk. On peut privilégier les premiers indices de pratiques culturales ou exiger un aménagement cultivé plus nettement documenté. Ces seuils répondent à des questions voisines. Pour comparer les deux dossiers, distingue ce que soutient un caractère observé sur un reste végétal et ce que soutient une transformation du sol."
     ],
     [
       "Domestication animale",
-      "La gestion des troupeaux peut être étudiée par les profils de mortalité selon l'âge et le sexe, les changements morphologiques et les données génétiques. Un profil de mortalité peut aussi dépendre de pratiques de chasse ou de conservation différentielle : croiser les preuves est indispensable. Un animal apprivoisé ne constitue pas à lui seul une population domestiquée. Un profil dominé par certaines classes d’âge peut être compatible avec la sélection des animaux abattus dans un troupeau, mais aussi avec une chasse sélective. Pour trancher, comparez plusieurs couches et recherchez si les différences de taille, de sexe ou de morphologie appuient la même interprétation. [5]"
+      "Pour les animaux, un profil d’abattage est une répartition des individus selon l’âge ou le sexe estimés à leur mort. Il peut éclairer le choix des sujets conservés ou tués. Des modifications de la taille ou de la morphologie, des indices d’alimentation et le contexte des os complètent le profil. [5]\n\nImagine un petit lot où les jeunes mâles dominent. Une gestion de troupeau est plausible si les femelles sont gardées plus longtemps. Une chasse saisonnière ciblée ou une conservation différentielle pourraient aussi produire un lot déséquilibré. Comparer plusieurs dépôts et plusieurs indicateurs est plus informatif que chercher un critère unique."
     ],
     [
       "Conséquences et causalité",
-      "La production alimentaire peut modifier le travail saisonnier, la densité de population, le stockage, les maladies et les paysages. Ces effets varient selon les contextes ; ni la croissance démographique ni les inégalités ne constituent une conséquence automatique à une date unique. Pour tester une cause, formuler une prédiction et chercher des données susceptibles de la réfuter. Pour tester si la production alimentaire entraîne une occupation plus dense, définissez d’abord un indice de densité indépendant des restes de plantes. Comparez ensuite des séquences de datation compatibles. Une hausse observée dans un habitat particulier ne permet pas de généraliser à tous les environnements ou d’isoler un effet unique."
+      "Les systèmes de production transforment le travail, le stockage et le rapport aux sols. Leurs conséquences dépendent des lieux et des périodes. Pour tester par exemple l’idée que le stockage a favorisé une résidence plus longue, il faut placer les deux changements dans la chronologie, puis rechercher des traces compatibles avec le mécanisme proposé. Le cas natoufien rappelle que des séjours prolongés peuvent aussi prendre appui sur des ressources sauvages. [1, 5]"
     ],
     [
       "Glossaire",
@@ -668,7 +806,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Les néolithisations regroupent des trajectoires régionales. Distinguez collecte, culture, domestication et dépendance alimentaire, puis associez chaque affirmation à l’indice qui peut l’étayer. Comparez les preuves avec des unités explicites et signalez leurs différences de conservation et d’échantillonnage."
+      "Pour comparer deux néolithisations, écris une question commune, puis indique la trace et le processus qu’elle éclaire pour chaque site. Un fossé peut documenter l’aménagement, une série d’épillets une transformation végétale. Pour conclure sur l’organisation de la production, articule ces indices avec la chronologie et les pratiques de subsistance."
     ]
   ],
   "diagram": [
@@ -892,38 +1030,84 @@ const civilisations = [
   "id": "villages-neolithiques",
   "revisionQuestions": [{"kind":"recall","prompt":"Pourquoi 13 hectares de tell ne suffisent-ils pas à estimer la population simultanée de Çatalhöyük ?","answer":"1. La surface totale cumule des occupations successives.\n2. Isoler les maisons contemporaines d’une phase.\n3. Multiplier leur nombre par une hypothèse explicite d’occupants par maison, en proposant une plage plausible.\n4. Discuter les bâtiments non résidentiels, les lacunes de fouille et les reconstructions. Sans ces données, aucun effectif précis n’est justifié.","notionIds":["Démographie archéologique"],"difficulty":"analysis","remediation":"Çatalhöyük"}],
   "title": "Villages et premières sociétés agricoles",
-  "revision": 2,
+  "revision": 3,
+  "quizComplement": [
+    [
+      "Une maison reconstruite est retrouvée juste au-dessus d’une maison plus ancienne. Qu’est-ce que ces deux niveaux attestent ?",
+      [
+        "Deux bâtiments occupés simultanément",
+        "Deux épisodes de construction successifs",
+        "Deux familles apparentées"
+      ],
+      1,
+      "Les couches superposées documentent une succession. Il faudrait une autre preuve pour attribuer les maisons à des groupes particuliers.",
+      2
+    ],
+    [
+      "Dans un modèle fictif, 40 maisons contemporaines logent chacune trois à six personnes. Quelle plage obtient-on ?",
+      [
+        "40 à 60 personnes",
+        "43 à 46 personnes",
+        "120 à 240 personnes"
+      ],
+      2,
+      "On multiplie les 40 maisons par les bornes du nombre d’occupants, soit 40 × 3 et 40 × 6, sous les hypothèses du modèle.",
+      2
+    ],
+    [
+      "Deux personnes sont inhumées sous la même maison. Quelle conclusion directe permet ce seul constat ?",
+      [
+        "Elles partagent un lieu de dépôt",
+        "Elles vivaient ensemble",
+        "Elles sont de la même famille biologique"
+      ],
+      0,
+      "La proximité est funéraire. Résidence commune et parenté biologique demandent des indices séparés.",
+      3
+    ],
+    [
+      "Combien d’années séparent 6700 et 6500 avant notre ère ?",
+      [
+        "20 ans",
+        "200 ans",
+        "1 200 ans"
+      ],
+      1,
+      "On calcule 6700 − 6500 = 200. Les nombres décroissent quand le temps avance vers notre ère.",
+      4
+    ]
+  ],
   "goal": "Comparer deux habitats, interpréter les indices de santé et discuter les modèles d'organisation sociale.",
   "prerequisite": "Repères facultatifs, sans obligation de suivre les cours précédents : Néolithiques et domestications.",
   "overview": "<p><strong>Introduction.</strong> Jéricho conserve des ouvrages collectifs et Çatalhöyük une longue succession de maisons et de sépultures. Que permettent ces vestiges de comprendre de l’habitat, de la santé et de l’organisation sociale ? On partira des traces de résidence, avant d’examiner les interprétations politiques et démographiques qu’elles peuvent soutenir.</p><p>Problématique : vivre ensemble transforme-t-il nécessairement la société ? 40 minutes / 2 heures / 4 heures.</p><p><strong>Passerelle facultative et approfondissement :</strong> Bioarchéologie et démographie : examiner les limites des estimations de population.</p>",
   "sections": [
     [
       "Habiter durablement",
-      "La sédentarité est une durée de résidence, non une absence de déplacements. Un village peut réunir des foyers qui exploitent des territoires éloignés. Les maisons, leurs reconstructions et leurs dépôts renseignent sur la durée d'occupation. Ne confondez pas la durée d’un bâtiment avec la durée du séjour de ses occupants. L’alternance entre sols, épisodes d’entretien et reconstructions est un indice plus précis qu’un bâtiment pris isolément. La recherche peut ainsi discuter une présence durable, même lorsqu’une partie des habitants continue de se déplacer."
+      "Un archéologue retrouve une maison sous une autre. S’agit-il d’un village deux fois plus peuplé, ou de deux générations qui ont construit au même endroit ? La question oblige à distinguer la durée d’un habitat et le nombre de maisons contemporaines. Elle change aussi notre façon d’interpréter des sépultures sous un sol ou une construction monumentale.\n\nLa sédentarité désigne ici une résidence durable. Les habitants peuvent continuer à se déplacer pour travailler, échanger ou faire paître leurs animaux. Des sols entretenus et des reconstructions renseignent l’investissement dans un lieu. Pour mesurer la continuité d’occupation, il faut établir l’ordre des épisodes et examiner les éventuels abandons."
     ],
     [
       "Jéricho",
-      "Tell es-Sultan se situe près d'une source permanente dans la vallée du Jourdain. Les dépôts remontent vers 10 500 avant notre ère. Au IXe–VIIIe millénaire, mur, fossé et tour témoignent d'un travail collectif. Leur fonction précise ne se déduit pas de leur seule monumentalité. [1] La tour, le mur et le fossé donnent des indices de construction et de coordination. Pour distinguer les fonctions envisagées, il faudrait comparer la relation entre les ouvrages, leur accès, le relief et les dépôts associés. Une réalisation collective peut mobiliser un groupe sans que nous connaissions la forme de l’autorité qui l’organise. [1]"
+      "Tell es-Sultan, près d’une source de la vallée du Jourdain, conserve des dépôts remontant vers 10 500 avant notre ère. Au IXe–VIIIe millénaire, mur, fossé et tour témoignent d’un travail de construction important. Leur présence offre un point d’appui pour discuter la coordination des personnes qui ont réalisé et entretenu ces ouvrages. [1]\n\nPour comparer des fonctions possibles, demande comment les éléments s’insèrent dans le relief, où se trouvent les accès et quels dépôts se trouvent autour. Une tour visible peut jouer plusieurs rôles. La mobilisation de travail documente une forme d’organisation collective avant que l’on puisse préciser une autorité politique ou une institution."
     ],
     [
       "Çatalhöyük",
-      "Sur le plateau anatolien, le tell étudié couvre environ 13 hectares et conserve une succession de dépôts atteignant près de 21 mètres. L'étude bioarchéologique situe son occupation entre 7100 et 5950 cal BCE. Une surface cumulée ne donne pas directement la population simultanée. Larsen et al. rapportent néanmoins une estimation de 3 500 à 8 000 habitants au maximum de la phase intermédiaire, fondée sur des reconstructions archéologiques des maisons et de leur densité ; ce n’est pas un recensement. [2] Il faut distinguer surface totale du site, surface occupée pendant une phase et incertitude sur le nombre de personnes par habitation. [2] Une maison reconstruite sur un même emplacement augmente l’épaisseur des dépôts sans ajouter deux maisons simultanées. Pour estimer la population d’une phase, il faudrait isoler les bâtiments contemporains et expliciter une hypothèse sur le nombre d’occupants de chacun. [2]"
+      "À Çatalhöyük, sur le plateau anatolien, les dépôts du tell oriental atteignent près de 21 mètres et le site couvre environ 13 hectares. Les phases étudiées s’étendent de 7100 à 5950 avant notre ère. La surface et l’épaisseur résultent d’une accumulation, avec des bâtiments et des couches qui se succèdent. Un bâtiment reconstruit accroît l’épaisseur sans augmenter le nombre de bâtiments utilisés au même moment. [2]\n\nPour une phase intermédiaire, la synthèse de Larsen et ses collègues mentionne une estimation de 3 500 à 8 000 habitants au maximum. Il s’agit d’une reconstruction à partir de l’habitat et de sa densité. Pour comprendre la largeur de la plage, suppose qu’un secteur fictif compte 40 maisons occupées simultanément, à raison de trois à six occupants chacune. Le modèle donne 120 à 240 personnes. Si des maisons étaient en réalité abandonnées ou utilisées autrement, le produit changerait. [2]"
     ],
     [
       "Maison et société",
-      "Les bâtiments et sépultures permettent d'étudier les groupes domestiques. Une proximité funéraire ne prouve pas une parenté biologique. Les différences de mobilier peuvent refléter l'âge, les pratiques rituelles ou les ressources, sans établir seules une hiérarchie politique. Pour interpréter une sépulture sous une habitation, distinguez le lieu de dépôt, les personnes qui ont organisé les funérailles et les relations entre les personnes enterrées. Des individus inhumés au même endroit peuvent appartenir à un groupe domestique, à un ensemble rituel ou à des épisodes distincts. L’espace seul ne donne pas leur généalogie. [2] En 2025, Yüncü et al. ont combiné 131 paléogénomes et des données archéologiques : les personnes inhumées ensemble étaient souvent proches parentes aux premières phases, mais fréquemment sans parenté génétique proche aux phases tardives. Parmi les liens dont la direction pouvait être reconstruite, les connexions par les lignées maternelles étaient plus nombreuses. Leur correctif du 3 juillet 2025 porte sur les dates de l’introduction du résumé structuré et la visibilité de tracés sur la figure 3. Ces résultats éclairent les pratiques funéraires et la parenté ; ils ne démontrent ni un matriarcat ni une règle universelle de résidence. [3]"
+      "Les sépultures sous les maisons rapprochent spatialement des individus. Pour y voir un groupe domestique, il faut établir le contexte et la continuité des usages. Pour y voir une famille biologique, il faut aussi des indices de parenté. Cohabiter, être enterré au même endroit et être apparenté sont trois relations que l’on peut étudier séparément.\n\nYüncü et ses collègues combinent 131 paléogénomes avec des données bioarchéologiques et archéologiques. Ils observent davantage de liens génétiques proches à l’intérieur des bâtiments aux premières phases, puis des inhumations associant plus souvent des personnes sans parenté proche aux phases tardives. Les connexions reconstruites passent plus souvent par les lignées maternelles. Ce résultat porte sur les personnes étudiées et sur leurs relations funéraires. Une règle de résidence ou la répartition du pouvoir exigerait des traces documentant la vie des groupes. [3]"
     ],
     [
       "Santé et démographie",
-      "Larsen et ses collègues distinguent trois phases d'occupation. Leur synthèse relie croissance et densité de population à des contraintes sanitaires et à une charge de travail accrue. Il s'agit d'une trajectoire locale, non d'une loi universelle. [2] Exemple résolu : de 9000 à 8600 avant notre ère, les valeurs diminuent quand le temps avance. La durée est donc 9000 − 8600 = 400 ans. Appliquez cette méthode aux phases de Çatalhöyük données dans l’exercice. Dans l’étude, la part des jeunes parmi certains individus inhumés varie entre phases. Les chercheurs la rapprochent de la natalité, mais les rites, la mortalité et la préservation influencent aussi l’ensemble observé. [2]"
+      "Pour comparer trois phases, il faut d’abord lire les dates dans le bon sens. De 7100 à 6700 avant notre ère, les nombres diminuent tandis que le temps avance. L’écart entre les bornes est donc de 400 ans. Une phase de 6700 à 6500 dure environ 200 ans et une phase de 6500 à 5950 environ 550 ans. Ce sont des durées dérivées des bornes utilisées dans l’étude. [2]\n\nLarsen et ses collègues examinent la santé, la charge de travail et des indices démographiques au cours de l’occupation. La part de jeunes dans un ensemble de restes humains peut renseigner la démographie. La mortalité, les pratiques funéraires et la conservation influencent aussi cette part. Il faut donc expliquer comment le corpus se forme avant de rapprocher un indice de juvénilité d’une variation de natalité. [2]"
     ],
     [
       "Mesurer les mobilités",
-      "La géométrie des os longs peut renseigner sur les contraintes mécaniques. Les signatures isotopiques et les traces d'usure dentaire des animaux complètent l'étude des pratiques pastorales. Chaque indicateur demande une interprétation contextualisée. [2] Distinguez la mobilité liée au travail des changements de résidence. Les os longs aident à discuter les efforts répétés, tandis qu’un changement dans les signatures des animaux peut éclairer des pratiques de pâturage. Une hausse de l’effort ou de la distance parcourue ne démontre pas que tout le village s’est déplacé. [2]"
+      "Des habitants qui se déplacent plus loin pour faire paître leurs troupeaux peuvent toujours rejoindre les mêmes maisons. Les os longs renseignent indirectement les contraintes mécaniques des activités répétées. Des signatures isotopiques ou l’usure des dents animales contribuent à discuter les pratiques pastorales. Chaque indicateur demande une mise en contexte. [2]\n\nPour distinguer une modification du travail et une modification de la résidence, cherche une relation entre l’évolution de ces indices et les changements de l’habitat. Déduire un déplacement collectif de l’augmentation possible de l’effort confondrait ces deux échelles."
     ],
     [
       "Comparer sans hiérarchiser",
-      "Jéricho et Çatalhöyük ne sont ni contemporains à toutes leurs phases ni représentatifs de tous les villages agricoles. Distinguer organisation collective, spécialisation du travail et institution politique. La comparaison avec les foyers chinois et américains de la leçon précédente ouvre des hypothèses plutôt qu'une chronologie universelle. Pour comparer les deux sites, choisissez le même axe, par exemple le travail collectif. À Jéricho, examinez la construction monumentale. À Çatalhöyük, examinez les reconstructions de maisons et la densité des dépôts. Les traces offrent des échelles différentes. Votre conclusion doit porter sur une forme de coordination précisément décrite, avec une limite propre à chaque dossier."
+      "Sur un même axe de comparaison, Jéricho peut informer la coordination d’un chantier et Çatalhöyük la reconstruction répétée d’unités domestiques. Les ouvrages et les maisons ne mesurent pas la même chose. La comparaison devient instructive si l’on indique ce que chaque site permet de dire sur une forme précise de travail collectif, puis quelle observation pourrait faire changer l’interprétation."
     ],
     [
       "Glossaire",
@@ -931,7 +1115,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Les bâtiments documentent des investissements et des usages. Les sépultures documentent un échantillon de pratiques funéraires et renseignent indirectement la population. Les rapprochements entre architecture, démographie et politique exigent des phases bien définies et des preuves distinctes. Pour vérifier votre comparaison, nommez le même critère dans les deux sites et précisez, pour chacun, une observation qui changerait votre interprétation."
+      "Un village est une succession de lieux construits, utilisés et transformés. Les traces d’architecture, les sépultures et les restes animaux en donnent des lectures différentes. Pour comparer deux villages, délimite les phases, choisis un critère commun et associe chaque conclusion à son propre corpus."
     ]
   ],
   "diagram": [
@@ -1073,7 +1257,53 @@ const civilisations = [
 },
 {
   "id": "methodes-archeologiques",
-  "revision": 2,
+  "revision": 3,
+  "quizComplement": [
+    [
+      "B repose sur A, la fosse C coupe B et D remplit C. Quel ordre va du plus ancien au plus récent ?",
+      [
+        "A, B, C, D",
+        "B, A, D, C",
+        "C, D, B, A"
+      ],
+      0,
+      "A précède le dépôt de B. C recoupe B et doit donc être plus récente. D remplit une fosse déjà creusée.",
+      1
+    ],
+    [
+      "Un charbon ancien a été redéposé lors du comblement d’une fosse. Que peut dater la mesure du charbon ?",
+      [
+        "Exactement le creusement",
+        "Le carbone du bois, qui donne une borne antérieure au redépôt si l’association est sûre",
+        "L’entrée ultérieure d’une racine"
+      ],
+      1,
+      "Le carbone s’est formé avant le redépôt. L’écart entre la croissance du bois et le comblement reste inconnu.",
+      3
+    ],
+    [
+      "Trois plages calibrées disjointes représentent 11 %, 5 % et 79 % de probabilité. Quel compte rendu est justifié ?",
+      [
+        "Un âge unique au milieu de la première plage",
+        "Une seule plage obtenue en supprimant les creux",
+        "Les trois plages et leurs poids, qui totalisent 95 %"
+      ],
+      2,
+      "Les poids s’additionnent mais les intervalles sont disjoints. Donner une moyenne efface les zones où le résultat est moins plausible.",
+      7
+    ],
+    [
+      "La datation d’un reste en eau douce semble trop ancienne parce que son carbone pourrait venir d’un réservoir ancien. Quelle démarche aide à vérifier ce biais ?",
+      [
+        "Comparer avec un échantillon terrestre bien associé et analyser la provenance du carbone",
+        "Passer la date de BP à Ma seulement",
+        "Déduire l’âge de la profondeur seule"
+      ],
+      0,
+      "Le contrôle compare deux matériaux dont les sources de carbone diffèrent. Il faut établir le rapport de chacun avec l’événement recherché.",
+      5
+    ]
+  ],
   "revisionQuestions": [{"kind":"recall","prompt":"Une fosse coupe deux sols superposés et contient un charbon ancien. Reconstituez l’ordre des événements.","answer":"1. Le sol inférieur précède le supérieur si la succession est intacte.\n2. Le creusement de la fosse est postérieur aux deux sols qu’il coupe.\n3. Le comblement est postérieur au creusement.\n4. Le charbon peut être résiduel : sa date renseigne le matériau, pas automatiquement le creusement. Contrôler son association et rechercher un échantillon pertinent.","notionIds":["Stratigraphie et résidualité"],"difficulty":"analysis","remediation":"Stratigraphie et Taphonomie"}],
   "title": "Méthodes archéologiques : de la trace à la preuve",
   "goal": "Construire une chronologie relative, interpréter une datation et distinguer observation, hypothèse et conclusion.",
@@ -1082,43 +1312,43 @@ const civilisations = [
   "sections": [
     [
       "Enquête et contexte",
-      "Une question de recherche détermine les données à recueillir. Le contexte associe position, unité stratigraphique, relations et circonstances de découverte. Un objet isolé perd une partie de sa valeur informative. Avant tout prélèvement, écrivez l’événement que vous cherchez à situer : construction, usage, abandon, dépôt ou perturbation. Un même lieu peut en conserver plusieurs. Chaque échantillon doit rester associé à l’unité et aux relations observées qui justifient son emploi."
+      "Au fond d’une fosse, un charbon est découvert dans la terre qui la remplit. Le laboratoire peut dater le carbone du fragment. La question de l’archéologue, elle, est de savoir quand la fosse a été creusée. Entre les deux, il faut reconstruire une suite d’événements : croissance du bois, éventuelle combustion, déplacement et enfouissement.\n\nLe contexte rassemble la position, le dépôt et les relations observées au moment de la fouille. Avant le prélèvement, on formule la question à laquelle la mesure doit répondre. Sans ce travail, une date précise peut être attribuée à un événement qui n’est pas celui qu’on cherche à situer."
     ],
     [
       "Stratigraphie",
-      "Dans une succession non perturbée, les dépôts supérieurs sont postérieurs aux dépôts inférieurs. Une fosse coupe des couches préexistantes ; son remplissage lui est postérieur. Enregistrer les relations plutôt que supposer que la profondeur seule suffit. Exemple fictif : une fosse recoupe deux sols superposés. Le sol inférieur précède le sol supérieur, puis vient le creusement, puis le comblement. Si la fosse contient un objet plus ancien que les deux sols, l’ordre des unités ne change pas. L’objet peut avoir été déplacé lors du comblement. Construisez d’abord l’ordre des événements, puis discutez la place des objets. La matrice de Harris représente les relations chronologiques directes entre unités : les plus anciennes en bas, les plus récentes en haut. Dans cet exemple, A puis B puis C puis D forment une chaîne ; on ne trace pas de lien redondant entre A et D. Deux unités sans relation établie ne sont pas nécessairement contemporaines. La matrice ne donne pas de durée ni de date absolue. [3]"
+      "Dans une succession non perturbée, une couche supérieure s’est déposée après celle sur laquelle elle repose. Quand une fosse coupe un sol, le recoupement indique que le sol existait déjà. Le comblement est encore plus récent que le creusement. Cette lecture repose sur les contacts observés autant que sur la profondeur. [3]\n\nDans la coupe fictive du chapitre, A est le dépôt du bas, B repose sur A, C est une fosse qui coupe B, et D remplit C. On obtient A, B, C puis D, du plus ancien au plus récent. La matrice de Harris représente des relations directes entre unités, avec les plus récentes en haut. A et D sont déjà reliés par la chaîne, donc on n’ajoute pas un lien direct. Des branches séparées peuvent rester impossibles à ordonner entre elles. Une chronologie relative ne mesure ni les durées ni les années civiles."
     ],
     [
       "Fouille et documentation",
-      "La fouille transforme irréversiblement le contexte. Plans, coupes, photographies avec échelle, coordonnées, fiches et inventaires permettent de documenter les observations. Le prélèvement doit répondre à une question et limiter les contaminations. Pour qu’un autre chercheur puisse contrôler le raisonnement, consignez l’observation et son interprétation séparément. Exemple : une limite sombre coupe le sol sur le plan de coupe est une observation. Cette limite correspond à un creusement est une interprétation à confronter à la forme et au remplissage."
+      "Fouiller fait disparaître la disposition initiale du dépôt. Une coupe, des photographies à l’échelle, des fiches et des coordonnées permettent d’en conserver une description vérifiable. Par exemple, on peut consigner qu’une limite sombre coupe le sol et que le remplissage est différent de la terre voisine. L’attribution à une fosse est ensuite confrontée à la forme, au profil et aux autres observations. [3]\n\nQuand on prélève un échantillon, son code reste lié à l’unité, à la position et au motif du prélèvement. Un autre chercheur doit pouvoir examiner le même enchaînement, depuis la description de la coupe jusqu’à l’interprétation d’une date."
     ],
     [
       "Taphonomie",
-      "Les processus naturels et humains modifient les assemblages entre dépôt et découverte. Les matériaux organiques disparaissent plus facilement dans certains milieux ; une absence observée ne prouve pas l'absence passée. Un matériau résiduel a été produit ou déposé une première fois avant d’être redéposé dans une unité plus récente. Un élément intrusif est entré dans un contexte déjà formé. Un charbon résiduel peut fournir un terminus post quem pour son redépôt si son association est sûre : le dépôt ne peut précéder la formation du carbone daté, mais peut lui être très postérieur. Cette borne demeure soumise aux incertitudes de datation. Une racine intrusive ne fournit pas une telle borne pour la formation initiale du dépôt. [4]"
+      "La taphonomie étudie les transformations entre la formation des traces et leur découverte. Un objet ancien redéposé dans une couche plus récente est résiduel. Un objet introduit après la formation de la couche, par exemple par un terrier, est intrusif. Dans les deux cas, la relation entre l’objet et le dépôt doit être vérifiée.\n\nSi un charbon résiduel est bien entré dans D au moment de son comblement, la formation du carbone qu’il contient précède le dépôt. La mesure peut fournir une borne après laquelle celui-ci s’est produit, un terminus post quem, avec ses incertitudes. Un fragment de bois ancien peut laisser une longue durée entre la croissance du bois et le comblement. Une racine récente ayant pénétré dans D ne fournit pas cette borne pour la formation initiale de D. [4]"
     ],
     [
       "Radiocarbone",
-      "Le carbone 14 décroît après la cessation des échanges de carbone d'un organisme. Une mesure conventionnelle n'est pas directement une date calendaire. La calibration corrige notamment les variations passées du carbone atmosphérique. [1, 2] Distinguez trois opérations : mesurer un signal, le convertir en âges calendaires possibles, l’attribuer à un événement. Pour un charbon, le signal renseigne le carbone du bois. Le rapport entre ce bois, son utilisation et le dépôt se défend à partir du matériau et de la stratigraphie. [1, 2]"
+      "Le carbone 14 est radioactif. Sa quantité diminue après l’arrêt des échanges de carbone de la matière organique. Le laboratoire mesure un signal qui, dans les conditions appropriées, permet de calculer un âge radiocarbone conventionnel. La teneur passée de l’atmosphère a varié : la conversion vers des âges calendaires utilise une courbe de calibration construite avec des échantillons indépendamment datés. [1, 2]\n\nÉcris les trois résultats à ne pas confondre : âge radiocarbone de l’échantillon, plages calendaires compatibles avec la mesure et événement archéologique interprété. L’association entre ces plages et une construction ou un comblement dépend toujours du contexte."
     ],
     [
       "Choisir la courbe",
-      "IntCal20 couvre les échantillons terrestres de l'hémisphère Nord jusqu'à 55 000 années calendaires BP. Pour les échantillons terrestres de l’hémisphère Sud, examiner la pertinence de SHCal20 et, en zone de transition, la provenance effective du carbone. Les échantillons marins demandent une autre courbe et une correction du réservoir local lorsque pertinente. [1, 2] Le choix dépend de la provenance du carbone. Pour un échantillon terrestre pertinent de l’hémisphère Nord, IntCal20 est une référence dans sa plage de couverture. Pour des ressources marines, la calibration doit tenir compte du réservoir marin. De l’eau douce contenant du carbone ancien peut aussi fausser l’âge apparent, comme dans le cas de White Sands étudié dans le cours sur les migrations. [1, 2]"
+      "IntCal20 sert pour les échantillons terrestres pertinents de l’hémisphère Nord et couvre jusqu’à 55 000 ans calendaires BP. SHCal20 répond à d’autres conditions atmosphériques dans l’hémisphère Sud. Pour un échantillon marin, la courbe et la correction éventuelle de réservoir local dépendent de la provenance du carbone. En eau douce, du carbone ancien peut aussi modifier l’âge apparent, comme dans le dossier de White Sands. [1, 2]\n\nCommence par le matériau et ses échanges de carbone. La position géographique du gisement ne suffit pas si l’organisme mesuré a tiré une partie de son carbone d’une autre source."
     ],
     [
       "Conventions chronologiques",
-      "ka signifie mille ans et Ma un million d’années. La convention radiocarbone BP prend 1950 comme origine. Un âge radiocarbone BP non calibré ne se convertit pas en date civile par une simple soustraction : il faut une calibration. cal BP désigne un âge calendaire rapporté à 1950. Ne pas supposer que toutes les publications utilisant ka adoptent la même origine ou la même méthode. Vérifier la convention et l’incertitude dans chaque article."
+      "Les unités ka et Ma représentent respectivement mille et un million d’années. Pour le radiocarbone, la convention BP fixe l’origine à 1950. Un âge BP non calibré reste dans l’échelle conventionnelle du radiocarbone. Le qualifier de cal BP suppose qu’une calibration a déjà eu lieu. Pour rapprocher deux valeurs, vérifie d’abord leur unité, leur origine temporelle et la méthode utilisée."
     ],
     [
       "Lire une date",
-      "Publier code laboratoire, mesure brute, incertitude, courbe utilisée et intervalles calibrés. Des intervalles disjoints peuvent être nécessaires. Historic England donne un exemple à trois plages totalisant 95 % de probabilité. [2] Exemple fictif : deux plages portent 60 % et 35 % de probabilité. Leur somme vaut 95 %, sans rendre plausibles les années situées dans le creux entre elles. Une moyenne unique peut tomber dans ce creux. Pour lire le résultat, recopiez chaque plage et sa masse de probabilité, puis vérifiez que les plages sont disjointes avant d’additionner les poids. Dans l’exercice sur GrA-24663, conservez les trois plages et leurs poids et indiquez qu’il s’agit des bornes arrondies selon le protocole de Historic England. [2] Les intervalles non arrondis sont 749–685, 666–638 et 567–385 cal BC. Le protocole arrondit ici vers l’extérieur à la décennie : 749 devient 750 et 685 devient 680, par exemple. On conserve les poids de probabilité indiqués pour les plages d’origine ; l’arrondi ne constitue pas un nouveau calcul de probabilité. [2]"
+      "La calibration peut donner plusieurs plages disjointes. Historic England présente pour GrA-24663 les plages 749–685, 666–638 et 567–385 cal BC, avec des masses de probabilité de 11 %, 5 % et 79 %. Elles totalisent 95 %. L’exercice utilise les bornes arrondies vers l’extérieur à la décennie, soit 750–680, 670–630 et 570–380. Les masses rapportées restent celles des plages calculées. [2]\n\nSi tu remplaces ces trois plages par une moyenne, le chiffre peut être dans un creux de probabilité. Il masque aussi la différence entre les trois masses. Rapporte le code de l’échantillon, la mesure et son incertitude, la courbe, les plages et le contexte. Ainsi, on peut examiner séparément la mesure et l’hypothèse historique qui lui donne un sens."
     ],
     [
       "Datations complémentaires",
-      "La dendrochronologie compare des séries de cernes ; la luminescence peut dater la dernière exposition à la lumière de grains minéraux dans des conditions adaptées. La méthode doit dater l'événement pertinent, non simplement un matériau associé. Pour choisir entre des méthodes, comparez l’événement que chacune éclaire. Les cernes d’un bois donnent des repères de croissance. La luminescence d’un sédiment peut renseigner la dernière remise à zéro suffisante du signal par la lumière avant l’enfouissement ; un blanchiment incomplet peut biaiser l’estimation. Un résultat indépendant est utile s’il teste le rapport entre le matériau et l’événement étudié."
+      "La dendrochronologie compare des séries de cernes et situe la croissance dans un calendrier si une série de référence convient. La luminescence d’un sédiment peut estimer le temps écoulé depuis la dernière exposition suffisante des grains à la lumière. Une exposition incomplète peut laisser un signal antérieur dans le sédiment.\n\nDans le cas d’un bois utilisé pour une construction, le dernier cerne conservé, l’abattage, la construction et le remploi peuvent être des événements distincts. Une seconde méthode devient informative quand elle aide à tester leur association. Précise ce qu’elle mesure et quels biais elle partage ou non avec la première."
     ],
     [
       "Argumentation et éthique",
-      "Une hypothèse doit rendre compte des observations et rester révisable. Chercher des preuves indépendantes, signaler les données manquantes, respecter les autorisations de fouille, la conservation et le traitement digne des restes humains. Pour le dossier de synthèse, prenez deux études puis formulez pour chacune cinq éléments : contexte, méthode, résultat, incertitude, hypothèse alternative. Exemple de comparaison : Jebel Irhoud met en relation silex chauffés, dent et couches, tandis que White Sands met à l’épreuve un âge tiré de graines aquatiques par des mesures indépendantes. Terminez en précisant quelle donnée changerait votre conclusion."
+      "Avant de défendre une conclusion, donne le contexte, la méthode, les résultats et leurs incertitudes. Formule ensuite une explication concurrente et la donnée qui la départagerait de la première. À Irhoud, on compare les événements renseignés par un silex chauffé et une dent. À White Sands, on éprouve une chronologie obtenue sur des graines par des mesures qui répondent à d’autres biais.\n\nLes autorisations, la conservation et le traitement digne des restes humains font partie du travail. La documentation permet de justifier les prélèvements et de conserver les informations nécessaires aux comparaisons futures."
     ],
     [
       "Glossaire",
@@ -1126,7 +1356,7 @@ const civilisations = [
     ],
     [
       "Synthèse",
-      "Situez d’abord la trace dans son contexte et ordonnez les événements. Choisissez ensuite une méthode adaptée au matériau, conservez les plages et incertitudes, puis justifiez le lien entre la mesure et l’événement que vous cherchez à dater."
+      "Ordonne les unités avec leurs relations directes. Demande ensuite quel événement a formé le matériau daté. Garde les plages et les incertitudes, puis justifie le passage entre la mesure et l’histoire du site. Cette méthode permet de rouvrir les cinq dossiers précédents avec une même grille d’enquête."
     ]
   ],
   "diagram": [

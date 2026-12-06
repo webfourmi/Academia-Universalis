@@ -23,7 +23,7 @@ const rows=JSON.parse(vm.runInContext(`
   if(applied||vectors)items=engineeringVectorQuizItems();
   else if(course.key==='math'){
    const quiz=id==='fondements-1'?mathModelQuiz:mathFoundationGuides[id]?.quiz;
-   items=(quiz||[]).map(item=>item.slice(2));
+   items=[...(quiz||[]),...(mathFoundationQuizComplements[id]||[])].map(item=>item.slice(2));
   }else{
    items=[lesson.quiz,lesson.practiceQuiz,...(lesson.quizComplement||[])];
    if(course.key==='histoire'&&id==='evolution-humaine')items.push(...evolutionQuizItems);

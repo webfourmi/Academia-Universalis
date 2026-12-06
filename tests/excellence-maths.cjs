@@ -160,7 +160,7 @@ assert.ok(result.rows.every(r=>r.prompts.every(Boolean)&&r.prompts.filter(x=>x==
 assert.equal(new Set(result.rows.map(r=>r.prompts[2])).size,30);
 assert.equal(createHash('sha256').update(JSON.stringify(result.legacy)).digest('hex'),
  '75e74757c840ceac71ea9da018d107219ad048a76a34b4c461098a2595dc561a','Les trente séminaires historiques sont à conserver sans modification');
-assert.match(result.root,/4k²\+4k\+1.*b²=2m².*1,999396/);
+assert.match(result.root,/4k²\+4k\+1.*b²=2m².*1,999396/s);
 assert.equal(1414**2,1999396);
 assert.equal((2**3)/(1**3),8);
 assert.ok(1/110>0.005);

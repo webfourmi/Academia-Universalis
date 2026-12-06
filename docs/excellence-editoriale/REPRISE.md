@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Candidate **V0.65.2**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Candidate **V0.66.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -17,11 +17,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.2**. Base V0.64.11, commit `5
 | 10 · quiz | [Audit](10-audit-quiz.md) et [relevé](10-inventaire-quiz.tsv). 379 clés contrôlées, quatre cours au seuil, 1 422 questions à compléter. |
 | 11 | [Priorités](11-priorites-quiz.md). Réécrire chaque chapitre sur le modèle des pilotes et reprendre son quiz dans le même lot. |
 | 12 · lot 1 | [Quiz des pilotes et du cycle I de logique](12-lot1-quiz.md). Trois cours complétés, sept cours au seuil. 31 suites statiques et test ciblé Chromium mobile réussis. |
-
 | 12 · lot 2 | [Réécriture de la fin du cycle I de logique](12-lot2-chapitres-logique.md). Deux chapitres réécrits et cinq questions par cours. 31 suites statiques, deux tests ciblés de logique et mise à jour PWA réussis. |
+
+| 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. Recette de mise à jour V0.66.0. |
 
 ## Prochain point de reprise
 
-Phase 12, lot 3. Réécrire « Propositions et connecteurs : et, ou, non, si » (`logique:connecteurs-logiques`, `logique-cycle2.js`) et mettre son quiz à jour dans le même lot. Poursuivre l’audit éditorial des autres chapitres par matière.
-
-La fusion relève de la phase 14 après les contrôles globaux et nouvelle validation.
+Terminer la recette V0.66.0, vérifier le déploiement et la version de la PWA. La réécriture de cette livraison porte sur les deux cycles I demandés. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.

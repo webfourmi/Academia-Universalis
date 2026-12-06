@@ -3492,6 +3492,31 @@ function offlineCourseDocument(course) {
        <h3>Révision espacée</h3>${markup(d.reviewSchedule)}${d.review.map(q=>'<details><summary>'+e(q.prompt)+'</summary>'+markup(q.answer)+'</details>').join('')}
        <h3>Références</h3>${mathMouvementSources()}<p><a href="#sommaire">Retour au sommaire</a></p></article>`;
     }
+    if(course.key==='math'&&/^fondements-[1-6]$/.test(lesson.id)){
+      const model=lesson.id==='fondements-1';
+      const guide=mathFoundationGuides[lesson.id];
+      const quiz=model?mathModelQuiz:[...guide.quiz,...mathFoundationQuizComplements[lesson.id]];
+      const contexts=mathFoundationQuizContexts[lesson.id]||{};
+      const inquiry=a1InquiryFor(course.key,lesson.id);
+      const reading=(model?mathModelCourse(lesson):mathFoundationCourse(lesson,guide))
+        .replace(/((?:id|href|aria-labelledby)="#?)(math-(?:problem|section-\d+))"/g,
+          (_,attribute,id)=>attribute+`copie-${index+1}-${id}"`);
+      return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2>
+        <h3>Prérequis et objectifs</h3><p>${text(lesson.prerequisite)}</p><p>${text(lesson.objective)}</p>
+        ${inquiry?`<h3>Une question avant la théorie</h3><p>${text(inquiry[0])}</p>
+          ${a1InquirySetupMarkup(inquiry)}<p>${text(inquiry[1])}</p>`:''}
+        ${reading}
+        <h3>Exercice</h3><p>${text(lesson.prompt)}</p><details><summary>Corrigé</summary><p>${text(lesson.solution)}</p></details>
+        <h3>Transfert</h3><p>${text(lesson.transfer)}</p><details><summary>Corrigé</summary><p>${text(lesson.transferSolution)}</p></details>
+        ${inquiry?`<h3>Réutiliser la notion</h3><p>${text(inquiry[4])}</p>
+          <p>Le retour corrigé et le rappel différé sont disponibles dans le campus.</p>`:''}
+        <h3>Quiz</h3>${quiz.map(([,,question,options,answer,why],i)=>`<p>${text(question)}</p>
+          ${contexts[i]?`<p>${text(contexts[i])}</p>`:''}
+          <ol>${options.map(option=>`<li>${text(option)}</li>`).join('')}</ol>
+          <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p></details>`).join('')}
+        <h3>Références</h3>${mathFoundationSource(lesson.source)}
+        ${lesson.id==='fondements-6'?mathSource('recurrence'):''}<p><a href="#sommaire">Retour au sommaire</a></p></article>`;
+    }
     const [caption,columns,rows]=lesson.diagram||[];
     const table=lesson.diagram?`<table><caption>${text(caption)}</caption><thead><tr>${columns.map(col=>`<th scope="col">${text(col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${text(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
     const vectorApplied=isEngineeringVectorLesson(course.key,lesson.id);

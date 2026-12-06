@@ -52,6 +52,23 @@ async function check(browser,width) {
       const citation=page.locator('li[id^=source-] a').first();
       assert.equal(await citation.getAttribute('target'),'_blank');
       assert.equal(await citation.getAttribute('rel'),'noopener');
+      if(width<500){
+        await page.evaluate(()=>jumpToStudySection('history-quiz'));
+        const principal=page.locator('#history-quiz');
+        assert.equal(await principal.locator('fieldset').count(),1,id);
+        const complement=page.locator('#lesson-quiz-complement');
+        if(id==='evolution-humaine'){
+          assert.equal(await page.locator('[data-evo-answer]').count(),4);
+        }else{
+          assert.equal(await complement.locator('fieldset').count(),4,id);
+          for(const input of await complement.locator('fieldset input:first-of-type').all()){
+            if((await input.getAttribute('value'))==='0')await input.check();
+          }
+          await complement.getByRole('button',{name:'Vérifier mes réponses'}).click();
+          assert.match(await complement.getByRole('status').textContent(),/[0-4] \/ 4/,id);
+          assert.equal(await complement.locator('[data-complement-feedback]').filter({hasText:/Réponse/}).count(),4,id);
+        }
+      }
     }
 
     await page.evaluate(()=>showSpace('Atelier'));

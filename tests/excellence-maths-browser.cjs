@@ -71,8 +71,17 @@ const {chromium,devices}=require('playwright');
   const copy=await page.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',lessons:mathFoundationLessons.slice(0,36)}));
   for (const [id,data] of openingCases) if(id!=='math-a1-13')assert.match(copy,data);
   assert.match(copy,/Un drone suit un segment de 120 m/);
+  const foundationCopy=await page.evaluate(html=>{
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const articles=Array.from(doc.querySelectorAll('article')).slice(0,6);
+   return articles.map(article=>({
+    answers:Array.from(article.querySelectorAll('summary')).filter(summary=>summary.textContent==='Réponse').length,
+    links:Array.from(article.querySelectorAll('[data-math-jump]')).every(link=>article.querySelector(link.hash))
+   }));
+  },copy);
+  assert.deepEqual(foundationCopy,Array.from({length:6},()=>({answers:5,links:true})));
   await page.evaluate(()=>showMath('fondements-2'));
-  assert.match(await page.locator('#math-section-1 + p').textContent(),/4k²\+4k\+1.*b²=2m²/);
+  assert.match(await page.locator('#math-section-1').locator('..').textContent(),/4k²\+4k\+1.*b²=2m²/s);
   const oldTransfer=page.locator('[data-math-transfer-feedback]');
   await page.evaluate(()=>jumpToStudySection('math-transfer'));
   assert.equal(await oldTransfer.locator('details').count(),0);

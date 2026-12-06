@@ -2,6 +2,7 @@
   "id": "fondements-5",
   "title": "Démonstrations et contre-exemples",
   "year": 1,
+  "revision": 2,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -16,19 +17,19 @@
   "sections": [
     {
       "title": "Démontrer une inégalité",
-      "text": "Pour tout réel x, x²≥0. En appliquant cette propriété à x=a−b, on obtient a²+b²≥2ab. L’égalité a lieu exactement lorsque a=b. Cette méthode permet de construire une borne sans tester une liste de valeurs."
+      "text": "On veut prouver que, pour deux réels a et b, la quantité a² + b² est au moins égale à 2ab. Quelques essais indiquent que cela fonctionne même lorsque l’un des nombres est négatif. Pour expliquer pourquoi, cherchons la différence entre les deux membres. En développant (a − b)², on obtient a² − 2ab + b². Or le carré d’un réel est positif ou nul. Donc a² + b² − 2ab ≥ 0, et ajouter 2ab aux deux membres donne l’inégalité.\n\nLa condition d’égalité apparaît au même endroit. Elle demande un carré nul, donc a − b = 0, soit a = b. Le choix de la différence transforme une comparaison en une propriété déjà connue, avec un cas d’égalité que les essais auraient pu laisser caché."
     },
     {
       "title": "Preuve directe",
-      "text": "Dans cette leçon, les variables n, a, b et k désignent des entiers, sauf indication contraire. Partir des hypothèses et déduire la conclusion. Si n est divisible par 4, alors n = 4k pour un entier k. Donc n = 2(2k) est pair. La rédaction fait apparaître l’entier 2k qui satisfait la définition."
+      "text": "Dans une preuve directe de P ⇒ Q, on suppose P et on enchaîne des étapes jusqu’à Q. Pour montrer que tout entier divisible par 4 est pair, soit n = 4k, avec k entier. Le produit 2k est entier, donc n = 2(2k) satisfait la définition de pair. La conclusion est lue dans l’écriture finale.\n\nContrôle d’abord le premier choix de la preuve. Si tu commences en écrivant directement n = 2m « puisque n est pair », tu as admis le résultat recherché. Si tu commences par n = 4k, tu traduis la seule divisibilité qui a été donnée. Dans une preuve, le sens du raisonnement compte autant que le calcul."
     },
     {
       "title": "Contraposée et absurde",
-      "text": "Pour montrer que n² pair entraîne n pair, suppose n impair. Alors n = 2k + 1 et n² = 2(2k² + 2k) + 1 est impair. C’est la contraposée. Pour une preuve par l’absurde, on suppose les hypothèses et la négation de la conclusion, puis on déduit une contradiction. Ici, supposer n² pair et n impair conduit à dire que n² est à la fois pair et impair."
+      "text": "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1."
     },
     {
       "title": "Réfuter un énoncé universel",
-      "text": "Un seul contre-exemple suffit s’il respecte les hypothèses et contredit la conclusion. L’énoncé « tout entier positif impair est premier » est réfuté par 9 = 3 × 3. Un exemple de nombre pair et composé ne convient pas, car il ne satisfait pas l’hypothèse. Regarde aussi « x² ≥ x » : 1/2 le réfute sur ℝ, car (1/2)² = 1/4 < 1/2, mais pas sur ℤ, dont 1/2 ne fait pas partie. Sur ℤ, x(x − 1) ≥ 0 : si x ≥ 1 les deux facteurs sont non négatifs ; si x ≤ 0 ils sont non positifs. Tout entier relève bien de l’un de ces cas. Tester plusieurs exemples favorables ne prouve pas une proposition universelle. En revanche, pour réfuter une proposition existentielle, il faut établir qu’aucun élément du domaine ne convient. Dans Exo7, repère les hypothèses conservées dans les preuves par contraposée."
+      "text": "Pour réfuter « tout entier positif impair est premier », on cherche un entier à la fois positif, impair et composé, c’est-à-dire égal à un produit de deux entiers strictement supérieurs à 1. Le nombre 9 convient, puisque 9 = 2 × 4 + 1 et 9 = 3 × 3. Le nombre 2 ne conviendrait pas : il est hors du domaine des entiers impairs. Le nombre 7 appartient au domaine, mais satisfait la conclusion.\n\nQuand tu relis un argument, contrôle le domaine, l’hypothèse et la conclusion. Une preuve directe part de l’hypothèse, une contraposée part de la conclusion niée, et un contre-exemple garde l’hypothèse vraie tout en faisant échouer la conclusion. Choisis ensuite la méthode qui donne une première étape exploitable."
     }
   ],
   "exercise": {
