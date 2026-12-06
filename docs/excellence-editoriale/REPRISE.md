@@ -16,8 +16,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 | 9 | [Validation](09-validation.md). Style des trois pilotes accepté. Règle des cinq questions de quiz inscrite dans la charte. |
 | 10 · quiz | [Audit](10-audit-quiz.md) et [relevé](10-inventaire-quiz.tsv). 379 clés contrôlées, quatre cours au seuil, 1 422 questions à compléter. |
 
+| 11 · quiz | [Priorités](11-priorites-quiz.md). Enchaînement établi à partir de l’inventaire et des cycles. |
+
 ## Prochain point de reprise
 
-Phase 11, volet quiz. Prioriser les compléments des pilotes et du premier cycle de logique. Poursuivre l’audit éditorial des autres chapitres par matière.
+Phase 12, lot 1. Compléter les trois leçons du cycle I de logique, donner les données nécessaires dans la question d’Irhoud et vérifier les quiz des deux parcours de vecteurs. Poursuivre l’audit éditorial des autres chapitres par matière.
 
 La fusion relève de la phase 14 après les contrôles globaux et nouvelle validation.
