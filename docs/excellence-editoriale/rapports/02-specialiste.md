@@ -1,0 +1,9 @@
+# Passe 2 · Professeur spécialiste
+
+6 décembre 2026. Contrôle du raisonnement sur les textes livrés.
+
+**Histoire.** Refaire la lecture de l’arbre à partir des deux jonctions. Une relation de groupe frère se lit par la récence du nœud partagé. La frise ne fournit ni cette relation ni une preuve de contact. Pour Irhoud, 315 − 34 = 281, 315 + 34 = 349, 286 − 32 = 254 et 286 + 32 = 318. Intersection 281–318 ka, largeur 37 ka. Ce calcul garde son sens descriptif quand les méthodes partagent certaines hypothèses de contexte. Le résultat de la dent dépend du modèle de dose et l’âge minimal d’Omo I a une justification stratigraphique distincte. La conclusion ne transforme pas le classement anatomique en filiation individuelle.
+
+**Mathématiques.** Refaire les projections et reconstructions d’angle : pour 120 m à +30°, 60√3 horizontalement, 60 verticalement, norme 120. Pour (−3 ; 4), quadrant II et angle 126,87°. Vérifier les deux limites du quotient du chariot et l’égalité à 12 m/s. Dans le plan, calcul indépendant des dérivées (3 ; 4 − 2t), vitesse horizontale de 3 m/s au sommet et norme √13 m/s à t = 1. Pour |t − 2|, limites unilatérales différentes. Pour deux erreurs bornées par 0,01 m, le majorant sur la différence est 0,02 m et la division donne bien 0,2 ou 2 m/s selon le pas. La distinction entre tangente du graphique temps-position et tangente spatiale est explicitée.
+
+**Logique.** Vérifier que le raisonnement est cité en entier. Reformuler avec « puisque » dans deux positions, ce qui déplace les mots mais laisse les rôles. Dans l’exemple de la salle B, sa disponibilité est compatible avec une capacité insuffisante. Le même test écarte une implication nécessaire du dépassement vers le financement si une dépense peut être supprimée. Le cours distingue une raison qui plaide pour une décision et une déduction qui prétend imposer sa conclusion. La charité est rapportée à la fidélité au passage, avec des preuves à chercher.

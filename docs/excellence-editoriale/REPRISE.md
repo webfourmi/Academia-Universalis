@@ -11,9 +11,10 @@ Branche `excellence-editoriale`. Candidate **V0.65.0**. Base V0.64.11, commit `5
 | 4 | [Architecture des chapitres](04-architecture.md). Projection vérifiée dans les lecteurs existants et les générateurs. |
 | 5 | [Comité éditorial virtuel](05-comite.md). Six passes et six preuves attendues, statut des évaluations explicite. |
 | 6 | [Comparaison avant/après](06-avant-apres.md). Trois chapitres intégrés, générateurs vérifiés, 31/31 suites statiques. |
+| 7 | [Réception éditoriale](07-reception-editoriale.md). Six rapports, barèmes recalculés 93, 96 et 95/100. Contrôles techniques à confirmer en phase 8. |
 
 ## Prochain point de reprise
 
-Phase 7. Exécuter six lectures distinctes sur le texte livré, intégrer leurs observations et appliquer le barème sur 100 aux trois pilotes.
+Phase 8. Achever les essais de navigation, lecture, stockage, mise à niveau et hors connexion, y compris depuis la V0.64.11. Corriger toute régression et documenter les limites.
 
 La phase 9 demande la validation personnelle du style sur les trois pilotes. La phase 10 et la fusion sont soumises à cette décision.
