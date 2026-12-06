@@ -54,7 +54,8 @@ const releaseBaselines=[
   ['0fdde0752ca8806db1eb1662f7b02ee6c2b82d30','V0.66.0','academia-v0.66.0'],
   ['d358fe4f78253cd538d472e44c8acdbff2d8f10d','V0.67.0','academia-v0.67.0'],
   ['4f8c8ce0d53dfb6a774b5cb1f10ab09831898084','V0.68.0','academia-v0.68.0'],
-  ['fa0c1c6ab595a7fceeec0b8ee4a27bd2d60b7cbc','V0.69.0','academia-v0.69.0']
+  ['fa0c1c6ab595a7fceeec0b8ee4a27bd2d60b7cbc','V0.69.0','academia-v0.69.0'],
+  ['866dd354eaf60aa740635214d9f786d4b5cb43b2','V0.70.0','academia-v0.70.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -86,14 +87,13 @@ async function verifyUpgrade(base,version,oldCache){
   }
   const logicUpgrade=oldCache==='academia-v0.64.10';
   const editorialUpgrade=oldCache==='academia-v0.64.11';
-  const editedChapters=oldCache==='academia-v0.66.0'?
-    [['philosophie','socrate'],['litterature','odyssee'],['psychologie','methodes']]:
-    oldCache==='academia-v0.67.0'?
-      [['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']]:
-    oldCache==='academia-v0.68.0'?
-      [['methode','verification'],['informatique','fichiers-csv'],['informatique','recherche-dichotomique']]:
-    oldCache==='academia-v0.69.0'?
-      [['logique','contre-modeles-predicats'],['logique','boole'],['robotique','reperes-odometrie']]:[];
+  const editedChapters={
+    'academia-v0.66.0':[['philosophie','socrate'],['litterature','odyssee'],['psychologie','methodes']],
+    'academia-v0.67.0':[['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']],
+    'academia-v0.68.0':[['methode','verification'],['informatique','fichiers-csv'],['informatique','recherche-dichotomique']],
+    'academia-v0.69.0':[['logique','contre-modeles-predicats'],['logique','boole'],['robotique','reperes-odometrie']],
+    'academia-v0.70.0':[['logique','logique-portee-substitution'],['robotique','automate-latence'],['robotique','portfolio-reception']]
+  }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
       const key=course+':'+id;

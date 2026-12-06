@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.69.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.70.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -27,8 +27,10 @@ Branche `excellence-editoriale`. Version publiée **V0.69.0**. Base V0.64.11, co
 
 | 12 · lot 6 | [Méthode I et informatique du premier semestre](12-lot6-cycle-i-methodologie-informatique.md). 15 chapitres et 75 questions intégrés. 31 suites statiques et 52 suites navigateur réussies. Migration ciblée depuis V0.68.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 7 | [Logique et robotique AU‑01](12-lot7-logique-cycle-ii-robotique-au01.md). 14 chapitres et 70 questions dans les deux parcours. 31 suites statiques et 53 suites navigateur réussies. Migrations depuis V0.69.0 et V0.68.0 vérifiées. Publication en cours. |
+| 12 · lot 7 | [Logique et robotique AU‑01](12-lot7-logique-cycle-ii-robotique-au01.md). 14 chapitres et 70 questions dans les deux parcours. 31 suites statiques et 53 suites navigateur réussies. Migrations depuis V0.69.0 et V0.68.0 vérifiées. Publication contrôlée sur GitHub Pages. |
+
+| 12 · lot 8 | [Logique III et robotique AU‑01, semestre II](12-lot8-logique-cycle-iii-robotique-au01-s2.md). 14 chapitres et 70 questions intégrés. 31 suites statiques et 54 suites navigateur réussies. Migration depuis V0.70.0 vérifiée. Publication en cours. |
 
 ## Prochain point de reprise
 
-Contrôler la mise en ligne de la V0.70.0. Les chapitres et les contrôles sont recensés dans le [bilan du lot 7](12-lot7-logique-cycle-ii-robotique-au01.md).
+Contrôler la mise en ligne de la V0.71.0. Les chapitres, les contrôles et les identifiants de reprise figurent dans le [bilan du lot 8](12-lot8-logique-cycle-iii-robotique-au01-s2.md).
