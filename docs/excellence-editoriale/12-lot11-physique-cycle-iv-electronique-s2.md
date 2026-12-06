@@ -36,7 +36,7 @@ Trois tableaux d’origine relient les données aux résultats dans les exemples
 ### Références de vérification
 
 - Oscillations, propagation et acoustique. [OpenStax, pendules](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums), [mathématiques des ondes](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves) et [célérité du son](https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound).
-- Optique. [OpenStax, interférences de Young](https://openstax.org/books/university-physics-volume-3/pages/3-summary), [diffraction à deux fentes](https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction), [réflexion totale](https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection) et [formation des images](https://openstax.org/books/university-physics-volume-3/pages/2-summary).
+- Optique. [OpenStax, interférences de Young](https://openstax.org/books/university-physics-volume-3/pages/3-summary), [diffraction à deux fentes](https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction), [réflexion totale](https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection) et [formation des images](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses).
 - Circuits continus. [OpenStax, loi d’Ohm](https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law), [lois de Kirchhoff](https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules) et [force électromotrice et résistance interne](https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force).
 - Instrumentation et réponse transitoire. [OpenStax, voltmètres et ampèremètres](https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments) et [circuits RC](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits).
 - Commande et électronique de puissance. [Texas Instruments, fiche du pilote DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf) et [Arduino, commande PWM](https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino).
@@ -45,6 +45,12 @@ Trois tableaux d’origine relient les données aux résultats dans les exemples
 
 - Les données du catalogue ont été comparées à la V0.73.0. Les identifiants, activités, éléments d’évaluation, titres et positions des sections et quiz historiques correspondent.
 - 33 résultats numériques ont été reproduits dans un calcul indépendant, du pendule au diviseur en charge. L’inventaire dénombre 128 leçons sur 379 au seuil des cinq questions.
+
+- 31 suites statiques réussies. Le générateur a contrôlé 137 ressources critiques et 51 facultatives. La compilation et le test C++ d’AU‑01 réussissent.
+- 57 suites navigateur réussies après relance du test ciblé. Ce dernier ouvre le panneau des laboratoires avant d’interagir avec les commandes de simulation.
+- Sur Chromium mobile, les 55 réponses ont été soumises et retrouvées après rechargement hors connexion. Les trois tableaux, les renvois et les copies hors connexion ont été vérifiés. Les quatre laboratoires d’électronique ont recalculé leurs résultats et enregistré des comptes rendus. Celui du circuit RC a aussi été rouvert hors connexion.
+- Les six laboratoires de physique sont accessibles. Les résultats des cinq laboratoires à prédiction numérique ont été comparés aux calculs de leurs exemples.
+- La migration ciblée depuis la V0.73.0 conserve quatre annotations, six tentatives historiques dont deux quiz d’application de physique, et un compte rendu de laboratoire RC. La vérification inclut l’installation, le manifeste et la reprise hors connexion.
 
 ## Point de reprise
 

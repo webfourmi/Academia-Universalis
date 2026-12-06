@@ -35,7 +35,7 @@ Branche `excellence-editoriale`. Version publiée **V0.73.0**. Base V0.64.11, co
 
 | 12 · lot 10 | [Physique III et mathématiques appliquées du semestre II](12-lot10-physique-cycle-iii-maths-appliquees-s2.md). Douze chapitres et 60 questions. 31 suites statiques et 56 suites navigateur réussies. Migration depuis la V0.72.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 11 | [Physique IV et électronique du semestre II](12-lot11-physique-cycle-iv-electronique-s2.md). Onze chapitres réécrits et 55 questions corrigées. Recette et publication en cours. |
+| 12 · lot 11 | [Physique IV et électronique du semestre II](12-lot11-physique-cycle-iv-electronique-s2.md). Onze chapitres et 55 questions. 31 suites statiques et 57 suites navigateur réussies. Migration depuis la V0.73.0 vérifiée. Publication en cours. |
 
 ## Prochain point de reprise
 
