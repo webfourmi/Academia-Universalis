@@ -1,6 +1,6 @@
 # Phase 12 · Lot 3 · Histoire et mathématiques, année 1
 
-Candidate V0.66.0. Le périmètre suit les menus de l’application. « Origines et méthodes » en histoire et « Fondements » en mathématiques comptent chacun six chapitres. Le chapitre de vecteurs reste accessible par ses deux parcours et dispose de six questions.
+Version V0.66.0 publiée le 6 décembre 2026. Le périmètre suit les menus de l’application. « Origines et méthodes » en histoire et « Fondements » en mathématiques comptent chacun six chapitres. Le chapitre de vecteurs reste accessible par ses deux parcours et dispose de six questions.
 
 ## Avant et après
 
@@ -56,4 +56,4 @@ Relectures réalisées en interne. Les références secondaires et les accès re
 
 ## Mise à jour
 
-La [demande de fusion n° 103](https://github.com/webfourmi/Academia-Universalis/pull/103) porte la V0.66.0. Le prochain contrôle de livraison consiste à confirmer que GitHub Pages sert le nouveau numéro de version et le cache correspondant.
+La V0.66.0 a été intégrée dans `main` par la [demande de fusion n° 103](https://github.com/webfourmi/Academia-Universalis/pull/103), commit `0fdde0752ca8806db1eb1662f7b02ee6c2b82d30`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47637535724) a réussi. Le site public sert le numéro V0.66.0 et le service worker `academia-v0.66.0`. La réponse HTTP a été comparée octet pour octet au manifeste de version, à la page d’entrée, au service worker et aux fichiers des deux matières. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
