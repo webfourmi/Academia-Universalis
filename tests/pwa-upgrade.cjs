@@ -59,7 +59,8 @@ const releaseBaselines=[
   ['74eafa00b2c11c715df69b588c9bde718cc8c740','V0.71.0','academia-v0.71.0'],
   ['4f37242a333d3e791151eebe949684e25328188e','V0.72.0','academia-v0.72.0'],
   ['43b4218606e3ed1fd2ae467c591a21edc5b245cc','V0.73.0','academia-v0.73.0'],
-  ['e48dd02e4a0654966478db38ef57aaae5e70dbfa','V0.74.0','academia-v0.74.0']
+  ['e48dd02e4a0654966478db38ef57aaae5e70dbfa','V0.74.0','academia-v0.74.0'],
+  ['474f9a63a6438919b6ffe4df2e598f95892f4638','V0.75.0','academia-v0.75.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -100,7 +101,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.71.0':[['physique','forces'],['physique','gravitation-chute'],['mathematiques-appliquees','equations-calibrage']],
     'academia-v0.72.0':[['physique','etats-matiere'],['physique','entropie-second'],['mathematiques-appliquees','integration-matrices'],['mathematiques-appliquees','rang-projection']],
     'academia-v0.73.0':[['physique','oscillations-pendules'],['physique','lentilles-images'],['electronique','circuits'],['electronique','composants-rc']],
-    'academia-v0.74.0':[['physique','charges-coulomb'],['physique','induction-ondes-em'],['materiaux','polymeres-structure'],['materiaux','metaux-rigidite']]
+    'academia-v0.74.0':[['physique','charges-coulomb'],['physique','induction-ondes-em'],['materiaux','polymeres-structure'],['materiaux','metaux-rigidite']],
+    'academia-v0.75.0':[['physique','limites-classique'],['physique','quantique-introduction'],['genie-mecanique','transmissions'],['genie-mecanique','axes-roulements']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -302,7 +304,7 @@ async function verifyUpgrade(base,version,oldCache){
             }}
           ]);
         }));
-      },{chapters:editedChapters,includeApplications:['academia-v0.69.0','academia-v0.71.0','academia-v0.72.0','academia-v0.73.0','academia-v0.74.0'].includes(oldCache)});
+      },{chapters:editedChapters,includeApplications:['academia-v0.69.0','academia-v0.71.0','academia-v0.72.0','academia-v0.73.0','academia-v0.74.0','academia-v0.75.0'].includes(oldCache)});
     }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
