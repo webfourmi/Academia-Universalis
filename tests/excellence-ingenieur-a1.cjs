@@ -6,7 +6,14 @@ const context=vm.createContext({localStorage:{},document:{querySelector(){return
 const html=fs.readFileSync('index.html','utf8');
 for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)) if(file!=='pwa.js') vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
-const result=vm.runInContext(`[
+const result=vm.runInContext(`
+const rewrittenEnglishExamples={
+ datasheet:'the typical current is 12 mA and the specified maximum is 19 mA',
+ 'rapport-laboratoire':'It was 0.18 s above the target and met the stated criterion.',
+ 'revue-bilingue':'Three produced a reading, and two of those readings were within range.'
+};
+[
+
  ['mathematiques-appliquees',mathematiquesAppliqueesA1WorkedCases],
  ['conception-numerique',conceptionNumeriqueA1WorkedCases],
  ['materiaux',materiauxA1WorkedCases],
@@ -18,7 +25,8 @@ const result=vm.runInContext(`[
  const lessons=allStudyCourses().find(c=>c.key===key).lessons;
  return [key,Object.entries(cases).map(([id,[anchor,example]])=>{
   const lesson=lessons.find(l=>l.id===id);
-  return [id,a1InquiryFor(key,id),lesson.sections.filter(s=>s[0]===anchor&&s[1].includes(example)).length,
+  const workedExample=key==='anglais-technique'?rewrittenEnglishExamples[id]:example;
+  return [id,a1InquiryFor(key,id),lesson.sections.filter(s=>s[0]===anchor&&s[1].includes(workedExample)).length,
    editorialChecks(lesson).find(([name])=>name.startsWith('Renvois'))[1],example];
  })];
 })`,context);

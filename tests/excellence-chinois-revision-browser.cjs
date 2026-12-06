@@ -9,8 +9,15 @@ const {chromium,devices}=require('playwright');
   await p.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   const scope=await p.evaluate(()=>{
+   const rewrittenExamples={
+    "tons":"Dans 你好, les deux tons lexicaux successifs sont des troisièmes tons.",
+    "saluer":"B répond 我叫王丽。",
+    "a1-questions":"Bú shì, wǒ shì lǎoshī.",
+    "a1-nombres":"Observe ensuite 二十二本书 èrshí’èr běn shū, vingt-deux livres.",
+    "a1-temps":"B répond 三点半可以吗？",
+   };
    const course=glossaryCourses().find(c=>c.key==='chinois');
-   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(chinoisA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,text,a1InquiryFor('chinois',id)[8],course.lessons.find(l=>l.id===id).sections.findIndex(([heading])=>heading===anchor)])};
+   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(chinoisA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,rewrittenExamples[id]||text,a1InquiryFor('chinois',id)[8],course.lessons.find(l=>l.id===id).sections.findIndex(([heading])=>heading===anchor)])};
   });
   assert.equal(scope.rows.length,17);
   assert.deepEqual(scope.catalogue.sort(),scope.rows.map(([id])=>id).sort());

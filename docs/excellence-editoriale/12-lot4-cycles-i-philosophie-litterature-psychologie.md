@@ -1,6 +1,6 @@
 # Phase 12 · Lot 4 · Philosophie, littérature et psychologie, année 1
 
-Candidate V0.67.0. Les listes de cours de l’application et les programmes de référence déterminent le périmètre. « L’art de philosopher » et « L’art de lire » comptent six chapitres chacun. « Observer, mesurer, tester » ouvre la psychologie avec cinq chapitres.
+Version V0.67.0 publiée le 6 décembre 2026. Les listes de cours de l’application et les programmes de référence déterminent le périmètre. « L’art de philosopher » et « L’art de lire » comptent six chapitres chacun. « Observer, mesurer, tester » ouvre la psychologie avec cinq chapitres.
 
 ## Réécriture et quiz
 
@@ -55,6 +55,10 @@ Les passes sont des contrôles internes. Les liens de lecture permettent de cons
 - Migration depuis la V0.66.0 vers la V0.67.0 réussie. Trois quiz principaux et trois annotations enregistrés dans l’ancienne version sont retrouvés, y compris après un rechargement hors connexion.
 - 50 suites navigateur réussies après reprise. Une assertion cherchait encore les phrases de la version précédente des six lectures littéraires. Les nouveaux passages sont contrôlés, tandis que les assertions sur les dossiers, les exercices et la reprise hors connexion ont été conservées. Le test ciblé a réussi après ajustement. Le contrôle C++ du projet AU-01 a également réussi.
 
+## Mise à jour
+
+La V0.67.0 a été intégrée dans `main` par la [demande de fusion n° 104](https://github.com/webfourmi/Academia-Universalis/pull/104), commit `d358fe4f78253cd538d472e44c8acdbff2d8f10d`. Le site public sert la V0.67.0. La version, la page d’entrée, le service worker et les trois fichiers de chapitres correspondent octet pour octet aux fichiers testés. [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47640499705) · [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
-La [demande de fusion n° 104](https://github.com/webfourmi/Academia-Universalis/pull/104) porte la V0.67.0. Confirmer le numéro de version et la présence des trois fichiers de chapitres sur GitHub Pages après le déploiement.
+La publication couvre les cycles I des trois disciplines. Poursuivre les chapitres suivants selon le périmètre choisi par l’utilisateur.

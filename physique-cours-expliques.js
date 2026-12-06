@@ -287,7 +287,7 @@ function renderPhysicsExplained(lesson,cite){
     ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}
     ${Object.hasOwn(physicsExcellenceSeminars,lesson.id)?'<li><a href="#physics-excellence-seminar" data-plan-link>Nouveau séminaire de transfert</a></li>':''}</ol></nav>`;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
-    ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3><p>${cite(e(text))}</p>`).join('')}
+    ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3>${text.split('\n\n').map(paragraph=>`<p>${cite(e(paragraph))}</p>`).join('')}`).join('')}
    ${renderPhysicsForceDiagram(lesson)}
    ${physicsPracticeCard(lesson,'memory')}
    ${methodPilot?physicsPracticeCard(lesson,'method-choice')+physicsPracticeCard(lesson,'method-transfer'):''}
