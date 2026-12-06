@@ -56,6 +56,12 @@ Ces passes constituent une relecture interne.
 - Chromium mobile a ouvert les 19 chapitres, contrôlé les renvois et les corrections, puis vérifié la présence des 95 questions corrigées dans les copies HTML.
 - La migration ciblée depuis la V0.67.0 a retrouvé une tentative de quiz et une annotation dans chaque discipline, y compris après un rechargement hors connexion.
 
+- 51 suites navigateur vérifiées avec Chromium après reprise. Le passage général en réussit 49. Les deux assertions qui recherchaient l’ancienne formulation d’un exemple d’anglais et de la définition de l’étendue ont été actualisées, puis leurs suites intégrales ont réussi. Les activités, essais, annotations et copies déjà couverts par ces suites ont de nouveau été vérifiés. La suite PWA a sélectionné la V0.67.0 pour la recette locale de ce lot.
+
+## Mise à jour
+
+La V0.68.0 est prête pour la mise en ligne. [Demande de fusion n° 105](https://github.com/webfourmi/Academia-Universalis/pull/105).
+
 ## Point de reprise
 
-Terminer la recette navigateur et la publication V0.68.0. Reporter les résultats et le lien de publication dans ce document, puis poursuivre la réécriture selon le prochain périmètre choisi par l’utilisateur.
+Contrôler la publication V0.68.0 et ajouter le résultat du contrôle public. Poursuivre les prochains chapitres selon le périmètre choisi par l’utilisateur.
