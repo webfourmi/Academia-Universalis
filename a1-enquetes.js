@@ -33,6 +33,30 @@ function registerA1CharterInstaller(install){
 function installA1Charter(){
  for(const install of a1CharterInstallers.splice(0))install();
 }
+
+function installEditorialChapters(lessons,chapters){
+ for(const [id,{sections,questions,diagram,quizContext,practiceQuizContext}] of Object.entries(chapters)){
+  const lesson=lessons.find(item=>item.id===id);
+  if(!lesson)throw Error('Chapitre introuvable : '+id);
+  const headings=lesson.sections.map(([title])=>title);
+  const sectionIndex=title=>{
+   const index=headings.indexOf(title);
+   if(index<0||index!==headings.lastIndexOf(title))throw Error('Section introuvable ou ambiguë : '+id+' · '+title);
+   return index;
+  };
+  for(const [title,body] of Object.entries(sections))lesson.sections[sectionIndex(title)][1]=body;
+  const complement=questions.map(([question,options,answer,explanation,section])=>
+   [question,options,answer,explanation,sectionIndex(section)]);
+  const total=Number(Boolean(lesson.quiz))+Number(Boolean(lesson.practiceQuiz))+complement.length;
+  if(total<5||lesson.quizComplement?.length)throw Error('Quiz incomplet ou déjà installé : '+id);
+  lesson.quizComplement=complement;
+  if(diagram)lesson.diagram=diagram;
+  if(quizContext)lesson.quizContext=quizContext;
+  if(practiceQuizContext)lesson.practiceQuizContext=practiceQuizContext;
+  lesson.revision=(lesson.revision??1)+1;
+ }
+}
+
 function registerA1CharterCases(courses){
  for(const [course,lessons] of Object.entries(courses)){
   for(const [lesson,row] of Object.entries(lessons)){

@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.66.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Candidate **V0.67.0**. Dernière publication **V0.66.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -21,6 +21,8 @@ Branche `excellence-editoriale`. Version publiée **V0.66.0**. Base V0.64.11, co
 
 | 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. 31 suites statiques et 49 suites navigateur réussies après reprise. Mise à jour PWA depuis V0.64.11 contrôlée. GitHub Pages sert la V0.66.0 depuis la fusion du 6 décembre 2026. |
 
+| 12 · lot 4 | [Cycles I de philosophie, de littérature et de psychologie](12-lot4-cycles-i-philosophie-litterature-psychologie.md). 17 chapitres et 85 questions. Contrôles ciblés et migration depuis V0.66.0 réussis. |
+
 ## Prochain point de reprise
 
-La livraison des deux cycles I est terminée. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur. Le [bilan de la V0.66.0](12-lot3-cycles-i-histoire-maths.md#mise-à-jour) consigne les preuves de publication.
+Finir le contrôle global de la V0.67.0 et vérifier la mise à jour. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.
