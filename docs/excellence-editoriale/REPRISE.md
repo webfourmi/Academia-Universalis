@@ -21,8 +21,8 @@ Branche `excellence-editoriale`. Candidate **V0.67.0**. Dernière publication **
 
 | 12 · lot 3 | [Cycles I d’histoire et de mathématiques](12-lot3-cycles-i-histoire-maths.md). Douze chapitres et cinq questions par cours. 31 suites statiques et 49 suites navigateur réussies après reprise. Mise à jour PWA depuis V0.64.11 contrôlée. GitHub Pages sert la V0.66.0 depuis la fusion du 6 décembre 2026. |
 
-| 12 · lot 4 | [Cycles I de philosophie, de littérature et de psychologie](12-lot4-cycles-i-philosophie-litterature-psychologie.md). 17 chapitres et 85 questions. Contrôles ciblés et migration depuis V0.66.0 réussis. |
+| 12 · lot 4 | [Cycles I de philosophie, de littérature et de psychologie](12-lot4-cycles-i-philosophie-litterature-psychologie.md). 17 chapitres et 85 questions. 31 suites statiques et 50 suites navigateur réussies après reprise. Migration depuis V0.66.0 vérifiée. |
 
 ## Prochain point de reprise
 
-Finir le contrôle global de la V0.67.0 et vérifier la mise à jour. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.
+Vérifier le déploiement de la V0.67.0 et le cache servi par GitHub Pages. Le prochain lot de cours dépendra du périmètre choisi par l’utilisateur.

@@ -53,8 +53,8 @@ Les passes sont des contrôles internes. Les liens de lecture permettent de cons
 - 31 suites statiques réussies. Les 121 ressources critiques et les 51 facultatives figurent dans le manifeste de précache généré.
 - Chromium mobile a vérifié les 17 chapitres, les 85 questions, les liens de remédiation, les copies HTML et la reprise de tentatives hors connexion. Les suites ciblées de psychologie et de littérature ont réussi.
 - Migration depuis la V0.66.0 vers la V0.67.0 réussie. Trois quiz principaux et trois annotations enregistrés dans l’ancienne version sont retrouvés, y compris après un rechargement hors connexion.
-- La suite navigateur globale est en cours de recette.
+- 50 suites navigateur réussies après reprise. Une assertion cherchait encore les phrases de la version précédente des six lectures littéraires. Les nouveaux passages sont contrôlés, tandis que les assertions sur les dossiers, les exercices et la reprise hors connexion ont été conservées. Le test ciblé a réussi après ajustement. Le contrôle C++ du projet AU-01 a également réussi.
 
 ## Point de reprise
 
-Confirmer la recette globale et la livraison de la V0.67.0. Pour les cours suivants, poursuivre selon le périmètre demandé par l’utilisateur.
+La [demande de fusion n° 104](https://github.com/webfourmi/Academia-Universalis/pull/104) porte la V0.67.0. Confirmer le numéro de version et la présence des trois fichiers de chapitres sur GitHub Pages après le déploiement.
