@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.72.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.73.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -33,8 +33,8 @@ Branche `excellence-editoriale`. Version publiée **V0.72.0**. Base V0.64.11, co
 
 | 12 · lot 9 | [Physique II et mathématiques appliquées du semestre I](12-lot9-physique-cycle-ii-maths-appliquees-s1.md). 9 chapitres et 45 questions intégrés. 31 suites statiques et 55 suites navigateur réussies. Migration depuis V0.71.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
-| 12 · lot 10 | [Physique III et mathématiques appliquées du semestre II](12-lot10-physique-cycle-iii-maths-appliquees-s2.md). Douze chapitres et 60 questions. 31 suites statiques et 56 suites navigateur réussies. Migration depuis la V0.72.0 vérifiée. Publication en cours. |
+| 12 · lot 10 | [Physique III et mathématiques appliquées du semestre II](12-lot10-physique-cycle-iii-maths-appliquees-s2.md). Douze chapitres et 60 questions. 31 suites statiques et 56 suites navigateur réussies. Migration depuis la V0.72.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-La V0.72.0 est accessible. Terminer la recette et la publication de la V0.73.0, puis reprendre la phase 12 au lot 11. Le [bilan du lot 10](12-lot10-physique-cycle-iii-maths-appliquees-s2.md) précise les prochains identifiants de cours.
+La V0.73.0 est accessible. Reprendre la phase 12 au lot 11 avec le cycle IV de physique et le génie électrique et électronique du second semestre. Le [bilan du lot 10](12-lot10-physique-cycle-iii-maths-appliquees-s2.md) précise les prochains identifiants de cours.
