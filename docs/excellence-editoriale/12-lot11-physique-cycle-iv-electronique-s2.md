@@ -52,6 +52,10 @@ Trois tableaux d’origine relient les données aux résultats dans les exemples
 - Les six laboratoires de physique sont accessibles. Les résultats des cinq laboratoires à prédiction numérique ont été comparés aux calculs de leurs exemples.
 - La migration ciblée depuis la V0.73.0 conserve quatre annotations, six tentatives historiques dont deux quiz d’application de physique, et un compte rendu de laboratoire RC. La vérification inclut l’installation, le manifeste et la reprise hors connexion.
 
+## Mise à jour
+
+La V0.74.0 est en ligne. La [demande de fusion n° 111](https://github.com/webfourmi/Academia-Universalis/pull/111) a intégré le lot dans `main` au commit `e48dd02e4a0654966478db38ef57aaae5e70dbfa`. Le 7 décembre 2026, la version, la page d’entrée, le service worker et les deux fichiers de chapitres servis au public correspondaient octet pour octet aux fichiers testés. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
-Une fois ce lot publié, poursuivre avec le cycle V de physique « Électricité et magnétisme », à partir de `physique:charges-coulomb`. Dans le parcours ingénieur, reprendre la chimie et les sciences des matériaux du second semestre à partir de `materiaux:polymeres-structure`, puis contrôler les exemples, exercices, laboratoires et quiz avant publication.
+Ce lot et sa publication sont terminés. Poursuivre avec le cycle V de physique « Électricité et magnétisme », à partir de `physique:charges-coulomb`. Dans le parcours ingénieur, reprendre la chimie et les sciences des matériaux du second semestre à partir de `materiaux:polymeres-structure`, puis contrôler les exemples, exercices, laboratoires et quiz avant publication.
