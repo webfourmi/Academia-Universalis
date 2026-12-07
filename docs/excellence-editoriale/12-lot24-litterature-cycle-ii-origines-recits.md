@@ -24,9 +24,13 @@ La V0.87.0 réécrit les six leçons du cycle II de littérature de première an
 
 - Les 31 suites statiques ont réussi, y compris les contrôles du journal et du précache.
 - La navigation sur Pixel 7 simulé a vérifié les trente réponses, les six leçons dans la copie hors connexion et les nouvelles références de Soundiata et du Popol Vuh. Le test du cycle confirme aussi la reprise de la copie d’évaluation et de sa note.
-- La migration ciblée depuis la V0.86.0 a vérifié les deux essais historiques de quiz, les annotations et les validations de Gilgamesh et Enheduanna, des Mille et Une Nuits et du Popol Vuh, ainsi que l’ordre du journal et le manifeste.
-- La campagne Chromium complète est en cours.
+- La migration ciblée depuis la V0.86.0 a vérifié les réponses enregistrées au quiz principal et à l’exercice de transfert, les annotations et les validations de Gilgamesh et Enheduanna, des Mille et Une Nuits et du Popol Vuh, ainsi que l’ordre du journal et le manifeste.
+- Les 70 suites Chromium ont réussi. La suite de mise à jour couvre 65 scénarios de migration.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/47898050532) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/47898050557) ont réussi. La [demande n° 125](https://github.com/webfourmi/Academia-Universalis/pull/125) a été fusionnée le 7 décembre 2026 dans `f8ffc8245f9d2c96420e7ac0bd31e5ba5f157d2b`. Le [premier déploiement Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47899879186) a échoué au démarrage. La vérification publique est à reprendre à partir du déploiement suivant.
 
 ## Point de reprise
 
-Confirmer la recette complète de la V0.87.0 et vérifier la publication après fusion. Pour le lot suivant, ouvrir le cycle III de littérature, La poésie du monde, à `litterature:langage-poetique`. Reprendre le microtexte et les premiers vers des Correspondances de Baudelaire pour relier coupe, syntaxe et interprétation, puis compléter les cinq questions. [Dossier de littérature](../excellence-a1/46-litterature-cycle3-poesie.md).
+Vérifier la publication de la V0.87.0 après relance de GitHub Pages. Pour le lot suivant, ouvrir le cycle III de littérature, La poésie du monde, à `litterature:langage-poetique`. Reprendre le microtexte et les premiers vers des Correspondances de Baudelaire pour relier coupe, syntaxe et interprétation, puis compléter les cinq questions. [Dossier de littérature](../excellence-a1/46-litterature-cycle3-poesie.md).
