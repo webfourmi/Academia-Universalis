@@ -87,7 +87,7 @@ const {chromium,devices}=require('playwright');
   });
   assert.deepEqual(fromCache,[true,true]);
   await page.evaluate(()=>spaceLesson('informatique','sql-integrite'));
-  assert.ok(await page.getByText(/COUNT\(m.mm\)=0 mesure non nulle/).filter({visible:true}).first().isVisible());
+  assert.ok(await page.getByText(/COUNT\(m\.mm\) compte les valeurs non NULL et vaut zéro/).filter({visible:true}).first().isVisible());
   assert.equal(await page.locator('#lesson-reading').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
   assert.match(await page.evaluate(()=>locateLesson('informatique','sql-integrite').lesson.correction),/B a zéro mesure non nulle/);
   assert.deepEqual(errors,[]);

@@ -63,7 +63,8 @@ const releaseBaselines=[
   ['474f9a63a6438919b6ffe4df2e598f95892f4638','V0.75.0','academia-v0.75.0'],
   ['a8ed4d95af75e48edc83528a406cc336b4e4fc48','V0.76.0','academia-v0.76.0'],
   ['e263577e15b4a7886c717df9e39ac07b53d8a19c','V0.77.0','academia-v0.77.0'],
-  ['e3750c5309bcdf300f5d86d598750a75ea8de3b2','V0.77.1','academia-v0.77.1']
+  ['e3750c5309bcdf300f5d86d598750a75ea8de3b2','V0.77.1','academia-v0.77.1'],
+  ['3c19695358059a268e4ccff48f4ae780e644fddd','V0.78.0','academia-v0.78.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -107,7 +108,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.74.0':[['physique','charges-coulomb'],['physique','induction-ondes-em'],['materiaux','polymeres-structure'],['materiaux','metaux-rigidite']],
     'academia-v0.75.0':[['physique','limites-classique'],['physique','quantique-introduction'],['genie-mecanique','transmissions'],['genie-mecanique','axes-roulements']],
     'academia-v0.76.0':[['physique','puissance'],['physique','moments']],
-    'academia-v0.77.1':[['conception-numerique','chassis'],['conception-numerique','fabrication-coupon']]
+    'academia-v0.77.1':[['conception-numerique','chassis'],['conception-numerique','fabrication-coupon']],
+    'academia-v0.78.0':[['informatique','graphes-bfs'],['informatique','c-types-echantillons'],['informatique','trames-telemetrie']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -126,7 +128,8 @@ async function verifyUpgrade(base,version,oldCache){
   }
   const editorialMathIds={
     'academia-v0.76.0':['math-a1-07','math-a1-12'],
-    'academia-v0.77.1':['math-a1-14','math-a1-18']
+    'academia-v0.77.1':['math-a1-14','math-a1-18'],
+    'academia-v0.78.0':['math-a1-19','math-a1-24']
   }[oldCache]||[];
   for(const id of editorialMathIds){
     original.notes['math:'+id]='Note conservée du chapitre de mathématiques.';
@@ -377,13 +380,14 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
       const restored=Array.from({length:7},(_,i)=>'V0.'+(77-i)+'.0');
       assert.equal(headings[0],'V'+targetVersion);
       if(oldCache==='academia-v0.77.1')assert.equal(headings[headings.indexOf(restored[0])-1],'V0.77.1');
+      if(oldCache==='academia-v0.78.0')assert.deepEqual(headings.slice(1,3),['V0.78.0','V0.77.1']);
       assert.deepEqual(headings.slice(headings.indexOf(restored[0]), headings.indexOf(restored[0])+restored.length),restored);
       for(const version of restored){
         const note=page.locator('#updates h4').getByText(version,{exact:true}).locator('xpath=following-sibling::*[1]');

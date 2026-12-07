@@ -46,6 +46,10 @@ Les 38 sections réécrites gardent leurs titres et leurs positions. Les neuf qu
 - 31 suites statiques, 61 suites sous Chromium et tests C++ du projet AU-01 réussis. Les deux suites historiques qui contrôlaient la formulation des exemples ont été adaptées aux passages réécrits et rejouées. Le précache inclut 145 ressources critiques et 51 facultatives.
 - La migration ciblée depuis la V0.77.1 vérifie quatre tentatives historiques, quatre annotations, deux brouillons et deux indicateurs de progression de mathématiques, ainsi que l’installation et la navigation hors connexion.
 
+## Mise à jour
+
+La V0.78.0 est en ligne depuis le 7 décembre 2026. La [demande de fusion n° 116](https://github.com/webfourmi/Academia-Universalis/pull/116) a intégré le lot dans `main` au commit `3c19695358059a268e4ccff48f4ae780e644fddd`. L’arbre fusionné correspond à celui testé. La page d’entrée, le service worker, le fichier de version et les deux modules de chapitres publics correspondent octet pour octet aux fichiers testés. Le journal public affiche V0.78.0, V0.77.1 et toutes les versions de V0.77.0 à V0.71.0 dans l’ordre et sans doublon. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
 Poursuivre le cycle IV de mathématiques « Analyse et calcul infinitésimal » à partir de `math:math-a1-19`. Dans le parcours ingénieur, reprendre l’informatique embarquée du deuxième semestre à partir de `informatique:graphes-bfs`.
