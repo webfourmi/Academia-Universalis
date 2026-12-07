@@ -55,8 +55,8 @@ Branche `excellence-editoriale`. Version publiée **V0.82.0**. Base V0.64.11, co
 
 | 12 · lot 19 | [Méditerranée et empires](12-lot19-histoire-cycle-iv-mediterranee-empires.md). Six chapitres et trente questions corrigées. 31 suites statiques, 65 suites Chromium et 60 scénarios de migration réussis. Fusion et journal public vérifiés sur GitHub Pages. |
 
-| 12 · lot 20 | [Mondes africains, américains et océaniens](12-lot20-histoire-cycle-v-mondes-africains-americains-oceaniens.md). Six chapitres et trente questions corrigées. 31 suites statiques et recette ciblée réussies. Contrôles complets en cours. |
+| 12 · lot 20 | [Mondes africains, américains et océaniens](12-lot20-histoire-cycle-v-mondes-africains-americains-oceaniens.md). Six chapitres et trente questions corrigées. 31 suites statiques, 66 suites Chromium et 61 scénarios de migration réussis. [Demande de fusion n° 121](https://github.com/webfourmi/Academia-Universalis/pull/121) ouverte. |
 
 ## Prochain point de reprise
 
-Terminer la recette de la V0.83.0 et soumettre le lot à validation. Le cycle VI d’histoire reprend ensuite à `histoire:routes-terrestres`. Le [bilan du lot 20](12-lot20-histoire-cycle-v-mondes-africains-americains-oceaniens.md) indique les dossiers à reprendre.
+Après validation du lot et réussite des contrôles GitHub, fusionner et vérifier la publication de la V0.83.0. Le cycle VI d’histoire reprend ensuite à `histoire:routes-terrestres`. Le [bilan du lot 20](12-lot20-histoire-cycle-v-mondes-africains-americains-oceaniens.md) indique les dossiers à reprendre.

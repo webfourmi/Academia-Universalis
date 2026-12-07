@@ -24,8 +24,8 @@ La V0.83.0 réécrit les six chapitres du cycle V d’histoire de première ann�
 
 - Les 31 suites statiques ont réussi, dont l’intégrité des cycles, du journal et du précache.
 - La recette ciblée sur Pixel 7 simulé a vérifié l’accès par le cycle V, la lecture de Méroé, les trente réponses et la copie de cours hors connexion.
-- La migration ciblée depuis la V0.82.0 a vérifié les quiz, annotations et validations de Méroé, Tikal et l’Océanie, ainsi que le manifeste et le journal des mises à jour. La campagne Chromium complète est en cours.
+- Les 66 suites Chromium ont réussi. La suite de mise à jour couvre 61 scénarios de migration. La migration depuis la V0.82.0 a vérifié les quiz, les annotations et les validations de Méroé, Tikal et l’Océanie, ainsi que le manifeste et la continuité du journal des mises à jour.
 
 ## Point de reprise
 
-Après validation de la fusion, contrôler la publication de la page, du module, du service worker et du journal de la V0.83.0. Pour le lot suivant, reprendre le cycle VI à `histoire:routes-terrestres`, en partant des lettres sogdiennes et de la distinction entre l’itinéraire prévu et l’arrivée attestée. [Réception du cycle VI](../excellence-a1/37-histoire-cycle6-circulations-synthese.md) · [Inventaire des sources](../histoire-v0625/sources-cycle-vi.md).
+Après validation du lot et réussite des contrôles GitHub, fusionner la demande n° 121, puis contrôler la publication de la page, du module, du service worker et du journal de la V0.83.0. Pour le lot suivant, reprendre le cycle VI à `histoire:routes-terrestres`, en partant des lettres sogdiennes et de la distinction entre l’itinéraire prévu et l’arrivée attestée. [Demande de fusion n° 121](https://github.com/webfourmi/Academia-Universalis/pull/121) · [Réception du cycle VI](../excellence-a1/37-histoire-cycle6-circulations-synthese.md) · [Inventaire des sources](../histoire-v0625/sources-cycle-vi.md).
