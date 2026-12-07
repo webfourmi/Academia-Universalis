@@ -28,9 +28,13 @@ La V0.81.0 réécrit les six chapitres du cycle VI de mathématiques et les six 
 ## Tests
 
 - Les 31 suites statiques réussissent. Les tests conservent notamment les empreintes des consignes et corrigés historiques et vérifient les calculs des exemples.
-- La recette ciblée sur Pixel 7 simulé vérifie les douze chapitres, les 60 réponses et les deux copies de cours hors connexion. Les tests de lecture en mathématiques et sur le compte de Persépolis réussissent avec les nouveaux passages. La campagne Chromium complète est en cours.
-- La migration ciblée depuis la V0.80.0 vérifie les tentatives enregistrées, les annotations, les brouillons, la progression, le manifeste et les entrées du journal.
+- La recette ciblée sur Pixel 7 simulé vérifie les douze chapitres, les 60 réponses et les deux copies de cours hors connexion. Les tests de lecture en mathématiques et sur le compte de Persépolis réussissent avec les nouveaux passages. Les 64 suites Chromium réussissent après reprise des repères de texte.
+- La migration ciblée depuis la V0.80.0 vérifie les tentatives enregistrées, les annotations, les brouillons, la progression, le manifeste et les entrées du journal. Les 59 scénarios de migration ont réussi. L’inventaire confirme que les 36 chapitres de mathématiques de première année ont chacun au moins cinq questions corrigées.
+
+## Publication
+
+La V0.81.0 est en ligne depuis le 7 décembre 2026. La demande n° 119 a été fusionnée dans `main` au commit `babad818a9a4b41957d68cd3c963f0cde7a55657`. L’arbre fusionné correspond à celui testé. La page d’entrée, le manifeste, le fichier de version, le service worker et les deux modules publics correspondent octet pour octet aux fichiers du commit. Le journal public affiche V0.81.0, V0.80.0, V0.79.0, V0.78.0, V0.77.1 et les versions de V0.77.0 à V0.71.0 dans l’ordre et sans doublon. [Demande de fusion](https://github.com/webfourmi/Academia-Universalis/pull/119) · [Contrôles GitHub](https://github.com/webfourmi/Academia-Universalis/actions/runs/47817057974) · [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47818995637).
 
 ## Point de reprise
 
-Après les contrôles GitHub, fusionner la V0.81.0 et vérifier la publication de la page, des modules, du service worker et du journal. Reprendre ensuite le cycle IV d’histoire « Méditerranée et empires », à `histoire:pheniciens-carthage`, avec la comparaison des usages du port de Carthage et des traces disponibles. [Réception du cycle IV](../excellence-a1/35-histoire-cycle4-carthage-tikal.md).
+Reprendre le cycle IV d’histoire « Méditerranée et empires », à `histoire:pheniciens-carthage`, avec la comparaison des usages du port de Carthage et des traces disponibles. [Réception du cycle IV](../excellence-a1/35-histoire-cycle4-carthage-tikal.md).
