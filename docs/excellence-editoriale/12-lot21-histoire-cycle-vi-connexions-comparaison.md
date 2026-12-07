@@ -25,8 +25,12 @@ La V0.84.0 réécrit les six chapitres du cycle VI d’histoire de première ann
 - Les 31 suites statiques ont réussi, y compris les contrôles du journal et du précache.
 - La recette sur Pixel 7 simulé a vérifié la navigation vers le cycle, les trente réponses, leurs renvois et la copie hors connexion des six chapitres.
 - La migration ciblée depuis la V0.83.0 publiée a vérifié les quiz, annotations et validations des Routes terrestres, des Techniques et de la Comparaison, ainsi que l’ordre du journal et le manifeste.
-- La campagne Chromium complète est en cours.
+- Les 67 suites Chromium ont réussi. La suite de mise à jour couvre 62 scénarios de migration. La vérification du catalogue confirme cinq questions corrigées pour chacun des 36 cours des six cycles d’histoire de première année.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/47876034526) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/47876034003) ont réussi. La [demande n° 122](https://github.com/webfourmi/Academia-Universalis/pull/122) a été fusionnée le 7 décembre 2026 dans `a70186f528184b609163dd18e8ab94e47722a69e`. La page, le module du cycle VI, le service worker, le manifeste et le fichier de version publics correspondent aux fichiers fusionnés. Le journal public affiche V0.84.0 à V0.71.0 dans l’ordre, avec V0.77.1.
 
 ## Point de reprise
 
-Confirmer la recette complète de la V0.84.0 et vérifier la publication après fusion. Le lot éditorial suivant reprend le cycle II de philosophie à `philosophie:platon-connaissance`. Relire le Théétète 201a–c à partir de la distinction entre verdict exact et connaissance directe, reprendre l’exemple des deux horloges, puis relier les questions corrigées aux sections réécrites. [Dossier de philosophie](../excellence-a1/39-philosophie-cycle2-connaissance.md).
+Le lot éditorial suivant reprend le cycle II de philosophie à `philosophie:platon-connaissance`. Relire le Théétète 201a–c à partir de la distinction entre verdict exact et connaissance directe, reprendre l’exemple des deux horloges, puis relier les questions corrigées aux sections réécrites. [Dossier de philosophie](../excellence-a1/39-philosophie-cycle2-connaissance.md).
