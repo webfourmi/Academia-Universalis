@@ -41,6 +41,8 @@ Branche `excellence-editoriale`. Version publiée **V0.76.0**. Base V0.64.11, co
 
 | 12 · lot 13 | [Physique VI et génie mécanique du semestre II](12-lot13-physique-cycle-vi-mecanique-s2.md). Dix chapitres et 50 questions. 31 suites statiques et 59 suites navigateur réussies. Migration depuis la V0.75.0 vérifiée. Publication contrôlée sur GitHub Pages. |
 
+| 12 · lot 14 | [Mathématiques II et applications de physique du parcours ingénieur](12-lot14-mathematiques-cycle-ii-physique-ingenieur.md). Dix chapitres réécrits, 50 questions corrigées et copies hors connexion de mathématiques rétablies. Recette et publication en cours. |
+
 ## Prochain point de reprise
 
-La V0.76.0 est accessible. Reprendre la phase 12 au lot 14 avec les quatre applications de physique du parcours ingénieur et le cycle II de mathématiques. Le [bilan du lot 13](12-lot13-physique-cycle-vi-mecanique-s2.md) donne les résultats disponibles ainsi que les prochains identifiants de cours.
+La V0.76.0 est accessible. Terminer la recette générale et la publication de la V0.77.0. Le [bilan du lot 14](12-lot14-mathematiques-cycle-ii-physique-ingenieur.md) donne les résultats disponibles ainsi que les prochains identifiants de cours.

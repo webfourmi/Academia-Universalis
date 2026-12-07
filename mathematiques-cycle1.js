@@ -743,8 +743,8 @@ function mathModelCards(lesson) {
   ];
 }
 
-function mathCourseParagraphs(body){
-  return body.split('\n\n').map(paragraph=>`<p>${e(paragraph)}</p>`).join('');
+function mathCourseParagraphs(body,escaped=false){
+  return body.split('\n\n').map(paragraph=>`<p>${escaped?paragraph:e(paragraph)}</p>`).join('');
 }
 
 function mathModelCourse(lesson) {
@@ -985,7 +985,7 @@ function mathFoundationCourse(lesson,guide) {
   const sections = [...lesson.sections,guide.method,synthese];
   const foundation=/^fondements-/.test(lesson.id);
   const renderSection = ([title,body],index)=>`<section><h3 id="math-section-${index+1}" tabindex="-1">${index+1}. ${title}</h3>
-    ${foundation?mathCourseParagraphs(body):`<p>${body}</p>`}${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
+    ${mathCourseParagraphs(body,!foundation)}${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
       <table><caption>Tableau pédagogique original</caption><thead><tr><th scope="col">Cas</th><th scope="col">Repère</th><th scope="col">Interprétation</th></tr></thead>
       <tbody>${guide.table.map(([label,example,meaning])=>`<tr><th scope="row">${label}</th><td>${example}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`:''}
     ${index===sections.length-1?`<dl>${guide.terms.map(([term,definition])=>`<dt>${term}</dt><dd>${definition}</dd>`).join('')}</dl>`:''}</section>`;

@@ -3492,10 +3492,10 @@ function offlineCourseDocument(course) {
        <h3>Révision espacée</h3>${markup(d.reviewSchedule)}${d.review.map(q=>'<details><summary>'+e(q.prompt)+'</summary>'+markup(q.answer)+'</details>').join('')}
        <h3>Références</h3>${mathMouvementSources()}<p><a href="#sommaire">Retour au sommaire</a></p></article>`;
     }
-    if(course.key==='math'&&/^fondements-[1-6]$/.test(lesson.id)){
+    if(course.key==='math'&&(lesson.id==='fondements-1'||mathFoundationGuides[lesson.id])){
       const model=lesson.id==='fondements-1';
       const guide=mathFoundationGuides[lesson.id];
-      const quiz=model?mathModelQuiz:[...guide.quiz,...mathFoundationQuizComplements[lesson.id]];
+      const quiz=model?mathModelQuiz:[...guide.quiz,...(mathFoundationQuizComplements[lesson.id]||[])];
       const contexts=mathFoundationQuizContexts[lesson.id]||{};
       const inquiry=a1InquiryFor(course.key,lesson.id);
       const reading=(model?mathModelCourse(lesson):mathFoundationCourse(lesson,guide))
