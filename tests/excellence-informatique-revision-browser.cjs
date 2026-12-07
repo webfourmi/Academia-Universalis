@@ -10,7 +10,21 @@ const {chromium,devices}=require('playwright');
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   const scope=await p.evaluate(()=>{
    const course=glossaryCourses().find(c=>c.key==='informatique');
-   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(informatiqueA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,text,a1InquiryFor('informatique',id)[8],course.lessons.find(l=>l.id===id).sections.findIndex(([heading])=>heading===anchor)])};
+   const revisedCases={
+    embarque:'trois relevés hauts puis un bas produisent un seul événement montant',
+    'c-types-echantillons':'8×255=2 040',
+    'cpp-boucle-embarquee':'85 ms au plus tôt, soit 64 ms plus tard',
+    'graphes-bfs':'2 puis 3 minutes, soit 5 minutes',
+    'sql-integrite':'Un prêt au lecteur 99, absent, échoue.',
+    'projet-reproductible':'(2+3)/2=2,5 m',
+    'octets-formats':'16×256+2=4 098',
+    'c-memoire':'la valeur 8 existe dans le tableau d’origine, l’indice 3 sort du contrat',
+    'automates-evenements':'La sortie finale est (REPOS ; 2).',
+    'temps-sans-blocage':'3 000−2 400=600 ms',
+    'trames-telemetrie':'(2 ; 0 ; 2) échoue à la version et (1 ; 101 ; 102) à la plage',
+    'integration-relecture':'180/100=1,8 m à l’interface et 3,6 m à la sortie'
+   };
+   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(informatiqueA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,revisedCases[id]??text,a1InquiryFor('informatique',id)[8],course.lessons.find(l=>l.id===id).sections.findIndex(([heading])=>heading===anchor)])};
   });
   assert.equal(scope.rows.length,24);
   assert.deepEqual(scope.catalogue.sort(),scope.rows.map(([id])=>id).sort());

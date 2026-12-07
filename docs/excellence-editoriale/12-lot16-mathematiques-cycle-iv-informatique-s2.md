@@ -52,6 +52,9 @@ Les 70 sections gardent leurs titres et leurs positions. Les programmes exécuta
 - Les données du catalogue ont été comparées à la V0.78.0. Les titres, positions, quiz historiques, code, laboratoires, exercices et évaluations correspondent.
 - La suite statique d’informatique exécute les exemples Python et SQLite, compile les exercices C et contrôle les cas limites. Le projet AU-01 compile et passe sa suite C++.
 - La V0.79.0 passe par la préparation de version qui archive automatiquement la V0.78.0 et conserve les entrées rétablies en V0.77.1. Le service worker compte 147 ressources critiques et 51 facultatives.
+- Les 31 suites statiques et les 62 suites Chromium ont réussi. Deux suites ont été rejouées après correction d’un sélecteur de laboratoire et mise à jour des repères de texte.
+- Sur téléphone simulé, le test ouvre les 18 chapitres, enregistre les 90 réponses et les retrouve après rechargement hors connexion. Il contrôle trois laboratoires, les deux tableaux et les questions corrigées dans les copies de mathématiques et d’informatique. Le catalogue des 24 chapitres d’informatique de première année compte désormais cinq questions par chapitre.
+- La migration depuis la V0.78.0 vérifie cinq tentatives historiques, cinq annotations, deux brouillons, deux repères de progression, le manifeste et le journal rétabli.
 
 ## Point de reprise
 
