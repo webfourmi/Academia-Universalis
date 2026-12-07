@@ -1,7 +1,11 @@
 {
-  "version": "0.83.0",
-  "note": "Le cycle V d’histoire de première année, Mondes africains, américains et océaniens, est réécrit. Les six chapitres proposent cinq questions corrigées chacun et de nouvelles lectures commentées des sources, de Méroé aux traversées lapita.",
+  "version": "0.84.0",
+  "note": "Le cycle VI d’histoire de première année, Connexions et comparaison, est réécrit. Six chapitres proposent cinq questions corrigées chacun pour suivre les circulations, lire les transformations impériales et construire une comparaison de sociétés.",
   "history": [
+    {
+      "version": "0.83.0",
+      "note": "Le cycle V d’histoire de première année, Mondes africains, américains et océaniens, est réécrit. Les six chapitres proposent cinq questions corrigées chacun et de nouvelles lectures commentées des sources, de Méroé aux traversées lapita."
+    },
     {
       "version": "0.82.0",
       "note": "Les six chapitres du cycle IV d’histoire, Méditerranée et empires, sont réécrits. Chacun propose cinq questions corrigées. Le cycle compare les ports de Carthage, les décisions d’Athènes, les monnaies hellénistiques et les institutions de Rome à partir de documents commentés."

@@ -57,6 +57,8 @@ Branche `excellence-editoriale`. Version publiée **V0.83.0**. Base V0.64.11, co
 
 | 12 · lot 20 | [Mondes africains, américains et océaniens](12-lot20-histoire-cycle-v-mondes-africains-americains-oceaniens.md). Six chapitres et trente questions corrigées. 31 suites statiques, 66 suites Chromium et 61 scénarios de migration réussis. [Fusion n° 121](https://github.com/webfourmi/Academia-Universalis/pull/121) et publication vérifiées sur GitHub Pages. |
 
+| 12 · lot 21 | [Connexions et comparaison](12-lot21-histoire-cycle-vi-connexions-comparaison.md). Six chapitres et trente questions corrigées. 31 suites statiques, navigation mobile simulée, copie hors connexion et migration depuis V0.83.0 vérifiées. Recette complète en cours. |
+
 ## Prochain point de reprise
 
-Le cycle VI d’histoire reprend à `histoire:routes-terrestres`, avec la lettre sogdienne no 2. Le [bilan du lot 20](12-lot20-histoire-cycle-v-mondes-africains-americains-oceaniens.md) indique les dossiers à reprendre.
+Achever la recette et vérifier la publication de la V0.84.0. Pour la prochaine réécriture, ouvrir le cycle II de philosophie à `philosophie:platon-connaissance`. Le [bilan du lot 21](12-lot21-histoire-cycle-vi-connexions-comparaison.md) indique les passages à reprendre.
