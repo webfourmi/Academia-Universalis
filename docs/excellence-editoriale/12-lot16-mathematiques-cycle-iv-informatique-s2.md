@@ -22,7 +22,7 @@ La V0.79.0 réécrit les six chapitres du cycle IV de mathématiques et les douz
 | Automates | Règles des états et exemple de demande. | La trace complète vérifie l’état et le compteur. Elle explique pourquoi le départage de deux événements datés importe. |
 | Boucle sans blocage | Calcul modulaire et conseils de test. | Deux calendriers à 200 et 230 ms explicitent l’effet d’un retard. Le passage à zéro et les instants voisins d’une échéance sont calculés. |
 | Boucle C++ embarquée | Budget temporel et rappel des échéances. | Une trace situe le retard de détection. La décision et les sorties matérielles sont distinguées, puis une lecture périmée est contrôlée par son âge. |
-| Trames | Format et ordre de vérification. | Deux trames chiffrées montrent la longueur, le contrôle et le domaine de mesure. Le cours sépare le décodage d’un message de l’assemblage d’un flux. |
+| Trames | Format et ordre de vérification. | Deux messages de quatre octets illustrent le calcul du contrôle et la lecture du domaine de mesure. Le cours sépare le décodage d’un message de l’assemblage d’un flux. |
 | Intégration et relecture | Chaîne de contrats, compteurs et exemple d’unité. | Les quatre effectifs sont réconciliés. Un test de bout en bout montre comment une conversion oubliée peut échapper aux essais isolés. |
 
 Les 70 sections gardent leurs titres et leurs positions. Les programmes exécutables, activités, laboratoires, exercices et évaluations du lot gardent leurs identifiants. Les deux tableaux sont des calculs originaux sur données fictives. Les traces de matériel sont simulées.
@@ -55,6 +55,10 @@ Les 70 sections gardent leurs titres et leurs positions. Les programmes exécuta
 - Les 31 suites statiques et les 62 suites Chromium ont réussi. Deux suites ont été rejouées après correction d’un sélecteur de laboratoire et mise à jour des repères de texte.
 - Sur téléphone simulé, le test ouvre les 18 chapitres, enregistre les 90 réponses et les retrouve après rechargement hors connexion. Il contrôle trois laboratoires, les deux tableaux et les questions corrigées dans les copies de mathématiques et d’informatique. Le catalogue des 24 chapitres d’informatique de première année compte désormais cinq questions par chapitre.
 - La migration depuis la V0.78.0 vérifie cinq tentatives historiques, cinq annotations, deux brouillons, deux repères de progression, le manifeste et le journal rétabli.
+
+## Mise à jour
+
+La V0.79.0 est en ligne depuis le 7 décembre 2026. La [demande de fusion n° 117](https://github.com/webfourmi/Academia-Universalis/pull/117) a intégré le lot dans `main` au commit `d3cdaf76c69a4e3f07aabffa5da1177be1bd8df6`. L’arbre fusionné correspond à celui testé. La page d’entrée, le service worker, le fichier de version et les deux modules publics correspondent octet pour octet aux fichiers testés. Le journal public affiche V0.79.0, V0.78.0, V0.77.1 et toutes les versions de V0.77.0 à V0.71.0 dans l’ordre et sans doublon. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
 
 ## Point de reprise
 

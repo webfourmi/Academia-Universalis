@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.78.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.79.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -47,8 +47,8 @@ Branche `excellence-editoriale`. Version publiée **V0.78.0**. Base V0.64.11, co
 
 | 12 · lot 15 | [Mathématiques III et conception et fabrication numérique](12-lot15-mathematiques-cycle-iii-conception-numerique.md). Neuf chapitres réécrits, 45 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 61 suites Chromium. Publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 16 | [Analyse et informatique embarquée du deuxième semestre](12-lot16-mathematiques-cycle-iv-informatique-s2.md). Dix-huit chapitres réécrits, 90 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 62 suites Chromium. Publication en cours. |
+| 12 · lot 16 | [Analyse et informatique embarquée du deuxième semestre](12-lot16-mathematiques-cycle-iv-informatique-s2.md). Dix-huit chapitres réécrits, 90 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 62 suites Chromium. Publication et journal vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Terminer la publication de la V0.79.0. Le [bilan du lot 16](12-lot16-mathematiques-cycle-iv-informatique-s2.md) donne les points de reprise en cycle V de mathématiques et en cycle II d’histoire.
+Poursuivre le cycle V de mathématiques « Probabilités et statistiques » à partir de `math:math-a1-25` et le cycle II d’histoire « Premières villes et États » à partir de `histoire:uruk`. Le [bilan du lot 16](12-lot16-mathematiques-cycle-iv-informatique-s2.md) consigne les vérifications de la V0.79.0.
