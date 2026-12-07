@@ -27,7 +27,7 @@ const { chromium, devices } = require('playwright');
     assert.match(await page.locator('#lesson-section-2').textContent(),/Persépolis/);
     const fiche = page.locator('#a1-charter-document');
     assert.match(await fiche.textContent(),/précise 1,5 QA pour chacun des quatre messagers/);
-    assert.match(await page.locator('#lesson-reading').textContent(),/l’égalité des parts est écrite/);
+    assert.match(await page.locator('#lesson-reading').textContent(),/une part de 1,5 QA pour chacun.*la précision des parts dans le texte qui établit leur égalité/);
     await submit('Le total fixe la moyenne, pas les parts de A.');
     assert.match(await feedback.textContent(),/parts de 3, 4 et 5.*Dans B, les parts égales sont écrites/s);
 

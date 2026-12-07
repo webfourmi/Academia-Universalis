@@ -1,7 +1,11 @@
 {
-  "version": "0.80.0",
-  "note": "Le cycle V de mathématiques et le cycle II d’histoire de première année sont réécrits. Les douze chapitres proposent chacun cinq questions corrigées, avec des exemples de calcul en probabilités et statistiques et des lectures commentées des sources sur les premières villes et les États.",
+  "version": "0.81.0",
+  "note": "Le cycle VI de mathématiques et le cycle III d’histoire de première année sont réécrits. Douze chapitres proposent cinq questions corrigées chacun, des exemples de modélisation calculés pas à pas et des lectures commentées des archives de la Perse achéménide aux relais Han.",
   "history": [
+    {
+      "version": "0.80.0",
+      "note": "Le cycle V de mathématiques et le cycle II d’histoire de première année sont réécrits. Les douze chapitres proposent chacun cinq questions corrigées, avec des exemples de calcul en probabilités et statistiques et des lectures commentées des sources sur les premières villes et les États."
+    },
     {
       "version": "0.79.0",
       "note": "Les six chapitres du cycle IV de mathématiques et les douze chapitres d’informatique embarquée du deuxième semestre sont réécrits. Chacun propose cinq questions corrigées, des exemples expliqués et des renvois vers le cours."

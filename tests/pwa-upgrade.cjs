@@ -65,7 +65,8 @@ const releaseBaselines=[
   ['e263577e15b4a7886c717df9e39ac07b53d8a19c','V0.77.0','academia-v0.77.0'],
   ['e3750c5309bcdf300f5d86d598750a75ea8de3b2','V0.77.1','academia-v0.77.1'],
   ['3c19695358059a268e4ccff48f4ae780e644fddd','V0.78.0','academia-v0.78.0'],
-  ['d3cdaf76c69a4e3f07aabffa5da1177be1bd8df6','V0.79.0','academia-v0.79.0']
+  ['d3cdaf76c69a4e3f07aabffa5da1177be1bd8df6','V0.79.0','academia-v0.79.0'],
+  ['eb39ddb5454fb6c25467c79c0a5fdc07f933b4a5','V0.80.0','academia-v0.80.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -111,12 +112,13 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.76.0':[['physique','puissance'],['physique','moments']],
     'academia-v0.77.1':[['conception-numerique','chassis'],['conception-numerique','fabrication-coupon']],
     'academia-v0.78.0':[['informatique','graphes-bfs'],['informatique','c-types-echantillons'],['informatique','trames-telemetrie']],
-    'academia-v0.79.0':[['histoire','uruk'],['histoire','nubie-kerma'],['histoire','ameriques']]
+    'academia-v0.79.0':[['histoire','uruk'],['histoire','nubie-kerma'],['histoire','ameriques']],
+    'academia-v0.80.0':[['histoire','perse-achemenide'],['histoire','qin-administration'],['histoire','han-xuanquan']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
       const key=course+':'+id;
-      original.history[key]=true;
+      original.history[course==='histoire'?id:key]=true;
       original.notes[key]??='Annotation enregistrée avant la réécriture.';
     }
   }
@@ -132,7 +134,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.76.0':['math-a1-07','math-a1-12'],
     'academia-v0.77.1':['math-a1-14','math-a1-18'],
     'academia-v0.78.0':['math-a1-19','math-a1-24'],
-    'academia-v0.79.0':['math-a1-25','math-a1-30']
+    'academia-v0.79.0':['math-a1-25','math-a1-30'],
+    'academia-v0.80.0':['math-a1-31','math-a1-36']
   }[oldCache]||[];
   for(const id of editorialMathIds){
     original.notes['math:'+id]='Note conservée du chapitre de mathématiques.';
@@ -383,7 +386,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -397,6 +400,11 @@ async function verifyUpgrade(base,version,oldCache){
         assert.deepEqual(headings.slice(offset,offset+previous.length),previous);
       }
       if(oldCache==='academia-v0.79.0')assert.ok(headings.indexOf('V0.79.0')>0 && headings.indexOf('V0.79.0')<headings.indexOf('V0.78.0'));
+      if(oldCache==='academia-v0.80.0'){
+        const offset=headings.indexOf('V0.80.0');
+        assert.ok(offset>0);
+        assert.deepEqual(headings.slice(offset,offset+4),['V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
+      }
       assert.deepEqual(headings.slice(headings.indexOf(restored[0]), headings.indexOf(restored[0])+restored.length),restored);
       for(const version of restored){
         const note=page.locator('#updates h4').getByText(version,{exact:true}).locator('xpath=following-sibling::*[1]');
@@ -409,6 +417,7 @@ async function verifyUpgrade(base,version,oldCache){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
+        if(course==='histoire')assert.equal(await page.evaluate(id=>S.history[lessonProgressKey('histoire',id)],id),true);
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
         const principal=page.locator('#history-quiz');
         assert.equal(await principal.locator('input:checked').count(),1);

@@ -51,7 +51,7 @@ const {chromium,devices}=require('playwright');
    ['math-a1-30',/1 000 réponses.*200 invitations.*n’est pas une réponse/,/0,8×20 %\+0,2×80 %=32 %/],
 
    ['math-a1-31',/cases 0 à 11.*avance de 3.*par 12/,/0 → 12 → 6 → 0/],
-   ['math-a1-32',/A→D \(8 min\).*A→B \(2 min\).*B→D \(2 min\)/,/le chemin reconstruit change, pas la distance minimale/],
+   ['math-a1-32',/A→D \(8 min\).*A→B \(2 min\).*B→D \(2 min\)/,/changer le chemin reconstruit\. La distance minimale reste la même/],
    ['math-a1-33',/\[−1;1\].*g\(x\)=−1.*g\(x\)=\+1/,/3\/512 ≈ 0,00586/],
    ['math-a1-34',/100 unités.*25 %.*20 % du nouveau montant/,/40\/60.*66⅔ %/],
    ['math-a1-35',/50 au départ \(t=0\).*60.*1,2 à chaque pas/,/\[69;73\].*\[71,5;72,1\]/],
