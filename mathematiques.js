@@ -106,7 +106,10 @@ function showMath(space = 'accueil') {
   else if (space === 'laboratoire') showMathLab(content);
   else if (space === 'demonstration' || space === 'problemes') showMathExercises(content,space);
   else if (space === 'formulaire') showMathFormulas(content);
-  else if(space==='accueil')showMathAnnualIndex(content);
+  else if(space==='accueil'){
+    showMathAnnualIndex(content);
+    content.prepend(offlineCourseControls(glossaryCourses().find(course=>course.key==='math')));
+  }
   else{showMath('accueil');return;}
   if (space==='accueil'||space==='cycle-1') {
     const link=document.createElement('button');
