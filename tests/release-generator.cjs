@@ -44,9 +44,26 @@ try {
   assert.deepEqual([...OPTIONAL], ['./docs/optional.pdf','./vendor/katex/fonts/KaTeX_Test.woff2']);
   assert.equal(run('--check').status, 0);
   assert.equal(run().status, 0);
-  write('index.html', read('index.html').replace('V12.3.4', 'V1.0.0'));
+  const next = run('--next', '12.3.5', 'Note suivante');
+  assert.equal(next.status, 0, next.stderr);
+  assert.deepEqual(JSON.parse(read('version.json')), {
+    version: '12.3.5', note: 'Note suivante',
+    history: [{version: '12.3.4', note: 'Texte <em>test</em>'}]
+  });
+  assert.match(read('index.html'), /<h4>V12\.3\.5<\/h4><p>Note suivante<\/p>\s+<h4>V12\.3\.4<\/h4><p>Texte &lt;em&gt;test&lt;\/em&gt;<\/p>/);
+  assert.equal(run('--check').status, 0);
+  const previousRelease = read('version.json');
+  assert.equal(run('--next', '12.3.5', 'Doublon').status, 1);
+  assert.equal(run('--next', '12.3.3', 'Version antérieure').status, 1);
+  assert.equal(read('version.json'), previousRelease);
+  write('version.json', JSON.stringify({version:'12.3.6',note:'Sans historique'}));
+  const deleted = run();
+  assert.equal(deleted.status, 1);
+  assert.match(deleted.stderr, /Entrée effacée du journal/);
+  write('version.json', previousRelease);
+  write('index.html', read('index.html').replace('V12.3.5', 'V1.0.0'));
   assert.equal(run('--check').status, 1);
-  console.log('Ajout automatique, détection des fichiers et versions désynchronisés, séparation des caches vérifiés.');
+  console.log('Archives du journal, versions désynchronisées et séparation des caches vérifiées.');
 } finally {
   fs.rmSync(dir, {recursive:true, force:true});
 }

@@ -4,6 +4,7 @@
   "scripts": {
     "content:generate": "node scripts/compile-maths-pilot.cjs && node scripts/compile-literature-pilot.cjs && node scripts/compile-vector-dossier.cjs",
     "release:generate": "node scripts/generate-release.cjs",
+    "release:prepare": "node scripts/generate-release.cjs --next",
     "release:check": "node scripts/generate-release.cjs --check",
     "test": "node tests/run-all.cjs",
     "test:static": "node tests/run-all.cjs --static",

@@ -43,6 +43,8 @@ Branche `excellence-editoriale`. Version publiée **V0.77.0**. Base V0.64.11, co
 
 | 12 · lot 14 | [Mathématiques II et applications de physique du parcours ingénieur](12-lot14-mathematiques-cycle-ii-physique-ingenieur.md). Dix chapitres réécrits, 50 questions corrigées et copies hors connexion de mathématiques rétablies. Recette vérifiée sur 31 suites statiques et 60 suites Chromium. Publication contrôlée sur GitHub Pages. |
 
+| Correctif V0.77.1 | Notes de V0.72.0 à V0.76.0 rétablies à partir des commits publiés. La préparation de version archive la note sortante et la génération refuse les suppressions accidentelles. 31 suites statiques réussies. Migration de V0.77.0 sur mobile simulé, journal et notes visibles hors connexion. Publication en cours. |
+
 ## Prochain point de reprise
 
 Poursuivre avec le cycle III de mathématiques « Géométrie et algèbre linéaire » à partir de `math:math-a1-14` et la conception et fabrication numérique du parcours ingénieur à partir de `conception-numerique:chassis`. Le dossier de vecteurs `math:math-a1-13` a déjà été repris. Le [bilan du lot 14](12-lot14-mathematiques-cycle-ii-physique-ingenieur.md) consigne les vérifications de la V0.77.0.
