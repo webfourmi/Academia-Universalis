@@ -28,7 +28,7 @@ La V0.81.0 réécrit les six chapitres du cycle VI de mathématiques et les six 
 ## Tests
 
 - Les 31 suites statiques réussissent. Les tests conservent notamment les empreintes des consignes et corrigés historiques et vérifient les calculs des exemples.
-- La recette ciblée sur Pixel 7 simulé vérifie les douze chapitres, les 60 réponses et les deux copies de cours hors connexion. La campagne Chromium complète est en cours.
+- La recette ciblée sur Pixel 7 simulé vérifie les douze chapitres, les 60 réponses et les deux copies de cours hors connexion. Les tests de lecture en mathématiques et sur le compte de Persépolis réussissent avec les nouveaux passages. La campagne Chromium complète est en cours.
 - La migration ciblée depuis la V0.80.0 vérifie les tentatives enregistrées, les annotations, les brouillons, la progression, le manifeste et les entrées du journal.
 
 ## Point de reprise
