@@ -14,6 +14,12 @@ const {chromium,devices}=require('playwright');
     'rapport-laboratoire':'It was 0.18 s above the target and met the stated criterion.',
     'revue-bilingue':'Three produced a reading, and two of those readings were within range.'
    };
+   const rewrittenDesignExamples={
+    chassis:'18−6=12 mm et 18+6=24 mm',
+    'cao-cotation':'(largeur horizontale−7 ; hauteur/2) donne (37 ; 12) mm',
+    'fabrication-coupon':'On obtient [0,06 ; 0,21] mm.',
+    'reception-coupons':'[0,19 ; 0,25] mm est entièrement dans la plage'
+   };
    return [
      ['mathematiques-appliquees',mathematiquesAppliqueesA1WorkedCases],
      ['conception-numerique',conceptionNumeriqueA1WorkedCases],
@@ -22,7 +28,8 @@ const {chromium,devices}=require('playwright');
      ['robotique',robotiqueA1WorkedCases]
     ].map(([key,cases])=>[key,Object.entries(cases).map(([id,[anchor,text]])=>{
      const l=locateLesson(key,id).lesson;
-     const workedExample=key==='anglais-technique'?rewrittenEnglishExamples[id]:text;
+     const workedExample=key==='anglais-technique'?rewrittenEnglishExamples[id]:
+      key==='conception-numerique'?rewrittenDesignExamples[id]:text;
      return [id,anchor,workedExample,a1InquiryFor(key,id)[8],l.sections.findIndex(s=>s[0]===anchor)];
     })]);
   });

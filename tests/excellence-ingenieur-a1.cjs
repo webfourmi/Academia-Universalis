@@ -12,6 +12,12 @@ const rewrittenEnglishExamples={
  'rapport-laboratoire':'It was 0.18 s above the target and met the stated criterion.',
  'revue-bilingue':'Three produced a reading, and two of those readings were within range.'
 };
+const rewrittenDesignExamples={
+ chassis:'18−6=12 mm et 18+6=24 mm',
+ 'cao-cotation':'(largeur horizontale−7 ; hauteur/2) donne (37 ; 12) mm',
+ 'fabrication-coupon':'On obtient [0,06 ; 0,21] mm.',
+ 'reception-coupons':'[0,19 ; 0,25] mm est entièrement dans la plage'
+};
 [
 
  ['mathematiques-appliquees',mathematiquesAppliqueesA1WorkedCases],
@@ -25,7 +31,8 @@ const rewrittenEnglishExamples={
  const lessons=allStudyCourses().find(c=>c.key===key).lessons;
  return [key,Object.entries(cases).map(([id,[anchor,example]])=>{
   const lesson=lessons.find(l=>l.id===id);
-  const workedExample=key==='anglais-technique'?rewrittenEnglishExamples[id]:example;
+  const workedExample=key==='anglais-technique'?rewrittenEnglishExamples[id]:
+   key==='conception-numerique'?rewrittenDesignExamples[id]:example;
   return [id,a1InquiryFor(key,id),lesson.sections.filter(s=>s[0]===anchor&&s[1].includes(workedExample)).length,
    editorialChecks(lesson).find(([name])=>name.startsWith('Renvois'))[1],example];
  })];

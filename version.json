@@ -1,7 +1,11 @@
 {
-  "version": "0.77.1",
-  "note": "Le journal des nouveautés retrouve les notes des versions 0.72.0 à 0.76.0. Les nouvelles annonces conservent désormais automatiquement l’historique des versions précédentes.",
+  "version": "0.78.0",
+  "note": "Le cycle III de mathématiques et les quatre chapitres de conception et fabrication numérique sont repris. Ils développent les raisonnements de Gauss aux valeurs propres, puis la conception du châssis, la cotation FreeCAD et la décision sur les coupons, avec cinq questions corrigées par chapitre réécrit.",
   "history": [
+    {
+      "version": "0.77.1",
+      "note": "Le journal des nouveautés retrouve les notes des versions 0.72.0 à 0.76.0. Les nouvelles annonces conservent désormais automatiquement l’historique des versions précédentes."
+    },
     {
       "version": "0.77.0",
       "note": "Le cycle II de mathématiques et les quatre applications de physique du parcours ingénieur sont réécrits, avec cinq questions corrigées par chapitre. Les copies hors connexion de mathématiques incluent désormais les quiz et corrigés des cycles II à VI."
