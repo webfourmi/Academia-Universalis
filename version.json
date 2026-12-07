@@ -1,7 +1,11 @@
 {
-  "version": "0.84.0",
-  "note": "Le cycle VI d’histoire de première année, Connexions et comparaison, est réécrit. Six chapitres proposent cinq questions corrigées chacun pour suivre les circulations, lire les transformations impériales et construire une comparaison de sociétés.",
+  "version": "0.85.0",
+  "note": "Le cycle II de philosophie de première année, La connaissance et la vérité, est réécrit. Six leçons et trente questions corrigées permettent de comparer l’opinion vraie, les voies de connaissance, le doute, l’induction et la mise à l’épreuve des modèles.",
   "history": [
+    {
+      "version": "0.84.0",
+      "note": "Le cycle VI d’histoire de première année, Connexions et comparaison, est réécrit. Six chapitres proposent cinq questions corrigées chacun pour suivre les circulations, lire les transformations impériales et construire une comparaison de sociétés."
+    },
     {
       "version": "0.83.0",
       "note": "Le cycle V d’histoire de première année, Mondes africains, américains et océaniens, est réécrit. Les six chapitres proposent cinq questions corrigées chacun et de nouvelles lectures commentées des sources, de Méroé aux traversées lapita."
