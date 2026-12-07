@@ -43,6 +43,8 @@ Les 38 sections réécrites gardent leurs titres et leurs positions. Les neuf qu
 - La comparaison avec la V0.77.1 retrouve les mêmes questionnaires principaux, repères, exercices et activités pour les neuf chapitres. Le dossier de vecteurs reste inchangé.
 - Le test Chromium mobile ouvre les neuf chapitres, enregistre leurs 45 réponses et les retrouve après rechargement hors connexion. Il confronte les nouveaux calculs au laboratoire de tolérances et vérifie les tableaux et corrections de la copie de cours.
 - Le correctif du journal de la V0.77.1 est conservé. Le journal de migration vérifie la présence des versions historiques, la nouvelle note et le journal hors connexion.
+- 31 suites statiques, 61 suites sous Chromium et tests C++ du projet AU-01 réussis. Les deux suites historiques qui contrôlaient la formulation des exemples ont été adaptées aux passages réécrits et rejouées. Le précache inclut 145 ressources critiques et 51 facultatives.
+- La migration ciblée depuis la V0.77.1 vérifie quatre tentatives historiques, quatre annotations, deux brouillons et deux indicateurs de progression de mathématiques, ainsi que l’installation et la navigation hors connexion.
 
 ## Point de reprise
 
