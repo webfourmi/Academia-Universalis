@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.77.1**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.78.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -45,8 +45,8 @@ Branche `excellence-editoriale`. Version publiée **V0.77.1**. Base V0.64.11, co
 
 | Correctif V0.77.1 | Notes de V0.72.0 à V0.76.0 rétablies à partir des commits publiés. La préparation de version archive la note sortante et la génération refuse les suppressions accidentelles. 31 suites statiques réussies. Migration de V0.77.0 sur mobile simulé, journal et notes visibles hors connexion. Publication vérifiée le 7 décembre 2026. La page, le service worker et le fichier de version publics correspondent aux fichiers testés. [Fusion n° 115](https://github.com/webfourmi/Academia-Universalis/pull/115). |
 
-| 12 · lot 15 | [Mathématiques III et conception et fabrication numérique](12-lot15-mathematiques-cycle-iii-conception-numerique.md). Neuf chapitres réécrits, 45 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 61 suites Chromium. Publication en cours. |
+| 12 · lot 15 | [Mathématiques III et conception et fabrication numérique](12-lot15-mathematiques-cycle-iii-conception-numerique.md). Neuf chapitres réécrits, 45 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 61 suites Chromium. Publication et journal vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Terminer la publication de la V0.78.0. Le [bilan du lot 15](12-lot15-mathematiques-cycle-iii-conception-numerique.md) indique la suite en cycle IV de mathématiques et en informatique embarquée.
+Poursuivre le cycle IV de mathématiques « Analyse et calcul infinitésimal » à partir de `math:math-a1-19` et l’informatique embarquée du deuxième semestre du parcours ingénieur à partir de `informatique:graphes-bfs`. Le [bilan du lot 15](12-lot15-mathematiques-cycle-iii-conception-numerique.md) consigne les vérifications de la V0.78.0.
