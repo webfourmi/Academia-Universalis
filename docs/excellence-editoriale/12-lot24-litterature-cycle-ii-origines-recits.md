@@ -23,7 +23,7 @@ La V0.87.0 réécrit les six leçons du cycle II de littérature de première an
 ## Tests
 
 - Les 31 suites statiques ont réussi, y compris les contrôles du journal et du précache.
-- La navigation sur Pixel 7 simulé a vérifié les trente réponses et les six leçons dans la copie hors connexion.
+- La navigation sur Pixel 7 simulé a vérifié les trente réponses, les six leçons dans la copie hors connexion et les nouvelles références de Soundiata et du Popol Vuh. Le test du cycle confirme aussi la reprise de la copie d’évaluation et de sa note.
 - La migration ciblée depuis la V0.86.0 a vérifié les deux essais historiques de quiz, les annotations et les validations de Gilgamesh et Enheduanna, des Mille et Une Nuits et du Popol Vuh, ainsi que l’ordre du journal et le manifeste.
 - La campagne Chromium complète est en cours.
 

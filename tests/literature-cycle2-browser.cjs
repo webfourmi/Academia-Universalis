@@ -17,13 +17,18 @@ const {chromium,devices}=require('playwright');
     assert.equal(await cycle.locator('[data-lesson]').count(),6);
     const titles=await cycle.locator('.lesson-name').allTextContents();
     assert.equal(new Set(titles).size,6);
+    const extraSources=new Map([
+      ['Soundiata : épopée, performance et transmission','https://mediatheque.ifs.sn/index.php?id=2472&lvl=notice_display'],
+      ['Popol Vuh et traditions narratives océaniennes','https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf']
+    ]);
     for(const title of titles){
       await cycle.getByRole('button',{name:title,exact:false}).click();
       assert.equal(await page.locator('#lesson-reading .lesson-table tr').count()>=3,true);
       assert.equal(await page.locator('[data-literature-lab]').count(),1);
       const links=page.locator('li[id^=source-] a');
-      assert.equal(await links.count(),2);
-      assert.equal(await links.first().getAttribute('target'),'_blank');
+      assert.equal(await links.count(),extraSources.has(title)?3:2,title);
+      if(extraSources.has(title))assert.equal(await links.last().getAttribute('href'),extraSources.get(title));
+      assert.ok((await links.evaluateAll(items=>items.map(link=>link.target))).every(target=>target==='_blank'),title);
       assert.equal(await page.locator('#seminar-course-guide li').count(),4);
       assert.equal(await page.locator('#lesson-reading').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true,title);
       await page.locator('#history-back').click();
