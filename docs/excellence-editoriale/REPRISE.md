@@ -67,4 +67,4 @@ Branche `excellence-editoriale`. Version publiée **V0.86.0**. Base V0.64.11, co
 
 ## Prochain point de reprise
 
-Vérifier la publication de la V0.87.0 après relance de GitHub Pages. Pour la prochaine réécriture, ouvrir le cycle III de littérature à `litterature:langage-poetique`. Le [bilan du lot 24](12-lot24-litterature-cycle-ii-origines-recits.md) indique la démarche de reprise.
+Reprendre la [relance authentifiée de GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47899879186), puis confirmer la V0.87.0 sur le site public. Le site sert la V0.86.0 au dernier contrôle. Pour la prochaine réécriture, ouvrir le cycle III de littérature à `litterature:langage-poetique`. Le [bilan du lot 24](12-lot24-litterature-cycle-ii-origines-recits.md) indique la démarche de reprise.
