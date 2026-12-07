@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.79.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.80.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -49,8 +49,8 @@ Branche `excellence-editoriale`. Version publiée **V0.79.0**. Base V0.64.11, co
 
 | 12 · lot 16 | [Analyse et informatique embarquée du deuxième semestre](12-lot16-mathematiques-cycle-iv-informatique-s2.md). Dix-huit chapitres réécrits, 90 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 62 suites Chromium. Publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 17 | [Probabilités, statistiques et premières villes](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques et 63 suites Chromium réussies après reprise. 58 scénarios de migration réussis. Fusion en attente de validation. |
+| 12 · lot 17 | [Probabilités, statistiques et premières villes](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques et 63 suites Chromium réussies après reprise. 58 scénarios de migration réussis. Fusion puis publication et journal vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Après validation explicite de la fusion, vérifier la version, le journal et le service worker de la V0.80.0 sur GitHub Pages. Le lot suivant ouvre le cycle VI de mathématiques à `math:math-a1-31` et le cycle III d’histoire à `histoire:perse-achemenide`. Le [bilan du lot 17](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md) indique les dossiers à reprendre.
+Reprendre le cycle VI de mathématiques à `math:math-a1-31` et le cycle III d’histoire à `histoire:perse-achemenide`. Le [bilan du lot 17](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md) consigne les vérifications de la V0.80.0 et indique les dossiers à reprendre.
