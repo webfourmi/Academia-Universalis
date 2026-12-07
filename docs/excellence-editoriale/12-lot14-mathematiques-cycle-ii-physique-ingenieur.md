@@ -52,6 +52,7 @@ Les commandes sont accessibles depuis l’accueil des mathématiques. Une copie 
 - 39 résultats numériques ont été reproduits dans un calcul indépendant. Le catalogue compte 158 leçons sur 379 au seuil des cinq questions. Les 40 leçons de physique, applications du parcours ingénieur comprises, sont au seuil.
 - Le test Chromium mobile ouvre les dix chapitres et retrouve les 50 réponses hors connexion. Deux laboratoires ingénieur ont recalculé leurs résultats. Le même test utilise les commandes d’enregistrement et de téléchargement de la copie des 36 leçons de mathématiques, puis contrôle hors connexion les réponses corrigées, les renvois et l’unicité des ancres.
 - La migration ciblée depuis la V0.76.0 retrouve quatre tentatives historiques, quatre annotations, deux brouillons et deux indicateurs de progression de mathématiques dans le scénario de test.
+- Les 31 suites statiques, les 60 suites Chromium et les tests C++ du projet AU-01 ont réussi. La suite intégrée qui couvre les dix chapitres a été rejouée avec les commandes de copie hors connexion. Le service worker généré contient 143 ressources critiques et 51 facultatives.
 
 ## Point de reprise
 

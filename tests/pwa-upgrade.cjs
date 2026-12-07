@@ -60,7 +60,8 @@ const releaseBaselines=[
   ['4f37242a333d3e791151eebe949684e25328188e','V0.72.0','academia-v0.72.0'],
   ['43b4218606e3ed1fd2ae467c591a21edc5b245cc','V0.73.0','academia-v0.73.0'],
   ['e48dd02e4a0654966478db38ef57aaae5e70dbfa','V0.74.0','academia-v0.74.0'],
-  ['474f9a63a6438919b6ffe4df2e598f95892f4638','V0.75.0','academia-v0.75.0']
+  ['474f9a63a6438919b6ffe4df2e598f95892f4638','V0.75.0','academia-v0.75.0'],
+  ['a8ed4d95af75e48edc83528a406cc336b4e4fc48','V0.76.0','academia-v0.76.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -102,7 +103,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.72.0':[['physique','etats-matiere'],['physique','entropie-second'],['mathematiques-appliquees','integration-matrices'],['mathematiques-appliquees','rang-projection']],
     'academia-v0.73.0':[['physique','oscillations-pendules'],['physique','lentilles-images'],['electronique','circuits'],['electronique','composants-rc']],
     'academia-v0.74.0':[['physique','charges-coulomb'],['physique','induction-ondes-em'],['materiaux','polymeres-structure'],['materiaux','metaux-rigidite']],
-    'academia-v0.75.0':[['physique','limites-classique'],['physique','quantique-introduction'],['genie-mecanique','transmissions'],['genie-mecanique','axes-roulements']]
+    'academia-v0.75.0':[['physique','limites-classique'],['physique','quantique-introduction'],['genie-mecanique','transmissions'],['genie-mecanique','axes-roulements']],
+    'academia-v0.76.0':[['physique','puissance'],['physique','moments']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -118,6 +120,12 @@ async function verifyUpgrade(base,version,oldCache){
       observations:'0,10 s puis 0,20 s.',conclusion:'Vérifié en simulation.',
       snapshot:'{"parameters":{"r":10000,"c":10}}'
     }]};
+  }
+  const editorialMathIds=oldCache==='academia-v0.76.0'?['math-a1-07','math-a1-12']:[];
+  for(const id of editorialMathIds){
+    original.notes['math:'+id]='Note conservée du cycle II.';
+    original.notes['math-'+id+'-brouillon']='Raisonnement écrit avant la mise à jour.';
+    original.done['math-'+id]=true;
   }
   const vectorsKey='math:vecteurs-trigonometrie-vitesse';
   const historyNoteKey='histoire:evolution-humaine';
@@ -306,6 +314,15 @@ async function verifyUpgrade(base,version,oldCache){
         }));
       },{chapters:editedChapters,includeApplications:['academia-v0.69.0','academia-v0.71.0','academia-v0.72.0','academia-v0.73.0','academia-v0.74.0','academia-v0.75.0'].includes(oldCache)});
     }
+    if(editorialMathIds.length){
+      const mathAttempts=await page.evaluate(ids=>Object.fromEntries(ids.map(id=>{
+        const items=mathFoundationGuides[id].quiz.map(item=>item.slice(2));
+        return [lessonQuizKey('math',id),{[quizVersion(items)]:{
+          items,attempts:[{date:'2026-12-07T06:00:00.000Z',choices:items.map(item=>item[2])}]
+        }}];
+      })),editorialMathIds);
+      Object.assign(original.quizAttempts,mathAttempts);
+    }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
     if(['academia-v0640','academia-v0641','academia-v0642','academia-v0.64.3','academia-v0.64.4'].includes(oldCache))await page.evaluate(async()=>{
@@ -369,6 +386,17 @@ async function verifyUpgrade(base,version,oldCache){
         }
         assert.equal(await page.locator('#history-quiz fieldset,#lesson-practice-quiz fieldset,#lesson-quiz-complement fieldset').count(),5);
       }
+    }
+    for(const id of editorialMathIds){
+      await page.evaluate(id=>showMath(id),id);
+      assert.equal(await page.locator('#math-lesson-note').inputValue(),original.notes['math:'+id]);
+      assert.equal(await page.locator('#math-reasoning').inputValue(),original.notes['math-'+id+'-brouillon']);
+      assert.equal(await page.evaluate(id=>S.done['math-'+id],id),true);
+      await page.evaluate(()=>jumpToStudySection('math-main-quiz'));
+      const quiz=page.locator('#math-main-quiz');
+      assert.equal(await quiz.locator('input:checked').count(),1);
+      assert.match(await quiz.locator('[data-math-quiz-score]').textContent(),/1 \/ 1 réponses correctes/);
+      assert.equal(await page.locator('#math-quiz-complement fieldset').count(),4);
     }
     if(oldCache==='academia-v0.73.0'){
       assert.deepEqual(await page.evaluate(()=>S.engineeringLabReports),original.engineeringLabReports);
