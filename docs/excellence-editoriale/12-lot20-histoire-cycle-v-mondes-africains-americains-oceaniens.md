@@ -26,6 +26,10 @@ La V0.83.0 réécrit les six chapitres du cycle V d’histoire de première ann�
 - La recette ciblée sur Pixel 7 simulé a vérifié l’accès par le cycle V, la lecture de Méroé, les trente réponses et la copie de cours hors connexion.
 - Les 66 suites Chromium ont réussi. La suite de mise à jour couvre 61 scénarios de migration. La migration depuis la V0.82.0 a vérifié les quiz, les annotations et les validations de Méroé, Tikal et l’Océanie, ainsi que le manifeste et la continuité du journal des mises à jour.
 
+## Publication
+
+Les deux contrôles GitHub ont réussi. La V0.83.0 a été fusionnée le 7 décembre 2026 dans `f6b78579fe2b535e2a10fd3efd69a9c73e49bc0b`. La page, le module du cycle V, le service worker et le manifeste publics correspondent aux fichiers fusionnés. Le journal public affiche V0.83.0 à V0.71.0 dans l’ordre, avec V0.77.1.
+
 ## Point de reprise
 
-Après validation du lot et réussite des contrôles GitHub, fusionner la demande n° 121, puis contrôler la publication de la page, du module, du service worker et du journal de la V0.83.0. Pour le lot suivant, reprendre le cycle VI à `histoire:routes-terrestres`, en partant des lettres sogdiennes et de la distinction entre l’itinéraire prévu et l’arrivée attestée. [Demande de fusion n° 121](https://github.com/webfourmi/Academia-Universalis/pull/121) · [Réception du cycle VI](../excellence-a1/37-histoire-cycle6-circulations-synthese.md) · [Inventaire des sources](../histoire-v0625/sources-cycle-vi.md).
+Pour le lot suivant, reprendre le cycle VI à `histoire:routes-terrestres`, en partant des lettres sogdiennes et de la distinction entre l’itinéraire prévu et l’arrivée attestée. [Demande de fusion n° 121](https://github.com/webfourmi/Academia-Universalis/pull/121) · [Réception du cycle VI](../excellence-a1/37-histoire-cycle6-circulations-synthese.md) · [Inventaire des sources](../histoire-v0625/sources-cycle-vi.md).
