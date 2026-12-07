@@ -49,6 +49,8 @@ Branche `excellence-editoriale`. Version publiée **V0.79.0**. Base V0.64.11, co
 
 | 12 · lot 16 | [Analyse et informatique embarquée du deuxième semestre](12-lot16-mathematiques-cycle-iv-informatique-s2.md). Dix-huit chapitres réécrits, 90 questions corrigées et deux tableaux. Recette vérifiée sur 31 suites statiques et 62 suites Chromium. Publication et journal vérifiés sur GitHub Pages. |
 
+| 12 · lot 17 | [Probabilités, statistiques et premières villes](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques, recette ciblée et migration depuis la V0.79.0 réussies. Campagne Chromium complète en cours. |
+
 ## Prochain point de reprise
 
-Poursuivre le cycle V de mathématiques « Probabilités et statistiques » à partir de `math:math-a1-25` et le cycle II d’histoire « Premières villes et États » à partir de `histoire:uruk`. Le [bilan du lot 16](12-lot16-mathematiques-cycle-iv-informatique-s2.md) consigne les vérifications de la V0.79.0.
+Terminer la campagne Chromium. Après validation de la fusion, vérifier la V0.80.0 sur GitHub Pages. Le lot suivant ouvre le cycle VI de mathématiques à `math:math-a1-31` et le cycle III d’histoire à `histoire:perse-achemenide`. Le [bilan du lot 17](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md) indique les dossiers à reprendre.
