@@ -22,8 +22,12 @@ La V0.82.0 réécrit les six chapitres du cycle IV d’histoire de première ann
 
 - Les 31 suites statiques réussissent, notamment l’intégrité des cycles, du journal et du précache.
 - La recette ciblée sur Pixel 7 simulé suit l’accès par le cycle IV et vérifie les trente réponses et les deux copies de cours hors connexion.
-- La migration ciblée depuis la V0.81.0 vérifie les tentatives, les annotations et la progression pour Carthage, Athènes et Auguste. Elle vérifie aussi le manifeste et les entrées du journal. La campagne Chromium complète est en cours.
+- La migration ciblée depuis la V0.81.0 vérifie les tentatives, les annotations et la progression pour Carthage, Athènes et Auguste. Elle vérifie aussi le manifeste et les entrées du journal. Les 65 suites Chromium et les 60 scénarios de migration ont réussi.
+
+## Publication
+
+La V0.82.0 est en ligne depuis le 7 décembre 2026. La demande n° 120 a été fusionnée dans `main` au commit `d6f6ce1f8c4a0196ef54149fe8a1c61dfb68f579`. L’arbre fusionné correspond à celui testé. La page d’entrée, le manifeste, le fichier de version, le service worker et les trois modules d’histoire vérifiés en ligne correspondent octet pour octet aux fichiers du commit. Le journal public affiche V0.82.0 et les versions précédentes jusqu’à V0.71.0 dans l’ordre et sans doublon. [Demande de fusion](https://github.com/webfourmi/Academia-Universalis/pull/120) · [Contrôles GitHub](https://github.com/webfourmi/Academia-Universalis/actions/runs/47823626200) · [Déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47825448497).
 
 ## Point de reprise
 
-Après les contrôles GitHub, fusionner la V0.82.0 et vérifier la publication de la page, du module, du service worker et du journal. Reprendre ensuite le cycle V « Mondes africains, américains et océaniens » à `histoire:koush-meroe`, avec la comparaison de la tête d’Auguste de Méroé et de la stèle de Hamadab. [Koush, Aksoum, Nok et Tikal](../excellence-a1/35-histoire-cycle4-carthage-tikal.md) · [Andes et Océanie](../excellence-a1/36-histoire-antiquite-andes-oceanie.md).
+Reprendre le cycle V « Mondes africains, américains et océaniens » à `histoire:koush-meroe`, avec la comparaison de la tête d’Auguste de Méroé et de la stèle de Hamadab. [Koush, Aksoum, Nok et Tikal](../excellence-a1/35-histoire-cycle4-carthage-tikal.md) · [Andes et Océanie](../excellence-a1/36-histoire-antiquite-andes-oceanie.md).

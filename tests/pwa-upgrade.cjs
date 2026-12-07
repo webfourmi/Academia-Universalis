@@ -67,7 +67,8 @@ const releaseBaselines=[
   ['3c19695358059a268e4ccff48f4ae780e644fddd','V0.78.0','academia-v0.78.0'],
   ['d3cdaf76c69a4e3f07aabffa5da1177be1bd8df6','V0.79.0','academia-v0.79.0'],
   ['eb39ddb5454fb6c25467c79c0a5fdc07f933b4a5','V0.80.0','academia-v0.80.0'],
-  ['babad818a9a4b41957d68cd3c963f0cde7a55657','V0.81.0','academia-v0.81.0']
+  ['babad818a9a4b41957d68cd3c963f0cde7a55657','V0.81.0','academia-v0.81.0'],
+  ['d6f6ce1f8c4a0196ef54149fe8a1c61dfb68f579','V0.82.0','academia-v0.82.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -115,7 +116,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.78.0':[['informatique','graphes-bfs'],['informatique','c-types-echantillons'],['informatique','trames-telemetrie']],
     'academia-v0.79.0':[['histoire','uruk'],['histoire','nubie-kerma'],['histoire','ameriques']],
     'academia-v0.80.0':[['histoire','perse-achemenide'],['histoire','qin-administration'],['histoire','han-xuanquan']],
-    'academia-v0.81.0':[['histoire','pheniciens-carthage'],['antiquite','athenes'],['antiquite','auguste']]
+    'academia-v0.81.0':[['histoire','pheniciens-carthage'],['antiquite','athenes'],['antiquite','auguste']],
+    'academia-v0.82.0':[['histoire','koush-meroe'],['histoire','mesoamerique-tikal'],['histoire','oceanie-lapita']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -388,7 +390,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -411,6 +413,11 @@ async function verifyUpgrade(base,version,oldCache){
         const offset=headings.indexOf('V0.81.0');
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
+      }
+      if(oldCache==='academia-v0.82.0'){
+        const offset=headings.indexOf('V0.82.0');
+        assert.ok(offset>0);
+        assert.deepEqual(headings.slice(offset,offset+6),['V0.82.0','V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
       assert.deepEqual(headings.slice(headings.indexOf(restored[0]), headings.indexOf(restored[0])+restored.length),restored);
       for(const version of restored){
