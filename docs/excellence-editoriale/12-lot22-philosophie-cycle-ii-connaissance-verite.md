@@ -25,8 +25,12 @@ La V0.85.0 réécrit les six leçons du cycle II de philosophie de première ann
 - Les 31 suites statiques ont réussi, y compris les contrôles du journal et du précache.
 - La recette sur Pixel 7 simulé a vérifié la navigation vers le cycle, les trente réponses et les six leçons dans la copie hors connexion.
 - La migration ciblée depuis la V0.84.0 publiée a vérifié les quiz, annotations et validations de Platon, Hume et de la leçon sur la connaissance scientifique, ainsi que l’ordre du journal et le manifeste.
-- La campagne Chromium complète est en cours.
+- Les 68 suites Chromium ont réussi. La suite de mise à jour couvre 63 scénarios de migration.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/47882242396) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/47882242377) ont réussi. La [demande n° 123](https://github.com/webfourmi/Academia-Universalis/pull/123) a été fusionnée le 7 décembre 2026 dans `12dca3fad80b93f48b26df7e61ff0439b774e3ac`. La page, le module du cycle II, le service worker, le manifeste et le fichier de version publics correspondent aux fichiers fusionnés. Le journal public affiche V0.85.0 à V0.71.0 dans l’ordre, avec V0.77.1.
 
 ## Point de reprise
 
-Confirmer la recette complète de la V0.85.0 puis vérifier sa publication après la fusion. Le lot suivant reprend le cycle III de philosophie, L’art de vivre, à `philosophie:aristote`. Relire l’Éthique à Nicomaque I, 7 et II, 4–6, puis reprendre la distinction entre la réussite d’un geste, la disposition et l’activité d’une vie. [Dossier de philosophie](../excellence-a1/40-philosophie-cycle3-art-de-vivre.md).
+Le lot suivant reprend le cycle III de philosophie, L’art de vivre, à `philosophie:aristote`. Relire l’Éthique à Nicomaque I, 7 et II, 4–6, puis reprendre la distinction entre la réussite d’un geste, la disposition et l’activité d’une vie. [Dossier de philosophie](../excellence-a1/40-philosophie-cycle3-art-de-vivre.md).

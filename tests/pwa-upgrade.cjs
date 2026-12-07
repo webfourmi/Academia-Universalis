@@ -70,7 +70,8 @@ const releaseBaselines=[
   ['babad818a9a4b41957d68cd3c963f0cde7a55657','V0.81.0','academia-v0.81.0'],
   ['d6f6ce1f8c4a0196ef54149fe8a1c61dfb68f579','V0.82.0','academia-v0.82.0'],
   ['f6b78579fe2b535e2a10fd3efd69a9c73e49bc0b','V0.83.0','academia-v0.83.0'],
-  ['a70186f528184b609163dd18e8ab94e47722a69e','V0.84.0','academia-v0.84.0']
+  ['a70186f528184b609163dd18e8ab94e47722a69e','V0.84.0','academia-v0.84.0'],
+  ['12dca3fad80b93f48b26df7e61ff0439b774e3ac','V0.85.0','academia-v0.85.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -121,7 +122,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.81.0':[['histoire','pheniciens-carthage'],['antiquite','athenes'],['antiquite','auguste']],
     'academia-v0.82.0':[['histoire','koush-meroe'],['histoire','mesoamerique-tikal'],['histoire','oceanie-lapita']],
     'academia-v0.83.0':[['histoire','routes-terrestres'],['histoire','techniques-matieres'],['histoire','comparaison']],
-    'academia-v0.84.0':[['philosophie','platon-connaissance'],['philosophie','hume-induction'],['philosophie','connaissance-scientifique-limites']]
+    'academia-v0.84.0':[['philosophie','platon-connaissance'],['philosophie','hume-induction'],['philosophie','connaissance-scientifique-limites']],
+    'academia-v0.85.0':[['philosophie','aristote'],['philosophie','bioethique-dilemmes'],['philosophie','rawls-equite'],['philosophie','identite-conscience'],['philosophie','nietzsche']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -394,7 +396,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -418,10 +420,11 @@ async function verifyUpgrade(base,version,oldCache){
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
-      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0'].includes(oldCache)){
+      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0'].includes(oldCache)){
         const previous=['V0.82.0','V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1'];
         if(oldCache!=='academia-v0.82.0')previous.unshift('V0.83.0');
-        if(oldCache==='academia-v0.84.0')previous.unshift('V0.84.0');
+        if(['academia-v0.84.0','academia-v0.85.0'].includes(oldCache))previous.unshift('V0.84.0');
+        if(oldCache==='academia-v0.85.0')previous.unshift('V0.85.0');
         const offset=headings.indexOf(previous[0]);
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+previous.length),previous);
@@ -438,7 +441,7 @@ async function verifyUpgrade(base,version,oldCache){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
-        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0'].includes(oldCache)){
+        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0'].includes(oldCache)){
           assert.equal(await page.evaluate(([course,id])=>S.history[lessonProgressKey(course,id)],[course,id]),true);
         }
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
