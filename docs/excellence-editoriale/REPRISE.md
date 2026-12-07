@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.80.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.81.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -51,8 +51,10 @@ Branche `excellence-editoriale`. Version publiée **V0.80.0**. Base V0.64.11, co
 
 | 12 · lot 17 | [Probabilités, statistiques et premières villes](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques et 63 suites Chromium réussies après reprise. 58 scénarios de migration réussis. Fusion puis publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 18 | [Modélisation et royaumes d’Asie](12-lot18-mathematiques-cycle-vi-histoire-cycle-iii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques et recette ciblée réussies. Contrôles complets en cours. |
+| 12 · lot 18 | [Modélisation et royaumes d’Asie](12-lot18-mathematiques-cycle-vi-histoire-cycle-iii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques, 64 suites Chromium et 59 scénarios de migration réussis. Fusion et journal public vérifiés sur GitHub Pages. |
+
+| 12 · lot 19 | [Méditerranée et empires](12-lot19-histoire-cycle-iv-mediterranee-empires.md). Six chapitres et trente questions corrigées. 31 suites statiques et recette ciblée réussies. Contrôles complets en cours. |
 
 ## Prochain point de reprise
 
-Terminer la recette et vérifier la publication de la V0.81.0. Reprendre ensuite le cycle IV d’histoire à `histoire:pheniciens-carthage`. Le [bilan du lot 18](12-lot18-mathematiques-cycle-vi-histoire-cycle-iii.md) indique les dossiers à reprendre.
+Terminer la recette et vérifier la publication de la V0.82.0. Reprendre ensuite le cycle V d’histoire à `histoire:koush-meroe`. Le [bilan du lot 19](12-lot19-histoire-cycle-iv-mediterranee-empires.md) indique les dossiers à reprendre.
