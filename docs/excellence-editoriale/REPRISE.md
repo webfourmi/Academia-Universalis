@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.77.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.77.1**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -43,7 +43,7 @@ Branche `excellence-editoriale`. Version publiée **V0.77.0**. Base V0.64.11, co
 
 | 12 · lot 14 | [Mathématiques II et applications de physique du parcours ingénieur](12-lot14-mathematiques-cycle-ii-physique-ingenieur.md). Dix chapitres réécrits, 50 questions corrigées et copies hors connexion de mathématiques rétablies. Recette vérifiée sur 31 suites statiques et 60 suites Chromium. Publication contrôlée sur GitHub Pages. |
 
-| Correctif V0.77.1 | Notes de V0.72.0 à V0.76.0 rétablies à partir des commits publiés. La préparation de version archive la note sortante et la génération refuse les suppressions accidentelles. 31 suites statiques réussies. Migration de V0.77.0 sur mobile simulé, journal et notes visibles hors connexion. Publication en cours. |
+| Correctif V0.77.1 | Notes de V0.72.0 à V0.76.0 rétablies à partir des commits publiés. La préparation de version archive la note sortante et la génération refuse les suppressions accidentelles. 31 suites statiques réussies. Migration de V0.77.0 sur mobile simulé, journal et notes visibles hors connexion. Publication vérifiée le 7 décembre 2026. La page, le service worker et le fichier de version publics correspondent aux fichiers testés. [Fusion n° 115](https://github.com/webfourmi/Academia-Universalis/pull/115). |
 
 ## Prochain point de reprise
 
