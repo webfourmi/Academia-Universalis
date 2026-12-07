@@ -21,10 +21,12 @@ réordonner les scripts pendant cette phase. Ne pas confondre un futur cache
 
 ## Préparer une version
 
-1. Modifier `version.json` (numéro et note de la nouvelle version). Avant de le remplacer,
-   conserver l’ancienne entrée du journal en dehors de son bloc généré. Le journal
-   historique dans le README est éditorial ; seule sa version courante est générée.
-2. Lancer `npm run release:generate` et commiter les blocs générés dans
+1. Lancer `npm run release:prepare -- 0.XX.Y "Note de la nouvelle version"`.
+   La commande inscrit la nouvelle note, archive la précédente dans `version.json`
+   et génère le journal affiché dans l’application. Les entrées jusqu’à V0.71.0
+   sont conservées dans le journal historique de la page.
+2. Relancer `npm run release:generate` pour actualiser les blocs si les ressources changent.
+   Commiter `version.json` et les blocs générés dans
    `index.html`, `sw.js` et `README.md`. L’affichage, la note courante et la clé de cache
    viennent du même fichier, sans requête réseau au démarrage. Toute publication
    modifiant des fichiers précachés demande un nouveau numéro pour ne pas altérer

@@ -61,7 +61,8 @@ const releaseBaselines=[
   ['43b4218606e3ed1fd2ae467c591a21edc5b245cc','V0.73.0','academia-v0.73.0'],
   ['e48dd02e4a0654966478db38ef57aaae5e70dbfa','V0.74.0','academia-v0.74.0'],
   ['474f9a63a6438919b6ffe4df2e598f95892f4638','V0.75.0','academia-v0.75.0'],
-  ['a8ed4d95af75e48edc83528a406cc336b4e4fc48','V0.76.0','academia-v0.76.0']
+  ['a8ed4d95af75e48edc83528a406cc336b4e4fc48','V0.76.0','academia-v0.76.0'],
+  ['e263577e15b4a7886c717df9e39ac07b53d8a19c','V0.77.0','academia-v0.77.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -371,6 +372,20 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
+    if(oldCache==='academia-v0.77.0'){
+      await page.locator('#campus-installation').click();
+      await page.locator('#updates summary').click();
+      const headings=await page.locator('#updates h4').allTextContents();
+      const restored=Array.from({length:7},(_,i)=>'V0.'+(77-i)+'.0');
+      assert.equal(headings[0],'V'+targetVersion);
+      assert.deepEqual(headings.slice(headings.indexOf(restored[0]), headings.indexOf(restored[0])+restored.length),restored);
+      for(const version of restored){
+        const note=page.locator('#updates h4').getByText(version,{exact:true}).locator('xpath=following-sibling::*[1]');
+        await note.waitFor({state:'visible'});
+        assert.ok((await note.textContent()).trim().length>20,version);
+      }
+      await page.keyboard.press('Escape');
+    }
     if(editedChapters.length){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);

@@ -54,6 +54,10 @@ Les commandes sont accessibles depuis l’accueil des mathématiques. Une copie 
 - La migration ciblée depuis la V0.76.0 retrouve quatre tentatives historiques, quatre annotations, deux brouillons et deux indicateurs de progression de mathématiques dans le scénario de test.
 - Les 31 suites statiques, les 60 suites Chromium et les tests C++ du projet AU-01 ont réussi. La suite intégrée qui couvre les dix chapitres a été rejouée avec les commandes de copie hors connexion. Le service worker généré contient 143 ressources critiques et 51 facultatives.
 
+## Mise à jour
+
+La V0.77.0 est en ligne depuis le 7 décembre 2026. La [demande de fusion n° 114](https://github.com/webfourmi/Academia-Universalis/pull/114) a intégré le lot dans `main` au commit `e263577e15b4a7886c717df9e39ac07b53d8a19c`. L’arbre fusionné correspond à celui testé. La version, la page d’entrée, le service worker, les deux modules de chapitres et les trois scripts touchés par l’affichage et les copies hors connexion correspondent octet pour octet aux fichiers testés. [Application publique](https://webfourmi.github.io/Academia-Universalis/).
+
 ## Point de reprise
 
-Une fois ce lot publié, poursuivre avec le cycle III de mathématiques « Géométrie et algèbre linéaire » à partir de `math:math-a1-14`, car le dossier de vecteurs `math:math-a1-13` a déjà été repris. Dans le parcours ingénieur, reprendre la conception et la fabrication numérique à partir de `conception-numerique:chassis`.
+Poursuivre avec le cycle III de mathématiques « Géométrie et algèbre linéaire » à partir de `math:math-a1-14`, car le dossier de vecteurs `math:math-a1-13` a déjà été repris. Dans le parcours ingénieur, reprendre la conception et la fabrication numérique à partir de `conception-numerique:chassis`.
