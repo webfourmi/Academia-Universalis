@@ -43,8 +43,12 @@ Les cas contemporains et les données de calcul sont pédagogiques. Les argument
 
 - Les 31 suites statiques ont réussi, y compris les contrôles du journal et du précache.
 - La migration ciblée depuis la V0.85.0 a contrôlé les quiz, annotations et validations sur une leçon de chaque cycle repris et sur le complément, ainsi que l’ordre du journal et le manifeste.
-- Sur Pixel 7 simulé, les 125 réponses du lot ont été enregistrées et retrouvées hors connexion. La copie de philosophie contient 37 leçons et 185 questions corrigées. La campagne Chromium complète est en cours.
+- Sur Pixel 7 simulé, les 125 réponses du lot ont été enregistrées et retrouvées hors connexion. La copie de philosophie contient 37 leçons et 185 questions corrigées. Les 69 suites Chromium ont réussi. La suite de mise à jour couvre 64 scénarios de migration.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/47889725780) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/47889725775) ont réussi. La [demande n° 124](https://github.com/webfourmi/Academia-Universalis/pull/124) a été fusionnée le 7 décembre 2026 dans `3b1791c8a7d9abf76d6051762f67fe36b3d75c48`. La page, les modules des quatre cycles, le service worker, le manifeste et le fichier de version publics correspondent aux fichiers fusionnés. Le journal public affiche V0.86.0 à V0.71.0 dans l’ordre, avec V0.77.1.
 
 ## Point de reprise
 
-Confirmer la recette de la V0.86.0 et vérifier la publication après fusion. La passe éditoriale de philosophie A1 est ensuite terminée. Pour poursuivre les matières de première année, reprendre le cycle II de littérature à `litterature:gilgamesh-enheduanna`. Partir des deux corpus distincts, vérifier leurs voix et leurs supports, puis préparer les questions corrigées. [Dossier de littérature](../excellence-a1/45-litterature-tragedie-heian-recits-fondateurs.md).
+La passe éditoriale de philosophie A1 est terminée. Pour poursuivre les matières de première année, reprendre le cycle II de littérature à `litterature:gilgamesh-enheduanna`. Partir des deux corpus distincts, vérifier leurs voix et leurs supports, puis préparer les questions corrigées. [Dossier de littérature](../excellence-a1/45-litterature-tragedie-heian-recits-fondateurs.md).

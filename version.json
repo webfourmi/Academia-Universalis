@@ -1,7 +1,11 @@
 {
-  "version": "0.86.0",
-  "note": "La refonte de philosophie de première année est achevée. Les 24 leçons des cycles III à VI et le complément sur Nietzsche sont réécrits. Les 37 leçons de la matière proposent chacune cinq questions corrigées et restent disponibles hors connexion.",
+  "version": "0.87.0",
+  "note": "Le cycle II de littérature de première année, Aux origines des récits, est réécrit. Six leçons et trente questions corrigées permettent de comparer les voix, les transformations et les supports de transmission, de Gilgamesh au Popol Vuh.",
   "history": [
+    {
+      "version": "0.86.0",
+      "note": "La refonte de philosophie de première année est achevée. Les 24 leçons des cycles III à VI et le complément sur Nietzsche sont réécrits. Les 37 leçons de la matière proposent chacune cinq questions corrigées et restent disponibles hors connexion."
+    },
     {
       "version": "0.85.0",
       "note": "Le cycle II de philosophie de première année, La connaissance et la vérité, est réécrit. Six leçons et trente questions corrigées permettent de comparer l’opinion vraie, les voies de connaissance, le doute, l’induction et la mise à l’épreuve des modèles."
