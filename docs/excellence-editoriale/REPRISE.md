@@ -51,6 +51,8 @@ Branche `excellence-editoriale`. Version publiée **V0.80.0**. Base V0.64.11, co
 
 | 12 · lot 17 | [Probabilités, statistiques et premières villes](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques et 63 suites Chromium réussies après reprise. 58 scénarios de migration réussis. Fusion puis publication et journal vérifiés sur GitHub Pages. |
 
+| 12 · lot 18 | [Modélisation et royaumes d’Asie](12-lot18-mathematiques-cycle-vi-histoire-cycle-iii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques et recette ciblée réussies. Contrôles complets en cours. |
+
 ## Prochain point de reprise
 
-Reprendre le cycle VI de mathématiques à `math:math-a1-31` et le cycle III d’histoire à `histoire:perse-achemenide`. Le [bilan du lot 17](12-lot17-mathematiques-cycle-v-histoire-cycle-ii.md) consigne les vérifications de la V0.80.0 et indique les dossiers à reprendre.
+Terminer la recette et vérifier la publication de la V0.81.0. Reprendre ensuite le cycle IV d’histoire à `histoire:pheniciens-carthage`. Le [bilan du lot 18](12-lot18-mathematiques-cycle-vi-histoire-cycle-iii.md) indique les dossiers à reprendre.
