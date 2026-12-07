@@ -8,10 +8,12 @@ const literatureCycleTwoSources = {
   marie:['Marie de France · éd. B. de Roquefort','Poésies I · Lai du Bisclavaret','1820','https://fr.wikisource.org/wiki/Po%C3%A9sies_de_Marie_de_France_%28Roquefort%29/Lai_du_Bisclavaret','Texte ancien : le roi accueille le loup et la restitution des habits prépare le retour humain.','ancien français','03/12/2026'],
   nights:['Les Mille et Une Nuits · trad. Antoine Galland','Tome premier · Le marchand et le génie','1806','https://fr.wikisource.org/wiki/Les_Mille_et_Une_Nuits/Le_Marchand_et_le_g%C3%A9nie','Texte français de Galland : demande de Dinarzade, interruption et reprise du récit du marchand.','français','03/12/2026'],
   levels:['John Pier · Université de Hambourg','Narrative Levels','2014 (version révisée)','https://www-archiv.fdm.uni-hamburg.de/lhn/node/32.html','Distinguer cadre, enchâssement et écarts de niveau narratif.','anglais','03/12/2026'],
-  sosso:['UNESCO · dossier d’inscription de la Guinée','L’espace culturel du Sosso-Bala','2008 (inscription)','https://ich.unesco.org/fr/RL/l-espace-culturel-du-sosso-bala-00009','Décrit l’instrument, ses dépositaires et les conditions de jeu ; source sur une pratique, non transcription de l’épopée.','français','03/12/2026'],
+  sosso:['UNESCO · dossier d’inscription de la Guinée','L’espace culturel du Sosso-Bala','2008 (inscription)','https://ich.unesco.org/fr/RL/l-espace-culturel-du-sosso-bala-00009?RL=00009','Décrit l’instrument, ses dépositaires et les conditions de jeu ; source sur une pratique, non transcription de l’épopée.','français','03/12/2026'],
   sunjata:['Bibliothèque nationale de France','Soundiata · notice de titre textuel','s. d.','https://catalogue.bnf.fr/ark:/12148/cb120826963','Identifie la tradition et donne accès à des notices de versions publiées ; catalogue, non texte intégral.','français','03/12/2026'],
+  niane:['Institut français du Sénégal','Soundjata ou l’Épopée mandingue · notice de l’édition de D. T. Niane','s. d.','https://mediatheque.ifs.sn/index.php?id=2472&lvl=notice_display','Identifie la version publiée et sa médiation ; la notice est accessible gratuitement.','français','07/12/2026'],
   popol:['Newberry Library','Popol Vuh · guide et accès au fac-similé Ayer MS 1515','s. d.','https://www.newberry.org/collection/research-guide/popol-vuh','Témoin transcrit par Francisco Ximénez et traduction espagnole en regard.','anglais (guide), k’iche’ / espagnol (manuscrit)','03/12/2026'],
-  maori:['Te Ahukaramū Charles Royal · Te Ara','Māori creation traditions','2005','https://teara.govt.nz/en/maori-creation-traditions/print','Présente des récits publics de création et la diversité des traditions tribales.','anglais','03/12/2026']
+  maori:['Te Ahukaramū Charles Royal · Te Ara','Māori creation traditions','2005','https://teara.govt.nz/en/maori-creation-traditions/print','Présente des récits publics de création et la diversité des traditions tribales.','anglais','03/12/2026'],
+  popolTexte:['Allen J. Christenson','Popol Vuh, traduction et commentaire','2007','https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf','Ouverture du récit de création, apparition de la terre, p. 60 de la pagination du texte. Lecture facultative de la traduction savante.','anglais','07/12/2026']
 };
 
 const literatureCycleTwo = [
@@ -108,7 +110,7 @@ const literatureCycleTwo = [
   research:'Choisis deux éditions identifiées du premier tome. Compare le titre et la délimitation d’une nuit ou d’un seuil de récit. Décrire ce que les éditions montrent, sans généraliser à toutes les versions.'
  },
  {
-  id:'soundiata-oralite',title:'Soundiata : épopée, performance et transmission',refs:['sosso','sunjata'],
+  id:'soundiata-oralite',title:'Soundiata : épopée, performance et transmission',refs:['sosso','sunjata','niane'],
   goal:'Distinguer ce que prouvent une notice patrimoniale, un enregistrement et une version transcrite.',
   overview:'Que perd-on si l’on traite une épopée performée comme un texte qui n’aurait qu’une seule forme ?',
   sections:[
@@ -131,7 +133,7 @@ const literatureCycleTwo = [
   research:'Repère une édition ou un enregistrement public autorisé. Identifie le narrateur ou la narratrice si la source le permet, sa date et ses conditions d’usage. Ne copie pas un extrait si l’autorisation n’est pas établie.'
  },
  {
-  id:'popol-vuh-oceanie',title:'Popol Vuh et traditions narratives océaniennes',refs:['popol','maori'],
+  id:'popol-vuh-oceanie',title:'Popol Vuh et traditions narratives océaniennes',refs:['popol','maori','popolTexte'],
   goal:'Comparer le rôle narratif du commencement et les conditions de transmission sans effacer les différences.',
   overview:'Comment mettre deux récits de commencement en regard sans inventer une origine commune ?',
   sections:[

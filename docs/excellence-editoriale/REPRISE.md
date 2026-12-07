@@ -63,6 +63,8 @@ Branche `excellence-editoriale`. Version publiée **V0.86.0**. Base V0.64.11, co
 
 | 12 · lot 23 | [Fin de la philosophie A1](12-lot23-philosophie-fin-annee1.md). 25 leçons reprises, 125 questions corrigées. 31 suites statiques, 69 suites Chromium et 64 scénarios de migration réussis. [Fusion n° 124](https://github.com/webfourmi/Academia-Universalis/pull/124) et publication vérifiées sur GitHub Pages. |
 
+| 12 · lot 24 | [Aux origines des récits](12-lot24-litterature-cycle-ii-origines-recits.md). Six leçons et trente questions corrigées. 31 suites statiques, navigation mobile simulée, copie hors connexion et migration depuis V0.86.0 vérifiées. Recette complète en cours. |
+
 ## Prochain point de reprise
 
-Pour poursuivre la refonte de première année, ouvrir le cycle II de littérature à `litterature:gilgamesh-enheduanna`. Le [bilan du lot 23](12-lot23-philosophie-fin-annee1.md) indique la démarche de reprise.
+Achever la recette et vérifier la publication de la V0.87.0. Pour la prochaine réécriture, ouvrir le cycle III de littérature à `litterature:langage-poetique`. Le [bilan du lot 24](12-lot24-litterature-cycle-ii-origines-recits.md) indique la démarche de reprise.
