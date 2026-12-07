@@ -66,7 +66,8 @@ const releaseBaselines=[
   ['e3750c5309bcdf300f5d86d598750a75ea8de3b2','V0.77.1','academia-v0.77.1'],
   ['3c19695358059a268e4ccff48f4ae780e644fddd','V0.78.0','academia-v0.78.0'],
   ['d3cdaf76c69a4e3f07aabffa5da1177be1bd8df6','V0.79.0','academia-v0.79.0'],
-  ['eb39ddb5454fb6c25467c79c0a5fdc07f933b4a5','V0.80.0','academia-v0.80.0']
+  ['eb39ddb5454fb6c25467c79c0a5fdc07f933b4a5','V0.80.0','academia-v0.80.0'],
+  ['babad818a9a4b41957d68cd3c963f0cde7a55657','V0.81.0','academia-v0.81.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -113,7 +114,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.77.1':[['conception-numerique','chassis'],['conception-numerique','fabrication-coupon']],
     'academia-v0.78.0':[['informatique','graphes-bfs'],['informatique','c-types-echantillons'],['informatique','trames-telemetrie']],
     'academia-v0.79.0':[['histoire','uruk'],['histoire','nubie-kerma'],['histoire','ameriques']],
-    'academia-v0.80.0':[['histoire','perse-achemenide'],['histoire','qin-administration'],['histoire','han-xuanquan']]
+    'academia-v0.80.0':[['histoire','perse-achemenide'],['histoire','qin-administration'],['histoire','han-xuanquan']],
+    'academia-v0.81.0':[['histoire','pheniciens-carthage'],['antiquite','athenes'],['antiquite','auguste']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -386,7 +388,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -405,6 +407,11 @@ async function verifyUpgrade(base,version,oldCache){
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+4),['V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
+      if(oldCache==='academia-v0.81.0'){
+        const offset=headings.indexOf('V0.81.0');
+        assert.ok(offset>0);
+        assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
+      }
       assert.deepEqual(headings.slice(headings.indexOf(restored[0]), headings.indexOf(restored[0])+restored.length),restored);
       for(const version of restored){
         const note=page.locator('#updates h4').getByText(version,{exact:true}).locator('xpath=following-sibling::*[1]');
@@ -417,7 +424,9 @@ async function verifyUpgrade(base,version,oldCache){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
-        if(course==='histoire')assert.equal(await page.evaluate(id=>S.history[lessonProgressKey('histoire',id)],id),true);
+        if(course==='histoire'||oldCache==='academia-v0.81.0'){
+          assert.equal(await page.evaluate(([course,id])=>S.history[lessonProgressKey(course,id)],[course,id]),true);
+        }
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
         const principal=page.locator('#history-quiz');
         assert.equal(await principal.locator('input:checked').count(),1);

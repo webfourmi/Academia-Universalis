@@ -1,0 +1,29 @@
+# Phase 12 · Lot 19 · Méditerranée et empires
+
+La V0.82.0 réécrit les six chapitres du cycle IV d’histoire de première année. Deux leçons appartiennent à « La naissance des civilisations » et quatre sont accessibles aussi dans « Grèce et Rome ». Les titres de sections, identifiants, quiz historiques, travaux dirigés, séminaires et barèmes gardent leurs points d’accès. Chaque chapitre comporte cinq questions corrigées, dont quatre ajoutées avec un renvoi vers la section utile.
+
+| Chapitre | Raisonnement développé dans le cours |
+|---|---|
+| Phéniciens et Carthage | Comparer les périodes de la notice UNESCO, le récit d’Appien sur les ports, les phases de l’îlot étudié par Hurst et la provenance de la stèle du Louvre. Vérifier quels indices appuient une activité portuaire, une escale ou une obligation politique. |
+| Athènes | Suivre la préparation, le vote et l’exécution d’une décision. Confronter l’idéal de l’oraison aux droits de participation et à la présence effective. |
+| Empire athénien | Suivre l’effet d’une contribution sur l’entretien de la flotte. Séparer le récit de Naxos de l’explication des défections, puis mesurer l’autonomie selon les décisions. |
+| Royaumes hellénistiques | Identifier sur deux faces le personnage, le type et l’émetteur. Comparer les contextes de découverte pour estimer la circulation et chercher une trace distincte de réception. |
+| République romaine | Comparer les voix individuelles et le vote par groupes avec un exemple calculé. Suivre la relation possible entre un commandement, des soutiens et l’obtention d’un pouvoir. |
+| Auguste | Replacer titre et commandement sur la frise. Lire la prééminence et la potestas au §34 et confronter le discours à l’exercice des compétences. |
+
+## Sources vérifiées
+
+- La notice patrimoniale, la stèle votive et le résumé de l’article de fouille donnent des provenances et des chronologies différentes. Le récit d’Appien attribue deux fonctions aux bassins. Le rapport de Hurst présente une identification probable des installations navales dans la succession des couches. [UNESCO, site de Carthage](https://whc.unesco.org/fr/list/37) · [Louvre, stèle AO 23981](https://collections.louvre.fr/ark:/53355/cl010148834) · [Appien, §96](https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-20/) · [Hurst, résumé du rapport](https://doi.org/10.1017/S0003581500035460).
+- L’oraison, le récit de la défection de Naxos et le cours de Yale permettent d’attribuer séparément les affirmations et les mécanismes étudiés dans les deux chapitres sur Athènes. [Thucydide II, 37, Perseus](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0003.tlg001.perseus-eng6/chapter%3A2.37/) · [Thucydide I, 98, Perseus](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0003.tlg001.1st1K-eng2/chapter%3A1.98/) · [Donald Kagan, Yale](https://oyc.yale.edu/lecture-15-athenian-democracy).
+- Les notices de Canterbury décrivent, pour les séries présentées, les attributs du droit et les revers. Les contextes de dépôt de l’exemple sont fictifs. [Ptolémée](https://www.canterbury.ac.nz/about-uc/what-we-do/uc-in-the-community/exhibitions-and-collections/alexander-the-great-exhibition/the-coins-of-alexander-the-great/ptolemy-s-divine-alexander-coin) · [Lysimaque](https://www.canterbury.ac.nz/about-uc/what-we-do/uc-in-the-community/exhibitions-and-collections/alexander-the-great-exhibition/the-coins-of-alexander-the-great/lysimachus--ammon-alexander-coin).
+- Polybe propose une lecture des institutions républicaines. Les Res Gestae décrivent la comparaison choisie par Auguste entre sa prééminence et celle de ses collègues. Le chapitre signale les différentes lectures éditoriales et confronte le texte aux compétences. [Polybe, VI, 11–18](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/6%2A.html) · [Res Gestae, §34, Shipley](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/6%2A.html) · [Rowe, résumé](https://doi.org/10.1017/S007543581300004X) · [OpenStax, République](https://openstax.org/books/world-history-volume-1/pages/6-4-the-roman-republic) · [OpenStax, Auguste](https://openstax.org/books/world-history-volume-1/pages/6-5-the-age-of-augustus).
+
+## Tests
+
+- Les 31 suites statiques réussissent, notamment l’intégrité des cycles, du journal et du précache.
+- La recette ciblée sur Pixel 7 simulé suit l’accès par le cycle IV et vérifie les trente réponses et les deux copies de cours hors connexion.
+- La migration ciblée depuis la V0.81.0 vérifie les tentatives, les annotations et la progression pour Carthage, Athènes et Auguste. Elle vérifie aussi le manifeste et les entrées du journal. La campagne Chromium complète est en cours.
+
+## Point de reprise
+
+Après les contrôles GitHub, fusionner la V0.82.0 et vérifier la publication de la page, du module, du service worker et du journal. Reprendre ensuite le cycle V « Mondes africains, américains et océaniens » à `histoire:koush-meroe`, avec la comparaison de la tête d’Auguste de Méroé et de la stèle de Hamadab. [Koush, Aksoum, Nok et Tikal](../excellence-a1/35-histoire-cycle4-carthage-tikal.md) · [Andes et Océanie](../excellence-a1/36-histoire-antiquite-andes-oceanie.md).
