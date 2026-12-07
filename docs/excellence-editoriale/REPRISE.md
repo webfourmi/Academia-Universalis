@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.81.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.82.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -53,8 +53,8 @@ Branche `excellence-editoriale`. Version publiée **V0.81.0**. Base V0.64.11, co
 
 | 12 · lot 18 | [Modélisation et royaumes d’Asie](12-lot18-mathematiques-cycle-vi-histoire-cycle-iii.md). Douze chapitres et 60 questions corrigées. 31 suites statiques, 64 suites Chromium et 59 scénarios de migration réussis. Fusion et journal public vérifiés sur GitHub Pages. |
 
-| 12 · lot 19 | [Méditerranée et empires](12-lot19-histoire-cycle-iv-mediterranee-empires.md). Six chapitres et trente questions corrigées. 31 suites statiques et recette ciblée réussies. Contrôles complets en cours. |
+| 12 · lot 19 | [Méditerranée et empires](12-lot19-histoire-cycle-iv-mediterranee-empires.md). Six chapitres et trente questions corrigées. 31 suites statiques, 65 suites Chromium et 60 scénarios de migration réussis. Fusion et journal public vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Terminer la recette et vérifier la publication de la V0.82.0. Reprendre ensuite le cycle V d’histoire à `histoire:koush-meroe`. Le [bilan du lot 19](12-lot19-histoire-cycle-iv-mediterranee-empires.md) indique les dossiers à reprendre.
+Reprendre le cycle V d’histoire à `histoire:koush-meroe`, avec la comparaison de la tête d’Auguste de Méroé et de la stèle de Hamadab. Le [bilan du lot 19](12-lot19-histoire-cycle-iv-mediterranee-empires.md) consigne les vérifications de la V0.82.0 et les dossiers à reprendre.
