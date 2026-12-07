@@ -43,12 +43,12 @@ const {chromium,devices}=require('playwright');
 
 
 
-   ['math-a1-25',/cinq ingrédients distincts.*exactement trois.*composition/,/diviser 9 par 2.*soit six/],
-   ['math-a1-26',/dix fiches équiprobables.*trois qui portent à la fois A et B/,/ne laisse que PP et PF/],
-   ['math-a1-27',/1 000 objets équiprobables.*995 objets intacts, 40/,/P\(bleue\|étoile\) = 2\/5.*P\(étoile\|bleue\) = 2\/8/],
-   ['math-a1-28',/2 points.*0, soit 4 points.*1\/2/,/variance vaut \(3×4 \+ 36\)\/4 = 12 min²/],
-   ['math-a1-29',/5, 6, 6, 7, 8.*5, 6, 6, 7, 26/,/médianes de 11 et 17 minutes/],
-   ['math-a1-30',/1 000 réponses.*200 invitations.*n’est pas une réponse/,/pèse les taux.*= 32 %/],
+   ['math-a1-25',/cinq ingrédients distincts.*exactement trois.*composition/,/3\+6\/2=6 badges/],
+   ['math-a1-26',/dix fiches équiprobables.*trois qui portent à la fois A et B/,/il reste PP et PF.*probabilité reste 1\/2/],
+   ['math-a1-27',/1 000 objets équiprobables.*995 objets intacts, 40/,/P\(bleue\|étoile\)=2\/5.*P\(étoile\|bleue\)=2\/8/],
+   ['math-a1-28',/2 points.*0, soit 4 points.*1\/2/,/Var\(X\)=\(3\/4\)×4\+\(1\/4\)×36=12 min²/],
+   ['math-a1-29',/5, 6, 6, 7, 8.*5, 6, 6, 7, 26/,/mêmes effectifs par classe, mais donnent 11 et 17 min/],
+   ['math-a1-30',/1 000 réponses.*200 invitations.*n’est pas une réponse/,/0,8×20 %\+0,2×80 %=32 %/],
 
    ['math-a1-31',/cases 0 à 11.*avance de 3.*par 12/,/0 → 12 → 6 → 0/],
    ['math-a1-32',/A→D \(8 min\).*A→B \(2 min\).*B→D \(2 min\)/,/le chemin reconstruit change, pas la distance minimale/],
