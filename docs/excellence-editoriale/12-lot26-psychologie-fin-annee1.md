@@ -19,8 +19,12 @@ La V0.89.0 réécrit les 15 leçons des cycles II à IV. Chacune garde son quiz 
 
 - Les 31 suites statiques et les quatre suites Chromium ciblées sur la psychologie ont réussi. L’essai des quatre cycles, sur Pixel 7 simulé, répond aux 75 questions du lot et retrouve les réponses après rechargement hors réseau. La copie de la matière comprend 20 articles et 100 corrections. Les tests existants de psychologie vérifient les anciens dossiers, les exercices et l’épreuve annuelle.
 - La migration ciblée depuis la V0.88.0 protège les annotations, les validations et les réponses aux quiz principaux de perception, de distributions et de détection du signal. Elle vérifie aussi le fichier de version, le manifeste et l’ordre du journal.
-- La recette de l’ensemble du navigateur et la publication de la V0.89.0 sont en cours.
+- Les 72 suites Chromium et les 67 scénarios de migration ont réussi. La comparaison avec la V0.88.0 a confirmé les identifiants du programme, les quiz principaux, les cinq évaluations et les clés de révision. Elle a contrôlé la réécriture de 45 sections et la conservation de leurs titres.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48014243745) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48014243783) ont réussi. La [demande n° 127](https://github.com/webfourmi/Academia-Universalis/pull/127) a été fusionnée le 8 décembre 2026 dans `6e71b5dc4dae3571814ab943546bb5137d299b0d`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48016109163) a réussi. Sept fichiers publics ont été comparés octet par octet à la version testée. Le journal public conserve toutes les entrées de la V0.71.0 à la V0.89.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.89.0. Pour la prochaine réécriture, ouvrir le cycle II d’économie à `economie:concurrence-economie`. Reprendre la définition du marché et la lecture d’un indice de concentration, refaire le calcul de l’exemple avec des données explicites puis établir cinq questions corrigées. [Dossier d’économie](../excellence-a1/51-economie-a1-choisir-un-indicateur.md).
+Ouvrir le cycle II d’économie à `economie:concurrence-economie`. Reprendre la définition du marché et la lecture d’un indice de concentration, refaire le calcul de l’exemple avec des données explicites puis établir cinq questions corrigées. [Dossier d’économie](../excellence-a1/51-economie-a1-choisir-un-indicateur.md).

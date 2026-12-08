@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.88.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.89.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -67,8 +67,10 @@ Branche `excellence-editoriale`. Version publiée **V0.88.0**. Base V0.64.11, co
 
 | 12 · lot 25 | [Fin de la littérature A1](12-lot25-litterature-fin-annee1.md). 24 leçons reprises, 120 questions corrigées. Les 36 leçons du programme ont cinq questions chacune. 31 suites statiques, 71 suites Chromium et 66 scénarios de migration réussis. [Fusion n° 126](https://github.com/webfourmi/Academia-Universalis/pull/126), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 26 | [Fin de la psychologie A1](12-lot26-psychologie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, navigation mobile simulée et migration depuis V0.88.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 26 | [Fin de la psychologie A1](12-lot26-psychologie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, 72 suites Chromium et 67 scénarios de migration réussis. [Fusion n° 127](https://github.com/webfourmi/Academia-Universalis/pull/127), publication et journal vérifiés sur GitHub Pages. |
+
+| 12 · lot 27 | [Fin de l’économie A1](12-lot27-economie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, navigation mobile simulée et migration depuis V0.89.0 vérifiées. Recette complète et publication en cours. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.89.0. Pour la prochaine réécriture, ouvrir le cycle II d’économie à `economie:concurrence-economie`. Reprendre la délimitation du marché et l’indice de concentration sur un exemple calculé, puis compléter les cinq questions corrigées. [Bilan du lot 26](12-lot26-psychologie-fin-annee1.md) · [Dossier d’économie](../excellence-a1/51-economie-a1-choisir-un-indicateur.md).
+Confirmer les contrôles et la publication de la V0.90.0. Pour la prochaine réécriture, ouvrir le cycle II de mandarin à `chinois:caracteres`. Reprendre composants, ordre des traits et lecture, puis compléter les cinq questions corrigées. [Bilan du lot 27](12-lot27-economie-fin-annee1.md) · [Dossier de chinois](../excellence-a1/53-chinois-a1-dialogues-ecoute-et-civilisation.md).
