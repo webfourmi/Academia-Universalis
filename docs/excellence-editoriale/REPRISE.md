@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.87.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.88.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -65,8 +65,8 @@ Branche `excellence-editoriale`. Version publiée **V0.87.0**. Base V0.64.11, co
 
 | 12 · lot 24 | [Aux origines des récits](12-lot24-litterature-cycle-ii-origines-recits.md). Six leçons et trente questions corrigées. 31 suites statiques, 70 suites Chromium et 65 scénarios de migration réussis. [Fusion n° 125](https://github.com/webfourmi/Academia-Universalis/pull/125) effectuée. Publication et journal vérifiés sur GitHub Pages le 8 décembre 2026. |
 
-| 12 · lot 25 | [Fin de la littérature A1](12-lot25-litterature-fin-annee1.md). 24 leçons reprises, 120 questions corrigées. Les 36 leçons du programme ont cinq questions chacune. 31 suites statiques, navigation mobile simulée et migration depuis V0.87.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 25 | [Fin de la littérature A1](12-lot25-litterature-fin-annee1.md). 24 leçons reprises, 120 questions corrigées. Les 36 leçons du programme ont cinq questions chacune. 31 suites statiques, 71 suites Chromium et 66 scénarios de migration réussis. [Fusion n° 126](https://github.com/webfourmi/Academia-Universalis/pull/126), publication et journal vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.88.0. Pour la prochaine réécriture, ouvrir le cycle II de psychologie à `psychologie:perception`. Distinguer réponse observable et perception, reprendre le calcul de l’écart et compléter les cinq questions corrigées. [Bilan du lot 25](12-lot25-litterature-fin-annee1.md) · [Dossier de psychologie](../excellence-a1/50-psychologie-a1-quatre-cycles.md).
+Ouvrir le cycle II de psychologie à `psychologie:perception`. Distinguer réponse observable et perception, reprendre le calcul de l’écart et compléter les cinq questions corrigées. [Bilan du lot 25](12-lot25-litterature-fin-annee1.md) · [Dossier de psychologie](../excellence-a1/50-psychologie-a1-quatre-cycles.md).
