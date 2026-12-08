@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.86.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.87.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -63,8 +63,8 @@ Branche `excellence-editoriale`. Version publiée **V0.86.0**. Base V0.64.11, co
 
 | 12 · lot 23 | [Fin de la philosophie A1](12-lot23-philosophie-fin-annee1.md). 25 leçons reprises, 125 questions corrigées. 31 suites statiques, 69 suites Chromium et 64 scénarios de migration réussis. [Fusion n° 124](https://github.com/webfourmi/Academia-Universalis/pull/124) et publication vérifiées sur GitHub Pages. |
 
-| 12 · lot 24 | [Aux origines des récits](12-lot24-litterature-cycle-ii-origines-recits.md). Six leçons et trente questions corrigées. 31 suites statiques, 70 suites Chromium et 65 scénarios de migration réussis. [Fusion n° 125](https://github.com/webfourmi/Academia-Universalis/pull/125) effectuée. Vérification de la publication en attente. |
+| 12 · lot 24 | [Aux origines des récits](12-lot24-litterature-cycle-ii-origines-recits.md). Six leçons et trente questions corrigées. 31 suites statiques, 70 suites Chromium et 65 scénarios de migration réussis. [Fusion n° 125](https://github.com/webfourmi/Academia-Universalis/pull/125) effectuée. Publication et journal vérifiés sur GitHub Pages le 8 décembre 2026. |
 
 ## Prochain point de reprise
 
-Contrôler d’abord le nouveau déploiement déclenché par le commit de suivi du 8 décembre au matin sur `main`. Pour mémoire, les deux tentatives précédentes sont la [relance GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/47899879186) et la [tentative de 20 h 22](https://github.com/webfourmi/Academia-Universalis/actions/runs/47900247354). Toutes deux sont en file d’attente au dernier contrôle. GitHub a renvoyé une erreur en annulant la tentative de 20 h 22. Après un déploiement réussi, comparer les fichiers de la V0.87.0 et le journal à la version publique, qui sert actuellement la V0.86.0. Pour la prochaine réécriture, ouvrir le cycle III de littérature à `litterature:langage-poetique`. Le [bilan du lot 24](12-lot24-litterature-cycle-ii-origines-recits.md) indique la démarche de reprise.
+Ouvrir le cycle III de littérature, La poésie du monde, à `litterature:langage-poetique`. Reprendre le microtexte et les premiers vers des Correspondances de Baudelaire pour relier coupe, syntaxe et interprétation, puis compléter les cinq questions. [Dossier de littérature](../excellence-a1/46-litterature-cycle3-poesie.md) · [Bilan du lot 24](12-lot24-litterature-cycle-ii-origines-recits.md).
