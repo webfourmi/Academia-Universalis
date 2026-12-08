@@ -20,8 +20,12 @@ La formule du premier ordre a été contrôlée avec [OpenStax, University Physi
 - Les 31 suites statiques et la compilation stricte du contrôleur AU-01 ont réussi. L’inventaire du parcours ingénieur couvre 42 dossiers dans sept matières.
 - Le test Chromium sur Pixel 7 simulé vérifie la saisie des valeurs de l’exercice et du TD, la tension, le courant, l’énergie, le point de la courbe et le refus d’un temps supérieur à 50 s. Ces vérifications ont été rejouées après rechargement hors connexion.
 - La migration ciblée depuis la V0.93.0 vérifie l’annotation, la validation, la réponse au quiz et un compte rendu RC archivé avec une énergie en joules. Le manifeste, le journal et la reprise hors connexion ont également été vérifiés.
-- La recette de l’ensemble du navigateur et la publication de la V0.94.0 sont en cours.
+- Les 74 suites Chromium et les 72 scénarios de migration ont réussi.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48066686759) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48066686608) ont réussi. La [demande n° 132](https://github.com/webfourmi/Academia-Universalis/pull/132) a été fusionnée le 8 décembre 2026 dans `89411185f5d9f5862f31bce1554bdeffab582467`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48069364014) a réussi. Sept fichiers publics ont été comparés octet par octet à la version testée. Le journal public conserve toutes ses entrées de la V0.71.0 à la V0.94.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.94.0. Pour la passe suivante, ouvrir `electronique:instrumentation-basse-tension` et les ateliers `instrumentation` et `pont-charge`. Comparer les résultats quand un voltmètre de 10 MΩ, puis de 1 MΩ, charge un diviseur de 100 kΩ par branche sous 5 V. Vérifier la tension affichée, l’unité d’impédance et le signe de l’écart. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
+Ouvrir `electronique:instrumentation-basse-tension` et les ateliers `instrumentation` et `pont-charge`. Comparer les résultats quand un voltmètre de 10 MΩ, puis de 1 MΩ, charge un diviseur de 100 kΩ par branche sous 5 V. Vérifier la tension affichée, l’unité d’impédance et le signe de l’écart. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).

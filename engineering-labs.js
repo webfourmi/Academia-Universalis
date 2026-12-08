@@ -340,17 +340,35 @@ Object.assign(engineeringLabs, {
   }
 });
 
+const voltmeterLoadStudy={
+  model:'Source idéale et résistances en régime continu. Le voltmètre se branche en parallèle de la résistance basse. Les champs sont en kΩ : 10 MΩ vaut 10 000 kΩ et 1 MΩ vaut 1 000 kΩ. L’écart signé est la tension avec voltmètre moins la tension sans voltmètre.',
+  task:'Garde la source à 5 V et les deux résistances à 100 kΩ. Prédis la lecture avec 10 MΩ puis avec 1 MΩ. Calcule l’écart par rapport à la tension sans voltmètre.',
+  answer:'Sans voltmètre, la sortie vaut 2,5 V. Avec 10 MΩ, elle vaut environ 2,4876 V et l’écart est de −12,44 mV (−0,50 %). Avec 1 MΩ, elle vaut environ 2,3810 V et l’écart est de −119,05 mV (−4,76 %). Les pourcentages utilisent la tension sans voltmètre comme référence.'
+};
+
+function voltmeterLoadResults(source,upper,lower,meter){
+  const equivalent=lower*meter/(lower+meter);
+  const unloaded=source*lower/(upper+lower);
+  const measured=source*equivalent/(upper+equivalent);
+  const difference=measured-unloaded;
+  const millivolts=1000*difference;
+  const percent=unloaded ? 100*difference/unloaded : null;
+  const errorDigits=value=>Math.abs(value)<.005 ? 6 : 2;
+  return {metrics:[
+    ['Tension sans voltmètre',unloaded,'V',4],
+    ['Branche basse avec voltmètre',equivalent,'kΩ',4],
+    ['Tension avec voltmètre',measured,'V',4],
+    ['Écart signé (avec − sans voltmètre)',millivolts,'mV',errorDigits(millivolts)],
+    ['Écart relatif',percent ?? 'Indéfini',percent===null ? '' : '%',errorDigits(percent)]
+  ]};
+}
+
 Object.assign(engineeringLabs,{
   instrumentation:{
     title:'Circuit de mesure et effet du voltmètre', references:['meter','ohm'],
     parameters:[['source','Source (V)',1,12,0.1,5],['upper','Résistance haute (kΩ)',1,500,1,100],['lower','Résistance basse (kΩ)',1,500,1,100],['meter','Impédance du voltmètre (kΩ)',10,10000,10,1000]],
-    model:'Source idéale, deux résistances et voltmètre d’impédance résistive modélisé en parallèle de la branche basse. Régime continu, sans chaleur ni erreur d’étalonnage.',
-    task:'Avec deux résistances de 100 kΩ et une source de 5 V, compare une entrée de 1 MΩ et une de 10 kΩ.',
-    answer:'Sans mesure, la sortie vaut 2,50 V. À 1 MΩ, la branche basse devient 90,91 kΩ, lecture ≈2,381 V. À 10 kΩ, elle devient 9,09 kΩ, lecture ≈0,417 V. Réduire l’impédance d’entrée charge davantage le diviseur.',
-    calculate({source,upper,lower,meter}){
-      const combined=1/(1/lower+1/meter), open=source*lower/(upper+lower), measured=source*combined/(upper+combined);
-      return {metrics:[['Tension sans mesure',open,'V'],['Branche basse avec voltmètre',combined,'kΩ'],['Indication du voltmètre',measured,'V'],['Erreur de charge',measured-open,'V']]};
-    }
+    ...voltmeterLoadStudy,
+    calculate({source,upper,lower,meter}){return voltmeterLoadResults(source,upper,lower,meter);}
   },
   tolerances:{
     title:'Tolérances, jeu et coupon imprimé', references:['techdraw','printer'],
@@ -465,10 +483,8 @@ Object.assign(engineeringLabs,{
  'pont-charge':{
  title:'Pont diviseur et charge du voltmètre',references:['meter','ohm'],
  parameters:[['U','Source (V)',0,12,.1,5],['R1','Résistance haute (kΩ)',1,200,1,100],['R2','Résistance basse (kΩ)',1,200,1,100],['Rm','Résistance du voltmètre (kΩ)',10,10000,10,10000]],
- model:'Voltmètre modélisé par une résistance parallèle à R2. Source idéale.',
- task:'Comparer un voltmètre de 10 MΩ et de 100 kΩ sur un pont de deux résistances de 100 kΩ.',
- answer:'Sans charge 2,5 V ; avec 10 MΩ environ 2,488 V ; avec 100 kΩ environ 1,667 V.',
- calculate({U,R1,R2,Rm}){const q=R2*Rm/(R2+Rm),ideal=U*R2/(R1+R2),actual=U*q/(R1+q);return {metrics:[['Tension idéale',ideal,'V'],['Tension mesurée',actual,'V'],['Écart',actual-ideal,'V'],['Écart relatif',ideal?100*(actual/ideal-1):'Indéfini',ideal?'%':'']]};}
+ ...voltmeterLoadStudy,
+ calculate({U,R1,R2,Rm}){return voltmeterLoadResults(U,R1,R2,Rm);}
  },
  'moteur-cc':{
  title:'Moteur CC : courant et puissance',references:['drive','mechanicalPower','ohm'],

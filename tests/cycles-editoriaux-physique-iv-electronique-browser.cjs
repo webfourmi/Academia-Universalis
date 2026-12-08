@@ -163,7 +163,42 @@ const {chromium,devices}=require('playwright');
   await field('t').fill('50.0001');
   assert.match(await status.textContent(),/hors limites/);
   assert.equal(await resultRows.count(),0);
+
+  const readings=panel=>panel.locator('[data-engineering-results] dd').allTextContents();
+  const checkVoltmeter=async(panel,name)=>{
+   const meter=panel.locator(`input[name="${name}"]`);
+   assert.match(await panel.textContent(),/10 MΩ vaut 10 000 kΩ et 1 MΩ vaut 1 000 kΩ/);
+   assert.match(await panel.locator('[data-engineering-results]').textContent(),/Écart signé \(avec − sans voltmètre\)/);
+   await meter.fill('10000');
+   assert.deepEqual(await readings(panel),['2,5 V','99,0099 kΩ','2,4876 V','-12,44 mV','-0,5 %']);
+   await meter.fill('1000');
+   assert.deepEqual(await readings(panel),['2,5 V','90,9091 kΩ','2,381 V','-119,05 mV','-4,76 %']);
+   await meter.fill('10010');
+   assert.match(await panel.locator('[data-lab-status]').textContent(),/hors limites/);
+   assert.deepEqual(await readings(panel),[]);
+   await meter.fill('1000');
+  };
+
+  await open('electronique','instrumentation-basse-tension');
+  await page.evaluate(()=>jumpToStudySection('lesson-labs'));
+  await page.locator('.engineering-lab-inline > summary').click();
+  await checkVoltmeter(page.locator('#engineering-lab-instrumentation'),'meter');
+  await page.evaluate(()=>showSpace('Banc d’essai'));
+  await page.getByRole('button',{name:'Pont diviseur et charge du voltmètre',exact:true}).click();
+  const divider=page.locator('#engineering-lab-pont-charge');
+  await checkVoltmeter(divider,'Rm');
+  await divider.locator('input[name="U"]').fill('6');
+  await divider.locator('input[name="R2"]').fill('200');
+  assert.deepEqual(await readings(divider),['4 V','166,6667 kΩ','3,75 V','-250 mV','-6,25 %']);
+  await divider.locator('input[name="U"]').fill('0');
+  assert.deepEqual(await readings(divider),['0 V','166,6667 kΩ','0 V','0 mV','Indéfini']);
+  await divider.locator('input[name="U"]').fill('0.1');
+  await divider.locator('input[name="R1"]').fill('200');
+  await divider.locator('input[name="R2"]').fill('1');
+  await divider.locator('input[name="Rm"]').fill('10000');
+  const smallDifference=await readings(divider);
+  assert.equal(smallDifference[3],'-0,000049 mV');
   assert.deepEqual(errors,[]);
-  console.log('Physique IV et électronique S2 : 11 lectures, 55 questions, quatre laboratoires ingénieur, charge et décharge RC à une constante de temps et reprise hors connexion.');
+  console.log('Physique IV et électronique S2 : 11 lectures, 55 questions, quatre laboratoires ingénieur, charge et décharge RC, deux simulateurs de charge du voltmètre et reprise hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

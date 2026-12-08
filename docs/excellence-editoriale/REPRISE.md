@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.93.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.94.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -77,8 +77,10 @@ Branche `excellence-editoriale`. Version publiée **V0.93.0**. Base V0.64.11, co
 
 | 12 · lot 30 | [Recette informatique A1](12-lot30-informatique-a1-recette.md). 24 programmes exécutés, trois exemples harmonisés et programmes disponibles dans la copie HTML hors connexion. 31 suites statiques, 74 suites Chromium et 71 scénarios de migration réussis. [Fusion n° 131](https://github.com/webfourmi/Academia-Universalis/pull/131), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 31 | [Atelier RC du parcours ingénieur A1](12-lot31-ingenieur-a1-atelier-rc.md). Saisie et graphique alignés sur l’exercice de charge et décharge. 31 suites statiques, navigation mobile simulée et migration depuis V0.93.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 31 | [Atelier RC du parcours ingénieur A1](12-lot31-ingenieur-a1-atelier-rc.md). Saisie et graphique alignés sur l’exercice de charge et décharge. 31 suites statiques, 74 suites Chromium et 72 scénarios de migration réussis. [Fusion n° 132](https://github.com/webfourmi/Academia-Universalis/pull/132), publication et journal vérifiés sur GitHub Pages. |
+
+| 12 · lot 32 | [Charge du voltmètre au parcours ingénieur A1](12-lot32-ingenieur-a1-charge-du-voltmetre.md). Tensions, conversions et écarts signés harmonisés entre le cours et les deux simulateurs. 31 suites statiques, navigation mobile simulée et migration depuis V0.94.0 vérifiées. Recette complète et publication en cours. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.94.0. Pour la passe suivante, ouvrir `electronique:instrumentation-basse-tension`. Comparer les ateliers de charge du voltmètre pour deux impédances d’entrée, à partir de l’exemple sous 5 V. [Bilan et point de reprise du lot 31](12-lot31-ingenieur-a1-atelier-rc.md).
+Confirmer les contrôles et la publication de la V0.95.0. Pour la passe suivante, ouvrir `electronique:source-charge-reseau`. Refaire l’exercice à 4 V à vide avec 100 Ω de résistance interne et les deux charges de 900 Ω puis 300 Ω. [Bilan et point de reprise du lot 32](12-lot32-ingenieur-a1-charge-du-voltmetre.md).
