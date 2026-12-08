@@ -1,7 +1,11 @@
 {
-  "version": "0.94.0",
-  "note": "L’atelier RC permet de refaire le cas du cours avec 4,7 kΩ et 47 µF, à 0,2209 s. La courbe repère l’instant saisi et le corrigé compare la charge à la décharge. Les comptes rendus restent consultables après la mise à jour.",
+  "version": "0.95.0",
+  "note": "Le cours d’instrumentation et les deux simulateurs de pont diviseur présentent les mêmes calculs. Les tensions et les écarts signés sont comparables pour des voltmètres de 10 MΩ et de 1 MΩ. Le cours indique les valeurs à saisir en kΩ.",
   "history": [
+    {
+      "version": "0.94.0",
+      "note": "L’atelier RC permet de refaire le cas du cours avec 4,7 kΩ et 47 µF, à 0,2209 s. La courbe repère l’instant saisi et le corrigé compare la charge à la décharge. Les comptes rendus restent consultables après la mise à jour."
+    },
     {
       "version": "0.93.0",
       "note": "Les programmes des 24 leçons d’informatique de première année sont vérifiés et inclus dans la copie HTML hors connexion. Les exemples sur les graphes, SQL et les moyennes après conversion d’unités donnent maintenant les mêmes résultats dans le cours et dans le programme commenté."

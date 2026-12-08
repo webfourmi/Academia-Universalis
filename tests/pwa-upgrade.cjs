@@ -79,7 +79,8 @@ const releaseBaselines=[
   ['c8b9c50ff1ef4b388c3f645db35741a1906844d7','V0.90.0','academia-v0.90.0'],
   ['22c4b822c4485a20819e3b340c246f42f1045bd9','V0.91.0','academia-v0.91.0'],
   ['c68f1640c9ccc65e4201a175201dbc7f8fff2a4d','V0.92.0','academia-v0.92.0'],
-  ['62f7ee82442d4bd86f639b972f82b78971f4a2a8','V0.93.0','academia-v0.93.0']
+  ['62f7ee82442d4bd86f639b972f82b78971f4a2a8','V0.93.0','academia-v0.93.0'],
+  ['89411185f5d9f5862f31bce1554bdeffab582467','V0.94.0','academia-v0.94.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -139,7 +140,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.90.0':[['chinois','caracteres'],['chinois','a1-ecoute-reparation'],['chinois','a1-civilisation-continuite']],
     'academia-v0.91.0':[['methode','synthese-documentee'],['methode','validation-experimentale'],['methode','a1-relecture']],
     'academia-v0.92.0':[['informatique','graphes-bfs'],['informatique','sql-integrite'],['informatique','projet-reproductible']],
-    'academia-v0.93.0':[['electronique','composants-rc']]
+    'academia-v0.93.0':[['electronique','composants-rc']],
+    'academia-v0.94.0':[['electronique','instrumentation-basse-tension']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -157,6 +159,19 @@ async function verifyUpgrade(base,version,oldCache){
         ?JSON.stringify({parameters:{R:10,C:10,U:5,initial:0,t:.1},metrics:[['Constante de temps',.1,'s'],['Énergie stockée',.000049947050111716,'J']],series:''})
         :'{"parameters":{"r":10000,"c":10}}'
     }]};
+  }
+  if(oldCache==='academia-v0.94.0'){
+    const report=(hypothesis,parameters,metrics)=>[{
+      date:'2026-12-08',hypothesis,prediction:'Une lecture inférieure à 2,5 V.',
+      observations:'L’écart initial est exprimé en volts.',conclusion:'Vérifié en simulation.',
+      snapshot:JSON.stringify({parameters,metrics,series:''})
+    }];
+    original.engineeringLabReports={
+      instrumentation:report('Impédance de 1 MΩ',{source:5,upper:100,lower:100,meter:1000},
+        [['Tension sans mesure',2.5,'V'],['Erreur de charge',-0.119047619047619,'V']]),
+      'pont-charge':report('Impédance de 10 MΩ',{U:5,R1:100,R2:100,Rm:10000},
+        [['Tension idéale',2.5,'V'],['Écart',-0.0124378109452736,'V']])
+    };
   }
   const editorialMathIds={
     'academia-v0.76.0':['math-a1-07','math-a1-12'],
@@ -414,7 +429,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -438,19 +453,20 @@ async function verifyUpgrade(base,version,oldCache){
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
-      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache)){
+      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache)){
         const previous=['V0.82.0','V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1'];
         if(oldCache!=='academia-v0.82.0')previous.unshift('V0.83.0');
-        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.84.0');
-        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.85.0');
-        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.86.0');
-        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.87.0');
-        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.88.0');
-        if(['academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.89.0');
-        if(['academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.90.0');
-        if(['academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.91.0');
-        if(['academia-v0.92.0','academia-v0.93.0'].includes(oldCache))previous.unshift('V0.92.0');
-        if(oldCache==='academia-v0.93.0')previous.unshift('V0.93.0');
+        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.84.0');
+        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.85.0');
+        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.86.0');
+        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.87.0');
+        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.88.0');
+        if(['academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.89.0');
+        if(['academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.90.0');
+        if(['academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.91.0');
+        if(['academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.92.0');
+        if(['academia-v0.93.0','academia-v0.94.0'].includes(oldCache))previous.unshift('V0.93.0');
+        if(oldCache==='academia-v0.94.0')previous.unshift('V0.94.0');
         const offset=headings.indexOf(previous[0]);
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+previous.length),previous);
@@ -467,7 +483,7 @@ async function verifyUpgrade(base,version,oldCache){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
-        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0'].includes(oldCache)){
+        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0'].includes(oldCache)){
           assert.equal(await page.evaluate(([course,id])=>S.history[lessonProgressKey(course,id)],[course,id]),true);
         }
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
@@ -503,6 +519,17 @@ async function verifyUpgrade(base,version,oldCache){
       await laboratory.locator(':scope > summary').click();
       await laboratory.locator('[data-report-history] summary').click();
       assert.match(await laboratory.locator('[data-report-history]').innerText(),/Vérifié en simulation/);
+    }
+    if(oldCache==='academia-v0.94.0'){
+      assert.deepEqual(await page.evaluate(()=>S.engineeringLabReports),original.engineeringLabReports);
+      await page.evaluate(()=>{
+        spaceLesson('electronique','instrumentation-basse-tension');
+        jumpToStudySection('lesson-labs');
+      });
+      const laboratory=page.locator('.engineering-lab-inline');
+      await laboratory.locator(':scope > summary').click();
+      await laboratory.locator('[data-report-history] summary').click();
+      assert.match(await laboratory.locator('[data-report-history]').innerText(),/L’écart initial est exprimé en volts/);
     }
     if(logicUpgrade){
       await page.evaluate(()=>spaceLesson('logique','premisses'));
