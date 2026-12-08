@@ -19,8 +19,12 @@ La V0.91.0 reprend douze leçons du cycle II de mandarin, du cycle III et du blo
 - Les 31 suites statiques et les quatre suites Chromium ciblées sur le chinois ont réussi. L’essai des quatre blocs, sur Pixel 7 simulé, répond aux 60 questions du lot et retrouve les réponses après rechargement hors réseau. La copie de la matière comprend 17 articles et 85 corrections.
 - La comparaison avec la V0.90.0 vérifie les 17 identifiants, les cinq évaluations, les quiz principaux, les clés de révision, les six activités d’écoute et l’identité des fichiers audio intégrés. Les pistes et leur transcription restent distinctes des nouveaux exemples écrits. Les tests existants décodent les enregistrements hors connexion et vérifient le mode lecture quand aucune voix compatible ne peut être utilisée.
 - La migration ciblée depuis la V0.90.0 retrouve les annotations, validations et réponses aux quiz principaux de caractères, d’écoute et de continuité Qin–Han. Elle vérifie aussi le fichier de version, le manifeste et l’ordre du journal.
-- La recette de l’ensemble du navigateur et la publication de la V0.91.0 sont en cours.
+- Les 74 suites Chromium et les 69 scénarios de migration ont réussi. La comparaison des sections avant et après intervention a vérifié la réécriture de 36 sections et la conservation de leur titre et de leur ordre.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48024527651) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48024527712) ont réussi. La [demande n° 129](https://github.com/webfourmi/Academia-Universalis/pull/129) a été fusionnée le 8 décembre 2026 dans `22c4b822c4485a20819e3b340c246f42f1045bd9`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48049411120) a réussi. Sept fichiers publics, dont les pistes de mandarin intégrées, ont été comparés octet par octet à la version testée. Le journal public conserve toutes les entrées de la V0.71.0 à la V0.91.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.91.0. Pour la prochaine réécriture, ouvrir Méthode II à `methode:synthese-documentee`. Reprendre le lien entre affirmation, passage source et portée de la preuve, puis compléter les cinq questions corrigées. [Dossier de méthodologie](../excellence-a1/54-methodologie-a1-preuves-et-calculs-rejouables.md).
+Ouvrir Méthode II à `methode:synthese-documentee`. Reprendre le lien entre affirmation, passage source et portée de la preuve, puis compléter les cinq questions corrigées. [Dossier de méthodologie](../excellence-a1/54-methodologie-a1-preuves-et-calculs-rejouables.md).
