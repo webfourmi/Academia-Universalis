@@ -18,8 +18,12 @@ Le branchement en parallèle a été contrôlé dans [OpenStax, University Physi
 - Les 31 suites statiques et la compilation stricte du contrôleur AU-01 ont réussi. L’inventaire du parcours ingénieur couvre 42 dossiers dans sept matières.
 - Le test Chromium sur Pixel 7 simulé vérifie hors connexion les deux chemins d’accès et la parité des lectures sous 10 MΩ et 1 MΩ. Il contrôle une résistance hors limites, un pont asymétrique, une source à zéro et un très petit écart négatif.
 - La migration ciblée depuis la V0.94.0 vérifie la reprise de l’annotation, de la validation, de la réponse au quiz et des comptes rendus des deux simulateurs, dont les écarts sont exprimés en volts. Elle vérifie aussi le journal, le manifeste et la reprise hors connexion.
-- La recette de l’ensemble du navigateur et la publication de la V0.95.0 sont en cours.
+- Les 74 suites Chromium et les 73 scénarios de migration ont réussi.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48076507768) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48076543571) ont réussi. La [demande n° 133](https://github.com/webfourmi/Academia-Universalis/pull/133) a été fusionnée le 8 décembre 2026 dans `f60b92f18cdb23acfe12e9c5444c4810e9afb929`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48079071870) a réussi. Les six fichiers publics contrôlés correspondent octet par octet à la version testée. Le journal public conserve toutes ses entrées de la V0.71.0 à la V0.95.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.95.0. Pour la passe suivante, ouvrir `electronique:source-charge-reseau`. Refaire le cas des deux sources à 4 V à vide et de la résistance interne de 100 Ω. Vérifier les tensions sous 900 Ω puis 300 Ω et l’explication de la distinction entre tension à vide et sous charge dans l’exercice, le corrigé et le quiz. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
+Ouvrir `electronique:source-charge-reseau`. Refaire le cas des deux sources à 4 V à vide et de la résistance interne de 100 Ω. Vérifier les tensions sous 900 Ω puis 300 Ω et l’explication de la distinction entre tension à vide et sous charge dans l’exercice, le corrigé et le quiz. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
