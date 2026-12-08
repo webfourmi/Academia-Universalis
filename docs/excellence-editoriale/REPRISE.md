@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.90.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.91.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -71,8 +71,8 @@ Branche `excellence-editoriale`. Version publiée **V0.90.0**. Base V0.64.11, co
 
 | 12 · lot 27 | [Fin de l’économie A1](12-lot27-economie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, 73 suites Chromium et 68 scénarios de migration réussis. [Fusion n° 128](https://github.com/webfourmi/Academia-Universalis/pull/128), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 28 | [Fin du chinois A1](12-lot28-chinois-fin-annee1.md). Douze leçons réécrites, 60 questions corrigées dans le lot et 85 sur le programme. 31 suites statiques, navigation mobile simulée et migration depuis V0.90.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 28 | [Fin du chinois A1](12-lot28-chinois-fin-annee1.md). Douze leçons réécrites, 60 questions corrigées dans le lot et 85 sur le programme. 31 suites statiques, 74 suites Chromium et 69 scénarios de migration réussis. [Fusion n° 129](https://github.com/webfourmi/Academia-Universalis/pull/129), publication et journal vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.91.0. Pour la prochaine réécriture, ouvrir Méthode II à `methode:synthese-documentee`. Reprendre affirmation, passage source et portée de la preuve, puis compléter les cinq questions corrigées. [Bilan du lot 28](12-lot28-chinois-fin-annee1.md) · [Dossier de méthodologie](../excellence-a1/54-methodologie-a1-preuves-et-calculs-rejouables.md).
+Ouvrir Méthode II à `methode:synthese-documentee`. Reprendre affirmation, passage source et portée de la preuve, puis compléter les cinq questions corrigées. [Bilan du lot 28](12-lot28-chinois-fin-annee1.md) · [Dossier de méthodologie](../excellence-a1/54-methodologie-a1-preuves-et-calculs-rejouables.md).
