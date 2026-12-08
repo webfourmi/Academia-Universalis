@@ -4,12 +4,14 @@ const a1EcoText=(title,path,note)=>a1EcoSrc('OpenStax · Rice University','Princ
 const a1EcoSources={
  wages:a1EcoSrc('Insee','Définition · Salaire médian','s. d.','https://www.insee.fr/fr/metadonnees/definition/c2045','Définition de la médiane des salaires, distincte de leur moyenne.','français'),
  wdi:a1EcoSrc('Banque mondiale','World Development Indicators · DataBank','s. d.','https://databank.worldbank.org/id/94b87a54','PIB par habitant à prix constants et émissions territoriales de CO₂ par habitant.'),
+ footprint:a1EcoSrc('OCDE','CO₂ emissions embodied in international trade and domestic final demand','2020','https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/11/co2-emissions-embodied-in-international-trade-and-domestic-final-demand_6985df25/8f2963b8-en.pdf#page=3','Cadres territoriaux et de résidence, émissions de production et de consommation, importations et exportations.'),
  did:a1EcoSrc('P. Gertler et al. · Banque mondiale / BID','Impact Evaluation in Practice, 2e éd. · chapitre 7','2016','https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice','Différences de différences, comparaison des tendances et hypothèses d’identification.'),
  public:a1EcoText('Public Goods','13-3-public-goods','Non-rivalité, non-exclusion et incitation au passager clandestin.'),
  monopoly:a1EcoText('How a Profit-Maximizing Monopoly Chooses Output and Price','9-2-how-a-profit-maximizing-monopoly-chooses-output-and-price','Recette marginale en demande décroissante et choix de quantité puis prix.'),
  budget:a1EcoText('How Individuals Make Choices Based on Their Budget Constraint','2-1-how-individuals-make-choices-based-on-their-budget-constraint','Ensemble des choix et coût relatif.'),
  firms:a1EcoText('Costs in the Short Run','7-3-costs-in-the-short-run','Coûts fixes, variables, moyens et marginaux.'),
  competition:a1EcoText('How Perfectly Competitive Firms Make Output Decisions','8-2-how-perfectly-competitive-firms-make-output-decisions','Prix reçu et choix de production d’une firme concurrentielle.'),
+ concentration:a1EcoText('Corporate Mergers','11-1-corporate-mergers','Calcul de l’indice Herfindahl-Hirschman et dépendance au périmètre du marché.'),
  external:a1EcoText('The Economics of Pollution','12-1-the-economics-of-pollution','Coûts sociaux, coûts privés et externalité.'),
  trade:a1EcoText('Absolute and Comparative Advantage','33-1-absolute-and-comparative-advantage','Comparaison des coûts d’opportunité, avant les effets distributifs.'),
  gdp:a1EcoSrc('Insee','Définition · Produit intérieur brut aux prix du marché','s. d.','https://www.insee.fr/fr/metadonnees/definition/c1365','Trois approches du PIB ; lire aussi les concepts de volume et de prix courants.','français'),
@@ -55,13 +57,14 @@ const a1EcoDefinitions=[
   'Pourquoi une entreprise ne choisit-elle pas toujours à la fois son prix et sa quantité ?',
   [['Prendre le prix comme donné','Dans le modèle de concurrence parfaite, une petite firme vend au prix du marché sans l’influencer seule. Sa recette totale est p×q. Cela ne signifie ni absence de stratégies dans la réalité ni indépendance du prix au niveau du marché. [1]'],
    ['Comparer des profits','Tracer recettes et coûts totaux à chaque quantité admissible. À une marge croissante régulière, produire les unités dont le coût marginal ne dépasse pas p décrit le choix. En présence de sauts ou de non-monotonie, comparer explicitement les profits. [1]'],
-   ['Vérifier la fermeture','À court terme un coût engagé reste dû même si la production s’arrête. Comparer le profit de la production au profit à zéro, et pas seulement à zéro euro. À plus long terme une sortie peut éviter davantage de coûts. En monopole, la demande donne un prix par quantité ; la recette marginale tient compte de la baisse de prix sur les unités déjà vendues. Avec p(1)=45 et p(2)=30, la seconde unité augmente la recette de 15 €, pas 30 €. [1, 3]']],
+   ['Vérifier la fermeture','À court terme un coût engagé reste dû même si la production s’arrête. Comparer le profit de la production au profit à zéro, et pas seulement à zéro euro. À plus long terme une sortie peut éviter davantage de coûts. En monopole, la demande donne un prix par quantité ; la recette marginale tient compte de la baisse de prix sur les unités déjà vendues. Avec p(1)=45 et p(2)=30, la seconde unité augmente la recette de 15 €, pas 30 €. [1, 3]'],
+   ['Mesurer la concentration','L’indice Herfindahl-Hirschman additionne les carrés des parts des vendeurs dans le marché défini. [4]']],
   'Prix 30 € ; coûts totaux pour q=0,1,2,3 : 40, 50, 65, 110 € ; coût fixe engagé.',
   'Calcule les profits et choisis q sans confondre production et rentabilité.',
   'Les profits sont −40, −20, −5 et −20 €. Produire deux unités minimise la perte sous les choix donnés. Ce résultat ne dit pas s’il est raisonnable de rester en activité quand le coût fixe redevient évitable.',
   ['Pourquoi q=0 ne garantit pas un profit nul ?', ['Les coûts déjà engagés subsistent.','Le prix devient toujours négatif.','La demande devient infinie.'],0,'Le zéro porte sur la quantité, pas sur les coûts fixes engagés.'],
   ['Comment changer le calcul si la firme choisit son prix et fait face à une demande décroissante ?', 'Utiliser R(q)=p(q)×q ; une hausse de q peut exiger une baisse de prix sur toutes les unités. Comparer la variation de R au coût marginal plutôt que retenir un p constant.'],
-  ['Prix preneur','Agent qui traite le prix de marché comme donné dans son propre choix.'],['competition','firms','monopoly']],
+  ['Prix preneur','Agent qui traite le prix de marché comme donné dans son propre choix.'],['competition','firms','monopoly','concentration']],
  ['externalites-economie','Externalités : coûts privés et sociaux','Calculer une quantité selon le coût privé puis social et préciser les hypothèses.','Comparaison marginale et équilibre.',
   'Pourquoi un prix de marché ne reflète-t-il pas toujours les conséquences du choix ?',
   [['Identifier le tiers','Une externalité apparaît quand une décision affecte un tiers en dehors des paiements qui encadrent la transaction. Un coût pour l’acheteur est déjà pris en compte par son calcul privé ; une nuisance pour le voisinage peut ne pas l’être. [1]'],
@@ -183,7 +186,7 @@ const a1EcoDefinitions=[
   'Croissance A +10 %, B +5 %. Émissions A −25 %, B 0 %, mais le niveau final A 6 reste au-dessus de B 3. Examiner l’empreinte de consommation, la distribution du revenu ou un indicateur social ; il n’existe pas de classement unique sans critères.',
   ['Que permet d’affirmer la baisse de A ?', ['Les émissions territoriales par personne ont reculé dans ce jeu.','L’empreinte d’importation a forcément diminué.','Le bien-être de chacun a augmenté.'],0,'La série ne couvre ni l’empreinte de consommation ni la répartition des gains.'],
   ['Décris une comparaison internationale réplicable via WDI.', 'Choisir pays et période, relever versions et unités, contrôler les données manquantes ; comparer tendances et niveaux et écrire ce qu’un indicateur ne couvre pas.'],
-  ['Émissions territoriales','Émissions comptées selon un territoire de production et le périmètre annoncé.'],['wdi']]
+  ['Émissions territoriales','Émissions comptées selon un territoire de production et le périmètre annoncé.'],['wdi','footprint']]
 ];
 
 function a1EcoLesson(record){
