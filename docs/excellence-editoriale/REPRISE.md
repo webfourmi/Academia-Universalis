@@ -67,6 +67,8 @@ Branche `excellence-editoriale`. Version publiée **V0.88.0**. Base V0.64.11, co
 
 | 12 · lot 25 | [Fin de la littérature A1](12-lot25-litterature-fin-annee1.md). 24 leçons reprises, 120 questions corrigées. Les 36 leçons du programme ont cinq questions chacune. 31 suites statiques, 71 suites Chromium et 66 scénarios de migration réussis. [Fusion n° 126](https://github.com/webfourmi/Academia-Universalis/pull/126), publication et journal vérifiés sur GitHub Pages. |
 
+| 12 · lot 26 | [Fin de la psychologie A1](12-lot26-psychologie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, navigation mobile simulée et migration depuis V0.88.0 vérifiées. Recette complète et publication en cours. |
+
 ## Prochain point de reprise
 
-Ouvrir le cycle II de psychologie à `psychologie:perception`. Distinguer réponse observable et perception, reprendre le calcul de l’écart et compléter les cinq questions corrigées. [Bilan du lot 25](12-lot25-litterature-fin-annee1.md) · [Dossier de psychologie](../excellence-a1/50-psychologie-a1-quatre-cycles.md).
+Confirmer les contrôles et la publication de la V0.89.0. Pour la prochaine réécriture, ouvrir le cycle II d’économie à `economie:concurrence-economie`. Reprendre la délimitation du marché et l’indice de concentration sur un exemple calculé, puis compléter les cinq questions corrigées. [Bilan du lot 26](12-lot26-psychologie-fin-annee1.md) · [Dossier d’économie](../excellence-a1/51-economie-a1-choisir-un-indicateur.md).

@@ -1,0 +1,26 @@
+# Phase 12 · Lot 26 · Fin de la psychologie A1
+
+La V0.89.0 réécrit les 15 leçons des cycles II à IV. Chacune garde son quiz principal, complété par quatre questions avec correction et retour à la section correspondante. Le cycle I rejoint ce bilan avec ses cinq leçons déjà au format de cinq questions. L’ensemble du programme compte 20 leçons et 100 questions corrigées. Les exemples numériques et les situations d’enquête du lot sont fictifs, sauf les résultats d’études dont la provenance est nommée.
+
+| Cycle | Raisonnements repris |
+| --- | --- |
+| II · Cognition et apprentissage | Calculer un contraste de réponses sous deux contextes et distinguer perception et décision. Contrôler l’ordre et la priorité en double tâche. Comparer rappel et reconnaissance, prendre en compte le hasard et les fausses reconnaissances. Séparer rétention et facilité immédiate. Comparer des calendriers au même délai final. Croiser délai et décor pour interpréter le retour d’une réponse après extinction. |
+| III · Développement, émotions et différences | Distinguer une comparaison d’âge à une date et le suivi apparié, puis examiner les abandons. Passer de la transmission entre cellules à la portée d’un signal de mesure comme le BOLD. Croiser observation, vécu déclaré et réaction corporelle. Calculer moyenne et médiane puis vérifier le recouvrement des distributions. |
+| IV · Jugement, société et réplication | Faire varier séparément visibilité de la réponse et information. Former les quatre cases de la détection et choisir les bons dénominateurs. Lire un intervalle par rapport à zéro et à une marge d’intérêt. Comparer deux effets avec leur incertitude et caractériser une réplication. Vérifier la comparabilité des items et la portée du recrutement. |
+
+## Sources reprises
+
+- Sensation, attention, formes du rappel et extinction sont situées dans les sections pertinentes d’OpenStax. Les cas du pictogramme, du jeu sonore et des réponses à choix forcé sont de nouveaux exemples pédagogiques. [Sensation et perception](https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception) · [Mémoire](https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions) · [Conditionnement](https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning).
+- Le premier rappel correct, le traitement après ce rappel et le test différé à sept jours sont distincts dans l’expérience de Karpicke et Roediger. Cepeda et ses collègues ont examiné ensemble le délai entre les séances et celui de rétention. [Karpicke et Roediger, Science, 2008](https://learninglab.psych.purdue.edu/downloads/2008/2008_Karpicke_Roediger_Science.pdf#page=2) · [Cepeda et al., Psychological Science, 2008](https://pubmed.ncbi.nlm.nih.gov/19076480/).
+- Le projet ManyBabies 1 compare plusieurs procédures d’intérêt ou d’écoute. La référence ajoutée au chapitre cerveau et comportement identifie un travail qui met en regard BOLD et mesures de l’activité neurale dans le cortex visuel de macaques. Les différentes composantes de l’émotion restent définies à partir du manuel. [ManyBabies 1](https://manybabies.org/MB1/) · [Logothetis et al., Nature, 2001](https://www.nature.com/articles/35084005) · [OpenStax, Émotion](https://openstax.org/books/psychology-2e/pages/10-4-emotion).
+- Les dénominateurs de la détection et la séparation entre critère et discrimination s’appuient sur le cours de Berkeley. La comparaison de deux estimations utilise la distinction de Gelman et Stern. Le taux de 36 % porte sur le critère statistique dans le corpus choisi par l’Open Science Collaboration. La comparaison des usages d’un score s’appuie sur les standards AERA, APA et NCME. [Berkeley, détection du signal](https://www.ocf.berkeley.edu/~jfkihlstrom/IntroductionWeb/sensation_supplement.htm) · [Gelman et Stern, 2006](https://sites.stat.columbia.edu/gelman/surveys.course/GelmanStern2006.pdf) · [Open Science Collaboration, 2015](https://www.science.org/doi/10.1126/science.aac4716) · [Standards for Educational and Psychological Testing](https://www.testingstandards.net/open-access-files.html).
+
+## Contrôles
+
+- Les 31 suites statiques et les quatre suites Chromium ciblées sur la psychologie ont réussi. L’essai des quatre cycles, sur Pixel 7 simulé, répond aux 75 questions du lot et retrouve les réponses après rechargement hors réseau. La copie de la matière comprend 20 articles et 100 corrections. Les tests existants de psychologie vérifient les anciens dossiers, les exercices et l’épreuve annuelle.
+- La migration ciblée depuis la V0.88.0 protège les annotations, les validations et les réponses aux quiz principaux de perception, de distributions et de détection du signal. Elle vérifie aussi le fichier de version, le manifeste et l’ordre du journal.
+- La recette de l’ensemble du navigateur et la publication de la V0.89.0 sont en cours.
+
+## Point de reprise
+
+Confirmer les contrôles du lot et la mise en ligne de la V0.89.0. Pour la prochaine réécriture, ouvrir le cycle II d’économie à `economie:concurrence-economie`. Reprendre la définition du marché et la lecture d’un indice de concentration, refaire le calcul de l’exemple avec des données explicites puis établir cinq questions corrigées. [Dossier d’économie](../excellence-a1/51-economie-a1-choisir-un-indicateur.md).
