@@ -530,10 +530,31 @@ Object.assign(engineeringLabs,{
  'reactions-appuis':{
  title:'Réactions aux appuis et charge décentrée',references:['machineElements','torque'],
  parameters:[['L','Distance entre appuis (mm)',20,100,1,60],['position','Position de la charge (% de L)',0,150,1,33],['F','Charge verticale (N)',0,40,1,18]],
- model:'Poutre de poids négligé, charge ponctuelle verticale, deux appuis idéaux. Une réaction négative exige un maintien capable de reprendre cet effort ; un appui unilatéral peut se décoller.',
- task:'Pour L=60 mm et F=18 N, comparer une charge à 50 % et à 125 % de L.',
- answer:'Au centre : 9 N et 9 N. À 125 % : −4,5 N et 22,5 N. Un appui simple ne peut pas reprendre une réaction négative.',
- calculate({L,position,F}){const x=L*position/100,B=F*x/L,A=F-B;return {metrics:[['Position',x,'mm'],['Réaction A',A,'N'],['Réaction B',B,'N'],['Bilan vertical',A+B-F,'N'],['Appuis unilatéraux',A<0?'Équilibre supposé impossible':'Réactions non négatives','']],plot:labPlot([[0,F],[1.5,-.5*F]],[0,Math.min(-1,-.5*F),1.5,Math.max(1,F)],'Réaction A selon la position relative','x/L','Réaction (N)')};}
+ model:'Axe de poids négligé et charge verticale descendante. La réaction positive pointe vers le haut et le moment positif tourne dans le sens antihoraire. Les pourcentages 0 et 100 placent la charge à A et à B. Au-delà de 100 %, elle est en porte-à-faux.',
+ task:'Rejoue le cas du cours. Saisis une portée de 40 mm et une force de 10 N. Compare la charge sur B à 100 % et à 60 mm de A, soit 150 % de la portée.',
+ answer:'Sur B, A ne porte aucun effort et B reprend 10 N. À 150 %, la charge produit −0,60 N·m autour de A et B fournit +0,60 N·m. La réaction en B vaut +15 N et le calcul exige −5 N en A. Un appui placé sous l’axe ne peut exercer cette force vers le bas.',
+ calculate({L,position,F}){
+  const ratio=position/100;
+  const x=L*ratio;
+  const B=F*ratio;
+  const A=F-B;
+  const loadMoment=F===0||x===0 ? 0 : -F*(x/1000);
+  const momentB=B*(L/1000);
+  const contact=F===0 ? 'Aucun effort sur les appuis' :
+    A<0 ? 'Maintien vers le bas nécessaire en A' :
+    A===0 ? 'Appui A sans effort de contact' :
+    B===0 ? 'Appui B sans effort de contact' :
+    'Les deux appuis poussent vers le haut';
+  const graphLabel=`Réaction A à ${labNumber(position)} % de la portée : ${labNumber(A)} N`;
+  return {
+   metrics:[['Position depuis A',x,'mm'],['Réaction A',A,'N'],['Réaction B',B,'N'],
+    ['Moment de la charge autour de A',loadMoment,'N·m',4],
+    ['Moment de B autour de A',momentB,'N·m',4],
+    ['Bilan vertical',A+B-F,'N'],['Appuis sous l’axe',contact,'']],
+   plot:labPlot([[0,F],[1.5,-.5*F]],[0,Math.min(-1,-.5*F),1.5,Math.max(1,F)],
+    graphLabel,'x/L','Réaction A (N)',[],{marker:[ratio,A]})
+  };
+ }
  },
  'rigidite-axe':{
  title:'Rigidité en flexion d’un axe circulaire',references:['elasticity','machineElements'],

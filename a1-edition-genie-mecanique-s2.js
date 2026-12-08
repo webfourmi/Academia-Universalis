@@ -1,6 +1,7 @@
 registerA1CharterInstaller(()=>{
  const worked=id=>genieMecaniqueA1WorkedCases[id][1];
- installEditorialChapters(allStudyCourses().find(course=>course.key==='genie-mecanique').lessons,{
+ const lessons=allStudyCourses().find(course=>course.key==='genie-mecanique').lessons;
+ installEditorialChapters(lessons,{
   transmissions:{
    quizContext:'Le rapport de réduction est le rapport entre les normes de la vitesse angulaire d’entrée et de sortie.',
    diagram:['Réducteur à deux étages · Valeurs calculées en régime établi',
@@ -40,7 +41,9 @@ ${worked('transmissions')}`,
     'Prendre le bon corps libre':`Isole l’axe avec les éléments dont tu veux étudier l’équilibre, puis remplace chaque contact avec le bâti par les efforts qu’il est censé pouvoir transmettre. Un simple appui inférieur pousse vers le haut tant que les surfaces restent en contact. Il ne maintient pas avec une force vers le bas. Si le calcul demande une telle force, il faut vérifier le maintien ou revoir le modèle. [1] [2]
 
 ${worked('axes-roulements')}`,
-    'Exemple avec porte-à-faux':`Les appuis sont à x=0 et x=0,040 m. Une charge de 10 N agit vers le bas à x=0,060 m, donc au-delà de B. Autour de A, la charge produit un moment de −10×0,060=−0,60 N·m. L’équilibre impose à B un moment de +0,60 N·m, soit R_B=15 N. La somme des forces verticales donne R_A=10−15=−5 N. La réaction d’appui de 15 N peut donc dépasser la charge unique. La réaction calculée de −5 N doit pouvoir être exercée par le maintien à A dans le montage retenu.`,
+    'Exemple avec porte-à-faux':`Les appuis sont à x=0 et x=0,040 m. Une charge de 10 N agit vers le bas à x=0,060 m, donc au-delà de B. Autour de A, la charge produit un moment de −10×0,060=−0,60 N·m. L’équilibre impose à B un moment de +0,60 N·m, soit R_B=15 N. La somme des forces verticales donne R_A=10−15=−5 N. La réaction d’appui de 15 N peut donc dépasser la charge unique. Le bilan vertical se vérifie avec −5+15−10=0 N. Avec deux contacts qui poussent seulement depuis le dessous, cet équilibre ne peut être maintenu. La force négative révèle qu’il faudrait un maintien capable de tirer vers le bas en A.
+
+Pour refaire le cas dans le laboratoire du cours, saisis une portée de 40 mm et une charge de 10 N. La position de 60 mm représente 100×60/40=150 % de la portée. À 100 %, la force agit juste sur B et la réaction en A vaut zéro. Au-delà, le point de la courbe de R_A passe sous l’axe horizontal.`,
     'Dimensionnement à compléter':`Après le bilan, compare les efforts aux données d’un composant choisi dans les conditions d’usage. Le palier lisse et le roulement ont des comportements différents en vitesse, frottement et encombrement. Une fiche fournit des limites pour une référence précise, sous des conditions déclarées. Les calculs de réactions donnent les sollicitations de départ. Le jeu, la durée de vie et le comportement de la pièce réelle exigent des données et des vérifications supplémentaires. [1]`,
     'Exemple guidé : charger près d’un appui':`Deux appuis distants de 100 mm portent une charge de 10 N située à 80 mm de A, entre les appuis. Convertis le bras de levier et la portée en mètres pour calculer des moments en N·m. Autour de A, R_B×0,100=10×0,080 donne R_B=8 N. Le bilan vertical donne R_A=10−8=2 N. Vérifie autour de B : R_A×0,100=10×0,020=0,20 N·m. Cette vérification réutilise les mêmes forces avec un autre bras de levier et contrôle la répartition trouvée dans le modèle.`
    },
@@ -86,4 +89,5 @@ ${worked('statique-flexion')}`,
    ]
   }
  });
+ lessons.find(lesson=>lesson.id==='axes-roulements').revision++;
 });

@@ -17,8 +17,12 @@ Le lecteur peut ouvrir ou fermer le circuit dans l’atelier et modifier la char
 - Les 31 suites statiques et la compilation stricte du contrôleur AU-01 ont réussi. Les assertions du modèle vérifient les trois états du tableau et le cas d’une résistance interne nulle.
 - Le test Chromium sur Pixel 7 simulé vérifie l’accès depuis le cours, les chiffres du tableau, les trois cas dans l’atelier, le refus d’une charge hors plage et la reprise d’un compte rendu après rechargement sans réseau.
 - La migration ciblée depuis la V0.95.0 vérifie la reprise de l’annotation, de la validation et de la réponse au quiz sur les sources, ainsi que le journal, le manifeste et la reprise hors connexion.
-- La recette de l’ensemble du navigateur et la publication de la V0.96.0 sont en cours.
+- Les 74 suites Chromium et les 74 scénarios de migration ont réussi.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48100152818) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48100152534) ont réussi. La [demande n° 134](https://github.com/webfourmi/Academia-Universalis/pull/134) a été fusionnée le 8 décembre 2026 dans `a21b5d5482fdebdc05f7fe86ba5400a25a9a6183`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48104715775) a réussi. Sept fichiers publics ont été comparés octet par octet à la version testée. Le journal public conserve toutes ses entrées de la V0.71.0 à la V0.96.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.96.0. Pour la passe suivante, ouvrir `genie-mecanique:axes-roulements` et le laboratoire `reactions-appuis`. Refaire le cas avec les appuis à 0 et 40 mm et une force de 10 N à 60 mm. Vérifier les signes de R_A et R_B, la conservation de la force verticale et le verdict sur un appui unilatéral. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
+Ouvrir `genie-mecanique:axes-roulements` et le laboratoire `reactions-appuis`. Refaire le cas avec les appuis à 0 et 40 mm et une force de 10 N à 60 mm. Vérifier les signes de R_A et R_B, la conservation de la force verticale et le verdict sur un appui unilatéral. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).

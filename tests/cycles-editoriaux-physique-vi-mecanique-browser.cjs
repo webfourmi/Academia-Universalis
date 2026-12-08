@@ -130,7 +130,35 @@ const {chromium,devices}=require('playwright');
   await laboratory.locator(':scope > summary').click();
   await laboratory.locator('[data-report-history] summary').click();
   assert.match(await laboratory.locator('[data-report-history]').textContent(),/Compte rendu fictif dimensionnement-traction/);
+  await open('genie-mecanique','axes-roulements');
+  await page.evaluate(()=>jumpToStudySection('lesson-labs'));
+  const reactionLab=page.locator('.engineering-lab-inline');
+  await reactionLab.locator(':scope > summary').click();
+  await reactionLab.locator('[data-report-history] summary').click();
+  assert.match(await reactionLab.locator('[data-report-history]').innerText(),/Compte rendu fictif reactions-appuis/);
+  const reactionPanel=reactionLab.locator('#engineering-lab-reactions-appuis');
+  const field=name=>reactionPanel.locator(`input[name="${name}"]`);
+  const resultRows=reactionPanel.locator('[data-engineering-results] dd');
+  await field('L').fill('40');
+  await field('F').fill('10');
+  await field('position').fill('50');
+  assert.deepEqual(await resultRows.allTextContents(),
+    ['20 mm','5 N','5 N','-0,2 N·m','0,2 N·m','0 N','Les deux appuis poussent vers le haut']);
+  const graph=reactionPanel.getByRole('img',{name:'Réaction A à 50 % de la portée : 5 N'});
+  assert.ok(Math.abs(Number(await graph.locator('circle').getAttribute('cx'))-120.6667)<.001);
+  await field('position').fill('100');
+  assert.deepEqual(await resultRows.allTextContents(),
+    ['40 mm','0 N','10 N','-0,4 N·m','0,4 N·m','0 N','Appui A sans effort de contact']);
+  await field('position').fill('150');
+  assert.deepEqual(await resultRows.allTextContents(),
+    ['60 mm','-5 N','15 N','-0,6 N·m','0,6 N·m','0 N','Maintien vers le bas nécessaire en A']);
+  assert.equal(await reactionPanel.getByRole('img',{name:'Réaction A à 150 % de la portée : -5 N'}).count(),1);
+  await field('F').fill('0');
+  assert.deepEqual(await resultRows.allTextContents(),
+    ['60 mm','0 N','0 N','0 N·m','0 N·m','0 N','Aucun effort sur les appuis']);
+  await field('position').fill('151');
+  assert.equal(await resultRows.count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Physique VI et génie mécanique S2 : 10 lectures, 50 questions, trois laboratoires ingénieur et reprise hors connexion.');
+  console.log('Physique VI et génie mécanique S2 : 10 lectures, 50 questions, trois laboratoires ingénieur, réactions en porte-à-faux et reprise hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
