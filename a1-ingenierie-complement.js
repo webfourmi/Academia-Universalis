@@ -158,7 +158,7 @@ function installEngineeringA1Complement(){
     glossary:[['F.é.m.','Énergie fournie par unité de charge par la source idéale du modèle.'],['Effet de charge','Modification d’un état par la charge ajoutée, y compris par l’appareil de mesure.']],
     practice:[['TD · Identifier un paramètre','Une source modèle de 5 V à vide donne 4,8 V avec 0,04 A. Trouver r.', 'r=(5−4,8)/0,04=5 Ω. C’est une estimation à ce point, pas une caractérisation sur toute la gamme.']],
     recall:['Pourquoi comparer simulation et mesure à points de raccordement identiques ?', 'Pour qu’une différence ne provienne pas du seul changement de grandeur ou de l’oubli de la charge créée par l’instrument.'],
-    sources:['a1Emf','a1Networks']
+    sources:['a1Emf','a1Networks'], lab:'source-charge-reseau'
   });
 
   add(1,5,'genie-mecanique','statique-flexion','Liaisons, équilibre et flexion en première approche',{

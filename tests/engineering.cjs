@@ -23,7 +23,19 @@ assert.equal(evaluate("[...curriculumReferences.get('mecatronique')].every(ref=>
 assert.equal(evaluate('engineeringMissions.every(([, , , reference])=>curriculumLesson(reference))'),true);
 const holes=evaluate('allStudyCourses().flatMap(c=>c.lessons).filter(l=>l.glossary?.length&&l.assessmentGuide).filter(l=>editorialStatus(l)!=="Structure complète").map(l=>l.title).join(",")');
 assert.equal(holes,'');
-assert.equal(evaluate('Object.keys(engineeringLabs).length'),45);
+assert.equal(evaluate('Object.keys(engineeringLabs).length'),46);
+const sourceLab=(load,connected,internal=100)=>Array.from(
+  evaluate(`engineeringLabs['source-charge-reseau'].calculate({E:4,internal:${internal},load:${load},connected:${connected}}).metrics`),
+  ([,value])=>value
+);
+for(const [load,connected,internal,expected] of [
+  [900,0,100,[4,4,0,0]],
+  [900,1,100,[4,3.6,4,.4]],
+  [300,1,100,[4,3,10,1]],
+  [300,1,0,[4,4,40/3,0]]
+]){
+  sourceLab(load,connected,internal).forEach((value,i)=>close(value,expected[i]));
+}
 assert.equal(evaluate('Object.keys(engineeringTutor).length'),8);
 assert.equal(evaluate(`(()=>{
   const lesson=locateLesson('robotique','reperes-odometrie').lesson;
