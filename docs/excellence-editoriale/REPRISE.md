@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.89.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.90.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -69,8 +69,8 @@ Branche `excellence-editoriale`. Version publiée **V0.89.0**. Base V0.64.11, co
 
 | 12 · lot 26 | [Fin de la psychologie A1](12-lot26-psychologie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, 72 suites Chromium et 67 scénarios de migration réussis. [Fusion n° 127](https://github.com/webfourmi/Academia-Universalis/pull/127), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 27 | [Fin de l’économie A1](12-lot27-economie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, navigation mobile simulée et migration depuis V0.89.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 27 | [Fin de l’économie A1](12-lot27-economie-fin-annee1.md). 15 leçons réécrites, 75 questions corrigées dans le lot et 100 sur le programme. 31 suites statiques, 73 suites Chromium et 68 scénarios de migration réussis. [Fusion n° 128](https://github.com/webfourmi/Academia-Universalis/pull/128), publication et journal vérifiés sur GitHub Pages. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.90.0. Pour la prochaine réécriture, ouvrir le cycle II de mandarin à `chinois:caracteres`. Reprendre composants, ordre des traits et lecture, puis compléter les cinq questions corrigées. [Bilan du lot 27](12-lot27-economie-fin-annee1.md) · [Dossier de chinois](../excellence-a1/53-chinois-a1-dialogues-ecoute-et-civilisation.md).
+Ouvrir le cycle II de mandarin à `chinois:caracteres`. Reprendre composants, ordre des traits et lecture, puis compléter les cinq questions corrigées. [Bilan du lot 27](12-lot27-economie-fin-annee1.md) · [Dossier de chinois](../excellence-a1/53-chinois-a1-dialogues-ecoute-et-civilisation.md).
