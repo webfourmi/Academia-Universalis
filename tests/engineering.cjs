@@ -36,6 +36,20 @@ for(const [load,connected,internal,expected] of [
 ]){
   sourceLab(load,connected,internal).forEach((value,i)=>close(value,expected[i]));
 }
+const reactionsAt=position=>Array.from(
+  evaluate(`engineeringLabs['reactions-appuis'].calculate({L:40,position:${position},F:10}).metrics`),
+  ([,value])=>value
+);
+for(const [position,expected,contact] of [
+  [0,[0,10,0,0,0,0],'Appui B sans effort de contact'],
+  [50,[20,5,5,-.2,.2,0],'Les deux appuis poussent vers le haut'],
+  [100,[40,0,10,-.4,.4,0],'Appui A sans effort de contact'],
+  [150,[60,-5,15,-.6,.6,0],'Maintien vers le bas nécessaire en A']
+]){
+  const values=reactionsAt(position);
+  expected.forEach((value,i)=>close(values[i],value));
+  assert.equal(values[6],contact);
+}
 assert.equal(evaluate('Object.keys(engineeringTutor).length'),8);
 assert.equal(evaluate(`(()=>{
   const lesson=locateLesson('robotique','reperes-odometrie').lesson;

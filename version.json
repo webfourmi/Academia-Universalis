@@ -1,7 +1,11 @@
 {
-  "version": "0.96.0",
-  "note": "Le cours sur les sources réelles propose un atelier numérique. Il compare une source de 4 V à vide et sous deux charges, avec affichage de la tension aux bornes, du courant et de la chute interne. Le calcul du cours et le tableau reprennent les mêmes valeurs.",
+  "version": "0.97.0",
+  "note": "Le cours sur le guidage des axes et son atelier permettent de comparer une charge entre les appuis, sur un appui ou en porte-à-faux. L’atelier affiche les réactions signées, les moments et la position choisie sur la courbe. Il indique quand un maintien vers le bas est nécessaire.",
   "history": [
+    {
+      "version": "0.96.0",
+      "note": "Le cours sur les sources réelles propose un atelier numérique. Il compare une source de 4 V à vide et sous deux charges, avec affichage de la tension aux bornes, du courant et de la chute interne. Le calcul du cours et le tableau reprennent les mêmes valeurs."
+    },
     {
       "version": "0.95.0",
       "note": "Le cours d’instrumentation et les deux simulateurs de pont diviseur présentent les mêmes calculs. Les tensions et les écarts signés sont comparables pour des voltmètres de 10 MΩ et de 1 MΩ. Le cours indique les valeurs à saisir en kΩ."
