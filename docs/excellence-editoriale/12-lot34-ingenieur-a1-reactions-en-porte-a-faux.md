@@ -15,8 +15,12 @@ Le bilan vertical vaut zéro pour les réactions calculées. Dans le dernier cas
 - Les 31 suites statiques et la compilation stricte du contrôleur AU-01 ont réussi. Les valeurs sont vérifiées aux deux appuis, au centre et en porte-à-faux.
 - Le test Chromium sur Pixel 7 simulé vérifie l’accès depuis le cours, les forces et moments, le point de la courbe, le refus d’une saisie hors plage et la réouverture d’un compte rendu hors connexion.
 - La migration ciblée depuis la V0.96.0 vérifie la reprise de l’annotation, de la validation, de la réponse au quiz et d’un compte rendu à 125 % de la portée. Elle vérifie aussi le journal, le manifeste et la reprise hors connexion.
-- La recette de l’ensemble du navigateur et la publication de la V0.97.0 sont en cours.
+- Les 74 suites Chromium et les 75 scénarios de migration ont réussi.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48116214854) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48116256874) ont réussi. La [demande n° 135](https://github.com/webfourmi/Academia-Universalis/pull/135) a été fusionnée le 8 décembre 2026 dans `ec2b1350b373a48e81bd245a02c3ac5640625729`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48119685820) a réussi. Les six fichiers publics contrôlés correspondent octet par octet à la version testée. Le journal public conserve toutes ses entrées de la V0.71.0 à la V0.97.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.97.0. Pour la passe suivante, ouvrir `genie-mecanique:statique-flexion`. Refaire le cas d’une portée de 0,50 m, chargée à 0,20 m de l’appui gauche par une force de 12 N. Vérifier les réactions de 7,2 N et de 4,8 N, la convention de signe et le moment fléchissant de 1,44 N·m sous la charge. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
+Ouvrir `genie-mecanique:statique-flexion`. Refaire le cas d’une portée de 0,50 m, chargée à 0,20 m de l’appui gauche par une force de 12 N. Vérifier les réactions de 7,2 N et de 4,8 N, la convention de signe et le moment fléchissant de 1,44 N·m sous la charge. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
