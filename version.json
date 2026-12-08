@@ -1,7 +1,11 @@
 {
-  "version": "0.88.0",
-  "note": "La refonte de littérature de première année est achevée. Les 24 leçons des cycles III à VI sont réécrites, de la poésie aux récits de mémoire. Les 36 leçons proposent chacune cinq questions corrigées et restent disponibles hors connexion.",
+  "version": "0.89.0",
+  "note": "La refonte de psychologie de première année est achevée. Les 15 leçons des cycles II à IV proposent de nouvelles explications et des exemples calculés. Les 20 leçons du programme disposent de cinq questions corrigées et restent consultables hors connexion.",
   "history": [
+    {
+      "version": "0.88.0",
+      "note": "La refonte de littérature de première année est achevée. Les 24 leçons des cycles III à VI sont réécrites, de la poésie aux récits de mémoire. Les 36 leçons proposent chacune cinq questions corrigées et restent disponibles hors connexion."
+    },
     {
       "version": "0.87.0",
       "note": "Le cycle II de littérature de première année, Aux origines des récits, est réécrit. Six leçons et trente questions corrigées permettent de comparer les voix, les transformations et les supports de transmission, de Gilgamesh au Popol Vuh."

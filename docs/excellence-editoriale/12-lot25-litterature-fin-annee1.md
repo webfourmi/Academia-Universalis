@@ -24,8 +24,13 @@ Les cours fournissent les reformulations françaises nécessaires à l’exercic
 - Les 31 suites statiques ont réussi. Les versions, les entrées du journal et le nouveau fichier mis en cache ont été contrôlés par le générateur.
 - Sur Chromium, Pixel 7 simulé, le test des six cycles compte cinq questions dans chacune des 36 leçons. Il enregistre les 120 réponses du lot puis les retrouve après rechargement hors réseau. Les 180 corrections sont dans la copie hors connexion des leçons du programme. La matière comprend également trois lectures complémentaires.
 - La migration ciblée depuis la V0.87.0 retrouve les notes, les validations et les réponses aux quiz déjà enregistrées pour un chapitre de chacun des cycles III à VI. Elle vérifie l’ordre du journal et le manifeste.
-- La recette de l’ensemble du navigateur et la publication de la V0.88.0 sont en cours.
+- Les 71 suites Chromium ont réussi. Trois suites qui attendent Chromium à l’emplacement par défaut ont été rejouées après configuration de ce chemin. Les 66 scénarios de migration ont réussi.
+- La comparaison des 24 leçons avec leur état antérieur a contrôlé les quatre sections réécrites, leurs titres, les ancres et les données de quiz historique. La correction des 72 questions supplémentaires est reliée aux sections.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48008816537) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48008816599) ont réussi. La [demande n° 126](https://github.com/webfourmi/Academia-Universalis/pull/126) a été fusionnée le 8 décembre 2026 dans `cec4c10cbcd7eaf2e958bc4977a13c48d2929510`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48010572706) a réussi. Sept fichiers publics ont été comparés octet par octet à la version testée. Le journal public conserve toutes les entrées de la V0.71.0 à la V0.88.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot, la mise en ligne de la V0.88.0 et le journal public. La prochaine matière du chantier éditorial peut reprendre au cycle II de psychologie, à `psychologie:perception`. Repartir du contraste entre perception et décision dans la leçon et vérifier le calcul de l’écart de 37,5 points à partir des 18 et 9 réponses sur 24. [Dossier de psychologie](../excellence-a1/50-psychologie-a1-quatre-cycles.md).
+La prochaine matière du chantier éditorial peut reprendre au cycle II de psychologie, à `psychologie:perception`. Repartir du contraste entre perception et décision dans la leçon et vérifier le calcul de l’écart de 37,5 points à partir des 18 et 9 réponses sur 24. [Dossier de psychologie](../excellence-a1/50-psychologie-a1-quatre-cycles.md).

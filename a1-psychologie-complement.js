@@ -6,6 +6,7 @@ const a1PsychSources={
  measure:a1PsychSource('AERA, APA, NCME','Standards for Educational and Psychological Testing','2014','https://www.testingstandards.net/open-access-files.html','Chapitres sur preuves de validité, fidélité/précision et équité.'),
  ci:a1PsychSource('Geoff Cumming','The New Statistics: Why and How','2014','https://pubmed.ncbi.nlm.nih.gov/24220629/','Estimation, tailles d’effet et intervalles ; le cours n’exige pas l’accès au texte externe.'),
  neuro:a1PsychSource('R. Spielman et al. · OpenStax','Psychology 2e · Cells of the Nervous System','2020','https://openstax.org/books/psychology-2e/pages/3-2-cells-of-the-nervous-system','Structure du neurone, potentiels et transmission synaptique.'),
+ bold:a1PsychSource('Nikolaus K. Logothetis et al.','Neurophysiological investigation of the basis of the fMRI signal','2001','https://www.nature.com/articles/35084005','Étude primaire sur le lien entre réponse BOLD et mesures de l’activité neurale dans le cortex visuel de macaques. Le résumé situe les variables mesurées.'),
  dev:a1PsychSource('R. Spielman et al. · OpenStax','Psychology 2e · Stages of Development','2020','https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development','Développement à travers la vie et variabilité des trajectoires.'),
  infants:a1PsychSource('The ManyBabies Consortium','Quantifying Sources of Variability in Infancy Research Using the Infant-Directed-Speech Preference','2020','https://manybabies.org/MB1/','Étude primaire multicentrique : préférence moyenne, variabilité de la procédure et des populations.'),
  conditioning:a1PsychSource('R. Spielman et al. · OpenStax','Psychology 2e · Classical Conditioning','2020','https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning','Relations entre signaux, réponses et extinction.'),
@@ -64,7 +65,7 @@ const a1PsychDefinitions=[
  answer:'Le contraste peut dépendre de l’effort de calcul ou du stress. Mesurer séparément le temps, l’exactitude et une appréciation du stress ; faire varier la difficulté avec des consignes identiques. La comparaison améliore le contrôle sans prouver que le signal est nécessaire.',
  quiz:['Que peut prouver une mesure associative seule ?', ['Une nécessité causale.','Une association dans les conditions étudiées.','Que la tâche est localisée à un seul neurone.'],1,'Une mesure associée ne départage pas à elle seule cause, conséquence ou facteur tiers.'],
  seminar:['Distingue réponse neuronale et récit d’expérience pour une même tâche.','Ce sont des niveaux d’observation différents. On peut les comparer avec une procédure commune, sans remplacer le récit par le signal ni inférer une intention individuelle.'],
- term:'Synapse',meaning:'Jonction où une cellule transmet un signal à une autre.',sources:['neuro','methods']
+ term:'Synapse',meaning:'Jonction où une cellule transmet un signal à une autre.',sources:['neuro','methods','bold']
 },{
  id:'conditionnement-psy',title:'Apprentissages associatifs et extinction',goal:'Identifier le signal, le résultat et la réponse dans une chronologie d’apprentissage.',prereq:'Mémoire et stratégies d’apprentissage.',
  question:'Quand une réponse apprise s’atténue, l’apprentissage initial est-il forcément effacé ?',
