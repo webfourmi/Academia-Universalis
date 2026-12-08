@@ -556,6 +556,34 @@ Object.assign(engineeringLabs,{
   };
  }
  },
+ 'statique-flexion':{
+ title:'Moment fléchissant d’une tablette sur deux appuis',references:['a1Static','a1Flexure'],
+ parameters:[
+  ['span','Portée (mm)',100,1000,10,500],
+  ['force','Charge verticale (N)',0,50,1,12],
+  ['loadPosition','Position de la charge (% de la portée)',0,100,1,40],
+  ['cutPosition','Position de la coupe (% de la portée)',0,100,1,40]
+ ],
+ model:'Tablette sur deux appuis simples, poids propre négligé et charge descendante ponctuelle. Le moment positif correspond à une flexion qui tend la face inférieure. Les bras de levier sont convertis en mètres.',
+ task:'Garde la portée de 500 mm et la charge de 12 N. Laisse la charge à 40 % et déplace la coupe de l’appui gauche à l’appui droit. Déplace ensuite la charge à 70 % et relève le nouveau maximum.',
+ answer:'Avec la charge à 40 %, les appuis reprennent 7,2 N à gauche et 4,8 N à droite. Le moment est nul aux deux appuis et atteint 1,44 N·m sous la charge. À 70 %, l’appui droit reprend 8,4 N et le moment maximal vaut 1,26 N·m.',
+ calculate({span,force,loadPosition,cutPosition}){
+  const length=span/1000;
+  const load=length*loadPosition/100;
+  const cut=length*cutPosition/100;
+  const right=force*loadPosition/100;
+  const left=force-right;
+  const maximum=left*load;
+  const moment=cut<=load ? left*cut : right*(length-cut);
+  const label=`Diagramme du moment fléchissant à la coupe de ${labNumber(1000*cut)} mm : ${labNumber(moment,4)} N·m`;
+  return {
+   metrics:[['Position de la charge',1000*load,'mm'],['Réaction gauche',left,'N'],['Réaction droite',right,'N'],
+    ['Position de la coupe',1000*cut,'mm'],['Moment à la coupe',moment,'N·m',4],['Moment maximal',maximum,'N·m',4]],
+   plot:labPlot([[0,0],[1000*load,maximum],[span,0]],[0,0,span,maximum||1],
+    label,'Position depuis l’appui gauche (mm)','Moment (N·m)',[],{marker:[1000*cut,moment]})
+  };
+ }
+ },
  'rigidite-axe':{
  title:'Rigidité en flexion d’un axe circulaire',references:['elasticity','machineElements'],
  parameters:[['d','Diamètre (mm)',2,12,.5,4],['L','Portée (mm)',20,150,5,60],['E','Module de Young (GPa)',10,220,10,200],['F','Charge centrale (N)',0,40,1,18]],
