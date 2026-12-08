@@ -198,7 +198,39 @@ const {chromium,devices}=require('playwright');
   await divider.locator('input[name="Rm"]').fill('10000');
   const smallDifference=await readings(divider);
   assert.equal(smallDifference[3],'-0,000049 mV');
+
+  const sourceLesson=async()=>{
+   await open('electronique','source-charge-reseau');
+   await page.evaluate(()=>jumpToStudySection('lesson-labs'));
+   await page.locator('.engineering-lab-inline > summary').click();
+   return page.locator('#engineering-lab-source-charge-reseau');
+  };
+  const loadedSource=await sourceLesson();
+  const comparison=page.getByRole('table',{name:/Deux sources de 4 V à vide/});
+  assert.deepEqual(await comparison.locator('tbody tr:nth-child(2) > *').allTextContents(),
+    ['Charge de 900 Ω','4,00','3,60','4']);
+  assert.deepEqual(await comparison.locator('tbody tr:nth-child(3) > *').allTextContents(),
+    ['Charge de 300 Ω','4,00','3,00','10']);
+  assert.deepEqual(await readings(loadedSource),['4 V','4 V','0 mA','0 V']);
+  await loadedSource.locator('select[name="connected"]').selectOption('1');
+  assert.deepEqual(await readings(loadedSource),['4 V','3,6 V','4 mA','0,4 V']);
+  await loadedSource.locator('input[name="load"]').fill('300');
+  assert.deepEqual(await readings(loadedSource),['4 V','3 V','10 mA','1 V']);
+  for(const name of ['hypothesis','prediction','observations','conclusion']){
+   await loadedSource.locator(`[name=${name}]`).fill('Essai source sous 300 Ω · '+name);
+  }
+  await loadedSource.getByRole('button',{name:'Enregistrer le compte rendu'}).click();
+  assert.match(await loadedSource.locator('[data-report-status]').textContent(),/Compte rendu enregistré/);
+  await loadedSource.locator('input[name="internal"]').fill('0');
+  assert.deepEqual(await readings(loadedSource),['4 V','4 V','13,333 mA','0 V']);
+  await loadedSource.locator('input[name="load"]').fill('0');
+  assert.match(await loadedSource.locator('[data-lab-status]').textContent(),/hors limites/);
+  assert.deepEqual(await readings(loadedSource),[]);
+  await page.reload();
+  const restoredSource=await sourceLesson();
+  await restoredSource.locator('[data-report-history] summary').click();
+  assert.match(await restoredSource.locator('[data-report-history]').innerText(),/Essai source sous 300 Ω/);
   assert.deepEqual(errors,[]);
-  console.log('Physique IV et électronique S2 : 11 lectures, 55 questions, quatre laboratoires ingénieur, charge et décharge RC, deux simulateurs de charge du voltmètre et reprise hors connexion.');
+  console.log('Physique IV et électronique S2 : 11 lectures, 55 questions, cinq laboratoires ingénieur, source à vide et sous charge, et reprise hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

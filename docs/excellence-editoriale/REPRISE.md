@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.94.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.95.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -79,8 +79,10 @@ Branche `excellence-editoriale`. Version publiée **V0.94.0**. Base V0.64.11, co
 
 | 12 · lot 31 | [Atelier RC du parcours ingénieur A1](12-lot31-ingenieur-a1-atelier-rc.md). Saisie et graphique alignés sur l’exercice de charge et décharge. 31 suites statiques, 74 suites Chromium et 72 scénarios de migration réussis. [Fusion n° 132](https://github.com/webfourmi/Academia-Universalis/pull/132), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 32 | [Charge du voltmètre au parcours ingénieur A1](12-lot32-ingenieur-a1-charge-du-voltmetre.md). Tensions, conversions et écarts signés harmonisés entre le cours et les deux simulateurs. 31 suites statiques, navigation mobile simulée et migration depuis V0.94.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 32 | [Charge du voltmètre au parcours ingénieur A1](12-lot32-ingenieur-a1-charge-du-voltmetre.md). Tensions, conversions et écarts signés harmonisés entre le cours et les deux simulateurs. 31 suites statiques, 74 suites Chromium et 73 scénarios de migration réussis. [Fusion n° 133](https://github.com/webfourmi/Academia-Universalis/pull/133), publication et journal vérifiés sur GitHub Pages. |
+
+| 12 · lot 33 | [Source réelle à vide et sous charge](12-lot33-ingenieur-a1-source-sous-charge.md). Calcul détaillé, tableau de comparaison et atelier numérique. 31 suites statiques, navigation mobile simulée et migration depuis V0.95.0 vérifiées. Recette complète et publication en cours. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.95.0. Pour la passe suivante, ouvrir `electronique:source-charge-reseau`. Refaire l’exercice à 4 V à vide avec 100 Ω de résistance interne et les deux charges de 900 Ω puis 300 Ω. [Bilan et point de reprise du lot 32](12-lot32-ingenieur-a1-charge-du-voltmetre.md).
+Confirmer les contrôles et la publication de la V0.96.0. Pour la passe suivante, ouvrir `genie-mecanique:axes-roulements`. Refaire l’exemple en porte-à-faux à 10 N et comparer les réactions signées au résultat du laboratoire. [Bilan et point de reprise du lot 33](12-lot33-ingenieur-a1-source-sous-charge.md).

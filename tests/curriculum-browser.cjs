@@ -42,7 +42,7 @@ async function verifyEngineering(page) {
   await spaceSearch.fill('');
   await page.getByRole('button',{name:'Banc d’essai',exact:true}).click();
   const labIds=await page.locator('[data-engineering-lab]').evaluateAll(buttons=>buttons.map(button=>button.dataset.engineeringLab));
-  assert.equal(labIds.length,45);
+  assert.equal(labIds.length,46);
   for(const id of labIds){
     await page.locator(`[data-engineering-lab="${id}"]`).click();
     const lab=page.locator('#engineering-lab-'+id);

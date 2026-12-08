@@ -370,6 +370,28 @@ Object.assign(engineeringLabs,{
     ...voltmeterLoadStudy,
     calculate({source,upper,lower,meter}){return voltmeterLoadResults(source,upper,lower,meter);}
   },
+  'source-charge-reseau':{
+    title:'Source réelle à vide et sous charge', references:['a1Emf','a1Networks'],
+    parameters:[
+      ['E','Tension à vide (V)',0,12,.1,4],
+      ['internal','Résistance interne (Ω)',0,500,1,100],
+      ['load','Résistance de charge (Ω)',1,2000,1,900],
+      ['connected','État du circuit',[['0','À vide'],['1','Charge branchée']],'0']
+    ],
+    model:'Source idéale E avec une résistance interne r en série, sans effet d’instrument. À vide, le circuit est ouvert et I = 0. Une charge branchée de résistance R donne I = E/(r + R). La tension aux bornes vaut E − rI.',
+    task:'Avec E = 4 V et r = 100 Ω, observe la tension à vide. Branche ensuite la charge de 900 Ω puis celle de 300 Ω. Compare les deux tensions à celle d’une source idéale.',
+    answer:'À vide, les deux sources donnent 4 V. Avec 900 Ω, le courant du modèle réel vaut 4 mA et la chute interne 0,40 V. La charge reçoit 3,60 V. Avec 300 Ω, le courant vaut 10 mA et la chute interne 1,00 V. La charge reçoit 3,00 V. La source idéale reste à 4 V dans les deux cas.',
+    calculate({E,internal,load,connected}){
+      const current=connected===1 ? E/(internal+load) : 0;
+      const drop=internal*current;
+      return {metrics:[
+        ['Source idéale aux bornes',E,'V'],
+        ['Source avec résistance interne aux bornes',E-drop,'V'],
+        ['Courant du modèle avec résistance interne',1000*current,'mA'],
+        ['Chute interne rI',drop,'V',4]
+      ]};
+    }
+  },
   tolerances:{
     title:'Tolérances, jeu et coupon imprimé', references:['techdraw','printer'],
     parameters:[['part','Largeur de patte (mm)',2,20,0.01,10],['slot','Largeur de logement (mm)',2,22,0.01,10.2],['partTol','Écart absolu de patte (mm)',0,0.5,0.01,0.05],['slotTol','Écart absolu de logement (mm)',0,0.5,0.01,0.05],['margin','Marge de mesure par cote (mm)',0,0.2,0.01,0.02]],

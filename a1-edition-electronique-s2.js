@@ -93,10 +93,17 @@ ${worked('instrumentation-basse-tension')}`,
    ]
   },
   'source-charge-reseau':{
-   quizContext:'La source réelle est modélisée par une force électromotrice E et une résistance interne r en série. I est le courant fourni à la charge.',
+   quizContext:'La source réelle est modélisée par une force électromotrice E et une résistance interne r en série. I est le courant fourni à la charge. À vide, les bornes restent ouvertes et I = 0.',
+   diagram:['Deux sources de 4 V à vide · Résistance interne de 100 Ω dans le second modèle',
+    ['État du circuit','Source idéale (V)','Source avec 100 Ω (V)','Courant dans ce modèle (mA)'],
+    [['À vide','4,00','4,00','0'],['Charge de 900 Ω','4,00','3,60','4'],['Charge de 300 Ω','4,00','3,00','10']]],
    sections:{
     'Schéma idéal et non idéal':`Deux piles peuvent présenter la même tension à vide et donner des tensions différentes avec une charge. Dans le modèle local d’une source réelle, une source idéale de force électromotrice E est suivie d’une résistance interne r. La force électromotrice s’exprime en volts et ici correspond à la tension à vide. Lorsque le courant I sort de la borne positive, la tension disponible est V=E−rI. Une mesure à vide, pour laquelle I est pratiquement nul, renseigne sur E. Il faut une mesure supplémentaire sous charge pour estimer r. Le modèle reste une approximation et r peut dépendre de l’état de charge ou de la température. [1]`,
     'Nœud et maille':`Avec une charge ohmique R, fais le tour de la maille dans le sens du courant. Après la hausse E viennent les chutes rI et RI. La somme s’annule, donc I=E/(r+R). Pour E=5 V, r=10 Ω et R=90 Ω, on trouve I=50 mA et V=4,50 V. Les 0,50 V restants correspondent à la chute interne.
+
+Reprends la question d’ouverture avec E=4 V et r=100 Ω. À vide, aucun courant ne circule et les deux sources donnent 4 V. Avec 900 Ω, le courant dans le second modèle est 4/1 000=0,004 A et la chute interne vaut 100×0,004=0,40 V. La charge reçoit 3,60 V. Avec 300 Ω, le courant est 4/400=0,010 A et la chute interne vaut 1,00 V. La charge reçoit 3,00 V. Dans le modèle idéal, r=0 et la tension aux bornes reste à 4 V.
+
+Pour refaire ces calculs, ouvre « Source réelle à vide et sous charge » dans la rubrique Laboratoire. Laisse la source à 4 V et la résistance interne à 100 Ω. Compare « À vide » et « Charge branchée », puis remplace 900 Ω par 300 Ω. La ligne « Chute interne rI » montre quelle part de la tension à vide est perdue dans le modèle.
 
 Si la charge est remplacée par deux résistances de 180 Ω en parallèle, leur équivalent vaut 90 Ω. La tension aux deux branches vaut encore 4,50 V. Chaque courant de branche est 4,50/180=25 mA. Au nœud, les deux courants reconstituent les 50 mA fournis par la source. [2]`,
     'Voltmètre dans le modèle':`Un voltmètre idéal a une résistance d’entrée infinie et ne prélève aucun courant. Un voltmètre de 90 Ω, choisi ici pour rendre l’effet visible, ramène en revanche la charge de 90 Ω à 45 Ω lorsqu’il s’y branche en parallèle. Le courant total devient 5/(10+45)≈90,9 mA et la tension lue 5×45/55≈4,09 V. La chute observée vient ici de la consommation supplémentaire et de la résistance interne de la source. Le même voltmètre connecté à une source idéale à tension imposée prélèverait un courant, mais la lecture resterait égale à la tension prévue. [1] [2]`,
@@ -113,5 +120,5 @@ ${worked('source-charge-reseau')}`,
    ]
   }
  });
- for(const id of ['composants-rc','instrumentation-basse-tension'])lessons.find(lesson=>lesson.id===id).revision++;
+ for(const id of ['composants-rc','instrumentation-basse-tension','source-charge-reseau'])lessons.find(lesson=>lesson.id===id).revision++;
 });
