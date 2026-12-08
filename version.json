@@ -1,7 +1,11 @@
 {
-  "version": "0.97.0",
-  "note": "Le cours sur le guidage des axes et son atelier permettent de comparer une charge entre les appuis, sur un appui ou en porte-à-faux. L’atelier affiche les réactions signées, les moments et la position choisie sur la courbe. Il indique quand un maintien vers le bas est nécessaire.",
+  "version": "0.98.0",
+  "note": "Le cours de flexion propose un atelier pour lire le moment fléchissant d’une tablette sur deux appuis. Déplace la coupe ou la charge indépendamment et compare les réactions aux appuis, la position du maximum et la valeur du moment.",
   "history": [
+    {
+      "version": "0.97.0",
+      "note": "Le cours sur le guidage des axes et son atelier permettent de comparer une charge entre les appuis, sur un appui ou en porte-à-faux. L’atelier affiche les réactions signées, les moments et la position choisie sur la courbe. Il indique quand un maintien vers le bas est nécessaire."
+    },
     {
       "version": "0.96.0",
       "note": "Le cours sur les sources réelles propose un atelier numérique. Il compare une source de 4 V à vide et sous deux charges, avec affichage de la tension aux bornes, du courant et de la chute interne. Le calcul du cours et le tableau reprennent les mêmes valeurs."

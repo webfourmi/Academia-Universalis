@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.96.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.97.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -83,8 +83,10 @@ Branche `excellence-editoriale`. Version publiée **V0.96.0**. Base V0.64.11, co
 
 | 12 · lot 33 | [Source réelle à vide et sous charge](12-lot33-ingenieur-a1-source-sous-charge.md). Calcul détaillé, tableau de comparaison et atelier numérique. 31 suites statiques, 74 suites Chromium et 74 scénarios de migration réussis. [Fusion n° 134](https://github.com/webfourmi/Academia-Universalis/pull/134), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 34 | [Réactions d’appui en porte-à-faux](12-lot34-ingenieur-a1-reactions-en-porte-a-faux.md). Forces signées, moments et maintien nécessaire alignés entre le cours et l’atelier. 31 suites statiques, navigation mobile simulée et migration depuis V0.96.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 34 | [Réactions d’appui en porte-à-faux](12-lot34-ingenieur-a1-reactions-en-porte-a-faux.md). Forces signées, moments et maintien nécessaire alignés entre le cours et l’atelier. 31 suites statiques, 74 suites Chromium et 75 scénarios de migration réussis. [Fusion n° 135](https://github.com/webfourmi/Academia-Universalis/pull/135), publication et journal vérifiés sur GitHub Pages. |
+
+| 12 · lot 35 | [Moment fléchissant d’une tablette](12-lot35-ingenieur-a1-flexion-tablette.md). Tableau du cours, atelier à deux réglages et repérage de la coupe. 31 suites statiques, navigation mobile simulée et migration depuis V0.97.0 vérifiées. Recette complète et publication en cours. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.97.0. Pour la passe suivante, ouvrir `genie-mecanique:statique-flexion`. Vérifier les réactions de la tablette de portée 0,50 m et son moment fléchissant sous la force de 12 N. [Bilan et point de reprise du lot 34](12-lot34-ingenieur-a1-reactions-en-porte-a-faux.md).
+Confirmer les contrôles et la publication de la V0.98.0. Pour la passe suivante, comparer les flèches de deux axes de 4 et 6 mm dans `rigidite-axe` et rapprocher ce calcul de la section « Flexion et géométrie ». [Bilan et point de reprise du lot 35](12-lot35-ingenieur-a1-flexion-tablette.md).

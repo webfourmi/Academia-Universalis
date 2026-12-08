@@ -73,12 +73,19 @@ ${worked('moteurs-et-point-de-service')}`,
    ]
   },
   'statique-flexion':{
+   quizContext:'Sauf indication, la charge est non nulle et se trouve entre les deux appuis simples.',
+   diagram:['Moment fléchissant pour une charge fixe de 12 N à 200 mm',
+    ['Position de la coupe','Moment fléchissant'],
+    [['Appui gauche · 0 mm','0 N·m'],['100 mm','0,72 N·m'],['Sous la charge · 200 mm','1,44 N·m'],
+     ['350 mm','0,72 N·m'],['Appui droit · 500 mm','0 N·m']]],
    sections:{
     'Isoler la pièce':`Une tablette portant un objet exerce des forces sur ses appuis et reçoit d’eux des réactions. Pour prévoir ces réactions, commence par couper mentalement la tablette du reste du montage. Remplace la liaison gauche par les réactions qu’elle permet et la liaison droite par une réaction verticale si on la modélise comme un appui qui laisse glisser horizontalement. Avec une charge verticale ponctuelle P et aucun effort horizontal, l’équilibre horizontal impose une réaction horizontale nulle. Le poids propre est négligé dans cet exercice. La somme des forces et celle des moments doivent toutes deux s’annuler. [1]`,
     'Calculer depuis un moment':`Pour une portée L=0,50 m et P=12 N appliquée à 0,20 m de l’appui gauche, choisis cet appui comme centre des moments. La force à droite porte un moment de R_D×0,50 qui équilibre le moment de la charge, 12×0,20. Donc R_D=4,8 N. Le bilan vertical donne R_G=12−4,8=7,2 N. La charge est plus proche de la gauche, et la réaction gauche est ici la plus élevée. Si la charge change de position à masse constante, le total des réactions reste le même et leur répartition change. [1]
 
 ${worked('statique-flexion')}`,
-    'Repérer la section sollicitée':`Une coupe fictive à la position x permet de suivre le moment fléchissant interne nécessaire à l’équilibre de la portion gauche. Avant la charge, la seule force verticale à gauche est R_G et le moment vaut R_G x dans la convention utilisée. Après la charge, elle contribue en sens opposé avec le bras x−0,20 m. On obtient alors M(x)=R_G x−P(x−0,20 m). Avec R_G=7,2 N et P=12 N, le moment croît avant la charge, puis diminue. Il vaut 1,44 N·m sous la charge et redevient nul à x=0,50 m, comme le prévoit un appui simple idéal. [2]`,
+    'Repérer la section sollicitée':`Une coupe fictive à la position x permet de suivre le moment fléchissant interne nécessaire à l’équilibre de la portion gauche. Avant la charge, la seule force verticale à gauche est R_G et le moment vaut R_G x dans la convention utilisée. Après la charge, elle contribue en sens opposé avec le bras x−0,20 m. On obtient alors M(x)=R_G x−P(x−0,20 m). Avec R_G=7,2 N et P=12 N, le moment croît avant la charge, puis diminue. Il vaut 1,44 N·m sous la charge et redevient nul à x=0,50 m, comme le prévoit un appui simple idéal. Le signe positif correspond ici à une flexion qui tend la face inférieure. En isolant la portion droite après la charge, on retrouve la même valeur avec M(x)=R_D(L−x). [2]
+
+Dans le laboratoire, garde la charge à 40 % de la portée et déplace la coupe. À 70 %, la coupe se trouve à 350 mm et le moment vaut 0,72 N·m. Si tu déplaces la charge elle-même à 70 %, les réactions changent et le moment maximal devient 1,26 N·m. Les deux réglages permettent de distinguer la lecture d’un diagramme de la modification du chargement.`,
     'Expliquer les limites':`Une structure peut avoir les mêmes réactions et un autre déplacement si sa section ou son matériau change. En flexion linéaire, la rigidité dépend de EI. Pour une section rectangulaire de largeur b et de hauteur h orientée dans le plan de flexion, I=bh³/12. Augmenter h change fortement la flèche. Un encastrement, qui peut transmettre un moment, donnerait aussi un autre diagramme que les deux appuis simples. Avant d’utiliser le résultat pour conclure sur une pièce réelle, vérifie le mode de liaison, les limites de déformation, les concentrations locales de contrainte et les efforts répétés. [2]`
    },
    questions:[
@@ -89,5 +96,5 @@ ${worked('statique-flexion')}`,
    ]
   }
  });
- lessons.find(lesson=>lesson.id==='axes-roulements').revision++;
+ for(const id of ['axes-roulements','statique-flexion'])lessons.find(lesson=>lesson.id===id).revision++;
 });

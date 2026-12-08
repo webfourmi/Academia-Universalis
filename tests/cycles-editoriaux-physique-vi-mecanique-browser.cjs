@@ -77,7 +77,8 @@ const {chromium,devices}=require('playwright');
   for(const [course,id,caption] of [
    ['physique','limites-classique','Comparaison de deux durées'],
    ['genie-mecanique','transmissions','Réducteur à deux étages'],
-   ['genie-mecanique','axes-roulements','Axe de portée 100 mm']
+   ['genie-mecanique','axes-roulements','Axe de portée 100 mm'],
+   ['genie-mecanique','statique-flexion','Moment fléchissant pour une charge fixe']
   ]){
    await open(course,id);
    const table=page.getByRole('region',{name:new RegExp(caption)});
@@ -86,7 +87,7 @@ const {chromium,devices}=require('playwright');
   }
   for(const [lesson,id] of [
    ['transmissions','transmissions'],['axes-roulements','reactions-appuis'],
-   ['moteurs-et-point-de-service','dimensionnement-traction']
+   ['moteurs-et-point-de-service','dimensionnement-traction'],['statique-flexion','statique-flexion']
   ]){
    await open('genie-mecanique',lesson);
    await page.evaluate(()=>jumpToStudySection('lesson-labs'));
@@ -158,7 +159,31 @@ const {chromium,devices}=require('playwright');
     ['60 mm','0 N','0 N','0 N·m','0 N·m','0 N','Aucun effort sur les appuis']);
   await field('position').fill('151');
   assert.equal(await resultRows.count(),0);
+  await open('genie-mecanique','statique-flexion');
+  await page.evaluate(()=>jumpToStudySection('lesson-labs'));
+  const flexionLab=page.locator('.engineering-lab-inline');
+  await flexionLab.locator(':scope > summary').click();
+  await flexionLab.locator('[data-report-history] summary').click();
+  assert.match(await flexionLab.locator('[data-report-history]').innerText(),/Compte rendu fictif statique-flexion/);
+  const flexionPanel=flexionLab.locator('#engineering-lab-statique-flexion');
+  const flexionField=name=>flexionPanel.locator(`input[name="${name}"]`);
+  const flexionReadings=()=>flexionPanel.locator('[data-engineering-results] dd').allTextContents();
+  assert.deepEqual(await flexionReadings(),['200 mm','7,2 N','4,8 N','200 mm','1,44 N·m','1,44 N·m']);
+  await flexionField('cutPosition').fill('0');
+  assert.deepEqual(await flexionReadings(),['200 mm','7,2 N','4,8 N','0 mm','0 N·m','1,44 N·m']);
+  await flexionField('cutPosition').fill('70');
+  assert.deepEqual(await flexionReadings(),['200 mm','7,2 N','4,8 N','350 mm','0,72 N·m','1,44 N·m']);
+  const flexionGraph=flexionPanel.getByRole('img',{name:'Diagramme du moment fléchissant à la coupe de 350 mm : 0,72 N·m'});
+  assert.ok(Math.abs(Number(await flexionGraph.locator('circle').getAttribute('cx'))-185.2)<.001);
+  assert.ok(Math.abs(Number(await flexionGraph.locator('circle').getAttribute('cy'))-120)<.001);
+  await flexionField('cutPosition').fill('100');
+  assert.deepEqual(await flexionReadings(),['200 mm','7,2 N','4,8 N','500 mm','0 N·m','1,44 N·m']);
+  await flexionField('loadPosition').fill('70');
+  await flexionField('cutPosition').fill('70');
+  assert.deepEqual(await flexionReadings(),['350 mm','3,6 N','8,4 N','350 mm','1,26 N·m','1,26 N·m']);
+  await flexionField('loadPosition').fill('101');
+  assert.deepEqual(await flexionReadings(),[]);
   assert.deepEqual(errors,[]);
-  console.log('Physique VI et génie mécanique S2 : 10 lectures, 50 questions, trois laboratoires ingénieur, réactions en porte-à-faux et reprise hors connexion.');
+  console.log('Physique VI et génie mécanique S2 : 10 lectures, 50 questions, quatre laboratoires ingénieur, réactions et flexion de la tablette, reprise hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

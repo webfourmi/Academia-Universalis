@@ -180,7 +180,7 @@ function installEngineeringA1Complement(){
     glossary:[['Réaction','Action de l’appui sur la pièce isolée.'],['Moment fléchissant','Moment interne associé à la flexion d’une section.']],
     practice:[['TD · Milieu','Charge de 12 N au milieu d’une portée de 0,50 m : trouver les réactions et le moment au centre.', 'Par symétrie 6 N par appui ; le moment maximal est 6×0,25=1,50 N·m. Vérifier l’équilibre avant d’utiliser la symétrie.']],
     recall:['Comment contrôler le résultat d’un calcul de réactions ?', 'Comparer la somme des forces à la charge et vérifier la somme des moments autour d’un second point.'],
-    sources:['a1Static','a1Flexure']
+    sources:['a1Static','a1Flexure'], lab:'statique-flexion'
   });
 
   const refute=(lesson,[heading,body])=>{

@@ -23,7 +23,23 @@ assert.equal(evaluate("[...curriculumReferences.get('mecatronique')].every(ref=>
 assert.equal(evaluate('engineeringMissions.every(([, , , reference])=>curriculumLesson(reference))'),true);
 const holes=evaluate('allStudyCourses().flatMap(c=>c.lessons).filter(l=>l.glossary?.length&&l.assessmentGuide).filter(l=>editorialStatus(l)!=="Structure complète").map(l=>l.title).join(",")');
 assert.equal(holes,'');
-assert.equal(evaluate('Object.keys(engineeringLabs).length'),46);
+assert.equal(evaluate('Object.keys(engineeringLabs).length'),47);
+const flexionAt=(loadPosition,cutPosition,force=12)=>Array.from(
+  evaluate(`engineeringLabs['statique-flexion'].calculate({span:500,force:${force},loadPosition:${loadPosition},cutPosition:${cutPosition}}).metrics`),
+  ([,value])=>value
+);
+for(const [loadPosition,cutPosition,force,expected] of [
+  [40,0,12,[200,7.2,4.8,0,0,1.44]],
+  [40,40,12,[200,7.2,4.8,200,1.44,1.44]],
+  [40,70,12,[200,7.2,4.8,350,.72,1.44]],
+  [40,100,12,[200,7.2,4.8,500,0,1.44]],
+  [70,70,12,[350,3.6,8.4,350,1.26,1.26]],
+  [0,50,12,[0,12,0,250,0,0]],
+  [100,50,12,[500,0,12,250,0,0]],
+  [40,40,0,[200,0,0,200,0,0]]
+]){
+  flexionAt(loadPosition,cutPosition,force).forEach((value,i)=>close(value,expected[i]));
+}
 const sourceLab=(load,connected,internal=100)=>Array.from(
   evaluate(`engineeringLabs['source-charge-reseau'].calculate({E:4,internal:${internal},load:${load},connected:${connected}}).metrics`),
   ([,value])=>value
