@@ -11,11 +11,12 @@ const {chromium,devices}=require('playwright');
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  assert.deepEqual(await page.evaluate(()=>a1SubjectBlocks('methode').map(block=>block[2].length)),[3,3,3,3]);
   const chapters=await page.evaluate(()=>({
-   methode:a1SubjectBlocks('methode')[0][2],
+   methode:a1SubjectBlocks('methode').flatMap(block=>block[2]),
    informatique:infoAnnualBlocks.slice(0,2).flatMap(block=>block[2])
   }));
-  assert.equal(chapters.methode.length,3);
+  assert.equal(chapters.methode.length,12);
   assert.equal(chapters.informatique.length,12);
   const principal=page.locator('#history-quiz');
   const complement=page.locator('#lesson-quiz-complement');
@@ -62,15 +63,21 @@ const {chromium,devices}=require('playwright');
   }
   await context.setOffline(true);
   await page.reload();
-  for(const [course,ids] of Object.entries(chapters)){
-   await open(course,ids[0]);
-   const count=4;
-   assert.equal(await principal.locator('input:checked').count(),1,course);
-   assert.match(await principal.locator('#quiz-result').textContent(),/Réponse correcte/,course);
-   assert.equal(await complement.locator('input:checked').count(),count,course);
-   assert.match(await complement.getByRole('status').textContent(),new RegExp(count+' / '+count),course);
+  const offlineChapters=[
+   ['methode','verification'],
+   ['methode','synthese-documentee'],
+   ['methode','a1-donnees-reproductibles'],
+   ['methode','a1-relecture'],
+   ['informatique',chapters.informatique[0]]
+  ];
+  for(const [course,id] of offlineChapters){
+   await open(course,id);
+   assert.equal(await principal.locator('input:checked').count(),1,id);
+   assert.match(await principal.locator('#quiz-result').textContent(),/Réponse correcte/,id);
+   assert.equal(await complement.locator('input:checked').count(),4,id);
+   assert.match(await complement.getByRole('status').textContent(),/4 \/ 4/,id);
   }
   assert.deepEqual(errors,[]);
-  console.log('Méthodologie et informatique A1 : 15 lectures, 75 questions, remédiation, corrections et réponses reprises hors connexion.');
+  console.log('Méthodologie et informatique A1 : 24 lectures, 120 questions, remédiation, corrections et réponses reprises hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
