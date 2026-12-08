@@ -75,7 +75,8 @@ const releaseBaselines=[
   ['3b1791c8a7d9abf76d6051762f67fe36b3d75c48','V0.86.0','academia-v0.86.0'],
   ['f8ffc8245f9d2c96420e7ac0bd31e5ba5f157d2b','V0.87.0','academia-v0.87.0'],
   ['cec4c10cbcd7eaf2e958bc4977a13c48d2929510','V0.88.0','academia-v0.88.0'],
-  ['6e71b5dc4dae3571814ab943546bb5137d299b0d','V0.89.0','academia-v0.89.0']
+  ['6e71b5dc4dae3571814ab943546bb5137d299b0d','V0.89.0','academia-v0.89.0'],
+  ['c8b9c50ff1ef4b388c3f645db35741a1906844d7','V0.90.0','academia-v0.90.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -131,7 +132,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.86.0':[['litterature','gilgamesh-enheduanna'],['litterature','nuits-recit-cadre'],['litterature','popol-vuh-oceanie']],
     'academia-v0.87.0':[['litterature','langage-poetique'],['litterature','tartuffe-table'],['litterature','dostoievski-woolf'],['litterature','han-kang-memoire']],
     'academia-v0.88.0':[['psychologie','perception'],['psychologie','distributions-psy'],['psychologie','detection-signal-psy']],
-    'academia-v0.89.0':[['economie','concurrence-economie'],['economie','emploi-activite'],['economie','enquete-economique']]
+    'academia-v0.89.0':[['economie','concurrence-economie'],['economie','emploi-activite'],['economie','enquete-economique']],
+    'academia-v0.90.0':[['chinois','caracteres'],['chinois','a1-ecoute-reparation'],['chinois','a1-civilisation-continuite']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -404,7 +406,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -428,15 +430,16 @@ async function verifyUpgrade(base,version,oldCache){
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
-      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache)){
+      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache)){
         const previous=['V0.82.0','V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1'];
         if(oldCache!=='academia-v0.82.0')previous.unshift('V0.83.0');
-        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache))previous.unshift('V0.84.0');
-        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache))previous.unshift('V0.85.0');
-        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache))previous.unshift('V0.86.0');
-        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache))previous.unshift('V0.87.0');
-        if(['academia-v0.88.0','academia-v0.89.0'].includes(oldCache))previous.unshift('V0.88.0');
-        if(oldCache==='academia-v0.89.0')previous.unshift('V0.89.0');
+        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache))previous.unshift('V0.84.0');
+        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache))previous.unshift('V0.85.0');
+        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache))previous.unshift('V0.86.0');
+        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache))previous.unshift('V0.87.0');
+        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache))previous.unshift('V0.88.0');
+        if(['academia-v0.89.0','academia-v0.90.0'].includes(oldCache))previous.unshift('V0.89.0');
+        if(oldCache==='academia-v0.90.0')previous.unshift('V0.90.0');
         const offset=headings.indexOf(previous[0]);
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+previous.length),previous);
@@ -453,7 +456,7 @@ async function verifyUpgrade(base,version,oldCache){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
-        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0'].includes(oldCache)){
+        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0'].includes(oldCache)){
           assert.equal(await page.evaluate(([course,id])=>S.history[lessonProgressKey(course,id)],[course,id]),true);
         }
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
