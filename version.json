@@ -1,7 +1,11 @@
 {
-  "version": "0.92.0",
-  "note": "La refonte de méthodologie de première année est achevée. Les neuf leçons des blocs II à IV reprennent la synthèse des preuves, les protocoles, les calculs reproductibles et la relecture. Les 12 leçons proposent cinq questions corrigées et restent consultables hors connexion.",
+  "version": "0.93.0",
+  "note": "Les programmes des 24 leçons d’informatique de première année sont vérifiés et inclus dans la copie HTML hors connexion. Les exemples sur les graphes, SQL et les moyennes après conversion d’unités donnent maintenant les mêmes résultats dans le cours et dans le programme commenté.",
   "history": [
+    {
+      "version": "0.92.0",
+      "note": "La refonte de méthodologie de première année est achevée. Les neuf leçons des blocs II à IV reprennent la synthèse des preuves, les protocoles, les calculs reproductibles et la relecture. Les 12 leçons proposent cinq questions corrigées et restent consultables hors connexion."
+    },
     {
       "version": "0.91.0",
       "note": "La refonte du chinois de première année est achevée. Douze leçons retravaillées couvrent les caractères, les échanges quotidiens, la compréhension et la civilisation. Les 17 leçons du programme proposent cinq questions corrigées et restent consultables hors connexion."

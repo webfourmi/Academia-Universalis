@@ -24,14 +24,18 @@ const {chromium,devices}=require('playwright');
     'trames-telemetrie':'(2 ; 0 ; 2) échoue à la version et (1 ; 101 ; 102) à la plage',
     'integration-relecture':'180/100=1,8 m à l’interface et 3,6 m à la sortie'
    };
-   return {catalogue:course.lessons.map(l=>l.id),rows:Object.entries(informatiqueA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,revisedCases[id]??text,a1InquiryFor('informatique',id)[8],course.lessons.find(l=>l.id===id).sections.findIndex(([heading])=>heading===anchor)])};
+   return {catalogue:course.lessons.map(l=>l.id),programmes:course.lessons.map(l=>[l.id,l.code]),rows:Object.entries(informatiqueA1WorkedCases).map(([id,[anchor,text]])=>[id,anchor,revisedCases[id]??text,a1InquiryFor('informatique',id)[8],course.lessons.find(l=>l.id===id).sections.findIndex(([heading])=>heading===anchor)])};
   });
   assert.equal(scope.rows.length,24);
   assert.deepEqual(scope.catalogue.sort(),scope.rows.map(([id])=>id).sort());
+  const programmes=new Map(scope.programmes);
   const check=async(answered)=>{
    for(const [id,anchor,example,setup,section] of scope.rows){
     await p.evaluate(id=>spaceLesson('informatique',id),id);
     const opening=p.locator('#a1-inquiry-opening');
+    const program=p.locator('#lesson-reading pre code');
+    assert.equal(await program.textContent(),programmes.get(id),id);
+    assert.equal(await p.locator('#history-quiz fieldset,#lesson-practice-quiz fieldset,#lesson-quiz-complement fieldset').count(),5,id);
     assert.equal((await opening.locator('[data-a1-inquiry-setup]').textContent()).includes(setup),true,id);
     assert.ok((await p.locator('#view').textContent()).includes(example),id);
     assert.equal(await p.locator('#lesson-section-'+section).textContent(),anchor,id);
@@ -51,12 +55,23 @@ const {chromium,devices}=require('playwright');
   await box.locator('textarea').fill(attempt);
   await box.getByRole('button',{name:'Mettre ma réponse à l’épreuve'}).click();
   assert.match(await box.locator('[data-a1-inquiry-feedback] details').textContent(),/les moyennes sont 3 et 2/);
+  await p.evaluate(()=>showA1Course('informatique'));
+  await p.locator('[data-save-pack]').click();
+  await p.getByText('Copie disponible hors connexion sur cet appareil.').waitFor();
+  const url=await p.locator('[data-open-pack]').getAttribute('href');
   await c.setOffline(true);
   await p.reload();
+  const saved=await c.newPage();
+  await saved.goto(url);
+  assert.deepEqual(await saved.locator('article pre code').allTextContents(),scope.programmes.map(([,code])=>code));
+  assert.equal(await saved.locator('script').count(),0);
+  await saved.getByText('Programme commenté',{exact:true}).nth(0).click();
+  assert.ok(await saved.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3));
+  await saved.close();
   await p.evaluate(()=>spaceLesson('informatique','python'));
   assert.equal(await box.locator('textarea').inputValue(),attempt);
   await check('python');
   assert.deepEqual(errors,[]);
-  console.log('Informatique A1 : les 24 dossiers et exemples sont lisibles sur mobile simulé, dans la copie et hors connexion.');
+  console.log('Informatique A1 : les 24 dossiers et programmes sont lisibles sur mobile simulé, dans la copie HTML et hors connexion.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,6 +1,6 @@
 # Excellence éditoriale · Reprise
 
-Branche `excellence-editoriale`. Version publiée **V0.91.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
+Branche `excellence-editoriale`. Version publiée **V0.92.0**. Base V0.64.11, commit `5f8a1b00475c1a3099780bbd1c97f528f7d31d50`.
 
 | Phase | État, preuves et résultat |
 |---|---|
@@ -73,8 +73,10 @@ Branche `excellence-editoriale`. Version publiée **V0.91.0**. Base V0.64.11, co
 
 | 12 · lot 28 | [Fin du chinois A1](12-lot28-chinois-fin-annee1.md). Douze leçons réécrites, 60 questions corrigées dans le lot et 85 sur le programme. 31 suites statiques, 74 suites Chromium et 69 scénarios de migration réussis. [Fusion n° 129](https://github.com/webfourmi/Academia-Universalis/pull/129), publication et journal vérifiés sur GitHub Pages. |
 
-| 12 · lot 29 | [Fin de la méthodologie A1](12-lot29-methodologie-fin-annee1.md). Neuf leçons réécrites, 45 questions corrigées dans le lot et 60 sur le programme. 31 suites statiques, navigation mobile simulée et migration depuis V0.91.0 vérifiées. Recette complète et publication en cours. |
+| 12 · lot 29 | [Fin de la méthodologie A1](12-lot29-methodologie-fin-annee1.md). Neuf leçons réécrites, 45 questions corrigées dans le lot et 60 sur le programme. 31 suites statiques, 74 suites Chromium et 70 scénarios de migration réussis. [Fusion n° 130](https://github.com/webfourmi/Academia-Universalis/pull/130), publication et journal vérifiés sur GitHub Pages. |
+
+| 12 · lot 30 | [Recette informatique A1](12-lot30-informatique-a1-recette.md). 24 programmes exécutés, trois exemples harmonisés et programmes disponibles dans la copie HTML hors connexion. 31 suites statiques et migration depuis V0.92.0 vérifiées. Recette complète et publication en cours. |
 
 ## Prochain point de reprise
 
-Confirmer les contrôles et la publication de la V0.92.0. Pour la passe suivante, ouvrir Informatique A1 à `informatique:graphes-bfs`. Les 24 leçons ont cinq questions. Rejouer les exemples exécutables des deux semestres, à partir de la distance d’un sommet inaccessible, puis des cas SQL zéro et valeur absente. [Bilan et point de reprise du lot 29](12-lot29-methodologie-fin-annee1.md).
+Confirmer les contrôles et la publication de la V0.93.0. Pour la passe suivante, ouvrir la réception du parcours ingénieur A1 à `electronique:composants-rc`. Vérifier le lien entre le calcul de la constante de temps, les unités de saisie et le résultat de l’atelier RC. [Bilan et point de reprise du lot 30](12-lot30-informatique-a1-recette.md).

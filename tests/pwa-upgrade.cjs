@@ -77,7 +77,8 @@ const releaseBaselines=[
   ['cec4c10cbcd7eaf2e958bc4977a13c48d2929510','V0.88.0','academia-v0.88.0'],
   ['6e71b5dc4dae3571814ab943546bb5137d299b0d','V0.89.0','academia-v0.89.0'],
   ['c8b9c50ff1ef4b388c3f645db35741a1906844d7','V0.90.0','academia-v0.90.0'],
-  ['22c4b822c4485a20819e3b340c246f42f1045bd9','V0.91.0','academia-v0.91.0']
+  ['22c4b822c4485a20819e3b340c246f42f1045bd9','V0.91.0','academia-v0.91.0'],
+  ['c68f1640c9ccc65e4201a175201dbc7f8fff2a4d','V0.92.0','academia-v0.92.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -135,7 +136,8 @@ async function verifyUpgrade(base,version,oldCache){
     'academia-v0.88.0':[['psychologie','perception'],['psychologie','distributions-psy'],['psychologie','detection-signal-psy']],
     'academia-v0.89.0':[['economie','concurrence-economie'],['economie','emploi-activite'],['economie','enquete-economique']],
     'academia-v0.90.0':[['chinois','caracteres'],['chinois','a1-ecoute-reparation'],['chinois','a1-civilisation-continuite']],
-    'academia-v0.91.0':[['methode','synthese-documentee'],['methode','validation-experimentale'],['methode','a1-relecture']]
+    'academia-v0.91.0':[['methode','synthese-documentee'],['methode','validation-experimentale'],['methode','a1-relecture']],
+    'academia-v0.92.0':[['informatique','graphes-bfs'],['informatique','sql-integrite'],['informatique','projet-reproductible']]
   }[oldCache]||[];
   if(editedChapters.length){
     for(const [course,id] of editedChapters){
@@ -408,7 +410,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -432,17 +434,18 @@ async function verifyUpgrade(base,version,oldCache){
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
-      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache)){
+      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache)){
         const previous=['V0.82.0','V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1'];
         if(oldCache!=='academia-v0.82.0')previous.unshift('V0.83.0');
-        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.84.0');
-        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.85.0');
-        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.86.0');
-        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.87.0');
-        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.88.0');
-        if(['academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.89.0');
-        if(['academia-v0.90.0','academia-v0.91.0'].includes(oldCache))previous.unshift('V0.90.0');
-        if(oldCache==='academia-v0.91.0')previous.unshift('V0.91.0');
+        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.84.0');
+        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.85.0');
+        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.86.0');
+        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.87.0');
+        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.88.0');
+        if(['academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.89.0');
+        if(['academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.90.0');
+        if(['academia-v0.91.0','academia-v0.92.0'].includes(oldCache))previous.unshift('V0.91.0');
+        if(oldCache==='academia-v0.92.0')previous.unshift('V0.92.0');
         const offset=headings.indexOf(previous[0]);
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+previous.length),previous);
@@ -459,7 +462,7 @@ async function verifyUpgrade(base,version,oldCache){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
-        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0'].includes(oldCache)){
+        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0'].includes(oldCache)){
           assert.equal(await page.evaluate(([course,id])=>S.history[lessonProgressKey(course,id)],[course,id]),true);
         }
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
