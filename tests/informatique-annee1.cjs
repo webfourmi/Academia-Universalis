@@ -30,7 +30,6 @@ for(const lesson of added){
   assert.ok(lesson.practice?.[0]?.[2].length>70,lesson.id);
   assert.ok(lesson.revisionQuestions.length>0,lesson.id);
   assert.ok(lesson.sources.every(r=>r[6]==='03/12/2026'),lesson.id);
-  execFileSync('python3',['-c',lesson.code],{stdio:'pipe'});
 }
 const definitions=ev('infoAnnualDefinitions');
 assert.equal(definitions.length,12);
@@ -49,19 +48,65 @@ assert.match(sql.correction,/B a zéro mesure non nulle, moyenne NULL/);
 assert.match(sql.code,/\("B", 0, None, 1\)/);
 assert.match(course.lessons.find(l=>l.id==='c-memoire').sections[3][1],/ne prouve ni la durée de vie ni la taille/);
 const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'academia-info-a1-'));
+const nativeLanguages={
+ 'c-types-echantillons':'c','c-memoire':'c','temps-sans-blocage':'c',
+ 'cpp-boucle-embarquee':'cpp',embarque:'cpp'
+};
+const expectedOutput={
+ 'graphes-bfs':['A → B → D (2 arcs)','E : Inaccessible','A (0 arc)'],
+ 'sql-integrite':['A : effectif 1, moyenne 0 mm','B : effectif 0, moyenne NULL'],
+ 'projet-reproductible':['[200, 300] cm : moyenne 2.5 m','[100, 100, 400] cm : moyenne 2 m','[0] cm : moyenne 0 m','[] cm : moyenne absente']
+};
+const serialDouble=String.raw`#include <cassert>
+#include <string>
+
+struct PortSerie {
+    int baud = 0;
+    int count = 0;
+    void begin(int rate) { baud = rate; }
+    void println(const char *text) { assert(std::string(text) == "ARRET"); ++count; }
+} Serial;
+int pauses = 0;
+void delay(int duration) { assert(duration == 200); ++pauses; }
+`;
+const serialCheck=String.raw`
+int main() {
+    setup();
+    loop();
+    loop();
+    assert(Serial.baud == 9600 && Serial.count == 2 && pauses == 2);
+}
+`;
 try{
- for(const def of definitions){
-   assert.ok(def.source.length&&def.td[1].length>70,def.id);
-   if(def.language==='c'){
-     const src=path.join(scratch,def.id+'.c'),bin=path.join(scratch,def.id);
-     fs.writeFileSync(src,def.code);
-     execFileSync('gcc',['-std=c11','-Wall','-Wextra','-Werror','-pedantic',src,'-o',bin]);
-     execFileSync(bin);
-   }else execFileSync('python3',['-c',def.code],{stdio:'pipe'});
+ for(const def of definitions)assert.ok(def.source.length&&def.td[1].length>70,def.id);
+ for(const lesson of course.lessons){
+  const {id,code}=lesson;
+  assert.ok(code,id);
+  assert.equal(Number(Boolean(lesson.quiz))+Number(Boolean(lesson.practiceQuiz))+lesson.quizComplement.length,5,id);
+  const language=nativeLanguages[id];
+  if(language){
+   const src=path.join(scratch,id+'.'+language),bin=path.join(scratch,id);
+   const compilation=language==='c'?['gcc','-std=c11']:['g++','-std=c++11'];
+   fs.writeFileSync(src,id==='embarque'?serialDouble+code+serialCheck:code);
+   execFileSync(compilation[0],[compilation[1],'-Wall','-Wextra','-Werror','-pedantic',src,'-o',bin]);
+   execFileSync(bin);
+  }else{
+   const output=execFileSync('python3',['-c',code],{encoding:'utf8',stdio:'pipe'});
+   if(expectedOutput[id])assert.deepEqual(output.trim().split('\n'),expectedOutput[id],id);
+   if(id==='graphes-bfs'){
+    execFileSync('python3',['-c',code+'\ng["A"].reverse()\nassert chemin(g, "A", "D") == ["A", "C", "D"]'],{stdio:'pipe'});
+   }
+  }
  }
 }finally{fs.rmSync(scratch,{recursive:true,force:true});}
 assert.equal(ev("engineeringLabs['info-binary'].calculate({cible:4}).metrics[0][1]"),1);
-assert.equal(ev("engineeringLabs['info-bfs'].calculate({objectif:3}).metrics[1][1]"),'Inaccessible');
+const bfs=ev("engineeringLabs['info-bfs']");
+assert.equal(bfs.parameters[0][2][3][1],'E');
+assert.equal(bfs.calculate({objectif:2}).metrics[1][1],'A → B → D');
+assert.equal(bfs.calculate({objectif:2}).metrics[2][1],2);
+assert.equal(bfs.calculate({objectif:3}).metrics[1][1],'Inaccessible');
+assert.equal(bfs.calculate({objectif:3}).metrics[2][1],'Non définie');
+assert.equal(bfs.calculate({objectif:0}).metrics[2][1],0);
 assert.equal(ev("engineeringLabs['info-boutisme'].calculate({a:1,b:2}).metrics[1][1]"),513);
 assert.equal(ev("engineeringLabs['info-automate'].calculate({scenario:2}).metrics[2][1]"),0);
 assert.equal(ev("engineeringLabs['info-trame'].calculate({cas:2}).metrics[0][1]"),'Rejet : plage');
@@ -88,7 +133,7 @@ assert.equal(ev("engineeringLabs['info-couverture'].calculate({defaut:1,jeu:2}).
 const exam=ev("writtenProjects.find(p=>p.id==='informatique-python-examen')");
 assert.equal(exam.rubric.reduce((sum,row)=>sum+Number(row.match(/(\d+) points$/)[1]),0),20);
 assert.match(fs.readFileSync('sw.js','utf8'),/informatique-annee1\.js/);
-console.log('Informatique A1 : catalogue, programmes Python, CSV, détection de régression, simulations et barème vérifiés.');
+console.log('Informatique A1 : 24 programmes affichés exécutés avec Python, SQLite, C et C++, dont la sortie série Arduino simulée. Catalogue, cinq questions par leçon, CSV et barèmes vérifiés.');
 const review=ev(`campusCatalog().find(c=>c.key==='informatique').lessons.map(l=>[l.id,a1InquiryFor('informatique',l.id)])`);
 assert.equal(Object.keys(ev('informatiqueA1WorkedCases')).length,24);
 assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(review.map(([,row])=>row.slice(0,8)))).digest('hex'),

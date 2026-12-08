@@ -145,10 +145,18 @@ def chemin(graphe, debut, fin):
                 file.append(voisin)
     return None
 
-g = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": ["A"]}
+g = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": ["A"], "E": []}
 assert chemin(g, "A", "D") == ["A", "B", "D"]
-assert chemin(g, "A", "X") is None
-assert chemin(g, "A", "A") == ["A"]`,
+assert chemin(g, "A", "E") is None
+assert chemin(g, "A", "A") == ["A"]
+for cible in ("D", "E", "A"):
+    trajet = chemin(g, "A", cible)
+    if trajet is None:
+        print(f"{cible} : Inaccessible")
+    else:
+        longueur = len(trajet) - 1
+        unite = "arc" if longueur <= 1 else "arcs"
+        print(f"{' → '.join(trajet)} ({longueur} {unite})")`,
  exercise:['Départ A dans ce graphe orienté : A→B puis A→C, B→D, C→D et D→A. En largeur, examine les voisins dans cet ordre et marque chaque sommet dès sa première mise en file. Donne l’ordre des mises en file et le nombre d’arêtes d’un plus court chemin de A à D.','A, puis B et C, puis D depuis B. D est déjà marqué quand C l’examine. D→A ramène à un sommet déjà découvert. Le chemin A,B,D a deux arêtes ; A,C,D est aussi minimal.'],
  quiz:['Dans quel cas faut-il changer de méthode pour chercher le moins de minutes ?',['Tous les arcs prennent 1 min','Les arcs prennent des durées différentes','Le graphe est orienté'],1,'L’orientation est déjà intégrée aux voisins. C’est la différence de poids qui rompt l’équivalence entre distance et nombre d’arêtes.'],
  td:['Dessine un contre-exemple à « BFS donne le chemin le plus rapide ».','A→C prend 10 min. A→B et B→C prennent chacune 1 min. BFS trouve A→C (une arête), alors que A→B→C coûte 2 min. Préciser le critère avant de chercher un optimum.'],
@@ -175,21 +183,30 @@ with sqlite3.connect(":memory:") as db:
         mm INTEGER NOT NULL CHECK(typeof(mm) = 'integer' AND mm BETWEEN 0 AND 4000)
     )""")
     db.executemany("INSERT INTO capteur VALUES (?)", [("A",), ("B",)])
-    db.executemany("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", [("A", 0), ("A", 400)])
-    assert db.execute("SELECT COUNT(*), AVG(mm) FROM mesure WHERE capteur_id = ?", ("A",)).fetchone() == (2, 200.0)
+    db.execute("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", ("A", 0))
+    assert db.execute("SELECT COUNT(*), AVG(mm) FROM mesure WHERE capteur_id = ?", ("A",)).fetchone() == (1, 0.0)
     assert db.execute("SELECT COUNT(*), AVG(mm) FROM mesure WHERE capteur_id = ?", ("B",)).fetchone() == (0, None)
     lignes = db.execute("""
         SELECT c.id, COUNT(m.mm), AVG(m.mm), COUNT(*)
         FROM capteur AS c LEFT JOIN mesure AS m ON c.id = m.capteur_id
         GROUP BY c.id ORDER BY c.id
     """).fetchall()
-    assert lignes == [("A", 2, 200.0, 2), ("B", 0, None, 1)]
-    try:
+    assert lignes == [("A", 1, 0.0, 1), ("B", 0, None, 1)]
+    for capteur, nombre, moyenne, _ in lignes:
+        resultat = "NULL" if moyenne is None else f"{moyenne:g} mm"
+        print(f"{capteur} : effectif {nombre}, moyenne {resultat}")
+
+# Le contexte précédent a validé le relevé initial.
+try:
+    with db:
+        db.execute("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", ("B", 100))
         db.execute("INSERT INTO mesure(capteur_id, mm) VALUES (?, ?)", ("X", 50))
-    except sqlite3.IntegrityError:
-        pass
-    else:
-        raise AssertionError("capteur absent accepté")`,
+except sqlite3.IntegrityError:
+    assert db.execute("SELECT COUNT(*) FROM mesure").fetchone() == (1,)
+else:
+    raise AssertionError("capteur absent accepté")
+finally:
+    db.close()`,
  exercise:['Les capteurs A et B doivent tous deux figurer dans le résultat. Les seules mesures sont 100 et 300 mm pour A. Donne pour chaque capteur le nombre de mesures non nulles (COUNT sur la colonne des mesures, pas COUNT(*)) et leur moyenne (AVG). Si aucune mesure n’existe, ne remplace pas l’absence par zéro.','Après la jointure, les lignes de mesure sont (A,100), (A,300) et (B,NULL). Puis le regroupement donne une ligne par capteur : A a deux mesures non nulles, moyenne (100+300)/2 = 200 mm ; B a zéro mesure non nulle, moyenne NULL. COUNT(*) aurait compté la ligne laissée à B par la jointure ; il n’aurait pas compté ses mesures.'],
  quiz:['Que vérifie surtout la clé étrangère ?',['Qu’une mesure n’est jamais répétée','Que le capteur référencé existe','Que toute mesure vaut au moins 1'],1,'La contrainte lie la mesure à un parent existant ; ce n’est ni une contrainte d’unicité ni une borne numérique.'],
  td:['Comment tester que la contrainte de référence est réellement active ?','Créer une base de test neuve, activer les clés sur cette connexion et tenter d’insérer une ligne pour un capteur absent. Attendre IntegrityError, puis vérifier un cas valide. Tester un schéma qui déclare une clé mais ne l’applique pas ne suffit pas.'],
@@ -216,7 +233,23 @@ def rapport(source, mesures_mm, rejets):
 
 attendu = {"source":"lot-A","contrat":"mm-v1","valides":2,"rejets":1,"somme_mm":500}
 assert json.loads(rapport("lot-A", [0, 500], [2])) == attendu
-assert rapport("lot-A", [0, 500], [2]) == rapport("lot-A", [500, 0], [2])`,
+assert rapport("lot-A", [0, 500], [2]) == rapport("lot-A", [500, 0], [2])
+
+def moyenne_m_depuis_cm(lectures_cm):
+    """Calcule sur une liste de lectures déjà validées."""
+    if not lectures_cm:
+        return None
+    lectures_m = [lecture / 100 for lecture in lectures_cm]
+    return sum(lectures_m) / len(lectures_m)
+
+assert moyenne_m_depuis_cm([200, 300]) == 2.5
+assert moyenne_m_depuis_cm([100, 100, 400]) == 2.0
+assert moyenne_m_depuis_cm([0]) == 0.0
+assert moyenne_m_depuis_cm([]) is None
+for lectures in ([200, 300], [100, 100, 400], [0], []):
+    moyenne = moyenne_m_depuis_cm(lectures)
+    resultat = "absente" if moyenne is None else f"{moyenne:g} m"
+    print(f"{lectures} cm : moyenne {resultat}")`,
  exercise:['Le fichier lot-B contient quatre enregistrements sous le contrat mm-v1 : deux mesures valides (0 et 320 mm) et deux rejets. Donne la source, le contrat, le nombre de mesures valides, le nombre de rejets et la somme en mm. Écris un invariant de comptage.','source lot-B, contrat mm-v1, deux valides, deux rejets, somme 320 mm. Comptage : 2+2=4 si le rapport couvre bien les quatre enregistrements. La somme zéro ne distinguerait pas une liste vide d’un ensemble de zéros.'],
  quiz:['Que ne démontre pas à elle seule une sortie reproductible ?',['Que le programme peut donner le même texte','Que le programme applique un contrat scientifiquement juste','Que les deux exécutions ont produit la même chaîne comparée'],1,'Un programme peut reproduire la même erreur. Les oracles et la revue du contrat restent nécessaires.'],
  td:['Écris l’acceptation d’une commande de rapport sur un environnement neuf.','Avec Python 3 documenté et un lot synthétique livré, lancer la commande décrite. Comparer champs et effectifs au rapport attendu, vérifier que les sources n’ont pas été modifiées et tester aussi un échec au schéma. Tracer version et commande utilisées.'],
@@ -471,10 +504,10 @@ function installInfoAnnualLabs(){
   },
   'info-bfs':{
    title:'Explorer un graphe par couches',
-   model:'Les arcs A→B, A→C, B→D, C→D et D→A ont tous un coût unitaire. X est isolé.',
-   parameters:[['objectif','Sommet cible',[['0','A'],['1','B'],['2','D'],['3','X']],'2']],
+   model:'Les arcs A→B, A→C, B→D, C→D et D→A ont tous un coût unitaire. E est isolé.',
+   parameters:[['objectif','Sommet cible',[['0','A'],['1','B'],['2','D'],['3','E']],'2']],
    calculate({objectif}){
-    const cible=['A','B','D','X'][objectif], g={A:['B','C'],B:['D'],C:['D'],D:['A']};
+    const cible=['A','B','D','E'][objectif], g={A:['B','C'],B:['D'],C:['D'],D:['A'],E:[]};
     const parents={A:null},file=['A'],visites=[];
     for(let i=0;i<file.length;i++){
      const x=file[i];visites.push(x);
@@ -485,8 +518,8 @@ function installInfoAnnualLabs(){
     if(Object.hasOwn(parents,cible)){for(let x=cible;x!==null;x=parents[x])chemin.unshift(x);}
     return {metrics:[['Ordre des retraits',visites.join(' → ')],['Chemin',chemin.join(' → ')||'Inaccessible'],['Longueur',chemin.length?chemin.length-1:'Non définie']]};
    },
-   task:'Compare A→A et A→X. Pourquoi les résultats diffèrent-ils ?',
-   answer:'A→A existe et utilise zéro arête. X n’est jamais découvert ; sa distance n’est pas nulle. Le cycle D→A ne réenfile pas A.',
+   task:'Compare A→A et A→E. Pourquoi les résultats diffèrent-ils ?',
+   answer:'A→A existe et utilise zéro arête. E n’est jamais découvert ; sa distance n’est pas nulle. Le cycle D→A ne réenfile pas A.',
    references:['infoAlgo']
   },
   'info-boutisme':{

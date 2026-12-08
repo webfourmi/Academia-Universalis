@@ -805,6 +805,10 @@ function exerciseHeading(number,title,difficulty='',status='À faire') {
   return `${number}. ${e(title)}${difficulty?' · '+e(difficulty):''} <small data-exercise-state>${e(status)}</small>`;
 }
 
+function lessonProgramMarkup(lesson) {
+  return lesson.code ? `<details class="card"><summary>Programme commenté</summary><pre><code>${e(lesson.code)}</code></pre></details>` : '';
+}
+
 function showLesson(course, index, {offset,fromNote} = {}) {
   saveReading();
   const {key, lessons} = course;
@@ -848,7 +852,6 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const overview = lesson.overview ? cite(lesson.overview) : '';
   const pilotIntro=key==='logique'&&lesson.id==='premisses'?'<h3>Introduction et problématique</h3><p>'+
     'À partir de la question sur la bibliothèque, cherche ce qui fait tenir une proposition. Le chapitre suit trois gestes : repérer la raison, formuler ce que le texte laisse implicite, puis examiner ce que cette raison permet vraiment de conclure.</p>':'';
-  const engineeringCode = lesson.code ? `<details class="card"><summary>Programme commenté</summary><pre><code>${e(lesson.code)}</code></pre></details>` : '';
   const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
   const glossary = lessonGlossaryEntries(course,lesson);
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
@@ -867,7 +870,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
       ${a1WorkedExample(key,lesson.id)}
       ${lesson.learningSummary?`<section class="lesson-summary"><h3>Synthèse des acquis</h3><p>${e(lesson.learningSummary)}</p></section>`:''}
-      ${engineeringCode}
+      ${lessonProgramMarkup(lesson)}
       ${glossaryMarkup}
       ${evolutionExtras(lesson)}
       ${migrationMap(lesson)}
