@@ -191,7 +191,7 @@ const engineeringLabs = {
   }
 };
 
-function labPlot(points,[xmin,ymin,xmax,ymax],label,xLabel,yLabel,comparison=[]) {
+function labPlot(points,[xmin,ymin,xmax,ymax],label,xLabel,yLabel,comparison=[],{marker=points.at(-1),xDigits=2}={}) {
   const x = value=>62+176*(value-xmin)/(xmax-xmin);
   const y = value=>208-176*(value-ymin)/(ymax-ymin);
   const path = series=>series.map(([a,b])=>x(a).toFixed(2)+','+y(b).toFixed(2)).join(' ');
@@ -200,8 +200,8 @@ function labPlot(points,[xmin,ymin,xmax,ymax],label,xLabel,yLabel,comparison=[])
     <g fill="none" stroke="currentColor" opacity=".45"><path d="M62 ${xAxis}H238 M${yAxis} 32V208"/></g>
     <polyline points="${path(points)}" fill="none" stroke="#237666" stroke-width="3"/>
     ${comparison.length?`<polyline points="${path(comparison)}" fill="none" stroke="#ac6b25" stroke-width="2" stroke-dasharray="6 4"/>`:''}
-    <circle cx="${x(points.at(-1)[0])}" cy="${y(points.at(-1)[1])}" r="4" fill="#237666"/>
-    <g fill="currentColor" font-size="12"><text x="62" y="228">${labNumber(xmin,2)}</text><text x="238" y="228" text-anchor="end">${labNumber(xmax,2)}</text>
+    <circle cx="${x(marker[0])}" cy="${y(marker[1])}" r="4" fill="#237666"/>
+    <g fill="currentColor" font-size="12"><text x="62" y="228">${labNumber(xmin,xDigits)}</text><text x="238" y="228" text-anchor="end">${labNumber(xmax,xDigits)}</text>
     <text x="155" y="247" text-anchor="middle">${e(xLabel)}</text><text x="42" y="19">${e(yLabel)} · ${labNumber(ymin,2)} à ${labNumber(ymax,2)}</text></g></svg>`;
 }
 
@@ -256,8 +256,8 @@ function engineeringLabPanel(id) {
       return;
     }
     const result=lab.calculate(Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,Number(value)])));
-    panel.querySelector('[data-engineering-results]').innerHTML=`<dl>${result.metrics.map(([label,value,unit])=>
-      `<div><dt>${e(label)}</dt><dd>${typeof value==='number'?labNumber(value):e(value)}${unit?' '+e(unit):''}</dd></div>`).join('')}</dl>${result.series?`<p>Mesures : ${e(result.series)}</p>`:''}`;
+    panel.querySelector('[data-engineering-results]').innerHTML=`<dl>${result.metrics.map(([label,value,unit,digits])=>
+      `<div><dt>${e(label)}</dt><dd>${typeof value==='number'?labNumber(value,digits):e(value)}${unit?' '+e(unit):''}</dd></div>`).join('')}</dl>${result.series?`<p>Mesures : ${e(result.series)}</p>`:''}`;
     panel.querySelector('[data-engineering-plot]').innerHTML=result.plot||'';
     status.textContent='Résultats calculés.';
   };
@@ -440,11 +440,27 @@ Object.assign(engineeringLabs,{
 Object.assign(engineeringLabs,{
  'rc-charge':{
  title:'Charge et décharge RC',references:['rc','ohm'],
- parameters:[['R','Résistance (kΩ)',1,100,1,10],['C','Capacité (µF)',1,100,1,10],['U','Tension finale (V)',0,12,.1,5],['initial','Tension initiale (V)',0,12,.1,0],['t','Temps observé (s)',0,5,.01,.1]],
- model:'Circuit RC idéal : τ=RC, u(t)=U+(u0−U)exp(−t/τ). Pas de fuite ni résistance interne du condensateur.',
- task:'Prédire la tension à une constante de temps pour une charge de 0 à 5 V, puis une décharge de 5 à 0 V.',
- answer:'3,161 V puis 1,839 V. À 5τ, il reste environ 0,674 % de l’écart initial.',
- calculate({R,C,U,initial,t}){const tau=R*C/1000,f=x=>U+(initial-U)*Math.exp(-x/tau),end=Math.max(t,5*tau);return {metrics:[['Constante de temps',tau,'s'],['Tension observée',f(t),'V'],['Courant signé',(U-f(t))/R,'mA'],['Énergie stockée',.5*C*1e-6*f(t)**2,'J']],plot:labPlot(Array.from({length:121},(_,i)=>[end*i/120,f(end*i/120)]),[0,0,end,Math.max(1,U,initial)],'Tension du condensateur','Temps (s)','Tension (V)')};}
+ parameters:[['R','Résistance (kΩ)',1,100,.1,10],['C','Capacité (µF)',1,100,1,10],['U','Tension finale (V)',0,12,.1,5],['initial','Tension initiale (V)',0,12,.1,0],['t','Temps observé (s)',0,50,.0001,.1]],
+ model:'Circuit RC idéal. Avec R en kΩ et C en µF, divise leur produit par 1 000 pour obtenir τ en secondes. Le point sur la courbe indique la tension à l’instant saisi.',
+ task:'Rejoue l’exercice du cours : saisis 4,7 kΩ et 47 µF, puis observe la charge de 0 à 5 V à une constante de temps. Inverse les tensions pour comparer avec la décharge au même instant.',
+ answer:'τ = 4,7 × 47 / 1 000 = 0,2209 s. À cet instant, la charge atteint 3,161 V et la décharge 1,839 V. Le courant est positif pendant la charge et négatif pendant la décharge. À 5τ, il reste environ 0,674 % de l’écart initial.',
+ calculate({R,C,U,initial,t}){
+  const tau=R*C/1000;
+  const delta=U-initial;
+  const tension=time=>initial-delta*Math.expm1(-time/tau);
+  const observed=tension(t);
+  const fiveTau=5*tau;
+  const end=Math.max(t,fiveTau);
+  const times=[...new Set([...Array.from({length:121},(_,i)=>fiveTau*(i/120)),tau,t])].sort((a,b)=>a-b);
+  const marker=[t,observed];
+  const label=`Tension du condensateur à ${labNumber(t,4)} s : ${labNumber(observed)} V`;
+  return {
+   metrics:[['Constante de temps',tau,'s',4],['Tension observée',observed,'V'],
+    ['Courant signé',delta*Math.exp(-t/tau)/R,'mA',4],['Énergie stockée',.5*C*observed**2,'µJ']],
+   plot:labPlot(times.map(time=>[time,tension(time)]),[0,0,end,Math.max(1,U,initial)],
+    label,'Temps (s)','Tension (V)',[],{marker,xDigits:4})
+  };
+ }
  },
  'pont-charge':{
  title:'Pont diviseur et charge du voltmètre',references:['meter','ohm'],
