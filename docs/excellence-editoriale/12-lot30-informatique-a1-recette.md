@@ -21,8 +21,12 @@ La copie HTML créée depuis la fiche de la matière reprend les 24 programmes a
 - Les 31 suites statiques, l’exécution des 24 programmes et la compilation stricte du contrôleur AU-01 ont réussi. L’inventaire compare les 24 identités, les 120 questions, les sources, les corrections et les deux examens.
 - Le test de lecture sur Pixel 7 simulé compare chaque programme du campus à la copie HTML chargée hors connexion. Il contrôle aussi les cinq questions corrigées de chaque cours, la reprise d’une tentative et l’affichage du code sans débordement horizontal du document.
 - La migration ciblée depuis la V0.92.0 retrouve les notes, validations et réponses des trois chapitres mis à jour. Elle contrôle le journal, le manifeste et la reprise hors connexion.
-- La recette de l’ensemble du navigateur et la publication de la V0.93.0 sont en cours.
+- Les 74 suites Chromium et les 71 scénarios de migration ont réussi.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48062753597) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48062753550) ont réussi. La [demande n° 131](https://github.com/webfourmi/Academia-Universalis/pull/131) a été fusionnée le 8 décembre 2026 dans `62f7ee82442d4bd86f639b972f82b78971f4a2a8`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48064926332) a réussi. Huit fichiers publics ont été comparés octet par octet à la version testée. Le journal public conserve toutes ses entrées de la V0.71.0 à la V0.93.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.93.0. Pour la passe suivante, ouvrir la réception du parcours ingénieur A1 à `electronique:composants-rc`. Vérifier le lien entre le calcul de la constante de temps, les unités de saisie et le résultat de l’atelier RC, puis comparer les exercices et simulations des sept matières. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).
+Ouvrir la réception du parcours ingénieur A1 à `electronique:composants-rc`. Vérifier le lien entre le calcul de la constante de temps, les unités de saisie et le résultat de l’atelier RC, puis comparer les exercices et simulations des sept matières. [Dossier ingénieur A1](../excellence-a1/56-ingenieur-a1-sept-matieres.md).

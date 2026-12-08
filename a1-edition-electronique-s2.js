@@ -1,6 +1,7 @@
 registerA1CharterInstaller(()=>{
  const worked=id=>electroniqueA1WorkedCases[id][1];
- installEditorialChapters(allStudyCourses().find(course=>course.key==='electronique').lessons,{
+ const lessons=allStudyCourses().find(course=>course.key==='electronique').lessons;
+ installEditorialChapters(lessons,{
   circuits:{
    diagram:['Source idéale de 6 V · Résistances de 1 kΩ et 2 kΩ',
     ['Montage','Courant fourni','Tensions aux bornes des résistances'],[
@@ -61,7 +62,9 @@ ${worked('composants-rc')}`,
     'Choisir le modèle de chaque composant':`La résistance idéale suit U=RI. Un condensateur idéal stocke une charge q proportionnelle à la tension, q=CuC. À courant fini, la charge ne peut pas sauter instantanément et sa tension reste continue. Pour une diode, le sens de polarisation change la relation entre la tension et le courant. Un modèle simple peut négliger le courant inverse dans sa plage d’emploi et approximer la chute en conduction. La valeur de cette chute dépend du composant, du courant et de la température. Dans la démonstration du RC, la source, la résistance et le condensateur suffisent. Ajouter une diode oblige à revoir l’équation pour les phases où elle conduit.`,
     'Charge à tension constante':`Avec une tension initiale nulle, la solution devient uC(t)=U(1−e^(−t/τ)), où τ=RC. L’ohm vaut V/A et le farad vaut C/V, de sorte que leur produit vaut C/A, c’est-à-dire la seconde. Juste après l’échelon, uC=0 et la résistance porte toute la tension U. Le courant de charge commence à U/R. Quand uC grandit, la chute dans la résistance diminue, et le courant aussi. À long terme, uC tend vers U et i vers zéro. [1]`,
     'Interprétation et ordres de grandeur':`Pour R=10 kΩ et C=10 µF, la conversion donne τ=10 000 × 10⁻⁵=0,10 s. Avec U=5 V, à t=τ la tension vaut 5(1−e⁻¹)≈3,16 V. À 3τ elle atteint environ 95 % de 5 V, soit 4,75 V. Un circuit RC utilisé pour lisser un signal peut aussi retarder le franchissement d’un seuil. Les délais calculés sont à examiner quand la détection doit se produire dans un temps donné. La validité d’une donnée dépend en outre de sa fraîcheur et de la façon dont le logiciel la traite.`,
-    'Éprouver le montage ou le modèle':`Dans le laboratoire virtuel, garde U et R fixes et compare les courbes obtenues pour deux valeurs de C. Repère uC à t=0, à τ puis à 3τ. Si on double C, les deux derniers événements se produisent à des instants deux fois plus grands. Si une mesure réelle ne suit pas le modèle, une résistance de source non négligeable change la constante effective. La fuite du condensateur ou la charge apportée par l’appareil de mesure peut aussi changer la tension finale. Un voltmètre est donc un composant du montage dès que sa résistance d’entrée a un effet mesurable. [1] [2]`
+    'Éprouver le montage ou le modèle':`Pour rejouer l’exercice de 4,7 kΩ et 47 µF dans le laboratoire virtuel, saisis ces deux valeurs, 5 V en tension finale, 0 V en tension initiale et 0,2209 s en temps observé. Le point de la courbe indique environ 3,16 V. Inverse les tensions et conserve le même temps : le point indique environ 1,84 V.
+
+Garde ensuite U et R fixes et compare les courbes obtenues pour deux valeurs de C. Repère uC à t=0, à τ puis à 3τ. Si on double C, les deux derniers événements se produisent à des instants deux fois plus grands. Si une mesure réelle ne suit pas le modèle, une résistance de source non négligeable change la constante effective. La fuite du condensateur ou la charge apportée par l’appareil de mesure peut aussi changer la tension finale. Un voltmètre est donc un composant du montage dès que sa résistance d’entrée a un effet mesurable. [1] [2]`
    },
    questions:[
     ['Une charge RC idéale a τ=0,10 s et part de 0 V vers 5 V. Quelle tension atteint-elle à t=τ ?', ['Environ 3,16 V','Environ 1,84 V','5,00 V'],0,'uC(τ)=5(1−e⁻¹), soit environ 63,2 % de 5 V.','Interprétation et ordres de grandeur'],
@@ -108,4 +111,5 @@ ${worked('source-charge-reseau')}`,
    ]
   }
  });
+ lessons.find(lesson=>lesson.id==='composants-rc').revision++;
 });
