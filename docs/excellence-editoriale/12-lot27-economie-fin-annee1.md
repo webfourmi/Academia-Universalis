@@ -19,8 +19,12 @@ La V0.90.0 reprend les 15 leçons des cycles II à IV. Chacune garde son quiz pr
 
 - Les 31 suites statiques et les deux suites Chromium ciblées sur l’économie ont réussi. L’essai des quatre cycles, sur Pixel 7 simulé, répond aux 75 questions du lot et retrouve les réponses après rechargement hors réseau. La copie de la matière comprend 20 articles et 100 corrections. La régression documentaire a vérifié la définition de la déflation et l’exemple de sortie de la population active déjà utilisé dans les contrôles.
 - La migration ciblée depuis la V0.89.0 retrouve les annotations, validations et réponses aux quiz principaux de concurrence, d’emploi et d’enquête économique. Elle vérifie aussi le fichier de version, le manifeste et l’ordre du journal.
-- La recette de l’ensemble du navigateur et la publication de la V0.90.0 sont en cours.
+- Les 73 suites Chromium et les 68 scénarios de migration ont réussi. La comparaison avec la V0.89.0 a confirmé les identifiants du programme, les quiz principaux, les cinq évaluations et les clés de révision. Elle a contrôlé la réécriture de 46 sections, la conservation de leurs titres et l’ajout de la section sur la concentration.
+
+## Publication
+
+Les contrôles [Academia checks](https://github.com/webfourmi/Academia-Universalis/actions/runs/48019067812) et [Contrôles refonte](https://github.com/webfourmi/Academia-Universalis/actions/runs/48019067818) ont réussi. La [demande n° 128](https://github.com/webfourmi/Academia-Universalis/pull/128) a été fusionnée le 8 décembre 2026 dans `c8b9c50ff1ef4b388c3f645db35741a1906844d7`. Le [déploiement GitHub Pages](https://github.com/webfourmi/Academia-Universalis/actions/runs/48020964753) a réussi. Sept fichiers publics ont été comparés octet par octet à la version testée. Le journal public conserve toutes les entrées de la V0.71.0 à la V0.90.0, dans l’ordre et sans doublon.
 
 ## Point de reprise
 
-Confirmer les contrôles du lot et la mise en ligne de la V0.90.0. Pour la prochaine réécriture, ouvrir le cycle II de mandarin à `chinois:caracteres`. Reprendre le lien entre composants, ordre des traits et lecture, puis compléter les cinq questions corrigées en conservant la séparation entre texte écrit et compréhension orale. [Dossier de chinois](../excellence-a1/53-chinois-a1-dialogues-ecoute-et-civilisation.md).
+Ouvrir le cycle II de mandarin à `chinois:caracteres`. Reprendre le lien entre composants, ordre des traits et lecture, puis compléter les cinq questions corrigées en conservant la séparation entre texte écrit et compréhension orale. [Dossier de chinois](../excellence-a1/53-chinois-a1-dialogues-ecoute-et-civilisation.md).

@@ -1,7 +1,11 @@
 {
-  "version": "0.90.0",
-  "note": "La refonte d’économie de première année est achevée. Les 15 leçons des cycles II à IV proposent de nouvelles explications et des exemples calculés. Les 20 leçons du programme disposent de cinq questions corrigées et restent consultables hors connexion.",
+  "version": "0.91.0",
+  "note": "La refonte du chinois de première année est achevée. Douze leçons retravaillées couvrent les caractères, les échanges quotidiens, la compréhension et la civilisation. Les 17 leçons du programme proposent cinq questions corrigées et restent consultables hors connexion.",
   "history": [
+    {
+      "version": "0.90.0",
+      "note": "La refonte d’économie de première année est achevée. Les 15 leçons des cycles II à IV proposent de nouvelles explications et des exemples calculés. Les 20 leçons du programme disposent de cinq questions corrigées et restent consultables hors connexion."
+    },
     {
       "version": "0.89.0",
       "note": "La refonte de psychologie de première année est achevée. Les 15 leçons des cycles II à IV proposent de nouvelles explications et des exemples calculés. Les 20 leçons du programme disposent de cinq questions corrigées et restent consultables hors connexion."
