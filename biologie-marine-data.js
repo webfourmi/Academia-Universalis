@@ -797,7 +797,7 @@ const marineBiologyCourse = {
         ],
         [
           "Photosynthèse et Grande Oxydation",
-          "Des microorganismes capables de photosynthèse oxygénique ont libéré du dioxygène. Au début, une partie de cet oxygène a réagi avec des substances réduites, notamment dans les océans et les roches. Son accumulation atmosphérique résulte d’un bilan complexe entre sources et puits. Le début de la Grande Oxydation se situe vers 2,4 Ga ; l’évolution ultérieure des concentrations reste débattue.\n\nL’oxygène peut être toxique pour des organismes non adaptés, mais il ouvre aussi des possibilités métaboliques. La respiration aérobie exploite des réactions énergétiquement favorables. L’évolution des animaux complexes ne se réduit pas à une cause unique : oxygénation, innovations biologiques, interactions écologiques et environnement ont probablement joué des rôles combinés. [3]"
+          "Des microorganismes capables de photosynthèse oxygénique ont libéré du dioxygène. Au début, une partie de cet oxygène a réagi avec des substances réduites, notamment dans les océans et les roches. Son accumulation atmosphérique résulte d’un bilan complexe entre sources et puits. Le début de la Grande Oxydation se situe vers 2,4 Ga ; l’évolution ultérieure des concentrations reste débattue. Une synthèse de 2026 rappelle que les frontières chronologiques de cette transition sont conventionnelles et que son amplitude reste difficile à reconstruire. [6]\n\nL’oxygène peut être toxique pour des organismes non adaptés, mais il ouvre aussi des possibilités métaboliques. La respiration aérobie exploite des réactions énergétiquement favorables. L’évolution des animaux complexes ne se réduit pas à une cause unique : oxygénation, innovations biologiques, interactions écologiques et environnement ont probablement joué des rôles combinés. [3]"
         ],
         [
           "Endosymbiose et multicellularité",
@@ -1115,6 +1115,15 @@ const marineBiologyCourse = {
           "2018",
           "https://pubmed.ncbi.nlm.nih.gov/30237355/",
           "Résumé public ; biomarqueurs et interprétation.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "Crockford et al.",
+          "Revisiting the greatness of Earth’s great oxidation · DOI 10.1038/s43247-026-03518-8",
+          "2026",
+          "https://www.nature.com/articles/s43247-026-03518-8",
+          "Revue scientifique ouverte ; chronologie et ampleur incertaines de la Grande Oxydation.",
           "anglais",
           "17/12/2026"
         ]
