@@ -102,3 +102,31 @@ Statut : intégré sur la branche de travail, non fusionné, réception navigate
 2. Confirmer le pilote sur navigateur : double accès, navigation arrière, score et historique du quiz, séminaire, notes, planning, campus, recherche, bibliothèque, mode ingénieur, hors ligne et restauration des données antérieures. Vérifier visuellement les écrans à 320 et 390 px.
 3. Récupérer et transférer les sept autres cours et leur examen avec leurs IDs réservés. Pour les textes non récupérables mot à mot, le signaler ; conserver les contenus complets et activités, ne pas les réduire à un sommaire. Appliquer le tableau de corrections de phase 2. Ajouter simulateurs et tests par lot.
 4. Mettre à jour le programme et la version (numéro déterminé après vérification de main) par le générateur officiel, préserver l’historique et exécuter les suites complètes avant fusion. Pas de publication du pilote seul.
+
+## Phase 4 — réception du pilote et intégration des cours 2 à 4
+Statut : quatre leçons présentes sur la branche, réception complète du lot 2–4 non encore acquise. Aucun changement de main.
+
+### Réception de la phase 3
+- Commit 1ac2924 : workflow 50168581081, https://github.com/webfourmi/Academia-Universalis/actions/runs/50168581081 ; terminé avec succès.
+- Jobs static-checks et browser-checks réussis, y compris npm run test:static, test C++ historique et npm run test:browser. Le lanceur tests/run-all.cjs exécute les contrôles de génération/version/CSP et découvre les fichiers de test statiques et navigateur. Le pilote (double accès, notes, quiz, modèles, changement vers mécatronique et hors connexion sur 390 px) passe sa suite dédiée. Pas de réception visuelle manuelle ni de validation scientifique indépendante.
+
+### Livrables de la phase 4
+- 77612d8 : trois leçons développées ajoutées à biologie-marine-data.js, sans changer l'identifiant ni l'ordre du pilote. Le texte intégral des versions conversationnelles n'a pas été retrouvé : éditions de reprise à partir des plans détaillés et des études identifiées. Ce ne sont pas des transcriptions. Toutes comportent objectifs O1–O6, plan, cours, document, exercice, corrigé, cinq questions et leurs renvois, séminaire sur 20, glossaire, dix flashcards, rappel et travail de recherche.
+- Cellule marine : 12 sections, étude Smyth et al. 2019 avec incertitudes publiées ; atelier d'osmose sur pomme de terre ; modèles géométrique (S/V = 6/a) et osmotique qualitatif.
+- Origine et évolution : 12 sections, modèle de sélection, calendrier géologique, documents ROM et ICS, étude de Bobrovskiy et al. 2018 sur Dickinsonia, atelier d'empreintes. 538,8 ±0,6 Ma selon la charte ICS actuelle. cdb8246 : ajout de la synthèse Crockford et al. 2026 sur la Grande Oxydation (DOI 10.1038/s43247-026-03518-8).
+- Plancton : 13 sections, documents NASA (Dueling Blooms, 2014), revue Clements et al. 2026 (type de publication explicitement distingué d'une étude originale), étude Tara Oceans, modèle de migration et de transfert du carbone. Les données numériques de simulation ne sont pas des observations.
+- Bibliographie recontrôlée : PMID 31873658, 30237355, 40721213 ; OpenStax ; NOAA ; NASA ; WHOI ; ROM (galerie Burgess Shale) ; ICS ; revue Crockford 2026. Images conservées sous forme de liens ; droits de reproduction et revue indépendante restent à traiter. Les sources publiques non reproduites peuvent exiger une connexion. Le cours 4 conserve un atlas documentaire lié plutôt que les images initiales de la conversation.
+- Les laboratoires des trois leçons ont été ajoutés dans le fichier de données déjà précaché. Aucun nouvel actif ni changement de format de stockage ; le catalogue et les deux parcours partagent les mêmes objets.
+
+### Tests et résultats
+- 18 assertions directes V8 réussies sur les données du lot (ordre des IDs, 4× quiz/barèmes/citations, cinq modèles numériques).
+- 2d75c49 : suite tests/biologie-marine.cjs mise à jour. Exécutée avec adaptateur mémoire sur les fichiers réellement relus de la branche : 16 contrôles antérieurs et assertions du lot réussis. Vérification du cube 4 µm (S/V 1,5), flux osmotique dans les trois situations, sélection à 5 générations ~96,97 %, migration 800 m, export 12,8 unités.
+- fe0f4e0 : suite navigateur étendue aux leçons 2–4 (curseurs, quiz /20, persistance après rechargement hors ligne).
+- Workflow 50174618743 (fe0f4e0) : static-checks réussi, browser-checks en cours à la dernière consultation. Workflow 50174681753 (cdb8246) : en cours, réception non affirmée. Aucun test visuel manuel.
+- Version du dépôt non incrémentée. Aucune fusion, aucun achat.
+
+### Point de reprise
+1. Consulter les workflows du dernier commit de la branche et contrôler les suites navigateur/statiques du lot 2–4. Corriger les échecs réels et enregistrer les résultats.
+2. Intégrer le lot 5–8 en respectant les IDs réservés : algues-plantes, invertebres, poissons-vertebres, reseaux-trophiques. Reprendre les textes conversationnels complets si accessibles ; sinon documenter une édition développée de reprise. Appliquer le tableau de correction des effectifs du cours 8. Chaque cours : cinq questions /20, séminaire, sources, laboratoire et tests.
+3. Intégrer l'examen final transversal (8 QCM + analyse 6 points + synthèse 6 points) dans les deux parcours, avec conservation des résultats, notes initiales/révisées et corrections ; contrôler campus, glossaire, planning, annotations, bibliothèque, accès hors ligne, historiques et compatibilité avec la mécatronique.
+4. Réception complète du cycle, contrôle de main, génération officielle de la nouvelle version préservant le journal, tests complets et fusion seulement si validée.
