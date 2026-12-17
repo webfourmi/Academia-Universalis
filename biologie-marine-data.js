@@ -5,7 +5,7 @@ const marineBiologyCourse = {
   "subject": "Biologie marine",
   "title": "Biologie marine · Les fondements",
   "year": 1,
-  "introduction": "Comprendre la vie dans les océans, du milieu physique aux réseaux trophiques. Cycle I : huit leçons prévues ; première leçon pilote en cours de réception.",
+  "introduction": "Comprendre la vie dans les océans, du milieu physique aux réseaux trophiques. Cycle I : quatre leçons disponibles sur huit prévues sur cette branche de développement.",
   "lessons": [
     {
       "id": "ocean-monde-vivant",
@@ -395,6 +395,1125 @@ const marineBiologyCourse = {
       },
       "correctionAfterAttempt": true,
       "research": "À partir des références [8] et [9], compare une étude génétique et une observation satellitaire. Pour chacune, indique ce qui est mesuré, l’échelle de l’observation, une limite et une méthode complémentaire. Écris une hypothèse testable et un protocole permettant de la confronter à des données. Distingue clairement la production de nouvelles données et la lecture d’une publication. Ne prétends pas avoir effectué les prélèvements."
+    },
+    {
+      "id": "cellule-marine",
+      "title": "La cellule marine : de la bactérie à la baleine",
+      "goal": "Distinguer procaryotes et eucaryotes, expliquer les organites et les échanges membranaires, calculer un rapport surface/volume et interpréter des mesures de picoplancton.",
+      "prerequisite": "Cours 1 : salinité, production primaire et contraintes du milieu. Calculer le volume d’un cube.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Une baleine et une cyanobactérie semblent n’avoir presque rien en commun. Pourtant, toutes deux dépendent d’unités vivantes délimitées par une membrane. La cellule transforme des ressources, utilise de l’énergie et transmet des informations. Comment cette organisation commune rend-elle possibles des modes de vie aussi différents ?\n\nO1 identifier les constituants communs ; O2 distinguer procaryotes et eucaryotes ; O3 relier organites et fonctions ; O4 expliquer diffusion, osmose et régulation ; O5 calculer le rapport surface/volume ; O6 interpréter des données de microorganismes marins. Essentiel : sections 2–7 et synthèse ; universitaire : documents, laboratoire et séminaire ; recherche : analyser les méthodes de cytométrie et les limites des modèles."
+        ],
+        [
+          "Une unité fondamentale du vivant",
+          "La théorie cellulaire établit que les organismes sont formés d’une ou plusieurs cellules et que les cellules proviennent de cellules préexistantes. Une cellule typique possède une membrane, un cytoplasme, de l’ADN et des ribosomes. L’ADN porte une information héréditaire ; les ribosomes fabriquent les protéines à partir d’informations transcrites. Certaines cellules spécialisées perdent des constituants au cours de leur maturation, comme les globules rouges matures des mammifères. [1,2]\n\nLes virus ne sont pas des cellules : ils utilisent les mécanismes de leurs hôtes pour se multiplier. Ils sont néanmoins des acteurs importants des réseaux microbiens. La question de leur statut de vivant dépend des critères employés ; la distinction entre virus et cellule est, elle, structurale."
+        ],
+        [
+          "Procaryotes : bactéries et archées",
+          "Une bactérie ne possède pas de noyau entouré d’une membrane. Son ADN est principalement organisé dans une région appelée nucléoïde. Une membrane plasmique, des ribosomes et souvent une paroi assurent différentes fonctions. Les archées sont une autre grande lignée procaryote, avec des particularités moléculaires distinctes des bactéries. Toutes ne vivent pas dans des milieux extrêmes. [1]\n\nProchlorococcus est une cyanobactérie photosynthétique très petite, abondante dans certaines eaux éclairées oligotrophes. Sa taille et ses pigments permettent d’exploiter des conditions particulières. Elle n’a pas de chloroplaste : la photosynthèse se déroule dans ses propres systèmes membranaires. Synechococcus est un autre genre de cyanobactéries marines ; les tailles et niches varient selon les populations."
+        ],
+        [
+          "Eucaryotes : compartimenter les fonctions",
+          "Chez une cellule eucaryote typique, le noyau entoure l’essentiel du génome. Les mitochondries participent notamment à la respiration et à la synthèse d’ATP ; le réticulum endoplasmique et l’appareil de Golgi contribuent à fabriquer, modifier et acheminer des molécules. Les chloroplastes des organismes photosynthétiques eucaryotes convertissent l’énergie lumineuse en énergie chimique. Les vacuoles et vésicules assurent des fonctions de stockage ou de transport. Les structures du cytosquelette interviennent dans la forme et les mouvements. [2]\n\nUne diatomée est une cellule eucaryote photosynthétique ; un copépode est un animal multicellulaire composé de cellules eucaryotes. Une baleine ne possède pas des cellules proportionnellement aussi grandes que son corps : elle en possède un nombre considérable, organisées en tissus."
+        ],
+        [
+          "Énergie, ATP et endosymbiose",
+          "L’ATP permet de coupler des réactions productrices d’énergie à des activités cellulaires qui en nécessitent. La respiration aérobie utilise notamment le dioxygène pour extraire de l’énergie de molécules organiques. La photosynthèse fournit de la matière organique à partir de carbone inorganique ; ces deux mécanismes ne s’excluent pas chez les organismes photosynthétiques.\n\nLes mitochondries et les plastes dérivent d’anciennes associations entre organismes. Leurs génomes, membranes et parentés moléculaires appuient la théorie endosymbiotique. Un ancêtre bactérien est à l’origine des mitochondries ; des cyanobactéries ancestrales sont à l’origine des plastes primaires. Des endosymbioses secondaires ont ensuite contribué à la diversité de certaines algues. Les détails de l’origine de la cellule eucaryote restent étudiés. [3]"
+        ],
+        [
+          "La membrane : une frontière sélective",
+          "Une bicouche lipidique contenant des protéines sépare l’intérieur de la cellule du milieu. Certaines molécules traversent selon leur gradient ; d’autres nécessitent des canaux, transporteurs ou pompes. La diffusion résulte de l’agitation moléculaire et produit un flux net suivant le gradient approprié. Le transport actif peut maintenir une répartition éloignée de l’équilibre en utilisant une source d’énergie. [4]\n\nL’osmose est le déplacement net de l’eau à travers une membrane sélective sous l’effet d’une différence de potentiel chimique. Dans un modèle simple, si un soluté ne traverse pas, l’eau tend à rejoindre le côté où ce soluté est le plus concentré. Une cellule animale exposée à un milieu hypotonique peut gonfler ; en milieu hypertonique elle peut perdre de l’eau. Les parois des cellules végétales limitent leur expansion."
+        ],
+        [
+          "Vivre dans l’eau salée",
+          "La membrane ne suffit pas à garantir l’équilibre des organismes. Chez beaucoup de poissons osseux marins, les fluides corporels sont moins concentrés en solutés que l’eau de mer ; ils tendent à perdre de l’eau et à gagner des ions. Ils compensent notamment en buvant, en absorbant l’eau et en excrétant des sels via les branchies. [5]\n\nCe modèle ne décrit pas tous les animaux marins : de nombreux invertébrés et poissons cartilagineux utilisent d’autres stratégies. Il faut distinguer la concentration totale en particules osmotiques de la salinité seule, et les effets immédiats sur une cellule isolée de la régulation d’un organisme entier."
+        ],
+        [
+          "Pourquoi les cellules restent-elles petites ?",
+          "Pour un cube de côté a, sa surface vaut 6a² et son volume a³. Le rapport S/V vaut 6/a. Si a double, le volume est multiplié par huit, la surface par quatre et le rapport surface/volume divisé par deux. Dans une cellule, les échanges avec l’extérieur dépendent entre autres de la surface membranaire alors que les besoins dépendent en partie du volume. Ce modèle aide à expliquer l’intérêt de petites dimensions, mais n’impose aucune taille universelle.\n\nDes cellules augmentent leur surface par des replis, adoptent une forme allongée ou utilisent des transports internes. Les organismes pluricellulaires répartissent les fonctions entre cellules, tissus et organes. Un neurone de poulpe transmet des signaux, une cellule musculaire produit des forces, et les organes chromatophores contribuent à modifier la coloration du corps."
+        ],
+        [
+          "Cabinet de recherche : mesurer le picoplancton",
+          "Smyth, Tarran et Sathyendranath (2019) ont étudié des microorganismes de l’Atlantique à l’aide de la cytométrie en flux. Les cellules passent individuellement dans une zone d’analyse optique ; la lumière diffusée et la fluorescence apportent des informations permettant de distinguer des groupes et d’estimer certaines propriétés. [6]\n\nLes auteurs rapportent notamment deux pics de taille de Prochlorococcus, autour de 0,75 ± 0,25 et 1,75 ± 0,25 µm. Pour Synechococcus, les tailles rapportées varient selon les régions, approximativement de 1,5 à 2,25–2,50 µm. Il ne faut pas transformer ces résultats en tailles fixes de chaque genre. La forme, l’indice de réfraction, l’étalonnage et les limites de détection influencent les estimations. Les incertitudes publiées doivent être conservées.\n\nQuestion : que gagne-t-on par rapport à une simple photographie ? On mesure de nombreuses cellules et des signaux comparables. Mais le signal optique n’est pas à lui seul une identification génétique, et les échantillons ne représentent pas toutes les eaux du globe."
+        ],
+        [
+          "Atelier : observer l’osmose sans matériel spécialisé",
+          "Découper deux bâtonnets comparables de pomme de terre, mesurer leur masse initiale puis placer l’un dans de l’eau et l’autre dans une solution salée, à durée et température identiques. Égoutter et éponger de manière comparable avant la pesée finale. Calculer 100 × (masse finale − masse initiale)/masse initiale. Ne pas consommer les échantillons. Répéter si possible avec plusieurs morceaux et concentrations. Sans matériel, utiliser les valeurs fictives 10,0 g → 10,5 g (eau) et 10,0 g → 9,0 g (solution salée). Les variations sont +5 % et −10 %. La perte ou le gain dépend du potentiel hydrique et de la structure du tissu ; la pomme de terre est un modèle végétal et non une cellule marine."
+        ],
+        [
+          "Synthèse",
+          "Une organisation cellulaire commune n’empêche pas une très grande diversité des structures, du métabolisme et des adaptations. La membrane règle des échanges, les organites spécialisés compartimentent les fonctions et la géométrie contraint les transferts. Les microorganismes marins sont de véritables acteurs écologiques, non des versions inachevées des grands animaux. Leur étude exige des méthodes adaptées à leurs dimensions."
+        ],
+        [
+          "Contrôle éditorial",
+          "Édition développée de reprise du cours initial, dont le texte mot à mot n’a pas été retrouvé. Étude originale et chapitres universitaires reliés aux propositions soutenues ; données de laboratoire fictives identifiées. Les ressources externes restent liées à leur notice d’origine. Relecture indépendante et droits d’images non validés."
+        ]
+      ],
+      "plan": [
+        [
+          0,
+          "Organisation cellulaire"
+        ],
+        [
+          4,
+          "Fonctions et contraintes"
+        ],
+        [
+          8,
+          "Enquête et synthèse"
+        ]
+      ],
+      "diagram": [
+        "Comparaison conceptuelle (non à l’échelle)",
+        [
+          "Constituant",
+          "Procaryote typique",
+          "Eucaryote typique"
+        ],
+        [
+          [
+            "ADN",
+            "Nucléoïde",
+            "Noyau"
+          ],
+          [
+            "Ribosomes",
+            "Présents",
+            "Présents"
+          ],
+          [
+            "Mitochondries",
+            "Absentes",
+            "Généralement présentes"
+          ],
+          [
+            "Plastes",
+            "Absents",
+            "Chez les lignées photosynthétiques concernées"
+          ]
+        ]
+      ],
+      "dossier": "Lire [1] et [2] et comparer les schémas scientifiques des cellules. Puis relever dans [6] le principe de la cytométrie, les unités et les limites. Images consultables dans leurs notices ; aucune reproduction locale.",
+      "activity": "Laboratoire : comparer des cubes de côté 1, 2 et 4 µm (surface, volume, S/V). Modèle osmotique : cellule à 300 unités de soluté non perméant, extérieur à 100, 300 puis 500 unités ; prédire le sens du flux d’eau. Calculer aussi les variations de masse de l’atelier § 10 et expliquer une limite du modèle.",
+      "correction": "Côté 1 : 6 µm², 1 µm³, 6 µm⁻¹ ; côté 2 : 24, 8, 3 ; côté 4 : 96, 64, 1,5. Pour l’osmose : entrée nette, pas de flux net dans le modèle, sortie nette. Les variations de masse sont +5 % et −10 %. Le modèle ignore la pression, la paroi, les solutés perméants et les transports actifs.",
+      "quiz": [
+        "O1–O2. Quel caractère distingue une cellule eucaryote typique ?",
+        [
+          "Un noyau délimité",
+          "Des ribosomes",
+          "Une membrane"
+        ],
+        0,
+        "Les procaryotes ont aussi membrane et ribosomes."
+      ],
+      "quizItems": [
+        [
+          "O1–O2. Quel caractère distingue une cellule eucaryote typique ?",
+          [
+            "Un noyau délimité",
+            "Des ribosomes",
+            "Une membrane"
+          ],
+          0,
+          "Les procaryotes ont aussi membrane et ribosomes."
+        ],
+        [
+          "O3. Quel organite participe à la respiration aérobie ?",
+          [
+            "Golgi",
+            "Mitochondrie",
+            "Vacuole"
+          ],
+          1,
+          "La mitochondrie est un site majeur de synthèse d’ATP."
+        ],
+        [
+          "O4. Dans un milieu hypertonique simple, une cellule animale tend à…",
+          [
+            "Gagner de l’eau",
+            "Produire du sel",
+            "Perdre de l’eau"
+          ],
+          2,
+          "Le gradient favorise une sortie nette d’eau."
+        ],
+        [
+          "O5. Si le côté d’un cube double, son rapport S/V…",
+          [
+            "Est divisé par deux",
+            "Double",
+            "Ne change pas"
+          ],
+          0,
+          "S/V = 6/a."
+        ],
+        [
+          "O6. Les deux pics de Prochlorococcus constituent-ils deux espèces démontrées ?",
+          [
+            "Oui nécessairement",
+            "Non, ce sont des estimations de taille",
+            "Oui, si la fluorescence est forte"
+          ],
+          1,
+          "La taille n’est pas à elle seule une preuve taxonomique."
+        ]
+      ],
+      "quizSections": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "seminar": "Une bactérie est-elle moins évoluée qu’une baleine ? Rédiger 300–450 mots, comparer organisation, métabolisme, adaptation et parenté sans échelle de valeur. Barème /20 : Exactitude cellulaire : 6 points ; Comparaison : 4 points ; Raisonnement évolutif : 4 points ; Exemples marins : 3 points ; Argumentation : 3 points.",
+      "seminarCorrection": "Les deux lignées ont une longue histoire évolutive. Une cellule procaryote possède une organisation différente, sans noyau, mais peut assurer toutes les fonctions nécessaires à son autonomie. Prochlorococcus illustre une spécialisation photosynthétique ; la baleine possède des cellules différenciées et des organes assurant des fonctions coordonnées. Complexité et adaptation ne sont pas synonymes. La sélection agit sur des caractères dans un environnement donné, sans finalité ni hiérarchie universelle.",
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          5,
+          6,
+          7,
+          9
+        ],
+        "seminar": [
+          2,
+          3,
+          4,
+          8
+        ],
+        "rubric": [
+          "Exactitude cellulaire : 6 points",
+          "Comparaison : 4 points",
+          "Raisonnement évolutif : 4 points",
+          "Exemples marins : 3 points",
+          "Argumentation : 3 points"
+        ],
+        "answer": "Les deux lignées ont une longue histoire évolutive. Une cellule procaryote possède une organisation différente, sans noyau, mais peut assurer toutes les fonctions nécessaires à son autonomie. Prochlorococcus illustre une spécialisation photosynthétique ; la baleine possède des cellules différenciées et des organes assurant des fonctions coordonnées. Complexité et adaptation ne sont pas synonymes. La sélection agit sur des caractères dans un environnement donné, sans finalité ni hiérarchie universelle."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : dessiner une cellule ; J+3 : organites ; J+7 : osmose et géométrie ; J+14 : relire l’étude ; J+30 : reprendre le séminaire.",
+      "flashcards": [
+        [
+          "Noyau chez une bactérie ?",
+          "Non."
+        ],
+        [
+          "Ribosomes ?",
+          "Synthèse des protéines."
+        ],
+        [
+          "Mitochondrie ?",
+          "Respiration et production d’ATP."
+        ],
+        [
+          "Chloroplaste ?",
+          "Photosynthèse eucaryote."
+        ],
+        [
+          "Origine des plastes primaires ?",
+          "Endosymbiose cyanobactérienne."
+        ],
+        [
+          "Osmose en milieu hypertonique ?",
+          "Sortie nette d’eau dans le modèle."
+        ],
+        [
+          "S/V du cube ?",
+          "6/a."
+        ],
+        [
+          "Pourquoi boire chez un poisson marin osseux ?",
+          "Compenser des pertes d’eau."
+        ],
+        [
+          "Cytométrie ?",
+          "Mesure de signaux individuels en flux."
+        ],
+        [
+          "Complexité = adaptation supérieure ?",
+          "Non."
+        ]
+      ],
+      "glossary": [
+        [
+          "Membrane plasmique",
+          "Frontière sélective de la cellule."
+        ],
+        [
+          "Nucléoïde",
+          "Région contenant l’ADN chromosomique procaryote."
+        ],
+        [
+          "Ribosome",
+          "Structure qui synthétise des protéines."
+        ],
+        [
+          "Organite",
+          "Compartiment spécialisé d’une cellule."
+        ],
+        [
+          "ATP",
+          "Molécule impliquée dans les transferts d’énergie cellulaire."
+        ],
+        [
+          "Endosymbiose",
+          "Association où un organisme réside dans un autre."
+        ],
+        [
+          "Diffusion",
+          "Transport net lié à un gradient."
+        ],
+        [
+          "Osmose",
+          "Déplacement net d’eau à travers une membrane sélective."
+        ],
+        [
+          "Osmorégulation",
+          "Régulation de l’équilibre hydrique et osmotique."
+        ],
+        [
+          "Cytométrie en flux",
+          "Analyse de particules ou cellules défilant devant des détecteurs."
+        ]
+      ],
+      "sources": [
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Prokaryotic Cells",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+          "Constituants cellulaires ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Eukaryotic Cells",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+          "Organites ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Eukaryotic Origins",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins",
+          "Endosymbiose ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Passive Transport",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/5-2-passive-transport",
+          "Diffusion et osmose ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Osmoregulation and Osmotic Balance",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/41-1-osmoregulation-and-osmotic-balance",
+          "Régulation osmotique ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "Smyth, Tarran, Sathyendranath",
+          "Marine picoplankton size distribution and optical property contrasts throughout the Atlantic Ocean revealed using flow cytometry · DOI 10.1364/AO.58.008802",
+          "2019",
+          "https://pubmed.ncbi.nlm.nih.gov/31873658/",
+          "Résumé public ; résultats, méthode et incertitudes.",
+          "anglais",
+          "17/12/2026"
+        ]
+      ],
+      "research": "Comparer le modèle cubique aux estimations de taille de [6]. Choisir deux tailles, calculer les rapports S/V et discuter les limites d’assimiler une cellule à un cube. Distinguer mesures publiées et résultats calculés.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "Pourquoi doubler le côté d’une cellule cubique réduit-il le rapport S/V ?",
+          "answer": "La surface quadruple et le volume est multiplié par huit ; S/V est divisé par deux.",
+          "notionIds": [
+            "Surface/volume",
+            "Échanges"
+          ],
+          "difficulty": "application",
+          "remediation": "Relire les sections correspondantes puis refaire le laboratoire."
+        }
+      ]
+    },
+    {
+      "id": "origine-evolution",
+      "title": "L’origine et l’évolution de la vie marine",
+      "goal": "Situer les grandes étapes de l’histoire du vivant, expliquer les mécanismes évolutifs, distinguer hypothèses d’origine et preuves fossiles, interpréter les biomarqueurs de Dickinsonia.",
+      "prerequisite": "Cours 1 et 2 : milieu marin, cellules, ADN, photosynthèse et endosymbiose.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Si l’histoire de la Terre occupait une année, la vie animale macroscopique ne serait visible que vers les dernières semaines. Pendant une durée immense, les microorganismes ont transformé leur milieu. O1 situer les événements ; O2 distinguer hypothèses et preuves de l’origine de la vie ; O3 expliquer mutation, sélection, dérive et flux de gènes ; O4 relier photosynthèse et oxygénation ; O5 comparer les fossiles édiacariens et cambriens ; O6 interpréter une étude de biomarqueurs. Essentiel : sections 2 à 8 ; universitaire : chronologie, documents et modèle ; recherche : lecture critique de [5]."
+        ],
+        [
+          "Une histoire de milliards d’années",
+          "La Terre s’est formée il y a environ 4,54 milliards d’années (Ga). Des traces largement reconnues de vie remontent à environ 3,5 Ga ; des indices plus anciens sont débattus. La Grande Oxydation débute vers 2,4 Ga ; des preuves eucaryotes apparaissent bien avant les animaux, avec des dates et interprétations discutées. L’Édiacarien commence vers 635 millions d’années (Ma) et le Cambrien vers 538,8 Ma, selon la charte ICS actuelle [1]. Ces repères datent des archives et événements, non des instants certains d’apparition de chaque lignée.\n\nDans une année fictive de 365 jours, la date d’un événement âgé de t Ga correspond à 365 × (4,54−t)/4,54 jours après le 1er janvier. Les repères 3,5 ; 2,4 ; 0,558 et 0,539 Ga se situent approximativement les 25 mars, 22 juin, 17 novembre et 18 novembre. L’échelle aide à percevoir les durées, mais masque les incertitudes géologiques."
+        ],
+        [
+          "L’origine du vivant : des hypothèses à éprouver",
+          "L’abiogenèse désigne les processus par lesquels des systèmes chimiques auraient acquis les propriétés permettant l’apparition du vivant. On étudie notamment les sources hydrothermales, les environnements superficiels soumis à des cycles humides-secs, les réactions catalysées par des minéraux et les molécules capables de stocker une information et de catalyser des réactions. L’hypothèse du monde à ARN explore ce dernier aspect. Aucun milieu ni scénario complet n’est démontré comme lieu et mécanisme unique de l’origine terrestre.\n\nLes stromatolites sont des structures laminées souvent associées à des communautés microbiennes ; leur seule forme n’est pas toujours une preuve biologique suffisante. On combine morphologie, contexte sédimentaire et signatures chimiques. LUCA, dernier ancêtre commun universel des lignées actuelles, ne désigne pas nécessairement la première cellule ni un individu unique."
+        ],
+        [
+          "Évoluer sans objectif prédéfini",
+          "Les mutations introduisent de nouvelles variantes génétiques ; la recombinaison peut les réassocier. La sélection naturelle modifie leur représentation lorsque les caractères héréditaires influencent la reproduction dans un milieu donné. La dérive génétique désigne des variations dues au hasard, particulièrement importantes dans les petites populations. Le flux de gènes correspond aux échanges de variantes entre populations. [2]\n\nUne mutation ne survient pas parce qu’un animal en a besoin. L’adaptation désigne le résultat de processus évolutifs, non une volonté de l’organisme. Une phylogénie représente des parentés ramifiées : les bactéries actuelles ne sont pas les ancêtres inchangés des baleines. Toutes les lignées actuelles ont continué d’évoluer."
+        ],
+        [
+          "Photosynthèse et Grande Oxydation",
+          "Des microorganismes capables de photosynthèse oxygénique ont libéré du dioxygène. Au début, une partie de cet oxygène a réagi avec des substances réduites, notamment dans les océans et les roches. Son accumulation atmosphérique résulte d’un bilan complexe entre sources et puits. Le début de la Grande Oxydation se situe vers 2,4 Ga ; l’évolution ultérieure des concentrations reste débattue.\n\nL’oxygène peut être toxique pour des organismes non adaptés, mais il ouvre aussi des possibilités métaboliques. La respiration aérobie exploite des réactions énergétiquement favorables. L’évolution des animaux complexes ne se réduit pas à une cause unique : oxygénation, innovations biologiques, interactions écologiques et environnement ont probablement joué des rôles combinés. [3]"
+        ],
+        [
+          "Endosymbiose et multicellularité",
+          "Les cellules eucaryotes se distinguent par une organisation compartimentée ; l’endosymbiose a contribué à l’origine des mitochondries et plastes. Des organismes pluricellulaires sont apparus indépendamment dans plusieurs lignées. Le passage à la multicellularité implique notamment adhésion, communication et parfois différenciation des cellules. [3]\n\nCette transition permet certaines formes de coopération, mais présente aussi des contraintes : partage des ressources, reproduction, régulation de la croissance. Les microbes unicellulaires conservent une diversité et une importance écologique considérables."
+        ],
+        [
+          "Le monde de l’Édiacarien",
+          "Entre environ 635 et 538,8 Ma, l’Édiacarien comprend des organismes macroscopiques dont plusieurs plans corporels sont difficiles à rapprocher des groupes actuels. Dickinsonia présente une organisation aplatie et répétitive ; Kimberella est discuté en relation avec les bilatériens ; des rangeomorphes possèdent des formes ramifiées. Il faut distinguer l’aspect du fossile des reconstitutions proposées et ne pas assimiler toute forme ancienne à un animal moderne. [1,5]\n\nLes fossiles mous sont rarement préservés ; l’archive dépend des conditions d’enfouissement et de minéralisation. L’absence de fossile ne démontre pas automatiquement l’absence d’un organisme."
+        ],
+        [
+          "Le Cambrien : diversification et archives",
+          "Au Cambrien, de nombreux plans anatomiques animaux sont documentés dans des archives fossiles remarquables. Les trilobites illustrent des arthropodes à exosquelette ; Anomalocaris, Hallucigenia, Opabinia et Pikaia témoignent de formes et de parentés variées, parfois éloignées de nos catégories intuitives. Le terme explosion cambrienne décrit une diversification et une visibilité accrue dans les archives sur des millions d’années, pas une apparition instantanée de la vie. [1,4]\n\nDans le schiste de Burgess, des structures molles sont conservées de manière exceptionnelle. Examiner la notice et distinguer l’empreinte originale, le dessin interprétatif et la reconstruction. Une forme étrange ne suffit pas à établir une parenté : les caractères doivent être comparés dans un cadre phylogénétique."
+        ],
+        [
+          "Cabinet de recherche : Dickinsonia et les stéroïdes fossiles",
+          "Bobrovskiy et ses collègues ont analysé en 2018 des biomarqueurs lipidiques extraits de fossiles édiacariens conservant de la matière organique. Leur travail compare des signatures chimiques associées aux fossiles et au contexte environnant. L’abondance de dérivés du cholestérol dans Dickinsonia étaye son affinité animale. [5]\n\nLe résultat est important parce qu’une morphologie seule pouvait conduire à des classifications différentes. Mais les biomarqueurs doivent être interprétés en tenant compte de la conservation, des contaminations possibles et de la comparaison avec le milieu. La publication ne date pas la première apparition de tous les animaux et ne démontre pas que Dickinsonia est l’ancêtre direct d’un groupe actuel.\n\nTravail : expliquer pourquoi combiner une preuve chimique et une preuve morphologique est plus informatif que l’une seule. Correction : elles apportent des indices complémentaires, soumis à des biais différents ; leur concordance renforce une interprétation sans supprimer toute incertitude."
+        ],
+        [
+          "Atelier : la fossilisation sélective",
+          "Presser délicatement une coquille vide et une feuille dans de l’argile ou une pâte réutilisable, puis les retirer. Décrire les détails visibles et les structures perdues. Comparer les empreintes avec les objets avant de les interpréter. Le modèle illustre la perte d’information et le rôle de la surface, mais ne reproduit ni l’enfouissement géologique ni les transformations minérales. Sans matériel, comparer une photographie d’empreinte et une reconstitution via [4]."
+        ],
+        [
+          "Synthèse",
+          "Le vivant évolue par divergence, variation et héritage, pas par progression vers une forme parfaite. Les microorganismes ont profondément modifié la chimie de la planète. Les archives édiacariennes et cambriennes éclairent la diversification animale, avec des limites de conservation et de datation. Les méthodes moléculaires, chimiques, géologiques et anatomiques se complètent."
+        ],
+        [
+          "Contrôle éditorial",
+          "Édition de reprise développée à partir du plan initial. Chronologie ICS utilisée avec sa précision actuelle ; hypothèses d’abiogenèse et mécanismes de diversification distingués des observations. Modèles fictifs et documents authentiques explicitement séparés. Pas de relecture indépendante."
+        ]
+      ],
+      "plan": [
+        [
+          0,
+          "Temps profond et origine"
+        ],
+        [
+          3,
+          "Mécanismes et transformations"
+        ],
+        [
+          6,
+          "Fossiles et enquête"
+        ]
+      ],
+      "diagram": [
+        "Chronologie indicative, non à l’échelle",
+        [
+          "Repère",
+          "Âge approximatif"
+        ],
+        [
+          [
+            "Terre",
+            "4,54 Ga"
+          ],
+          [
+            "Traces de vie",
+            "3,5 Ga"
+          ],
+          [
+            "Grande Oxydation",
+            "2,4 Ga"
+          ],
+          [
+            "Édiacarien",
+            "635 Ma"
+          ],
+          [
+            "Dickinsonia",
+            "558 Ma"
+          ],
+          [
+            "Base du Cambrien",
+            "538,8 ± 0,6 Ma"
+          ]
+        ]
+      ],
+      "dossier": "Lire la charte chronostratigraphique ICS [1], puis la galerie du schiste de Burgess [4] et le résumé de l’article Dickinsonia [5]. Identifier séparément âge géologique, spécimen observé et interprétation scientifique. Liens vers originaux, droits de reproduction non établis.",
+      "activity": "Laboratoire : une population fictive contient 50 individus résistants R et 50 sensibles S. À chaque génération, chaque R donne deux descendants, chaque S un, sans mutation ni migration. Calculer la fraction R après 1, 3 et 5 générations. Comparer avec un scénario où les deux types donnent un descendant. Calculer aussi le nombre de jours écoulés depuis le 1er janvier pour 558 Ma.",
+      "correction": "Après g générations : R = 50×2^g, S = 50 ; fraction R = 2^g/(2^g+1). À g=1 : 66,7 %, g=3 : 88,9 %, g=5 : 97,0 %. Sans différence reproductive : 50 %. À 558 Ma : 365×(4,54−0,558)/4,54 ≈ 320,1 jours, vers le 17 novembre. Modèle déterministe sans compétition, hasard ni densité limite ; il illustre la sélection, pas une population mesurée.",
+      "quiz": [
+        "O1–O2. LUCA désigne-t-il la première cellule démontrée ?",
+        [
+          "Oui",
+          "Non, un dernier ancêtre commun",
+          "Un fossile cambrien"
+        ],
+        1,
+        "L’ancêtre commun des lignées actuelles n’est pas nécessairement la première vie."
+      ],
+      "quizItems": [
+        [
+          "O1–O2. LUCA désigne-t-il la première cellule démontrée ?",
+          [
+            "Oui",
+            "Non, un dernier ancêtre commun",
+            "Un fossile cambrien"
+          ],
+          1,
+          "L’ancêtre commun des lignées actuelles n’est pas nécessairement la première vie."
+        ],
+        [
+          "O3. La sélection agit par…",
+          [
+            "Reproduction différentielle de variantes héréditaires",
+            "Mutation volontaire",
+            "Disparition de toute variation"
+          ],
+          0,
+          "Les différences de succès reproducteur modifient les fréquences."
+        ],
+        [
+          "O4. Quel processus a contribué à l’oxygénation ?",
+          [
+            "La mue",
+            "La fossilisation",
+            "La photosynthèse oxygénique"
+          ],
+          2,
+          "Elle libère du dioxygène."
+        ],
+        [
+          "O5. L’explosion cambrienne est-elle instantanée ?",
+          [
+            "Oui",
+            "Non, diversification sur des millions d’années",
+            "Elle précède toute cellule"
+          ],
+          1,
+          "Le terme désigne un intervalle géologique."
+        ],
+        [
+          "O6. Quel type d’indice a soutenu l’affinité animale de Dickinsonia ?",
+          [
+            "Des dérivés lipidiques du cholestérol",
+            "Un génome intégral",
+            "La mesure de son intelligence"
+          ],
+          0,
+          "Les stéroïdes fossiles constituent un indice chimique complémentaire."
+        ]
+      ],
+      "quizSections": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "seminar": "Les microorganismes ont-ils façonné notre planète ? Rédiger 300–450 mots : origine, photosynthèse, oxygénation, endosymbiose, diversité des preuves et incertitudes. Barème /20 : Exactitude : 5 points ; Oxygénation et métabolisme : 5 points ; Évolution : 4 points ; Preuves et limites : 3 points ; Argumentation : 3 points.",
+      "seminarCorrection": "Les traces anciennes témoignent d’une longue histoire microbienne. La photosynthèse oxygénique a contribué à transformer les réservoirs d’oxygène ; l’accumulation dépend aussi de puits géochimiques. Les symbioses anciennes ont participé à l’origine des organites eucaryotes. Ces changements ont modifié les conditions d’évolution ultérieures, sans expliquer à eux seuls toute diversification animale. Les fossiles et biomarqueurs étayent des étapes particulières mais ne démontrent pas un scénario unique d’abiogenèse.",
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          1,
+          3
+        ],
+        "seminar": [
+          2,
+          4,
+          5,
+          8
+        ],
+        "rubric": [
+          "Exactitude : 5 points",
+          "Oxygénation et métabolisme : 5 points",
+          "Évolution : 4 points",
+          "Preuves et limites : 3 points",
+          "Argumentation : 3 points"
+        ],
+        "answer": "Les traces anciennes témoignent d’une longue histoire microbienne. La photosynthèse oxygénique a contribué à transformer les réservoirs d’oxygène ; l’accumulation dépend aussi de puits géochimiques. Les symbioses anciennes ont participé à l’origine des organites eucaryotes. Ces changements ont modifié les conditions d’évolution ultérieures, sans expliquer à eux seuls toute diversification animale. Les fossiles et biomarqueurs étayent des étapes particulières mais ne démontrent pas un scénario unique d’abiogenèse."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : frise ; J+3 : mécanismes évolutifs ; J+7 : refaire les calculs ; J+14 : comparer preuves fossiles ; J+30 : refaire le séminaire.",
+      "flashcards": [
+        [
+          "Âge de la Terre ?",
+          "Environ 4,54 Ga."
+        ],
+        [
+          "Traces de vie anciennes ?",
+          "Environ 3,5 Ga, indices plus anciens débattus."
+        ],
+        [
+          "LUCA ?",
+          "Dernier ancêtre commun universel."
+        ],
+        [
+          "Sélection ?",
+          "Reproduction différentielle."
+        ],
+        [
+          "Dérive ?",
+          "Variations liées au hasard."
+        ],
+        [
+          "Grande Oxydation ?",
+          "Début vers 2,4 Ga."
+        ],
+        [
+          "Origine des mitochondries ?",
+          "Endosymbiose bactérienne."
+        ],
+        [
+          "Cambrien ?",
+          "Base vers 538,8 Ma."
+        ],
+        [
+          "Dickinsonia : preuve ?",
+          "Biomarqueurs lipidiques."
+        ],
+        [
+          "Évolution vers un but ?",
+          "Non."
+        ]
+      ],
+      "glossary": [
+        [
+          "Abiogenèse",
+          "Origine du vivant à partir de processus non biologiques."
+        ],
+        [
+          "LUCA",
+          "Dernier ancêtre commun universel."
+        ],
+        [
+          "Stromatolite",
+          "Structure laminée souvent liée à des communautés microbiennes."
+        ],
+        [
+          "Mutation",
+          "Modification de séquence génétique."
+        ],
+        [
+          "Sélection naturelle",
+          "Reproduction différentielle de variantes héréditaires."
+        ],
+        [
+          "Dérive génétique",
+          "Variation aléatoire des fréquences génétiques."
+        ],
+        [
+          "Flux de gènes",
+          "Transfert de variantes entre populations."
+        ],
+        [
+          "Phylogénie",
+          "Relations de parenté évolutive."
+        ],
+        [
+          "Grande Oxydation",
+          "Transition majeure de l’oxygénation atmosphérique."
+        ],
+        [
+          "Biomarqueur",
+          "Signature mesurable informant sur un processus biologique."
+        ],
+        [
+          "Taphonomie",
+          "Étude des processus de conservation des restes biologiques."
+        ]
+      ],
+      "sources": [
+        [
+          "International Commission on Stratigraphy",
+          "Charte chronostratigraphique internationale",
+          "version en ligne",
+          "https://stratigraphy.org/chart/?language=fr",
+          "Charte publique ; repères géologiques.",
+          "français",
+          "17/12/2026"
+        ],
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Population Genetics",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/19-2-population-genetics",
+          "Mécanismes évolutifs ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "OpenStax · Rice University",
+          "Biology 2e · Eukaryotic Origins",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins",
+          "Oxygénation et endosymbiose ; manuel libre.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "Royal Ontario Museum",
+          "The Burgess Shale",
+          "s. d.",
+          "https://burgess-shale.rom.on.ca/",
+          "Collection et notices scientifiques ; consulter les crédits de chaque document.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "Bobrovskiy et al.",
+          "Ancient steroids establish the Ediacaran fossil Dickinsonia as one of the earliest animals · Science 361, 1246–1249 · DOI 10.1126/science.aat7228",
+          "2018",
+          "https://pubmed.ncbi.nlm.nih.gov/30237355/",
+          "Résumé public ; biomarqueurs et interprétation.",
+          "anglais",
+          "17/12/2026"
+        ]
+      ],
+      "research": "Comparer la preuve chimique de [5] à un document fossile de [4]. Décrire trois caractères observables, identifier une incertitude, proposer une méthode complémentaire. Distinguer âge du fossile et âge de divergence de la lignée.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "Une population R=50, S=50 double R à chaque génération, S reste stable : fraction R après 3 générations ?",
+          "answer": "400/(400+50) = 88,9 %. La différence de reproduction favorise R dans ce modèle.",
+          "notionIds": [
+            "Sélection",
+            "Fréquence"
+          ],
+          "difficulty": "application",
+          "remediation": "Relire les sections correspondantes puis refaire le laboratoire."
+        }
+      ]
+    },
+    {
+      "id": "plancton",
+      "title": "Le plancton : l’univers invisible qui nourrit les océans",
+      "goal": "Classer les organismes planctoniques, expliquer les efflorescences et migrations verticales, quantifier un transfert de carbone et analyser les documents scientifiques.",
+      "prerequisite": "Cours 1 à 3 : plancton, photosynthèse, cellule, évolution et contraintes de profondeur.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Une mer qui paraît vide à l’œil nu contient des organismes extrêmement divers. Certains fixent le carbone, d’autres broutent ces producteurs, d’autres encore recyclent leurs déchets. O1 définir le plancton ; O2 distinguer ses principaux groupes ; O3 expliquer les variations saisonnières ; O4 interpréter une migration verticale ; O5 distinguer export et séquestration de carbone ; O6 analyser des données et des documents authentiques. Essentiel : sections 2 à 8 ; universitaire : documents, laboratoires, séminaire ; recherche : évaluer la mesure du transport vertical."
+        ],
+        [
+          "Un mode de vie et non une parenté",
+          "Le plancton regroupe les organismes dont le déplacement horizontal dépend surtout des masses d’eau. Il existe des organismes planctoniques microscopiques et des méduses visibles à l’œil nu. L’holoplancton reste planctonique pendant tout son cycle de vie, tandis que le méroplancton comprend notamment des stades larvaires temporaires. [1]\n\nPhytoplancton et zooplancton désignent des fonctions trophiques : production photosynthétique ou consommation. Les frontières sont parfois moins nettes chez les mixotrophes, qui combinent plusieurs modes de nutrition. Bactéries, archées et virus constituent aussi des composantes du milieu planctonique, sans que les virus soient des cellules."
+        ],
+        [
+          "Le phytoplancton",
+          "Les diatomées possèdent une enveloppe siliceuse, le frustule, souvent ornée de motifs microscopiques. Les dinoflagellés présentent une grande diversité : certaines espèces sont photosynthétiques ou mixotrophes, d’autres hétérotrophes ; certaines produisent des toxines ou de la lumière. Les coccolithophores portent des plaques de carbonate de calcium. Des cyanobactéries comme Prochlorococcus et Synechococcus sont également des producteurs photosynthétiques. [2]\n\nCes groupes ne forment pas une lignée unique. Leurs pigments, morphologies et besoins physiologiques permettent d’exploiter des niches différentes. Une identification fiable peut demander une observation microscopique, une analyse de pigments ou des données moléculaires."
+        ],
+        [
+          "Le zooplancton",
+          "Les copépodes sont de petits crustacés très fréquents ; le krill réunit des crustacés pélagiques importants dans divers réseaux alimentaires. Les larves de nombreux échinodermes, mollusques et poissons séjournent temporairement dans le plancton. Les radiolaires et foraminifères comprennent des protistes consommateurs, parfois associés à des symbiotes photosynthétiques. Des formes planctoniques possèdent des structures minérales dont les restes participent aux archives sédimentaires.\n\nCes organismes filtrent, capturent ou collectent des ressources de tailles différentes. Un copépode peut consommer des cellules ou des protistes ; ses propres prédateurs comprennent des poissons. L’étude du plancton doit prendre en compte la diversité des tailles et des comportements, plutôt que de traiter tous les organismes comme identiques."
+        ],
+        [
+          "Réseaux alimentaires et boucle microbienne",
+          "La matière organique produite par le phytoplancton ne passe pas exclusivement dans une chaîne phytoplancton → crustacé → poisson. Une partie est libérée sous forme dissoute ; les microorganismes l’utilisent et sont eux-mêmes consommés par d’autres organismes. La boucle microbienne contribue à réintroduire certaines ressources dans le réseau et à recycler les éléments nutritifs.\n\nLa lyse de cellules, les excrétions et les particules fécales modifient la répartition des ressources. La production primaire, la respiration, la consommation et la décomposition se déroulent simultanément. Il faut distinguer la production brute d’oxygène par photosynthèse du bilan net de l’écosystème ; une forte production brute ne signifie pas un apport équivalent durable dans l’atmosphère."
+        ],
+        [
+          "Les saisons et les efflorescences",
+          "Une efflorescence ou bloom correspond à une augmentation importante de l’abondance ou de la biomasse d’un groupe. Dans de nombreuses régions tempérées, le mélange hivernal peut renouveler les nutriments de surface, puis le retour de la lumière et la stratification printanière favorisent la croissance. Lorsque les nutriments s’épuisent, d’autres groupes peuvent devenir dominants. Le scénario dépend de la région, des apports, du broutage et de la météo. [2,3]\n\nCertaines efflorescences sont nuisibles, notamment par production de toxines ou consommation d’oxygène lors de la décomposition. Toutes ne sont pas toxiques, et une eau colorée n’indique pas automatiquement un danger. Seuls les contrôles appropriés permettent d’évaluer la présence d’organismes ou substances nocives."
+        ],
+        [
+          "Les migrations verticales quotidiennes",
+          "De nombreux animaux du plancton remontent vers les eaux superficielles la nuit pour s’alimenter et redescendent pendant la journée, notamment en relation avec le risque de prédation visuelle. D’autres stratégies existent, selon les espèces, les ressources et les conditions lumineuses. L’acoustique permet d’observer des couches diffusantes dont la profondeur change ; ce signal nécessite des observations complémentaires pour attribuer les déplacements à des organismes précis. [4,5]\n\nDans un exemple fictif, une population passe de 50 m la nuit à 450 m le jour. L’amplitude est 400 m et la distance verticale minimale aller-retour est 800 m. La trajectoire réelle peut être plus longue, et tous les individus ne se déplacent pas simultanément."
+        ],
+        [
+          "La pompe biologique du carbone",
+          "La photosynthèse incorpore du carbone inorganique à la matière organique. Des cellules mortes, agrégats et pelotes fécales descendent : c’est une composante de la neige marine. En cours de chute, les particules sont transformées, consommées ou reminéralisées. Une fraction atteint les eaux profondes ou les sédiments. Les migrations verticales transportent aussi activement du carbone : des animaux s’alimentent près de la surface puis respirent ou excrètent en profondeur. [4,5]\n\nL’export à une profondeur donnée n’est pas synonyme de séquestration durable. La durée d’isolement dépend de la profondeur, de la circulation océanique, de la forme du carbone et de sa transformation. Un flux mesuré ou calculé à 200 m ne correspond pas automatiquement à du carbone stocké pendant des siècles."
+        ],
+        [
+          "Atlas et document authentique",
+          "Observer les photographies et dessins scientifiques de [2] : diatomées, dinoflagellés et coccolithophores. Relever les formes et la présence éventuelle d’enveloppes ; ne comparer les tailles que lorsque des échelles sont fournies. Sur une image non calibrée, on ne peut pas mesurer le diamètre réel. \n\nLe document NASA Dueling Blooms (2014) illustre la succession de groupes planctoniques en mer de Barents [3]. Décrire les couleurs, zones et différences temporelles avant de lire l’interprétation. Les couleurs sont compatibles avec une évolution de la communauté ; des mesures optiques, des pigments et des prélèvements améliorent l’identification. Ni la couleur ni la seule surface apparente ne donnent une biomasse précise. Les illustrations ne sont pas copiées ; les liens conservent les notices originales."
+        ],
+        [
+          "Cabinet de recherche : mesurer l’export actif",
+          "Clements et ses collègues ont publié en 2026 une synthèse dans Annual Review of Marine Science sur le transport actif de carbone par les migrations quotidiennes [5]. Ils examinent des approches qui combinent notamment données de biomasse, taux métaboliques, profondeur et durée des migrations, ainsi que des modèles. Leur titre souligne la difficulté de mesurer directement le flux actif total à l’échelle appropriée.\n\nIl ne s’agit pas d’une expérience originale unique. Les variables de certains composants peuvent être mesurées, tandis que le flux global est généralement reconstruit. Les estimations dépendent des hypothèses sur les organismes, leurs comportements et les transformations du carbone. Compléter cette lecture par l’étude primaire de de Vargas et al. (2015) [6] : cette dernière porte sur la diversité génétique du plancton et non sur la mesure d’un flux de carbone. Les deux études répondent à des questions distinctes.\n\nQuestion : quelle donnée supplémentaire réduirait l’incertitude ? Une mesure indépendante de biomasse migrante, de respiration ou de profondeur occupée, adaptée aux organismes et associée à un protocole explicite. Aucune valeur universelle d’export n’est déduite de ces documents."
+        ],
+        [
+          "Atelier naturaliste et laboratoire de calcul",
+          "Sans achat nécessaire, observer des images de plancton à partir des ressources institutionnelles. Si un microscope est déjà disponible, une petite observation d’eau de mer est possible dans un cadre autorisé, sans culture, ingestion ni contact avec les yeux ; ne pas conserver d’échantillons et nettoyer le matériel. L’absence de microorganisme visible ne prouve pas l’absence de plancton : la méthode et le grossissement limitent la détection.\n\nModèle d’export fictif : départ 1 000 unités de carbone ; 200 unités atteignent 200 m. À chaque niveau successif (1 000, 2 000, 4 000 m), 40 % des unités du niveau précédent sont conservées. On obtient 80, 32 et 12,8 unités, soit 1,28 % du départ. Le modèle représente des fractions de transfert imposées, non une mesure réelle ou une loi universelle."
+        ],
+        [
+          "Synthèse",
+          "Le plancton rassemble des organismes variés, reliés par des interactions trophiques et des contraintes physiques. Les efflorescences et migrations traduisent des réponses aux ressources, à la lumière et aux prédateurs. La pompe biologique transfère une partie du carbone en profondeur ; son efficacité et son stockage durable sont des questions de recherche. Les méthodes scientifiques permettent d’étudier ces processus, à condition de distinguer mesures, modèles et interprétations."
+        ],
+        [
+          "Contrôle éditorial",
+          "Édition développée à partir du plan de la conversation. La synthèse Clements 2026 est identifiée comme revue ; l’étude originale Tara Oceans est distincte. Modèles numériques fictifs, document satellite authentique lié sans copie, droits iconographiques et relecture indépendante à compléter."
+        ]
+      ],
+      "plan": [
+        [
+          0,
+          "Diversité du plancton"
+        ],
+        [
+          4,
+          "Dynamique et cycles"
+        ],
+        [
+          8,
+          "Documents, enquête et synthèse"
+        ]
+      ],
+      "diagram": [
+        "Repères morphologiques (non à l’échelle)",
+        [
+          "Groupe",
+          "Caractère",
+          "Fonction fréquente"
+        ],
+        [
+          [
+            "Diatomées",
+            "Frustule siliceux",
+            "Photosynthèse"
+          ],
+          [
+            "Coccolithophores",
+            "Plaques calcaires",
+            "Photosynthèse"
+          ],
+          [
+            "Dinoflagellés",
+            "Diversité des modes de nutrition",
+            "Photo-, mixo- ou hétérotrophie"
+          ],
+          [
+            "Copépodes",
+            "Crustacés segmentés",
+            "Consommation"
+          ]
+        ]
+      ],
+      "dossier": "Lire NOAA [1], observer les documents NASA [2,3], puis comparer la synthèse Clements [5] à l’étude Tara [6]. Distinguer acquisition d’image, mesure individuelle, estimation de flux et hypothèse écologique.",
+      "activity": "1. Migration fictive : nuit 50 m, jour 450 m. Calculer amplitude et trajet aller-retour. 2. Export fictif : 1 000 unités initiales ; 20 % à 200 m puis 40 % du niveau précédent à 1 000, 2 000 et 4 000 m. Calculer les valeurs et la fraction finale. 3. Observer Dueling Blooms [3] et formuler une hypothèse et une mesure qui pourrait la réfuter.",
+      "correction": "1. Amplitude 400 m, trajet vertical minimal 800 m. 2. 200, 80, 32, 12,8 unités ; 1,28 % du départ. Aucune valeur ne décrit une mesure in situ. 3. Les changements de couleur peuvent être liés à une succession de groupes ; prélèvements, microscopie ou pigments permettent de confronter cette hypothèse aux observations. Une image seule ne démontre pas l’espèce ni le flux de carbone.",
+      "quiz": [
+        "O1. Quel caractère définit un organisme planctonique ?",
+        [
+          "Sa petite taille",
+          "Sa couleur",
+          "Sa dépendance aux courants horizontaux"
+        ],
+        2,
+        "La taille n’est pas déterminante."
+      ],
+      "quizItems": [
+        [
+          "O1. Quel caractère définit un organisme planctonique ?",
+          [
+            "Sa petite taille",
+            "Sa couleur",
+            "Sa dépendance aux courants horizontaux"
+          ],
+          2,
+          "La taille n’est pas déterminante."
+        ],
+        [
+          "O2. Quel groupe possède un frustule siliceux ?",
+          [
+            "Diatomées",
+            "Copépodes",
+            "Coccolithophores"
+          ],
+          0,
+          "La silice constitue l’enveloppe caractéristique des diatomées."
+        ],
+        [
+          "O3. Un bloom est-il toujours toxique ?",
+          [
+            "Oui",
+            "Uniquement en hiver",
+            "Il n’existe pas de blooms",
+            "Non, cela dépend des organismes et des conditions"
+          ],
+          3,
+          "Une prolifération n’est pas nécessairement nuisible."
+        ],
+        [
+          "O4. De 50 à 450 m puis retour, quelle distance verticale minimale ?",
+          [
+            "400 m",
+            "800 m",
+            "500 m"
+          ],
+          1,
+          "Deux déplacements de 400 m."
+        ],
+        [
+          "O5–O6. Export à 200 m signifie-t-il séquestration durable certaine ?",
+          [
+            "Oui",
+            "Uniquement la nuit",
+            "Non, le devenir du carbone doit être étudié"
+          ],
+          2,
+          "Le stockage dépend des transformations et de la circulation."
+        ]
+      ],
+      "quizSections": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "seminar": "Que deviendraient les océans sans phytoplancton ? Rédiger 300–450 mots. Distinguer effets sur les réseaux alimentaires, le carbone et l’oxygène, et discuter les limites de ce scénario fictif. Barème /20 : Exactitude : 4 points ; Réseaux alimentaires : 5 points ; Cycles biogéochimiques : 4 points ; Nuances et limites : 3 points ; Argumentation : 4 points.",
+      "seminarCorrection": "Une disparition du phytoplancton supprimerait une grande part de la production primaire océanique, affectant les consommateurs et les réseaux détritiques. Le transfert biologique de carbone et les bilans d’oxygène seraient modifiés. Les effets ne seraient ni instantanés ni identiques partout, et la chimiosynthèse ou les producteurs benthiques resteraient possibles dans certains habitats. Le scénario n’autorise pas à chiffrer une diminution de l’oxygène atmosphérique sans bilan global, échelles de temps et hypothèses supplémentaires.",
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          5,
+          6,
+          7,
+          10
+        ],
+        "seminar": [
+          4,
+          7,
+          9
+        ],
+        "rubric": [
+          "Exactitude : 4 points",
+          "Réseaux alimentaires : 5 points",
+          "Cycles biogéochimiques : 4 points",
+          "Nuances et limites : 3 points",
+          "Argumentation : 4 points"
+        ],
+        "answer": "Une disparition du phytoplancton supprimerait une grande part de la production primaire océanique, affectant les consommateurs et les réseaux détritiques. Le transfert biologique de carbone et les bilans d’oxygène seraient modifiés. Les effets ne seraient ni instantanés ni identiques partout, et la chimiosynthèse ou les producteurs benthiques resteraient possibles dans certains habitats. Le scénario n’autorise pas à chiffrer une diminution de l’oxygène atmosphérique sans bilan global, échelles de temps et hypothèses supplémentaires."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : groupes ; J+3 : bloom et stratification ; J+7 : calculs de migration ; J+14 : export et séquestration ; J+30 : refaire le séminaire.",
+      "flashcards": [
+        [
+          "Plancton : critère ?",
+          "Transport surtout par les courants."
+        ],
+        [
+          "Holoplancton ?",
+          "Planctonique toute la vie."
+        ],
+        [
+          "Frustule ?",
+          "Enveloppe siliceuse."
+        ],
+        [
+          "Coccolithes ?",
+          "Plaques calcaires."
+        ],
+        [
+          "Mixotrophie ?",
+          "Modes de nutrition combinés."
+        ],
+        [
+          "Pourquoi migrer la nuit ?",
+          "Souvent se nourrir avec un risque visuel de prédation réduit."
+        ],
+        [
+          "Neige marine ?",
+          "Particules et agrégats descendants."
+        ],
+        [
+          "Export = séquestration ?",
+          "Non."
+        ],
+        [
+          "Bloom toujours toxique ?",
+          "Non."
+        ],
+        [
+          "Couleur satellite = espèce certaine ?",
+          "Non."
+        ]
+      ],
+      "glossary": [
+        [
+          "Holoplancton",
+          "Organismes planctoniques tout au long de leur vie."
+        ],
+        [
+          "Méroplancton",
+          "Organismes planctoniques durant une partie de leur vie."
+        ],
+        [
+          "Mixotrophie",
+          "Combinaison de modes nutritionnels."
+        ],
+        [
+          "Frustule",
+          "Enveloppe siliceuse des diatomées."
+        ],
+        [
+          "Coccolithe",
+          "Plaque calcaire d’un coccolithophore."
+        ],
+        [
+          "Efflorescence",
+          "Augmentation importante de biomasse ou d’abondance."
+        ],
+        [
+          "Stratification",
+          "Organisation de la colonne d’eau en couches de densités différentes."
+        ],
+        [
+          "Boucle microbienne",
+          "Transferts de matière organique via les microorganismes."
+        ],
+        [
+          "Migration verticale",
+          "Déplacement entre profondeurs."
+        ],
+        [
+          "Neige marine",
+          "Particules organiques et agrégats en chute."
+        ],
+        [
+          "Reminéralisation",
+          "Conversion de matière organique en formes inorganiques."
+        ],
+        [
+          "Séquestration",
+          "Isolement du carbone sur une durée spécifiée."
+        ]
+      ],
+      "sources": [
+        [
+          "NOAA",
+          "What are plankton?",
+          "s. d.",
+          "https://oceanservice.noaa.gov/facts/plankton.html",
+          "Page publique ; définition et diversité.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "NASA Earth Observatory",
+          "What are Phytoplankton?",
+          "2010",
+          "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton/",
+          "Page publique ; groupes, pigments, efflorescences.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "NASA Earth Observatory",
+          "Dueling Blooms",
+          "2014",
+          "https://science.nasa.gov/earth/earth-observatory/dueling-blooms-84135/",
+          "Document satellitaire mer de Barents ; lien seul.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "Woods Hole Oceanographic Institution",
+          "Biological Carbon Pump",
+          "s. d.",
+          "https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/cycles/biological-carbon-pump/",
+          "Synthèse publique ; neige marine et migration.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "Clements et al.",
+          "Active Carbon Transport by Diel Vertical Migrating Zooplankton: Calculated and Modeled, but Never Measured · Annual Review of Marine Science 18, 301–326 · DOI 10.1146/annurev-marine-121422-015330",
+          "2026",
+          "https://pubmed.ncbi.nlm.nih.gov/40721213/",
+          "Résumé public ; revue des méthodes, limites des estimations.",
+          "anglais",
+          "17/12/2026"
+        ],
+        [
+          "de Vargas et al.",
+          "Eukaryotic plankton diversity in the sunlit ocean · Science 348, 1261605",
+          "2015",
+          "https://pubmed.ncbi.nlm.nih.gov/25999516/",
+          "Étude primaire, diversité génétique ; résumé public.",
+          "anglais",
+          "17/12/2026"
+        ]
+      ],
+      "research": "Comparer [5] et [6] : question, type de publication, méthode, ce qui est mesuré et ce qui est estimé. Proposer un protocole de suivi vertical avec observations répétées à plusieurs profondeurs, témoins et limites.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "Sur 1 000 unités initiales, 200 atteignent 200 m puis trois transferts de 40 % : fraction finale ?",
+          "answer": "200×0,4³=12,8 unités, soit 1,28 % du départ. Valeur fictive.",
+          "notionIds": [
+            "Pompe biologique",
+            "Export"
+          ],
+          "difficulty": "application",
+          "remediation": "Relire les sections correspondantes puis refaire le laboratoire."
+        }
+      ]
     }
   ]
 };
@@ -407,7 +1526,7 @@ function marineProduction(light,nutrients) {
   return Math.min(light,nutrients);
 }
 function mountMarineLabs(root, lesson) {
-  if(lesson.id!=='ocean-monde-vivant')return;
+  if(lesson.id!=='ocean-monde-vivant'){mountMarineAdditionalLabs(root,lesson);return;}
   const panel=document.createElement('section');
   panel.className='card';
   panel.innerHTML=`<h3 class="au-lab-heading" id="marine-lab">Laboratoire · Explorer la colonne d’eau</h3>
@@ -431,4 +1550,33 @@ function mountMarineLabs(root, lesson) {
   [depth,light,nutrients].forEach(input=>input.addEventListener('input',update));
   panel.querySelector('#marine-reset').addEventListener('click',()=>{depth.value=100;light.value=80;nutrients.value=20;update();});
   update();root.append(panel);
+}
+
+// Modèles déterministes fictifs pour les leçons 2 à 4.
+function marineCube(a){return {surface:6*a*a,volume:a*a*a,ratio:6/a};}
+function marineOsmosis(inside,outside){return outside===inside?'pas de flux net':outside>inside?'sortie nette d’eau':'entrée nette d’eau';}
+function marineSelection(g,advantage){const r=Math.pow(advantage,g);return 100*r/(1+r);}
+function marineMigration(night,day){const amplitude=Math.abs(day-night);return {amplitude,distance:2*amplitude};}
+function marineExport(initial,first,retention){return [initial*first,initial*first*retention,initial*first*retention**2,initial*first*retention**3];}
+function mountMarineAdditionalLabs(root,lesson){
+ const specs={
+  'cellule-marine':{title:'Géométrie et osmose',intro:'Cube fictif et membrane idéale : aucune prédiction de survie réelle.',inputs:[['side','Côté du cube (µm)',1,10,1,2],['outside','Soluté extérieur (unités fictives)',100,500,50,500]],calc:([a,out])=>{const c=marineCube(a);return 'Surface '+fmt(c.surface)+' µm² · volume '+fmt(c.volume)+' µm³ · S/V '+fmt(c.ratio)+' µm⁻¹. Intérieur 300 unités : '+marineOsmosis(300,out);},correction:'À 1, 2 et 4 µm : S/V = 6, 3 et 1,5 µm⁻¹. À 100, 300 et 500 unités : entrée, pas de flux net, sortie.'},
+  'origine-evolution':{title:'Sélection naturelle',intro:'Population fictive initiale 50 R / 50 S. Reproduction différentielle, sans hasard, mutation ni compétition.',inputs:[['generations','Générations',0,10,1,5],['advantage','Descendants R pour un descendant S',1,3,0.25,2]],calc:([g,a])=>'Fraction R : '+fmt(marineSelection(g,a))+' %',correction:'Avec avantage 2, après 1, 3 et 5 générations : 66,7 %, 88,9 % et 97,0 %. Sans avantage : 50 %.'},
+  'plancton':{title:'Migration et export de carbone',intro:'Profondeurs et unités de carbone fictives. Aucun flux océanique mesuré.',inputs:[['night','Profondeur nocturne (m)',0,200,10,50],['day','Profondeur diurne (m)',200,1000,10,450],['retention','Transfert à chaque niveau profond (%)',0,100,5,40]],calc:([n,d,r])=>{const m=marineMigration(n,d),c=marineExport(1000,.2,r/100);return 'Amplitude '+m.amplitude+' m · aller-retour '+m.distance+' m. Export aux profondeurs 200, 1000, 2000, 4000 m : '+c.map(fmt).join(' ; ')+' unités. Fraction finale '+fmt(c[3]/10)+' %.';},correction:'À 50 et 450 m : amplitude 400 m, trajet minimal 800 m. Avec transfert 40 % : 200, 80, 32, 12,8 unités, soit 1,28 %.'}
+ };
+ const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+ const spec=specs[lesson.id];if(!spec)return;
+ const panel=document.createElement('section');panel.className='card';
+ const h=document.createElement('h3');h.className='au-lab-heading';h.id='marine-lab';h.textContent='Laboratoire · '+spec.title;panel.append(h);
+ const p=document.createElement('p');p.textContent=spec.intro;panel.append(p);
+ const fields=spec.inputs.map(([key,label,min,max,step,value])=>{
+  const wrap=document.createElement('p'),l=document.createElement('label'),i=document.createElement('input'),o=document.createElement('output');
+  i.type='range';i.id='marine-'+key;i.min=min;i.max=max;i.step=step;i.value=value;
+  l.htmlFor=i.id;l.textContent=label+' ';o.htmlFor=i.id;o.textContent=fmt(Number(i.value));wrap.append(l,i,o);panel.append(wrap);return {i,o,value};
+ });
+ const result=document.createElement('p');result.id='marine-model-result';result.setAttribute('role','status');panel.append(result);
+ const update=()=>{fields.forEach(({i,o})=>o.textContent=fmt(Number(i.value)));result.textContent=spec.calc(fields.map(({i})=>Number(i.value)));};
+ fields.forEach(({i})=>i.addEventListener('input',update));
+ const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser le modèle';reset.onclick=()=>{fields.forEach(({i,value})=>i.value=value);update();};panel.append(reset);
+ const correction=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Correction et limites';answer.textContent=spec.correction;correction.append(summary,answer);panel.append(correction);update();root.append(panel);
 }
