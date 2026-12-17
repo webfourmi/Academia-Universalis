@@ -34,19 +34,20 @@ function showCurriculum(yearIndex) {
   const id = curriculumMode();
   const program = curricula[id];
   if (!program) return go(12);
+  const marine=id==='biologie-marine';
   if (Number.isInteger(yearIndex)) rememberCampusRoute('curriculum',{yearIndex});
   const catalog = new Map([...curriculumReferences.get(id)].map(ref=>[ref,curriculumLesson(ref)]).filter(([,item])=>item));
   const year = program.years[yearIndex];
   if (!year) {
     const hours = program.years.reduce((sum,item)=>sum+item.hours,0);
     v.innerHTML = `<h2>${e(program.faculty)}</h2><p class="curriculum-intro">${curriculumBadge()}${e(program.title)}</p>
-      <p>Cinq ans · dix semestres · ${hours.toLocaleString('fr-FR')} h indicatives. Formation personnelle sans diplôme officiel.</p>
+      <p>${marine?'Une année · quatre cycles · 32 cours prévus':'Cinq ans · dix semestres'} · ${hours.toLocaleString('fr-FR')} h indicatives. Formation personnelle sans diplôme officiel.</p>
       <div class="grid">${program.years.map((item,index)=>`<article class="card curriculum-year">
         <h3><button type="button" class="title-action" data-curriculum-year="${index}">Année ${index+1} · ${e(item.title)}</button></h3>
-        <p>Semestres ${index*2+1} et ${index*2+2} · ${item.hours} h</p>
+        <p>${marine?'Quatre cycles':`Semestres ${index*2+1} et ${index*2+2}`} · ${item.hours} h</p>
         <p>${e(item.project)}</p>${curriculumUnitProgress(item.semesters.flat().flatMap(([, , refs=[]])=>refs),catalog)}<p class="curriculum-state">${curriculumYearStatus(item,catalog)}</p>
-      </article>`).join('')}</div>${engineeringCompetencyPanel()}`;
-    bindEngineeringCompetencies();
+      </article>`).join('')}</div>${marine?'':engineeringCompetencyPanel()}`;
+    if(!marine)bindEngineeringCompetencies();
     v.querySelectorAll('[data-curriculum-year]').forEach(button=>button.onclick=()=>showCurriculum(Number(button.dataset.curriculumYear)));
     return;
   }
@@ -54,12 +55,12 @@ function showCurriculum(yearIndex) {
     <h2>Année ${yearIndex+1} · ${e(year.title)}</h2>${curriculumUnitProgress(curriculumYearReferences(year),catalog)}<p><label for="curriculum-filter">Afficher les leçons</label> <select id="curriculum-filter"><option value="all">Toutes</option><option value="todo">À étudier</option><option value="done">Validées</option></select></p><p role="status" id="curriculum-filter-status"></p>
     <p>${year.hours} h indicatives · ${e(year.project)}</p>
     ${year.workload?'<p>Les durées incluent les lectures, travaux dirigés, révisions et essais personnels.</p>':''}
-    ${yearIndex===0?`<p><button type="button" data-campus-click="showSpace|Hangar robotique">${curriculumBadge()}Ouvrir AU-01</button>
+    ${!marine&&yearIndex===0?`<p><button type="button" data-campus-click="showSpace|Hangar robotique">${curriculumBadge()}Ouvrir AU-01</button>
     <button type="button" data-campus-click="showEngineeringExam">Examen de synthèse</button>
     <button type="button" data-campus-click="showEngineeringExam|dossier-annuel">Dossier annuel et soutenance</button></p>`:''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
-      <h3 id="semester-${index}">Semestre ${yearIndex*2+index+1}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
-      ${yearIndex===0?`<p><button type="button" data-campus-click="showEngineeringExam|semestre${index+1}">Examen du semestre ${index+1}</button></p>`:''}
+      <h3 id="semester-${index}">${marine?'Cycle '+(index+1):'Semestre '+(yearIndex*2+index+1)}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
+      ${!marine&&yearIndex===0?`<p><button type="button" data-campus-click="showEngineeringExam|semestre${index+1}">Examen du semestre ${index+1}</button></p>`:''}
       ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
       <div class="grid">${[
         ...groups,
@@ -105,7 +106,7 @@ function curriculumStudyItems() {
 function curriculumProgressCards() {
   const program = curricula[curriculumMode()];
   if (!program) return '';
-  return `<section class="card" id="curriculum-progress"><h3>${curriculumBadge()}Progression du parcours ingénieur</h3>
+  return `<section class="card" id="curriculum-progress"><h3>${curriculumBadge()}${curriculumMode()==='biologie-marine'?'Progression du cursus Biologie marine':'Progression du parcours ingénieur'}</h3>
     <p>Les leçons du socle commun comptent dès leur validation. Les modules à venir ne sont pas inclus.</p>
     <div class="grid">${program.years.map((year,index)=>{
       const items = [...new Set(curriculumYearReferences(year))]
@@ -374,7 +375,7 @@ function universityDashboard(){
   const next=adaptiveSchedule(plan,unique).find(slot=>slot.kind);
   const panel=document.createElement('section');
   panel.className='card university-dashboard';
-  panel.innerHTML=`<h2>Mon parcours</h2><p>${curriculumMode()==='libre'?'Apprentissage libre':'Cursus mécatronique'}</p>
+  panel.innerHTML=`<h2>Mon parcours</h2><p>${curriculumMode()==='libre'?'Apprentissage libre':e(curricula[curriculumMode()].title)}</p>
     <p><strong>${done} / ${unique.length}</strong> leçons disponibles validées dans le périmètre suivi</p>
     ${unique.length?`<progress aria-label="Progression des leçons disponibles" value="${done}" max="${unique.length}"></progress>`:''}
     <p>La validation d’une leçon ne constitue pas une preuve de maîtrise.</p>
