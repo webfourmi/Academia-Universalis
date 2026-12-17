@@ -74,7 +74,7 @@ const campusGroups=[
 
 function showCampus() {
   const engineering=curriculumMode()==='mecatronique';
-  const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):new Set();
+  const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):curriculumMode()==='biologie-marine'?new Set(['Banc d’essai','Bureau d’études','Hangar robotique']):new Set();
   const spaces={...campusSpaces,...engineeringWorkspaces};
   const heading=engineering?'Campus · Sciences de l’ingénieur':curriculumMode()==='biologie-marine'?'Campus · Biologie marine':'Le campus universitaire';
   v.innerHTML=`<header class="campus-directory-heading">
@@ -304,7 +304,7 @@ function showSpace(name,projectId) {
 
 const libraryThemes = {
   anthropologie:'Sociétés et histoire', archeologie:'Sociétés et histoire', histoire:'Sociétés et histoire',
-  physique:'Sciences et environnement', astronomie:'Sciences et environnement', ecologie:'Sciences et environnement',
+  physique:'Sciences et environnement', astronomie:'Sciences et environnement', ecologie:'Sciences et environnement', 'biologie-marine':'Sciences et environnement',
   pedagogie:'Enseignement et recherche', methode:'Enseignement et recherche',
   art:'Arts, langues et littérature', musicologie:'Arts, langues et littérature', narratologie:'Arts, langues et littérature',
   ia:'Informatique et technologie', robotique:'Informatique et technologie', applications:'Informatique et technologie',
