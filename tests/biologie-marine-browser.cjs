@@ -37,6 +37,22 @@ const {chromium}=require('playwright');
   assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
   assert.equal(await page.locator('#history-notes').inputValue(),'note marine');
   assert.equal(await page.evaluate(()=>S.notes['physique:mesures']),'note préexistante');
+  // Réception du lot 2–4 : les leçons partagent le même catalogue et moteur de quiz.
+  for(const [id,field,value,resultPattern] of [
+    ['cellule-marine','side','4',/S\/V 1,5/],
+    ['origine-evolution','generations','3',/88,89/],
+    ['plancton','retention','40',/1,28 %/]
+  ]){
+    await page.evaluate(id=>{const target=locateLesson('biologie-marine',id);showLesson(target.course,target.index);},id);
+    await page.locator('[data-learning-section=laboratoire]>summary').click();
+    await page.locator('#marine-'+field).evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));},value);
+    assert.match(await page.locator('#marine-model-result').innerText(),resultPattern);
+    await page.locator('[data-learning-section=quiz]>summary').click();
+    const correct=await page.evaluate(id=>locateLesson('biologie-marine',id).lesson.quizItems.map(q=>q[2]),id);
+    for(let i=0;i<correct.length;i++)await page.locator('#history-quiz input[name="marine-'+i+'"][value="'+correct[i]+'"]').check();
+    await page.locator('#history-quiz button').first().click();
+    assert.match(await page.locator('#quiz-result').innerText(),/20\/20/);
+  }
   await page.locator('#curriculum-mode').selectOption('mecatronique');
   await page.locator('[data-curriculum-year="0"]').click();
   assert.ok(await page.locator('[data-campus-click^="showEngineeringExam"]').count()>0);
@@ -47,6 +63,11 @@ const {chromium}=require('playwright');
   await openFree();
   assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
   assert.equal(await page.locator('#history-notes').inputValue(),'note marine');
+  for(const id of ['cellule-marine','origine-evolution','plancton']){
+    await page.evaluate(id=>{const target=locateLesson('biologie-marine',id);showLesson(target.course,target.index);},id);
+    assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
+    assert.equal(await page.locator('#marine-model-result').count(),1);
+  }
   assert.deepEqual(errors,[]);
   console.log('Biologie marine : mobile, double accès, quiz, modèles, persistance, parcours ingénieur et hors connexion.');
  }finally{await context.close();await browser.close();}
