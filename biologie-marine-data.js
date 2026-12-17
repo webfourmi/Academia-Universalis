@@ -111,52 +111,6 @@ const marineBiologyCourse = {
         1,
         "On ajoute environ 10 bars hydrostatiques au bar atmosphérique."
       ],
-      "quizComplement": [
-        [
-          "O3 · § 4. Une larve d’oursin dérive avec les courants : à quelle catégorie appartient-elle à ce stade ?",
-          [
-            "Benthos",
-            "Necton",
-            "Plancton"
-          ],
-          2,
-          "Le mode de déplacement à ce stade est le critère.",
-          "4. Plancton, necton et benthos"
-        ],
-        [
-          "O4 · § 5. Dans phytoplancton → copépode, que signifie la flèche ?",
-          [
-            "Transfert alimentaire vers le copépode",
-            "Transformation du copépode en algue",
-            "Parenté génétique"
-          ],
-          0,
-          "La flèche va de la ressource au consommateur.",
-          "5. La production de matière organique et les réseaux alimentaires"
-        ],
-        [
-          "O5 · § 7. Quelle source d’énergie permet la production primaire chimiosynthétique ?",
-          [
-            "Uniquement la lumière",
-            "La pression seule",
-            "Des réactions chimiques"
-          ],
-          2,
-          "Certains microorganismes tirent de l’énergie de réactions chimiques.",
-          "7. Vivre sans lumière : les sources hydrothermales"
-        ],
-        [
-          "O6 · § 8–9. Une image satellite colorée suffit-elle à identifier une espèce de phytoplancton ?",
-          [
-            "Oui, toujours",
-            "Non, des analyses complémentaires sont nécessaires",
-            "Oui, si l’eau est bleue"
-          ],
-          1,
-          "La couleur renseigne sur les propriétés optiques ; elle n’établit pas à elle seule l’identité d’une espèce.",
-          "9. Document authentique : le golfe de Gascogne"
-        ]
-      ],
       "seminar": "Le Soleil est-il indispensable à la vie marine ? Rédiger 250 à 400 mots. Comparer les réseaux alimentaires des eaux éclairées et ceux des sources hydrothermales, préciser la place des microorganismes et distinguer indépendance directe et indirecte à la lumière. Barème /20 : exactitude 6, photosynthèse 4, chimiosynthèse 4, argumentation et exemples 4, distinction fait/hypothèse 2.",
       "seminarCorrection": "Les producteurs photosynthétiques convertissent l’énergie solaire en matière organique ; cette production soutient la majorité des réseaux océaniques, jusque dans les profondeurs via les particules. Cependant, les microorganismes chimiosynthétiques des sources hydrothermales exploitent des réactions chimiques. Riftia illustre la symbiose entre un animal et des bactéries productrices. L’absence de lumière locale ne démontre pas une indépendance totale vis-à-vis du Soleil, car certains réactifs utilisés peuvent provenir des processus de surface. L’existence de ces communautés est établie ; l’existence d’écosystèmes analogues ailleurs dans le système solaire reste une hypothèse.",
       "review": "J+1 : définir plancton, necton, benthos. J+3 : retrouver les pressions à 10 et 100 m. J+7 : reconstruire un réseau alimentaire sans le cours. J+14 : comparer photosynthèse et chimiosynthèse. J+30 : reprendre le séminaire et comparer les notes.",
@@ -285,7 +239,196 @@ const marineBiologyCourse = {
           "difficulty": "application",
           "remediation": "Relire les sections 2, 3 et 7."
         }
-      ]
+      ],
+      "plan": [
+        [
+          0,
+          "Découvrir le milieu marin"
+        ],
+        [
+          3,
+          "Organismes et fonctionnement des écosystèmes"
+        ],
+        [
+          7,
+          "Études scientifiques et bilan"
+        ]
+      ],
+      "quizItems": [
+        [
+          "O1–O2 · § 2–3. Quelle est la pression absolue approximative à 100 m ?",
+          [
+            "1 bar",
+            "11 bars",
+            "100 bars",
+            "0 bar"
+          ],
+          1,
+          "On ajoute environ 10 bars hydrostatiques au bar atmosphérique."
+        ],
+        [
+          "O3 · § 4. Une larve d’oursin dérive avec les courants : à quelle catégorie appartient-elle à ce stade ?",
+          [
+            "Benthos",
+            "Necton",
+            "Plancton"
+          ],
+          2,
+          "Le mode de déplacement à ce stade est le critère."
+        ],
+        [
+          "O4 · § 5. Dans phytoplancton → copépode, que signifie la flèche ?",
+          [
+            "Transfert alimentaire vers le copépode",
+            "Transformation du copépode en algue",
+            "Parenté génétique"
+          ],
+          0,
+          "La flèche va de la ressource au consommateur."
+        ],
+        [
+          "O5 · § 7. Quelle source d’énergie permet la production primaire chimiosynthétique ?",
+          [
+            "Uniquement la lumière",
+            "La pression seule",
+            "Des réactions chimiques"
+          ],
+          2,
+          "Certains microorganismes tirent de l’énergie de réactions chimiques."
+        ],
+        [
+          "O6 · § 8–9. Une image satellite colorée suffit-elle à identifier une espèce de phytoplancton ?",
+          [
+            "Oui, toujours",
+            "Non, des analyses complémentaires sont nécessaires",
+            "Oui, si l’eau est bleue"
+          ],
+          1,
+          "La couleur renseigne sur les propriétés optiques ; elle n’établit pas à elle seule l’identité d’une espèce."
+        ]
+      ],
+      "quizSections": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "glossary": [
+        [
+          "Écosystème",
+          "communauté et milieu en interaction."
+        ],
+        [
+          "Salinité",
+          "teneur en sels dissous."
+        ],
+        [
+          "Zone éclairée",
+          "région où la lumière est disponible, à distinguer de la profondeur réellement productive."
+        ],
+        [
+          "Plancton",
+          "organismes surtout transportés horizontalement par les courants."
+        ],
+        [
+          "Necton",
+          "animaux nageant activement."
+        ],
+        [
+          "Benthos",
+          "organismes liés au fond."
+        ],
+        [
+          "Producteur primaire",
+          "organisme fabriquant de la matière organique à partir de carbone inorganique."
+        ],
+        [
+          "Chimiosynthèse",
+          "production fondée sur l’énergie de réactions chimiques."
+        ],
+        [
+          "Symbiose",
+          "association étroite entre organismes."
+        ],
+        [
+          "OTU",
+          "unité taxonomique opérationnelle."
+        ],
+        [
+          "Efflorescence",
+          "augmentation importante de l’abondance planctonique."
+        ]
+      ],
+      "assessmentGuide": {
+        "quiz": 2,
+        "exercise": [
+          1,
+          2,
+          4
+        ],
+        "seminar": [
+          4,
+          6,
+          7
+        ],
+        "rubric": [
+          "Exactitude scientifique : 6 points",
+          "Photosynthèse : 4 points",
+          "Chimiosynthèse : 4 points",
+          "Argumentation et exemples : 4 points",
+          "Distinction faits et hypothèses : 2 points"
+        ],
+        "answer": "Les producteurs photosynthétiques convertissent l’énergie solaire en matière organique ; cette production soutient la majorité des réseaux océaniques, jusque dans les profondeurs via les particules. Cependant, les microorganismes chimiosynthétiques des sources hydrothermales exploitent des réactions chimiques. Riftia illustre la symbiose entre un animal et des bactéries productrices. L’absence de lumière locale ne démontre pas une indépendance totale vis-à-vis du Soleil, car certains réactifs utilisés peuvent provenir des processus de surface. L’existence de ces communautés est établie ; l’existence d’écosystèmes analogues ailleurs dans le système solaire reste une hypothèse."
+      },
+      "correctionAfterAttempt": true,
+      "research": "À partir des références [8] et [9], compare une étude génétique et une observation satellitaire. Pour chacune, indique ce qui est mesuré, l’échelle de l’observation, une limite et une méthode complémentaire. Écris une hypothèse testable et un protocole permettant de la confronter à des données. Distingue clairement la production de nouvelles données et la lecture d’une publication. Ne prétends pas avoir effectué les prélèvements."
     }
   ]
 };
+
+// Modèles pédagogiques, non prédictions biologiques ou instruments de plongée.
+function marineDepthPressure(depth) {
+  return 1+depth/10;
+}
+function marineProduction(light,nutrients) {
+  return Math.min(light,nutrients);
+}
+function mountMarineLabs(root, lesson) {
+  if(lesson.id!=='ocean-monde-vivant')return;
+  const panel=document.createElement('section');
+  panel.className='card';
+  panel.innerHTML=`<h3 class="au-lab-heading" id="marine-lab">Laboratoire · Explorer la colonne d’eau</h3>
+    <p>Pression absolue approximative, en bars. Le modèle suppose une masse volumique constante. Ce n’est pas un instrument de plongée.</p>
+    <label for="marine-depth">Profondeur (m)</label><input id="marine-depth" type="range" min="0" max="4000" step="10" value="100">
+    <p role="status" id="marine-pressure-result"></p>
+    <h4>Deux facteurs limitants</h4><p>Indices fictifs de 0 à 100. Production = minimum de la lumière et des nutriments.</p>
+    <label for="marine-light">Lumière</label><input id="marine-light" type="range" min="0" max="100" step="5" value="80">
+    <label for="marine-nutrients">Nutriments</label><input id="marine-nutrients" type="range" min="0" max="100" step="5" value="20">
+    <p role="status" id="marine-production-result"></p>
+    <button type="button" id="marine-reset">Réinitialiser les modèles</button>
+    <p>Comparer A (80,20), B (30,70), C (80,70). Le modèle ne représente ni les interactions physiologiques, ni la température, ni les seuils propres aux espèces.</p>
+    <details><summary>Correction et limites</summary><p>A : 20, B : 30, C : 70. À 10 m, 100 m et 1 000 m : environ 2, 11 et 101 bars. Relire l’exercice pour interpréter les résultats.</p></details>`;
+  const depth=panel.querySelector('#marine-depth'), light=panel.querySelector('#marine-light'), nutrients=panel.querySelector('#marine-nutrients');
+  const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+  const update=()=>{
+    const z=Number(depth.value), l=Number(light.value), n=Number(nutrients.value);
+    panel.querySelector('#marine-pressure-result').textContent=fmt(z)+' m · '+fmt(marineDepthPressure(z))+' bars (approx.)';
+    panel.querySelector('#marine-production-result').textContent='Lumière '+l+' · Nutriments '+n+' · Production '+marineProduction(l,n)+' · Facteur limitant : '+(l===n?'les deux':l<n?'lumière':'nutriments');
+  };
+  [depth,light,nutrients].forEach(input=>input.addEventListener('input',update));
+  panel.querySelector('#marine-reset').addEventListener('click',()=>{depth.value=100;light.value=80;nutrients.value=20;update();});
+  update();root.append(panel);
+}
