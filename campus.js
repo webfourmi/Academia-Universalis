@@ -73,10 +73,10 @@ const campusGroups=[
 ];
 
 function showCampus() {
-  const engineering=curriculumMode()!=='libre';
+  const engineering=curriculumMode()==='mecatronique';
   const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):new Set();
   const spaces={...campusSpaces,...engineeringWorkspaces};
-  const heading=engineering?'Campus · Sciences de l’ingénieur':'Le campus universitaire';
+  const heading=engineering?'Campus · Sciences de l’ingénieur':curriculumMode()==='biologie-marine'?'Campus · Biologie marine':'Le campus universitaire';
   v.innerHTML=`<header class="campus-directory-heading">
       <h2>${heading}</h2>
       <label for="campus-space-search">Rechercher un espace</label>
@@ -264,7 +264,7 @@ function showSpace(name,projectId) {
   if(name==='Compétences et erreurs'){showCompetencies();return;}
   if(name==='Vie du campus'){showCampusLife();return;}
   if(name==='Qualité scientifique'){showEditorialQuality();return;}
-  const engineering=curriculumMode()!=='libre';
+  const engineering=curriculumMode()==='mecatronique';
   const catalog=engineering?allStudyCourses():campusCatalog();
   const due=allStudyCourses().flatMap(course=>course.lessons.filter(lesson=>{
     const review=S.reviews?.[lessonProgressKey(course.key,lesson.id)];
