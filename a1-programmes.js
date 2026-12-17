@@ -11,7 +11,8 @@ const a1SubjectIndex=[
  ['logique','Logique','Formaliser, prouver, construire un contre-modèle et évaluer des données.'],
  ['chinois','Chinois et civilisation','Communiquer en mandarin débutant et contextualiser les sources culturelles.'],
  ['methode','Méthodologie','De la question de départ au dossier reproductible.'],
- ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.']
+ ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.'],
+ ['biologie-marine','Biologie marine','Comprendre la vie océanique ; cycle I en cours d’intégration.']
 ];
 
 function showA1Course(key){
@@ -45,6 +46,11 @@ function a1SubjectBlocks(key){
 }
 
 function installA1GeneralSupplements(){
+ const marineIndex=raw[0].length;
+ if(firstYearCourses[marineIndex] || raw[0].some(entry=>entry[0]==='Biologie marine'))throw Error('Matière Biologie marine déjà installée ou index occupé');
+ raw[0].push(['Biologie marine','Les fondements de la vie océanique']);
+ subjectIcons[0].push('M3 12c4-5 10-5 14 0-4 5-10 5-14 0zm14 0 4-4v8zM7 11h.5M3 20q3-2 6 0t6 0t6 0');
+ firstYearCourses[marineIndex]=marineBiologyCourse;
  const targets=[[firstYearCourses[7],a1ChinoisSupplement.lessons],[studyMethods,a1MethodeSupplement.lessons]];
  for(const [course,newLessons] of targets){
    const existing=new Set(course.lessons.map(l=>l.id));
