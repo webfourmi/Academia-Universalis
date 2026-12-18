@@ -745,3 +745,19 @@ html {
 @media(forced-colors:active){
   #campus-tools button[aria-current],#campus-shortcuts button[aria-current]{outline:2px solid Highlight}
 }
+
+/* V1.0, phase 3 : accès unique par titre et indicateurs de progression réels. */
+#view .subject-card{display:flex;flex-direction:column;gap:.45rem;border-inline-start:1px solid var(--au-line,#d4e0d8);border-radius:16px;padding:.9rem 1rem}
+#view .subject-card .subject-heading{display:flex;align-items:center;gap:.65rem;flex-wrap:nowrap;min-width:0}
+#view .subject-card .subject-heading>svg{width:26px;height:26px;flex:0 0 26px;color:var(--au-green);padding:.35rem;box-sizing:content-box;background:#edf3ee;border-radius:10px}
+#view .subject-card h3{margin:0;min-width:0}
+#view .subject-card h3>.title-action{min-height:44px;text-align:start;white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:1.05rem;text-decoration:none}
+#view .subject-card .subject-subtitle,#view .subject-card>p{margin:0;color:#526960;font-size:.85rem;line-height:1.35;overflow-wrap:anywhere}
+.subject-progress{display:grid;gap:.3rem;margin-top:auto;padding-top:.4rem;font-size:.75rem;color:#486b5b}
+.subject-progress progress{width:100%;height:.45rem;accent-color:var(--au-green);display:block}
+#view .subject-grid{gap:.65rem}
+@media(max-width:700px){
+  #view .subject-grid{grid-template-columns:repeat(1,minmax(0,1fr))}
+  #view .subject-card{padding:.75rem .85rem;gap:.25rem}
+  #view .au-desk .next-session .session-label{font-size:.82rem;font-weight:650}
+}

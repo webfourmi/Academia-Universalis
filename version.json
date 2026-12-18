@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "note": "Nouvelle navigation mobile à cinq onglets, accueil personnalisé et profil local facultatif. Le programme du jour réutilise le planning existant ; les cours, annotations et progrès restent conservés.",
+  "note": "Nouvelle navigation mobile à cinq onglets, accueil personnalisé et profil local facultatif. Le programme du jour réutilise le planning existant ; les cours, annotations et progrès restent conservés. Les cartes matières indiquent les leçons validées et disposent d’un accès unique par titre ; les liens redondants de l’accueil sont réduits.",
   "history": [
     {
       "version": "0.99.0",

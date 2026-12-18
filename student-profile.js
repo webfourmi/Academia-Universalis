@@ -120,3 +120,14 @@ function studentTodayPanel(){
   if(slot?.kind)panel.querySelector('[data-today-activity]').onclick=()=>openPlanningActivity(slot);
   return panel;
 }
+
+// The subject summary shares the same completion rules as the curriculum and planning.
+function subjectProgressItems(courses){
+  const items=courses.filter(Boolean).flatMap(course=>(course.lessons||[]).map(lesson=>({key:lessonProgressKey(course.key,lesson.id)})));
+  return [...new Map(items.map(item=>[item.key,item])).values()];
+}
+function subjectProgressMarkup(items,label){
+  if(!items.length)return '<p class="subject-status">Cours à venir</p>';
+  const completed=items.filter(studyItemComplete).length;
+  return `<div class="subject-progress"><span>${completed} / ${items.length} leçons validées</span><progress aria-label="${e('Progression '+label)}" value="${completed}" max="${items.length}"></progress></div>`;
+}

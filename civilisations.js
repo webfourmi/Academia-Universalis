@@ -1180,12 +1180,12 @@ function guidedJourneyCard() {
   const journey = guidedJourney();
   const target = resume ? bookmark : journey.next;
   return `<article class="card next-session">
-    <p class="session-label">Ma prochaine séance</p>
+    <p class="session-label">${resume?'Reprendre ma lecture':'Ma prochaine leçon'}</p>
     ${target ? `<h3><button class="title-action" data-campus-click="${resume?'resumeReading':'openGuidedLesson'}">${e(target.lesson.title)}</button></h3>
     <p>${e(target.course.title)} · ${studyLevels[studyLevel()][1]}</p>
-    <p>${resume?'Reprendre ma lecture':'Leçon conseillée'}</p>` : '<h3>Parcours conseillé terminé</h3><p>Explore les cours ou consulte tes révisions dans Suivi.</p>'}
+    ` : '<h3>Parcours conseillé terminé</h3><p>Explore les cours ou consulte tes révisions dans Suivi.</p>'}
     <progress aria-label="Progression dans les leçons du parcours conseillé" value="${journey.completed}" max="${journey.total}"></progress>
-    <p>${journey.completed} sur ${journey.total} leçons du parcours conseillé terminées</p>
+    <p>${journey.completed} / ${journey.total} leçons du parcours validées</p>
   </article>`;
 }
 
