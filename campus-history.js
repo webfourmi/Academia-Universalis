@@ -16,8 +16,8 @@ function rememberCampusRoute(kind, fields = {}) {
   if (JSON.stringify(previous?.route) === JSON.stringify(route)) return;
   if (previous) {
     const search=previous.route?.kind==='tab'&&previous.route.tab===11&&v.querySelector('#campus-space-search');
-    const directory=search?{query:search.value,space:v.contains(document.activeElement)?document.activeElement.dataset.space:undefined}:previous.directory;
-    history.replaceState({academia:{route:previous.route,scroll:scrollY,directory}},'');
+    const directory=search?{query:search.value,group:campusDirectorySelection,space:v.contains(document.activeElement)?document.activeElement.dataset.space:undefined}:previous.directory;
+    history.replaceState({academia:{...previous,scroll:scrollY,directory}},'');
     history.pushState({academia:{route,scroll:0}},'');
   } else {
     history.replaceState({academia:{route,scroll:0}},'');
@@ -66,7 +66,10 @@ function restoreCampusRoute(entry) {
       case 'mathematiques': showMath(route.space); break;
       case 'engineering-exam': showEngineeringExam(route.id); break;
       case 'engineering-lab': showEngineeringLab(route.id); break;
-      case 'space': showSpace(route.name,route.projectId); break;
+      case 'space':
+        if(route.name==='Planning')planningViewDay=entry.planningDay;
+        showSpace(route.name,route.projectId);
+        break;
       case 'projects': showWrittenProjects(route.projectId); break;
       case 'assessment':
       case 'assessment-result': {
@@ -79,6 +82,7 @@ function restoreCampusRoute(entry) {
     }
     if(route.kind==='tab'&&route.tab===11&&entry.directory){
       const search=v.querySelector('#campus-space-search');
+      campusDirectorySelection=['','0','1','2'].includes(entry.directory.group)?entry.directory.group:'';
       search.value=entry.directory.query;
       search.dispatchEvent(new Event('input'));
       const space=[...v.querySelectorAll('[data-space]')].find(button=>button.dataset.space===entry.directory.space&&!button.closest('[hidden]'));

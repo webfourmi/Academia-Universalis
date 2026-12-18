@@ -170,6 +170,8 @@ function planningPanel(message='') {
     panel.querySelector('[data-planning-heading]').textContent=all?'Les 14 prochains jours':selected===0?'Aujourd’hui · '+new Date(planningViewDay+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):new Date(planningViewDay+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
     const empty=panel.querySelector('[data-planning-empty]');empty.hidden=visible.length>0;
     empty.textContent=all?'Aucun créneau disponible sur cette période.':plan.from&&planningViewDay>=plan.from&&planningViewDay<=plan.to?'Jour de vacances.':'Aucune séance prévue ce jour.';
+    const entry=history.state?.academia;
+    if(!restoringCampusRoute&&entry?.route?.kind==='space'&&entry.route.name==='Planning')history.replaceState({academia:{...entry,planningDay:planningViewDay}},'');
   };
   panel.querySelectorAll('[data-planning-week]').forEach(button=>button.onclick=()=>{planningViewDay=days[Number(button.dataset.planningWeek)*7].day;refreshAgenda();});
   panel.querySelector('[data-planning-all]').onclick=()=>{planningViewDay='all';refreshAgenda();};

@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const fs=require('node:fs');
+const release=JSON.parse(fs.readFileSync('version.json','utf8'));
+const journal=[{version:release.version,note:release.note},...release.history];
+const baseline=journal.findIndex(entry=>entry.version==='0.99.0');
+assert.ok(baseline>=0,'V0.99.0 doit rester dans le journal');
+const preserved=journal.slice(baseline,baseline+29);
+assert.equal(preserved.length,29);
+assert.equal(crypto.createHash('sha256').update(JSON.stringify(preserved)).digest('hex'),'af31ff5f6c8fd03aebc7b2d19348c0744b1ede52761994eb6e4cd816a798b47a','Le journal hérité doit rester intact');
+console.log('Journal V1 : les 29 entrées de la V0.99.0 sont conservées mot pour mot.');

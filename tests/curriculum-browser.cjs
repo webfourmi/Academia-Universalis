@@ -403,6 +403,15 @@ async function verifyNarrowKeyboard(browser) {
     const filteredTree=await directory.ariaSnapshot();
     assert.match(filteredTree,/status: 1 espace/);
     assert.doesNotMatch(filteredTree,/Bureau d’études/);
+    const filters=directory.getByRole('group',{name:'Catégories du campus'}).getByRole('button');
+    assert.equal(await filters.count(),4);
+    assert.deepEqual(await filters.allTextContents(),['Tous','Étudier','Expérimenter','Approfondir']);
+    assert.equal(await filters.first().getAttribute('aria-pressed'),'true');
+    for(let i=0;i<4;i++){
+      await page.keyboard.press('Tab');
+      assert.equal(await filters.nth(i).evaluate(node=>document.activeElement===node),true);
+      assert.ok((await filters.nth(i).boundingBox()).height>=44);
+    }
     await page.keyboard.press('Tab');
     const hangar=page.getByRole('button',{name:'Hangar robotique',exact:true});
     assert.equal(await hangar.evaluate(node=>document.activeElement===node),true);
@@ -414,6 +423,10 @@ async function verifyNarrowKeyboard(browser) {
     await heading.waitFor();
     assert.equal(await search.inputValue(),'hangar');
     assert.equal(await hangar.evaluate(node=>document.activeElement===node),true);
+    for(let i=3;i>=0;i--){
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await filters.nth(i).evaluate(node=>document.activeElement===node),true);
+    }
     await page.keyboard.press('Shift+Tab');
     assert.equal(await search.evaluate(node=>document.activeElement===node),true);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
