@@ -761,3 +761,38 @@ html {
   #view .subject-card{padding:.75rem .85rem;gap:.25rem}
   #view .au-desk .next-session .session-label{font-size:.82rem;font-weight:650}
 }
+
+/* V1.0, phase 4 : sommaire compact, défilant avec la leçon, et choix tactiles. */
+#view nav.lesson-jumps[aria-label="Sommaire de la leçon"]{
+  position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  gap:.35rem;background:transparent;margin:.65rem 0 1rem;padding:0;min-inline-size:0
+}
+#view nav.lesson-jumps[aria-label="Sommaire de la leçon"] button{
+  min-width:0;min-height:44px;padding:.4rem .3rem;margin:0;font:650 .83rem/1.2 var(--au-sans);
+  border:1px solid #d5e0d9;background:#f8faf8;color:#23483d;border-radius:10px;overflow-wrap:anywhere;white-space:normal
+}
+#view nav.lesson-jumps[aria-label="Sommaire de la leçon"] button:nth-child(-n+4){background:#e5eee7;border-color:#c5dacf}
+#view nav.lesson-jumps[aria-label="Sommaire de la leçon"] button:focus-visible{outline:2px solid #17665b;outline-offset:2px}
+#view .lesson-group,#view .lesson-tutor{border-radius:16px}
+#view :is([data-learning-section="quiz"],[data-learning-section="exercices"]) .quiz-option{
+  display:block;box-sizing:border-box;min-block-size:44px;padding:.65rem .7rem;margin:.4rem 0;
+  border:1px solid var(--lesson-line,#d4e0d8);border-radius:10px;background:var(--lesson-panel,#f8faf8);color:inherit;cursor:pointer;
+  line-height:1.45;overflow-wrap:anywhere;max-inline-size:100%
+}
+#view :is([data-learning-section="quiz"],[data-learning-section="exercices"]) .quiz-option input[type="radio"]{
+  width:1.1em;height:1.1em;margin-inline:0 .4em;vertical-align:-.1em;accent-color:var(--lesson-link,#17665b)
+}
+#view :is([data-learning-section="quiz"],[data-learning-section="exercices"]) .quiz-option:has(input:checked){
+  outline:2px solid var(--lesson-line,#377667);outline-offset:-2px
+}
+#view :is([data-learning-section="quiz"],[data-learning-section="exercices"]) .quiz-option:focus-within{box-shadow:0 0 0 2px var(--lesson-link,#17665b)}
+@media(max-width:700px){
+  #view nav.lesson-jumps[aria-label="Sommaire de la leçon"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+  #view nav.lesson-jumps[aria-label="Sommaire de la leçon"] button{font-size:clamp(.65rem,2.7vw,.82rem)}
+  #view .lesson-group>summary,#view .lesson-tutor>summary{min-height:44px;box-sizing:border-box;padding:.6rem 0}
+}
+#view .math-reader-settings{margin-block:0 .8rem;padding:.65rem;min-width:0}
+#view .math-reader-settings .reading-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}
+#view .math-reader-settings label{flex:1 1 7rem;min-width:0;font-size:.88rem}
+#view .math-reader-settings select{display:block;width:100%;min-width:0;min-height:44px}
+#view .math-reader-settings [role=status]:empty{display:none}

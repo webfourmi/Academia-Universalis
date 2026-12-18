@@ -130,6 +130,12 @@ function showMath(space = 'accueil') {
     if(archived)content.prepend(card);
     else content.querySelector('[data-learning-section=cours] .lesson-group-body').prepend(card);
   }
+  if(lesson){
+    const heading=v.querySelector('h2');
+    heading.classList.add('reading-title');
+    heading.after(mathReaderNavigation(content));
+    mountMathReaderSettings(content);
+  }
   v.querySelector('h2').focus();
 }
 

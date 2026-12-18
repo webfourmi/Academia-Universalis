@@ -1,0 +1,52 @@
+const assert=require('node:assert/strict');
+const {chromium,devices}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ const context=await browser.newContext({...devices['Pixel 7'],viewport:{width:320,height:844},deviceScaleFactor:1});
+ const page=await context.newPage(),errors=[];page.on('pageerror',err=>errors.push(err.message));
+ try{
+  await page.goto(process.env.CAMPUS_URL||'http://localhost:8765/');
+  const nav=page.getByRole('navigation',{name:'Sommaire de la leçon',exact:true});
+  const verifyNav=async()=>{
+    assert.deepEqual((await nav.locator('button').allTextContents()).slice(0,4),['Cours','Quiz','Notes','Tuteur']);
+    assert.equal(await nav.evaluate(el=>getComputedStyle(el).position),'static');
+    assert.ok(await nav.locator('button').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  };
+  await page.evaluate(()=>spaceLesson('biologie-marine','ocean-monde-vivant'));
+  await verifyNav();
+  await nav.getByRole('button',{name:'Laboratoire',exact:true}).click();
+  assert.ok(await page.locator('[data-learning-section="laboratoire"]').evaluate(el=>el.open));
+  await nav.getByRole('button',{name:'Quiz',exact:true}).click();
+  const quiz=page.locator('#history-quiz');
+  const option=quiz.locator('.quiz-option').first();
+  assert.ok((await option.boundingBox()).height>=44);
+  await option.click();assert.equal(await option.locator('input').isChecked(),true);
+  await page.evaluate(()=>{const form=document.querySelector('#history-quiz');for(const name of new Set([...form.querySelectorAll('input[type=radio]')].map(i=>i.name))){const input=[...form.querySelectorAll('input[type=radio]')].find(i=>i.name===name);input.click()}});
+  await quiz.getByRole('button',{name:/Corriger|Vérifier/}).first().click();
+  const score=await quiz.locator('#quiz-result').textContent();assert.match(score,/réponses correctes/);
+  await nav.getByRole('button',{name:'Notes',exact:true}).click();
+  await page.locator('#history-notes').fill('Note conservée dans le nouveau lecteur');
+  await page.locator('[data-learning-section=annotations]').getByRole('button',{name:'Enregistrer',exact:true}).click();
+  assert.equal(await page.evaluate(()=>S.notes['biologie-marine:ocean-monde-vivant']),'Note conservée dans le nouveau lecteur');
+  await page.reload();await page.evaluate(()=>spaceLesson('biologie-marine','ocean-monde-vivant','history-quiz'));
+  assert.equal(await quiz.locator('#quiz-result').textContent(),score);
+  assert.equal(await page.locator('#history-notes').inputValue(),'Note conservée dans le nouveau lecteur');
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>showMath('fondements-2'));
+  await verifyNav();
+  await nav.getByRole('button',{name:'Cours',exact:true}).click();
+  await page.getByText('Confort de lecture',{exact:true}).click();
+  await page.locator('[data-math-reader-theme]').selectOption('dark');
+  await page.locator('[data-math-reader-size]').selectOption('130');
+  assert.deepEqual(await page.evaluate(()=>[S.readingTools.theme,S.readingTools.size]),['dark',130]);
+  assert.equal(await page.locator('[data-math-content] [data-learning-section=cours]').getAttribute('data-learning-theme'),'dark');
+  await nav.getByRole('button',{name:'Quiz',exact:true}).click();
+  const math=page.locator('#math-main-quiz');
+  assert.equal(await math.isVisible(),true);assert.ok((await math.locator('.quiz-option').first().boundingBox()).height>=44);
+  await nav.getByRole('button',{name:'Tuteur',exact:true}).click();
+  assert.ok(await page.locator('[data-lesson-tutor]').evaluate(el=>el.open));
+  assert.deepEqual(errors,[]);
+  console.log('Lecteur mobile : navigation, cibles, sélection tactile, quiz et notes après rechargement.');
+ }finally{await context.close();await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

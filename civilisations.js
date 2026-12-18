@@ -948,20 +948,20 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     ${fromNote ? '<button type="button" id="return-to-note">Retour à la note</button>' : ''}
     <button id="history-back">${key==='histoire'?'Retour au cycle d’histoire':'Retour au parcours'}</button>
     <h2 class="reading-title" tabindex="-1">${curriculumBadge(key,lesson.id)}${lesson.title}</h2>
-    ${learningSection('objectifs','Objectifs, prérequis et parcours',
-      `<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
-      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${(hasAnnualInquiry||lesson.physicsExplained)?a1CharterStudyTiming():''}${prerequisiteDetails(lesson,key)}`,{open:true})}
     <nav class="lesson-jumps" aria-label="Sommaire de la leçon">
-      ${vectorApplied?'<button type="button" data-jump="a1-inquiry-opening">Avant la théorie</button>':''}
       <button type="button" data-jump="lesson-reading">Cours</button>
+      <button type="button" data-jump="history-quiz">Quiz</button>
+      <button type="button" data-jump="history-notes">Notes</button>
+      <button type="button" data-jump="lesson-tutor">Tuteur</button>
+      ${vectorApplied?'<button type="button" data-jump="a1-inquiry-opening">Avant la théorie</button>':''}
       ${lesson.dossier?'<button type="button" data-jump="lesson-dossier">Documents</button>':charterDocument?'<button type="button" data-jump="a1-charter-document">Documents</button>':''}
       ${application?'<button type="button" data-jump="lesson-exercise">Exercice</button>':''}
       ${physicsTasks?'<button type="button" data-jump="physics-practice-transfer">Problème inédit</button><button type="button" data-jump="physics-practice-delayed">Rappel J+7</button>':hasAnnualInquiry?'<button type="button" data-jump="a1-inquiry-transfer">Problème inédit</button><button type="button" data-jump="a1-inquiry-recall">Rappel J+7</button>':''}
-      <button type="button" data-jump="history-quiz">Quiz</button>
       ${directedWork?'<button type="button" data-jump="lesson-history-td">TD</button>':''}
-      <button type="button" data-jump="lesson-tutor">Tuteur</button>
-      <button type="button" data-jump="history-notes">Notes</button>
     </nav>
+    ${learningSection('objectifs','Objectifs, prérequis et parcours',
+      `<section class="learning-path" data-learning-path aria-label="Parcours de validation"></section>
+      <p class="au-reading-objective"><strong>Objectif.</strong> ${lesson.goal}</p>${(hasAnnualInquiry||lesson.physicsExplained)?a1CharterStudyTiming():''}${prerequisiteDetails(lesson,key)}`,{open:true})}
     ${vectorApplied?learningSection('avant-theorie','Avant la théorie',opening,{open:true}):''}
     ${learningSection('cours','Cours et connaissances',reading,{open:true})}
     ${documents.trim()?learningSection('documents','Documents et sources',documents):''}
@@ -1019,6 +1019,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(key==='biologie-marine')mountMarineLabs(labs,lesson);
   if(lesson.lab)labs.append(inlineEngineeringLab(lesson.lab));
   if(!labs.childElementCount)labs.closest('[data-learning-section]').remove();
+  else addReaderSectionJump(v.querySelector('.lesson-jumps'),'Laboratoire',labs.closest('[data-learning-section]'),'laboratoire');
   if(lesson.practice?.length){
     const practice=document.createElement('section');
     practice.className='card engineering-practice';
@@ -1142,6 +1143,51 @@ function guidedJourney() {
 function openGuidedLesson() {
   const {next} = guidedJourney();
   if (next) openStudyItem(next);
+}
+
+// Local navigation uses the existing section nodes; unavailable activities have no button.
+function addReaderSectionJump(nav,label,target,kind){
+  if(!target)return;
+  target.id||='reader-section-'+kind;
+  if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+  const button=document.createElement('button');
+  button.type='button';button.textContent=label;button.dataset.jump=target.id;
+  button.onclick=()=>jumpToStudySection(target.id);
+  nav.append(button);
+}
+function mathReaderNavigation(content){
+  const nav=document.createElement('nav');
+  nav.className='lesson-jumps';nav.setAttribute('aria-label','Sommaire de la leçon');
+  const sections=[['cours','Cours'],['quiz','Quiz'],['annotations','Notes'],['tuteur','Tuteur'],
+    ['objectifs','Objectifs'],['documents','Documents'],['exercices','Exercices'],
+    ['laboratoire','Laboratoire'],['travaux','Séminaire'],['recherche','Recherche']];
+  for(const [kind,label] of sections){
+    const target=kind==='tuteur'?content.querySelector('[data-lesson-tutor]'):content.querySelector(':scope > [data-learning-section="'+kind+'"]');
+    addReaderSectionJump(nav,label,target,kind);
+  }
+  return nav;
+}
+
+// Mathématiques partage les préférences existantes des autres lecteurs, sans nouvelle clé.
+function mountMathReaderSettings(content){
+  const body=content.querySelector(':scope > [data-learning-section="cours"] .lesson-group-body');
+  if(!body)return;
+  const panel=document.createElement('details');panel.className='card math-reader-settings';
+  panel.innerHTML=`<summary>Confort de lecture</summary><div class="reading-controls">
+    <label>Thème <select data-math-reader-theme><option value="light">Jour</option><option value="sepia">Papier</option><option value="dark">Nuit</option></select></label>
+    <label>Taille <select data-math-reader-size>${[100,115,130,150].map(n=>`<option value="${n}">${n} %</option>`).join('')}</select></label>
+    </div><p role="status"></p>`;
+  body.prepend(panel);
+  const theme=panel.querySelector('[data-math-reader-theme]'),size=panel.querySelector('[data-math-reader-size]');
+  const settings=()=>validReadingTools(S.readingTools)&&S.readingTools?S.readingTools:{theme:'light',size:100,marks:{}};
+  const sync=()=>{const value=settings();theme.value=value.theme;size.value=String(value.size);applyLessonAppearance(content,value);};
+  const change=()=>{
+    const next={...settings(),theme:theme.value,size:Number(size.value)};
+    if(validReadingTools(next)&&auditSave({readingTools:next}))panel.querySelector('[role=status]').textContent='Préférences enregistrées.';
+    else panel.querySelector('[role=status]').textContent='Enregistrement impossible.';
+    sync();
+  };
+  theme.onchange=change;size.onchange=change;sync();
 }
 
 function jumpToStudySection(id) {

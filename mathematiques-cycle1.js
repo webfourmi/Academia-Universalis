@@ -789,7 +789,7 @@ function mathModelQuizMarkup(quiz,complement=false,contexts={}) {
   ${quiz.map(([objective,section,question,options],i)=>`<fieldset style="min-inline-size:0"><legend>${i+1}. ${question}</legend>
     ${contexts[i]?`<p>${e(contexts[i])}</p>`:''}
     <p>Objectif ${objective+1} · <a href="#math-section-${section}" data-math-jump>Section ${section}</a></p>
-    ${options.map((option,j)=>`<p><label><input required type="radio" name="item${i}" value="${j}"> ${option}</label></p>`).join('')}
+    ${options.map((option,j)=>`<label class="quiz-option"><input required type="radio" name="item${i}" value="${j}"> ${option}</label>`).join('')}
     <p data-math-quiz-feedback role="status"></p></fieldset>`).join('')}
     <button type="submit">${complement?'Corriger les questions complémentaires':'Corriger le quiz'}</button><p data-math-quiz-score role="status"></p></form></section>`;
 }
