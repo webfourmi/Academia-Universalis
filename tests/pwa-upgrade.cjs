@@ -245,7 +245,8 @@ async function verifyUpgrade(base,version,oldCache){
     original.notes['litterature:langage-poetique:seminaire']='Analyse du poème avant la mise à jour.';
   }
   if(oldCache!=='academia-v0540'){
-    original.curriculum='mecatronique';
+    // Keep the V0.99 marine fixture; older releases exercise engineering.
+    original.curriculum??='mecatronique';
     original.engineeringProjects={'au-01':{missions:{'1':{completed:true,evidence:'Ancienne preuve AU-01'}}}};
   }
   if(['academia-v0630','academia-v0631','academia-v0632','academia-v0633','academia-v0634','academia-v0635','academia-v0636','academia-v0637','academia-v0638','academia-v0639','academia-v06310','academia-v06311','academia-v06312','academia-v0640','academia-v0641','academia-v0642','academia-v0.64.3','academia-v0.64.4'].includes(oldCache)){
@@ -509,6 +510,9 @@ async function verifyUpgrade(base,version,oldCache){
       await page.keyboard.press('Escape');
     }
     if(oldCache==='academia-v0.99.0'){
+      assert.equal(original.curriculum,'biologie-marine','Le scénario V0.99 doit réellement migrer le parcours marin');
+      assert.equal(await page.evaluate(()=>S.curriculum),original.curriculum);
+      assert.deepEqual(await page.evaluate(()=>S.studyPlan),original.studyPlan);
       await page.evaluate(()=>go(0));
       await page.locator('#student-welcome').waitFor();
       assert.equal(await page.locator('#welcome-curriculum').count(),0);
@@ -523,6 +527,10 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.evaluate(()=>S.history['biologie-marine:ocean-monde-vivant']),true);
       await page.reload();
       await page.getByRole('heading',{name:'Bonjour, Étudiant de V0.99'}).waitFor();
+      assert.equal(await page.evaluate(()=>S.curriculum),original.curriculum);
+      assert.deepEqual(await page.evaluate(()=>S.studyPlan),original.studyPlan);
+      assert.equal(await page.evaluate(()=>S.notes['biologie-marine:ocean-monde-vivant']),original.notes['biologie-marine:ocean-monde-vivant']);
+      assert.equal(await page.evaluate(()=>S.history['biologie-marine:ocean-monde-vivant']),true);
     }
     if(editedChapters.length){
       for(const [course,id] of editedChapters){
