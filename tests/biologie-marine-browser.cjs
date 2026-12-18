@@ -37,11 +37,15 @@ const {chromium}=require('playwright');
   assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
   assert.equal(await page.locator('#history-notes').inputValue(),'note marine');
   assert.equal(await page.evaluate(()=>S.notes['physique:mesures']),'note préexistante');
-  // Réception du lot 2–4 : les leçons partagent le même catalogue et moteur de quiz.
+  // Réception du lot 2–8 : les leçons partagent le même catalogue et moteur de quiz.
   for(const [id,field,value,resultPattern] of [
     ['cellule-marine','side','4',/S\/V 1,5/],
     ['origine-evolution','generations','3',/88,89/],
-    ['plancton','retention','40',/1,28 %/]
+    ['plancton','retention','40',/1,28 %/],
+    ['algues-plantes','attenuation','0.2',/13,53 %/],
+    ['invertebres','rate','4',/240 particules\/h/],
+    ['poissons-vertebres','matched','20',/100 individus/],
+    ['reseaux-trophiques','transfer','15',/33,75 kJ/]
   ]){
     await page.evaluate(id=>{const target=locateLesson('biologie-marine',id);showLesson(target.course,target.index);},id);
     await page.locator('[data-learning-section=laboratoire]>summary').click();
@@ -63,7 +67,7 @@ const {chromium}=require('playwright');
   await openFree();
   assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
   assert.equal(await page.locator('#history-notes').inputValue(),'note marine');
-  for(const id of ['cellule-marine','origine-evolution','plancton']){
+  for(const id of ['cellule-marine','origine-evolution','plancton','algues-plantes','invertebres','poissons-vertebres','reseaux-trophiques']){
     await page.evaluate(id=>{const target=locateLesson('biologie-marine',id);showLesson(target.course,target.index);},id);
     assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
     assert.equal(await page.locator('#marine-model-result').count(),1);
