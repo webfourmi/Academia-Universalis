@@ -1,0 +1,60 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const crypto=require('node:crypto');
+const context=vm.createContext({localStorage:{},document:{querySelector(){return null;}},window:{addEventListener(){}}});
+const html=fs.readFileSync('index.html','utf8');
+for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
+  if(file!=='pwa.js') vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
+}
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
+const result=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
+ const l=physique.find(l=>l.id==='puissance');
+ const start=l.powerPilot.start;
+ const baseline={sections:l.sections.slice(0,start),quiz:[l.quiz,...l.quizComplement.map(row=>row.slice(0,4))],sources:l.sources.slice(0,2),activity:l.activity,correction:l.correction,revision:l.revision-1,seminar:l.seminar,diagram:l.diagram};
+ const rendered=renderPhysicsExplained(l,x=>x);
+ return {baseline,lesson:l,start,previousStart:l.powerPilot.previousStart,
+  active:l.sections.slice(start),anchors:l.quizComplement.map(row=>row[4]),
+  rendered,lab:[5,20,60].map(t=>l.physicsAnnualLab.model(t)),
+  sameLesson:locateLesson('physique','puissance').lesson===l&&curriculumLesson('physique:puissance').lesson===l,
+  key:curriculumLesson('physique:puissance').studyKey};
+})())`,context));
+const {lesson:l,active,start}=result;
+assert.equal(crypto.createHash('sha256').update(JSON.stringify(result.baseline)).digest('hex'),'2fc3f6506a3c4419d73fd981d0bb1c7cce94db0f929dc0a01f81fb8211e3870f','Conservation intégrale des anciens passages, exercices, sources et quiz');
+assert.equal(result.previousStart,5);
+assert.equal(start,8);
+assert.equal(l.physicsExplained.start,start);
+assert.equal(l.revision,7);
+assert.equal(active.length,10);
+const words=active.map(([,text])=>text).join(' ').match(/\p{L}[\p{L}\p{M}\p{N}]*(?:[’'’-][\p{L}\p{M}\p{N}]+)*/gu).length;
+assert.ok(words>=2000&&words<=4000,'Profondeur : '+words);
+assert.equal(l.sources.length,7);
+const refs=[...active.map(([,text])=>text).join(' ').matchAll(/\[(\d+(?:,\d+)*)\]/g)].flatMap(m=>m[1].split(',').map(Number));
+assert.deepEqual([...new Set(refs)].sort(),[1,2,3,4,5,6,7]);
+assert.equal(result.baseline.quiz.length,5);
+assert.deepEqual(result.anchors,[9,13,10,10]);
+assert.ok(l.sources[3][3].endsWith('/38060.pdf'));
+assert.ok(l.glossary.length>=8);
+assert.deepEqual(result.lab,[120,30,10]);
+assert.ok(Math.abs(5.296610*0.944-5)<0.000001);
+assert.ok(Math.abs(5.296610/(12.1*2*Math.PI/60)-4.18)<0.01);
+assert.ok(Math.abs(1173.7/12.1-97)<1e-10);
+assert.ok(result.sameLesson);
+assert.ok(result.key.includes('puissance'));
+assert.equal([...result.rendered.plan.matchAll(/#lesson-section-/g)].length,10);
+for(let i=0;i<18;i++) assert.ok(result.rendered.body.includes('id="lesson-section-'+i+'"'),'Ancre '+i);
+assert.match(result.rendered.body,/physics-reference-notes/);
+assert.match(active[2][1],/147 W.*8 s de montée.*221 W/);
+if(process.argv.includes('--preview')){
+ const md=['# Travail et puissance — cours pilote','', 'Physique · Academia Universalis · version de travail (non publiée)','', 'Le texte ci-dessous est extrait du contenu intégré de la leçon. Les sources documentaires approfondissent le chapitre ; elles ne sont pas un préalable aux calculs.','', '## Objectifs','',l.goal,'','## Cours',''];
+ active.forEach(([h,t],i)=>md.push('### '+(i+1)+'. '+h,'',t,''));
+ md.push('## Laboratoire', '', 'Faire varier la durée de transfert de 600 J entre 5 et 60 s. Prévoir la puissance avant de comparer au modèle. Le graphique dans l’application représente P = 600/t.','');
+ if(l.activity)md.push('## Exercice existant','',typeof l.activity==='string'?l.activity:JSON.stringify(l.activity),'');
+ if(l.correction)md.push('<details><summary>Corrigé</summary>','',typeof l.correction==='string'?l.correction:JSON.stringify(l.correction),'','</details>','');
+ md.push('## Quiz (5 questions)','');
+ result.baseline.quiz.forEach(([q,options,answer,exp],i)=>{if(!Array.isArray(options))return;md.push('### '+(i+1)+'. '+q,'',...options.map((o,j)=>'- '+String.fromCharCode(65+j)+'. '+o),'','<details><summary>Correction</summary>','',String.fromCharCode(65+answer)+'. '+(exp||options[answer]),'','</details>','');});
+ md.push('## Glossaire','',...l.glossary.map(([name,def])=>'- **'+name+'** : '+def),'','## Sources','');
+ l.sources.forEach(([author,title,date,url,description],i)=>md.push((i+1)+'. '+author+' — ['+title+']('+url+'), '+date+'. '+(description||''),''));
+ fs.writeFileSync('docs/pilote-puissance-v1.md',md.join('\n').trimEnd()+'\n');
+}
+console.log('Pilote puissance : '+words+' mots, 10 sections, 5 QCM, 7 références, anciennes données et laboratoire vérifiés.');
