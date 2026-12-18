@@ -130,3 +130,31 @@ Statut : quatre leçons présentes sur la branche, réception complète du lot 2
 2. Intégrer le lot 5–8 en respectant les IDs réservés : algues-plantes, invertebres, poissons-vertebres, reseaux-trophiques. Reprendre les textes conversationnels complets si accessibles ; sinon documenter une édition développée de reprise. Appliquer le tableau de correction des effectifs du cours 8. Chaque cours : cinq questions /20, séminaire, sources, laboratoire et tests.
 3. Intégrer l'examen final transversal (8 QCM + analyse 6 points + synthèse 6 points) dans les deux parcours, avec conservation des résultats, notes initiales/révisées et corrections ; contrôler campus, glossaire, planning, annotations, bibliothèque, accès hors ligne, historiques et compatibilité avec la mécatronique.
 4. Réception complète du cycle, contrôle de main, génération officielle de la nouvelle version préservant le journal, tests complets et fusion seulement si validée.
+
+
+## Phase 5 — cours 5 à 8 intégrés (18/12/2026)
+
+### Réception de la phase 4
+Workflow 50174816298, commit fcea974 : terminé avec succès, les jobs static-checks (y compris C++ historique) et browser-checks réussis. Lien : https://github.com/webfourmi/Academia-Universalis/actions/runs/50174816298.
+
+### Livrables de la phase 5
+- fa345e6 : données des quatre nouvelles leçons (algues-plantes, invertebres, poissons-vertebres, reseaux-trophiques), 12 sections chacune, respectivement 1 204, 1 087, 1 137, 1 271 mots de sections. Chacune comporte 6 objectifs, 3 niveaux, prérequis, plan, schéma/tableau, document, exercice et correction, 5 questions /20, barème du séminaire /20, glossaire, 10 flashcards, rappel et travail de recherche. Les éditions développées suivent le dossier et les références retrouvés, non une transcription mot à mot des cours initiaux indisponibles.
+- Les algues et plantes marines : diversité, thalles et organes, pigments, atténuation lumineuse, kelps, herbiers, carbone bleu, floraison ; comparer l'expérience Ruiz et l'enquête 2026 ; laboratoire I/I0.
+- Invertébrés marins : porifères, cnidaires, mollusques, annélides, arthropodes, échinodermes, cténophores, tuniciers ; plans corporels et fonctions, clé de détermination, étude génomique du poulpe ; laboratoire de filtration.
+- Poissons et vertébrés marins : parentés, respiration, osmorégulation, flottabilité, reproduction, convergence, endothermie régionale, photo-identification ; laboratoire Lincoln-Petersen, cas nuls et impossibles exclus, hypothèses explicitement indiquées.
+- Réseaux trophiques : flux, positions trophiques, boucles, cascades, lecture isotopique ; tableau Wadden corrigé, six moyennes, ES et effectifs conformes au dossier de phase 2 ; laboratoire efficacité de transfert et régime mixte.
+- Sources recontrôlées : Ruiz PMID 29102072 ; 2026 DOI 10.1038/s43247-026-03631-8 ; OFB Posidonie et herbiers ; NOAA kelp ; OpenStax chapitres 23, 28, 29 et 46 ; WoRMS ; Albertin DOI 10.1038/nature14668 ; Watanabe PMC4434765 ; Correia PMID 24502668 ; Frontiers DOI 10.3389/fevo.2022.951047 ; Estes et Duggins DOI 10.2307/2937159. Aucun visuel externe copié. Les données numériques des laboratoires sont fictives. Relecture scientifique indépendante et contrôle iconographique exhaustif non réalisés.
+- 80ed626 : libellé du programme général actualisé ; 8/8 cours disponibles sur la branche, 40 questions corrigées, huit séminaires, quatre cycles annoncés dont II–IV non rédigés. Examen final non encore intégré. Identifiants, architecture, précache et stockage existants conservés, pas de publication.
+
+### Tests
+- 48 assertions V8 directes sur les 8 cours et nouveaux modèles : réussies (IDs, questions, renvois, barèmes, citations résolues, ressources, lumière, capture, cas limites, énergie et position trophique).
+- e70c277 : suite statique étendue aux 8 leçons, aux quatre nouveaux modèles et aux six lignes du tableau scientifique. Exécution avec adaptateur mémoire sur les fichiers relus du dépôt : 16 contrôles ciblés, vérifications des huit leçons et contrôles du nouveau lot réussis.
+- 7ad7093 : suite Playwright étendue aux quatre nouveaux modèles, quiz et sauvegardes après rechargement hors ligne ; syntaxe vérifiée. Workflow 50240852218 (commit 80ed626), https://github.com/webfourmi/Academia-Universalis/actions/runs/50240852218, en cours lors de la consultation ; réception automatisée complète non encore confirmée. Pas de test visuel manuel.
+- Version encore V0.98.0 sur la branche. Aucun achat ni fusion.
+
+### Point de reprise précis
+1. Consulter le workflow 50240852218 et celui du présent commit. Vérifier les logs si échec ; enregistrer résultats et corrections.
+2. **Phase 6 : examen transversal sur 20** : 8 QCM (8 points), analyse de document (6), synthèse (6), réponses attendues, barème analytique, renvois aux huit cours. Étudier l'architecture existante des examens/projets écrits, réutiliser le moteur de stockage et de restitution, éviter les doublons. Rendre l'examen visible dans les deux parcours avec même identifiant et historique initial/révisé ; tests dédiés.
+3. **Phase 7 : réception complète** : navigation retour, campus, glossaire, recherche, planning, bibliothèque, annotations, historique, quiz, examen, largeur 320/390 px et mode hors connexion, restauration des données, compatibilité mécatronique ; contrôle scientifique/editorial, droits et ressources. Vérifier main pour les éventuels changements intervenus.
+4. Si réception complète réussie, préparer la version par le générateur officiel, conserver tout le journal des mises à jour, contrôler release:check et les suites complètes ; fusion seulement après réussite et conformité à l'autorisation de publication. Les cycles II–IV restent hors périmètre.
+
