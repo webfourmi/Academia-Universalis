@@ -230,8 +230,10 @@ async function verifyPlanningAndMastery(page) {
   }
   await page.evaluate(()=>showSpace('Planning'));
   const planning=page.locator('.personal-planning');
+  await planning.getByText('Modifier mon planning',{exact:true}).click();
   for(const input of await planning.locator('[name^=day-]').all())await input.fill('60');
   await planning.getByRole('button',{name:'Enregistrer le planning'}).click();
+  await planning.getByRole('button',{name:'Tout',exact:true}).click();
   const project=planning.getByRole('button',{name:'Projet · AU-01 · Dimensionnement'});
   const lab=planning.getByRole('button',{name:/Travaux pratiques · /}).first();
   await lab.click();

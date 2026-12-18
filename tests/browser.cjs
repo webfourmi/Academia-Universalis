@@ -216,6 +216,7 @@ async function verify(browser,viewport) {
   assert.match(await page.locator('#desk-time input').inputValue(),/^12$/);
   await page.getByRole('button',{name:'Planning personnalisé',exact:true}).click();
   const planning=page.locator('.personal-planning');
+  await planning.getByText('Modifier mon planning',{exact:true}).click();
   const priority=planning.locator('select[name=priority]');
   const rect=await priority.boundingBox();
   assert.ok(rect && rect.x>=0 && rect.x+rect.width<=viewport.width,'Le select déborde du viewport');
@@ -228,6 +229,7 @@ async function verify(browser,viewport) {
   await page.getByRole('button',{name:'Enregistrer le planning'}).click();
   assert.match(await planning.locator('header').innerText(),/115 min par semaine · 2 jours/);
   assert.deepEqual((await planning.locator('.planning-agenda li span').allTextContents()).sort(),['35 min','35 min','80 min','80 min']);
+  await planning.getByRole('button',{name:'Tout',exact:true}).click();
   await planning.locator('.planning-agenda li').filter({hasText:'80 min'}).locator('button').first().click();
   const minutes=(await page.locator('#view article ol li').allTextContents()).reduce((sum,step)=>sum+Number(step.match(/(\d+) min/)[1]),0);
   assert.equal(minutes,80);

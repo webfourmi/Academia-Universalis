@@ -69,12 +69,15 @@ function plannedMinutes(plan,weekday) {
   return plan.dailyMinutes?.[weekday]??(plan.days.includes(weekday)?plan.minutes??45:0);
 }
 
-function adaptiveSchedule(plan, items, today = new Date()) {
-  const dates = Array.from({length:14},(_,offset)=>{
-    const date = new Date(today);
-    date.setDate(date.getDate()+offset);
+function planningCalendarDays(today=new Date()) {
+  return Array.from({length:14},(_,offset)=>{
+    const date=new Date(today);date.setDate(date.getDate()+offset);
     return {day:localStudyDate(date),weekday:(date.getDay()+6)%7};
-  }).filter(({day,weekday})=>plannedMinutes(plan,weekday)>0&&!(plan.from&&day>=plan.from&&day<=plan.to));
+  });
+}
+
+function adaptiveSchedule(plan, items, today = new Date()) {
+  const dates = planningCalendarDays(today).filter(({day,weekday})=>plannedMinutes(plan,weekday)>0&&!(plan.from&&day>=plan.from&&day<=plan.to));
   const used = new Set();
   const ordered = [...items].sort((a,b)=>Number(b.course.key===plan.priority)-Number(a.course.key===plan.priority));
   const previous = new Map(), lastByCourse = new Map();
@@ -124,18 +127,26 @@ function adaptiveSchedule(plan, items, today = new Date()) {
   });
 }
 
+let planningViewDay; // Selection temporaire, sans nouvelle préférence persistée.
+
 function planningPanel(message='') {
   const plan=S.studyPlan||{days:[0,2,4],minutes:S.hours*20,priority:'',from:'',to:''};
   const items=curriculumStudyItems();
   const courses=[...new Map(items.map(item=>[item.course.key,item.course])).values()];
-  const schedule=adaptiveSchedule(plan,items);
+  const now=new Date(), days=planningCalendarDays(now);
+  const schedule=adaptiveSchedule(plan,items,now);
+  if(planningViewDay!=='all'&&!days.some(d=>d.day===planningViewDay))planningViewDay=days[0].day;
   const durations=studyDays.map((_,i)=>plannedMinutes(plan,i));
   const total=durations.reduce((sum,minutes)=>sum+minutes,0);
   const panel=document.createElement('section');
   panel.className='card personal-planning';
   panel.innerHTML=`<header class="planning-heading"><h3>Planning personnalisé</h3>
     <p>${total} min par semaine · ${durations.filter(Boolean).length} jours d’étude</p></header>
-    <form>
+    <div class="planning-week-picker" role="group" aria-label="Période du planning"><button type="button" data-planning-week="0">7 prochains jours</button><button type="button" data-planning-week="1">7 suivants</button><button type="button" data-planning-all>Tout</button></div>
+    <div class="planning-day-tabs" role="group" aria-label="Choisir un jour">${days.map(({day},i)=>{const date=new Date(day+'T12:00:00');return `<button type="button" data-planning-day="${day}" data-week="${Math.floor(i/7)}" aria-label="${e(date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}"><small>${e(date.toLocaleDateString('fr-FR',{weekday:'short'}))}</small><strong>${date.getDate()}</strong></button>`;}).join('')}</div>
+    <h4 data-planning-heading></h4><p data-planning-empty aria-live="polite" hidden></p>
+    <ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites,item,lessonId,courseKey},i)=>`<li data-agenda-day="${day}"><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${item?pathBadge(item.key,studyItemComplete(item)):lessonId?pathBadge(lessonProgressKey(courseKey,lessonId),S.history?.[lessonProgressKey(courseKey,lessonId)]):''}${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>
+    <details class="planning-settings" ${message?'open':''}><summary>Modifier mon planning</summary><form>
       <fieldset><legend>Durée par jour</legend><p id="planning-hint">Laisse 0 pour un jour sans séance. Les séances durent de 5 à 240 min.</p>
       <div class="planning-days">${studyDays.map((day,i)=>`<label><span>${day}</span><input type="number" name="day-${i}" min="0" max="240" step="1" required aria-label="${day}, minutes" aria-describedby="planning-hint" value="${durations[i]}"><span aria-hidden="true">min</span></label>`).join('')}</div></fieldset>
       <label class="planning-priority">Matière prioritaire <select name="priority"><option value="">Toutes les matières</option>${courses.map(c=>`<option value="${e(c.key)}" ${c.key===plan.priority?'selected':''}>${e(c.title)} · année ${c.year||1}</option>`).join('')}</select></label>
@@ -143,8 +154,27 @@ function planningPanel(message='') {
         <label>Du <input type="date" name="from" value="${e(plan.from)}"></label>
         <label>Au <input type="date" name="to" value="${e(plan.to)}"></label></div></details>
       <button class="active">Enregistrer le planning</button><p role="status">${e(message)}</p>
-    </form>
-    <h4>Les 14 prochains jours</h4>${schedule.length?`<ol class="planning-agenda">${schedule.map(({day,minutes,kind,title,prerequisites,item,lessonId,courseKey},i)=>`<li><div><time datetime="${day}">${new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</time><span>${minutes} min</span></div>${kind?`<button type="button" class="title-action" data-slot="${i}">${planningLabels[kind]} · ${e(title)}</button>${item?pathBadge(item.key,studyItemComplete(item)):lessonId?pathBadge(lessonProgressKey(courseKey,lessonId),S.history?.[lessonProgressKey(courseKey,lessonId)]):''}${prerequisites?.length?`<small>À revoir selon tes besoins · ${e(prerequisites.join(', '))}</small>`:''}`:'Relecture ou exercice libre'}</li>`).join('')}</ol>`:'<p>Aucun créneau disponible sur cette période.</p>'}`;
+    </form></details>`;
+  const refreshAgenda=()=>{
+    const all=planningViewDay==='all';
+    const selected=days.findIndex(d=>d.day===planningViewDay);
+    const week=selected<0?0:Math.floor(selected/7);
+    panel.querySelectorAll('[data-planning-week]').forEach(button=>button.setAttribute('aria-pressed',String(!all&&Number(button.dataset.planningWeek)===week)));
+    panel.querySelector('[data-planning-all]').setAttribute('aria-pressed',String(all));
+    panel.querySelectorAll('[data-planning-day]').forEach(button=>{
+      button.hidden=all||Number(button.dataset.week)!==week;
+      button.setAttribute('aria-pressed',String(!all&&button.dataset.planningDay===planningViewDay));
+    });
+    const visible=schedule.filter(slot=>all||slot.day===planningViewDay);
+    panel.querySelectorAll('[data-agenda-day]').forEach(row=>row.hidden=!all&&row.dataset.agendaDay!==planningViewDay);
+    panel.querySelector('[data-planning-heading]').textContent=all?'Les 14 prochains jours':selected===0?'Aujourd’hui · '+new Date(planningViewDay+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):new Date(planningViewDay+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    const empty=panel.querySelector('[data-planning-empty]');empty.hidden=visible.length>0;
+    empty.textContent=all?'Aucun créneau disponible sur cette période.':plan.from&&planningViewDay>=plan.from&&planningViewDay<=plan.to?'Jour de vacances.':'Aucune séance prévue ce jour.';
+  };
+  panel.querySelectorAll('[data-planning-week]').forEach(button=>button.onclick=()=>{planningViewDay=days[Number(button.dataset.planningWeek)*7].day;refreshAgenda();});
+  panel.querySelector('[data-planning-all]').onclick=()=>{planningViewDay='all';refreshAgenda();};
+  panel.querySelectorAll('[data-planning-day]').forEach(button=>button.onclick=()=>{planningViewDay=button.dataset.planningDay;refreshAgenda();});
+  refreshAgenda();
   const form=panel.querySelector('form');
   form.onsubmit=event=>{
     event.preventDefault();
@@ -166,7 +196,7 @@ function planningPanel(message='') {
     if(auditSave({studyPlan:next})){
       const updated=planningPanel('Planning enregistré.');
       panel.replaceWith(updated);
-      updated.querySelector('button').focus({preventScroll:true});
+      updated.querySelector('.planning-settings summary').focus({preventScroll:true});
     }
   };
   panel.querySelectorAll('[data-slot]').forEach(button=>button.onclick=()=>{

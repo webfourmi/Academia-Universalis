@@ -72,6 +72,9 @@ const campusGroups=[
   ['Approfondir', ['Portfolio','Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
 ];
 
+const campusGroupIcons=['M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4z','M9 3h6m-5 0v7l-6 10h16l-6-10V3M7 15h10','M3 19h18M5 19v-8l7-7 7 7v8M9 19v-5h6v5'];
+let campusDirectorySelection='';
+
 function showCampus() {
   const engineering=curriculumMode()==='mecatronique';
   const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):curriculumMode()==='biologie-marine'?new Set(['Banc d’essai','Bureau d’études','Hangar robotique']):new Set();
@@ -82,12 +85,13 @@ function showCampus() {
       <label for="campus-space-search">Rechercher un espace</label>
       <input id="campus-space-search" type="search" autocomplete="off">
       <p role="status" id="campus-space-count"></p>
+      <div class="campus-group-picker" role="group" aria-label="Catégories du campus"><button type="button" data-campus-filter="">Tous</button>${campusGroups.map(([group],index)=>`<button type="button" data-campus-filter="${index}">${e(group)}</button>`).join('')}</div>
     </header>
     ${campusGroups.map(([group,names],index)=>`<section class="campus-directory-group" aria-labelledby="campus-group-${index}">
       <h3 id="campus-group-${index}">${e(group)}</h3>
       <div class="grid au-campus-grid">${names.filter(name=>!unavailable.has(name)).map(name=>`
         <article class="card au-campus-space" data-campus-group="${index}">
-          <h4><button type="button" class="title-action" data-space="${e(name)}">${e(name)}</button></h4>
+          <div class="campus-space-heading">${campusIcon(campusGroupIcons[index])}<h4><button type="button" class="title-action" data-space="${e(name)}">${e(name)}</button></h4></div>
           <p>${e(spaces[name])}</p>
         </article>`).join('')}</div>
     </section>`).join('')}
@@ -99,14 +103,17 @@ function showCampus() {
     const query=searchableText(search.value.trim());
     let count=0;
     for(const {card,text} of cards){
-      card.hidden=!text.includes(query);
+      card.hidden=!text.includes(query)||(campusDirectorySelection!==''&&card.dataset.campusGroup!==campusDirectorySelection);
       if(!card.hidden)count++;
     }
     for(const group of groups)group.hidden=!group.querySelector('.au-campus-space:not([hidden])');
     v.querySelector('#campus-space-count').textContent=count?count+' espace'+(count===1?'':'s'):'Aucun espace ne correspond à la recherche.';
   };
-  search.addEventListener('input',refresh);
-  refresh();
+  const chips=[...v.querySelectorAll('[data-campus-filter]')];
+  const update=()=>{chips.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.campusFilter===campusDirectorySelection)));refresh();};
+  search.addEventListener('input',()=>{if(search.value.trim())campusDirectorySelection='';update();});
+  chips.forEach(button=>button.onclick=()=>{campusDirectorySelection=button.dataset.campusFilter;search.value='';update();});
+  update();
   v.querySelectorAll('[data-space]').forEach(button=>button.onclick=()=>showSpace(button.dataset.space));
 }
 
@@ -295,7 +302,7 @@ function showSpace(name,projectId) {
   };
   const showDescription=!engineering || name==='Planning';
   v.innerHTML='<button data-campus-click="go|11">Retour aux espaces</button><h2>'+name+'</h2>'+
-    (showDescription?'<article class="card">'+activities[name]+'</article>':'');
+    (showDescription?'<article class="card">'+(name==='Planning'?'<details><summary>Rythme indicatif et révisions</summary>'+activities[name]+'</details>':activities[name])+'</article>':'');
   v.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.course,button.dataset.lessonId));
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
   if(name==='Laboratoire')v.append(engineeringLabCatalog());

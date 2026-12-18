@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const src=fs.readFileSync('audit-tools.js','utf8');
+const ctx=vm.createContext({});
+vm.runInContext(`function localStudyDate(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}`,ctx);
+vm.runInContext(src.slice(src.indexOf('function planningCalendarDays('),src.indexOf('function adaptiveSchedule(')),ctx);
+const days=vm.runInContext('planningCalendarDays(new Date(2026,11,28,12))',ctx);
+assert.equal(days.length,14);assert.equal(days[0].day,'2026-12-28');assert.equal(days[0].weekday,0);assert.equal(days[4].day,'2027-01-01');assert.equal(days[4].weekday,4);assert.equal(days[13].day,'2027-01-10');assert.equal(new Set(days.map(d=>d.day)).size,14);
+assert.match(src,/const dates = planningCalendarDays\(today\)\.filter/);
+console.log('Planning : calendrier de 14 jours, changement d’année et dates locales partagées avec le moteur.');

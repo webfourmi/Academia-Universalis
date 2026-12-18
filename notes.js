@@ -404,6 +404,8 @@ function openSubjectNotebook(subject, book) {
 function showNotebook() {
   const entries = Object.entries(S.notes).filter(([key,note])=>note.trim()&&!key.startsWith('math-carnet-'));
   const categories=entries.map(([key])=>notebookCategory(key));
+  const passageSubjects=notebookPassages().map(x=>x.target?notebookCourseSubject(x.target.course):'Autres notes');
+  const usedSubjects=new Set([...categories.map(([,subject])=>subject),...passageSubjects]);
   // Les copies verrouillées n’ont pas de bouton Modifier ; la clé de la note reste stable après le tri chronologique.
   const categoriesByKey=new Map(entries.map(([key],index)=>[key,categories[index]]));
   const subjects=[...new Set([
@@ -411,8 +413,8 @@ function showNotebook() {
     ...allStudyCourses().map(notebookCourseSubject),
     ...raw.flatMap(year=>year.map(([title])=>title)),
     ...categories.map(([,subject])=>subject),
-    ...notebookPassages().map(x=>x.target?notebookCourseSubject(x.target.course):'Autres notes')
-  ])].sort((a,b)=>a.localeCompare(b,'fr'));
+    ...passageSubjects
+  ])].sort((a,b)=>Number(usedSubjects.has(b))-Number(usedSubjects.has(a))||a.localeCompare(b,'fr'));
   if(!subjects.includes(notebookSubject))notebookSubject='';
   v.innerHTML = `<section class="study-notebook">
     <header class="notebook-cover"><h2>Mon carnet</h2></header>
@@ -420,13 +422,13 @@ function showNotebook() {
       ${['',...subjects].map((subject,index)=>`<button type="button" data-notebook-tab="${index}" aria-pressed="${subject===notebookSubject}">${e(subject||'Toutes')}</button>`).join('')}
     </nav>
     <div class="notebook-page">
-    <button type="button" data-campus-click="showSpace|Portfolio">Mon portfolio</button>
-    <div id="notebook-math" hidden></div><div id="notebook-literature" hidden></div>
-    <div class="library-filters"><label for="note-year">Année
+    <div class="library-filters notebook-filters"><label for="note-year">Année
       <select id="note-year"><option value="">Toutes</option>
       ${years.map((_,index)=>`<option value="${index+1}">Année ${index+1}</option>`).join('')}<option value="0">Autres notes</option></select>
-    </label><label for="note-search">Rechercher dans les notes de cours
-      <input type="search" id="note-search"></label></div><p id="note-count" role="status"></p>
+    </label><label for="note-search">Rechercher dans mes notes
+      <input type="search" id="note-search"></label></div>
+    <div class="notebook-tools"><p id="note-count" role="status"></p><button type="button" data-campus-click="showSpace|Portfolio">Mon portfolio</button></div>
+    <div id="notebook-math" hidden></div><div id="notebook-literature" hidden></div>
     <div id="notebook-entries">${entries.map(([key,note],index)=>`
       <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key)||engineeringExamAnswer(key)||a1WrittenEvidence(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
       <p class="note-text">${e(note)}</p>${marineExamOwnsNote(key)?`<p>Copie ou note d’examen : ouvrir l’épreuve pour consulter ou noter.</p>`:`<button type="button" data-edit-note="${index}">Modifier</button>`}</article>`).join('')}</div>
