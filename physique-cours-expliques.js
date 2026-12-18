@@ -286,8 +286,11 @@ function renderPhysicsExplained(lesson,cite){
     <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li>
     ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}
     ${Object.hasOwn(physicsExcellenceSeminars,lesson.id)?'<li><a href="#physics-excellence-seminar" data-plan-link>Nouveau séminaire de transfert</a></li>':''}</ol></nav>`;
+ const compact=lesson.powerPilot?`<div class="power-guide"><div data-power-route></div>
+    <button type="button" data-power-resume hidden>Reprendre</button>
+    <details><summary>Sommaire des séquences</summary>${plan}</details></div>`:plan;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
-    ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3>${text.split('\n\n').map((paragraph,j)=>`<p>${cite(e(paragraph))}</p>${powerFigureMarkup(lesson,i,j)}`).join('')}`).join('')}
+    ${sections.map(([heading,text],i)=>lesson.powerPilot?powerSequence(lesson,i,cite):`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3>${text.split('\n\n').map((paragraph,j)=>`<p>${cite(e(paragraph))}</p>${powerFigureMarkup(lesson,i,j)}`).join('')}`).join('')}
    ${renderPhysicsForceDiagram(lesson)}
    ${physicsPracticeCard(lesson,'memory')}
    ${methodPilot?physicsPracticeCard(lesson,'method-choice')+physicsPracticeCard(lesson,'method-transfer'):''}
@@ -295,7 +298,7 @@ function renderPhysicsExplained(lesson,cite){
  // Garder les anciennes sections au même indice : notes, sélections et signets restent associés au texte d’origine.
  const old=renderLessonPlan({...lesson,sections:lesson.sections.slice(0,start)},cite);
  const previous=`<details class="card physics-reference-notes"><summary>Fiche de révision et anciens passages annotés</summary>${old.plan.replace('>Plan du cours<','>Plan des anciens passages<')}${old.body.replaceAll('>Retour au plan du cours<','>Retour au plan des anciens passages<')}</details>`;
- return {plan,body:intro+previous};
+ return {plan:compact,body:intro+previous};
 }
 
 /* V0.63.6 · rappels de lecture et synthèses, sans réécriture des passages déjà annotables. */
@@ -477,12 +480,20 @@ function powerFigure(section,paragraph){
  const arrow=(x,y,u,v,c=green)=>`<g transform="translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})">${line('M0 0H'+Math.hypot(u-x,v-y),c,3)}${line('M-8 -4L0 0L-8 4',c,3).replace('<path', '<path transform="translate('+Math.hypot(u-x,v-y)+' 0)"')}</g>`;
  const fig=(name,title,art,caption)=>({name,title,caption,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 238" role="img" aria-label="${title}" font-family="DejaVu Sans, sans-serif"><title>${title}</title>${box(0,0,360,238,'#f3f8f6',14)}${art}</svg>`});
  switch(section+'-'+paragraph){
- case '1-2':{
+ case '0-0':{
   const lift=(x,time,power,c)=>`<g transform="translate(${x} 0)">${label(0,26,time,c,18)}
   ${line('M-55 168H55M-45 168V46H45V168','#78949a',3)}
   ${line('M0 46V66')}${box(-33,66,66,40,gold,3)}${line('M-33 66H33V106H-33Z')}
   ${label(0,91,'20 kg')}${arrow(0,157,0,115,c)}${label(0,193,power,c,17)}</g>`;
   return fig('levage','Deux caisses de 20 kg élevées de 3 m en 6 et 12 secondes',lift(82,'6 s','98,1 W',green)+lift(278,'12 s','49,05 W',rust)+line('M170 106H190M180 106V168M170 168H190')+box(159,125,42,24,'#f3f8f6')+label(180,143,'3 m')+label(180,222,'588,6 J pour chaque montée'), 'Le même travail en deux fois moins de temps demande deux fois plus de puissance moyenne.');
+ }
+ case '9-0':{
+  const row=(y,left,right)=>box(10,y,168,38,mint,6)+label(94,y+24,left,ink,14)+arrow(185,y+19,209,y+19)+box(217,y,133,38,gold,6)+label(283,y+24,right,ink,14);
+  return fig('synthese','Choix de la formule selon les données disponibles',
+   label(94,24,'Données')+label(283,24,'Puissance')+
+   row(35,'Travail et durée','W / Δt')+row(84,'Force et vitesse','F v cos θ')+
+   row(133,'Couple et rotation','τ ω')+row(182,'Courant continu','U I'),
+   'La première ligne donne une moyenne. Les trois suivantes relient des grandeurs prises au même instant. Dans chaque cas, vérifie que le résultat est en watts.');
  }
  case '2-2':
   return fig('traction','Traction de 50 N à 60 degrés par rapport au mouvement horizontal',
@@ -531,4 +542,112 @@ function powerFigureMarkup(lesson,section,paragraph){
  if(!lesson.powerPilot)return '';
  const f=powerFigure(section,paragraph);
  return f?`<figure class="power-figure" data-power-figure="${f.name}">${f.svg}<figcaption>${f.caption}</figcaption></figure>`:'';
+}
+
+// Chaque entrée associe une question, une relation, une interprétation et un piège.
+const powerSteps=[
+ ['Que change la durée du trajet ?',5,'Même charge · même hauteur','Les deux caisses gagnent autant d’énergie potentielle. La plus rapide la reçoit en deux fois moins de temps.','Choisis le système avant de comparer deux puissances.','Confondre la consommation du moteur avec l’énergie reçue par la caisse.'],
+ ['Calculer une puissance moyenne',7,'Pₘₒᵧ = W / Δt','W désigne le travail en joules et Δt la durée en secondes. Le résultat est une puissance en watts.','À travail égal, doubler la durée divise la puissance moyenne par deux.','Lire le W du travail comme une unité. Dans 30 W, le W désigne le watt.'],
+ ['Pourquoi la direction compte-t-elle ?',6,'P = F × v × cos θ','F est la force en newtons, v la vitesse en m/s et θ l’angle entre les deux vecteurs.','La composante parallèle à la vitesse détermine le signe de la puissance.','Déduire la puissance maximale à partir de la seule moyenne.'],
+ ['Lire une énergie sur une courbe',6,'W = Σ Pᵢ × Δtᵢ','Pour des paliers, multiplie chaque puissance Pᵢ par sa durée Δtᵢ, puis additionne les travaux signés.','Sur une courbe de puissance, les aires représentent des énergies.','Oublier les pauses dans la durée totale ou donner le même poids à des durées différentes.'],
+ ['Où passe l’énergie du moteur ?',6,'η = Énergie utile / Énergie reçue','Le rendement η compare deux énergies mesurées sur le même intervalle. Il est sans unité.','À régime stable, 250 W reçus et 200 W utiles laissent 50 W de pertes.','Multiplier la puissance utile par le rendement pour retrouver la puissance absorbée. Il faut diviser.'],
+ ['Passer de la force au couple',7,'P = τ × ω','Le couple τ est exprimé en N·m et la vitesse angulaire ω en rad/s.','Mesure le couple et la vitesse sur le même arbre.','Utiliser directement des tours par minute. Multiplie par 2π puis divise par 60.'],
+ ['Distinguer watts et wattheures',5,'P = U × I','En courant continu, la tension U en volts multipliée par le courant I en ampères donne la puissance en watts.','Un appareil de 24 W alimenté pendant une demi-heure à cette puissance reçoit 12 Wh.','Prendre la puissance nominale pour une mesure permanente.'],
+ ['Interpréter les données d’une éolienne',9,'5,30 MW × 0,944 ≈ 5,00 MW','Au point nominal du modèle, la génératrice convertit 94,4 % de la puissance mécanique reçue en puissance électrique.','Une puissance nominale décrit un point de fonctionnement.','Extrapoler une production annuelle sans données sur le vent et les arrêts.'],
+ ['Quelle précision peut-on annoncer ?',6,'Pₘₒᵧ = m × g × h / Δt','Pour un levage, m est la masse, g l’accélération de la pesanteur, h le gain de hauteur et Δt la durée.','Teste les deux bornes de la durée pour encadrer la puissance utile.','Remplacer le gain de hauteur par la longueur de la rampe.'],
+ ['Choisir sa méthode',5,'1 W = 1 J/s','Le watt mesure la rapidité du transfert. Le joule en mesure la quantité.','Nomme le système, précise la durée et vérifie les unités avant de conclure.','Assimiler un travail total nul à une absence de transferts individuels.']
+];
+const powerEssential=[0,1,2,3,5,9];
+const powerDeeper={'0-2':'Organisation du chapitre','1-4':'Limites de la puissance nominale','2-1':'Démontrer la formule instantanée','3-3':'Intégrer une rampe de puissance','4-3':'Comparer deux moteurs','5-1':'Démontrer la relation de rotation','6-2':'Cas du courant alternatif','7-3':'Du modèle à la production réelle','8-2':'Synchroniser les capteurs','9-2':'Préparer le séminaire'};
+const powerExample={
+ '1-2':['Calculer le travail de levage','20 × 9,81 × 3 = 588,6 J','Comparer les deux durées','588,6 ÷ 6 = 98,1 W et 588,6 ÷ 12 = 49,05 W'],
+ '3-2':['Additionner les aires','120 × 4 + 0 × 2 + 60 × 4 = 720 J','Diviser par la durée totale','720 ÷ 10 = 72 W'],
+ '5-2':['Convertir la vitesse','120 ÷ 60 = 2 tr/s, soit 4π rad/s','Appliquer le couple','3 × 4π ≈ 37,7 W']
+};
+function powerSequence(lesson,i,cite,offline=false){
+ const [title,minutes,formula,meaning,take,trap]=powerSteps[i];
+ const start=lesson.physicsExplained.start;
+ const [heading,body]=lesson.sections[start+i];
+ const blocks=body.split('\n\n').map((p,j)=>{
+  const key=i+'-'+j,more=powerDeeper[key],steps=powerExample[key];
+  const parts=p.split(/(?<=[.!?]) (?=[A-ZÀÉÈÎÇ])/u);
+  const prose=parts.map((part,k)=>`<span${k&&k%2===0?' class="power-break"':''}>${cite(e(part))}</span>`).join(' ');
+  let text=`<p data-power-paragraph="${key}" tabindex="-1">${prose}</p>`;
+  if(steps&&j>0){
+   const items=[0,2].map(n=>`<li><strong>${steps[n]}</strong><br>${steps[n+1]}</li>`).join('');
+   text=`<ol class="power-calculation">${items}</ol><details class="power-extra"><summary>Lire le raisonnement complet</summary>${text}</details>`;
+  }
+  if(more)text=`<details class="power-extra"><summary>${more}</summary>${text}</details>`;
+  const relation=j===0?`<aside class="power-rule"><strong>${formula}</strong>${meaning}</aside>`:'';
+  return text+relation+powerFigureMarkup(lesson,i,j);
+ }).join('');
+ const research=i===7?`<aside data-power-research><strong>Enquête sur le rapport NREL</strong><p>Retrouve dans le tableau 5-1 deux données de conception. Quel relevé faudrait-il ajouter pour estimer la production d’un mois ? Explique comment tu traiterais les périodes d’arrêt. ${cite('[4]')}</p></aside>`:'';
+ return `<details class="power-step" data-power-step="${i}" ${i===0?'open':''}>
+ <summary>${i+1}. ${title} <small>≈ ${minutes} min</small></summary>
+ <h3 id="lesson-section-${start+i}" tabindex="-1">${e(heading)}</h3>
+ ${blocks}${research}<aside class="power-take"><strong>À retenir</strong> ${take}</aside>
+ <aside class="power-trap"><strong>Erreur fréquente</strong> ${trap}</aside>
+ ${offline?'':`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
+}
+function bindPowerReading(view,lesson,resume){
+ const root=view.querySelector('[data-physics-explained]');
+ const steps=[...root.querySelectorAll('.power-step')];
+ const key='auPowerReading.v1',button=view.querySelector('[data-power-resume]');
+ const paragraphs=[...root.querySelectorAll('[data-power-paragraph],.power-calculation,.power-figure,.power-rule,.power-take,.power-trap')];
+ for(const el of paragraphs)if(!el.dataset.powerParagraph){
+  el.dataset.powerParagraph=el.closest('.power-step').dataset.powerStep+'-'+(el.dataset.powerFigure||el.className);
+  el.tabIndex=-1;
+ }
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(key));}catch{}
+ const target=()=>paragraphs.find(p=>p.dataset.powerParagraph===saved?.id);
+ function refresh(){
+  const p=target();
+  button.hidden=!p;
+  if(p)button.textContent='Reprendre · '+powerSteps[Number(p.closest('.power-step').dataset.powerStep)][0];
+ }
+ function restore(){
+  const p=target();
+  if(!p)return;
+  for(let el=p.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
+  p.focus({preventScroll:true});
+  window.scrollBy({top:p.getBoundingClientRect().top+(Number(saved.fraction)||0)*p.offsetHeight-innerHeight*.25,behavior:'instant'});
+ }
+ function record(){
+  const y=innerHeight*.25;
+  if(!root.isConnected||root.getBoundingClientRect().top>y||steps.at(-1).getBoundingClientRect().bottom<y)return;
+  const visible=paragraphs.filter(p=>p.getClientRects().length);
+  const p=visible.filter(el=>el.getBoundingClientRect().top<=y).at(-1)||visible[0];
+  if(!p)return;
+  saved={id:p.dataset.powerParagraph,fraction:Math.min(.95,Math.max(0,(y-p.getBoundingClientRect().top)/p.offsetHeight))};
+  try{localStorage.setItem(key,JSON.stringify(saved));}catch{}
+  refresh();
+ }
+ refresh();
+ button.onclick=restore;
+ const level=()=>S.lessonPaths?.['physique:puissance']?.selected??0;
+ function adjust(){
+  const chosen=level();
+  view.querySelector('[data-power-route]').textContent=[
+   'Essentiel · 6 séquences · environ 36 min',
+   'Universitaire · 10 séquences avec les démonstrations',
+   'Recherche · 10 séquences et une enquête sur le rapport NREL'
+  ][chosen];
+  root.querySelector('[data-power-research]').hidden=chosen!==2;
+  for(const [i,step] of steps.entries()){
+   step.classList.toggle('power-optional',!chosen&&!powerEssential.includes(i));
+   for(const extra of step.querySelectorAll('.power-extra'))extra.open=chosen>0;
+   const next=chosen?i+1:powerEssential.find(n=>n>i);
+   const advance=step.querySelector('[data-power-next]');
+   advance.textContent=steps[next]?'Suite · '+powerSteps[next][0]:'Vérifier ma compréhension';
+   advance.onclick=()=>{
+    if(steps[next])step.open=false;
+    jumpToStudySection(steps[next]?'lesson-section-'+(lesson.physicsExplained.start+next):'physics-check');
+   };
+  }
+ }
+ adjust();
+ view.querySelectorAll('[data-path-choice]').forEach(b=>b.addEventListener('click',adjust));
+ if(resume&&target())restore();
+ return record;
 }

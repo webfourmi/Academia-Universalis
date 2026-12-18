@@ -32,6 +32,7 @@ function lessonForNote(key) {
 
 function saveReading() {
   if (!readingView?.heading.isConnected) return;
+  readingView.savePower?.();
   const {heading,courseKey,lessonId} = readingView;
   try {
     const offset = Math.max(0, Math.round(window.innerHeight*.2-heading.getBoundingClientRect().top));

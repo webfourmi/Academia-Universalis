@@ -49,22 +49,38 @@ const figures=vm.runInContext('powerFigure',context);
 context.document.createElement=()=>({content:{textContent:""},set innerHTML(value){this.content.textContent=value;}});
 const offline=vm.runInContext("offlineCourseDocument({...glossaryCourses().find(c=>c.key==='physique'),lessons:[locateLesson('physique','puissance').lesson]})",context);
 for(const body of [result.rendered.body,offline]){
- assert.equal((body.match(/data-power-figure=/g)||[]).length,6);
- for(const id of ['levage','traction','aire','rendement','rotation','eolienne'])assert.ok(body.includes('data-power-figure="'+id+'"'));
+ assert.equal((body.match(/data-power-figure=/g)||[]).length,7);
+ for(const id of ['levage','traction','aire','rendement','rotation','eolienne','synthese'])assert.ok(body.includes('data-power-figure="'+id+'"'));
+}
+const {steps,more,examples,essential}=vm.runInContext('({steps:powerSteps,more:powerDeeper,examples:powerExample,essential:powerEssential})',context);
+assert.equal(essential.reduce((total,i)=>total+steps[i][1],0),36);
+for(const body of [result.rendered.body,offline]){
+ assert.equal((body.match(/data-power-step=/g)||[]).length,10);
+ assert.equal((body.match(/class="power-extra"/g)||[]).length,13);
+ assert.equal((body.match(/class="power-rule"/g)||[]).length,10);
+ assert.equal((body.match(/class="power-trap"/g)||[]).length,10);
 }
 if(process.argv.includes('--preview')){
  fs.mkdirSync('docs/puissance',{recursive:true});
- const md=['# Travail et puissance — cours pilote','', 'Physique · Academia Universalis · version de travail (non publiée)','', 'Le texte ci-dessous est extrait du contenu intégré de la leçon. Les sources documentaires approfondissent le chapitre ; elles ne sont pas un préalable aux calculs.','', '## Objectifs','',l.goal,'','## Cours',''];
+ const md=['# Travail et puissance — cours pilote','', 'Physique · Academia Universalis · version de travail (non publiée)','', 'Ouvre les séquences à ton rythme. En parcours Essentiel, suis les étapes 1, 2, 3, 4, 6 et 10 (environ 36 min). Le parcours Universitaire comprend les dix séquences et les démonstrations. En Recherche, mène aussi l’enquête de la séquence 8.','', '## Objectifs','',l.goal,'','## Cours',''];
  active.forEach(([h,t],i)=>{
-  md.push('### '+(i+1)+'. '+h,'');
+  const [title,minutes,formula,meaning,take,trap]=steps[i];
+  md.push('<details'+(i===0?' open':'')+'><summary><strong>'+(i+1)+'. '+title+'</strong> · '+minutes+' min'+(essential.includes(i)?'':' · complément')+'</summary>','','### '+h,'');
   t.split('\n\n').forEach((paragraph,j)=>{
-   md.push(paragraph,'');
+   const key=i+'-'+j,calc=examples[key],fold=more[key]||(calc?'Lire le raisonnement complet':'');
+   if(calc)md.push('1. **'+calc[0]+'** — '+calc[1],'2. **'+calc[2]+'** — '+calc[3],'');
+   if(fold)md.push('<details><summary>'+fold+'</summary>','');
+   md.push(paragraph.replace(/([.!?] [^.!?]+[.!?]) (?=[A-ZÀÉÈÎÇ])/gu,'$1\n\n'),'');
+   if(fold)md.push('</details>','');
+   if(!j)md.push('> **'+formula+'**','>','> '+meaning,'');
    const f=figures(i,j);
    if(!f)return;
    const file='puissance/'+f.name+'.svg';
    fs.writeFileSync('docs/'+file,f.svg.replace('width="100%"','width="360" height="238"')+'\n');
    md.push('!['+f.title+']('+file+')','','*'+f.caption+'*','');
   });
+  if(i===7)md.push('**Recherche** — Retrouve dans le tableau 5-1 deux données de conception. Quel relevé faudrait-il ajouter pour estimer la production d’un mois ? Explique comment tu traiterais les périodes d’arrêt.','');
+  md.push('**À retenir** — '+take,'','**Erreur fréquente** — '+trap,'','</details>','');
  });
  md.push('## Laboratoire', '', 'Faire varier la durée de transfert de 600 J entre 5 et 60 s. Prévoir la puissance avant de comparer au modèle. Le graphique dans l’application représente P = 600/t.','');
  if(l.activity)md.push('## Exercice existant','',typeof l.activity==='string'?l.activity:JSON.stringify(l.activity),'');

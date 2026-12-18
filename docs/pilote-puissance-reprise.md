@@ -33,3 +33,13 @@ Six schémas originaux accompagnent les calculs des sections 2, 3, 4, 5, 6 et 8.
 Contrôles locaux réussis — 38/38 suites statiques, cohérence de la version, décompte des six figures dans chaque sortie, syntaxe du test navigateur et inspection visuelle des six dessins rendus avec librsvg. Chromium local indisponible. Le test navigateur de cette révision vérifie les figures sur mobile, au rechargement hors ligne et dans la copie HTML.
 
 Reprise — contrôler GitHub Actions pour le commit illustré, vérifier le rendu à 320 et 390 px et relever le retour sur la lisibilité. Pour corriger un dessin, modifier powerFigure dans physique-cours-expliques.js, régénérer avec node tests/physics-power-pilot.cjs --preview et relancer npm run test:static et npm run test:browser. Aucune fusion effectuée.
+
+## Phase 2 — confort de lecture, 18 décembre 2026
+
+Le pilote seul utilise dix séquences dépliables de cinq à neuf minutes estimées. Le bouton Suite suit le parcours choisi dans les objectifs. Essentiel suit 1, 2, 3, 4, 6 et 10 (36 minutes estimées hors quiz). Universitaire déplie les raisonnements. Recherche ajoute une enquête sur le document technique. Les durées sont indicatives. Les sept schémas comprennent le levage en ouverture et une nouvelle synthèse. La copie HTML embarque les séquences et illustrations. Le Markdown de réception se régénère avec node tests/physics-power-pilot.cjs --preview.
+
+Dans l’application seulement, auPowerReading.v1 conserve dans le stockage local un identifiant de bloc et une fraction de sa hauteur. Le bouton Reprendre et la reprise générale utilisent ce repère. Aucune modification du format des annotations ni des notes. Le repère reste propre à cet appareil. Si la mise en page change, le positionnement dans le bloc est approximatif.
+
+Contrôles locaux — 38/38 suites statiques réussies, cohérence du manifeste de version et contrôle Git réussis, sept figures et dix séquences présentes dans les deux rendus, synthèse inspectée avec librsvg. Trois tests navigateur adaptés après les échecs du premier pilote (nouveau glossaire, nouveau laboratoire, réouverture du panneau quiz). Syntaxe vérifiée. Chromium local indisponible. Contrôle navigateur fonctionnel restant sur GitHub Actions.
+
+Reprise — lire le résultat de la CI du commit de confort sur audit-profondeur-v1. Vérifier la réouverture du bon passage, les trois parcours et les figures à 320 et 390 px, puis recueillir le retour de lecture avant généralisation ou fusion. Complexité moyenne pour les contrôles (Sol moyen), haute pour une extension éditoriale à d’autres leçons (Sol élevé).

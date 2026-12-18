@@ -3568,7 +3568,7 @@ function offlineCourseDocument(course) {
         ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
       </details>`).join(''):'';
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
-    const sectionText=(sections,active=false)=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map((paragraph,j)=>`<p>${text(paragraph)}</p>${active&&lesson.powerPilot?powerFigureMarkup(lesson,index,j):''}`).join('')}${
+    const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
       lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():
       index===2&&lesson.periodOverview?lesson.periodOverview:
       lesson.id==='evolution-humaine'&&index===4?historyCycleEvidence(lesson):''}`).join('');
@@ -3578,7 +3578,7 @@ function offlineCourseDocument(course) {
     const courseSections=lesson.historyProofReading?[...lesson.sections.slice(0,-1),lesson.historyProofReading,lesson.sections.at(-1)]:lesson.sections;
     const main=vectorApplied?`<section aria-label="Avant la théorie"><h3>Avant la théorie</h3>${a1InquirySetupMarkup(a1)}<p>${text(a1[0])}</p><p>${text(a1[1])}</p></section>
       ${engineeringVectorReading()}${mathMouvementSources()}
-      <details><summary>Exemple guidé du parcours ingénieur</summary><p>${text(mathematiquesAppliqueesA1WorkedCases[lesson.id][1])}</p></details>`+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p>`:''):chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3>${physicsInquirySetup(inquiry)}<p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+sectionText(lesson.sections.slice(chapter.start),true)+
+      <details><summary>Exemple guidé du parcours ingénieur</summary><p>${text(mathematiquesAppliqueesA1WorkedCases[lesson.id][1])}</p></details>`+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p>`:''):chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3>${physicsInquirySetup(inquiry)}<p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+(lesson.powerPilot?lesson.sections.slice(chapter.start).map((_,i)=>powerSequence(lesson,i,t=>t,true)).join(''):sectionText(lesson.sections.slice(chapter.start)))+
       `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p>
       <h3>Problème inédit</h3><p>${text(physicsPracticeData(lesson,'transfer')[0])}</p>
       <p>Pour enregistrer une tentative, ouvrir le corrigé ou faire le rappel à J+7, utilise le cours dans le campus, même hors connexion.</p>
@@ -3591,7 +3591,7 @@ function offlineCourseDocument(course) {
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
   }).join('');
   return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
-    <style>.power-figure{margin:1rem auto;max-width:28rem;break-inside:avoid}.power-figure svg{display:block;width:100%}body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}pre{max-width:100%;overflow-x:auto}summary{cursor:pointer}</style>
+    <style>.power-step{padding:.75rem 0;border-bottom:1px solid #b8cbc5}.power-step summary{font-weight:bold}.power-step aside{margin:1rem 0;padding:.75rem;background:white}.power-rule strong,.power-break{display:block;margin-top:.7rem}.power-figure{margin:1rem auto;max-width:28rem;break-inside:avoid}.power-figure svg{display:block;width:100%}body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}pre{max-width:100%;overflow-x:auto}summary{cursor:pointer}</style>
     <h1>${text(course.title)}</h1><p>Academia Universalis · Année ${course.year||1} · Copie du ${localStudyDate()}</p><p>Les références externes s’ouvrent avec Internet. Pour retrouver tes notes et enregistrer ta progression, ouvre le campus.</p>
     <h2 id="sommaire">Sommaire</h2><ol>${course.lessons.map((lesson,index)=>`<li><a href="#lecon-${index+1}">${text(isMouvement(lesson)?mathMouvementDossier.title:lesson.title)}</a></li>`).join('')}</ol>${lessons}</html>`;
 }

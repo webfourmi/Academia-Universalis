@@ -12,7 +12,7 @@ const {chromium,devices}=require('playwright');
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await open();
   assert.equal(await page.locator('#history-progress').getAttribute('max'),'36');
-  assert.equal(await page.evaluate(()=>courseCampusActivities(firstYearCourses[3],'Laboratoire').filter(a=>a.section==='lesson-physics-lab').length),36);
+  assert.equal(await page.evaluate(()=>courseCampusActivities(firstYearCourses[3],'Laboratoire').filter(a=>a.section==='lesson-physics-lab').length),37);
   const titles=[];
   for(let i=1;i<=6;i++){
    const cycle=page.locator('section[aria-labelledby=physics-cycle-'+i+']');
@@ -111,6 +111,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await page.locator('#exam-revised-'+exam+' + div').innerText(),'Bilan révisé avec unités.');
   assert.equal(await page.locator('#exam-second-'+exam+' + div').innerText(),'18');
   assert.deepEqual(errors,[]);
-  console.log('Physique A1 mobile : 36 leçons, 36 laboratoires, navigation, carnet et examen annuel hors connexion.');
+  console.log('Physique A1 mobile : 36 leçons annuelles, 37 laboratoires, navigation, carnet et examen annuel hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

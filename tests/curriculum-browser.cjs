@@ -19,7 +19,8 @@ async function verifyEngineering(page) {
       &&lesson.glossary?.length&&lesson.assessmentGuide)
     .map(lesson=>[course.key,lesson.id])
   ));
-  assert.equal(lessonRefs.length,75);
+  assert.equal(lessonRefs.length,76);
+  assert.ok(lessonRefs.some(([course,id])=>course==='physique'&&id==='puissance'));
   assert.ok(lessonRefs.some(([course,lesson])=>course==='logique'&&lesson==='validite'));
   for(const [course,lesson] of lessonRefs){
     await page.evaluate(([course,lesson])=>spaceLesson(course,lesson),[course,lesson]);

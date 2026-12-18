@@ -840,3 +840,20 @@ html {
 .physics-explained .power-figure { margin: 1.4rem auto; max-width: 28rem; break-inside: avoid; }
 .physics-explained .power-figure svg { display: block; width: 100%; height: auto; }
 .physics-explained .power-figure figcaption { margin-top: .55rem; line-height: 1.5; font-size: .96em; }
+.power-guide, .power-step { margin: .8rem 0; line-height: 1.6; }
+.power-guide details { margin-top: .5rem; }
+.power-step { border-block-end: 1px solid #829d9a77; padding-block-end: .7rem; }
+.power-step > summary { cursor:pointer; font-weight:650; padding:.65rem 0; }
+.power-step small { display:inline-block; font-weight:400; white-space:nowrap; }
+.power-step.power-optional > summary::after { content:" · Facultatif"; font-weight:400; font-size:.86em; }
+.power-step p { max-width:64ch; line-height:1.75; }
+.power-break { display:block; margin-top:.75em; }
+.power-step aside, .power-calculation { margin:1rem 0; padding:.85rem 1rem; border-inline-start:3px solid #309887; background:#30988712; border-radius:.3rem; }
+.power-step .power-trap { border-color:#c7823d; background:#c7823d12; }
+.power-step aside > strong { display:block; }
+.power-step .power-rule strong { font-size:1.18em; margin-bottom:.4rem; overflow-wrap:anywhere; }
+.power-calculation { padding-inline-start:2.1rem; }
+.power-calculation li + li { margin-top:.7rem; }
+.power-extra { margin:.85rem 0; }
+.power-extra > summary { cursor:pointer; font-weight:600; }
+.power-step button, .power-guide button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }

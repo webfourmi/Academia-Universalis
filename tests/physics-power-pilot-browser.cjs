@@ -21,6 +21,25 @@ const {chromium,devices}=require('playwright');
   assert.equal(await reading.locator('h3[id^=lesson-section-]').count(),10);
   assert.match(await reading.textContent(),/12,1 tr\/min.*1 173,7 tr\/min/);
   assert.equal(await reading.locator('a[href^="http"]').count(),0);
+  const steps=reading.locator('.power-step');
+  assert.equal(await steps.count(),10);
+  assert.equal(await reading.locator('.power-step[open]').count(),1);
+  assert.equal(await reading.locator('.power-optional').count(),4);
+  await reading.locator('[data-power-next="0"]').click();
+  assert.ok(await page.locator('#lesson-section-9').isVisible());
+  for(const level of [1,2,0]){
+   await page.locator('[data-path-choice="'+level+'"]').click();
+   assert.equal(await reading.locator('.power-extra[open]').count(),level?13:0);
+   assert.equal(await reading.locator('[data-power-research]').evaluate(el=>el.hidden),level!==2);
+  }
+  await page.evaluate(()=>{
+   const p=document.querySelector('[data-power-paragraph="1-1"]');
+   window.scrollBy({top:p.getBoundingClientRect().top-innerHeight*.25+8,behavior:'instant'});
+   saveReading();
+  });
+  await page.reload();await open();
+  await page.locator('[data-power-resume]').click();
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.powerParagraph),'1-1');
   assert.equal(await page.locator('#lesson-section-5').isVisible(),false);
   await page.evaluate(()=>jumpToStudySection('lesson-section-5'));
   const old=page.locator('#lesson-section-5 + p + details.passage-tools');
@@ -54,9 +73,10 @@ const {chromium,devices}=require('playwright');
   assert.equal(await rotationLink.getAttribute('href'),'#lesson-section-13');
   await rotationLink.click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-13');
+  await steps.evaluateAll(nodes=>nodes.forEach(node=>node.open=true));
   for(const width of [320,390]){
    await page.setViewportSize({width,height:800});
-   assert.equal(await diagrams.count(),6);
+   assert.equal(await diagrams.count(),7);
    assert.ok(await diagrams.evaluateAll(figures=>figures.every(f=>{
     const svg=f.querySelector('svg');
     return svg.getBoundingClientRect().width>0&&svg.getAttribute('aria-label')&&f.querySelector('figcaption').textContent.length>35&&f.scrollWidth<=f.clientWidth+2;
@@ -65,15 +85,16 @@ const {chromium,devices}=require('playwright');
   }
   await context.setOffline(true);
   await page.reload();await open();
-  assert.equal(await diagrams.count(),6);
+  assert.equal(await diagrams.count(),7);
   assert.equal(await page.evaluate(()=>{
    const c=glossaryCourses().find(c=>c.key==='physique');
    const doc=new DOMParser().parseFromString(offlineCourseDocument({...c,lessons:c.lessons.filter(l=>l.id==='puissance')}),'text/html');
    return doc.querySelectorAll('figure[data-power-figure] svg').length;
-  }),6);
+  }),7);
   assert.equal(await reading.locator('h3[id^=lesson-section-]').count(),10);
   assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:puissance:5'].note),'Ancien repère puissance');
   assert.equal(await page.evaluate(()=>S.notes['physique:puissance']),'Note historique puissance');
+  await page.evaluate(()=>jumpToStudySection('history-quiz'));
   assert.match(await main.locator('#quiz-result').textContent(),/Réponse correcte/);
   assert.match(await complement.getByRole('status').textContent(),/4 \/ 4/);
   assert.ok(await lab.count());
