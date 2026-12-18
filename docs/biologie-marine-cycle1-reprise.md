@@ -178,3 +178,8 @@ Workflow 50174816298, commit fcea974 : terminé avec succès, les jobs static-ch
 1. Consulter le workflow du commit contenant l'examen et les deux workflows précédents. Lire les journaux si échec, corriger sur la branche et relancer.
 2. Tester de bout en bout les accès, mobile 320/390 px, persistance des copies/notes initiales et révisées, retour depuis le corrigé, progression, portfolio, Carnet, planning, campus, glossaire, recherche, bibliothèque, mode hors ligne, sauvegarde/restauration, non-régression des autres cours et de mécatronique. Réception manuelle, revue scientifique indépendante et contrôle des droits secondaires encore à effectuer.
 3. Vérifier main au moment de publier, générer la nouvelle version par les scripts officiels en préservant l'historique, exécuter release:check et les suites complètes. Ne fusionner qu'après réussite et conformité à l'autorisation de publication. Les cycles II à IV restent à rédiger. Aucun achat ni déploiement à cette étape.
+
+### Contrôle après commit
+- Commit atomique 1ccec5f (10 fichiers) : workflow 50242016005, https://github.com/webfourmi/Academia-Universalis/actions/runs/50242016005, static-checks (npm run test:static) réussi ; browser-checks en cours, test navigateur pas encore lancé à la dernière consultation.
+- Comparaison GitHub main → branche après commit : 30 commits en avance, 0 en retard, main à 4da03b1 ; vérifier de nouveau au moment de publier.
+- Aucun merge et aucun déploiement. Reprendre par les résultats de la CI 50242016005 et du commit documentaire.
