@@ -8,9 +8,9 @@ assert.match(read('index.html'),/<script src="biologie-marine-data\.js"><\/scrip
 assert.ok(read('sw.js').includes("'./biologie-marine-data.js'"));
 console.log('Biologie marine : '+checks.length+' contrôles ciblés OK.');
 
-const lot=new Function(read('biologie-marine-data.js')+'\nreturn {course:marineBiologyCourse,ids:marineCycleOneIds,cube:marineCube,osmosis:marineOsmosis,selection:marineSelection,migration:marineMigration,carbon:marineExport};')();
+const lot=new Function(read('biologie-marine-data.js')+'\nreturn {course:marineBiologyCourse,ids:marineCycleOneIds,cube:marineCube,osmosis:marineOsmosis,selection:marineSelection,migration:marineMigration,carbon:marineExport,light:marineLight,filter:marineFilter,recapture:marineRecapture,energy:marineTrophicEnergy,pt:marineTrophicPosition};')();
 assert.deepEqual(lot.course.lessons.map(l=>l.id),lot.ids.slice(0,lot.course.lessons.length));
-assert.ok(lot.course.lessons.length>=4);
+assert.equal(lot.course.lessons.length,8);
 for(const l of lot.course.lessons){
  assert.equal(l.quizItems.length,5,l.id);
  assert.ok(l.quizItems.every(q=>q[1][q[2]]&&q[3]),l.id);
@@ -29,3 +29,19 @@ assert.equal(lot.selection(10,1),50);
 assert.deepEqual(lot.migration(50,450),{amplitude:400,distance:800});
 assert.ok(Math.abs(lot.carbon(1000,.2,.4)[3]-12.8)<1e-8);
 console.log('Biologie marine : '+lot.course.lessons.length+' leçons, quiz, barèmes, sources et modèles contrôlés.');
+
+assert.ok(Math.abs(lot.light(10,.2)-13.5335)<.001);
+assert.equal(lot.light(0,.4),100);
+assert.equal(lot.filter(2,100,.6),120);
+assert.equal(lot.filter(0,100,.6),0);
+assert.equal(lot.recapture(40,50,10),200);
+assert.equal(lot.recapture(40,50,20),100);
+assert.equal(lot.recapture(40,50,0),null);
+assert.equal(lot.recapture(40,50,45),null);
+assert.ok(Math.abs(lot.energy(10000,.15)[2]-33.75)<1e-8);
+assert.ok(lot.energy(10000,0).every(x=>x===0));
+assert.equal(lot.pt(.3),3.3);
+assert.equal(lot.pt(0),3);
+assert.equal(lot.pt(1),4);
+assert.deepEqual(lot.course.lessons[7].diagram[2].map(r=>r.slice(1)),[['2,1','0,1','14'],['2,2','0,1','21'],['2,4','0,2','13'],['3,2','0,1','18'],['3,4','0,0 (arrondi)','10'],['3,5','0,1','8']]);
+console.log('Biologie marine : modèles des leçons 5–8 et tableau scientifique vérifiés.');
