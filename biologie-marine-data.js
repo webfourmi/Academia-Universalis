@@ -5,7 +5,7 @@ const marineBiologyCourse = {
   "subject": "Biologie marine",
   "title": "Biologie marine · Les fondements",
   "year": 1,
-  "introduction": "Comprendre la vie dans les océans, du milieu physique aux réseaux trophiques. Cycle I : quatre leçons disponibles sur huit prévues sur cette branche de développement.",
+  "introduction": "Comprendre la vie dans les océans, du milieu physique aux réseaux trophiques. Cycle I : huit leçons disponibles ; examen transversal en préparation. Les cycles II à IV restent à rédiger.",
   "lessons": [
     {
       "id": "ocean-monde-vivant",
@@ -1523,6 +1523,1452 @@ const marineBiologyCourse = {
           "remediation": "Relire les sections correspondantes puis refaire le laboratoire."
         }
       ]
+    },
+    {
+      "id": "algues-plantes",
+      "title": "Les algues et les plantes marines",
+      "goal": "Distinguer les lignées photosynthétiques, expliquer la structure des herbiers et des forêts de kelp, modéliser la lumière et analyser les effets thermiques sur la posidonie.",
+      "prerequisite": "Cours 1 à 4 : photosynthèse, cellule eucaryote, évolution, production primaire et lumière.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Sous la surface, deux organismes aux longues lames peuvent se ressembler sans appartenir à la même lignée. Une posidonie fleurit comme un végétal terrestre ; un kelp est une grande algue brune. O1 distinguer algues et plantes ; O2 relier pigments et absorption ; O3 expliquer les contraintes de lumière ; O4 comparer les habitats structurés ; O5 analyser une expérience de floraison ; O6 proposer une étude de terrain. Essentiel : sections 2–8 ; universitaire : documents et laboratoire ; recherche : séminaire et protocole."
+        ],
+        [
+          "Des producteurs aux histoires évolutives différentes",
+          "Le mot algue est un terme fonctionnel et morphologique, non le nom d’un clade unique. Il couvre des organismes eucaryotes photosynthétiques très éloignés, des cellules du phytoplancton aux macroalgues fixées sur le fond. Les cyanobactéries sont des bactéries photosynthétiques, pas des algues eucaryotes. Les plantes à fleurs marines appartiennent au groupe des angiospermes : leurs ancêtres terrestres se sont adaptés à l’immersion. [1,2]\n\nLes algues vertes et rouges partagent une histoire des plastes avec les plantes ; les algues brunes appartiennent aux straménopiles. La présence de chlorophylle ne suffit donc pas à établir une parenté proche. Une ressemblance de forme peut résulter de contraintes communes, par exemple la nécessité d’exposer une grande surface à la lumière."
+        ],
+        [
+          "Algues vertes, rouges et brunes",
+          "Les ulves, souvent vertes et en feuillets, illustrent les chlorophytes. Les algues rouges comprennent des formes filamenteuses, des lames et des algues calcaires ; leurs phycobiliprotéines contribuent à capter la lumière. Les algues brunes, dont les laminaires, possèdent notamment la fucoxanthine, qui contribue à leur teinte. Dans chacun de ces groupes, les pigments accessoires transmettent une partie de l’énergie captée aux systèmes photosynthétiques. [1]\n\nUn thalle est un appareil végétatif non différencié en véritables racines, tiges et feuilles comme chez une plante vasculaire. Le crampon d’une laminaire fixe le thalle ; le stipe soutient les lames, qui captent la lumière. Certaines espèces ont des flotteurs. Les substances dissoutes peuvent être acquises sur les surfaces du thalle ; un crampon ne fonctionne pas comme une racine d’angiosperme."
+        ],
+        [
+          "La posidonie : une plante à fleurs",
+          "Posidonia oceanica est endémique de Méditerranée. Ses feuilles rubanées émergent de rhizomes, tiges modifiées dont partent des racines. Les rhizomes horizontaux colonisent le sédiment ; les rhizomes verticaux peuvent contribuer à suivre l’accumulation sédimentaire. Les fleurs et fruits témoignent de la reproduction sexuée, tandis que la croissance clonale étend certains individus. [2]\n\nUn herbier rassemble des pousses ; le nombre de pousses ne correspond pas nécessairement au nombre d’individus génétiques. La reproduction sexuée peut recombiner les caractères, mais produire des fleurs n’implique ni production effective de graines viables, ni recrutement de jeunes plantes. Ces étapes doivent être étudiées séparément."
+        ],
+        [
+          "Lumière, profondeur et matières dissoutes",
+          "La photosynthèse nécessite de la lumière et des ressources chimiques ; la respiration consomme une partie de la matière organique produite. La transparence de l’eau, les particules, les épiphytes et la profondeur modifient la lumière reçue. Le spectre se transforme avec la profondeur, et les effets varient entre eaux côtières et océaniques. Les pigments ne déterminent donc pas à eux seuls la limite de distribution.\n\nDans un modèle simple, l’éclairement I(z)=I₀ exp(−kz), avec z en mètres et k en m⁻¹. Si k=0,1 m⁻¹, à 10 m il reste environ 37 % de l’éclairement de surface ; à 20 m, 14 %. Ce modèle suppose un coefficient constant et ne prévoit pas directement la survie. Une eau plus trouble correspond ici à un k plus grand."
+        ],
+        [
+          "Les forêts de kelp",
+          "Des algues brunes de grande taille forment des habitats tridimensionnels. Les lames modifient localement la lumière et les mouvements de l’eau ; les crampons et surfaces offrent des lieux de vie à de nombreux organismes. Les brouteurs, les tempêtes, les variations thermiques et la disponibilité des nutriments influencent le développement du kelp. [3]\n\nLa forêt n’est pas un simple stock végétal. Elle fournit des ressources aux organismes qui consomment les lames, mais aussi aux consommateurs de particules et de débris transportés vers d’autres habitats. Une diminution de la couverture modifie l’architecture et les relations trophiques. Les causes doivent être distinguées par observation et expérience."
+        ],
+        [
+          "Les services écologiques des herbiers",
+          "Les feuilles et rhizomes ralentissent l’eau, retiennent des sédiments et offrent refuge ou alimentation à de nombreuses espèces. Les matières organiques issues de la production locale ou apportées de l’extérieur peuvent s’accumuler dans les sédiments : une composante du carbone bleu. [4]\n\nIl faut distinguer production de biomasse, stock présent et flux net de carbone. Un herbier à forte croissance ne stocke pas nécessairement durablement tout son carbone ; la respiration, la décomposition, les exportations et les perturbations interviennent. Les ancrages, la turbidité et certaines modifications côtières peuvent endommager ces habitats. La restauration ne remplace pas automatiquement la protection du milieu existant."
+        ],
+        [
+          "Reproduction et perturbation thermique",
+          "Une algue peut alterner plusieurs phases reproductrices ; une plante à fleurs combine reproduction sexuée et multiplication clonale. L’investissement en croissance et reproduction dépend de l’état physiologique et des conditions environnementales. Chez la posidonie, un épisode chaud peut coïncider avec une floraison, mais aussi avec un affaiblissement de la croissance des feuilles. Une réponse reproductive n’est donc pas un indicateur simple du bon état de santé. [5,6]\n\nPour évaluer un changement, on suit aussi densité des pousses, croissance, mortalité, recrutement et température. On distingue effet immédiat, récupération ultérieure et conséquences à long terme."
+        ],
+        [
+          "Atlas documentaire",
+          "Observer la notice morphologique de l’OFB [2] : comparer feuille, rhizome, racine, fruit, puis les photographies de kelp de la NOAA [3]. Reconstituer deux dessins légendés sur papier, sans confondre lames et feuilles véritables. En l’absence d’échelle, ne pas déduire une longueur à partir d’une photographie. Comparer les structures par fonction (fixation, exposition à la lumière) et par origine anatomique (thalle ou organe végétal). Aucun visuel externe n’est reproduit."
+        ],
+        [
+          "Cabinet de recherche : floraison et réchauffement",
+          "Ruiz et ses collègues ont soumis des posidonies à un épisode chaud artificiel de six semaines en mésocosme. La floraison a concerné la plupart des plants chauffés mais aucun témoin, alors que le développement foliaire était diminué. [5] C’est un argument expérimental en faveur de l’effet déclencheur du réchauffement dans ces conditions.\n\nUne étude publiée en 2026 a examiné 442 sites méditerranéens après les épisodes chauds de 2022 ; 76 % présentaient une floraison. [6] L’étendue géographique renforce l’intérêt écologique, mais des variables environnementales et les différences de populations peuvent moduler l’association. Ni l’expérience ni le relevé ne suffisent à démontrer un bénéfice durable pour l’herbier. Comparer les deux plans d’étude : manipulation contrôlée d’un facteur d’un côté, observation distribuée dans l’espace de l’autre."
+        ],
+        [
+          "Laboratoire et enquête",
+          "Comparer deux eaux fictives, k=0,1 et 0,2 m⁻¹, à 10 m. Le modèle donne 36,8 % et 13,5 % de lumière restante. Calculer à quelle profondeur il ne reste que 10 % (résoudre z=ln(10)/k). Ne pas assimiler ce seuil arbitraire à la limite biologique d’une espèce.\n\nConcevoir un suivi non destructif sur des photographies de quadrats : même surface, localisation, saison, méthode de comptage ; plusieurs stations ; noter la densité de pousses et la couverture. Pour tester une association avec la température, recueillir des mesures répétées et prendre en compte profondeur et transparence. Ne pas prélever de posidonie protégée."
+        ],
+        [
+          "Synthèse",
+          "Les algues ne forment pas un groupe évolutif unique ; les phanérogames marines sont des plantes à fleurs. Lumière et autres facteurs limitent leur production. Forêts de kelp et herbiers structurent les habitats, mais leurs mécanismes de croissance et de reproduction diffèrent. Croiser expérience, observations et suivi pluriannuel permet de comprendre leur réponse aux perturbations sans confondre floraison et résilience."
+        ]
+      ],
+      "diagram": [
+        "Comparer deux organismes fixés",
+        [
+          "Critère",
+          "Laminaire",
+          "Posidonie"
+        ],
+        [
+          [
+            "Groupe",
+            "Algue brune",
+            "Angiosperme"
+          ],
+          [
+            "Fixation",
+            "Crampon",
+            "Racines et rhizome"
+          ],
+          [
+            "Surface éclairée",
+            "Lame",
+            "Feuille"
+          ],
+          [
+            "Reproduction sexuée",
+            "Cycles algaux",
+            "Fleurs et graines"
+          ]
+        ]
+      ],
+      "dossier": "Examiner les notices OFB [2,4] et NOAA [3], puis comparer l’expérience Ruiz [5] au suivi méditerranéen [6]. Distinguer preuves expérimentales et association.",
+      "activity": "1. À z=10 m, calculer I/I₀ pour k=0,1 et 0,2 m⁻¹. 2. Calculer les profondeurs à 10 % d’éclairement. 3. Expliquer pourquoi une hausse de floraison ne prouve pas une amélioration de l’état d’un herbier. 4. Proposer deux mesures complémentaires.",
+      "correction": "1. exp(−1)=36,8 % et exp(−2)=13,5 %. 2. ln(10)/0,1=23,0 m et ln(10)/0,2=11,5 m. 3. La croissance foliaire était diminuée dans l’expérience ; reproduction, survie et recrutement sont distincts. 4. Suivre la densité des pousses et la survie/recrutement sur plusieurs saisons.",
+      "quizItems": [
+        [
+          "O1. La posidonie est-elle une algue ?",
+          [
+            "Oui, une algue brune",
+            "Non, une plante à fleurs",
+            "Oui, une cyanobactérie"
+          ],
+          1,
+          "Elle possède racines, rhizomes, feuilles et fleurs."
+        ],
+        [
+          "O2. Le crampon d’un kelp est-il une racine ?",
+          [
+            "Non, c’est un organe de fixation du thalle",
+            "Oui, il produit des graines",
+            "Oui, il transporte la sève comme une racine"
+          ],
+          0,
+          "Les structures de fixation ne sont pas homologues."
+        ],
+        [
+          "O3. Si k augmente à profondeur constante ?",
+          [
+            "Plus de lumière",
+            "Même lumière",
+            "Moins de lumière"
+          ],
+          2,
+          "L’exponentielle décroît lorsque k augmente."
+        ],
+        [
+          "O4. Qu'est-ce qu'un herbier peut fournir ?",
+          [
+            "Uniquement de l’oxygène",
+            "Des refuges et une stabilisation des sédiments",
+            "Aucune ressource alimentaire"
+          ],
+          1,
+          "Son architecture et sa production affectent l’habitat."
+        ],
+        [
+          "O5–O6. Une floraison après chaleur démontre-t-elle une résilience durable ?",
+          [
+            "Oui, toujours",
+            "Non, il faut mesurer croissance, survie et recrutement",
+            "Oui, si elle touche la majorité des sites"
+          ],
+          1,
+          "La réponse reproductive n’est pas une preuve de bonne santé à long terme."
+        ]
+      ],
+      "quizSections": [
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "seminar": "Les herbiers peuvent-ils s’adapter au réchauffement ? Rédiger 300–450 mots à partir de [5,6]. Distinguer plasticité, adaptation évolutive, succès reproducteur et santé à long terme. Barème /20 : Exactitude scientifique : 5 points ; Mécanismes : 5 points ; Analyse des preuves : 4 points ; Limites : 3 points ; Argumentation : 3 points.",
+      "seminarCorrection": "La floraison peut être une réponse plastique à la température ; une adaptation génétique suppose des changements héréditaires entre générations. L’expérience établit un déclenchement dans ses conditions, l’étude régionale documente l’étendue de la réponse. La croissance réduite empêche de conclure à un bénéfice sans mesures de recrutement, mortalité et persistance. Proposer un suivi répété avec témoins et facteurs environnementaux.",
+      "flashcards": [
+        [
+          "Thalle ?",
+          "Appareil végétatif sans différenciation en vrais organes vasculaires."
+        ],
+        [
+          "Kelp ?",
+          "Grande algue brune."
+        ],
+        [
+          "Posidonie ?",
+          "Angiosperme marine."
+        ],
+        [
+          "Rhizome ?",
+          "Tige modifiée."
+        ],
+        [
+          "Crampon ?",
+          "Fixation du thalle."
+        ],
+        [
+          "k plus grand ?",
+          "Atténuation lumineuse plus forte."
+        ],
+        [
+          "Reproduction clonale ?",
+          "Multiplication sans fusion de gamètes."
+        ],
+        [
+          "Carbone bleu ?",
+          "Carbone des systèmes côtiers marins, notamment sédimentaire."
+        ],
+        [
+          "Floraison = résilience ?",
+          "Non."
+        ],
+        [
+          "Mésocosme ?",
+          "Système expérimental contrôlé représentant une partie d’un écosystème."
+        ]
+      ],
+      "glossary": [
+        [
+          "Thalle",
+          "Appareil végétatif des algues."
+        ],
+        [
+          "Crampon",
+          "Structure de fixation."
+        ],
+        [
+          "Fucoxanthine",
+          "Pigment accessoire caractéristique notamment des algues brunes."
+        ],
+        [
+          "Rhizome",
+          "Tige modifiée portant pousses et racines."
+        ],
+        [
+          "Angiosperme",
+          "Plante à fleurs."
+        ],
+        [
+          "Herbier marin",
+          "Habitat dominé par des plantes marines à fleurs."
+        ],
+        [
+          "Kelp",
+          "Grandes algues brunes des laminariales."
+        ],
+        [
+          "Atténuation",
+          "Diminution de l’éclairement dans l’eau."
+        ],
+        [
+          "Plasticité",
+          "Variation de phénotype en réponse au milieu."
+        ],
+        [
+          "Mésocosme",
+          "Dispositif expérimental à échelle intermédiaire."
+        ],
+        [
+          "Recrutement",
+          "Arrivée de nouveaux individus dans une population."
+        ]
+      ],
+      "sources": [
+        [
+          "OpenStax",
+          "Biology 2e · Groups of Protists",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists",
+          "Manuel, diversité algale.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "OFB",
+          "Posidonie (Posidonia oceanica)",
+          "s. d.",
+          "https://ofb.gouv.fr/especes/posidonie-posidonia-oceanica",
+          "Notice et anatomie, lien original.",
+          "français",
+          "18/12/2026"
+        ],
+        [
+          "NOAA",
+          "What is a kelp forest?",
+          "s. d.",
+          "https://oceanservice.noaa.gov/facts/kelp.html",
+          "Habitat de kelp.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "OFB",
+          "Les herbiers de posidonies",
+          "s. d.",
+          "https://ofb.gouv.fr/les-herbiers-de-posidonies",
+          "Services écologiques.",
+          "français",
+          "18/12/2026"
+        ],
+        [
+          "Ruiz et al.",
+          "Experimental evidence of warming-induced flowering in the Mediterranean seagrass Posidonia oceanica · DOI 10.1016/j.marpolbul.2017.10.037",
+          "2018",
+          "https://pubmed.ncbi.nlm.nih.gov/29102072/",
+          "Étude contrôlée, résumé public.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "Communications Earth & Environment",
+          "Mass flowering of the seagrass Posidonia oceanica after 2022 record-breaking marine heatwaves, a Pan-Mediterranean study · DOI 10.1038/s43247-026-03631-8",
+          "2026",
+          "https://www.nature.com/articles/s43247-026-03631-8",
+          "Étude régionale ouverte.",
+          "anglais",
+          "18/12/2026"
+        ]
+      ],
+      "research": "Construire un tableau comparant expérience et enquête régionale : unité d’étude, variable explicative, mesure de réponse, témoins, biais. Proposer un suivi sur trois saisons sans prélèvement.",
+      "plan": [
+        [
+          0,
+          "Notions et mécanismes"
+        ],
+        [
+          5,
+          "Écologie et applications"
+        ],
+        [
+          8,
+          "Documents, enquête et synthèse"
+        ]
+      ],
+      "quiz": [
+        "O1. La posidonie est-elle une algue ?",
+        [
+          "Oui, une algue brune",
+          "Non, une plante à fleurs",
+          "Oui, une cyanobactérie"
+        ],
+        1,
+        "Elle possède racines, rhizomes, feuilles et fleurs."
+      ],
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          7,
+          8,
+          10
+        ],
+        "seminar": [
+          6,
+          8,
+          9
+        ],
+        "rubric": [
+          "Exactitude scientifique : 5 points",
+          "Mécanismes : 5 points",
+          "Analyse des preuves : 4 points",
+          "Limites : 3 points",
+          "Argumentation : 3 points"
+        ],
+        "answer": "La floraison peut être une réponse plastique à la température ; une adaptation génétique suppose des changements héréditaires entre générations. L’expérience établit un déclenchement dans ses conditions, l’étude régionale documente l’étendue de la réponse. La croissance réduite empêche de conclure à un bénéfice sans mesures de recrutement, mortalité et persistance. Proposer un suivi répété avec témoins et facteurs environnementaux."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : définitions ; J+3 : mécanismes ; J+7 : refaire le laboratoire ; J+14 : interpréter les documents ; J+30 : reprendre le séminaire.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "O5–O6. Une floraison après chaleur démontre-t-elle une résilience durable ?",
+          "answer": "La réponse reproductive n’est pas une preuve de bonne santé à long terme.",
+          "notionIds": [],
+          "difficulty": "application",
+          "remediation": "Relire les sections associées, puis refaire l’exercice."
+        }
+      ]
+    },
+    {
+      "id": "invertebres",
+      "title": "Les invertébrés marins",
+      "goal": "Reconnaître les grands embranchements, comparer leurs plans d’organisation et fonctions, expliquer leurs rôles écologiques et interpréter un résultat génomique.",
+      "prerequisite": "Cours 2–5 : cellules, parenté évolutive, plancton et producteurs.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Une étoile de mer, une éponge et un poulpe appartiennent au règne animal, mais leurs structures, sens et modes d’alimentation diffèrent profondément. O1 comprendre le caractère pratique du terme invertébrés ; O2 reconnaître les principaux plans d’organisation ; O3 relier structure et fonction ; O4 expliquer leur place dans les habitats ; O5 interpréter une étude génomique ; O6 construire une observation quantifiée. Essentiel : sections 2–8 ; universitaire : documents et atelier ; recherche : séminaire."
+        ],
+        [
+          "Parentés : raisonner en arbre",
+          "Les invertébrés sont les animaux dépourvus de colonne vertébrale. Le terme exclut une branche des chordés et ne correspond pas à un groupe monophylétique. Les échinodermes partagent une histoire évolutive plus récente avec les chordés qu’avec les mollusques. [1,2]\n\nLes caractères observables — symétrie, segmentation, enveloppe, cavités, développement des larves — permettent de proposer des identifications. Un arbre de parenté s’appuie aussi sur les caractères moléculaires. Il n’ordonne pas les espèces modernes par degré de perfection : une éponge contemporaine possède une histoire évolutive aussi longue que celle d’un poulpe moderne depuis leur ancêtre commun."
+        ],
+        [
+          "Porifères : filtrer un volume d’eau",
+          "Les éponges possèdent des canaux et chambres par lesquels circule l’eau. Les choanocytes, cellules flagellées munies d’une collerette, participent à ce courant et à la capture de particules. Des cellules mobiles assurent notamment la distribution de ressources. Des spicules minéraux ou des fibres de spongine peuvent contribuer au soutien. [1]\n\nL’alimentation dépend du volume d’eau et de la concentration des particules, ainsi que de la taille retenue. La filtration ne se traduit pas par une élimination totale de toutes les substances. À l’échelle de l’habitat, une éponge peut modifier la disponibilité de ressources dissoutes et particulaires."
+        ],
+        [
+          "Cnidaires : polypes et méduses",
+          "Les anémones, coraux et méduses possèdent des cnidocytes, cellules spécialisées dans la capture et la défense. Leur organisation est souvent radiaire ; des formes polypes sont fixées, des formes méduses nagent. Certaines lignées alternent ces formes, d’autres non. Les coraux constructeurs de récifs déposent un squelette calcaire ; de nombreux coraux tropicaux vivent avec des symbiotes photosynthétiques. [1]\n\nLe blanchissement peut être associé à la perte de symbiotes ou de pigments lors d’un stress. Un corail blanchi n’est pas nécessairement mort, mais son fonctionnement peut être compromis. Toutes les espèces de coraux ne sont pas tropicales ni dépendantes d’une symbiose photosynthétique."
+        ],
+        [
+          "Mollusques : un plan commun, des fonctions multiples",
+          "Un manteau, une masse viscérale et un pied musculaire constituent des repères importants du plan mollusque, modifié selon les lignées. Les bivalves, comme les moules, filtrent des particules ; leur coquille comporte deux valves. Les gastéropodes exploitent des ressources variées, avec ou sans coquille visible. Les céphalopodes possèdent des bras issus de la transformation du pied, un système sensoriel élaboré et, chez beaucoup, des chromatophores contribuant à changer rapidement leur apparence. [1]\n\nLa radula est présente chez de nombreux mollusques, mais absente chez les bivalves. Certains céphalopodes ont une coquille interne ou réduite ; l’absence de coquille externe ne suffit pas à les exclure du groupe. Les adaptations fonctionnelles se comprennent en comparant plusieurs espèces plutôt qu’un seul exemple."
+        ],
+        [
+          "Annélides et arthropodes",
+          "Les annélides comprennent de nombreux vers marins segmentés ; certaines espèces fouissent les sédiments, les irriguent ou construisent des tubes. Ces activités peuvent modifier l’oxygénation et les échanges chimiques du sédiment : c’est la bioturbation. Les arthropodes possèdent des appendices articulés et une cuticule nécessitant des mues lors de la croissance. Les crustacés marins incluent copépodes, krill, crevettes, crabes et balanes. [1]\n\nUne balane adulte fixée semble très différente d’une crevette, mais son développement larvaire et ses caractères anatomiques éclairent sa parenté. Les fonctions de locomotion et d’alimentation des appendices varient selon le mode de vie."
+        ],
+        [
+          "Échinodermes et autres formes",
+          "Les étoiles de mer, oursins et holothuries sont des échinodermes. Beaucoup possèdent une symétrie pentaradiaire adulte, alors que leurs larves présentent une symétrie bilatérale. Le système aquifère intervient notamment dans la locomotion et l’alimentation via des pieds ambulacraires. Le squelette interne est constitué d’éléments calcaires. [1,2]\n\nLes cténophores, malgré leur apparence gélatineuse, se distinguent des cnidaires notamment par leurs rangées de palettes ciliées. Les tuniciers, souvent filtrants à l’état adulte, sont des chordés non vertébrés. Un inventaire des animaux marins dépasse donc largement les catégories courantes du rivage."
+        ],
+        [
+          "Fonctions écologiques et cycles de vie",
+          "Filtration, broutage, prédation, décomposition et bioturbation connectent les organismes aux cycles de matière. Des larves planctoniques peuvent relier des habitats éloignés ; la dispersion dépend des courants, de la durée larvaire et des conditions d’installation. Un adulte sessile peut ainsi avoir un stade mobile.\n\nLa diversité fonctionnelle ne se résume pas au nombre d’espèces. Deux animaux filtrants peuvent retenir des tailles de particules différentes ou vivre dans des zones distinctes. Les changements de communautés peuvent donc modifier les processus même lorsque la richesse spécifique semble stable."
+        ],
+        [
+          "Atlas et identification",
+          "Consulter les figures du chapitre 28 d’OpenStax [1] et le registre taxonomique WoRMS [3]. Pour une éponge, une anémone, une moule, un crabe et une étoile de mer, relever trois caractères positifs et un critère d’incertitude. Chercher le nom scientifique accepté et la classification. Un nom commercial ou vernaculaire peut désigner plusieurs espèces ; une photographie de loin ne révèle pas toujours les critères diagnostiques. Les images restent liées à leurs notices originales."
+        ],
+        [
+          "Cabinet de recherche : le génome du poulpe",
+          "Albertin et ses collègues ont séquencé et annoté le génome d’Octopus bimaculoides en 2015. L’étude a proposé 33 638 gènes codant des protéines. [4] Ce nombre dépend de la méthode d’assemblage et d’annotation ; il n’est pas une mesure de l’intelligence. Comparer les gènes homologues, leur régulation, leur expression dans les tissus et les caractères anatomo-fonctionnels permet de formuler des hypothèses plus spécifiques.\n\nUn génome ne suffit pas à établir la performance d’un comportement. Pour étudier l’apprentissage, il faudrait des tests reproductibles contrôlant l’expérience antérieure, la motivation et les conditions sensorielles. Lire l’article en distinguant données de séquence, prédictions de gènes et interprétations évolutives."
+        ],
+        [
+          "Laboratoire : filtration simplifiée",
+          "Un filtre fictif traverse 2 L d’eau par heure, contenant 100 particules par litre. Si 60 % des particules traversant le filtre sont retenues, on obtient 120 particules par heure, et 480 en quatre heures. Le modèle suppose un apport renouvelé de même concentration, une efficacité constante et aucun rejet. Un animal réel peut ajuster son débit, sélectionner les particules ou interrompre la filtration.\n\nAvec des images, construire une clé de détermination en utilisant des caractères visibles : appendices articulés, deux valves, organisation radiaire et pores. Prévoir une catégorie indéterminée. Ne pas manipuler d’animaux vivants, notamment les organismes urticants, pour compléter l’exercice."
+        ],
+        [
+          "Synthèse",
+          "Les invertébrés marins regroupent de nombreuses lignées et fonctions. Leur anatomie, développement et génomes fournissent des indices de parenté et d’adaptation. Ils assurent des transferts de matière, modifient les habitats et participent aux réseaux trophiques. L’identification et la quantification exigent des critères explicites, des échelles et une reconnaissance des limites."
+        ]
+      ],
+      "diagram": [
+        "Repères de détermination",
+        [
+          "Embranchement",
+          "Caractère illustratif",
+          "Exemple"
+        ],
+        [
+          [
+            "Porifères",
+            "Canaux et choanocytes",
+            "Éponge"
+          ],
+          [
+            "Cnidaires",
+            "Cnidocytes",
+            "Anémone"
+          ],
+          [
+            "Mollusques",
+            "Manteau",
+            "Moule"
+          ],
+          [
+            "Annélides",
+            "Segmentation",
+            "Arénicole"
+          ],
+          [
+            "Arthropodes",
+            "Appendices articulés",
+            "Crabe"
+          ],
+          [
+            "Échinodermes",
+            "Système aquifère",
+            "Oursin"
+          ]
+        ]
+      ],
+      "dossier": "Examiner les figures du chapitre 28 [1] et les noms acceptés sur WoRMS [3]. Comparer avec le travail génomique d’Albertin [4].",
+      "activity": "1. Filtre : 2 L/h, 100 particules/L, capture 60 %. Calculer la capture horaire et en quatre heures. 2. Débit doublé, concentration identique : résultat ? 3. Expliquer pourquoi le terme invertébrés ne désigne pas un clade et pourquoi un nombre de gènes ne mesure pas l’intelligence.",
+      "correction": "1. 2×100×0,60=120 particules/h ; 480 en quatre heures. 2. 240/h, si l’efficacité reste constante. 3. Le groupe exclut les vertébrés malgré leurs parentés à l’intérieur des animaux ; les comportements dépendent de nombreux facteurs, dont expression des gènes, organisation nerveuse et apprentissage.",
+      "quizItems": [
+        [
+          "O1. Les invertébrés forment-ils un clade unique ?",
+          [
+            "Oui",
+            "Non, le terme exclut les vertébrés",
+            "Oui, uniquement en mer"
+          ],
+          1,
+          "Il s’agit d’un regroupement informel."
+        ],
+        [
+          "O2. Quelles cellules caractérisent les cnidaires ?",
+          [
+            "Choanocytes",
+            "Ostéocytes",
+            "Cnidocytes"
+          ],
+          2,
+          "Elles servent notamment à la capture et à la défense."
+        ],
+        [
+          "O3. Quel animal possède des appendices articulés ?",
+          [
+            "Crabe",
+            "Moule",
+            "Éponge"
+          ],
+          0,
+          "Les crabes sont des arthropodes."
+        ],
+        [
+          "O4. Quel processus modifie physiquement le sédiment ?",
+          [
+            "La photosynthèse seule",
+            "La bioturbation",
+            "L’endothermie"
+          ],
+          1,
+          "Les organismes fouisseurs remanient le fond."
+        ],
+        [
+          "O5–O6. Les 33 638 gènes prédits mesurent-ils directement l’intelligence ?",
+          [
+            "Oui",
+            "Non, l’annotation et les comportements sont distincts",
+            "Oui si on compare à un humain"
+          ],
+          1,
+          "Le nombre de gènes ne donne pas une mesure de cognition."
+        ]
+      ],
+      "quizSections": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "seminar": "Pourquoi les invertébrés sont-ils indispensables à l’étude d’un écosystème marin ? Comparer trois embranchements et leurs fonctions, puis discuter le lien entre génome et phénotype avec [4]. 300–450 mots. Barème /20 : Exactitude scientifique : 5 points ; Mécanismes : 5 points ; Analyse des preuves : 4 points ; Limites : 3 points ; Argumentation : 3 points.",
+      "seminarCorrection": "Comparer par exemple filtration des éponges, remaniement du sédiment par les annélides et prédation des étoiles. Relier formes, ressources et habitat ; les fonctions diffèrent à l’intérieur des groupes. L’annotation du poulpe renseigne sur son génome, mais pas directement sur ses aptitudes. Les observations et expériences fonctionnelles sont complémentaires.",
+      "flashcards": [
+        [
+          "Porifère ?",
+          "Éponge."
+        ],
+        [
+          "Choanocyte ?",
+          "Cellule contribuant au courant et à la capture de particules."
+        ],
+        [
+          "Cnidocyte ?",
+          "Cellule spécialisée des cnidaires."
+        ],
+        [
+          "Radula ?",
+          "Structure de traitement de nourriture chez de nombreux mollusques."
+        ],
+        [
+          "Manteau ?",
+          "Tissu caractéristique des mollusques."
+        ],
+        [
+          "Mue ?",
+          "Renouvellement de l’enveloppe externe."
+        ],
+        [
+          "Bioturbation ?",
+          "Remaniement du sédiment par des organismes."
+        ],
+        [
+          "Pieds ambulacraires ?",
+          "Structures du système aquifère des échinodermes."
+        ],
+        [
+          "Sessile ?",
+          "Fixé à un substrat."
+        ],
+        [
+          "Annotation génomique ?",
+          "Identification et prédiction d’éléments fonctionnels d’un génome."
+        ]
+      ],
+      "glossary": [
+        [
+          "Embranchement",
+          "Rang taxonomique regroupant des classes."
+        ],
+        [
+          "Monophylétique",
+          "Comprend un ancêtre commun et tous ses descendants."
+        ],
+        [
+          "Choanocyte",
+          "Cellule flagellée à collerette des éponges."
+        ],
+        [
+          "Cnidocyte",
+          "Cellule spécialisée des cnidaires."
+        ],
+        [
+          "Polype",
+          "Forme corporelle typique de nombreux cnidaires."
+        ],
+        [
+          "Radula",
+          "Structure buccale râpeuse de nombreux mollusques."
+        ],
+        [
+          "Manteau",
+          "Tissu recouvrant la masse viscérale des mollusques."
+        ],
+        [
+          "Bioturbation",
+          "Remaniement biologique des sédiments."
+        ],
+        [
+          "Exosquelette",
+          "Structure de soutien externe."
+        ],
+        [
+          "Système aquifère",
+          "Système de canaux et pieds ambulacraires des échinodermes."
+        ],
+        [
+          "Annotation",
+          "Attribution de caractéristiques à une séquence génomique."
+        ]
+      ],
+      "sources": [
+        [
+          "OpenStax",
+          "Biology 2e · Chapter 28 Summary",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/28-chapter-summary",
+          "Synthèse des embranchements.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "OpenStax",
+          "Biology 2e · Chordates",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/29-1-chordates",
+          "Parentés des deutérostomiens.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "WoRMS",
+          "World Register of Marine Species",
+          "s. d.",
+          "https://marinespecies.org/about.php",
+          "Registre taxonomique expert.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "Albertin et al.",
+          "The octopus genome and the evolution of cephalopod neural and morphological novelties · Nature 524, 220–224 · DOI 10.1038/nature14668",
+          "2015",
+          "https://www.nature.com/articles/nature14668",
+          "Étude primaire, annotation génomique.",
+          "anglais",
+          "18/12/2026"
+        ]
+      ],
+      "research": "Choisir trois espèces sur WoRMS et justifier leur classification à partir de documents. Pour le poulpe, formuler une hypothèse reliant expression d’un gène et tissu, puis indiquer une autre expérience nécessaire.",
+      "plan": [
+        [
+          0,
+          "Notions et mécanismes"
+        ],
+        [
+          5,
+          "Écologie et applications"
+        ],
+        [
+          8,
+          "Documents, enquête et synthèse"
+        ]
+      ],
+      "quiz": [
+        "O1. Les invertébrés forment-ils un clade unique ?",
+        [
+          "Oui",
+          "Non, le terme exclut les vertébrés",
+          "Oui, uniquement en mer"
+        ],
+        1,
+        "Il s’agit d’un regroupement informel."
+      ],
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          7,
+          8,
+          10
+        ],
+        "seminar": [
+          6,
+          8,
+          9
+        ],
+        "rubric": [
+          "Exactitude scientifique : 5 points",
+          "Mécanismes : 5 points",
+          "Analyse des preuves : 4 points",
+          "Limites : 3 points",
+          "Argumentation : 3 points"
+        ],
+        "answer": "Comparer par exemple filtration des éponges, remaniement du sédiment par les annélides et prédation des étoiles. Relier formes, ressources et habitat ; les fonctions diffèrent à l’intérieur des groupes. L’annotation du poulpe renseigne sur son génome, mais pas directement sur ses aptitudes. Les observations et expériences fonctionnelles sont complémentaires."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : définitions ; J+3 : mécanismes ; J+7 : refaire le laboratoire ; J+14 : interpréter les documents ; J+30 : reprendre le séminaire.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "O5–O6. Les 33 638 gènes prédits mesurent-ils directement l’intelligence ?",
+          "answer": "Le nombre de gènes ne donne pas une mesure de cognition.",
+          "notionIds": [],
+          "difficulty": "application",
+          "remediation": "Relire les sections associées, puis refaire l’exercice."
+        }
+      ]
+    },
+    {
+      "id": "poissons-vertebres",
+      "title": "Les poissons et les vertébrés marins",
+      "goal": "Comparer les grands groupes de vertébrés, expliquer respiration, flottabilité et osmorégulation, analyser les adaptations et les méthodes de suivi.",
+      "prerequisite": "Cours 1–6 : milieu physique, évolution, cellule, plancton et plans d’organisation animaux.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Un hippocampe, un requin et un dauphin traversent l’eau de façons différentes. Leurs ressemblances fonctionnelles peuvent masquer des parentés éloignées. O1 distinguer les groupes de vertébrés marins ; O2 expliquer les échanges gazeux et hydrominéraux ; O3 relier locomotion et flottabilité ; O4 comparer les stratégies thermiques ; O5 interpréter des études de suivi ; O6 réaliser une estimation quantitative avec ses limites. Essentiel : sections 2–8 ; universitaire : documents et laboratoire ; recherche : séminaire."
+        ],
+        [
+          "Poissons et parentés évolutives",
+          "Les poissons comprennent des vertébrés sans mâchoires (lamproies, myxines), des chondrichthyens (requins, raies, chimères) et diverses lignées de poissons osseux. Le mot poisson au sens usuel exclut les tétrapodes, qui descendent pourtant d’une lignée de vertébrés à nageoires charnues. Il ne faut donc pas le considérer comme un clade excluant naturellement les tétrapodes. [1,2]\n\nLes poissons osseux comprennent les actinoptérygiens, dont la plupart des espèces familières, et les sarcoptérygiens. La plupart des requins ont un squelette cartilagineux, souvent minéralisé. La présence d’un squelette cartilagineux ne signifie pas que l’espèce a évolué moins longtemps."
+        ],
+        [
+          "Respirer dans l’eau ou à l’air",
+          "Chez la plupart des poissons, les branchies réalisent les échanges entre l’eau et le sang à travers de fines surfaces. Des gradients de concentration favorisent la diffusion de l’oxygène, et les flux opposés de l’eau et du sang permettent souvent de maintenir ce gradient sur une grande partie de la surface. La température, le débit d’eau et la disponibilité en oxygène influencent les échanges. [1]\n\nLes mammifères marins, les tortues et les oiseaux respirent de l’air grâce à des poumons ; ils doivent revenir à la surface. Les capacités de plongée dépendent de réserves d’oxygène, du métabolisme et d’une régulation physiologique. Une nage efficace n’implique pas une respiration branchiale."
+        ],
+        [
+          "Équilibre hydrominéral",
+          "Dans la mer, les fluides internes de nombreux poissons osseux sont moins concentrés en solutés que l’eau ambiante : ils tendent à perdre de l’eau et à gagner des ions. Ils compensent notamment en buvant, en absorbant l’eau dans l’intestin et en éliminant une partie des sels par les branchies ; les reins participent à la régulation. Les chondrichthyens marins utilisent notamment l’urée et d’autres osmolytes pour maintenir une osmolarité relativement proche de celle du milieu. Les mécanismes ne sont pas identiques chez toutes les espèces.\n\nLes poissons euryhalins peuvent tolérer une plage de salinité grâce à des ajustements. Un saumon migrateur change progressivement les mécanismes de transport des ions ; la transition exige une régulation, pas une simple égalisation passive."
+        ],
+        [
+          "Flottabilité, locomotion et perception",
+          "La poussée d’Archimède dépend du volume d’eau déplacé et de sa masse volumique. De nombreux poissons osseux ajustent leur flottabilité grâce à une vessie gazeuse ; d’autres en sont dépourvus. Les requins n’ont pas de vessie natatoire, mais utilisent notamment leur foie riche en lipides, la forme du corps et des forces hydrodynamiques. [1]\n\nLes muscles et nageoires assurent propulsion et stabilisation. La ligne latérale détecte les mouvements locaux de l’eau ; la vision et l’olfaction varient selon le mode de vie. Certains poissons cartilagineux détectent de faibles champs électriques. Ces capacités correspondent à des contraintes sensorielles et écologiques, non à une hiérarchie universelle."
+        ],
+        [
+          "Reproduction et stratégies de vie",
+          "Certains poissons pondent des œufs en grand nombre dont une faible proportion atteint l’âge adulte ; d’autres protègent une ponte, portent des embryons ou mettent bas. L’hippocampe mâle incube les œufs dans une poche spécialisée. Les stratégies illustrent des compromis entre investissement parental et production de descendants, sans règle simple indépendante du contexte.\n\nLa croissance, l’âge à maturité et la survie déterminent la dynamique d’une population. Une diminution des adultes reproducteurs ou la dégradation des habitats de juvéniles peut réduire le renouvellement. Il faut donc étudier les classes d’âge et non seulement l’abondance totale."
+        ],
+        [
+          "Autres vertébrés marins",
+          "Les cétacés sont des mammifères, dont certains filtrent des proies grâce à des fanons et d’autres capturent des animaux à l’aide de dents. Les pinnipèdes se nourrissent en mer et utilisent souvent la terre ou la glace pour certaines étapes de vie. Les tortues marines respirent à l’air et déposent leurs œufs à terre. Les oiseaux marins combinent diverses techniques de déplacement et de capture. [2]\n\nL’évolution convergente explique des silhouettes hydrodynamiques semblables chez requins, thons et dauphins, malgré leurs parentés distinctes. Les membres antérieurs du dauphin dérivent du plan des tétrapodes ; les nageoires des requins ont une autre histoire."
+        ],
+        [
+          "Thermorégulation et déplacements",
+          "La plupart des poissons dépendent fortement de la température du milieu. Certains thons et requins possèdent des échangeurs vasculaires à contre-courant qui réduisent les pertes de chaleur métabolique et maintiennent certains muscles plus chauds que l’eau. Il s’agit d’une endothermie régionale, non d’une température uniforme de tout l’animal. [4]\n\nDans une comparaison de données de suivi publiée en 2015, les poissons capables de réchauffer le muscle rouge présentaient des vitesses de croisière et des distances migratoires annuelles maximales deux à trois fois plus grandes d’après des modèles tenant compte des parentés. Ce résultat comparatif ne démontre pas qu’un changement de température musculaire chez un individu provoquerait ce même facteur. Les coûts énergétiques et la taille doivent aussi être envisagés."
+        ],
+        [
+          "Atlas et documents",
+          "Comparer les figures anatomiques d’OpenStax [1,2] : branchies, nageoires, squelette et silhouette. Décrire ce que montre l’image et ce qui exige une information physiologique. Dans les documents de suivi [3,4], distinguer image de reconnaissance d’un individu, trajectoire de suivi et estimation statistique. Ne pas déduire une vitesse réelle d’une illustration sans échelle et durée."
+        ],
+        [
+          "Cabinet de recherche : photo-identification",
+          "Correia et ses collègues ont testé un outil de reconnaissance des motifs de Hippocampus guttulatus. Le test contrôlé concernait 51 adultes et 55 juvéniles ; les correspondances positives atteignaient respectivement 86,3 % et 83,6 %. Un suivi de terrain dans la lagune de Ria Formosa a analysé 980 photographies. [3] L’étude établit l’intérêt de cette méthode pour suivre d’une année à l’autre des animaux âgés d’au moins six mois.\n\nLes pourcentages ne sont pas des taux de survie. Une non-reconnaissance peut provenir d’un motif changeant ou d’une photo insuffisante. Le suivi non invasif réduit certaines perturbations liées au marquage, mais la probabilité de détection et d’identification demeure imparfaite. Le modèle proposé ci-dessous n’est pas une estimation publiée par cette équipe."
+        ],
+        [
+          "Laboratoire : population fictive",
+          "Lors d'une première observation, on reconnaît 40 individus. Lors d’une deuxième, 50 sont observés, dont 10 déjà reconnus. Sous les hypothèses fortes d’une population fermée, de détections équiprobables, de mélange des individus et d’identifications correctes, l’estimateur simple de Lincoln-Petersen donne N≈40×50/10=200 individus. Si 20 sont retrouvés, N≈100. Pour zéro recapture l’estimateur n’est pas défini.\n\nLa comparaison montre la sensibilité de l’estimation aux recaptures. De faibles effectifs sont également associés à une grande incertitude ; des méthodes corrigées et des suivis répétés sont préférables en recherche. Aucun animal ne doit être capturé ou manipulé pour réaliser ce calcul."
+        ],
+        [
+          "Synthèse",
+          "Les vertébrés marins présentent des origines et des stratégies physiologiques diverses. Respirer, maintenir un équilibre interne et se déplacer dans l’eau imposent des compromis. La photo-identification et la télémétrie permettent d’étudier ces organismes mais requièrent des méthodes et hypothèses explicites ; ne pas confondre association, mesure et causalité."
+        ]
+      ],
+      "diagram": [
+        "Diversité des vertébrés",
+        [
+          "Groupe",
+          "Exemple",
+          "Respiration principale"
+        ],
+        [
+          [
+            "Chondrichthyens",
+            "Requin",
+            "Branchies"
+          ],
+          [
+            "Actinoptérygiens",
+            "Hippocampe",
+            "Branchies"
+          ],
+          [
+            "Mammifères",
+            "Dauphin",
+            "Poumons"
+          ],
+          [
+            "Reptiles",
+            "Tortue marine",
+            "Poumons"
+          ],
+          [
+            "Oiseaux",
+            "Manchot",
+            "Poumons"
+          ]
+        ]
+      ],
+      "dossier": "Examiner les figures anatomiques [1,2], le résumé de l’étude de reconnaissance photographique [3] et les résultats comparatifs de suivi [4].",
+      "activity": "1. Première visite 40, deuxième 50, 10 réobservés : estimer N. 2. Recalculer avec 20 puis zéro réobservé. 3. Identifier deux biais de photo-identification. 4. Expliquer pourquoi le facteur 2–3 de [4] n’est pas une preuve causale individuelle.",
+      "correction": "1. 200. 2. 100 ; non calculable avec zéro. 3. Probabilité de détection hétérogène, évolution des motifs ou erreurs d’identification. 4. Comparaison entre espèces, ajustée statistiquement mais sujets et autres caractères diffèrent ; pas de manipulation isolée du muscle rouge.",
+      "quizItems": [
+        [
+          "O1. Quel animal est un mammifère ?",
+          [
+            "Thon",
+            "Dauphin",
+            "Requin"
+          ],
+          1,
+          "Il possède notamment poumons et lactation."
+        ],
+        [
+          "O2. Les branchies réalisent principalement ?",
+          [
+            "La formation des os",
+            "La production de graines",
+            "Des échanges gazeux et des fonctions ioniques"
+          ],
+          2,
+          "Leurs surfaces assurent des échanges avec l’eau."
+        ],
+        [
+          "O3. Tous les poissons ont-ils une vessie natatoire ?",
+          [
+            "Non",
+            "Oui",
+            "Uniquement les requins"
+          ],
+          0,
+          "Les requins n’en ont pas et certains poissons osseux non plus."
+        ],
+        [
+          "O4. Qu’est-ce que l’endothermie régionale ?",
+          [
+            "Une température identique dans tous les tissus",
+            "Le maintien de certaines régions plus chaudes que l’eau",
+            "Une absence de métabolisme"
+          ],
+          1,
+          "Les échangeurs permettent une rétention locale de chaleur."
+        ],
+        [
+          "O5–O6. 40×50 avec 10 recaptures donne ?",
+          [
+            "20",
+            "500",
+            "200 individus estimés sous hypothèses"
+          ],
+          2,
+          "N=40×50/10 ; il s’agit d’une estimation, pas d’un comptage exhaustif."
+        ]
+      ],
+      "quizSections": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          7
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "seminar": "Comment suivre une population de poissons sans prélèvements destructifs ? Comparer photo-identification et données de suivi ; préciser les objectifs, hypothèses, incertitudes et intérêt écologique. 300–450 mots. Barème /20 : Exactitude scientifique : 5 points ; Mécanismes : 5 points ; Analyse des preuves : 4 points ; Limites : 3 points ; Argumentation : 3 points.",
+      "seminarCorrection": "La reconnaissance de motifs renseigne sur les réobservations et parfois l’abondance sous hypothèses ; la télémétrie renseigne notamment sur les déplacements, avec contraintes propres aux dispositifs. L’expérience Correia quantifie la reconnaissance, pas la survie. Les probabilités de détection, les animaux non observés et la durée du suivi doivent être discutés. Adapter la méthode à la question et éviter les interventions inutiles.",
+      "flashcards": [
+        [
+          "Chondrichthyens ?",
+          "Requins, raies et chimères."
+        ],
+        [
+          "Actinoptérygiens ?",
+          "Poissons à nageoires rayonnées."
+        ],
+        [
+          "Branchies ?",
+          "Surface d’échanges avec l’eau."
+        ],
+        [
+          "Contre-courant ?",
+          "Flux en sens opposés."
+        ],
+        [
+          "Osmorégulation ?",
+          "Maintien de l’équilibre eau-solutés."
+        ],
+        [
+          "Vessie natatoire ?",
+          "Organe gazeux contribuant à la flottabilité."
+        ],
+        [
+          "Ligne latérale ?",
+          "Perception des mouvements locaux de l’eau."
+        ],
+        [
+          "Endothermie régionale ?",
+          "Maintien local de chaleur métabolique."
+        ],
+        [
+          "Photo-identification ?",
+          "Reconnaissance d’individus par leurs caractères visibles."
+        ],
+        [
+          "Zéro recapture ?",
+          "Estimateur simple non défini."
+        ]
+      ],
+      "glossary": [
+        [
+          "Chondrichthyen",
+          "Vertébré à squelette principalement cartilagineux."
+        ],
+        [
+          "Actinoptérygien",
+          "Vertébré à nageoires rayonnées."
+        ],
+        [
+          "Branchie",
+          "Organe d’échanges avec le milieu aquatique."
+        ],
+        [
+          "Osmorégulation",
+          "Régulation des concentrations en eau et solutés."
+        ],
+        [
+          "Euryhalin",
+          "Tolérant des salinités variées."
+        ],
+        [
+          "Flottabilité",
+          "Équilibre entre poids et poussée du fluide."
+        ],
+        [
+          "Ligne latérale",
+          "Système sensoriel des poissons et de certaines larves aquatiques."
+        ],
+        [
+          "Endothermie régionale",
+          "Chaleur métabolique conservée dans certaines régions corporelles."
+        ],
+        [
+          "Télémétrie",
+          "Collecte à distance de mesures."
+        ],
+        [
+          "Capture-recapture",
+          "Méthode d’estimation fondée sur observations répétées."
+        ],
+        [
+          "Détection",
+          "Probabilité d’observer un individu présent."
+        ]
+      ],
+      "sources": [
+        [
+          "OpenStax",
+          "Biology · Fishes",
+          "2016",
+          "https://openstax.org/books/biology/pages/29-2-fishes",
+          "Anatomie et classification.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "OpenStax",
+          "Concepts of Biology · Vertebrates",
+          "2013",
+          "https://openstax.org/books/concepts-biology/pages/15-6-vertebrates",
+          "Diversité des vertébrés.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "Correia et al.",
+          "The use of a non-invasive tool for capture-recapture studies on a seahorse Hippocampus guttulatus population · DOI 10.1111/jfb.12304",
+          "2014",
+          "https://pubmed.ncbi.nlm.nih.gov/24502668/",
+          "Étude primaire, résumé public.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "Watanabe et al.",
+          "Comparative analyses of animal-tracking data reveal ecological significance of endothermy in fishes · DOI 10.1073/pnas.1500316112",
+          "2015",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434765/",
+          "Comparaison phylogénétique, texte ouvert.",
+          "anglais",
+          "18/12/2026"
+        ]
+      ],
+      "research": "Proposer une enquête photographique répétée sur un habitat : unités, saison, reconnaissance à l’aveugle, taux de faux positifs et limites. Comparer à un suivi de déplacements et justifier le choix.",
+      "plan": [
+        [
+          0,
+          "Notions et mécanismes"
+        ],
+        [
+          5,
+          "Écologie et applications"
+        ],
+        [
+          8,
+          "Documents, enquête et synthèse"
+        ]
+      ],
+      "quiz": [
+        "O1. Quel animal est un mammifère ?",
+        [
+          "Thon",
+          "Dauphin",
+          "Requin"
+        ],
+        1,
+        "Il possède notamment poumons et lactation."
+      ],
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          7,
+          8,
+          10
+        ],
+        "seminar": [
+          6,
+          8,
+          9
+        ],
+        "rubric": [
+          "Exactitude scientifique : 5 points",
+          "Mécanismes : 5 points",
+          "Analyse des preuves : 4 points",
+          "Limites : 3 points",
+          "Argumentation : 3 points"
+        ],
+        "answer": "La reconnaissance de motifs renseigne sur les réobservations et parfois l’abondance sous hypothèses ; la télémétrie renseigne notamment sur les déplacements, avec contraintes propres aux dispositifs. L’expérience Correia quantifie la reconnaissance, pas la survie. Les probabilités de détection, les animaux non observés et la durée du suivi doivent être discutés. Adapter la méthode à la question et éviter les interventions inutiles."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : définitions ; J+3 : mécanismes ; J+7 : refaire le laboratoire ; J+14 : interpréter les documents ; J+30 : reprendre le séminaire.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "O5–O6. 40×50 avec 10 recaptures donne ?",
+          "answer": "N=40×50/10 ; il s’agit d’une estimation, pas d’un comptage exhaustif.",
+          "notionIds": [],
+          "difficulty": "application",
+          "remediation": "Relire les sections associées, puis refaire l’exercice."
+        }
+      ]
+    },
+    {
+      "id": "reseaux-trophiques",
+      "title": "Les réseaux trophiques marins",
+      "goal": "Construire un réseau alimentaire, analyser la circulation de matière et d’énergie, calculer une position trophique et interpréter des cascades et données isotopiques.",
+      "prerequisite": "Cours 1–7 : production primaire, plancton, herbiers, invertébrés et vertébrés.",
+      "campusSpaces": [
+        "Laboratoire",
+        "Atelier",
+        "Cabinet de recherche"
+      ],
+      "sections": [
+        [
+          "Introduction et objectifs",
+          "Un poisson peut consommer plusieurs proies et subir plusieurs prédateurs ; le même animal peut changer de régime au cours de sa vie. Un réseau trophique est donc plus informatif qu’une chaîne linéaire isolée. O1 tracer des relations alimentaires ; O2 distinguer flux d’énergie et cycle de matière ; O3 calculer un transfert et une position trophique ; O4 expliquer une cascade ; O5 interpréter des estimations isotopiques ; O6 évaluer la solidité d’une hypothèse. Essentiel : sections 2–8 ; universitaire : calculs et documents ; recherche : séminaire."
+        ],
+        [
+          "Producteurs, consommateurs, décomposeurs",
+          "La plupart des réseaux marins utilisent l’énergie issue de la photosynthèse du phytoplancton ou des producteurs benthiques. Dans certains milieux, des microorganismes utilisent des réactions chimiques comme source d’énergie pour fixer le carbone : la chimiosynthèse. Les consommateurs obtiennent matière et énergie en exploitant d’autres organismes ou leurs produits. Les décomposeurs transforment la matière organique morte et contribuent au recyclage des éléments. [1]\n\nLes termes décrivent des fonctions, pas des groupes de parenté. Les producteurs, consommateurs et microorganismes sont eux-mêmes des êtres vivants qui respirent ou utilisent des voies métaboliques. Les nutriments minéraux recyclés peuvent être de nouveau assimilés."
+        ],
+        [
+          "Lire et construire un réseau",
+          "Adoptons une convention : une flèche va de la ressource vers son consommateur, dans le sens du transfert de matière et d’énergie. Chaîne fictive : phytoplancton → copépode → hareng → prédateur piscivore. Ajouter des flèches depuis le microphytobenthos vers un mollusque brouteur, les particules vers des filtreurs, le détritus vers des détritivores. Les consommateurs ne sont pas attachés à une seule chaîne.\n\nLa fréquence de consommation et la contribution énergétique des proies ne sont pas équivalentes. Une proie rare mais riche peut fournir une part importante des ressources. Dans un réseau empirique, il faut préciser la saison, la classe de taille et les habitats étudiés."
+        ],
+        [
+          "Les positions trophiques",
+          "Par convention, les producteurs sont au niveau trophique 1 ; un consommateur se nourrissant exclusivement de producteurs est au niveau 2, et un consommateur qui mange exclusivement celui-ci au niveau 3. Pour un régime mixte, la position trophique d’un consommateur est 1 + la moyenne pondérée des positions de ses ressources. Supposons un régime fictif constitué par contribution assimilée de 70 % de ressources de niveau 2 et 30 % de niveau 3 : PT=1+0,7×2+0,3×3=3,3.\n\nLa position peut évoluer au cours de la vie ou entre saisons. Une valeur décimale ne représente pas un rang fixe ou une efficacité supérieure. Les mesures reposent sur des hypothèses et des méthodes d’estimation."
+        ],
+        [
+          "Énergie et biomasse",
+          "La production primaire brute mesure l’énergie ou le carbone fixé avant déduction de la respiration des producteurs. La production primaire nette est la part restante après leur respiration. Une fraction seulement de cette production est incorporée dans la production des consommateurs ; une autre sert au métabolisme ou alimente les déchets et détritus. [1]\n\nDans un modèle fictif de transfert à 10 % par niveau, 10 000 kJ de production primaire nette par m² et par an donnent 1 000, 100 puis 10 kJ aux trois niveaux de consommateurs. Dix pour cent est une hypothèse pédagogique, non une constante écologique. Les pyramides de flux énergétique sur une période et de biomasse instantanée sont différentes : une biomasse de phytoplancton faible mais renouvelée rapidement peut soutenir une biomasse de consommateurs plus élevée à un instant donné."
+        ],
+        [
+          "Boucle microbienne et réseaux détritiques",
+          "La matière organique ne circule pas seulement par prédation directe. Les sécrétions, particules, cadavres et pelotes fécales alimentent des réseaux microbiens et détritiques. Les bactéries peuvent incorporer du carbone dissous puis être consommées, tandis que certains organismes décomposent et reminéralisent la matière.\n\nLes réseaux benthiques utilisent aussi des apports du milieu pélagique. Une diminution des producteurs d’un habitat peut toucher un autre habitat par l’intermédiaire du transport de particules. La matière se recycle partiellement, alors que le maintien des processus exige un apport continu d’énergie."
+        ],
+        [
+          "Contrôles ascendants et descendants",
+          "Un contrôle ascendant (bottom-up) désigne des effets liés aux ressources disponibles : nutriments, lumière ou production des organismes de base. Un contrôle descendant (top-down) décrit les effets de consommateurs sur les organismes qu’ils exploitent et parfois indirectement sur d’autres niveaux. Une cascade trophique suppose la propagation d’effets à plusieurs niveaux.\n\nUne loutre de mer peut réduire l’abondance d’oursins, limitant leur broutage des kelps. Le signe indirect de l’effet sur le kelp est alors positif. Ce modèle ne signifie pas que les oursins disparaissent ni que les kelps répondent indépendamment de la température, des tempêtes ou du recrutement."
+        ],
+        [
+          "Mesurer les régimes alimentaires",
+          "L’analyse des contenus digestifs donne une indication des proies récemment consommées, mais certains tissus sont digérés plus rapidement ou difficiles à identifier. Les rapports isotopiques stables, notamment de l’azote, permettent d’estimer certaines composantes de l’alimentation intégrées sur une durée liée au tissu. Les valeurs d’isotopes du carbone contribuent souvent à étudier les sources de matière organique. [2]\n\nL’enrichissement isotopique dépend du tissu, du métabolisme, de la ligne de base et des hypothèses de calcul. Des analyses ciblant les acides aminés peuvent comparer des molécules dont le signal répond différemment aux transferts trophiques. Il ne faut pas convertir une valeur isotopique brute en position exacte sans modèle et sans références."
+        ],
+        [
+          "Document authentique : la mer des Wadden",
+          "Le tableau 1 de l’article de Frontiers in Ecology and Evolution (2022) [2] fournit des positions trophiques estimées à partir de l’azote des acides aminés, distinctes des positions dérivées des contenus digestifs. L’extrait pédagogique ci-dessous reprend six moyennes, leurs erreurs standards (ES) et les effectifs. Les noms scientifiques facilitent la vérification. Arenicola marina : 2,1 (ES 0,1 ; n=14) ; Cerastoderma edule : 2,2 (0,1 ; 21) ; Balanus crenatus : 2,4 (0,2 ; 13) ; Carcinus maenas : 3,2 (0,1 ; 18) ; Clupea harengus : 3,4 (0,0 ; 10) ; Chrysaora hysoscella : 3,5 (0,1 ; 8).\n\nL’ES de 0,0 du hareng est arrondie dans le tableau publié et ne signifie pas absence de variation. La différence de moyenne entre méduse et hareng est 0,1 ; ces données seules ne démontrent pas une différence statistiquement significative. L’effectif est un nombre d’observations de l’étude, non l’abondance de l’espèce en mer."
+        ],
+        [
+          "Cabinet de recherche : les loutres et les kelps",
+          "Estes et Duggins (1995) ont comparé la structure des communautés de kelps en Alaska en relation avec la présence de loutres. L’ensemble des observations soutient le mécanisme de cascade par prédation sur les brouteurs, mais les modalités de récupération varient selon les régions et les dynamiques de recrutement des oursins. [3]\n\nUn suivi temporel avant et après le retour de loutres, associé à des sites comparables ne connaissant pas encore ce changement, permettrait de mieux séparer les effets de la prédation des conditions physiques. L’ampleur exacte d’une cascade dans un autre océan ne se déduit pas de cette étude. Des modèles peuvent aider à formuler une prédiction réfutable, mais doivent être calibrés sur des données locales."
+        ],
+        [
+          "Laboratoire : flux et régimes",
+          "Avec une production initiale de 10 000 kJ/m²/an, comparer des efficacités fictives constantes de 10 %, 15 % et 20 %. Au troisième transfert, le modèle donne respectivement 10, 33,75 et 80 kJ/m²/an. Expliquer pourquoi la variation d’efficacité est amplifiée par les transferts successifs. Les résultats représentent des productions modélisées, non des biomasses ni des quantités de poissons à pêcher.\n\nFaire ensuite varier la part de proies de niveau 3 dans un régime composé uniquement de proies de niveau 2 ou 3 : de 0 à 100 %, la position trophique estimée du consommateur varie de 3 à 4. Comparer les résultats au tableau de Wadden sans chercher à déduire le régime exact de chaque organisme à partir d’une seule moyenne."
+        ],
+        [
+          "Synthèse",
+          "Les réseaux trophiques relient les habitats et les cycles biogéochimiques. Les flux d’énergie se réduisent au fil des transferts et les matériaux circulent ou sont exportés. Les positions trophiques et cascades sont des outils explicatifs soumis à des hypothèses et à la variabilité. Isotopes, observations alimentaires et suivis écologiques fournissent des preuves complémentaires."
+        ]
+      ],
+      "diagram": [
+        "Mer des Wadden · position trophique estimée par acides aminés (tableau 1 de [2])",
+        [
+          "Espèce",
+          "Moyenne",
+          "ES",
+          "n"
+        ],
+        [
+          [
+            "Arenicola marina",
+            "2,1",
+            "0,1",
+            "14"
+          ],
+          [
+            "Cerastoderma edule",
+            "2,2",
+            "0,1",
+            "21"
+          ],
+          [
+            "Balanus crenatus",
+            "2,4",
+            "0,2",
+            "13"
+          ],
+          [
+            "Carcinus maenas",
+            "3,2",
+            "0,1",
+            "18"
+          ],
+          [
+            "Clupea harengus",
+            "3,4",
+            "0,0 (arrondi)",
+            "10"
+          ],
+          [
+            "Chrysaora hysoscella",
+            "3,5",
+            "0,1",
+            "8"
+          ]
+        ]
+      ],
+      "dossier": "Lire le tableau 1 de [2] en distinguant estimations isotopiques et contenus digestifs. Examiner les observations de cascade de [3]. Tracer le réseau avec une convention de flèche explicite.",
+      "activity": "1. Production 10 000 kJ/m²/an ; transfert 10 % : calculer trois niveaux successifs. 2. Régime 70 % de niveau 2, 30 % de niveau 3 : calculer PT. 3. Calculer l’écart de moyenne entre hareng et méduse dans [2] et interpréter les ES. 4. Tracer l’effet indirect loutre → oursin → kelp.",
+      "correction": "1. 1 000, 100, 10 kJ/m²/an. 2. 3,3. 3. 0,1 ; les ES indiquent l’incertitude de moyenne (0,0 est arrondi). Impossible de conclure à une différence significative à partir de ce seul écart. 4. Effet négatif de la loutre sur les oursins et des oursins sur les kelps ; effet indirect positif, modulé par le contexte.",
+      "quizItems": [
+        [
+          "O1. Dans la convention du cours, une flèche alimentaire va ?",
+          [
+            "Du prédateur vers sa proie",
+            "De la ressource vers le consommateur",
+            "Du plus grand au plus petit"
+          ],
+          1,
+          "Elle suit le transfert d’énergie et de matière."
+        ],
+        [
+          "O2–O3. 10 000 kJ avec 10 % à chaque transfert : après trois transferts ?",
+          [
+            "100",
+            "1 000",
+            "10"
+          ],
+          2,
+          "10 000×0,1³=10."
+        ],
+        [
+          "O3. 70 % de proies PT 2, 30 % PT 3 : PT du prédateur ?",
+          [
+            "3,3",
+            "2,3",
+            "4"
+          ],
+          0,
+          "1 + 0,7×2 + 0,3×3."
+        ],
+        [
+          "O4. Si les loutres réduisent le broutage des oursins ?",
+          [
+            "Les kelps doivent tous disparaître",
+            "Les kelps peuvent se développer davantage",
+            "Il n’existe aucun effet indirect"
+          ],
+          1,
+          "Le mécanisme de cascade peut favoriser les kelps."
+        ],
+        [
+          "O5–O6. Une ES publiée 0,0 prouve-t-elle une absence de variation ?",
+          [
+            "Oui",
+            "Non, elle peut résulter de l’arrondi",
+            "Oui si n=10"
+          ],
+          1,
+          "La précision de publication ne signifie pas certitude absolue."
+        ]
+      ],
+      "quizSections": [
+        [
+          2
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          3
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "seminar": "À partir de [2,3], discuter si la disparition d’un prédateur suffit à prédire la transformation d’un réseau trophique marin. Mobiliser flux, contrôle ascendant et descendant, données quantitatives et limites. 300–450 mots. Barème /20 : Exactitude scientifique : 5 points ; Mécanismes : 5 points ; Analyse des preuves : 4 points ; Limites : 3 points ; Argumentation : 3 points.",
+      "seminarCorrection": "Le retrait d’un prédateur peut provoquer une cascade via ses proies, comme le mécanisme étudié en Alaska. L’intensité varie avec le contexte et les ressources. Les positions trophiques de Wadden renseignent sur l’intégration des régimes, non les signes et amplitudes de toutes les interactions. Des données temporelles, des mesures de ressources et des comparaisons de sites permettent de tester la prédiction.",
+      "flashcards": [
+        [
+          "Producteur primaire ?",
+          "Organisme fixant du carbone inorganique grâce à une source d’énergie."
+        ],
+        [
+          "Flèche du cours ?",
+          "Ressource vers consommateur."
+        ],
+        [
+          "Position d’un producteur ?",
+          "1."
+        ],
+        [
+          "Régime mixte ?",
+          "Position 1 + moyenne pondérée des ressources."
+        ],
+        [
+          "10 % universel ?",
+          "Non."
+        ],
+        [
+          "Biomasse instantanée ?",
+          "Stock à un moment donné."
+        ],
+        [
+          "Contrôle ascendant ?",
+          "Influence des ressources."
+        ],
+        [
+          "Contrôle descendant ?",
+          "Influence des consommateurs."
+        ],
+        [
+          "Cascade ?",
+          "Propagation d’effets entre niveaux."
+        ],
+        [
+          "ES 0,0 ?",
+          "Peut résulter de l’arrondi."
+        ]
+      ],
+      "glossary": [
+        [
+          "Réseau trophique",
+          "Ensemble de relations alimentaires."
+        ],
+        [
+          "Production primaire nette",
+          "Production brute moins respiration des producteurs."
+        ],
+        [
+          "Détritus",
+          "Matière organique morte ou rejetée."
+        ],
+        [
+          "Position trophique",
+          "Niveau de consommation calculé dans un réseau."
+        ],
+        [
+          "Efficacité de transfert",
+          "Rapport entre productions successives."
+        ],
+        [
+          "Cascade trophique",
+          "Effet indirect traversant plusieurs niveaux."
+        ],
+        [
+          "Contrôle ascendant",
+          "Limitation par les ressources."
+        ],
+        [
+          "Contrôle descendant",
+          "Influence des consommateurs."
+        ],
+        [
+          "Isotope stable",
+          "Variante non radioactive d’un élément."
+        ],
+        [
+          "Ligne de base isotopique",
+          "Référence servant à interpréter les signatures."
+        ],
+        [
+          "Erreur standard",
+          "Estimation de l’incertitude d’une moyenne."
+        ]
+      ],
+      "sources": [
+        [
+          "OpenStax",
+          "Biology 2e · Energy Flow through Ecosystems",
+          "2018",
+          "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems",
+          "Transferts et pyramides.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "Frontiers in Ecology and Evolution",
+          "Compound-specific stable isotope analysis of amino acid nitrogen reveals detrital support of microphytobenthos in the Dutch Wadden Sea benthic food web · DOI 10.3389/fevo.2022.951047",
+          "2022",
+          "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2022.951047/full",
+          "Tableau 1, moyennes et ES estimées par acides aminés, texte ouvert.",
+          "anglais",
+          "18/12/2026"
+        ],
+        [
+          "Estes et Duggins",
+          "Sea otters and kelp forests in Alaska: Generality and variation in a community ecological paradigm · DOI 10.2307/2937159",
+          "1995",
+          "https://pubs.usgs.gov/publication/1007935",
+          "Étude primaire, résumé public.",
+          "anglais",
+          "18/12/2026"
+        ]
+      ],
+      "research": "Construire un réseau de cinq à huit espèces, préciser les interactions observées ou hypothétiques, puis prédire l’effet d’un changement de ressources ou de prédation. Proposer des observations susceptibles d’infirmer la prédiction.",
+      "plan": [
+        [
+          0,
+          "Notions et mécanismes"
+        ],
+        [
+          5,
+          "Écologie et applications"
+        ],
+        [
+          8,
+          "Documents, enquête et synthèse"
+        ]
+      ],
+      "quiz": [
+        "O1. Dans la convention du cours, une flèche alimentaire va ?",
+        [
+          "Du prédateur vers sa proie",
+          "De la ressource vers le consommateur",
+          "Du plus grand au plus petit"
+        ],
+        1,
+        "Elle suit le transfert d’énergie et de matière."
+      ],
+      "assessmentGuide": {
+        "quiz": 1,
+        "exercise": [
+          7,
+          8,
+          10
+        ],
+        "seminar": [
+          6,
+          8,
+          9
+        ],
+        "rubric": [
+          "Exactitude scientifique : 5 points",
+          "Mécanismes : 5 points",
+          "Analyse des preuves : 4 points",
+          "Limites : 3 points",
+          "Argumentation : 3 points"
+        ],
+        "answer": "Le retrait d’un prédateur peut provoquer une cascade via ses proies, comme le mécanisme étudié en Alaska. L’intensité varie avec le contexte et les ressources. Les positions trophiques de Wadden renseignent sur l’intégration des régimes, non les signes et amplitudes de toutes les interactions. Des données temporelles, des mesures de ressources et des comparaisons de sites permettent de tester la prédiction."
+      },
+      "correctionAfterAttempt": true,
+      "review": "J+1 : définitions ; J+3 : mécanismes ; J+7 : refaire le laboratoire ; J+14 : interpréter les documents ; J+30 : reprendre le séminaire.",
+      "revisionQuestions": [
+        {
+          "kind": "recall",
+          "prompt": "O5–O6. Une ES publiée 0,0 prouve-t-elle une absence de variation ?",
+          "answer": "La précision de publication ne signifie pas certitude absolue.",
+          "notionIds": [],
+          "difficulty": "application",
+          "remediation": "Relire les sections associées, puis refaire l’exercice."
+        }
+      ]
     }
   ]
 };
@@ -1561,17 +3007,26 @@ function mountMarineLabs(root, lesson) {
   update();root.append(panel);
 }
 
-// Modèles déterministes fictifs pour les leçons 2 à 4.
+// Modèles déterministes fictifs pour les leçons 2 à 8.
 function marineCube(a){return {surface:6*a*a,volume:a*a*a,ratio:6/a};}
 function marineOsmosis(inside,outside){return outside===inside?'pas de flux net':outside>inside?'sortie nette d’eau':'entrée nette d’eau';}
 function marineSelection(g,advantage){const r=Math.pow(advantage,g);return 100*r/(1+r);}
 function marineMigration(night,day){const amplitude=Math.abs(day-night);return {amplitude,distance:2*amplitude};}
 function marineExport(initial,first,retention){return [initial*first,initial*first*retention,initial*first*retention**2,initial*first*retention**3];}
+function marineLight(depth,k){return 100*Math.exp(-k*depth);}
+function marineFilter(rate,concentration,efficiency){return rate*concentration*efficiency;}
+function marineRecapture(first,second,matched){return matched>0&&matched<=Math.min(first,second)?first*second/matched:null;}
+function marineTrophicEnergy(initial,efficiency){return [1,2,3].map(n=>initial*efficiency**n);}
+function marineTrophicPosition(fraction){return 3+fraction;}
 function mountMarineAdditionalLabs(root,lesson){
  const specs={
   'cellule-marine':{title:'Géométrie et osmose',intro:'Cube fictif et membrane idéale : aucune prédiction de survie réelle.',inputs:[['side','Côté du cube (µm)',1,10,1,2],['outside','Soluté extérieur (unités fictives)',100,500,50,500]],calc:([a,out])=>{const c=marineCube(a);return 'Surface '+fmt(c.surface)+' µm² · volume '+fmt(c.volume)+' µm³ · S/V '+fmt(c.ratio)+' µm⁻¹. Intérieur 300 unités : '+marineOsmosis(300,out);},correction:'À 1, 2 et 4 µm : S/V = 6, 3 et 1,5 µm⁻¹. À 100, 300 et 500 unités : entrée, pas de flux net, sortie.'},
   'origine-evolution':{title:'Sélection naturelle',intro:'Population fictive initiale 50 R / 50 S. Reproduction différentielle, sans hasard, mutation ni compétition.',inputs:[['generations','Générations',0,10,1,5],['advantage','Descendants R pour un descendant S',1,3,0.25,2]],calc:([g,a])=>'Fraction R : '+fmt(marineSelection(g,a))+' %',correction:'Avec avantage 2, après 1, 3 et 5 générations : 66,7 %, 88,9 % et 97,0 %. Sans avantage : 50 %.'},
-  'plancton':{title:'Migration et export de carbone',intro:'Profondeurs et unités de carbone fictives. Aucun flux océanique mesuré.',inputs:[['night','Profondeur nocturne (m)',0,200,10,50],['day','Profondeur diurne (m)',200,1000,10,450],['retention','Transfert à chaque niveau profond (%)',0,100,5,40]],calc:([n,d,r])=>{const m=marineMigration(n,d),c=marineExport(1000,.2,r/100);return 'Amplitude '+m.amplitude+' m · aller-retour '+m.distance+' m. Export aux profondeurs 200, 1000, 2000, 4000 m : '+c.map(fmt).join(' ; ')+' unités. Fraction finale '+fmt(c[3]/10)+' %.';},correction:'À 50 et 450 m : amplitude 400 m, trajet minimal 800 m. Avec transfert 40 % : 200, 80, 32, 12,8 unités, soit 1,28 %.'}
+  'plancton':{title:'Migration et export de carbone',intro:'Profondeurs et unités de carbone fictives. Aucun flux océanique mesuré.',inputs:[['night','Profondeur nocturne (m)',0,200,10,50],['day','Profondeur diurne (m)',200,1000,10,450],['retention','Transfert à chaque niveau profond (%)',0,100,5,40]],calc:([n,d,r])=>{const m=marineMigration(n,d),c=marineExport(1000,.2,r/100);return 'Amplitude '+m.amplitude+' m · aller-retour '+m.distance+' m. Export aux profondeurs 200, 1000, 2000, 4000 m : '+c.map(fmt).join(' ; ')+' unités. Fraction finale '+fmt(c[3]/10)+' %.';},correction:'À 50 et 450 m : amplitude 400 m, trajet minimal 800 m. Avec transfert 40 % : 200, 80, 32, 12,8 unités, soit 1,28 %.'},
+  'algues-plantes':{title:'La lumière dans l’eau',intro:'Atténuation exponentielle idéale avec coefficient constant, sans prédiction de survie.',inputs:[['depth','Profondeur (m)',0,40,1,10],['attenuation','Atténuation k (m⁻¹)',0.05,0.4,0.05,0.1]],calc:([z,k])=>'Lumière restante : '+fmt(marineLight(z,k))+' % · profondeur à 10 % : '+fmt(Math.log(10)/k)+' m.',correction:'À 10 m et k = 0,1 m⁻¹ : 36,79 % ; k = 0,2 m⁻¹ : 13,53 %. Profondeurs à 10 % : 23,03 et 11,51 m.'},
+  'invertebres':{title:'Quantifier la filtration',intro:'Apport renouvelé de particules et efficacité constante. Le modèle ne décrit aucune espèce réelle.',inputs:[['rate','Débit (L/h)',0,10,1,2],['concentration','Concentration (particules/L)',0,200,10,100],['efficiency','Part retenue (%)',0,100,10,60]],calc:([q,c,e])=>{const f=marineFilter(q,c,e/100);return fmt(f)+' particules/h · '+fmt(4*f)+' particules en 4 h.';},correction:'2 × 100 × 0,6 = 120 particules/h ; 480 en 4 h. Le double du débit donne 240/h si les autres variables restent constantes.'},
+  'poissons-vertebres':{title:'Estimer une population par réobservation',intro:'Modèle Lincoln-Petersen fictif : population fermée, mélange, détection et identification idéales. Ce n’est pas une estimation de l’étude Correia.',inputs:[['first','Individus de la première visite',5,100,5,40],['second','Individus de la deuxième visite',5,100,5,50],['matched','Individus déjà reconnus',0,100,5,10]],calc:([a,b,m])=>{const n=marineRecapture(a,b,m);return n===null?(m===0?'Non calculable : aucune recapture.':'Combinaison impossible : recaptures supérieures à une visite.'):'Population estimée : '+fmt(n)+' individus (modèle simplifié).';},correction:'40 × 50 / 10 = 200 ; avec 20, estimation 100 ; avec zéro ou un nombre de recaptures supérieur à un des comptages, aucun résultat valide.'},
+  'reseaux-trophiques':{title:'Transferts et position trophique',intro:'Flux et fractions fictifs ; efficacité constante par transfert ; régime composé de deux types de ressources assimilées.',inputs:[['transfer','Efficacité de transfert (%)',0,40,5,10],['prey','Ressources de position 3 (%)',0,100,5,30]],calc:([e,p])=>'Productions successives : '+marineTrophicEnergy(10000,e/100).map(fmt).join(' ; ')+' kJ/m²/an · position trophique : '+fmt(marineTrophicPosition(p/100))+'.',correction:'À 10 % : 1 000, 100, 10 kJ/m²/an. À 15 % : 1 500, 225, 33,75. Avec 30 % de ressources de position 3 : PT 3,3.'}
  };
  const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
  const spec=specs[lesson.id];if(!spec)return;
