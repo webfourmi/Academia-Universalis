@@ -149,7 +149,7 @@ Workflow 50174816298, commit fcea974 : terminé avec succès, les jobs static-ch
 ### Tests
 - 48 assertions V8 directes sur les 8 cours et nouveaux modèles : réussies (IDs, questions, renvois, barèmes, citations résolues, ressources, lumière, capture, cas limites, énergie et position trophique).
 - e70c277 : suite statique étendue aux 8 leçons, aux quatre nouveaux modèles et aux six lignes du tableau scientifique. Exécution avec adaptateur mémoire sur les fichiers relus du dépôt : 16 contrôles ciblés, vérifications des huit leçons et contrôles du nouveau lot réussis.
-- 7ad7093 : suite Playwright étendue aux quatre nouveaux modèles, quiz et sauvegardes après rechargement hors ligne ; syntaxe vérifiée. Workflow 50240852218 (commit 80ed626), https://github.com/webfourmi/Academia-Universalis/actions/runs/50240852218, en cours lors de la consultation ; réception automatisée complète non encore confirmée. Pas de test visuel manuel.
+- 7ad7093 : suite Playwright étendue aux quatre nouveaux modèles, quiz et sauvegardes après rechargement hors ligne ; syntaxe vérifiée. Workflow 50240852218 (commit 80ed626), https://github.com/webfourmi/Academia-Universalis/actions/runs/50240852218, static-checks terminé avec succès (npm run test:static) ; browser-checks en cours lors de la dernière consultation. Réception automatisée complète non encore confirmée. Pas de test visuel manuel.
 - Version encore V0.98.0 sur la branche. Aucun achat ni fusion.
 
 ### Point de reprise précis
