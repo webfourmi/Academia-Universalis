@@ -161,8 +161,8 @@ function writtenExamFeedback(project){
   return `<details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>`;
 }
 
-function showWrittenProjects() {
-  rememberCampusRoute('projects');
+function showWrittenProjects(projectId) {
+  rememberCampusRoute('projects',projectId?{projectId}:{});
   v.innerHTML = '<button data-campus-click="showAssessments">Retour aux évaluations</button><h2>Travaux de synthèse · Année 1</h2><p>Prépare les travaux à ton rythme, relis les leçons et compare ton brouillon avec le barème et le plan indicatif. Le Carnet conserve tes brouillons.</p>'+
     excellenceTransferCards()+
     historyCycleAssessments().map(({key,work,anchor,cycle})=>`<article class="card"><details>
@@ -171,7 +171,7 @@ function showWrittenProjects() {
       ${cycle?`<p>Cette épreuve clôt le cycle ${cycle}.</p>`:''}
       ${historyWorkMarkup(work,key)}
     </details></article>`).join('')+
-    writtenProjects.map(project => `<article class="card"><details><summary>${project.title}</summary>
+    writtenProjects.map(project => project.id===marineCycleOneExam.id?marineExamProjectMarkup():`<article class="card"><details><summary>${project.title}</summary>
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
@@ -192,6 +192,8 @@ function showWrittenProjects() {
   bindHistoryWork(v);
   bindSeminarGrades(v);
   bindExcellenceTransfers(v);
+  mountMarineCycleExam(v);
+  if(projectId&&writtenProjects.some(project=>project.id===projectId))jumpToStudySection('project-'+projectId);
 }
 
 function openLiteratureCycleExam(cycle) {

@@ -12,7 +12,7 @@ const a1SubjectIndex=[
  ['chinois','Chinois et civilisation','Communiquer en mandarin débutant et contextualiser les sources culturelles.'],
  ['methode','Méthodologie','De la question de départ au dossier reproductible.'],
  ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.'],
- ['biologie-marine','Biologie marine','Comprendre la vie océanique ; huit cours du cycle I disponibles, examen transversal en préparation.']
+ ['biologie-marine','Biologie marine','Comprendre la vie océanique ; huit cours du cycle I et examen transversal sur 20 disponibles.']
 ];
 
 function showA1Course(key){
@@ -41,6 +41,7 @@ function a1SubjectBlocks(key){
   case 'economie':return a1EconomieBlocks;
   case 'chinois':return a1ChinoisSupplement.blocks;
   case 'methode':return a1MethodeSupplement.blocks;
+  case 'biologie-marine':return [['1','Cycle I · Les fondements de la biologie marine',marineCycleOneIds]];
   default:return null;
  }
 }
@@ -70,14 +71,14 @@ function a1GeneralWrittenProjects(){
   ...a1PsychologieExams.map(project=>({...project,course:'psychologie'})),
   ...a1EconomieExams.map(project=>({...project,course:'economie'})),
   ...[...(a1ChinoisSupplement.semesterExams||[]),a1ChinoisSupplement.exam].map(project=>({...project,course:'chinois'})),
-  ...[...(a1MethodeSupplement.semesterExams||[]),a1MethodeSupplement.exam].map(project=>({...project,course:'methode'}))
+  ...[...(a1MethodeSupplement.semesterExams||[]),a1MethodeSupplement.exam].map(project=>({...project,course:'methode'})),
+  marineCycleOneExam
  ].map(project=>({...project,a1Graded:true}));
 }
 
 function openA1WrittenProject(id){
  if(!writtenProjects.some(project=>project.id===id))return;
- showWrittenProjects();
- jumpToStudySection('project-'+id);
+ showWrittenProjects(id);
 }
 
 function a1WrittenLinks(key){

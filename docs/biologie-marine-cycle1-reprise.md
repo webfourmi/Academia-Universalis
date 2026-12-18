@@ -158,3 +158,23 @@ Workflow 50174816298, commit fcea974 : terminé avec succès, les jobs static-ch
 3. **Phase 7 : réception complète** : navigation retour, campus, glossaire, recherche, planning, bibliothèque, annotations, historique, quiz, examen, largeur 320/390 px et mode hors connexion, restauration des données, compatibilité mécatronique ; contrôle scientifique/editorial, droits et ressources. Vérifier main pour les éventuels changements intervenus.
 4. Si réception complète réussie, préparer la version par le générateur officiel, conserver tout le journal des mises à jour, contrôler release:check et les suites complètes ; fusion seulement après réussite et conformité à l'autorisation de publication. Les cycles II–IV restent hors périmètre.
 
+
+
+## Phase 6 — examen universitaire de biologie marine, cycle I (18/12/2026)
+
+### Livrables
+- Examen de 90 minutes : 8 QCM originaux couvrant chacun une des 8 leçons (8 points), analyse du tableau scientifique de la mer des Wadden (6 points), synthèse d’un scénario côtier (6 points). Document inclus dans la PWA via le tableau déjà vérifié de la leçon 8 ; DOI de l’article, correction analytique de chaque question et renvois aux leçons. Références Ruiz et Estes–Duggins recontrôlées. L’examen est une édition originale de reprise, non une transcription du texte antérieur indisponible.
+- Un seul objet marineCycleOneExam enregistré dans a1GeneralWrittenProjects ; accès dans le programme général (cycle I, évaluations écrites) et dans le cursus spécialisé au cycle I. Intégration dans Travaux de synthèse, pas de nouvel écran ni nouveau système de stockage. Le premier rendu est conservé séparément du rendu révisé. Le QCM est calculé automatiquement ; l'analyse et la synthèse, notées chacune sur 6 avec un barème détaillé, sont évaluées par l'étudiant ou un correcteur : saisir la somme écrite /12, puis le total /20 est calculé.
+- Les copies et notes utilisent les quatre clés existantes de format synthese:biologie-marine-cycle1-examen, -note-initiale, -revision, -note-revisee. Le Carnet et la progression les réutilisent ; le portfolio expose les deux scores sans duplication. Pas de modification libre des copies ou totaux depuis le Carnet (la note peut être ajustée depuis l’épreuve). Corrigé et révision accessibles après enregistrement de la première copie ; le second rendu n'est pas une nouvelle épreuve à l'aveugle. Le formulaire ne sauvegarde pas les brouillons non rendus ; la copie reste en place si la sauvegarde échoue.
+- Navigation : route projects conserve le projet ouvert ; retour de lecture d'une leçon restaure l'épreuve. Tous les actifs restent dans leurs fichiers précachés. Aucun changement de la clé au, du schéma de backup, des 8 IDs de leçons ou de la version.
+
+### Contrôles de phase
+- Suite statique marine exécutée sur les fichiers relus de la branche avec adaptateur mémoire, y compris les 16 checks antérieurs, 8 leçons, tableau, modèles et nouvelles assertions de l'examen (couverture 8/8, barème 20, score 0–8, cas invalides, copies distinctes, note écrite 0–12 par demi-point, totaux /20, notes initiales/révisées et intégration) : réussie.
+- Vérification syntaxique V8 des fichiers modifiés : réussie. Contrat de tests/a1-programmes.cjs recontrôlé : barème 20, question >65 caractères, correction >90.
+- Playwright dédié étendu au premier rendu à 7/8 puis total 17,5/20, lecture des notes dans parcours libre, second rendu 20/20, copie initiale intacte, portfolio et rechargement hors connexion. Suite navigateur non exécutée localement ; CI à contrôler.
+- Phase 5 : workflow 50240852218 et workflow 50240986256 : static-checks réussis, browser-checks en cours à la dernière consultation. Ne pas déclarer la réception complète réussie sans vérifier les conclusions.
+
+### Reprise immédiate (phase 7, réception puis publication)
+1. Consulter le workflow du commit contenant l'examen et les deux workflows précédents. Lire les journaux si échec, corriger sur la branche et relancer.
+2. Tester de bout en bout les accès, mobile 320/390 px, persistance des copies/notes initiales et révisées, retour depuis le corrigé, progression, portfolio, Carnet, planning, campus, glossaire, recherche, bibliothèque, mode hors ligne, sauvegarde/restauration, non-régression des autres cours et de mécatronique. Réception manuelle, revue scientifique indépendante et contrôle des droits secondaires encore à effectuer.
+3. Vérifier main au moment de publier, générer la nouvelle version par les scripts officiels en préservant l'historique, exécuter release:check et les suites complètes. Ne fusionner qu'après réussite et conformité à l'autorisation de publication. Les cycles II à IV restent à rédiger. Aucun achat ni déploiement à cette étape.

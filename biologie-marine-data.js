@@ -5,7 +5,7 @@ const marineBiologyCourse = {
   "subject": "Biologie marine",
   "title": "Biologie marine · Les fondements",
   "year": 1,
-  "introduction": "Comprendre la vie dans les océans, du milieu physique aux réseaux trophiques. Cycle I : huit leçons disponibles ; examen transversal en préparation. Les cycles II à IV restent à rédiger.",
+  "introduction": "Comprendre la vie dans les océans, du milieu physique aux réseaux trophiques. Cycle I : huit leçons disponibles ; examen transversal sur 20 disponible. Les cycles II à IV restent à rédiger.",
   "lessons": [
     {
       "id": "ocean-monde-vivant",
@@ -3043,4 +3043,224 @@ function mountMarineAdditionalLabs(root,lesson){
  fields.forEach(({i})=>i.addEventListener('input',update));
  const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser le modèle';reset.onclick=()=>{fields.forEach(({i,value})=>i.value=value);update();};panel.append(reset);
  const correction=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Correction et limites';answer.textContent=spec.correction;correction.append(summary,answer);panel.append(correction);update();root.append(panel);
+}
+
+/* Épreuve terminale du cycle I. Le Carnet et la progression lisent les mêmes notes
+   synthese: que les autres évaluations A1 ; aucune nouvelle structure de stockage. */
+const marineCycleOneExam = {
+  "id": "biologie-marine-cycle1-examen",
+  "title": "Biologie marine · Examen universitaire du cycle I (90 min)",
+  "course": "biologie-marine",
+  "a1Graded": true,
+  "minutes": 90,
+  "question": "8 QCM (8 points), analyse d’un document scientifique (6 points), synthèse (6 points). Une seule réponse par QCM. Traiter les réponses écrites sans le corrigé, puis comparer après enregistrement.",
+  "rubric": [
+    "QCM : 1 point par bonne réponse · 8 points",
+    "Analyse du document : lecture du tableau 2, comparaison quantitative 2, interprétation et limites 2 · 6 points",
+    "Synthèse : mécanismes 2, argumentation croisée 2, limites et protocole 2 · 6 points"
+  ],
+  "correction": "Le corrigé explique les huit QCM, donne les valeurs et le calcul du document scientifique, puis développe les mécanismes écologiques, les limites et un protocole de suivi. Il se débloque après enregistrement de la copie initiale.",
+  "assessmentQuiz": [
+    [
+      "ocean-monde-vivant",
+      "À environ 100 m de profondeur, dans le modèle de pression du cours, quelle est la pression absolue ?",
+      [
+        "1 bar",
+        "11 bars",
+        "100 bars",
+        "101 bars"
+      ],
+      1,
+      "Pression approximative : 1 + 100/10 = 11 bars. Le modèle suppose une masse volumique constante."
+    ],
+    [
+      "cellule-marine",
+      "Deux cubes de 2 et 4 µm de côté modélisent des cellules. Quel cube a le plus grand rapport surface/volume ?",
+      [
+        "Celui de 2 µm",
+        "Celui de 4 µm",
+        "Les rapports sont identiques",
+        "Il faut connaître le nombre de gènes"
+      ],
+      0,
+      "S/V = 6/a : 3 contre 1,5 µm⁻¹. Un rapport élevé favorise les échanges par unité de volume dans ce modèle."
+    ],
+    [
+      "origine-evolution",
+      "Que permet de conclure la découverte de biomarqueurs stéroïdiens associés à Dickinsonia ?",
+      [
+        "Que tous les animaux sont apparus le même jour",
+        "Que la Grande Oxydation n’a jamais eu lieu",
+        "Qu’il existe un argument en faveur de son appartenance aux animaux, à discuter avec les autres indices",
+        "Que toute évolution est linéaire"
+      ],
+      2,
+      "Ces indices renseignent sur la nature de Dickinsonia ; ils ne datent pas à eux seuls l’origine exacte de tous les animaux."
+    ],
+    [
+      "plancton",
+      "Dans le modèle du cours, des animaux migrent de 50 m à 450 m puis retournent à 50 m. Quel trajet vertical minimal parcourent-ils ?",
+      [
+        "50 m",
+        "400 m",
+        "500 m",
+        "800 m"
+      ],
+      3,
+      "Deux déplacements de 400 m constituent un trajet de 800 m ; la distance réelle peut être supérieure."
+    ],
+    [
+      "algues-plantes",
+      "Quelle structure distingue la posidonie d’une laminaire ?",
+      [
+        "Un système de racines, rhizomes et fleurs",
+        "Le seul pigment chlorophylle",
+        "Un thalle muni d’un crampon",
+        "Une absence de reproduction sexuée"
+      ],
+      0,
+      "La posidonie est une angiosperme ; une laminaire est une algue brune."
+    ],
+    [
+      "invertebres",
+      "Quel caractère permet de reconnaître un cnidaire ?",
+      [
+        "La présence obligatoire d’une coquille",
+        "Les cellules urticantes spécialisées (cnidocytes)",
+        "Des appendices articulés",
+        "Un squelette vertébral"
+      ],
+      1,
+      "Les cnidocytes sont caractéristiques des cnidaires. Les invertébrés, eux, ne forment pas un clade unique."
+    ],
+    [
+      "poissons-vertebres",
+      "Pour 40 individus reconnus à la première visite, 50 à la seconde dont 20 déjà vus, quelle estimation simple obtient-on ?",
+      [
+        "20",
+        "40",
+        "100",
+        "200"
+      ],
+      2,
+      "40 × 50 / 20 = 100 sous hypothèses de fermeture, mélange, détection et identification correctes ; il ne s’agit pas d’un comptage exhaustif."
+    ],
+    [
+      "reseaux-trophiques",
+      "Un consommateur assimile 50 % de ressources de position 2 et 50 % de ressources de position 3. Quelle position trophique calcule-t-on ?",
+      [
+        "2,5",
+        "5",
+        "3",
+        "3,5"
+      ],
+      3,
+      "1 + 0,5 × 2 + 0,5 × 3 = 3,5 ; les fractions se rapportent aux contributions assimilées."
+    ]
+  ],
+  "analysisPrompt": "À partir du tableau de l’étude de la mer des Wadden : 1) identifier les deux espèces aux positions trophiques moyennes les plus élevées et donner leurs valeurs ; 2) calculer l’écart entre les moyennes du crabe Carcinus maenas et de l’arénicole Arenicola marina ; 3) interpréter les erreurs standards et l’effectif du hareng, puis expliquer pourquoi ces résultats ne suffisent pas à démontrer toutes les relations alimentaires ni une différence statistiquement significative entre méduse et hareng. Répondre en 150–250 mots environ ; montrer le calcul.",
+  "analysisCorrection": [
+    [
+      "Lecture du tableau · 2 points",
+      "Chrysaora hysoscella : 3,5 (ES 0,1 ; n=8) ; Clupea harengus : 3,4 (ES 0,0 arrondie ; n=10). 1 point par espèce avec sa moyenne correctement identifiée."
+    ],
+    [
+      "Comparaison · 2 points",
+      "3,2 − 2,1 = 1,1 unité de position trophique. 1 point pour les données correctement lues, 1 pour l’écart."
+    ],
+    [
+      "Interprétation et limites · 2 points",
+      "L’ES renseigne sur l’incertitude de la moyenne et 0,0 est un arrondi (1 point). Les effectifs ne sont pas des abondances et l’écart 0,1 ou les positions seules ne démontrent ni différence significative ni relations alimentaires exactes (1 point)."
+    ]
+  ],
+  "synthesisPrompt": "Un écosystème côtier subit une augmentation de la turbidité et une modification de ses populations de brouteurs et de prédateurs. Proposer une évolution plausible des herbiers ou des forêts de kelp et du réseau trophique. En 300–450 mots, expliquer les mécanismes physiques, physiologiques et écologiques, mobiliser au moins trois cours distincts et les études vues en cours, puis proposer un suivi permettant de réfuter l’hypothèse.",
+  "synthesisCorrection": [
+    [
+      "Mécanismes · 2 points",
+      "La turbidité réduit la lumière à profondeur donnée ; si celle-ci devient limitante, photosynthèse et production nette peuvent diminuer. Le changement de prédateurs peut modifier le broutage indirectement ; le signe dépend du changement et des interactions. 1 point par mécanisme explicité."
+    ],
+    [
+      "Argumentation croisée · 2 points",
+      "Relier au moins trois cours, par exemple atténuation lumineuse, producteurs benthiques, invertébrés brouteurs et réseau trophique (1 point). Appuyer le raisonnement par une étude identifiable, p. ex. Estes et Duggins 1995 ou Ruiz et al. 2018, sans les généraliser : la première documente des cascades en Alaska, la seconde des réponses reproductives et foliaires à un épisode chaud expérimental (1 point)."
+    ],
+    [
+      "Limites et protocole · 2 points",
+      "Préciser que lumière, nutriments, température, espèces et recrutement peuvent moduler l’effet ; la causalité n’est pas donnée (1 point). Proposer des observations répétées à profondeur et saison comparables, avec stations de référence : lumière/turbidité, couverture ou densité, abondance de brouteurs/prédateurs, et un résultat qui contredirait la prédiction (1 point)."
+    ]
+  ]
+};
+const marineExamKey=(stage,grade=false)=>'synthese:'+marineCycleOneExam.id+(grade?stage==='revised'?'-note-revisee':'-note-initiale':stage==='revised'?'-revision':'');
+function marineExamOwnsNote(key){return ['first','revised'].some(stage=>key===marineExamKey(stage)||key===marineExamKey(stage,true));}
+function marineExamQcmScore(choices){
+ if(!Array.isArray(choices)||choices.length!==marineCycleOneExam.assessmentQuiz.length||choices.some((choice,i)=>!Number.isInteger(choice)||!Object.hasOwn(marineCycleOneExam.assessmentQuiz[i][2],choice)))return null;
+ return choices.reduce((sum,choice,i)=>sum+Number(choice===marineCycleOneExam.assessmentQuiz[i][3]),0);
+}
+function marineExamSubmission(choices,analysis,synthesis){
+ const score=marineExamQcmScore(choices);
+ if(score===null||typeof analysis!=='string'||typeof synthesis!=='string'||!analysis.trim()||!synthesis.trim()||analysis.length>12000||synthesis.length>18000)return null;
+ return ['QCM : '+score+'/8',...choices.map((choice,i)=>(i+1)+'. '+marineCycleOneExam.assessmentQuiz[i][1]+'\nRéponse : '+String.fromCharCode(65+choice)+' — '+marineCycleOneExam.assessmentQuiz[i][2][choice]),'Analyse du document\n'+analysis.trim(),'Synthèse\n'+synthesis.trim()].join('\n\n');
+}
+function marineExamScoreFromCopy(copy){
+ const match=/^QCM : ([0-8])\/8(?:\r?\n|$)/.exec(copy||'');
+ return match?Number(match[1]):null;
+}
+function marineExamSum(qcm,written){
+ if(!Number.isInteger(qcm)||qcm<0||qcm>8||typeof written!=='number'||!Number.isFinite(written)||written<0||written>12||!Number.isInteger(written*2))return null;
+ return qcm+written;
+}
+function marineExamGradeSummary(notes){
+ const grade=stage=>{
+  const qcm=marineExamScoreFromCopy(notes?.[marineExamKey(stage)]);
+  const raw=notes?.[marineExamKey(stage,true)];
+  const total=typeof raw==='string'&&raw.trim()?Number(raw.replace(',','.')):NaN;
+  return Number.isFinite(total)&&marineExamSum(qcm,total-qcm)===total?total:undefined;
+ };
+ return {first:grade('first'),revised:grade('revised')};
+}
+function marineExamProjectMarkup(){
+ return '<article class="card"><details><summary>'+e(marineCycleOneExam.title)+'</summary><section data-marine-exam><h3 id="project-'+marineCycleOneExam.id+'" tabindex="-1">'+e(marineCycleOneExam.title)+'</h3><div data-marine-exam-body></div></section></details></article>';
+}
+function marineExamSave(key,value){
+ return auditSave({notes:{...S.notes,[key]:value},noteDates:updatedNoteDates(key)});
+}
+function mountMarineCycleExam(container){
+ const root=container.querySelector('[data-marine-exam-body]');if(!root)return;
+ const exam=marineCycleOneExam;
+ const doc=marineBiologyCourse.lessons.find(l=>l.id==='reseaux-trophiques');
+ const [caption,columns,rows]=doc.diagram;
+ const link=(id,label)=>'<button type="button" class="title-action" data-campus-click="spaceLesson|biologie-marine|'+id+'">'+e(label)+'</button>';
+ const documentMarkup=()=>'<div class="lesson-table" role="region" aria-label="Document scientifique de la mer des Wadden" tabindex="0"><table><caption>'+e(caption)+'</caption><thead><tr>'+columns.map(c=>'<th scope="col">'+e(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>i===0?'<th scope="row">'+e(x)+'</th>':'<td>'+e(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>ES = erreur standard ; n = effectif. Source : <a href="'+e(doc.sources[1][3])+'" target="_blank" rel="noopener">article de 2022, tableau 1 (connexion nécessaire pour l’original)</a>. Les données du document sont disponibles hors ligne.</p>';
+ const formatStage=stage=>stage==='first'?'Premier rendu':'Rendu après révision';
+ const renderStage=stage=>{
+  const copy=S.notes?.[marineExamKey(stage)],qcm=marineExamScoreFromCopy(copy),suffix=stage==='first'?'first':'second';
+  const headingId=stage==='first'?'marine-exam-first':'exam-revised-'+exam.id;
+  const total=marineExamGradeSummary(S.notes)[stage];
+  if(copy&&qcm===null)return '<section><h4 id="'+headingId+'">'+formatStage(stage)+'</h4><p>Copie importée non reconnue : elle est conservée dans le Carnet. La note automatique ne peut pas être recalculée.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(copy)+'</pre></section>';
+  if(copy)return '<section><h4 id="'+headingId+'" tabindex="-1">'+formatStage(stage)+'</h4><p data-marine-qcm="'+stage+'"><strong>QCM : '+qcm+'/8</strong> · '+(total===undefined?'Note écrite à renseigner':'Note totale : '+total.toLocaleString('fr-FR')+'/20')+'</p><details><summary>Relire ma copie enregistrée</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(copy)+'</p></details><form data-marine-grade="'+stage+'"><h5 id="exam-'+suffix+'-'+exam.id+'" tabindex="-1">Noter les réponses écrites</h5><p>Utiliser le barème : document /6 et synthèse /6. Reporter la somme, en demi-points. Academia additionne automatiquement le QCM ; les écrits sont évalués par toi ou un correcteur, pas par un algorithme.</p><label for="marine-written-'+stage+'">Total écrit sur 12</label><input id="marine-written-'+stage+'" name="written" type="number" min="0" max="12" step="0.5" required value="'+(total===undefined?'':total-qcm)+'"><button type="submit">Enregistrer la note sur 20</button><p role="status"></p></form></section>';
+  return '<section><h4 id="'+headingId+'" tabindex="-1">'+formatStage(stage)+'</h4><p>La copie est enregistrée lorsque tu la rends. Remplis les huit QCM et les deux réponses avant de valider.</p><form data-marine-submission="'+stage+'"><h5>A. QCM · 8 points (20 min)</h5>'+exam.assessmentQuiz.map(([,question,choices],i)=>'<fieldset><legend>'+ (i+1)+'. '+e(question)+'</legend>'+choices.map((choice,value)=>'<label class="quiz-option"><input type="radio" name="marine-exam-'+stage+'-'+i+'" value="'+value+'" required> '+e(choice)+'</label>').join('')+'</fieldset>').join('')+'<h5>B. Analyse scientifique · 6 points (30 min)</h5>'+documentMarkup()+'<p>'+e(exam.analysisPrompt)+'</p><label for="marine-analysis-'+stage+'">Mon analyse</label><textarea id="marine-analysis-'+stage+'" name="analysis" rows="7" required maxlength="12000"></textarea><h5>C. Synthèse · 6 points (40 min)</h5><p>'+e(exam.synthesisPrompt)+'</p><label for="marine-synthesis-'+stage+'">Ma synthèse</label><textarea id="marine-synthesis-'+stage+'" name="synthesis" rows="9" required maxlength="18000"></textarea><button type="submit">Rendre la copie '+(stage==='first'?'initiale':'révisée')+'</button><p role="status"></p></form></section>';
+ };
+ const feedback=()=>'<details class="card" data-marine-correction><summary>Corrigé détaillé et pistes de révision</summary><h4>A. QCM · 8 points</h4><ol>'+exam.assessmentQuiz.map(([id,q,choices,correct,explanation])=>'<li><strong>'+e(choices[correct])+'</strong> — '+e(explanation)+' '+link(id,'Relire : '+marineBiologyCourse.lessons.find(l=>l.id===id).title)+'</li>').join('')+'</ol><h4>B. Analyse · 6 points</h4><ul>'+exam.analysisCorrection.map(([label,answer])=>'<li><strong>'+e(label)+'</strong> : '+e(answer)+'</li>').join('')+'</ul><p>'+link('reseaux-trophiques','Relire le cours sur les réseaux trophiques')+'</p><h4>C. Synthèse · 6 points</h4><ul>'+exam.synthesisCorrection.map(([label,answer])=>'<li><strong>'+e(label)+'</strong> : '+e(answer)+'</li>').join('')+'</ul><p>'+link('algues-plantes','Relire les habitats et les producteurs')+' · '+link('invertebres','Relire les invertébrés')+' · '+link('reseaux-trophiques','Relire les cascades trophiques')+'</p></details>';
+ function render(){
+  const initial=marineExamScoreFromCopy(S.notes?.[marineExamKey('first')])!==null;
+  root.innerHTML='<p>Épreuve de fin de cycle I · 90 min · sur 20. Une réponse par QCM, sans pénalité. Aucun service externe requis.</p><ul>'+exam.rubric.map(r=>'<li>'+e(r)+'</li>').join('')+'</ul>'+renderStage('first')+(initial?feedback()+'<p>Le second rendu est un entraînement après lecture du corrigé : il mesure la révision, pas une nouvelle épreuve à l’aveugle. Le premier rendu est conservé.</p>'+renderStage('revised'):'<p>Le corrigé et le second rendu se débloquent après enregistrement de la première copie.</p>');
+  root.querySelectorAll('[data-marine-submission]').forEach(form=>form.onsubmit=event=>{
+   event.preventDefault();const stage=form.dataset.marineSubmission,status=form.querySelector('[role="status"]');
+   if(S.notes?.[marineExamKey(stage)]){status.textContent='Une copie est déjà enregistrée.';return;}
+   if(stage==='revised'&&marineExamScoreFromCopy(S.notes?.[marineExamKey('first')])===null)return;
+   const data=new FormData(form),choices=exam.assessmentQuiz.map((_,i)=>{const v=data.get('marine-exam-'+stage+'-'+i);return v===null?null:Number(v)});
+   const copy=marineExamSubmission(choices,data.get('analysis'),data.get('synthesis'));
+   if(!copy){status.textContent='Compléter les huit QCM et les deux réponses écrites.';return;}
+   if(!marineExamSave(marineExamKey(stage),copy)){status.textContent='Échec de sauvegarde : ta copie reste dans les champs.';return;}
+   render();root.querySelector('[data-marine-qcm="'+stage+'"]')?.scrollIntoView({block:'center'});
+  });
+  root.querySelectorAll('[data-marine-grade]').forEach(form=>form.onsubmit=event=>{
+   event.preventDefault();const stage=form.dataset.marineGrade,input=form.elements.written,status=form.querySelector('[role="status"]');
+   const total=marineExamSum(marineExamScoreFromCopy(S.notes?.[marineExamKey(stage)]),input.valueAsNumber);
+   if(total===null){status.textContent='Saisir une note écrite de 0 à 12, en demi-points.';return;}
+   if(!marineExamSave(marineExamKey(stage,true),String(total))){status.textContent='Échec de sauvegarde.';return;}
+   root.querySelector('[data-marine-qcm="'+stage+'"]').textContent='QCM : '+marineExamScoreFromCopy(S.notes[marineExamKey(stage)])+'/8 · Note totale : '+total.toLocaleString('fr-FR')+'/20';
+   status.textContent='Note enregistrée dans le Carnet et la progression.';
+  });
+ }
+ render();
 }

@@ -57,6 +57,46 @@ const {chromium}=require('playwright');
     await page.locator('#history-quiz button').first().click();
     assert.match(await page.locator('#quiz-result').innerText(),/20\/20/);
   }
+
+  // La même épreuve est accessible dans le cursus et le catalogue général.
+  const examId='biologie-marine-cycle1-examen';
+  const base='synthese:'+examId;
+  const examLink='[data-a1-project="'+examId+'"]';
+  await page.evaluate(()=>{go(12);showCurriculum(0)});
+  await page.locator(examLink).click();
+  assert.equal(await page.locator('[data-marine-correction]').count(),0);
+  assert.equal(await page.locator('[data-marine-submission="revised"]').count(),0);
+  const examAnswers=await page.evaluate(()=>marineCycleOneExam.assessmentQuiz.map(q=>q[3]));
+  const submitExam=async(stage,choices)=>{
+    const form=page.locator('[data-marine-submission="'+stage+'"]');
+    for(let i=0;i<choices.length;i++)await form.locator('input[name="marine-exam-'+stage+'-'+i+'"][value="'+choices[i]+'"]').check();
+    await form.locator('[name=analysis]').fill('Analyse '+stage+' : comparaison et limites.');
+    await form.locator('[name=synthesis]').fill('Synthèse '+stage+' : mécanismes, études et protocole.');
+    await form.locator('button[type=submit]').click();
+  };
+  await submitExam('first',examAnswers.map((a,i)=>i===0?0:a));
+  assert.match(await page.locator('[data-marine-qcm="first"]').innerText(),/7\/8/);
+  assert.equal(await page.locator('[data-marine-correction]').count(),1);
+  assert.equal(await page.locator('[data-marine-submission="first"]').count(),0);
+  await page.locator('[data-marine-grade="first"] input').fill('10.5');
+  await page.locator('[data-marine-grade="first"] button[type=submit]').click();
+  assert.match(await page.locator('[data-marine-qcm="first"]').innerText(),/17,5\/20/);
+  const initialCopy=await page.evaluate(key=>S.notes[key],base);
+  await page.locator('#curriculum-mode').selectOption('libre');
+  await page.evaluate(()=>go(1));
+  await page.locator('#view [data-campus-click="course|0|8"]').first().click();
+  await page.locator(examLink).click();
+  assert.match(await page.locator('[data-marine-qcm="first"]').innerText(),/17,5\/20/);
+  await submitExam('revised',examAnswers);
+  await page.locator('[data-marine-grade="revised"] input').fill('12');
+  await page.locator('[data-marine-grade="revised"] button[type=submit]').click();
+  assert.match(await page.locator('[data-marine-qcm="revised"]').innerText(),/20\/20/);
+  assert.equal(await page.evaluate(key=>S.notes[key],base),initialCopy);
+  assert.deepEqual(await page.evaluate(()=>marineExamGradeSummary(S.notes)),{first:17.5,revised:20});
+  const examInPortfolio=await page.evaluate(id=>portfolioSnapshot().exams.find(row=>row.id===id),examId);
+  assert.deepEqual(examInPortfolio.grades,{first:17.5,revised:20});
+  await page.evaluate(()=>go(6));
+  assert.equal(await page.locator('[data-note-key="'+base+'"] [data-edit-note]').count(),0);
   await page.locator('#curriculum-mode').selectOption('mecatronique');
   await page.locator('[data-curriculum-year="0"]').click();
   assert.ok(await page.locator('[data-campus-click^="showEngineeringExam"]').count()>0);
@@ -72,7 +112,16 @@ const {chromium}=require('playwright');
     assert.match(await page.locator('#quiz-result').textContent(),/20\/20/);
     assert.equal(await page.locator('#marine-model-result').count(),1);
   }
+
+  await page.evaluate(()=>go(1));
+  await page.locator('#view [data-campus-click="course|0|8"]').first().click();
+  await page.locator(examLink).click();
+  assert.match(await page.locator('[data-marine-qcm="first"]').innerText(),/17,5\/20/);
+  assert.match(await page.locator('[data-marine-qcm="revised"]').innerText(),/20\/20/);
+  assert.equal(await page.evaluate(key=>S.notes[key],base),initialCopy);
+  assert.equal(await page.locator('[data-marine-correction]').count(),1);
   assert.deepEqual(errors,[]);
+
   console.log('Biologie marine : mobile, double accès, quiz, modèles, persistance, parcours ingénieur et hors connexion.');
  }finally{await context.close();await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1});

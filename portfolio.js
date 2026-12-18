@@ -19,10 +19,10 @@ function portfolioSnapshot() {
     labs:Object.entries(labReports).map(([id,reports])=>({id,title:engineeringLabs[id].title,reports})),
     projects:validPracticeProjects(S.practiceProjects)?S.practiceProjects||[]:[],
     engineeringProjects:validEngineeringProjects(S.engineeringProjects)?S.engineeringProjects||{}:{},
-    exams:Object.entries(engineeringExams).flatMap(([id,exam])=>{
+    exams:[...Object.entries(engineeringExams).flatMap(([id,exam])=>{
       const grades=S.seminarGrades?.[engineeringExamStorage(id)];
       return grades?[{id,title:exam.title,grades}]:[];
-    }),
+    }),...(()=>{const grades=marineExamGradeSummary(S.notes);return Object.values(grades).some(Number.isFinite)?[{id:marineCycleOneExam.id,title:marineCycleOneExam.title,grades}]:[];})()],
     seminars:gradedSeminars(allStudyCourses()).map(({title,course,grades,max})=>({title,course,grades,max})),
     assessments:Object.entries(S.assessments||{}).map(([id,{last,best,total}])=>({id,title:options.get(id)||id,last,best,total}))
   };
