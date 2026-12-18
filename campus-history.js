@@ -22,6 +22,7 @@ function rememberCampusRoute(kind, fields = {}) {
   } else {
     history.replaceState({academia:{route,scroll:0}},'');
   }
+  syncPrimaryNavigation(route);
   if(kind!=='tools')queueMicrotask(()=>{
     if(JSON.stringify(history.state?.academia?.route)===JSON.stringify(route))focusCampusContent(true);
   });
@@ -44,6 +45,7 @@ function restoreCampusRoute(entry) {
         if (curriculumMode()!=='libre') showCurriculum(route.yearIndex);
         break;
       case 'tools': toggleInstallation(true); break;
+      case 'adaptive-revision': showAdaptiveRevision(); break;
       case 'course': {
         const item = allStudyCourses().find(course=>course.key===route.key);
         if (item) showCourse(item);

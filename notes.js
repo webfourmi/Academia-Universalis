@@ -285,7 +285,7 @@ async function restore(input) {
   const records = (value,type) => value && typeof value === 'object' &&
     !Array.isArray(value) && Object.values(value).every(entry=>typeof entry === type);
   try {
-    if (!validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validQuizAttempts(data.quizAttempts) || !validLessonPaths(data.lessonPaths) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) || !validPhysicsStudy(data?.physicsStudy) || !validA1InquiryState(data?.a1Inquiry) ||
+    if (!validStudentProfile(data?.studentProfile) || !validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validQuizAttempts(data.quizAttempts) || !validLessonPaths(data.lessonPaths) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) || !validPhysicsStudy(data?.physicsStudy) || !validA1InquiryState(data?.a1Inquiry) ||
         !records(data?.done,'boolean') || !records(data.notes,'string') ||
         (data.history !== undefined && !records(data.history,'boolean')) ||
         (data.lessonRevisions !== undefined && (!records(data.lessonRevisions,'number') ||
@@ -294,10 +294,11 @@ async function restore(input) {
       status.textContent = 'Ce fichier JSON ne correspond pas à une sauvegarde Academia valide.';
       return;
     }
-    if (!confirm('Remplacer les notes, la progression et le rythme sur cet appareil par cette sauvegarde ?')) return;
+    if (!confirm('Remplacer les notes, la progression, le rythme et le profil (s’il figure dans le fichier) sur cet appareil par cette sauvegarde ?')) return;
     const previous = JSON.stringify(S);
     localStorage.setItem('au-before-restore', previous);
     if(data.studySession)data.studySession.started=null;
+    if(data.studentProfile===undefined&&S.studentProfile!==undefined)data.studentProfile=S.studentProfile;
     data=migrateCampusRevisionIdentities(data);
     persistCampusState(data);
     S = data;
@@ -572,7 +573,7 @@ function showBackup() {
   v.innerHTML=`<h2>Mes données</h2>
     <p id="last-export" role="status">${lastExport?'Dernier export lancé le '+e(lastExport)+'.':'Aucun export enregistré sur cet appareil.'}</p>
     <p>Pour changer d’appareil, exporte le fichier complet puis importe-le sur l’autre appareil.</p>
-    <p>La sauvegarde complète contient tes notes, ta progression et tes évaluations. Tu peux aussi exporter uniquement tes notes.</p>
+    <p>La sauvegarde complète contient ton profil local, tes notes, ta progression et tes évaluations. Tu peux aussi exporter uniquement tes notes.</p>
     ${backupControls()}`;
   try{appendCampusRecoveryCopies(v,localStorage);}catch{}
   refreshBackupFolder();

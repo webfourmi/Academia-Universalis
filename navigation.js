@@ -1,9 +1,9 @@
 const campusShortcuts = [
   [0,'Accueil','M3 10 12 3l9 7v11h-6v-7H9v7H3z'],
   [12,'Cours','M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4z'],
+  [11,'Campus','M3 9l9-6 9 6zM4 21h16M6 10v8m6-8v8m6-8v8'],
   [6,'Carnet','M6 4h14v16H6zM4 8h4m-4 4h4m-4 4h4m3-7h6m-6 4h6'],
-  [13,'Suivi','M4 20h16M6 16v-4m6 4V8m6 8V4'],
-  [14,'Rechercher','M15 15l5 5M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z']
+  [16,'Profil','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-2a8 8 0 0 1 16 0v2']
 ];
 
 function updateCampusNavigation() {
@@ -19,10 +19,7 @@ function updateCampusNavigation() {
       `<button type="button" data-tab="${id}" data-campus-click="go|${id}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${path}"/></svg><span>${label}</span></button>`
     ).join('');
   }
-  document.querySelectorAll('#campus-shortcuts [data-tab], #campus-tools [data-tab]').forEach(button => {
-    if (Number(button.dataset.tab) === tab || (Number(button.dataset.tab)===12 && tab>=1 && tab<=4)) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  });
+  syncPrimaryNavigation();
   const subjects = document.querySelector('#subject-nav');
   const year = tab-1;
   subjects.hidden = year<0 || year>=raw.length;
@@ -36,6 +33,27 @@ function updateCampusNavigation() {
     button.setAttribute('aria-current','page');
     course(year, Number(button.dataset.subject));
   };
+}
+
+// A single primary destination for deep links, including direct routes from the home and notebook.
+function primaryCampusDestination(route){
+  if(!route)return 0;
+  if(['tools','adaptive-revision'].includes(route.kind))return 16;
+  if(route.kind==='space')return route.name==='Planning'?0:11;
+  if(route.kind==='session')return 0;
+  if(['curriculum','course','lesson','review','subject','mathematiques','engineering-exam','engineering-lab','projects','assessment','assessment-result'].includes(route.kind))return 12;
+  if([1,2,3,4,8,9,10,12].includes(route.tab))return 12;
+  if([5,11].includes(route.tab))return 11;
+  if([7,13,15,16].includes(route.tab))return 16;
+  if(route.tab===6)return 6;
+  return route.tab===14?14:0;
+}
+function syncPrimaryNavigation(route=history.state?.academia?.route){
+  const active=primaryCampusDestination(route||{kind:'tab',tab});
+  document.querySelectorAll('#campus-shortcuts [data-tab], #campus-tools [data-tab]').forEach(button=>{
+    if(Number(button.dataset.tab)===active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
 }
 
 const subjectIcons = [
@@ -71,9 +89,9 @@ function renderTopTools() {
   const bar = document.querySelector('#campus-tools');
   if (bar.children.length) return;
   bar.innerHTML = `
-    <button type="button" id="campus-installation" aria-controls="pwa" aria-expanded="false">${campusIcon('M4 4h16v12H4zM8 21h8m-4-5v5m0-15v6m-3-3 3 3 3-3')}<span>Outils</span></button>
-    <button type="button" data-tab="5" data-campus-click="openTopTool|5">${campusIcon('M4 4h6v16H4zM13 5l5-1 3 15-5 1z')}<span>Bibliothèque</span></button>
-    <button type="button" data-tab="11" data-campus-click="openTopTool|11">${campusIcon('M3 9l9-6 9 6zM4 21h16M6 10v8m6-8v8m6-8v8')}<span>Campus</span></button>`;
+    <button class="mobile-brand" type="button" data-campus-click="go|0" aria-label="Academia Universalis, accueil"><img src="icon.svg" width="36" height="36" alt=""><span>Academia Universalis</span></button>
+    <button type="button" data-tab="14" data-campus-click="openTopTool|14" aria-label="Rechercher">${campusIcon('M15 15l5 5M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z')}<span>Rechercher</span></button>
+    <button type="button" id="campus-installation" aria-controls="pwa" aria-expanded="false">${campusIcon('M4 4h16v12H4zM8 21h8m-4-5v5m0-15v6m-3-3 3 3 3-3')}<span>Outils</span></button>`;
   bar.querySelector('#campus-installation').onclick=()=>{
     if (!document.querySelector('#pwa').hidden && history.state?.academia?.route?.kind==='tools') { history.back(); return; }
     if (document.querySelector('#pwa').hidden) rememberCampusRoute('tools');
@@ -88,7 +106,7 @@ function openTopTool(id) {
 }
 
 function initializeTitleSizing() {
-  const selector = 'h2:not(.reading-title), h3 > .title-action:not(.lesson-title), h4 > .title-action, h3 > a, .lesson-name';
+  const selector = 'h2:not(.reading-title):not(.student-greeting), h3 > .title-action:not(.lesson-title), h4 > .title-action, h3 > a, .lesson-name';
   let frame;
   const fit = () => {
     cancelAnimationFrame(frame);

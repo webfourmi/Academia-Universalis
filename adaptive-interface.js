@@ -7,6 +7,7 @@ function migrateCampusRevisionIdentities(data){
  return QuestionBank.migrateSavedRevisions(data,bank);
 }
 function showAdaptiveRevision(){
+ rememberCampusRoute('adaptive-revision');
  const courses=allStudyCourses();
  if(!courses.some(c=>c.lessons.some(l=>l.id==='fondements-1'))){courses.push({key:mathRevisionScope,title:'Mathématiques · Fondements',year:1,lessons:mathFoundationLessons});}
  const bank=ActiveNotebook.combine(QuestionBank.build(courses,lesson=>lesson.recall?[lesson.recall]:lessonCardDefinitions(lesson),historySupplementaryQuestions),S.activeCards||[]);

@@ -91,7 +91,7 @@ function showCampus() {
           <p>${e(spaces[name])}</p>
         </article>`).join('')}</div>
     </section>`).join('')}
-    <nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" data-campus-click="go|7">Charte</button><button type="button" data-campus-click="go|8">Atlas</button><button type="button" data-campus-click="go|9">Méthode</button></nav>`;
+    <nav class="lesson-jumps" aria-label="Repères du campus"><button type="button" data-campus-click="go|5">Bibliothèque</button><button type="button" data-campus-click="showAdaptiveRevision">Révisions</button><button type="button" data-campus-click="go|7">Charte</button><button type="button" data-campus-click="go|8">Atlas</button><button type="button" data-campus-click="go|9">Méthode</button></nav>`;
   const search=v.querySelector('#campus-space-search');
   const groups=[...v.querySelectorAll('.campus-directory-group')];
   const cards=[...v.querySelectorAll('.au-campus-space')].map(card=>({card,text:searchableText(card.textContent)}));
@@ -431,9 +431,9 @@ function studentDesk() {
   const target=S.hours*60;
   const due=allStudyCourses().flatMap(course=>course.lessons.map((lesson,index)=>({course,lesson,index,review:S.reviews?.[lessonProgressKey(course.key,lesson.id)]}))).filter(item=>curriculumAllows(item.course.key,item.lesson.id)&&item.review&&reviewDue(item.review));
   due.sort((a,b)=>Number(a.review.correct)-Number(b.review.correct)||a.review.date.localeCompare(b.review.date));
-  v.innerHTML=`<div class="au-desk"><div class="au-desk-heading"><h2>Mon bureau étudiant</h2><p class="session-label">${e(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><div class="au-desk-grid"><div class="au-desk-main">
-  ${studentSessionCard()}
-  ${guidedJourneyCard()}</div><div class="au-desk-side">
+  v.innerHTML=`<div class="au-desk"><div class="au-desk-heading"><h2 class="student-greeting">${studentDisplayName()?'Bonjour, '+e(studentDisplayName()):'Bonjour et bienvenue'}</h2><p class="session-label">${e(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</p></div><div class="au-desk-grid"><div class="au-desk-main">
+  ${guidedJourneyCard()}
+  ${studentSessionCard()}</div><div class="au-desk-side">
   <section class="card"><h3>Révisions prioritaires · ${due.length}</h3>
   ${due.length?due.slice(0,3).map((item,i)=>`<h4><button class="title-action" data-desk-review="${i}">${e(item.lesson.title)}</button></h4><p>${e(item.course.title)}</p>`).join(''):'<p>Aucune révision à échéance.</p>'}
   ${due.length>3?'<button data-campus-click="go|13">Toutes les révisions</button>':''}</section>
@@ -441,13 +441,16 @@ function studentDesk() {
   <p>${minutes} / ${target} minutes étudiées</p><progress aria-label="Temps déclaré cette semaine" value="${Math.min(minutes,target)}" max="${target}"></progress>
   <form id="desk-time"><label for="desk-minutes">Temps total étudié aujourd’hui (minutes)</label><input id="desk-minutes" type="number" min="0" max="1440" step="1" required value="${log[today]||0}"><button>Enregistrer</button><p role="status"></p></form>
   <details><summary>Planning de la semaine</summary><p>Répartis librement tes ${target} minutes. Priorité aux révisions à échéance, puis à la prochaine leçon.</p><ol>${week.map(day=>`<li>${e(day)} · ${log[day]||0} min déclarées</li>`).join('')}</ol><button data-campus-click="showSpace|Planning">Calendrier du campus</button></details></section>
-  </div></div><section class="card au-desk-links"><h3>Mon espace personnel</h3><div class="au-desk-links-grid"><button type="button" data-campus-click="go|12">Mes enseignements</button><button type="button" data-campus-click="go|6">Mon carnet</button><button type="button" data-campus-click="go|13">Mon suivi et mes révisions</button><button type="button" data-campus-click="go|5">Bibliothèque</button><button type="button" data-campus-click="go|11">Campus</button><button type="button" data-campus-click="showSpace|Planning">Mon planning</button></div></section></div>`;
+  </div></div><details class="card au-desk-links"><summary>Autres outils</summary><div class="au-desk-links-grid"><button type="button" data-campus-click="go|12">Mes enseignements</button><button type="button" data-campus-click="go|6">Mon carnet</button><button type="button" data-campus-click="go|13">Mon suivi et mes révisions</button><button type="button" data-campus-click="go|5">Bibliothèque</button><button type="button" data-campus-click="go|11">Campus</button><button type="button" data-campus-click="showSpace|Planning">Mon planning</button></div></details></div>`;
+  const main=v.querySelector('.au-desk-main');
+  main.querySelector('.next-session').after(studentTodayPanel());
+  if(!S.studentProfile)v.querySelector('.au-desk-heading').after(profileNameForm({onboarding:true}));
   const session=v.querySelector('#desk-session');
   if(session)session.onclick=()=>showStudySession(session.dataset.sessionKey,Number(session.dataset.sessionMinutes));
   const inquiryDue=a1InquiryDashboard();
-  if(inquiryDue){v.querySelector('.au-desk-heading').insertAdjacentHTML('afterend',inquiryDue);bindA1InquiryDashboard(v);}
+  if(inquiryDue){v.querySelector('.au-desk-side').insertAdjacentHTML('afterbegin',inquiryDue);bindA1InquiryDashboard(v);}
   const physicsDue=physicsPracticeList({dueOnly:true});
-  if(physicsDue){v.querySelector('.au-desk-heading').insertAdjacentHTML('afterend',physicsDue);bindPhysicsPracticeList(v);}
+  if(physicsDue){v.querySelector('.au-desk-side').insertAdjacentHTML('afterbegin',physicsDue);bindPhysicsPracticeList(v);}
   v.append(memoryPanel(),bookmarkPanel(),glossaryPanel());
   v.querySelectorAll('[data-desk-review]').forEach(button=>button.onclick=()=>{const item=due[Number(button.dataset.deskReview)];showQuickReview(item.course,item.index);});
   v.querySelector('#desk-hours').onchange=event=>{S.hours=Number(event.target.value);save();studentDesk();};

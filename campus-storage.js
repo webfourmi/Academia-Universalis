@@ -1,6 +1,13 @@
 const campusStateKey='au';
 const campusRecoveryPrefix='au-startup-recovery-';
 const campusDefaultState=()=>({done:{},notes:{},hours:6});
+// Optional and local; older backups without a profile remain valid.
+function validStudentProfile(value){
+  return value===undefined||Boolean(value&&typeof value==='object'&&!Array.isArray(value)&&
+    Object.keys(value).length===1&&typeof value.displayName==='string'&&value.displayName.length<=60&&
+    value.displayName===value.displayName.trim()&&!/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(value.displayName));
+}
+
 const campusRecord=(value,type)=>Boolean(value&&typeof value==='object'&&!Array.isArray(value)&&
   Object.values(value).every(entry=>typeof entry===type));
 
@@ -28,7 +35,7 @@ function campusStateChecks(){
   const grouped=(key,check)=>[key,value=>check({[key]:value})];
   return new Map([
     single('done',v=>campusRecord(v,'boolean')),single('notes',v=>campusRecord(v,'string')),
-    single('hours',v=>[3,6,10].includes(v)),single('history',v=>campusRecord(v,'boolean')),
+    single('hours',v=>[3,6,10].includes(v)),single('studentProfile',validStudentProfile),single('history',v=>campusRecord(v,'boolean')),
     single('lessonRevisions',v=>campusRecord(v,'number')&&Object.values(v).every(n=>Number.isInteger(n)&&n>=1)),
     single('engineeringLabReports',validEngineeringLabReports),single('engineeringMastery',validEngineeringMastery),
     single('engineeringProjects',validEngineeringProjects),single('curriculum',validCurriculum),
@@ -50,7 +57,7 @@ function loadCampusState(getStorage){
   let raw;
   try {const storage=getStorage();raw=storage.getItem ? storage.getItem(campusStateKey) : storage[campusStateKey] ?? null;}
   catch {return {state:campusDefaultState(),unavailable:true};}
-  if(raw===null)return {state:campusDefaultState()};
+  if(raw===null)return {state:campusDefaultState(),fresh:true};
   let data;
   try {data=JSON.parse(raw);}
   catch {return {state:campusDefaultState(),original:raw};}

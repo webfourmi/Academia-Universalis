@@ -84,7 +84,8 @@ const releaseBaselines=[
   ['f60b92f18cdb23acfe12e9c5444c4810e9afb929','V0.95.0','academia-v0.95.0'],
   ['a21b5d5482fdebdc05f7fe86ba5400a25a9a6183','V0.96.0','academia-v0.96.0'],
   ['ec2b1350b373a48e81bd245a02c3ac5640625729','V0.97.0','academia-v0.97.0'],
-  ['4da03b19250206ab80b365d6d5cd71e26305fa9c','V0.98.0','academia-v0.98.0']
+  ['4da03b19250206ab80b365d6d5cd71e26305fa9c','V0.98.0','academia-v0.98.0'],
+  ['fedd28a95ab8408735df09236fac27b8797f8915','V0.99.0','academia-v0.99.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -94,6 +95,12 @@ async function verifyUpgrade(base,version,oldCache){
   const baseline=fs.mkdtempSync(path.join(os.tmpdir(),'academia-v054-'));
   const original={done:{'math-fondements-2':true},history:{'physique:forces':true},
     notes:{'physique:forces':'Note avant migration'},hours:6};
+  if(oldCache==='academia-v0.99.0'){
+    original.curriculum='biologie-marine';
+    original.notes['biologie-marine:ocean-monde-vivant']='Note de biologie marine avant la refonte mobile';
+    original.history['biologie-marine:ocean-monde-vivant']=true;
+    original.studyPlan={dailyMinutes:[25,0,45,0,25,0,0],priority:'biologie-marine',from:'',to:''};
+  }
   const mathLegacy='math-foundations:fondements-1:recall:'+encodeURIComponent('Quel travail transforme une conjecture en théorème ?');
   const mathCurrent='math-foundations:fondements-1:item:conjecture-theoreme';
   if(['academia-v0.64.3','academia-v0.64.4'].includes(oldCache)){
@@ -446,7 +453,7 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
-    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache)){
+    if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
       const headings=await page.locator('#updates h4').allTextContents();
@@ -470,24 +477,25 @@ async function verifyUpgrade(base,version,oldCache){
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+5),['V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1']);
       }
-      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache)){
+      if(['academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache)){
         const previous=['V0.82.0','V0.81.0','V0.80.0','V0.79.0','V0.78.0','V0.77.1'];
         if(oldCache!=='academia-v0.82.0')previous.unshift('V0.83.0');
-        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.84.0');
-        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.85.0');
-        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.86.0');
-        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.87.0');
-        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.88.0');
-        if(['academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.89.0');
-        if(['academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.90.0');
-        if(['academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.91.0');
-        if(['academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.92.0');
-        if(['academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.93.0');
-        if(['academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.94.0');
-        if(['academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.95.0');
-        if(['academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.96.0');
-        if(['academia-v0.97.0','academia-v0.98.0'].includes(oldCache))previous.unshift('V0.97.0');
-        if(oldCache==='academia-v0.98.0')previous.unshift('V0.98.0');
+        if(['academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.84.0');
+        if(['academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.85.0');
+        if(['academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.86.0');
+        if(['academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.87.0');
+        if(['academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.88.0');
+        if(['academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.89.0');
+        if(['academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.90.0');
+        if(['academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.91.0');
+        if(['academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.92.0');
+        if(['academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.93.0');
+        if(['academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.94.0');
+        if(['academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.95.0');
+        if(['academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.96.0');
+        if(['academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.97.0');
+        if(['academia-v0.98.0','academia-v0.99.0'].includes(oldCache))previous.unshift('V0.98.0');
+        if(oldCache==='academia-v0.99.0')previous.unshift('V0.99.0');
         const offset=headings.indexOf(previous[0]);
         assert.ok(offset>0);
         assert.deepEqual(headings.slice(offset,offset+previous.length),previous);
@@ -500,11 +508,27 @@ async function verifyUpgrade(base,version,oldCache){
       }
       await page.keyboard.press('Escape');
     }
+    if(oldCache==='academia-v0.99.0'){
+      await page.evaluate(()=>go(0));
+      await page.locator('#student-welcome').waitFor();
+      assert.equal(await page.locator('#welcome-curriculum').count(),0);
+      assert.equal(await page.locator('#welcome-minutes').count(),0);
+      await page.locator('#student-name').fill('Étudiant de V0.99');
+      await page.locator('#student-welcome button[type=submit]').click();
+      await page.getByRole('heading',{name:'Bonjour, Étudiant de V0.99'}).waitFor();
+      assert.equal(await page.evaluate(()=>S.curriculum),'biologie-marine');
+      assert.deepEqual(await page.evaluate(()=>S.studyPlan),original.studyPlan);
+      await page.evaluate(()=>spaceLesson('biologie-marine','ocean-monde-vivant'));
+      assert.equal(await page.locator('#history-notes').inputValue(),original.notes['biologie-marine:ocean-monde-vivant']);
+      assert.equal(await page.evaluate(()=>S.history['biologie-marine:ocean-monde-vivant']),true);
+      await page.reload();
+      await page.getByRole('heading',{name:'Bonjour, Étudiant de V0.99'}).waitFor();
+    }
     if(editedChapters.length){
       for(const [course,id] of editedChapters){
         await page.evaluate(([key,lesson])=>spaceLesson(key,lesson),[course,id]);
         assert.equal(await page.locator('#history-notes').inputValue(),original.notes[course+':'+id]);
-        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0'].includes(oldCache)){
+        if(course==='histoire'||['academia-v0.81.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache)){
           assert.equal(await page.evaluate(([course,id])=>S.history[lessonProgressKey(course,id)],[course,id]),true);
         }
         await page.evaluate(()=>jumpToStudySection('history-quiz'));

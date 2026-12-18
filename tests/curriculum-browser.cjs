@@ -386,7 +386,7 @@ async function verifyNarrowKeyboard(browser) {
   try {
     const page=await context.newPage();
     await page.goto(process.env.CAMPUS_URL || 'http://localhost:8765/');
-    const campus=page.locator('#campus-tools [data-tab="11"]');
+    const campus=page.locator('#campus-shortcuts [data-tab="11"]');
     await campus.focus();
     await page.keyboard.press('Enter');
     const heading=page.getByRole('heading',{name:'Le campus universitaire',exact:true});
