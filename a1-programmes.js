@@ -11,7 +11,8 @@ const a1SubjectIndex=[
  ['logique','Logique','Formaliser, prouver, construire un contre-modèle et évaluer des données.'],
  ['chinois','Chinois et civilisation','Communiquer en mandarin débutant et contextualiser les sources culturelles.'],
  ['methode','Méthodologie','De la question de départ au dossier reproductible.'],
- ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.']
+ ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.'],
+ ['biologie-marine','Biologie marine','Comprendre la vie océanique ; huit cours du cycle I et examen transversal sur 20 disponibles.']
 ];
 
 function showA1Course(key){
@@ -40,11 +41,17 @@ function a1SubjectBlocks(key){
   case 'economie':return a1EconomieBlocks;
   case 'chinois':return a1ChinoisSupplement.blocks;
   case 'methode':return a1MethodeSupplement.blocks;
+  case 'biologie-marine':return [['1','Cycle I · Les fondements de la biologie marine',marineCycleOneIds]];
   default:return null;
  }
 }
 
 function installA1GeneralSupplements(){
+ const marineIndex=raw[0].length;
+ if(firstYearCourses[marineIndex] || raw[0].some(entry=>entry[0]==='Biologie marine'))throw Error('Matière Biologie marine déjà installée ou index occupé');
+ raw[0].push(['Biologie marine','Les fondements de la vie océanique']);
+ subjectIcons[0].push('M3 12c4-5 10-5 14 0-4 5-10 5-14 0zm14 0 4-4v8zM7 11h.5M3 20q3-2 6 0t6 0t6 0');
+ firstYearCourses[marineIndex]=marineBiologyCourse;
  const targets=[[firstYearCourses[7],a1ChinoisSupplement.lessons],[studyMethods,a1MethodeSupplement.lessons]];
  for(const [course,newLessons] of targets){
    const existing=new Set(course.lessons.map(l=>l.id));
@@ -64,14 +71,14 @@ function a1GeneralWrittenProjects(){
   ...a1PsychologieExams.map(project=>({...project,course:'psychologie'})),
   ...a1EconomieExams.map(project=>({...project,course:'economie'})),
   ...[...(a1ChinoisSupplement.semesterExams||[]),a1ChinoisSupplement.exam].map(project=>({...project,course:'chinois'})),
-  ...[...(a1MethodeSupplement.semesterExams||[]),a1MethodeSupplement.exam].map(project=>({...project,course:'methode'}))
+  ...[...(a1MethodeSupplement.semesterExams||[]),a1MethodeSupplement.exam].map(project=>({...project,course:'methode'})),
+  marineCycleOneExam
  ].map(project=>({...project,a1Graded:true}));
 }
 
 function openA1WrittenProject(id){
  if(!writtenProjects.some(project=>project.id===id))return;
- showWrittenProjects();
- jumpToStudySection('project-'+id);
+ showWrittenProjects(id);
 }
 
 function a1WrittenLinks(key){

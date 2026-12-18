@@ -1,4 +1,19 @@
 const curricula = {
+  'biologie-marine': {
+    title: 'Cursus Biologie marine',
+    faculty: 'Sciences du vivant et de l’océan',
+    years: [{
+      title: 'Fondements et diversité de la vie marine',
+      hours: 64,
+      project: 'Carnet naturaliste méditerranéen',
+      semesters: [
+        [['Les fondements de la biologie marine','Milieu, cellules, évolution, plancton, algues, invertébrés, poissons et réseaux trophiques.', ['biologie-marine:ocean-monde-vivant','biologie-marine:cellule-marine','biologie-marine:origine-evolution','biologie-marine:plancton','biologie-marine:algues-plantes','biologie-marine:invertebres','biologie-marine:poissons-vertebres','biologie-marine:reseaux-trophiques']]],
+        [['Les écosystèmes marins','Méditerranée, récifs, mangroves, littoral, kelp, régions polaires, haute mer et abysses.']],
+        [['Les stratégies du vivant','Reproduction, camouflage, bioluminescence, cognition, migrations, symbioses, adaptations et communication.']],
+        [['L’avenir de l’océan','Climat, acidification, pollution, pêche, conservation, biotechnologies, exploration et recherche.']]
+      ]
+    }]
+  },
   mecatronique: {
     title: 'Parcours ingénieur mécatronique et robotique',
     faculty: 'Faculté des sciences de l’ingénieur',
@@ -151,5 +166,8 @@ function curriculumAllows(courseKey, lessonId) {
 
 function curriculumBadge(courseKey, lessonId) {
   if (courseKey && !curriculumContains(courseKey, lessonId)) return '';
+  const marine = courseKey ? courseKey==='biologie-marine' : curriculumMode()==='biologie-marine';
+  if(marine) return '<span class="curriculum-badge" title="Cursus Biologie marine" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4-5 10-5 14 0-4 5-10 5-14 0zm14 0 4-4v8z"/><circle cx="7" cy="11.5" r=".7"/><path d="M3 20q3-2 6 0t6 0t6 0"/></svg></span>';
+
   return '<span class="curriculum-badge" title="Parcours mécatronique et robotique" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3M10 3h4M1.5 12v4M22.5 12v4M10 16h4"/><circle cx="8.5" cy="12" r="0.7"/><circle cx="15.5" cy="12" r="0.7"/></svg></span>';
 }

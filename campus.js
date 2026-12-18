@@ -73,10 +73,10 @@ const campusGroups=[
 ];
 
 function showCampus() {
-  const engineering=curriculumMode()!=='libre';
-  const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):new Set();
+  const engineering=curriculumMode()==='mecatronique';
+  const unavailable=engineering?new Set(['Salon de lecture','Vie du campus','Musée','Observatoire']):curriculumMode()==='biologie-marine'?new Set(['Banc d’essai','Bureau d’études','Hangar robotique']):new Set();
   const spaces={...campusSpaces,...engineeringWorkspaces};
-  const heading=engineering?'Campus · Sciences de l’ingénieur':'Le campus universitaire';
+  const heading=engineering?'Campus · Sciences de l’ingénieur':curriculumMode()==='biologie-marine'?'Campus · Biologie marine':'Le campus universitaire';
   v.innerHTML=`<header class="campus-directory-heading">
       <h2>${heading}</h2>
       <label for="campus-space-search">Rechercher un espace</label>
@@ -160,7 +160,12 @@ function courseCampusActivities(course, name) {
     const historySpaces = course.key === 'histoire' || course.key === 'antiquite'
       ? historyCampusActivities[lesson.id] : undefined;
     const spaces = [...(lesson.campusSpaces || []), ...(historySpaces || [])];
-    if(spaces.includes(name)) add(lesson.title,campusActivitySections[name]);
+    if(spaces.includes(name)) {
+      const target=course.key==='biologie-marine'&&name==='Laboratoire'?'marine-lab':
+        course.key==='biologie-marine'&&name==='Cabinet de recherche'?'lesson-research':campusActivitySections[name];
+      add(lesson.title,target);
+    }
+    if(course.key==='biologie-marine'&&name==='Amphithéâtre')add(lesson.title,'lesson-reading');
     if(name==='Atelier'&&lesson.activity&&!spaces.includes('Laboratoire')
       &&!spaces.includes('Cabinet de recherche')) {
       add(lesson.title,'lesson-exercise');
@@ -264,7 +269,7 @@ function showSpace(name,projectId) {
   if(name==='Compétences et erreurs'){showCompetencies();return;}
   if(name==='Vie du campus'){showCampusLife();return;}
   if(name==='Qualité scientifique'){showEditorialQuality();return;}
-  const engineering=curriculumMode()!=='libre';
+  const engineering=curriculumMode()==='mecatronique';
   const catalog=engineering?allStudyCourses():campusCatalog();
   const due=allStudyCourses().flatMap(course=>course.lessons.filter(lesson=>{
     const review=S.reviews?.[lessonProgressKey(course.key,lesson.id)];
@@ -304,7 +309,7 @@ function showSpace(name,projectId) {
 
 const libraryThemes = {
   anthropologie:'Sociétés et histoire', archeologie:'Sociétés et histoire', histoire:'Sociétés et histoire',
-  physique:'Sciences et environnement', astronomie:'Sciences et environnement', ecologie:'Sciences et environnement',
+  physique:'Sciences et environnement', astronomie:'Sciences et environnement', ecologie:'Sciences et environnement', 'biologie-marine':'Sciences et environnement',
   pedagogie:'Enseignement et recherche', methode:'Enseignement et recherche',
   art:'Arts, langues et littérature', musicologie:'Arts, langues et littérature', narratologie:'Arts, langues et littérature',
   ia:'Informatique et technologie', robotique:'Informatique et technologie', applications:'Informatique et technologie',

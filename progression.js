@@ -71,7 +71,7 @@ function showProgress() {
       ${acquisitions.length?`<ul>${acquisitions.map(item=>`<li><button type="button" class="title-action" data-path-lesson="${e(item.key)}">${e(item.lesson.title)}</button>
         ${pathBadge(item.key,true)}</li>`).join('')}</ul>`:'<p>Les validations de leçon apparaîtront ici.</p>'}</details>
     ${curriculumProgressCards()}
-    ${curriculumMode()!=='libre'||S.engineeringProjects||hasEngineeringExamGrades()?engineeringProjectSummary()+engineeringExamSummary():''}
+    ${curriculumMode()==='mecatronique'||S.engineeringProjects||hasEngineeringExamGrades()?engineeringProjectSummary()+engineeringExamSummary():''}
     <p>Retrouve tes leçons terminées, tes scores et les révisions en attente.</p>
     <button type="button" data-campus-click="showSpace|Portfolio">Mon portfolio</button>
     <button type="button" id="jump-to-assessment">Aller aux évaluations</button>

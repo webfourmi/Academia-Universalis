@@ -65,7 +65,7 @@ function restoreCampusRoute(entry) {
       case 'engineering-exam': showEngineeringExam(route.id); break;
       case 'engineering-lab': showEngineeringLab(route.id); break;
       case 'space': showSpace(route.name,route.projectId); break;
-      case 'projects': showWrittenProjects(); break;
+      case 'projects': showWrittenProjects(route.projectId); break;
       case 'assessment':
       case 'assessment-result': {
         const assessment = assessmentOptions().find(item=>item.key===route.key);

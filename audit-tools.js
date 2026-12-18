@@ -83,7 +83,7 @@ function adaptiveSchedule(plan, items, today = new Date()) {
     lastByCourse.set(item.course.key,item);
   }
   const byRef=new Map(items.map(item=>[item.course.key+':'+item.lesson.id,item]));
-  const engineering=curriculumMode()!=='libre';
+  const engineering=curriculumMode()==='mecatronique';
   const prerequisites=new Map(ordered.map(item=>[item.key,engineering?planningPrerequisites(item,byRef):[]]));
   const labs=planningPracticalItems(ordered);
   const project=planningProjectStep(items);
@@ -3305,7 +3305,7 @@ function localTutorAnswers(lesson,mode){
  return result;
 }
 function tutorPanel(course,lesson,customWork) {
-  const specialization=curriculumContains(course.key,lesson.id)?engineeringTutor:null;
+  const specialization=curriculumReferences.get('mecatronique').has(course.key+':'+lesson.id)?engineeringTutor:null;
   const panel=document.createElement('details');
   panel.className='card lesson-tutor';
   panel.dataset.lessonTutor='';

@@ -13,7 +13,7 @@ function planningPrerequisites(item, byCourseReference) {
 }
 
 function planningPracticalItems(items) {
-  if(curriculumMode()==='libre')return items.flatMap(item=>{
+  if(curriculumMode()!=='mecatronique')return items.flatMap(item=>{
     const work=historyDirectedWork(item.course,item.lesson);
     const copyKey=item.course.key+':'+item.lesson.id+':td:0';
     if (!work || !studyItemComplete(item) || S.notes[copyKey]?.trim()) return [];
@@ -36,7 +36,7 @@ function planningPracticalItems(items) {
 }
 
 function planningProjectStep(items) {
-  if(curriculumMode()==='libre')return;
+  if(curriculumMode()!=='mecatronique')return;
   const refMap=new Map(items.map(item=>[item.course.key+':'+item.lesson.id,item]));
   const project=engineeringProject();
   const index=engineeringMissions.findIndex((_,index)=>!project.missions?.[index+1]?.completed);

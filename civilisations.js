@@ -835,6 +835,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const [question, options, answer, rationale] = historyQuiz(lesson);
   const vectorApplied=isEngineeringVectorLesson(key,lesson.id);
   const appliedQuiz=vectorApplied?engineeringVectorQuizItems():null;
+  const marineQuiz=key==='biologie-marine'?lesson.quizItems:null;
+  const multiQuiz=appliedQuiz||marineQuiz;
+  const multiPrefix=vectorApplied?'vecteur-':'marine-';
   const opening=vectorApplied?a1InquiryCard(key,lesson.id,'opening',{setupFirst:true}):'';
   const baseGuide = lesson.assessmentGuide || historyAssessmentGuidance[lesson.id];
   const explained = lesson.physicsExplained?.start;
@@ -902,13 +905,13 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     ${archaeologyInteractive(lesson)}
     ${key==='philosophie'?philosophyLab(lesson)+philosophyExperiment(lesson):''}
     ${key==='litterature'?literatureExperiment(lesson):''}</div>`;
-  const quiz=vectorApplied?`<form id="history-quiz" tabindex="-1">${appliedQuiz.map(([prompt,choices],i)=>
-      `<fieldset style="min-inline-size:0"><legend>${i+1}. ${e(prompt)}</legend>${choices.map((choice,j)=>
-      `<label class="quiz-option"><input type="radio" name="vecteur-${i}" value="${j}" required> ${e(choice)}</label>`).join('')}
+  const quiz=multiQuiz?`<form id="history-quiz" tabindex="-1">${multiQuiz.map(([prompt,choices],i)=>
+      `<fieldset style="min-inline-size:0"><legend>${i+1}. ${e(prompt)}</legend>${marineQuiz?historySectionLinks(lesson,lesson.quizSections?.[i],'Passages du cours.'):''}${choices.map((choice,j)=>
+      `<label class="quiz-option"><input type="radio" name="${multiPrefix}${i}" value="${j}" required> ${e(choice)}</label>`).join('')}
       <p data-vector-feedback role="status"></p></fieldset>`).join('')}
       <button>Vérifier mes réponses</button><p role="status" id="quiz-result"></p></form>
-      <details class="card"><summary>Relire l’ancien quiz</summary><p>${e(question)}</p><ul>${options.map(o=>'<li>'+e(o)+'</li>').join('')}</ul>
-      <details><summary>Voir son corrigé</summary><p>${e(options[answer])} · ${e(rationale)}</p></details></details>`:`<form id="history-quiz" tabindex="-1">
+      ${vectorApplied?`<details class="card"><summary>Relire l’ancien quiz</summary><p>${e(question)}</p><ul>${options.map(o=>'<li>'+e(o)+'</li>').join('')}</ul>
+      <details><summary>Voir son corrigé</summary><p>${e(options[answer])} · ${e(rationale)}</p></details></details>`:''}`:`<form id="history-quiz" tabindex="-1">
         <fieldset><legend>${question}</legend>
           ${lesson.quizContext?`<p>${e(lesson.quizContext)}</p>`:''}
           ${Number.isInteger(assessmentGuide?.quiz) ? historySectionLinks(lesson,[assessmentGuide.quiz],'Objectif de la leçon · Passage pour préparer le quiz.') : ''}
@@ -1013,6 +1016,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   if(course.key==='methode')bindCourseChoiceLab(v,course,lesson,methodologyCycleLabs[lesson.id],'lesson-method-lab','Laboratoire · Vérifier, lire et synthétiser');
   const exercise=v.querySelector('#written-exercise');
   const labs=v.querySelector('#lesson-labs');
+  if(key==='biologie-marine')mountMarineLabs(labs,lesson);
   if(lesson.lab)labs.append(inlineEngineeringLab(lesson.lab));
   if(!labs.childElementCount)labs.closest('[data-learning-section]').remove();
   if(lesson.practice?.length){
@@ -1066,12 +1070,16 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   };
   v.querySelector('#history-prev')?.addEventListener('click', () => openAdjacent(previous));
   v.querySelector('#history-next')?.addEventListener('click', () => openAdjacent(next));
-  if(vectorApplied){
+  if(multiQuiz){
    const form=v.querySelector('#history-quiz'), feedback=form.querySelectorAll('[data-vector-feedback]');
-   bindChoiceQuiz(form,{key:lessonQuizKey(key,lesson.id),items:appliedQuiz,names:appliedQuiz.map((_,i)=>'vecteur-'+i),feedback:form.querySelector('#quiz-result'),
+   bindChoiceQuiz(form,{key:lessonQuizKey(key,lesson.id),items:multiQuiz,names:multiQuiz.map((_,i)=>multiPrefix+i),feedback:form.querySelector('#quiz-result'),
+    ...(marineQuiz?{fields:(choices,score)=>{
+      const i=Math.max(0,multiQuiz.findIndex((q,j)=>choices[j]!==q[2]));
+      return lessonQuizEvidenceFields(course,{...lesson,quiz:multiQuiz[i]},choices[i],score===multiQuiz.length);
+    }}:{}),
     onResult:(choices,score,status)=>{
-      status.textContent=`${score} / ${appliedQuiz.length} réponses correctes.`;
-      appliedQuiz.forEach(([,options,answer,why],i)=>{
+      status.textContent=marineQuiz?`${score} / ${multiQuiz.length} réponses correctes · ${score*4}/20`:`${score} / ${multiQuiz.length} réponses correctes.`;
+      multiQuiz.forEach(([,options,answer,why],i)=>{
         feedback[i].textContent=(choices[i]===answer?'Correct. ':'À revoir. ')+options[answer]+'. '+why;
       });
     },onReset:()=>feedback.forEach(node=>node.replaceChildren())});

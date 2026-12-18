@@ -403,6 +403,8 @@ function openSubjectNotebook(subject, book) {
 function showNotebook() {
   const entries = Object.entries(S.notes).filter(([key,note])=>note.trim()&&!key.startsWith('math-carnet-'));
   const categories=entries.map(([key])=>notebookCategory(key));
+  // Les copies verrouillées n’ont pas de bouton Modifier ; la clé de la note reste stable après le tri chronologique.
+  const categoriesByKey=new Map(entries.map(([key],index)=>[key,categories[index]]));
   const subjects=[...new Set([
     'Mathématiques', 'Littérature',
     ...allStudyCourses().map(notebookCourseSubject),
@@ -426,7 +428,7 @@ function showNotebook() {
       <input type="search" id="note-search"></label></div><p id="note-count" role="status"></p>
     <div id="notebook-entries">${entries.map(([key,note],index)=>`
       <article class="card note-entry" tabindex="-1" data-note-key="${e(key)}"><h3>${(lessonForNote(key)||historyCycleAssessmentForNote(key)||engineeringExamAnswer(key)||a1WrittenEvidence(key))?`<button class="title-action" type="button" data-note-lesson="${index}">${e(noteTitle(key))}</button>`:e(noteTitle(key))}</h3>
-      <p class="note-text">${e(note)}</p><button type="button" data-edit-note="${index}">Modifier</button></article>`).join('')}</div>
+      <p class="note-text">${e(note)}</p>${marineExamOwnsNote(key)?`<p>Copie ou note d’examen : ouvrir l’épreuve pour consulter ou noter.</p>`:`<button type="button" data-edit-note="${index}">Modifier</button>`}</article>`).join('')}</div>
     </div></section>${backupControls()}`;
   refreshBackupFolder();
   refreshRestoreFolder();
@@ -454,8 +456,8 @@ function showNotebook() {
     const filter=()=>{
       let count=0;
       const query=v.querySelector('#note-search').value.toLocaleLowerCase('fr');
-      cards.forEach((card,index)=>{
-        const [entryYear,entrySubject]=categories[Number(card.querySelector('[data-edit-note]').dataset.editNote)];
+      cards.forEach(card=>{
+        const [entryYear,entrySubject]=categoriesByKey.get(card.dataset.noteKey);
         card.hidden=Boolean((year.value && Number(year.value)!==entryYear)||(notebookSubject && notebookSubject!==entrySubject));
         if(!card.hidden&&query&&!card.textContent.toLocaleLowerCase('fr').includes(query))card.hidden=true;
         if (!card.hidden) count++;
