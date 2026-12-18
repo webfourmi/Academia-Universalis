@@ -26,6 +26,10 @@ Dans le Système international (SI), une force est mesurée en newtons (N), une 
 
 Reprenons le monte-charge. Dans le modèle idéal, au début et à la fin les vitesses sont égales, et l'on néglige les frottements. La variation de l'énergie potentielle vaut mgh = 20 × 9,81 × 3 = 588,6 J. Pour gagner cette hauteur en 6 s, la puissance utile moyenne est 588,6/6 = 98,1 W. Pour 12 s elle vaut 49,05 W. Doubler la durée, à travail identique, divise la puissance moyenne par deux. Le travail de la pesanteur pendant la montée vaut −588,6 J ; le travail de la traction est positif. Attention : le travail total des forces sur la caisse mesure sa variation d'énergie cinétique, et vaut zéro entre ces deux états de même vitesse. Ne confonds pas le travail utile de levage avec le travail résultant. [7]
 
+![Deux caisses de 20 kg élevées de 3 m en 6 et 12 secondes](puissance/levage.svg)
+
+*Le même travail en deux fois moins de temps demande deux fois plus de puissance moyenne.*
+
 Le laboratoire interactif du chapitre conserve un transfert utile de 600 J et permet de varier la durée de 5 à 60 s. Prédis la puissance à 10, 20 puis 40 s, compare le calcul et observe la courbe : le produit puissance × durée reste constant. Cette manipulation ne prétend pas simuler un moteur particulier.
 
 Une machine de 100 W n'est pas nécessairement capable de fournir n'importe quelle quantité d'énergie dans un délai arbitrairement court. Si elle fournit effectivement 100 W de façon constante pendant 15 s, elle transmet 1 500 J. Si la puissance indiquée est seulement sa valeur nominale, il faut connaître la puissance réellement délivrée au cours de l'opération. Dans tous les calculs, indique d'abord quel transfert est étudié, puis la durée et les unités.
@@ -38,6 +42,10 @@ On peut découper le mouvement en intervalles de plus en plus courts. Entre t et
 
 Le produit scalaire se développe sous la forme P = F v cos θ. Une traction de 50 N appliquée à un chariot avançant à 2 m/s délivre 100 W lorsqu'elle est parallèle et de même sens. À 60° par rapport à la vitesse, elle ne délivre que 50 W : seul le déplacement dans la direction de la force contribue. Si elle est perpendiculaire, P = 0. Si elle est opposée, P = −100 W. Le signe négatif signifie que cette force retire de l'énergie mécanique au mobile ; il ne signifie pas que l'énergie ou la vitesse de l'objet sont négatives.
 
+![Traction de 50 N à 60 degrés par rapport au mouvement horizontal](puissance/traction.svg)
+
+*La flèche verte représente la projection de la traction sur la direction du mouvement. À 60°, seule la moitié des 50 N contribue à la puissance.*
+
 Prenons un cycle idéal sur une route horizontale à vitesse constante de 5 m/s. La traction vers l'avant vaut 30 N, les résistances vers l'arrière 30 N. La première fournit 150 W et les secondes −150 W. La puissance résultante des forces vaut zéro : l'énergie cinétique du modèle ponctuel ne varie pas. Pourtant, le moteur doit bien délivrer une puissance mécanique pour compenser les résistances. C'est pourquoi « vitesse constante » n'est pas synonyme de « pas de transfert énergétique ».
 
 ### 4. Lire une courbe et retrouver une énergie
@@ -47,6 +55,10 @@ La puissance peut être visualisée de deux manières complémentaires. Si l'on 
 Si l'on représente directement P(t), le travail entre t₁ et t₂ est l'aire algébrique comprise entre la courbe et l'axe du temps. En notation mathématique, W = ∫ de t₁ à t₂ P(t) dt. Même si tu ne maîtrises pas encore les intégrales, tu peux commencer avec des rectangles et des triangles : la largeur est exprimée en secondes, la hauteur en watts ; leur produit est donc en joules. Les portions situées sous l'axe sont soustraites, et non additionnées en valeur absolue. Cette propriété découle du fait que P est le taux de variation du travail. [1]
 
 Exemple simulé : un actionneur délivre 120 W pendant les quatre premières secondes, puis 0 W pendant deux secondes, puis 60 W pendant quatre secondes. Les trois transferts sont 480 J, 0 J et 240 J. Le travail total vaut 720 J ; la durée totale, dix secondes ; la puissance moyenne vaut 72 W, alors que le maximum du profil proposé est 120 W. La moyenne arithmétique des trois niveaux serait 60 W : elle est incorrecte parce que ces niveaux ne durent pas aussi longtemps. Il faut pondérer chaque niveau par sa durée. Les deux nombres 720 J et 72 W répondent à des questions différentes.
+
+![Puissance en fonction du temps, avec deux rectangles de 480 et 240 joules](puissance/aire.svg)
+
+*De 4 à 6 s, la puissance est nulle. Ces deux secondes comptent dans la durée totale. Les aires colorées donnent 480 + 240 = 720 J, soit 72 W en moyenne.*
 
 Dans un second scénario simulé, la puissance augmente linéairement de 0 à 100 W en cinq secondes, puis reste à 100 W durant trois secondes. La première aire est un triangle de 5 × 100/2 = 250 J ; la seconde est un rectangle de 3 × 100 = 300 J. Le transfert total vaut 550 J et sa moyenne 68,75 W. Pour une courbe mesurée et irrégulière, on peut approcher l'aire en additionnant des trapèzes entre points consécutifs. Plus la cadence d'échantillonnage est faible, plus on risque d'ignorer des pics étroits. Le calcul numérique ne remplace donc pas une réflexion sur la qualité des mesures.
 
@@ -58,6 +70,10 @@ Le rendement énergétique η, lettre grecque êta, rapporte ce que l'on souhait
 
 Imaginons un treuil qui absorbe 250 W et transmet 200 W à la charge en régime stable. Les pertes sont 50 W et le rendement vaut 200/250 = 0,80, soit 80 %. Pendant trente secondes, le transfert utile est 6 000 J, l'énergie reçue 7 500 J et la différence 1 500 J. Si l'on connaît au contraire la puissance utile demandée et le rendement de 80 %, on trouve la puissance absorbée en divisant par 0,80 : pour 200 W utiles, 250 W doivent entrer. Multiplier 200 W par 0,80 conduirait à une puissance d'entrée inférieure à la sortie, ce qui contredirait le modèle sans déstockage.
 
+![Répartition des 250 W reçus par le treuil entre 200 W utiles et 50 W de pertes](puissance/rendement.svg)
+
+*Chaque cinquième de la barre représente 50 W. Quatre cinquièmes servent au levage. Le dernier correspond aux pertes en régime stationnaire.*
+
 Le rendement ne dit pas tout de la performance. Un moteur efficace peut délivrer peu de puissance ; un moteur plus puissant peut gaspiller davantage d'énergie. Un rendement indiqué à une charge donnée ne s'applique pas nécessairement à toutes les vitesses. Au démarrage, à l'arrêt ou en récupération, les flux et les conventions de signe peuvent changer. Une comparaison honnête impose les mêmes conditions d'utilisation et la même définition de l'énergie utile.
 
 ### 6. Rotation : couple, vitesse angulaire et puissance à l’arbre
@@ -65,6 +81,10 @@ Le rendement ne dit pas tout de la performance. Un moteur efficace peut délivre
 Pour décrire une action tournante, on utilise le moment d'une force, appelé couple lorsqu'il s'agit notamment de caractériser la transmission de rotation. Autour d'un axe fixe, notons τ le couple signé selon l'orientation de cet axe, et ω la vitesse angulaire signée. Le travail élémentaire vaut dW = τ dθ, où θ représente cette fois un angle de rotation exprimé en radians. En divisant par le temps, on obtient P = τω. Le résultat est une puissance, et non un couple : τ se mesure en N·m et ω en rad/s. Le radian est un rapport de longueurs, sans dimension physique. [2]
 
 On peut retrouver cette formule à partir de la translation. Imagine une force tangentielle appliquée à la périphérie d'un disque de rayon r. Pour une rotation élémentaire dθ, son point d'application parcourt une longueur r dθ. Avec une force tangentielle F_t, le travail vaut F_t r dθ. Or le produit F_t r est précisément le moment autour de l'axe ; lorsque la vitesse tangentielle vaut rω, la puissance est F_t rω = τω. Une composante radiale ne fournit pas de travail instantané dans ce modèle à axe fixe.
+
+![Force tangentielle au bord d’un disque et rayon perpendiculaire](puissance/rotation.svg)
+
+*Au sommet du disque, la force est perpendiculaire au rayon. En un petit angle dθ, son point d’application parcourt r dθ. Cela explique le facteur r dans le couple.*
 
 Exemple : un arbre tourne à 120 tours par minute et reçoit un couple de 3 N·m dans son sens de rotation. Convertis d'abord 120 tr/min en 2 tr/s, puis multiplie par 2π radians par tour : ω = 4π ≈ 12,57 rad/s. On obtient P = 3 × 12,57 ≈ 37,7 W. Utiliser directement 120 dans le produit donnerait 360, un résultat erroné dont les unités ne conviendraient pas. Un arbre qui ne tourne pas peut exercer un couple, mais la puissance mécanique délivrée à cet arbre vaut zéro à cet instant.
 
@@ -87,6 +107,10 @@ Nous allons appliquer le cours à un rapport technique publié en 2009 par Jason
 Reconstituons le bilan. Arrondissons cette entrée mécanique à 5,30 MW. En appliquant le rendement de 0,944 au point nominal, la puissance électrique obtenue est voisine de 5,00 MW. La différence est proche de 0,30 MW. Ce calcul ne donne pas les pertes de toute l'installation offshore : il concerne le modèle de conversion décrit, avec une transmission supposée sans pertes de frottement dans le rapport. Il ne faut donc pas interpréter ce rendement comme une proportion de toute l'énergie cinétique traversant la surface balayée par le rotor.
 
 Pour la vitesse de l'arbre lent, ω = 12,1 × 2π/60 ≈ 1,267 rad/s. Avec une puissance mécanique voisine de 5,30 millions de watts, le couple équivalent vaut environ 4,18 millions de N·m, ce qui illustre l'importance de la rotation lente et du couple élevé. L'arbre rapide tourne environ 97 fois plus vite et, en négligeant les pertes de transmission, le couple y est environ 97 fois plus faible. La puissance reste la même dans cette transmission idéale. Il s'agit de valeurs calculées à partir de paramètres publiés, non de mesures indépendantes.
+
+![Éolienne de référence, de la rotation lente du rotor à la génératrice](puissance/eolienne.svg)
+
+*Le multiplicateur augmente la vitesse de rotation dans un rapport de 97. La génératrice reçoit environ 5,30 MW mécaniques et livre 5 MW électriques au régime nominal du modèle [4].*
 
 La valeur de 5 MW est une puissance nominale. Si le modèle fournissait effectivement cette puissance pendant une heure entière, il produirait 5 MWh d'énergie. Une estimation annuelle exigerait les vitesses du vent, les limites de fonctionnement, la commande, les indisponibilités et des données temporelles. Le rapport emploie notamment des simulations avec vent uniforme et stationnaire pour une partie de l'analyse ; un site réel présente des variations et turbulences. Cette différence entre un point nominal, un modèle et une observation réelle est essentielle pour interpréter une étude scientifique. Tu disposes ici de toutes les données nécessaires aux calculs ; la consultation du rapport est réservée à l'approfondissement.
 

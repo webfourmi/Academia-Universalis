@@ -836,3 +836,7 @@ html {
   #view .planning-day-tabs{gap:.15rem}
   #view .planning-day-tabs button small{font-size:clamp(.61rem,2.5vw,.72rem)}
 }
+
+.physics-explained .power-figure { margin: 1.4rem auto; max-width: 28rem; break-inside: avoid; }
+.physics-explained .power-figure svg { display: block; width: 100%; height: auto; }
+.physics-explained .power-figure figcaption { margin-top: .55rem; line-height: 1.5; font-size: .96em; }

@@ -45,9 +45,27 @@ assert.equal([...result.rendered.plan.matchAll(/#lesson-section-/g)].length,10);
 for(let i=0;i<18;i++) assert.ok(result.rendered.body.includes('id="lesson-section-'+i+'"'),'Ancre '+i);
 assert.match(result.rendered.body,/physics-reference-notes/);
 assert.match(active[2][1],/147 W.*8 s de montée.*221 W/);
+const figures=vm.runInContext('powerFigure',context);
+context.document.createElement=()=>({content:{textContent:""},set innerHTML(value){this.content.textContent=value;}});
+const offline=vm.runInContext("offlineCourseDocument({...glossaryCourses().find(c=>c.key==='physique'),lessons:[locateLesson('physique','puissance').lesson]})",context);
+for(const body of [result.rendered.body,offline]){
+ assert.equal((body.match(/data-power-figure=/g)||[]).length,6);
+ for(const id of ['levage','traction','aire','rendement','rotation','eolienne'])assert.ok(body.includes('data-power-figure="'+id+'"'));
+}
 if(process.argv.includes('--preview')){
+ fs.mkdirSync('docs/puissance',{recursive:true});
  const md=['# Travail et puissance — cours pilote','', 'Physique · Academia Universalis · version de travail (non publiée)','', 'Le texte ci-dessous est extrait du contenu intégré de la leçon. Les sources documentaires approfondissent le chapitre ; elles ne sont pas un préalable aux calculs.','', '## Objectifs','',l.goal,'','## Cours',''];
- active.forEach(([h,t],i)=>md.push('### '+(i+1)+'. '+h,'',t,''));
+ active.forEach(([h,t],i)=>{
+  md.push('### '+(i+1)+'. '+h,'');
+  t.split('\n\n').forEach((paragraph,j)=>{
+   md.push(paragraph,'');
+   const f=figures(i,j);
+   if(!f)return;
+   const file='puissance/'+f.name+'.svg';
+   fs.writeFileSync('docs/'+file,f.svg.replace('width="100%"','width="360" height="238"')+'\n');
+   md.push('!['+f.title+']('+file+')','','*'+f.caption+'*','');
+  });
+ });
  md.push('## Laboratoire', '', 'Faire varier la durée de transfert de 600 J entre 5 et 60 s. Prévoir la puissance avant de comparer au modèle. Le graphique dans l’application représente P = 600/t.','');
  if(l.activity)md.push('## Exercice existant','',typeof l.activity==='string'?l.activity:JSON.stringify(l.activity),'');
  if(l.correction)md.push('<details><summary>Corrigé</summary>','',typeof l.correction==='string'?l.correction:JSON.stringify(l.correction),'','</details>','');

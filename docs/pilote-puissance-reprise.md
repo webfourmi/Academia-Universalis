@@ -25,3 +25,11 @@ Réception préparée le 18 décembre 2026. Branche `audit-profondeur-v1`, à pa
 2. Attendre la réception du cours par Webfourmi : profondeur, clarté, autonomie sans articles externes, progression des exemples, niveau et longueur adaptés. Le fichier Markdown est une copie de lecture ; l'intégration demeure dans le JS.
 3. Après validation explicite, proposer un petit lot suivant (priorité aux entrées A1 P1, regroupées par matière/cycle), avec liste exacte des leçons et complexité. Rédaction et contrôle scientifique : complexité haute, Sol raisonnement élevé ; inventaire, génération des aperçus et tests de non-régression : faible à moyenne, Sol raisonnement moyen. Ne pas réitérer les recherches communes pour chaque cours. La cible de 2 000 à 4 000 mots constitue une indication, pas un quota.
 4. Avant fusion, procéder à la réception scientifique et pédagogique, confirmer l'intégralité des tests statiques et navigateur, préparer une version et son historique sans perdre les anciennes entrées, puis obtenir la validation de publication.
+
+## Phase 2 — version illustrée du 18 décembre 2026
+
+Six schémas originaux accompagnent les calculs des sections 2, 3, 4, 5, 6 et 8. Les données proviennent des exemples du chapitre et du rapport NREL pour le dernier schéma. Les illustrations avec légende et titre accessible sont intégrées dans la lecture et la copie HTML autonome. Les fichiers de docs/puissance sont les rendus pour la lecture sur GitHub. Les anciennes sections et les clés de progression sont inchangées.
+
+Contrôles locaux réussis — 38/38 suites statiques, cohérence de la version, décompte des six figures dans chaque sortie, syntaxe du test navigateur et inspection visuelle des six dessins rendus avec librsvg. Chromium local indisponible. Le test navigateur de cette révision vérifie les figures sur mobile, au rechargement hors ligne et dans la copie HTML.
+
+Reprise — contrôler GitHub Actions pour le commit illustré, vérifier le rendu à 320 et 390 px et relever le retour sur la lisibilité. Pour corriger un dessin, modifier powerFigure dans physique-cours-expliques.js, régénérer avec node tests/physics-power-pilot.cjs --preview et relancer npm run test:static et npm run test:browser. Aucune fusion effectuée.

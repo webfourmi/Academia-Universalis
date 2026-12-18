@@ -16,6 +16,7 @@ const {chromium,devices}=require('playwright');
    save();
   });
   await open();
+  const diagrams=page.locator('[data-physics-explained] figure[data-power-figure]');
   const reading=page.locator('[data-physics-explained]');
   assert.equal(await reading.locator('h3[id^=lesson-section-]').count(),10);
   assert.match(await reading.textContent(),/12,1 tr\/min.*1 173,7 tr\/min/);
@@ -55,10 +56,21 @@ const {chromium,devices}=require('playwright');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-section-13');
   for(const width of [320,390]){
    await page.setViewportSize({width,height:800});
+   assert.equal(await diagrams.count(),6);
+   assert.ok(await diagrams.evaluateAll(figures=>figures.every(f=>{
+    const svg=f.querySelector('svg');
+    return svg.getBoundingClientRect().width>0&&svg.getAttribute('aria-label')&&f.querySelector('figcaption').textContent.length>35&&f.scrollWidth<=f.clientWidth+2;
+   })));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),'Débordement à '+width+' px');
   }
   await context.setOffline(true);
   await page.reload();await open();
+  assert.equal(await diagrams.count(),6);
+  assert.equal(await page.evaluate(()=>{
+   const c=glossaryCourses().find(c=>c.key==='physique');
+   const doc=new DOMParser().parseFromString(offlineCourseDocument({...c,lessons:c.lessons.filter(l=>l.id==='puissance')}),'text/html');
+   return doc.querySelectorAll('figure[data-power-figure] svg').length;
+  }),6);
   assert.equal(await reading.locator('h3[id^=lesson-section-]').count(),10);
   assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:puissance:5'].note),'Ancien repère puissance');
   assert.equal(await page.evaluate(()=>S.notes['physique:puissance']),'Note historique puissance');

@@ -287,7 +287,7 @@ function renderPhysicsExplained(lesson,cite){
     ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}
     ${Object.hasOwn(physicsExcellenceSeminars,lesson.id)?'<li><a href="#physics-excellence-seminar" data-plan-link>Nouveau séminaire de transfert</a></li>':''}</ol></nav>`;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
-    ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3>${text.split('\n\n').map(paragraph=>`<p>${cite(e(paragraph))}</p>`).join('')}`).join('')}
+    ${sections.map(([heading,text],i)=>`<h3 id="lesson-section-${start+i}" tabindex="-1">${i+1}. ${e(heading)}</h3>${text.split('\n\n').map((paragraph,j)=>`<p>${cite(e(paragraph))}</p>${powerFigureMarkup(lesson,i,j)}`).join('')}`).join('')}
    ${renderPhysicsForceDiagram(lesson)}
    ${physicsPracticeCard(lesson,'memory')}
    ${methodPilot?physicsPracticeCard(lesson,'method-choice')+physicsPracticeCard(lesson,'method-transfer'):''}
@@ -466,4 +466,69 @@ function installPhysicsPowerPilot(){
  lesson.glossary=[...existing,...terms.filter(([name])=>!seen.has(name.toLocaleLowerCase('fr')))];
  lesson.dossier+=' Le dossier intégré « Document de recherche : une éolienne de référence de 5 MW » présente les données, leur contexte et les calculs. Le rapport NREL [4] est facultatif pour le cours ; aucun téléchargement ni achat n’est requis pour les exercices.';
  lesson.research='À partir du dossier NREL intégré, refaire les calculs de vitesse angulaire, couple et conversion. En recherche facultative, ouvrir le rapport [4], comparer le tableau 5-1 avec les hypothèses du chapitre 7 et expliquer pourquoi ces paramètres de simulation ne sont pas un relevé de production annuelle.';
+}
+
+// Dessins originaux du pilote. Les dimensions du graphique et du bilan suivent les données du cours.
+function powerFigure(section,paragraph){
+ const ink='#183c49',green='#006c63',rust='#a13e20',mint='#b5e3d8',gold='#ffd59b';
+ const line=(d,c=ink,w=2,fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const box=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+ const label=(x,y,t,c=ink,s=15)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${s}" text-anchor="middle" font-weight="600">${t}</text>`;
+ const arrow=(x,y,u,v,c=green)=>`<g transform="translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})">${line('M0 0H'+Math.hypot(u-x,v-y),c,3)}${line('M-8 -4L0 0L-8 4',c,3).replace('<path', '<path transform="translate('+Math.hypot(u-x,v-y)+' 0)"')}</g>`;
+ const fig=(name,title,art,caption)=>({name,title,caption,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 238" role="img" aria-label="${title}" font-family="DejaVu Sans, sans-serif"><title>${title}</title>${box(0,0,360,238,'#f3f8f6',14)}${art}</svg>`});
+ switch(section+'-'+paragraph){
+ case '1-2':{
+  const lift=(x,time,power,c)=>`<g transform="translate(${x} 0)">${label(0,26,time,c,18)}
+  ${line('M-55 168H55M-45 168V46H45V168','#78949a',3)}
+  ${line('M0 46V66')}${box(-33,66,66,40,gold,3)}${line('M-33 66H33V106H-33Z')}
+  ${label(0,91,'20 kg')}${arrow(0,157,0,115,c)}${label(0,193,power,c,17)}</g>`;
+  return fig('levage','Deux caisses de 20 kg élevées de 3 m en 6 et 12 secondes',lift(82,'6 s','98,1 W',green)+lift(278,'12 s','49,05 W',rust)+line('M170 106H190M180 106V168M170 168H190')+box(159,125,42,24,'#f3f8f6')+label(180,143,'3 m')+label(180,222,'588,6 J pour chaque montée'), 'Le même travail en deux fois moins de temps demande deux fois plus de puissance moyenne.');
+ }
+ case '2-2':
+  return fig('traction','Traction de 50 N à 60 degrés par rapport au mouvement horizontal',
+   box(26,144,74,34,gold,4)+line('M26 144H100V178H26Z')+line('M12 195H344','#78949a')+
+   [42,84].map(x=>`<circle cx="${x}" cy="186" r="9" fill="${ink}"/>`).join('')+
+   '<path d="M170 23V144" stroke="#799097" stroke-dasharray="4 4" stroke-width="2"/>'+
+   arrow(100,144,170,23,rust)+arrow(100,144,170,144)+line('M138 144A38 38 0 0 0 119 111',ink)+
+   label(154,119,'60°')+label(89,49,'50 N',rust,17)+label(243,139,'25 N utiles',green)+
+   arrow(211,175,319,175,ink)+label(265,166,'2 m/s')+label(180,222,'25 N × 2 m/s = 50 W',green,17),
+   'La flèche verte représente la projection de la traction sur la direction du mouvement. À 60°, seule la moitié des 50 N contribue à la puissance.');
+ case '3-2':
+  return fig('aire','Puissance en fonction du temps, avec deux rectangles de 480 et 240 joules',
+   label(75,24,'P (W)')+box(52,42,112,132,mint)+box(220,108,112,66,gold)+
+   line('M52 108H220','#9fb6ba',1)+line('M52 34V174H340')+line('M52 42H164V174H220V108H332',green,3)+
+   label(27,48,'120')+label(31,113,'60')+label(108,96,'480 J',green,18)+label(276,147,'240 J',rust,17)+
+   label(192,163,'0 J')+[0,4,6,10].map(t=>line('M'+(52+28*t)+' 174v5')+label(52+28*t,196,t)).join('')+
+   label(309,221,'t (s)')+label(136,222,'720 J en 10 s',green,17),
+   'De 4 à 6 s, la puissance est nulle. Ces deux secondes comptent dans la durée totale. Les aires colorées donnent 480 + 240 = 720 J, soit 72 W en moyenne.');
+ case '4-2':
+  return fig('rendement','Répartition des 250 W reçus par le treuil entre 200 W utiles et 50 W de pertes',
+   label(180,31,'Puissance reçue',ink,16)+label(180,58,'250 W',ink,22)+line('M30 81V72H330V81')+
+   box(30,91,240,59,green)+box(270,91,60,59,gold)+label(150,127,'200 W utiles','white',18)+label(300,126,'50 W',rust,15)+
+   label(150,174,'80 %',green,18)+label(300,174,'20 %',rust,16)+label(300,195,'pertes',rust,14)+label(149,219,'η = 200 / 250 = 0,80'),
+   'Chaque cinquième de la barre représente 50 W. Quatre cinquièmes servent au levage. Le dernier correspond aux pertes en régime stationnaire.');
+ case '5-1':
+  return fig('rotation','Force tangentielle au bord d’un disque et rayon perpendiculaire',
+   '<circle cx="110" cy="128" r="75" fill="'+mint+'" stroke="'+green+'" stroke-width="2"/>'+
+   line('M110 128V53M110 65H122V53')+arrow(110,53,298,53,rust)+label(231,35,'Force tangentielle',rust,15)+
+   label(83,95,'r',ink,18)+line('M140 145A35 35 0 0 1 80 145',green,3)+line('M79 155L80 145L90 149',green,3)+
+   '<circle cx="110" cy="128" r="5" fill="'+ink+'"/>'+label(110,190,'ω',green,19)+
+   label(266,109,'Couple')+label(266,135,'τ = r × Fₜ',green,18)+label(266,172,'Puissance')+label(266,198,'P = τ × ω',green,18),
+   'Au sommet du disque, la force est perpendiculaire au rayon. En un petit angle dθ, son point d’application parcourt r dθ. Cela explique le facteur r dans le couple.');
+ case '7-2':{
+  const blade=a=>`<g transform="rotate(${a} 69 84)">${line('M69 84Q53 49 69 13Q75 45 74 75Z',green,1,mint)}</g>`;
+  return fig('eolienne','Éolienne de référence, de la rotation lente du rotor à la génératrice',
+   line('M64 87L57 167H81L73 87Z',ink,2,'#d3e2e2')+line('M24 168H114M20 175Q35 169 50 175T80 175T110 175',green)+
+   line('M69 84H142',ink,7)+[0,120,240].map(blade).join('')+'<circle cx="69" cy="84" r="8" fill="'+green+'"/>'+
+   box(142,59,70,50,gold,6)+label(177,90,'× 97',rust,18)+arrow(214,84,252,84)+box(256,59,86,50,green,6)+label(299,90,'94,4 %','white',16)+
+   label(177,43,'Engrenages',ink,13)+label(298,43,'Génératrice',ink,13)+label(183,139,'1 173,7 tr/min',ink,14)+
+   line('M232 91V120H183',ink,1)+arrow(299,114,299,158)+label(299,181,'5 MW',green,19)+label(72,200,'12,1 tr/min')+label(180,225,'Modèle NREL · régime nominal',ink,14),
+   'Le multiplicateur augmente la vitesse de rotation dans un rapport de 97. La génératrice reçoit environ 5,30 MW mécaniques et livre 5 MW électriques au régime nominal du modèle [4].');
+ }
+ }
+}
+function powerFigureMarkup(lesson,section,paragraph){
+ if(!lesson.powerPilot)return '';
+ const f=powerFigure(section,paragraph);
+ return f?`<figure class="power-figure" data-power-figure="${f.name}">${f.svg}<figcaption>${f.caption}</figcaption></figure>`:'';
 }
