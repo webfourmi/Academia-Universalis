@@ -66,7 +66,7 @@ function resumeReading() {
 function openNotebookLesson(key) {
   const annual=a1WrittenEvidence(key);
   if(annual){
-    showWrittenProjects();
+    showWrittenProjects(annual.project.id);
     jumpToStudySection(annual.field+'-'+annual.project.id);
     return;
   }
@@ -121,9 +121,10 @@ function showCampusSearch() {
     const title=noteTitle(key);
     return {type:'Note',title,context:note.slice(0,180)+(note.length>180?'…':''),key,search:searchableText(title+' '+note)};
   });
-  const resources = [...campusResources,...libraryAdditions].map(resource=>({
-    type:'Ressource',title:resource.title,context:resource.author+' · '+libraryTheme(resource),url:resource.url,
-    search:searchableText([resource.title,resource.author,resource.evidence,libraryTheme(resource)].join(' '))
+  const resources = libraryCatalog().map(resource=>({
+    type:'Ressource',title:resource.title,context:resource.author+' · '+resource.theme,url:resource.url,
+    search:searchableText([resource.title,resource.author,resource.evidence,resource.theme,
+      ...resource.links.flatMap(link=>[link.title,link.discipline])].join(' '))
   }));
   const entries=[...lessons,...notes,...resources];
   v.innerHTML=`<h2>Rechercher sur le campus</h2><div class="library-filters">

@@ -83,3 +83,44 @@ assert.match(read('curriculum.js'),/data-a1-project="\$\{e\(marineCycleOneExam.i
 assert.match(read('syntheses.js'),/mountMarineCycleExam\(v\)/);
 assert.match(read('portfolio.js'),/marineExamGradeSummary\(S.notes\)/);
 console.log('Biologie marine : examen transversal, couverture, calcul du score, barème et clés de sauvegarde contrôlés.');
+
+// Réception transversale sur le véritable catalogue initialisé de la PWA.
+const vm=require('node:vm');
+const context=vm.createContext({localStorage:{},document:{querySelector(){return null;}},window:{addEventListener(){}}});
+const html=read('index.html');
+for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
+  if(file!=='pwa.js')vm.runInContext(read(file),context,{filename:file});
+}
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
+const integration=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
+ const c=marineBiologyCourse, ids=marineCycleOneIds;
+ const activities=Object.fromEntries(['Amphithéâtre','Laboratoire','Cabinet de recherche','Séminaires','Atelier'].map(space=>[space,courseCampusActivities(c,space)]));
+ const glossary=buildUniversityGlossary().entries.flatMap(entry=>[...entry.senses.values()].flatMap(sense=>sense.sources)).filter(source=>source.key===c.key);
+ const library=libraryCatalog();
+ const links=library.flatMap(resource=>resource.links).filter(link=>link.courseKey===c.key);
+ const refs=c.lessons.every(l=>l.sources.every(source=>library.some(resource=>resource.url===source[3]&&resource.links.some(link=>link.courseKey===c.key&&link.lessonId===l.id))));
+ const notes={'physique:mesures':'note préexistante',[marineExamKey('first')]:marineExamSubmission(marineCycleOneExam.assessmentQuiz.map(q=>q[3]),'Analyse','Synthèse'),[marineExamKey('first',true)]:'18'};
+ const loaded=loadCampusState(()=>({getItem:()=>JSON.stringify({...S,curriculum:'biologie-marine',notes})}));
+ S={...loaded.state};
+ const items=curriculumStudyItems();
+ const plan=adaptiveSchedule({days:[0,1,2,3,4,5,6],minutes:30,priority:c.key},items,new Date(2026,11,18));
+ return {ids,activities,glossaryIds:[...new Set(glossary.map(source=>source.id))],libraryIds:[...new Set(links.map(link=>link.lessonId))],uniqueUrls:new Set(library.map(resource=>resource.url)).size===library.length,refs,
+ categories:[notebookCategory(marineExamKey('first')),notebookCategory(marineExamKey('first',true)),notebookCategory('physique:mesures')],
+ saved:!loaded.original&&S.notes['physique:mesures']==='note préexistante'&&S.notes[marineExamKey('first',true)]==='18',
+ grade:portfolioSnapshot().exams.find(row=>row.id===marineCycleOneExam.id)?.grades.first,
+ itemIds:items.map(item=>item.lesson.id),plan:plan.filter(row=>row.item).map(row=>({key:row.item.course.key,id:row.item.lesson.id}))};
+})())`,context));
+for(const [space,section] of Object.entries({'Amphithéâtre':'lesson-reading','Laboratoire':'marine-lab','Cabinet de recherche':'lesson-research','Séminaires':'lesson-seminar','Atelier':'lesson-exercise'})){
+ const entries=integration.activities[space];
+ assert.deepEqual(entries.map(row=>row.lessonId),integration.ids,space);
+ assert.ok(entries.every(row=>row.section===section),space);
+}
+assert.deepEqual(integration.glossaryIds.sort(),[...integration.ids].sort());
+assert.deepEqual(integration.libraryIds.sort(),[...integration.ids].sort());
+assert.ok(integration.uniqueUrls&&integration.refs&&integration.saved);
+assert.deepEqual(integration.categories.slice(0,2),[[1,'Biologie marine'],[1,'Biologie marine']]);
+assert.equal(integration.categories[2][1],'Physique');
+assert.equal(integration.grade,18);
+assert.deepEqual(integration.itemIds,integration.ids);
+assert.ok(integration.plan.length>0&&integration.plan.every(row=>row.key==='biologie-marine'&&integration.ids.includes(row.id)));
+console.log('Biologie marine : campus, glossaire, bibliothèque dédupliquée, restauration, portfolio et planning réel contrôlés.');

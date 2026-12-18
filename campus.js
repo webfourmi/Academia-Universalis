@@ -160,7 +160,12 @@ function courseCampusActivities(course, name) {
     const historySpaces = course.key === 'histoire' || course.key === 'antiquite'
       ? historyCampusActivities[lesson.id] : undefined;
     const spaces = [...(lesson.campusSpaces || []), ...(historySpaces || [])];
-    if(spaces.includes(name)) add(lesson.title,campusActivitySections[name]);
+    if(spaces.includes(name)) {
+      const target=course.key==='biologie-marine'&&name==='Laboratoire'?'marine-lab':
+        course.key==='biologie-marine'&&name==='Cabinet de recherche'?'lesson-research':campusActivitySections[name];
+      add(lesson.title,target);
+    }
+    if(course.key==='biologie-marine'&&name==='Amphithéâtre')add(lesson.title,'lesson-reading');
     if(name==='Atelier'&&lesson.activity&&!spaces.includes('Laboratoire')
       &&!spaces.includes('Cabinet de recherche')) {
       add(lesson.title,'lesson-exercise');

@@ -403,6 +403,8 @@ function openSubjectNotebook(subject, book) {
 function showNotebook() {
   const entries = Object.entries(S.notes).filter(([key,note])=>note.trim()&&!key.startsWith('math-carnet-'));
   const categories=entries.map(([key])=>notebookCategory(key));
+  // Les copies verrouillées n’ont pas de bouton Modifier ; la clé de la note reste stable après le tri chronologique.
+  const categoriesByKey=new Map(entries.map(([key],index)=>[key,categories[index]]));
   const subjects=[...new Set([
     'Mathématiques', 'Littérature',
     ...allStudyCourses().map(notebookCourseSubject),
@@ -454,8 +456,8 @@ function showNotebook() {
     const filter=()=>{
       let count=0;
       const query=v.querySelector('#note-search').value.toLocaleLowerCase('fr');
-      cards.forEach((card,index)=>{
-        const [entryYear,entrySubject]=categories[Number(card.querySelector('[data-edit-note]').dataset.editNote)];
+      cards.forEach(card=>{
+        const [entryYear,entrySubject]=categoriesByKey.get(card.dataset.noteKey);
         card.hidden=Boolean((year.value && Number(year.value)!==entryYear)||(notebookSubject && notebookSubject!==entrySubject));
         if(!card.hidden&&query&&!card.textContent.toLocaleLowerCase('fr').includes(query))card.hidden=true;
         if (!card.hidden) count++;

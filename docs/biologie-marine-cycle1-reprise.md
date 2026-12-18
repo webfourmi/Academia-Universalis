@@ -183,3 +183,22 @@ Workflow 50174816298, commit fcea974 : terminé avec succès, les jobs static-ch
 - Commit atomique 1ccec5f (10 fichiers) : workflow 50242016005, https://github.com/webfourmi/Academia-Universalis/actions/runs/50242016005, static-checks (npm run test:static) réussi ; browser-checks en cours, test navigateur pas encore lancé à la dernière consultation.
 - Comparaison GitHub main → branche après commit : 30 commits en avance, 0 en retard, main à 4da03b1 ; vérifier de nouveau au moment de publier.
 - Aucun merge et aucun déploiement. Reprendre par les résultats de la CI 50242016005 et du commit documentaire.
+
+## Phase 7 — réception et version candidate V0.99.0 (18/12/2026)
+
+### Diagnostic et corrections
+- Workflow de phase 6 : 50242016005, job navigateur 154956612381, 74/75 suites réussies. Seul échec du test biologie-marine-browser : TypeError de filtrage du Carnet pour une copie verrouillée (absence volontaire du bouton Modifier). La première note 17,5/20, la révision 20/20 et le portfolio avaient déjà été vérifiés avant cet échec.
+- notes.js : le filtre associe désormais la catégorie à la clé stable de la note, indépendamment du bouton d'édition et du tri chronologique. Les copies et notes d'examen restent verrouillées, tandis que les annotations ordinaires restent éditables.
+- campus.js : huit entrées de biologie marine en amphithéâtre, liens des huit laboratoires vers l'activité interactive et du cabinet de recherche vers le travail de recherche ; séminaires et ateliers conservés. campus-search.js : index de toutes les références dédupliquées de la bibliothèque, avec leurs disciplines et titres de leçons ; accès direct à l'examen depuis le Carnet en conservant la route de projet. Règle CSS ciblée de largeur pour le formulaire d'examen.
+- Candidat V0.99.0 généré par npm run release:prepare, sans réécriture du journal ni réinitialisation des données. Version main de référence V0.98.0, commit 4da03b19250206ab80b365d6d5cd71e26305fa9c. Baseline de migration supplémentaire depuis ce commit. Les cycles II–IV ne sont pas rédigés.
+
+### Résultats effectivement obtenus
+- npm run test:static : **32/32 suites réussies** sur la copie Git locale incluant la version candidate. Suite marine enrichie dans le contexte réel de la PWA : couverture des cinq espaces, ancrages, glossaire des huit leçons, toutes les sources reliées et sans doublons d'URL, restauration du stockage, catégories des notes verrouillées, portfolio et planning spécialisé. Les 16 contrôles ciblés précédents, les huit cours, tous les modèles et les barèmes restent validés.
+- npm run release:check : réussi, 166 ressources critiques et 51 facultatives. node --check sur les deux suites navigateur modifiées et git diff --check : réussis.
+- Tests navigateur enrichis : Carnet (filtre année/matière/mot-clé, notes verrouillées et éditables, ouverture des deux résultats), laboratoire et recherche depuis le campus, index bibliographique, largeur 320/390 px, migration depuis V0.98.0. **À exécuter en CI sur ce candidat.** L'environnement local ne dispose pas d'un Chromium exploitable ; le téléchargement Playwright standard a été refusé (HTTP 403). Ne pas assimiler les tests statiques à une réception navigateur ou visuelle.
+- La relecture scientifique indépendante et le contrôle exhaustif des droits secondaires demeurent non réalisés. Voir les sources vérifiées et limites des phases 2–6. Aucun achat.
+
+### Point de reprise
+1. Consulter GitHub Actions pour le HEAD du commit de réception V0.99.0 de la branche biologie-marine-cycle1 ; attendre les deux jobs static-checks et browser-checks. En cas d'échec, lire le log exact, corriger, consigner le résultat et relancer.
+2. Contrôler que main reste compatible et que la branche n'a pas changé entre réception et fusion. Ne pas fusionner si une suite est rouge, en attente ou absente. Une fois les contrôles concluants et la réception conforme à l'autorisation de publication, fusionner puis vérifier la CI de main, le journal et la PWA publiée.
+3. Prochaine mission pédagogique, après validation : planifier le cycle II de biologie marine selon la charte ; ne pas lancer sa rédaction avant autorisation.

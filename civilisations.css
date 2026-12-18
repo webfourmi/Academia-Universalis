@@ -677,3 +677,7 @@ html {
 .au-a1-inquiry textarea{display:block;width:100%;margin-block:.35rem .7rem}
 .au-a1-inquiry [data-a1-inquiry-feedback]{margin-block:.75rem}
 .au-a1-inquiry .a1-inquiry-question{font-weight:650}
+
+/* Les légendes longues de l'examen ne doivent pas élargir le campus mobile. */
+[data-marine-exam] :is(fieldset,textarea,input[type=number]) { min-inline-size:0; max-inline-size:100%; }
+[data-marine-exam] legend { max-inline-size:100%; overflow-wrap:anywhere; }
