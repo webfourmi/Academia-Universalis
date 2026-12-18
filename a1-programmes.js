@@ -12,7 +12,7 @@ const a1SubjectIndex=[
  ['chinois','Chinois et civilisation','Communiquer en mandarin débutant et contextualiser les sources culturelles.'],
  ['methode','Méthodologie','De la question de départ au dossier reproductible.'],
  ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.'],
- ['biologie-marine','Biologie marine','Comprendre la vie océanique ; cycle I en cours d’intégration.']
+ ['biologie-marine','Biologie marine','Comprendre la vie océanique ; huit cours du cycle I disponibles, examen transversal en préparation.']
 ];
 
 function showA1Course(key){
