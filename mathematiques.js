@@ -74,7 +74,7 @@ function mathSource(id) {
   const [author, title, year, url, claim] = mathReferences[id];
   const publisher = id === 'recurrence' ? 'MIT OpenCourseWare' : 'OpenStax (Rice University)';
   const license = id === 'recurrence' ? 'CC BY-NC-SA 3.0' : 'CC BY-NC-SA';
-  return `<p><small>${author} · ${publisher} · ${year} · anglais · accès libre · ${license} · référence citée par lien · consultée le 28/11/2026. <a href="${url}" target="_blank" rel="noopener">${title}</a> · ${claim}.</small></p>`;
+  return `<p>${readingBadge(url)}<small>${author} · ${publisher} · ${year} · anglais · accès libre · ${license} · référence citée par lien · consultée le 28/11/2026. <a href="${url}" target="_blank" rel="noopener">${title}</a> · ${claim}.</small></p>`;
 }
 
 function mathProgress() {

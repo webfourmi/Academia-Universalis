@@ -80,8 +80,8 @@ function mathMouvementReading(){
       mathMouvementTable(d.visuals[1]):'')+'</section>').join('');
 }
 function mathMouvementSources(){
- return '<ol>'+mathMouvementDossier.sources.map((s,i)=>'<li id="math-mouvement-source-'+(i+1)+'" tabindex="-1">'+e(s.author)+'. <a href="'+e(s.url)+
-    '" target="_blank" rel="noopener">'+e(s.title)+'</a> · '+e(s.role)+'</li>').join('')+'</ol>';
+ return readingGroups(mathMouvementDossier.sources,(s,i)=>'<li value="'+(i+1)+'" id="math-mouvement-source-'+(i+1)+'" tabindex="-1">'+e(s.author)+'. <a href="'+e(s.url)+
+    '" target="_blank" rel="noopener">'+e(s.title)+'</a> · '+e(s.role)+'</li>');
 }
 function showMathMouvement(content,legacyLesson){
  const d=mathMouvementDossier, key=d.id, note=id=>key+':'+id, markup=mathMouvementMarkup;
