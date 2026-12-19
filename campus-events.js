@@ -15,6 +15,7 @@ function bindCampusEvents() {
       [numeric,numeric], [numeric,numeric,x=>x==='true']),
     showMath:action((_, id) => showMath(id), [], [x=>x==='cycle-1']),
     showSpace:action((_, name) => showSpace(name), [x=>ranges.includes(x)]),
+    marineAtlas:action((_,id)=>showMarineAtlas(id),[slug]),
     spaceLesson:action((_, ...args) => spaceLesson(...args), [slug,slug], [slug,slug,slug]),
     openCurriculumYear:oneNumber(openCurriculumYear),
     openGuidedLesson:noArgs(openGuidedLesson),

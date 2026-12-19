@@ -7,6 +7,7 @@ const campusResources = [
 ];
 
 const campusSpaces = {
+  'Atlas naturaliste marin': 'Reconnaître le vivant du cycle I de biologie marine sur huit photographies et tester son regard.',
   'Vidéothèque': 'Retrouver les vidéos des cours par matière, année, chapitre et niveau.',
   'Mathématiques': 'Expérimenter, démontrer, résoudre des problèmes et réviser les formules.',
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',
@@ -68,7 +69,7 @@ function recordReview(course,lesson,correct){
 }
 
 const campusGroups=[
-  ['Étudier', ['Planning','Amphithéâtre','Vidéothèque','Séminaires','Mathématiques','Salon de lecture']],
+  ['Étudier', ['Planning','Amphithéâtre','Vidéothèque','Atlas naturaliste marin','Séminaires','Mathématiques','Salon de lecture']],
   ['Expérimenter', ['Laboratoire','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
   ['Approfondir', ['Portfolio','Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
 ];
@@ -258,6 +259,7 @@ function historyDocumentCampusPanel(name){
 }
 
 function showSpace(name,projectId) {
+  if(name==='Atlas naturaliste marin'){showMarineAtlas(projectId);return;}
   if(name==='Mathématiques'){showMath();return;}
   if(name==='Carnet littéraire'){openSubjectNotebook('Littérature');return;}
   if(Object.hasOwn(engineeringWorkspaces,name)){
