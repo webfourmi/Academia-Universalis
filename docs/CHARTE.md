@@ -395,3 +395,13 @@ En lettres et sciences humaines, reconnaître les interprétations alternatives 
 ## Contrôle qualité
 
 Toute nouvelle correction doit être relue selon ces critères avant publication. Auditer progressivement les corrections anciennes ; ne pas déclarer leur conformité sans contrôle. Préserver la lisibilité mobile et les étapes du raisonnement hors connexion.
+
+## 4 nonies. Niveaux de lecture des références documentaires · 19 décembre 2026
+
+Chaque référence porte un niveau de lecture commun au cours, à la bibliothèque et aux copies hors ligne. Le classement indique l’usage conseillé dans la formation. Il est indépendant de la fiabilité scientifique et du niveau de diplôme annoncé par l’éditeur.
+
+- **Essentiel** permet de saisir une notion avec une définition, une illustration, une fiche de synthèse ou un exemple accessible.
+- **Universitaire** permet de suivre un raisonnement, de travailler sur une œuvre ou d’appliquer une méthode à partir d’un chapitre, d’une édition ou d’un manuel.
+- **Recherche** permet de discuter des preuves, d’examiner des données ou de confronter des résultats à leurs limites méthodologiques.
+
+Conserver le numéro de chaque citation et l’accès direct à sa source quel que soit le parcours choisi. Ne pas imposer de quota par niveau. Lors d’un ajout, examiner l’objectif de lecture et consigner le choix par adresse originale dans le registre documentaire de campus.js. Réexaminer ce choix si le contenu change.
