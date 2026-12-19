@@ -368,6 +368,7 @@ function installPhysicsCharterReading(){
  }
  registerA1CharterInstaller(installPhysicsPowerPilot);
  registerA1CharterInstaller(installMomentReading);
+ registerA1CharterInstaller(installMechanicsReadings);
 }
 
 /* Pilote de profondeur V1 : les passages déjà publiés gardent leur texte et leur indice.
@@ -543,7 +544,7 @@ function powerFigure(section,paragraph){
 }
 function powerFigureMarkup(lesson,section,paragraph){
  if(!lesson.powerPilot)return '';
- const f=lesson.id==='moments'?momentFigure(section,paragraph):powerFigure(section,paragraph);
+ const f=mechanicsReadings[lesson.id]?mechanicsFigure(lesson.id,section,paragraph):lesson.id==='moments'?momentFigure(section,paragraph):powerFigure(section,paragraph);
  return f?`<figure class="power-figure" data-power-figure="${f.name}">${f.svg}<figcaption>${f.caption}</figcaption></figure>`:'';
 }
 
@@ -568,12 +569,12 @@ const powerExample={
  '5-2':['Convertir la vitesse','120 ÷ 60 = 2 tr/s, soit 4π rad/s','Appliquer le couple','3 × 4π ≈ 37,7 W']
 };
 function powerSequence(lesson,i,cite,offline=false){
- const moments=lesson.id==='moments';
- const [title,minutes,formula,meaning,take,trap]=(moments?momentSteps:powerSteps)[i];
+ const cfg=mechanicsReadings[lesson.id],moments=lesson.id==='moments';
+ const [title,minutes,formula,meaning,take,trap]=(cfg?.steps||(moments?momentSteps:powerSteps))[i];
  const start=lesson.physicsExplained.start;
  const [heading,body]=lesson.sections[start+i];
  const blocks=body.split('\n\n').map((p,j)=>{
-  const key=i+'-'+j,more=(moments?momentDeep:powerDeeper)[key],steps=(moments?momentExamples:powerExample)[key];
+  const key=i+'-'+j,more=(cfg?.deep||(moments?momentDeep:powerDeeper))[key],steps=(cfg?.examples||(moments?momentExamples:powerExample))[key];
   const parts=p.split(/(?<=[.!?]) (?=[A-ZÀÉÈÎÇ])/u);
   const prose=parts.map((part,k)=>`<span${k&&k%2===0?' class="power-break"':''}>${cite(e(part))}</span>`).join(' ');
   let text=`<p data-power-paragraph="${key}" tabindex="-1">${prose}</p>`;
@@ -596,8 +597,8 @@ function powerSequence(lesson,i,cite,offline=false){
 function bindPowerReading(view,lesson,resume){
  const root=view.querySelector('[data-physics-explained]');
  const steps=[...root.querySelectorAll('.power-step')];
- const moments=lesson.id==='moments',sequence=moments?momentSteps:powerSteps,essential=moments?[0,1,2,3,4,6]:powerEssential;
- const key=moments?'auMomentsReading.v1':'auPowerReading.v1',button=view.querySelector('[data-power-resume]');
+ const cfg=mechanicsReadings[lesson.id],moments=lesson.id==='moments',sequence=cfg?.steps||(moments?momentSteps:powerSteps),essential=cfg?[0,1,2,3,4,5]:moments?[0,1,2,3,4,6]:powerEssential;
+ const key=cfg?'auPhysicsReading.'+lesson.id:moments?'auMomentsReading.v1':'auPowerReading.v1',button=view.querySelector('[data-power-resume]');
  const paragraphs=[...root.querySelectorAll('[data-power-paragraph],.power-calculation,.power-figure,.power-rule,.power-take,.power-trap')];
  for(const el of paragraphs)if(!el.dataset.powerParagraph){
   el.dataset.powerParagraph=el.closest('.power-step').dataset.powerStep+'-'+(el.dataset.powerFigure||el.className);
@@ -634,7 +635,7 @@ function bindPowerReading(view,lesson,resume){
  const bar=view.querySelector('.power-switch');
  const quick=[...bar.querySelectorAll('[data-power-choice]')];
  const level=()=>choices.findIndex(b=>b.getAttribute('aria-pressed')==='true');
- const prompts=moments?momentPrompts:[
+ const prompts=cfg?cfg.prompts:moments?momentPrompts:[
   'Quelles mesures permettraient de comparer les consommations électriques des deux monte-charges ?',
   'Le calcul reste-t-il valable si la caisse arrive avec une vitesse supérieure à celle du départ ? Distingue travail utile et travail de traction.',
   'Quels profils de vitesse différents pourraient produire la même puissance moyenne sur douze secondes ?',
@@ -682,12 +683,12 @@ function bindPowerReading(view,lesson,resume){
   const chosen=level();
   quick.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
   root.querySelectorAll('[data-power-question]').forEach(q=>q.hidden=chosen!==2);
-  view.querySelector('[data-power-route]').textContent=moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
+  view.querySelector('[data-power-route]').textContent=cfg?['Essentiel · 6 séquences et schémas','Universitaire · 6 séquences et 5 approfondissements','Recherche · 6 séquences et 6 questions d’enquête'][chosen]:moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
    'Essentiel · 6 séquences · environ 36 min',
    'Universitaire · 10 séquences avec les démonstrations',
    'Recherche · 10 séquences et une enquête sur le rapport NREL'
   ][chosen];
-  root.querySelector('[data-power-research]').hidden=chosen!==2;
+  if(!cfg)root.querySelector('[data-power-research]').hidden=chosen!==2;
   for(const [i,step] of steps.entries()){
    step.classList.toggle('power-optional',!chosen&&!essential.includes(i));
    for(const extra of step.querySelectorAll('.power-extra'))extra.open=chosen>0;
@@ -781,4 +782,381 @@ function momentFigure(i,j){
  const [ratio,p,a,b,title,caption]=data,x=50+260*ratio;
  return fig('appuis-'+i,title,path('M50 104H310',teal,10)+path(`M${x} 59v37m-6 -8l6 8 6 -8`,red)+text(x,50,p,red)+
  [50,310].map((u,k)=>path(`M${u} 157V113m-6 8l6 -8 6 8`,teal)+text(u,180,k?b:a,teal)+text(u,89,k?'B':'A')).join('')+text(180,22,title)+path(`M50 134H${x}v-7`,'#8e9b9b',1)+text((50+x)/2,151,'x'),caption+' Les longueurs des flèches sont indicatives.');
+}
+
+const mechanicsReadings={
+  "frottements-equilibre": {
+    "steps": [
+      [
+        "Pourquoi le livre reste-t-il en place ?",
+        6,
+        "ΣFₓ = 0",
+        "À l’équilibre, la somme des forces sur chaque axe est nulle.",
+        "La surface peut pousser et retenir le livre.",
+        "Annuler deux forces exercées sur des corps différents."
+      ],
+      [
+        "Le seuil d’adhérence",
+        6,
+        "0 ≤ intensité du frottement ≤ μₛ N",
+        "Le coefficient statique μₛ est sans unité. N désigne la force normale.",
+        "Calcule la force nécessaire avant de la comparer à la limite.",
+        "Attribuer le maximum à tous les contacts."
+      ],
+      [
+        "Le passage au glissement",
+        6,
+        "fₖ = μₖ N en intensité",
+        "Une fois le glissement établi, la force s’oppose au glissement relatif.",
+        "Vérifie l’état du contact avant de choisir la loi.",
+        "Calculer une accélération avec le seul seuil statique."
+      ],
+      [
+        "Modifier la pression de contact",
+        6,
+        "N + Tᵧ − P = 0",
+        "Tᵧ est la composante verticale signée de l’effort appliqué et P le poids.",
+        "Le bilan vertical détermine la normale.",
+        "Écrire systématiquement N = P."
+      ],
+      [
+        "Incliner la table",
+        6,
+        "tan α ≤ μₛ",
+        "Pour un bloc sans autre sollicitation, cette condition autorise le repos sur une pente d’angle α.",
+        "Les axes parallèles au plan simplifient le calcul.",
+        "Utiliser la hauteur de la pente comme angle."
+      ],
+      [
+        "Tester une explication",
+        6,
+        "μₛ ≈ F au départ / N",
+        "Utilise le dernier effort avant le glissement lors d’une montée lente de la traction.",
+        "Distingue mesure expérimentale et hypothèse de calcul.",
+        "Mélanger des essais avec des surfaces ou des angles différents."
+      ]
+    ],
+    "sections": [
+      [
+        "Dessiner les forces de contact",
+        "Un livre est posé sur une table. Tu accroches un dynamomètre à sa couverture et tu tires doucement. Le ressort de l’instrument s’allonge. Son aiguille indique deux newtons, pourtant le livre reste en place. Où sont passés ces deux newtons ? Pour répondre, dessine uniquement ce qui agit sur le livre. Ta main agit sur le dynamomètre et celui-ci tire sur le livre. Il suffit de représenter cette dernière traction.\n\nUn livre posé sur une table reste immobile sous une faible traction horizontale. Dans le modèle, la table exerce alors un frottement statique qui équilibre cette traction. Pour comprendre pourquoi l’intensité du frottement change, imagine une seconde traction légèrement plus forte, toujours sans glissement. L’équilibre demande désormais une force opposée plus grande. Le frottement statique prend la valeur nécessaire tant qu’elle reste sous sa limite. [1]\n\nSur ton schéma, trace un axe horizontal positif vers la droite. Le poids est vertical vers le bas. La réaction de la table possède une composante perpendiculaire au plateau, appelée normale, et une composante parallèle, appelée frottement. Ces deux flèches représentent deux composantes de la même action de contact. Elles peuvent avoir des intensités très différentes. [2]\n\nLa traction vaut +2 N. Si le repos persiste, l’accélération horizontale est nulle. L’équation devient 2 + f = 0, donc f = −2 N. Le signe situe la force vers la gauche. Son intensité vaut 2 N. Si tu relâches le ressort, le livre reste en place avec un frottement horizontal nul. La normale subsiste, puisque la table doit toujours soutenir le livre.\n\nTourne le dynamomètre pour tirer vers la gauche avec une intensité de 1,5 N. Conserve le même axe. Quelle flèche change de sens ? La traction vaut maintenant −1,5 N et le frottement doit valoir +1,5 N si l’équilibre est possible. Le poids et la normale gardent leur direction. Une simple inversion du dessin n’aurait pas suffi si tu avais aussi modifié l’inclinaison du fil."
+      ],
+      [
+        "Décider si le repos est possible",
+        "Sur une table horizontale, suppose un poids de 10 N et aucune autre action verticale. La normale vaut alors 10 N. Pour un coefficient statique μₛ=0,30, le seuil est μₛN=3 N. Une traction de 2 N exige un frottement opposé de 2 N. Pour une traction de 4 N, il faudrait 4 N pour rester en équilibre, ce que le contact ne permet pas dans ce modèle. Le seuil répond à la question « Jusqu’où cet équilibre est-il possible ? ». Le bilan des forces donne le frottement effectivement exercé. [1]\n\nLa distinction entre une valeur nécessaire et une valeur disponible est essentielle. Une traction horizontale de 2 N fixe ce que le contact doit fournir pour maintenir le repos. Les matériaux et la force qui presse les surfaces l’une contre l’autre fixent ce que ce contact peut fournir au maximum. Ces deux calculs répondent à des questions différentes.\n\nLe coefficient μₛ est défini ici par le rapport de la force tangentielle limite à la normale. Comme le numérateur et le dénominateur s’expriment tous deux en newtons, les unités se simplifient. Une valeur de 0,30 signifie que, dans les conditions étudiées, la limite correspond à trente centièmes de la réaction normale. Ce nombre caractérise une paire de surfaces dans un état donné.\n\nÀ exactement 3 N de traction, le modèle admet encore une solution au repos. Une augmentation, même petite, écarte cette solution. Si le dynamomètre n’affiche que des dixièmes de newton, une indication de 3,0 N ne suffit donc pas à établir de quel côté du seuil se situe l’expérience. Observe le mouvement et indique la précision de la lecture.\n\nSuppose que le livre reste au repos sous 2,8 N et qu’il démarre avant que la traction atteigne 3,2 N lors d’une augmentation lente. Pour une normale de 10 N, le modèle encadre μₛ entre 0,28 et 0,32. Si tu disposes seulement du premier essai, tu peux affirmer que le coefficient atteint au moins 0,28. Il pourrait être beaucoup plus grand."
+      ],
+      [
+        "Lire le laboratoire virtuel",
+        "Le laboratoire utilise un deuxième objet. Ici le seuil vaut 8 N et le frottement pendant le glissement vaut 6 N. Ne réutilise donc pas le seuil de 3 N du livre. Chaque position du curseur décrit un essai où la poussée augmente depuis le repos. Commence par prévoir le résultat pour 6, 7, 8 puis 9 N avant de dévoiler la courbe.\n\nÀ 6 N, le contact fournit exactement 6 N en sens opposé. À 7 N, il fournit 7 N. À 8 N, il atteint sa limite. Place le curseur sur 9 N. Il faudrait une force statique de 9 N pour maintenir l’immobilité. Cette valeur est impossible dans le modèle. Après le démarrage, la force opposée vaut 6 N. La résultante horizontale vaut alors 9 − 6 = 3 N vers la droite.\n\nSi la masse de ce deuxième objet vaut 2 kg, cette résultante donne une accélération de 3 / 2 = 1,5 m/s². On utilise maintenant la loi de Newton pour un mobile accéléré. Le passage d’une limite de 8 N à une résistance de 6 N représente ici un choix de modélisation. L’allure détaillée de la transition réelle dépend du contact et de la manière de tirer. [2]\n\nUne fois l’objet en mouvement vers la droite, réduis mentalement la poussée à 7 N. Si le glissement continue, la résistance reste de 6 N et la résultante vaut encore +1 N. Or un objet initialement immobile soumis à 7 N pouvait rester au repos. Le curseur du laboratoire repart de l’état initial à chaque essai. Il ne suit pas cette histoire de réduction de la poussée. Voilà une limite précise de la simulation."
+      ],
+      [
+        "Appuyer ou soulever",
+        "Une fois que les surfaces glissent l’une sur l’autre, le modèle utilise le coefficient de glissement μₖ. La force s’oppose au mouvement relatif au contact. Sur un plan incliné, la normale doit être recalculée suivant la direction perpendiculaire au support. Elle ne s’obtient pas en reprenant automatiquement l’intensité du poids. [1]\n\nDans l’exemple horizontal, ajoute une force de 5 N vers le bas. La normale vaut maintenant 15 N. Pour μₛ=0,30, le maximum passe de 3 à 4,5 N, tandis que le frottement reste de 2 N si la traction est toujours de 2 N et que le livre reste immobile. Appuyer a modifié la limite, tandis que l’équilibre horizontal impose toujours le même effort.\n\nPour séparer les effets, reprends la traction horizontale de 2 N et ajoute maintenant une force verticale de 5 N vers le haut. La normale ne vaut plus que 5 N. Le frottement nécessaire au repos atteint toujours 2 N, mais la limite tombe à 1,5 N. Le même effort horizontal qui était insuffisant pour provoquer le départ suffit désormais.\n\nAvec un seul fil oblique, une même traction T modifie les deux bilans simultanément. Pour un angle θ au-dessus de l’horizontale, la composante vers la droite vaut T cos θ et celle vers le haut vaut T sin θ. La première augmente la demande tangentielle. La seconde diminue la normale tant que le contact persiste.\n\nPour P = 10 N, T = 3 N et θ = 30°, la normale vaut 10 − 3 × 0,5 = 8,5 N. Le maximum statique vaut donc 2,55 N. La composante horizontale vaut environ 2,60 N. Dans ce modèle idéal, le repos est exclu de justesse. Une petite erreur sur l’angle ou le coefficient pourrait inverser cette conclusion expérimentale. Si une équation imposait une normale négative, il faudrait examiner la perte de contact."
+      ],
+      [
+        "Projeter le poids sur les bons axes",
+        "Sur une planche inclinée, le poids reste vertical alors que la normale tourne avec le support. Choisis cette fois un axe parallèle à la pente, orienté vers le bas, et un axe perpendiculaire sortant de la planche. La composante du poids le long de la pente entraîne le bloc vers le bas. Si le bloc reste au repos, le frottement doit donc pointer vers le haut.\n\nLe triangle des projections donne une composante tangentielle de norme mg sin α et une composante normale de norme mg cos α. Pour vérifier ce choix, imagine la planche horizontale. Le sinus s’annule, le cosinus vaut un. Sur une surface verticale, la composante tangentielle retrouve tout le poids et aucune force ne presse le bloc contre la paroi.\n\nPour un poids de 10 N et une pente de 15°, le frottement nécessaire vaut environ 2,59 N. La normale vaut environ 9,66 N. Avec μₛ = 0,30, la limite atteint 2,90 N. Le repos reste possible. À 20°, la demande passe à 3,42 N pour une limite de 2,82 N. Le modèle prévoit un départ entre ces deux angles.\n\nÉcris mg sin α ≤ μₛ mg cos α. Pour une masse positive et une pente inférieure à 90°, on peut diviser les deux côtés par mg cos α. Il reste tan α ≤ μₛ. L’angle critique vaut donc arctan 0,30, environ 16,7°. Cette conclusion suppose que le bloc ne bascule pas avant de glisser et que le coefficient reste indépendant de la charge dans les conditions considérées."
+      ],
+      [
+        "Construire un protocole et interpréter les écarts",
+        "Voici des données fictives. Trois essais de mise en mouvement sur un plateau horizontal donnent 2,9 N, 3,1 N et 3,0 N pour une normale de 10 N. Leur moyenne vaut 3,0 N. Le coefficient estimé vaut donc 0,30. Les trois rapports individuels sont 0,29, 0,31 et 0,30. Leur dispersion donne une indication sur la répétabilité de la procédure.\n\nUne autre série donne 4,4 N, 4,6 N et 4,5 N sous 15 N. Le rapport moyen retrouve 0,30. Ces observations sont compatibles avec une force limite proportionnelle à la normale dans la plage étudiée. Deux niveaux de charge ne suffisent pas à établir cette proportionnalité pour toutes les masses, tous les matériaux et toutes les vitesses de sollicitation.\n\nAvant de conclure, imagine que le dynamomètre indique déjà 0,2 N sans traction. Si ce décalage se retrouve pour toutes les lectures, la moyenne de la première série corrigée devient 2,8 N. Répéter cent fois la mesure avec le même défaut ne le supprime pas. La vérification du zéro et la répétition renseignent sur deux problèmes différents.\n\nExercice de synthèse. Une boîte de poids 20 N reste au repos sous une traction horizontale de 5 N. Une élève annonce que μₛ vaut 0,25. Que manque-t-il ? Le bilan impose un frottement de 5 N. Seule la limite doit être au moins égale à cette valeur. Le rapport 5 / 20 donne donc une borne inférieure. Pour estimer le coefficient, il faut rechercher le seuil de départ. Le chapitre suivant examinera ce que devient l’énergie lorsque le déplacement commence."
+      ]
+    ],
+    "deep": {
+      "0-4": "Exercice de lecture du dessin",
+      "1-4": "Estimer un coefficient avec des données incomplètes",
+      "2-3": "Une même poussée, deux histoires",
+      "3-4": "Calcul guidé avec une corde inclinée",
+      "4-3": "Démontrer le critère angulaire"
+    },
+    "prompts": [
+      "Comment observer une force sans déplacement ?",
+      "Que permet de conclure une expérience où le livre ne glisse jamais ?",
+      "Comment distinguer une transition brusque d’un phénomène mal échantillonné ?",
+      "Une traction inclinée facilite-t-elle toujours le départ ?",
+      "Pourquoi la masse disparaît-elle du critère ?",
+      "Que faudrait-il maintenir constant pour comparer deux matériaux ?"
+    ],
+    "examples": {},
+    "offsets": [
+      1,
+      1,
+      3
+    ],
+    "sources": [
+      [
+        "6-2-friction",
+        "6.2 Friction",
+        "Seuil statique et force de glissement."
+      ]
+    ]
+  },
+  "energie": {
+    "steps": [
+      [
+        "Pourquoi un effort peut-il ne rien déplacer ?",
+        6,
+        "W = F × d × cos θ",
+        "Pour une force constante, d est la norme du déplacement de son point d’application.",
+        "Le travail décrit un transfert d’énergie associé à une force.",
+        "Confondre fatigue et travail mécanique reçu par un objet."
+      ],
+      [
+        "Le signe du travail",
+        6,
+        "W = F∥ × d",
+        "La composante F∥ est positive dans le sens du déplacement et négative dans le sens opposé.",
+        "Prédis le signe avant de multiplier.",
+        "Mesurer l’angle par rapport à la verticale lorsque le déplacement est horizontal."
+      ],
+      [
+        "Comment la vitesse intervient-elle ?",
+        6,
+        "E꜀ = ½ m v²",
+        "Avec m en kilogrammes et v en mètres par seconde, le résultat est en joules.",
+        "Doubler la vitesse multiplie l’énergie cinétique par quatre.",
+        "Confondre variation du carré et carré de la variation."
+      ],
+      [
+        "Additionner les travaux",
+        6,
+        "ΔE꜀ = ΣW",
+        "Soustrais l’énergie initiale de l’énergie finale. Additionne tous les travaux avec leurs signes.",
+        "Le travail total décide du gain ou de la perte de rapidité.",
+        "Ne compter que la force qui tire."
+      ],
+      [
+        "Le mobile s’arrête-t-il avant l’arrivée ?",
+        6,
+        "d arrêt = E꜀ initiale / F",
+        "Cette formule suppose une force résistante constante et aucun autre travail.",
+        "Une énergie cinétique négative signale une hypothèse impossible.",
+        "Prolonger une force de freinage au-delà de l’arrêt sans réexaminer sa direction."
+      ],
+      [
+        "Quand la force varie",
+        6,
+        "W = aire algébrique sous Fₓ(x)",
+        "Une largeur en mètres multipliée par une hauteur en newtons donne des joules.",
+        "Vérifie les axes avant d’interpréter une aire.",
+        "Lire un graphique force–temps comme un travail."
+      ]
+    ],
+    "sections": [
+      [
+        "Identifier la force et son point d’application",
+        "Tu peux exercer une force sur un mur sans le déplacer. Dans le modèle où le point de contact reste immobile, cette force ne fournit aucun travail mécanique au mur. Sur une porte qui tourne, le point d’application bouge. Pour savoir si tu fournis du travail, regarde la composante de la force suivant ce déplacement. L’énergie dépensée par les muscles relève d’un autre bilan, qui concerne la personne. [1]\n\nReprésente maintenant une caisse sur un sol horizontal. Trace un premier point là où la corde est fixée au départ et un second à l’arrivée. La flèche qui joint ces points donne le déplacement. Une autre flèche représente la force exercée par la corde sur la caisse. Pour déterminer le travail de cette force constante, il faut combiner ces deux vecteurs dans le même référentiel. Nous choisirons celui du sol. [3]\n\nDans le langage courant, travailler signifie souvent consacrer du temps et de l’effort à une tâche. En mécanique, la durée ne figure pas directement dans le calcul du travail d’une force constante pour un déplacement imposé. Tirer deux fois plus longtemps avec la même force sur la même distance donne le même travail si l’orientation reste identique. Ce qui change alors est la puissance moyenne.\n\nLe symbole W désigne ici le travail. Son unité est le joule, abrégé J. Un newton agissant dans le sens du déplacement sur un mètre fournit un joule. Le newton-mètre apparaît aussi dans les moments de forces. Lequel des deux calculs effectues-tu ? Dans un travail, tu prends la composante parallèle au déplacement. Dans un moment, c’est la distance perpendiculaire à la ligne d’action qui intervient.\n\nDeux personnes observent une caisse immobile sur le plancher d’un wagon qui avance à vitesse constante. Une personne exerce sur la caisse une poussée horizontale compensée par le frottement. Pour le voyageur, la caisse ne se déplace pas. Pour la personne sur le quai, elle se déplace avec le train. Les travaux individuels diffèrent selon le référentiel. Dans chacun, le travail total reste nul puisque la vitesse y est constante."
+      ],
+      [
+        "Comparer trois orientations",
+        "Pour une force constante d’intensité F et un déplacement de longueur d, l’angle θ entre elles donne W=Fd cos θ. Si tu tires avec 10 N à 60° pendant 2 m, la composante parallèle vaut 10 × cos 60° = 5 N. Son travail vaut 5 × 2 = 10 J. À 90°, la composante parallèle est nulle. À 180°, la force s’oppose au déplacement et fournit un travail négatif. Le joule est ici un newton-mètre. [1]\n\nApplique maintenant une force constante de 8 N pendant un déplacement de 1,5 m. Si les deux flèches ont le même sens, le calcul donne +12 J. Si la force est perpendiculaire, le résultat est nul. Si les deux flèches ont des sens opposés, il vaut −12 J. Les trois expériences utilisent la même force en intensité et la même distance. Une réponse qui ne dépendrait que de ces deux nombres serait donc incomplète.\n\nSur une trajectoire horizontale, le poids et la réaction normale verticale ont chacun un travail nul. Pourtant, la réaction empêche la caisse de traverser le sol. Une force qui ne travaille pas peut exercer un rôle déterminant sur la trajectoire. Dans un mouvement circulaire uniforme, une résultante constamment perpendiculaire à la vitesse en modifie la direction sans en changer la norme.\n\nUn dynamomètre indique 20 N. Le travail de la traction sur 3 m vaut 30 J. La force est constante et le trajet rectiligne. Son intensité parallèle vaut 30 / 3 = 10 N. Donc cos θ = 10 / 20 = 0,5 et l’angle entre force et déplacement vaut 60°. Un travail annoncé de 75 J serait incompatible avec les données, car la projection ne peut pas dépasser les 20 N disponibles."
+      ],
+      [
+        "Construire l’énergie cinétique",
+        "Une caisse de 2 kg se déplace à 2 m/s. Son énergie cinétique vaut ½ × 2 × 2² = 4 J. À 4 m/s, elle atteint 16 J. Le supplément nécessaire pour passer de 2 à 4 m/s vaut 12 J. Repartir du repos et atteindre 2 m/s ne demandait pourtant que 4 J. Les deux augmentations de vitesse sont identiques, les variations d’énergie diffèrent. [2]\n\nLe carré rend l’énergie cinétique positive ou nulle. Sur un axe, deux objets identiques qui avancent à +4 m/s et −4 m/s possèdent la même énergie cinétique. Connaître cette énergie permet donc de calculer la rapidité, autrement dit la norme de la vitesse. Pour retrouver le sens du mouvement, il faut une information supplémentaire.\n\nLa masse intervient au premier degré. Deux caisses identiques se déplaçant ensemble à la même vitesse possèdent deux fois l’énergie d’une seule. Dans le modèle où elles se déplacent sans tourner, leur énergie totale de translation vaut celle d’une caisse unique de masse double. Si des roues tournent, une part supplémentaire de l’énergie cinétique peut être associée à leur rotation.\n\nSur une ligne droite, une force résultante constante produit une accélération constante a. La vitesse moyenne vaut alors la demi-somme des vitesses initiale et finale. Multiplie cette moyenne par la durée pour obtenir le déplacement. Remplace ensuite la durée par la variation de vitesse divisée par a, lorsque a est non nulle. On obtient 2aΔx = v finale au carré − v initiale au carré. Multiplier par m/2 donne maΔx = ½mv finale au carré − ½mv initiale au carré. Le membre de gauche représente le travail de la résultante. Voilà pourquoi le facteur un demi apparaît. [1]"
+      ],
+      [
+        "Passer du bilan à une vitesse",
+        "L’énergie cinétique de translation d’un objet de masse m et de vitesse de norme v vaut Ec = ½mv². Le théorème de l’énergie cinétique dit que sa variation est égale à la somme des travaux des forces dans le modèle ponctuel. Une traction peut effectuer un travail positif alors qu’un frottement retire de l’énergie de mouvement. C’est la somme qui décide de la variation. [1, 2]\n\nDans le déplacement de 2 m décrit plus haut, ajoute une résistance constante de 3 N dans le sens opposé. Son travail vaut −6 J. Si les autres forces ne travaillent pas, le travail total vaut 10 − 6 = +4 J. L’énergie cinétique augmente de 4 J. Si la résistance fournissait −10 J, la somme et la variation d’énergie cinétique seraient nulles.\n\nPour donner une vitesse à cette conclusion, supposons que la caisse de 2 kg entre dans la zone avec une rapidité de 3 m/s. Elle possède déjà 9 J. À la sortie, le gain de 4 J porte son énergie à 13 J. Le calcul inverse donne v = √(2 × 13 / 2) = √13, soit environ 3,61 m/s. L’énergie gagnée et l’énergie finale ne sont donc pas interchangeables.\n\nSi la résistance avait fourni exactement −10 J, la vitesse aurait eu la même norme aux deux extrémités. Cela n’obligerait pas chaque force à être nulle. Cela ne garantirait pas non plus une rapidité constante entre les deux points. La caisse aurait pu accélérer au début puis ralentir d’autant à la fin.\n\nPour une trajectoire courbe, découpe le trajet en petits déplacements. Sur chacun, projette la force locale sur le déplacement correspondant. La variation d’énergie sur un morceau se termine là où la suivante commence. En additionnant, les valeurs intermédiaires se compensent. Seules les énergies aux deux extrémités subsistent. Dans la limite de déplacements infinitésimaux, le travail devient l’intégrale du produit scalaire de la force et du déplacement élémentaire. Cette construction suppose ici une masse constante et un référentiel galiléen. [1,3]"
+      ],
+      [
+        "Vérifier qu’un état final est accessible",
+        "Une caisse de 2 kg arrive à 4 m/s dans une zone où une résistance constante de 2 N s’oppose au mouvement. Les autres forces ont un travail nul. Cherchons d’abord si elle atteint une marque à 3 m. L’énergie initiale vaut 16 J. Chaque mètre parcouru retire 2 J. À la marque, le travail de la résistance vaut −6 J et il reste 10 J. La rapidité vaut √10, environ 3,16 m/s.\n\nOù la caisse s’arrêterait-elle si cette résistance persistait ? Il faut retirer les 16 J initiaux. À raison de 2 J par mètre, il faut 8 m. La caisse franchit donc la première marque. À une seconde marque située à 9 m, le calcul formel donnerait 16 − 18 = −2 J. Cette valeur impossible indique que le mouvement étudié s’est terminé avant la marque.\n\nÀ résistance identique, une caisse lancée deux fois plus vite doit perdre quatre fois plus d’énergie. Il faut donc quatre fois la distance dans ce modèle. Cette comparaison suppose une résistance constante sur les deux trajets. Une résistance aérodynamique, par exemple, peut varier avec la rapidité. Il faudrait alors connaître cette variation pour établir la distance.\n\nLa force nette orientée vaut −2 N. Pour une masse de 2 kg, l’accélération vaut −1 m/s². La relation v² = v₀² + 2aΔx donne 16 − 2 × 3 = 10 en unités SI, soit le même résultat. Le temps d’arrêt découle de v = v₀ + at et vaut 4 s. La vitesse moyenne sur cette phase vaut 2 m/s, d’où une distance de 8 m. Deux méthodes apportent ici des contrôles complémentaires sur les signes et les unités."
+      ],
+      [
+        "Lire une courbe force–position",
+        "Un actionneur pousse un chariot sur trois mètres. Pendant les deux premiers mètres, sa force augmente linéairement de 0 à 6 N. Pendant le dernier mètre, elle reste à 6 N. Le déplacement se fait toujours vers la droite. Dessine la position sur l’axe horizontal et la composante horizontale de la force sur l’axe vertical.\n\nLa première partie est un triangle de base 2 m et de hauteur 6 N. Son aire vaut 2 × 6 / 2 = 6 J. La seconde est un rectangle de largeur 1 m et de hauteur 6 N, soit 6 J également. Le travail moteur vaut donc 12 J. Une résistance constante de 2 N sur les trois mètres fournit −6 J. Le gain d’énergie cinétique vaut finalement 6 J.\n\nPour un relevé expérimental, approxime la courbe entre deux mesures par une droite. Multiplie la moyenne des deux forces par l’écart entre les positions. Additionne les trapèzes en conservant les signes. Cette méthode est exacte pour les segments de notre exemple. Si la force change brutalement entre deux lectures éloignées, l’estimation peut manquer une partie du travail.\n\nProlongement au laboratoire. Le simulateur de hauteur utilise une masse de 2 kg. Compare les valeurs à 1 m et à 4 m. La différence vaut 2 × 9,81 × 3 = 58,86 J. Pour la montée, le travail du poids vaut −58,86 J. Si un moteur élève la charge sans variation de rapidité ni frottement, il fournit exactement +58,86 J. Cette façon de calculer le travail du poids à partir de deux hauteurs prépare la notion d’énergie potentielle."
+      ]
+    ],
+    "deep": {
+      "0-4": "Le choix du référentiel",
+      "1-3": "Résoudre un problème inverse",
+      "2-3": "Retrouver le facteur un demi",
+      "3-4": "Pourquoi le résultat dépasse le cas des forces constantes",
+      "4-3": "Contrôler avec la cinématique"
+    },
+    "prompts": [
+      "Comment distinguer une déformation minuscule d’un contact parfaitement fixe ?",
+      "Comment retrouver expérimentalement la composante parallèle ?",
+      "À quantité de mouvement identique, quel objet possède le plus d’énergie cinétique ?",
+      "Un gain de 4 J permet-il de deviner les forces individuelles ?",
+      "Comment distinguer une résistance constante d’une résistance qui dépend de la vitesse ?",
+      "Quels points faudrait-il ajouter pour mieux mesurer l’aire sous une courbe irrégulière ?"
+    ],
+    "examples": {},
+    "offsets": [
+      1,
+      1,
+      3,
+      0
+    ],
+    "sources": [
+      [
+        "7-1-work",
+        "7.1 Work",
+        "Travail et projection des forces."
+      ]
+    ]
+  },
+  "conservation-energie": {
+    "steps": [
+      [
+        "Le chariot remonte-t-il aussi haut ?",
+        6,
+        "ΔE = E finale − E initiale",
+        "Une variation négative indique que la grandeur étudiée diminue.",
+        "Compare deux instants du même système.",
+        "Confondre la hauteur d’une piste et la longueur parcourue."
+      ],
+      [
+        "D’où vient l’énergie de pesanteur ?",
+        6,
+        "ΔEₚ = mg × (h finale − h initiale)",
+        "Les hauteurs sont comptées vers le haut depuis une origine commune.",
+        "Une descente rend la variation de potentiel négative.",
+        "Compter à la fois le travail du poids et la même variation de potentiel."
+      ],
+      [
+        "Prédire la vitesse idéale",
+        6,
+        "Eₘ = E꜀ + Eₚ",
+        "L’énergie mécanique rassemble ici le mouvement de translation et la pesanteur.",
+        "Une grandeur peut rester constante alors que ses deux termes varient.",
+        "Supposer la conservation mécanique sans vérifier les hypothèses."
+      ],
+      [
+        "Expliquer un écart de bilan",
+        6,
+        "ΔEₘ = ΔE꜀ + ΔEₚ",
+        "La diminution mécanique est comptée avec un signe négatif. La quantité dissipée est souvent annoncée positivement.",
+        "Le système choisi détermine comment décrire un transfert.",
+        "Attribuer tout écart à de la chaleur sans autre preuve."
+      ],
+      [
+        "Deux remontées, deux diagnostics",
+        6,
+        "E mécanique perdue = mg × (h départ − h retour)",
+        "On compare deux points où le chariot et ses roues sont au repos.",
+        "Les hauteurs permettent d’estimer une différence mécanique.",
+        "Expliquer la cause précise d’un écart avec les seules hauteurs."
+      ],
+      [
+        "Confronter un modèle aux mesures",
+        6,
+        "Gain cinétique = 20 J − D",
+        "D représente la part dissipée dans la simulation. Les autres échanges sont exclus.",
+        "Une prédiction vaut pour les hypothèses qui la définissent.",
+        "Traiter la sortie du simulateur comme une mesure indépendante."
+      ]
+    ],
+    "sections": [
+      [
+        "Choisir les états à comparer",
+        "Place mentalement une petite voiture en haut d’une piste en forme de U. Tu la lâches sans la pousser. Elle accélère dans la descente, traverse le fond puis ralentit en remontant. Au point le plus haut du retour, sa vitesse s’annule brièvement. Si elle s’arrête plus bas que son point de départ, quelle grandeur a diminué ? Et que peut-on réellement affirmer à propos de l’énergie totale ?\n\nUn chariot arrive au bas d’une pente avec moins de vitesse que dans un calcul sans frottement. Fixe d’abord ta frontière. Si la piste est à l’extérieur du système, une partie de l’énergie peut lui être transférée. Si elle est à l’intérieur, son échauffement contribue à l’augmentation de l’énergie interne du système. La baisse de l’énergie mécanique, qui additionne l’énergie cinétique et l’énergie potentielle, ne suffit donc pas à établir une perte d’énergie totale. [1]\n\nFixons deux instants. À l’instant A, le chariot quitte sa position initiale sans vitesse. À l’instant B, il atteint son premier point de rebroussement de l’autre côté. À ces deux instants, son énergie cinétique de translation est nulle. Il est donc possible de comparer les états à partir des hauteurs seules si les roues ne tournent plus et si aucun autre mécanisme ne stocke d’énergie mécanique.\n\nChoisir le fond de la piste comme état final conduirait à une autre méthode. La vitesse y est importante et il faudrait la mesurer ou la déduire d’un modèle. Un choix judicieux des deux instants réduit parfois beaucoup le travail expérimental. Avant de sortir une formule, entoure sur le dessin les deux positions que tu veux comparer et inscris ce que tu sais déjà à chacune.\n\nAu point de rebroussement, la rapidité vaut zéro mais la composante du poids le long de la pente peut rester non nulle. Le chariot peut donc être accéléré alors même qu’il est momentanément immobile. Il repart vers le bas. Une photographie isolée où il apparaît arrêté ne permettrait pas de distinguer cet instant d’un véritable équilibre."
+      ],
+      [
+        "Passer du travail du poids à la hauteur",
+        "Le poids exerce sur un mobile une force verticale dirigée vers le bas. Lors d’une montée verticale de hauteur h, son travail vaut −mgh. Sur une rampe, seule la projection verticale du déplacement intervient dans le produit scalaire avec le poids. Les déplacements horizontaux ne contribuent pas à ce travail. Décompose mentalement un trajet en nombreux petits segments. Les variations de hauteur intermédiaires se compensent. [3]\n\nCette propriété permet de définir une énergie potentielle de pesanteur pour le système formé par le mobile et la Terre. Sa variation est l’opposé du travail du poids. En montant, on accroît l’énergie potentielle. En descendant, on la diminue. Près de la surface terrestre et sur une faible variation d’altitude, on peut considérer g comme constant.\n\nChoisis le fond de la piste comme hauteur zéro. Un chariot de 0,50 kg à 0,20 m possède alors une énergie potentielle de 0,981 J. Si tu choisis pour origine un point situé 0,10 m sous le fond, les hauteurs deviennent 0,30 m et 0,10 m. Leur différence reste 0,20 m. L’énergie disponible pour la descente n’a pas changé.\n\nSi tu étudies le mobile seul, tu peux écrire la variation de son énergie cinétique comme la somme du travail du poids et des autres travaux. Remplace le travail du poids par l’opposé de la variation d’énergie potentielle, puis déplace ce terme à gauche. Tu obtiens ΔE꜀ + ΔEₚ = travail des autres forces dans ce modèle ponctuel. Ajouter encore le travail du poids à droite compterait deux fois la même interaction."
+      ],
+      [
+        "Échanger énergie potentielle et énergie cinétique",
+        "Considérons un petit mobile qui glisse sans frottement sur une piste fixe. Nous négligeons l’air et toute rotation. La réaction de la piste est perpendiculaire au déplacement à chaque instant. Elle guide le mobile sans effectuer de travail. Le seul travail restant est celui du poids. Dans ces conditions, la hausse de l’énergie cinétique compense exactement la baisse de l’énergie potentielle. [2]\n\nLe mobile part du repos à 0,20 m au-dessus du fond. On obtient ½mv² = mgh au point bas. La masse apparaît des deux côtés et se simplifie. La vitesse vaut √(2gh), soit √(2 × 9,81 × 0,20) ≈ 1,98 m/s. Ce résultat donne une rapidité. Pour dessiner le vecteur vitesse, il faut aussi connaître la tangente à la piste et le sens du trajet.\n\nÀ mi-hauteur, il reste la moitié de l’énergie potentielle initiale. La moitié de cette énergie initiale a donc été convertie en énergie cinétique. La vitesse à cet endroit vaut environ 1,40 m/s. Elle dépasse la moitié de la vitesse au fond, car l’énergie cinétique dépend du carré de la vitesse. Refaire le calcul à plusieurs hauteurs permet de tester le modèle tout au long du parcours.\n\nSur un chariot roulant, une fraction de l’énergie peut mettre les roues en rotation. Pour une roue de moment d’inertie I tournant à la vitesse angulaire ω, le terme correspondant vaut ½Iω². Il faut l’ajouter pour chaque roue. Une vitesse de translation inférieure à la prévision du glissement idéal ne démontre donc pas, à elle seule, une dissipation. Commence par rechercher les formes mécaniques oubliées."
+      ],
+      [
+        "De la mécanique à l’énergie interne",
+        "Dans le système chariot et Terre près du sol, une descente de h donne une variation d’énergie potentielle −mgh. Pour m=2 kg, h=0,50 m et g≈9,81 m/s², la baisse vaut 9,81 J. Si le chariot parti de l’arrêt gagne 7,0 J d’énergie cinétique, la variation mécanique vaut 7,0 − 9,81 ≈ −2,8 J. Le signe négatif indique la part sortie du compte mécanique. Il reste à expliquer ce que cette part est devenue. [1]\n\nDans le bilan de l’exemple, 7,0 J passent en énergie cinétique et environ 2,8 J sortent du compte mécanique. Si le système comprend aussi la piste et si les transferts vers l’extérieur sont négligeables, ces 2,8 J correspondent à une augmentation d’énergie dans les autres formes considérées, par exemple interne. Si du son s’échappe, on doit inclure son transfert dans le bilan. Une différence de mesures peut aussi refléter une incertitude sur la vitesse ou la hauteur. Expliciter les hypothèses permet de dire quelle conclusion tient dans chaque cas. [1]\n\nPour savoir où inscrire une quantité, décris la frontière de ton système par une phrase précise. Dans un premier bilan, le chariot et la Terre sont inclus, la piste est traitée séparément. Si une partie de l’énergie est transmise à la piste par contact, elle quitte le système choisi. Si tu inclus également la piste, cet échange devient interne. La même énergie ne doit plus figurer parmi les sorties par cette frontière.\n\nLe terme « énergie interne » rassemble les contributions microscopiques associées à l’état de la matière. Une surface déformée ou échauffée peut recevoir de l’énergie sans que son centre de masse avance. Pour annoncer une variation de température, il faudrait encore savoir quelles pièces ont reçu l’énergie, connaître leurs masses et leurs capacités thermiques, puis préciser les échanges avec l’environnement.\n\nConserve la valeur non arrondie du déficit mécanique, soit 2,81 J. Supposons que 0,11 J soient transmis vers l’extérieur sous forme sonore et que le seul autre changement soit interne. L’augmentation interne nécessaire est alors 2,70 J. Vérifie la somme signée −2,81 + 2,70 = −0,11 J. Le système a perdu exactement ce qui est sorti. La répartition choisie est fictive, elle illustre une possibilité parmi plusieurs."
+      ],
+      [
+        "Comparer des hauteurs de retour",
+        "L’enquête compare deux essais avec un chariot de 0,50 kg libéré à 0,20 m. Au premier essai, la hauteur de retour vaut 0,18 m. Au second, elle vaut 0,12 m. Les deux valeurs sont mesurées depuis le même niveau. Choisis pour repère le même point sur le chariot, à une hauteur qui représente celle du centre de masse ou dont le décalage reste constant.\n\nAu premier essai, la différence de hauteur vaut 0,02 m. La diminution d’énergie mécanique atteint 0,50 × 9,81 × 0,02 = 0,0981 J. Au second, la différence de hauteur vaut 0,08 m et la diminution atteint 0,3924 J. Le deuxième déficit est quatre fois plus grand. Cela ne signifie pas que la force de frottement est quatre fois plus forte. La longueur des trajets et la répartition des résistances peuvent aussi changer.\n\nRapporte maintenant ces valeurs aux 0,981 J initialement disponibles au-dessus du fond. Le premier essai laisse 90 % de cette énergie mécanique à la remontée. Le second en laisse 60 %. Les proportions sont particulièrement simples car la même masse et le même champ de pesanteur figurent dans les deux termes du rapport. Dans un compte rendu, précise le niveau de référence utilisé pour ces pourcentages.\n\nSi chaque hauteur est connue à 0,005 m près, l’erreur maximale sur une différence peut atteindre 0,010 m lorsque les deux erreurs vont en sens opposé. En négligeant les autres incertitudes, cela correspond à environ 0,049 J. Cette marge représente la moitié du premier déficit. Les intervalles des deux essais restent séparés, mais la valeur exacte du rapport quatre est bien moins solide que la conclusion selon laquelle le second déficit est supérieur."
+      ],
+      [
+        "Du laboratoire au compte rendu",
+        "Dans le laboratoire, la baisse d’énergie potentielle vaut 20 J. Choisis une dissipation de 5 J. Avant de cliquer, écris les signes. La variation de potentiel vaut −20 J, la hausse d’énergie interne supposée vaut +5 J. Pour que la somme des variations soit nulle, il faut un gain cinétique de 15 J. Vérifie ensuite les deux extrêmes du curseur.\n\nAvec une dissipation nulle, les 20 J deviennent disponibles pour le mouvement. Avec une dissipation de 20 J, le gain cinétique est nul. Cela signifie que les valeurs initiale et finale de l’énergie cinétique coïncident. On ne peut conclure à une vitesse finale nulle que si le départ se fait au repos et si la masse reste la même.\n\nPour confronter le modèle à un mouvement réel, on pourrait repérer deux positions distantes de 0,10 m franchies en 0,050 s. La vitesse moyenne serait de 2,0 m/s sur ce segment. Pour l’utiliser comme estimation locale, il faut que la vitesse varie peu sur l’intervalle. Rapprocher les repères réduit l’étendue spatiale, mais augmente l’importance relative d’une erreur de chronométrage donnée.\n\nExercice final. Un mobile part avec 4 J d’énergie cinétique, perd 20 J d’énergie potentielle et transfère 5 J à d’autres formes. Quelle énergie cinétique possède-t-il à l’arrivée ? Son gain est de 15 J. En ajoutant les 4 J du départ, on obtient 19 J. Termine le contrôle en comparant les comptes. Les 24 J disponibles se retrouvent dans les 19 J du mouvement et les 5 J transférés. Toute autre conclusion doit expliquer quel terme supplémentaire a été introduit."
+      ]
+    ],
+    "deep": {
+      "0-4": "Que signifie l’arrêt instantané ?",
+      "1-3": "Deux écritures d’un même bilan",
+      "2-3": "Pourquoi une voiture à roues peut aller moins vite",
+      "3-4": "Fermer un bilan chiffré",
+      "4-3": "Examiner la résolution de la lecture"
+    },
+    "prompts": [
+      "Quelle observation ferait soupçonner une impulsion au départ ?",
+      "Comment comparer deux trajets de formes différentes ayant les mêmes extrémités ?",
+      "Quelles mesures permettraient de séparer roulement et glissement ?",
+      "Comment modifier le système pour inclure une partie du son émis ?",
+      "Quel protocole pourrait isoler l’effet du revêtement ?",
+      "Quelle série de mesures pourrait réfuter le modèle à dissipation constante ?"
+    ],
+    "examples": {},
+    "offsets": [
+      3,
+      3,
+      3
+    ],
+    "sources": [
+      [
+        "8-3-conservation-of-energy",
+        "8.3 Conservation of Energy",
+        "Bilan mécanique et dissipation."
+      ],
+      [
+        "8-1-potential-energy-of-a-system",
+        "8.1 Potential Energy of a System",
+        "Travail du poids et variation de hauteur."
+      ]
+    ]
+  }
+};
+function installMechanicsReadings(){
+ for(const [id,cfg] of Object.entries(mechanicsReadings)){
+  const l=physique.find(row=>row.id===id);
+  const start=l.sections.length;
+  l.powerPilot={start,previousStart:l.physicsExplained.start};
+  l.physicsExplained={...l.physicsExplained,start};
+  l.sections.push(...cfg.sections);
+  l.revision++;
+  l.sources.push(...cfg.sources.map(([slug,title,note])=>['OpenStax · Rice University','University Physics Volume 1 · '+title,'2016','https://openstax.org/books/university-physics-volume-1/pages/'+slug,note,'anglais','19/12/2026']));
+  l.quizComplement=l.quizComplement.map((row,i)=>[...row.slice(0,4),start+cfg.offsets[i]]);
+  if(id==="frottements-equilibre")l.quizComplement.push(["Un bloc glisse vers la droite. La poussée vaut 7 N vers la droite et le frottement cinétique 6 N. Quelle est la résultante horizontale ?",["0 N","1 N vers la droite","13 N vers la droite"],1,"Le glissement est établi. La somme algébrique vaut 7 − 6 = 1 N.",start+2]);
+  if(id==="conservation-energie")l.quizComplement.push(["Le mobile part du repos à 20 cm et remonte à 12 cm. Quelle fraction de son énergie mécanique initiale reste au point de retour, avec le fond pour origine et sans rotation ?",["40 %","60 %","80 %"],1,"Aux deux arrêts, seule la pesanteur intervient. Le rapport vaut 12 / 20 = 0,60.",start+4]);
+  l.assessmentGuide={...l.assessmentGuide,exercise:[start+1,start+3],quiz:physicsQuizSection(l),seminar:[start+4,start+5]};
+ }
+}
+
+function mechanicsFigure(id,i,j){
+ if(j!==0)return;
+ const ink='#193e50',blue='#116984',gold='#aa481d',green='#11735e';
+ const label=(x,y,t,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="15" font-weight="600">${t}</text>`;
+ const line=(d,c=ink)=>`<path d="${d}" stroke="${c}" stroke-width="3" fill="none"/>`;
+ const arrow=(x,y,n,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})">${line('M0 0H'+n,c)}<path d="M${n} 0l-10 -5v10Z" fill="${c}"/></g>`;
+ const fig=(caption,d)=>({name:id+'-'+i,caption,svg:`<svg viewBox="0 0 360 180" width="100%" role="img" aria-label="${caption}" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" rx="14" fill="#f3f8f6"/>${d}</svg>`});
+ const bars=(title,rows,k)=>fig(title,rows.map(([t,v,u,c],r)=>{
+  const y=30+r*44;
+  return label(58,y+5,t)+`<rect x="118" y="${y-10}" width="${v*k}" height="20" rx="3" fill="${c||blue}"/>`+label(320,y+5,u);
+ }).join(''));
+ if(id==='frottements-equilibre'){
+  if(i===0)return fig('Sur le livre, la traction et le frottement se compensent, tout comme le poids et la réaction normale. Longueurs schématiques.',
+   '<rect x="126" y="70" width="108" height="40" rx="4" fill="#c1dfda"/>'+line('M25 111H335')+arrow(180,90,60,-90,green)+arrow(180,90,60,90,gold)+arrow(180,90,104,0,blue)+arrow(180,90,104,180,gold)+label(180,20,'Normale')+label(180,171,'Poids')+label(72,59,'Frottement')+label(285,59,'Traction'));
+  if(i===1)return bars('Le contact fournit les 2 N nécessaires. Il reste une marge de 1 N avant la limite.',[['Traction',2,'2 N'],['Frottement',2,'2 N',green],['Limite',3,'3 N',gold]],53);
+  if(i===2)return bars('Même poussée de 7 N vers la droite. La résistance dépend de l’état du contact.',[['Poussée',7,'7 N'],['Au repos',7,'7 N',green],['En glissant',6,'6 N',gold],['Résultante',1,'1 N'] ],21);
+  if(i===3)return bars('Appuyer de 5 N augmente la normale de 10 à 15 N. Le seuil augmente dans la même proportion.',[['Normale',10,'10 N'],['Seuil',3,'3 N',gold],['En appuyant',15,'15 N'],['Seuil',4.5,'4,5 N',gold]],10);
+  if(i===4)return fig('À 15°, le poids de 10 N se décompose en 2,59 N le long du plan et 9,66 N vers le plan.',line('M20 115L340 29M20 115H340')+arrow(190,69,96,90,gold)+arrow(190,69,25,165,green)+arrow(190,69,93,75,blue)+label(96,65,'2,59 N',green)+label(275,151,'9,66 N',blue)+label(149,166,'10 N',gold)+label(129,109,'15°'));
+ }else if(id==='energie'){
+  if(i===0)return fig('Seule la projection de la force dans le sens du déplacement intervient dans le travail.',arrow(52,136,260,0,ink)+arrow(52,136,180,-30,blue)+line('M208 46V136','#8fa7af')+arrow(52,136,156,0,green)+label(170,36,'Force',blue)+label(129,159,'Projection',green)+label(282,159,'Trajet')+label(115,125,'θ'));
+  if(i===1)return fig('Pour 8 N sur 1,5 m vers la droite, le signe dépend du sens de la force.',[0,-90,180].map((a,r)=>{const x=62+r*117;return arrow(x-41,103,82,0,ink)+arrow(x,78,46,a,[green,blue,gold][r])+label(x,134,['0°','90°','180°'][r])+label(x,158,['+12 J','0 J','−12 J'][r]);}).join(''));
+  if(i===2)return bars('À masse constante de 2 kg, doubler la vitesse quadruple l’énergie cinétique.',[['2 m/s',4,'4 J'],['4 m/s',16,'16 J',green],['6 m/s',36,'36 J',gold]],4.4);
+  if(i===3)return bars('Une traction de travail +10 J et une résistance de travail −6 J augmentent l’énergie de 4 J.',[['Départ',9,'9 J'],['Après bilan',13,'13 J',green],['Gain',4,'4 J',gold]],12);
+  if(i===4)return bars('Chaque mètre parcouru retire 2 J. La caisse s’arrête à 8 m.',[0,2,6,8].map(x=>[x+' m',16-2*x,(16-2*x)+' J']),10);
+  if(i===5)return fig('L’aire sous la courbe donne le travail. Triangle et rectangle apportent chacun 6 J.', '<path d="M44 140L224 32H314V140Z" fill="#b5ded2"/>'+line('M44 12V140H336M224 32V140')+line('M44 140L224 32H314',blue)+label(20,36,'6 N')+label(44,162,'0')+label(224,162,'2 m')+label(314,162,'3 m')+label(170,113,'6 J')+label(270,95,'6 J'));
+ }else{
+  if(i===0)return fig('Comparer les hauteurs depuis le même niveau. Le chariot s’immobilise brièvement avant de repartir.',line('M26 26Q180 258 334 26',blue)+line('M22 142H338')+'<circle cx="26" cy="26" r="8" fill="#11735e"/><circle cx="296" cy="76" r="8" fill="#aa481d"/>'+label(83,22,'Départ')+label(247,65,'Retour')+label(180,164,'Niveau de référence'));
+  if(i===1)return bars('Énergie de pesanteur pour 0,50 kg avec le fond comme origine.',[['20 cm',.981,'0,981 J'],['10 cm',.4905,'0,491 J'],['0 cm',0,'0 J']],153);
+  if(i===2)return fig('Sans dissipation, la somme reste fixe. Le bleu représente la pesanteur et le vert le mouvement.',[0,1,2].map(n=>label(60,36+44*n,['Départ','Mi-hauteur','Fond'][n])+`<rect x="114" y="${16+n*44}" width="${220-110*n}" height="26" fill="${blue}"/><rect x="${334-110*n}" y="${16+n*44}" width="${110*n}" height="26" fill="${green}"/>`).join('')+label(118,163,'Pesanteur',blue)+label(252,163,'Mouvement',green));
+  if(i===3)return bars('Sur 9,81 J libérés, le gain cinétique est de 7 J. Le reste doit être expliqué.',[['Disponibles',9.81,'9,81 J'],['Mouvement',7,'7 J',green],['Écart',2.81,'2,81 J',gold]],16);
+  if(i===4)return bars('Les hauteurs atteintes représentent 90 % puis 60 % de la hauteur initiale.',[['Départ',20,'20 cm'],['Retour A',18,'18 cm',green],['Retour B',12,'12 cm',gold]],8);
+  if(i===5)return bars('Une baisse de 20 J avec une dissipation de 5 J donne un gain cinétique de 15 J.',[['Baisse',20,'20 J'],['Dissipation',5,'5 J',gold],['Gain',15,'15 J',green]],8);
+ }
 }
