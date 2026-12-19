@@ -85,7 +85,8 @@ const releaseBaselines=[
   ['a21b5d5482fdebdc05f7fe86ba5400a25a9a6183','V0.96.0','academia-v0.96.0'],
   ['ec2b1350b373a48e81bd245a02c3ac5640625729','V0.97.0','academia-v0.97.0'],
   ['4da03b19250206ab80b365d6d5cd71e26305fa9c','V0.98.0','academia-v0.98.0'],
-  ['fedd28a95ab8408735df09236fac27b8797f8915','V0.99.0','academia-v0.99.0']
+  ['fedd28a95ab8408735df09236fac27b8797f8915','V0.99.0','academia-v0.99.0'],
+  ['8aec8d2c5be8582022e7f24d97acb7564e4ddaee','V1.0.0','academia-v1.0.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -406,7 +407,17 @@ async function verifyUpgrade(base,version,oldCache){
       })),editorialMathIds);
       Object.assign(original.quizAttempts,mathAttempts);
     }
+    const fromMobile=oldCache==='academia-v1.0.0';
+    if(fromMobile){
+      original.studentProfile={displayName:'Lucie'};
+      original.readingTools={theme:'sepia',size:100,marks:{'physique:energie:7':{highlight:true,note:'Relire le travail'}}};
+      original.history['physique:energie']=true;
+    }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
+    if(fromMobile){
+      await page.reload();
+      await page.locator('#campus-shortcuts').getByRole('button',{name:'Profil',exact:true}).click();
+    }
     assert.ok(await page.evaluate(async cache=>(await caches.keys()).includes(cache),oldCache));
     if(['academia-v0640','academia-v0641','academia-v0642','academia-v0.64.3','academia-v0.64.4'].includes(oldCache))await page.evaluate(async()=>{
       const pack=await caches.open('academia-packs-v1');
@@ -415,7 +426,7 @@ async function verifyUpgrade(base,version,oldCache){
     });
 
     directory=current;
-    await page.locator('#campus-installation').click();
+    await page.locator(fromMobile?'#profile-pwa':'#campus-installation').click();
     await page.locator('#updates summary').click();
     await page.locator('#check').click();
     await page.getByRole('button',{name:'Installer la mise à jour'}).waitFor({timeout:15000});
@@ -454,6 +465,17 @@ async function verifyUpgrade(base,version,oldCache){
 
     await context.setOffline(true);
     await page.reload();
+    if(fromMobile){
+      const journal=await page.locator('#updates h4').allTextContents();
+      assert.equal(journal[0],'V'+targetVersion);
+      assert.ok(journal.indexOf('V1.0.0')>0);
+      assert.equal(journal.indexOf('V0.99.0'),journal.indexOf('V1.0.0')+1);
+      await page.evaluate(()=>spaceLesson('physique','energie'));
+      assert.equal(await page.locator('.power-step').count(),6);
+      assert.equal(await page.locator('.physics-reference-notes #lesson-section-7').count(),1);
+      assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:energie:7'].note),'Relire le travail');
+      assert.equal(await page.evaluate(()=>S.history['physique:energie']),true);
+    }
     if(['academia-v0.77.0','academia-v0.77.1','academia-v0.78.0','academia-v0.79.0','academia-v0.80.0','academia-v0.81.0','academia-v0.82.0','academia-v0.83.0','academia-v0.84.0','academia-v0.85.0','academia-v0.86.0','academia-v0.87.0','academia-v0.88.0','academia-v0.89.0','academia-v0.90.0','academia-v0.91.0','academia-v0.92.0','academia-v0.93.0','academia-v0.94.0','academia-v0.95.0','academia-v0.96.0','academia-v0.97.0','academia-v0.98.0','academia-v0.99.0'].includes(oldCache)){
       await page.locator('#campus-installation').click();
       await page.locator('#updates summary').click();
