@@ -1136,6 +1136,7 @@ function mechanicsFigure(id,i,j){
   const y=30+r*44;
   return label(58,y+5,t)+`<rect x="118" y="${y-10}" width="${v*k}" height="20" rx="3" fill="${c||blue}"/>`+label(320,y+5,u);
  }).join(''));
+ if(mechanicsReadings[id]?.cycleOne)return cycleOneFigure(id,i,{fig,line,label,arrow,bars,ink,blue,green,gold});
  if(id==='frottements-equilibre'){
   if(i===0)return fig('Sur le livre, la traction et le frottement se compensent, tout comme le poids et la réaction normale. Longueurs schématiques.',
    '<rect x="126" y="70" width="108" height="40" rx="4" fill="#c1dfda"/>'+line('M25 111H335')+arrow(180,90,60,-90,green)+arrow(180,90,60,90,gold)+arrow(180,90,104,0,blue)+arrow(180,90,104,180,gold)+label(180,20,'Normale')+label(180,171,'Poids')+label(72,59,'Frottement')+label(285,59,'Traction'));
@@ -1533,7 +1534,7 @@ Object.assign(mechanicsReadings,{
       ],
       [
         "Décomposer une position en deux segments",
-        "Pour les positions, additionne à chaque instant la position de l’origine mobile vue du sol et la coordonnée de l’objet mesurée dans le repère mobile. Si l’origine du chariot est à 6 m et la boîte 2 m derrière cette origine, on obtient 6 + (−2) = 4 m. La boîte peut se trouver derrière l’origine, qu’elle y reste ou qu’elle avance.\n\nDans ce modèle classique sur un axe commun, deux repères en translation uniforme donnent des vitesses qui diffèrent d’une constante. Sur une même durée, cette constante disparaît lorsqu’on calcule la différence entre deux vitesses : les accélérations sont alors les mêmes. Une rotation du repère ou des vitesses proches de celle de la lumière demande un autre traitement. Quand tu écris une relation, énonce donc les axes et le mouvement relatif des repères. [1]\n\nDans le laboratoire, le point observé se trouve à 8 m dans le repère du sol à l’instant 3 s. L’origine mobile part de zéro et avance à 2 m/s. Elle est alors à 6 m. Le point est donc 2 m devant elle. Avec une vitesse de 3 m/s, elle atteint 9 m et la coordonnée relative devient −1 m.\n\nSi les deux axes ont la même orientation et si la vitesse de translation U est constante, X(t) = X₀ + Ut. Alors x′(t) = x(t) − X₀ − Ut. Pour X₀ = 10 m, U = 2 m/s et x(3 s) = 8 m, on obtient −8 m. La formule raccourcie sans X₀ aurait donné +2 m."
+        "Pour les positions, additionne à chaque instant la position de l’origine mobile vue du sol et la coordonnée de l’objet mesurée dans le repère mobile. Si l’origine du chariot est à 6 m et la boîte 2 m derrière cette origine, on obtient 6 + (−2) = 4 m. La boîte peut se trouver derrière l’origine, qu’elle y reste ou qu’elle avance.\n\nDans ce modèle classique sur un axe commun, deux repères en translation uniforme donnent des vitesses qui diffèrent d’une constante. Sur une même durée, cette constante disparaît lorsqu’on calcule la différence entre deux vitesses : les accélérations sont alors les mêmes. Une rotation du repère ou des vitesses proches de celle de la lumière demandent un autre traitement. Quand tu écris une relation, énonce donc les axes et le mouvement relatif des repères. [1]\n\nDans le laboratoire, le point observé se trouve à 8 m dans le repère du sol à l’instant 3 s. L’origine mobile part de zéro et avance à 2 m/s. Elle est alors à 6 m. Le point est donc 2 m devant elle. Avec une vitesse de 3 m/s, elle atteint 9 m et la coordonnée relative devient −1 m.\n\nSi les deux axes ont la même orientation et si la vitesse de translation U est constante, X(t) = X₀ + Ut. Alors x′(t) = x(t) − X₀ − Ut. Pour X₀ = 10 m, U = 2 m/s et x(3 s) = 8 m, on obtient −8 m. La formule raccourcie sans X₀ aurait donné +2 m."
       ],
       [
         "Une bille roule dans un chariot",
@@ -1787,3 +1788,71 @@ Object.assign(mechanicsReadings,{
     ]
   }
 });
+
+// Les graphiques utilisent les valeurs du cours dans leurs unités physiques.
+function cycleOneFigure(id,i,{fig,line,label,arrow,bars,ink,blue,green,gold}){
+ const dot=(x,y,c=blue,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const fmt=n=>String(n).replace('.',',');
+
+ const plot=(caption,unit,xs,ys,series,xunit='t (s)')=>{
+  const X=x=>54+238*(x-xs[0])/(xs.at(-1)-xs[0]);
+  const Y=y=>145-109*(y-ys[0])/(ys.at(-1)-ys[0]);
+  let body=label(73,20,unit)+label(328,165,xunit);
+  for(const x of xs)body+=line('M'+X(x)+' 36V145','#dae7e4')+label(X(x),166,fmt(x));
+  for(const y of ys)body+=line('M54 '+Y(y)+'H292',y===0?ink:'#dae7e4')+label(29,Y(y)+5,fmt(y));
+  body+=line('M54 36V145');
+  for(const [values,c=blue,style] of series){
+   const path=values.map(([x,y])=>X(x)+' '+Y(y)).join('L');
+   if(style==='area')body+=`<path d="M${path}L${X(values.at(-1)[0])} ${Y(0)}H${X(values[0][0])}Z" fill="${c}" opacity=".17"/>`;
+   if(style!=='dots')body+=line('M'+path,c);
+   if(style!=='curve')body+=values.map(([x,y])=>dot(X(x),Y(y),c)).join('');
+  }
+  return fig(caption,body);
+ };
+ const axis=(caption,xs,extra)=>fig(caption,line('M22 104H335')+xs.map(([x,t])=>line('M'+x+' 98v12')+label(x,134,t)).join('')+extra);
+ if(id==='intro-physique'){
+  if(i===0)return fig('À chaque passage au centre, regarde le sens. De gauche à droite, le premier et le troisième passages délimitent une période.',
+   [0,1,2].map(n=>{const x=62+n*118;return line(`M${x} 30v65`)+dot(x,30,ink)+dot(x,95,n===1?gold:blue,11)+arrow(x+(n===1?32:-32),119,64,n===1?180:0,n===1?gold:blue)+label(x,152,['Départ','Retour','Un cycle'][n]);}).join(''));
+  if(i===1)return fig('Mesure L depuis le pivot jusqu’au centre de la bille. Le rayon du lest fait partie de la longueur utile.',
+   line('M42 25H162M102 25V132')+dot(102,132,blue,20)+dot(102,132,'white',4)+dot(102,25,ink)+line('M127 25H200M127 132H200',green)+arrow(180,26,105,90,green)+label(242,31,'Pivot')+label(205,84,'L',green)+label(266,137,'Centre du lest'));
+  if(i===3)return plot('Quand la longueur quadruple, le carré de la période quadruple aussi. Les points sont calculés avec g = 9,81 m/s².','T² (s²)',[0,.2,.4,.6,.8],[0,1,2,3,4],[[[0,.2,.4,.8].map(x=>[x,4*Math.PI**2*x/9.81])]],'L (m)');
+  if(i===5)return bars('Durées de dix oscillations, en secondes. Les trois séries encadrent la prévision de 12,69 s.',[['Essai A',12.6,'12,6 s'],['Essai B',12.8,'12,8 s'],['Essai C',12.7,'12,7 s'],['Modèle',12.69,'12,69 s',gold]],12);
+ }
+ if(id==='mesures'){
+  if(i===0)return fig('Un tour sans glisser déroule une longueur πD sur le sol. Les deux roues représentent le départ et l’arrivée.',
+   [70,290].map(x=>`<circle cx="${x}" cy="81" r="35" fill="#dbeae7" stroke="${blue}" stroke-width="3"/>`+line('M'+x+' 46v70',blue)+dot(x,116,gold)).join('')+line('M16 119H344')+arrow(70,139,220,0,green)+label(180,164,'πD ≈ 47,1 cm',green)+label(180,75,'D = 15 cm')+label(70,28,'Départ')+label(290,28,'Arrivée'));
+  if(i===1)return fig('Une pastille par lecture. A répète trois fois le même écart. B se disperse autour de la référence de 15,0 cm.',
+   line('M135 25V139',green)+label(52,54,'A')+label(52,110,'B')+[0,1,2].map(n=>dot(300,35+n*14,gold,6)+dot(80+55*n,105,blue,6)).join('')+line('M70 136H317')+[14.9,15,15.1,15.2,15.3].map((n,k)=>label(80+55*k,158,n.toFixed(1).replace('.',','))).join('')+label(32,158,'cm'));
+  if(i===2)return plot('Écart à la référence. Le bleu garde un décalage constant. En orange, l’écart double quand la longueur double.','Écart (cm)',[0,10,20],[0,.2,.4],[[[[0,.2],[10,.2],[20,.2]],blue],[[[0,0],[10,.2],[20,.4]],gold]],'L (cm)');
+  if(i===4)return bars('Pour une dispersion estimée de 0,10 cm, la contribution de répétabilité à l’incertitude de la moyenne (en cm) diminue avec le nombre de lectures.',[3,12,48].map(n=>[n+' lectures',.1/Math.sqrt(n),fmt((.1/Math.sqrt(n)).toFixed(3))]),2650);
+ }
+ if(id==='maths-physicien'){
+  if(i===0)return plot('La ligne bleue représente une progression uniforme. En orange, le chariot attend une seconde. Le relevé à 1 s les distingue.','x (m)',[0,1,2,3],[0,1,2,3,4,5],[[[[0,2],[1,3],[3,5]]],[[[0,2],[1,2],[3,5]],gold]]);
+  if(i===2)return plot('Sur la courbe bleue, la droite orange relie les relevés à 1 et 2 s. Sa pente vaut 3 m/s.','x (m)',[0,1,2],[0,2,4,6],[[Array.from({length:41},(_,k)=>[k/20,2+(k/20)**2]),blue,'curve'],[[[1,3],[2,6]],gold]]);
+  if(i===3)return plot('Pendant trois secondes dans chaque sens, les aires +3 m et −3 m se compensent. La distance parcourue vaut 6 m.','v (m/s)',[0,3,6],[-1,0,1],[[[[0,1],[3,1]],green,'area'],[[[3,-1],[6,-1]],gold,'area']]);
+  if(i===4)return fig('Le bateau avance en diagonale. Les deux projections perpendiculaires de 3 m et 4 m donnent une distance de 5 m.',
+   arrow(120,146,90,0,green)+arrow(210,146,120,-90,green)+arrow(120,146,150,-53.13,blue)+label(168,167,'3 m · Est')+label(269,89,'4 m · Nord')+label(132,75,'5 m',blue)+label(74,146,'Départ')+dot(120,146));
+ }
+ if(id==='referentiels'){
+  if(i===0)return fig('La tasse garde la même place dans le wagon. Sur le quai, sa position se décale de 4 m.',
+   [0,1].map(n=>{const x=62+n*125,y=35+n*72;return label(30,y+14,n?'2 s':'0 s')+line(`M${x} ${y-15}h110v41h-110Z`,blue)+line(`M${x+40} ${y-5}l4 15h18l4 -15Z`,gold)+line(`M54 ${y+28}H335`)+dot(x+53,y+28,gold);}).join('')+label(115,160,'0 m')+label(240,160,'4 m'));
+  if(i===2)return axis('À 3 s, le mobile est à 8 m du zéro fixe et à 2 m devant l’origine du chariot.',[[40,'0 m'],[235,'6 m'],[300,'8 m']],arrow(40,70,195,0,blue)+arrow(235,70,65,0,gold)+label(135,51,'Origine mobile',blue)+label(268,47,'+2 m',gold));
+  if(i===3)return fig('La bille recule de 0,10 m dans le chariot. Sur la même seconde, elle avance de 0,30 m par rapport au sol.',
+   arrow(82,53,192,0,blue)+arrow(274,83,48,180,gold)+arrow(82,121,144,0,green)+label(177,32,'Chariot +0,40 m',blue)+label(157,88,'Bille −0,10 m',gold)+label(153,148,'Bilan +0,30 m',green));
+  if(i===5)return plot('A en bleu part derrière B en orange. L’intersection à 12 s donne le lieu de rencontre, à 14,4 m.','x (m)',[0,4,8,12,16],[0,6,14.4,20],[[[[0,0],[12,14.4],[16,19.2]]],[[[0,6],[12,14.4],[16,17.2]],gold]]);
+ }
+ if(id==='vitesse-acceleration'){
+  if(i===0)return fig('Même point de départ pour les deux vitesses. La flèche orange joint leurs pointes et représente la variation du vecteur vitesse.',
+   arrow(115,139,104,0,blue)+arrow(115,139,104,-90,green)+arrow(219,139,147,-135,gold)+label(61,32,'Sortie',green)+label(260,146,'Entrée',blue)+label(230,77,'Variation',gold));
+  if(i===2)return plot('La vitesse signée augmente de 1 m/s chaque seconde. Le mobile ralentit jusqu’à 2 s puis repart en sens inverse.','v (m/s)',[0,1,2,3],[-2,-1,0,1],[[[[0,-2],[1,-1],[2,0],[3,1]]]]);
+  if(i===3)return plot('La pente vaut 2 m/s². L’aire colorée, égale à la moitié du rectangle de 3 s par 6 m/s, représente 9 m.','v (m/s)',[0,1,2,3],[0,2,4,6],[[[[0,0],[1,2],[2,4],[3,6]],blue,'area']]);
+  if(i===4)return fig('En mouvement circulaire uniforme, la vitesse est tangente au cercle et l’accélération est dirigée vers le centre.',
+   '<circle cx="139" cy="93" r="68" fill="none" stroke="#90b5ad" stroke-width="3"/>'+dot(139,93,ink)+dot(207,93,ink)+arrow(207,93,64,-90,blue)+arrow(207,93,65,180,gold)+label(261,37,'Vitesse',blue)+label(163,119,'Accélération',gold)+label(106,84,'Centre'));
+ }
+ if(id==='prevoir-mouvement'){
+  if(i===0)return plot('Après 0,40 s de délai, le freinage dure 0,50 s. Les deux surfaces représentent 12 cm et 7,5 cm.','v (m/s)',[0,.4,.9],[0,.15,.3],[[[[0,.3],[.4,.3]],gold,'area'],[[[.4,.3],[.9,0]],green,'area']]);
+  if(i===2)return plot('Même durée de 0,50 s. Le freinage immédiat en bleu couvre 7,5 cm. Le freinage tardif en orange couvre 13,5 cm.','v (m/s)',[0,.2,.4,.5],[0,.15,.3],[[[[0,.3],[.5,0]],blue,'area'],[[[0,.3],[.4,.3],[.5,0]],gold]]);
+  if(i===3)return plot('Maintenir une accélération de −1 m/s² conduit à un demi-tour à 1 s. La coordonnée revient à zéro à 2 s.','x (m)',[0,1,2,3],[-1.5,-1,-.5,0,.5],[[Array.from({length:61},(_,k)=>[k/20,k/20-.5*(k/20)**2]),blue,'curve'],[[[1,.5],[3,-1.5]],gold,'dots']]);
+  if(i===4)return plot('La loi uniforme en orange manque le point à 1 s. La courbe bleue prévoit 10 m à 3 s. Les trois points de départ sont en vert.','x (m)',[0,1,2,3],[0,2,5,10],[[Array.from({length:61},(_,k)=>[k/20,1+(k/20)**2]),blue,'curve'],[[[0,1],[3,7]],gold],[[[0,1],[1,2],[2,5]],green,'dots']]);
+ }
+}

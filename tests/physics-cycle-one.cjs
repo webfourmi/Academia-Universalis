@@ -17,6 +17,7 @@ for(const [i,id] of ids.entries()){
  const start=[16,19,16,17,18,18][i];
  assert.equal(l.physicsExplained.start,start,id);
  assert.equal(l.sections.length,start+6);
+ assert.equal((html.match(/data-power-figure=/g)||[]).length,4,id);
  assert.equal(1+Number(Boolean(l.practiceQuiz))+l.quizComplement.length,5);
  for(const [,o,a,,idx] of l.quizComplement)assert.ok(o[a]&&idx>=start&&idx<start+6);
  assert.equal((html.match(/class="power-extra"/g)||[]).length,6);
