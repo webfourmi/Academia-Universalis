@@ -1,7 +1,11 @@
 {
-  "version": "1.5.2",
-  "note": "Biologie marine · huit photographies légendées et questions d’observation hors ligne au cycle I",
+  "version": "1.6.0",
+  "note": "Atlas naturaliste marin · huit fiches photographiques, quiz visuel et révision des erreurs hors ligne",
   "history": [
+    {
+      "version": "1.5.2",
+      "note": "Biologie marine · huit photographies légendées et questions d’observation hors ligne au cycle I"
+    },
     {
       "version": "1.5.1",
       "note": "Biologie marine · 24 lectures guidées et corrigées sur les trois niveaux du cycle I"

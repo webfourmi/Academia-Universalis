@@ -3567,7 +3567,7 @@ function marineReadingPlan(lesson,cite,offline=false){
   return `<details class="power-step" data-power-step="${i}" ${i===0||offline?'open':''}>
    <summary id="${prefix}marine-step-${i}" tabindex="-1">${i+1}. ${e(title)}</summary>
    <p data-power-paragraph="${i}-intro" tabindex="-1">${intro}</p>
-   ${marinePhotograph(lesson.id,i)}${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
+   ${marinePhotograph(lesson.id,i,offline)}${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
    <details class="power-extra" ${offline?'open':''}><summary>Approfondir · ${e(lesson.sections[start][0].replace(/^\d+\. /,''))}</summary>${full}</details>
    ${offline?`<aside><strong>Question de recherche</strong>${e(inquiry)}</aside>`:`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
  }).join('');
@@ -3701,7 +3701,7 @@ const marinePhotoNotes={
  'poissons-vertebres':['Reconnaître un hippocampe','Un hippocampe jaune moucheté se tient presque à la verticale devant un support alvéolé.','Observe le profil et les taches de cet hippocampe à long museau, Hippocampus guttulatus, photographié à l’aquarium de Monterey.','Comment comparer deux clichés sans compter deux fois le même individu ?','Photographie le même flanc sous un angle comparable. Compare plusieurs repères dont la stabilité a été vérifiée pour cette espèce. Si le flanc est masqué, garde la correspondance comme incertaine. La couleur seule ne suffit pas.'],
  'reseaux-trophiques':['La loutre et l’oursin','Une loutre de mer flotte sur le dos et tient un oursin sombre entre ses pattes.','Repère l’oursin entre les pattes de la loutre. Dans le réseau du cours, l’énergie passe de l’oursin vers la loutre.','La présence d’une loutre garantit-elle une forêt de kelp ?','L’image illustre une interaction entre deux individus. Pour tester un effet indirect sur le kelp, il faut aussi suivre le nombre d’oursins, leur activité de broutage et la couverture algale sur plusieurs sites.']
 };
-function marinePhotograph(id,step){
+function marinePhotograph(id,step,offline=false){
  const p=marinePhotoAssets[id];
  if(!p||p.step!==step)return '';
  const [title,alt,caption,question,answer]=marinePhotoNotes[id];
@@ -3711,5 +3711,6 @@ function marinePhotograph(id,step){
  <figcaption><strong>${e(title)}</strong><p>${e(caption)}</p>
  <details><summary>${e(question)}</summary><p>${e(answer)}</p></details>
  <small>${link(p.source,p.credit)} · ${p.rights?link(p.rights,p.label):e(p.label)} · ${e(p.change)}</small>
+ ${offline?'':'<button type="button" class="title-action" data-campus-click="marineAtlas|'+e(id)+'">Voir la fiche dans l’atlas</button>'}
  </figcaption></figure>`;
 }
