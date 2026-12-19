@@ -149,7 +149,7 @@ function showCourse(course) {
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" data-campus-click="showAntiquite">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button data-campus-click="showCivilisations">Retour aux enseignements d’histoire</button></p>' : ''}
     ${entryResource ? `<details class="card"><summary>Pour commencer (facultatif)</summary>
-      <p><a href="${e(entryResource[1])}" target="_blank" rel="noopener">${e(entryResource[0])}</a> · Connexion requise.</p>
+      <p>${readingBadge(entryResource[1])}<a href="${e(entryResource[1])}" target="_blank" rel="noopener">${e(entryResource[0])}</a> · Connexion requise.</p>
     </details>` : ''}
     ${links.map(([url, label]) => `<p><a href="${url}" target="_blank" rel="noopener">${label}</a></p>`).join('')}`;
   v.querySelector('.lesson-list')?.before(offlineCourseControls(course));
@@ -888,9 +888,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   </article>`;
   const documents=`${vectorApplied?'<h3>Sources du nouveau cours</h3>'+mathMouvementSources():''}${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
     ${charterDocument}${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
-      <ol>${lesson.sources.map(([author, title, year, url, evidence, language, consulted], sourceIndex) => `
-        <li id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`).join('')}</ol>
+      ${readingGroups(lesson.sources,([author, title, year, url, evidence, language, consulted], sourceIndex) => `
+        <li value="${sourceIndex+1}" id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
+        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`)}
 `:''}`;
   const application=lesson.activity?learningSection('exercice-1',
     exerciseHeading(1,lesson.exerciseTitle||'Exercice d’application',lesson.exerciseDifficulty,

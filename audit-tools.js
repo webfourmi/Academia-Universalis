@@ -3569,7 +3569,7 @@ function offlineCourseDocument(course) {
         ${marineCopy?`<p>${lesson.quizSections[itemIndex].map(n=>`<a href="#${lesson.id}-lesson-section-${n}">${text(lesson.sections[n][0])}</a>`).join(' · ')}</p>`:''}
       ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
       </details>`).join(''):'';
-    const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
+    const sources=readingGroups(lesson.sources||[],([author,title,year,url],i)=>`<li value="${i+1}">${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`);
     const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
       lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():
       index===2&&lesson.periodOverview?lesson.periodOverview:
@@ -3589,7 +3589,7 @@ function offlineCourseDocument(course) {
       ${main}${table}${lessonProgramMarkup(lesson)}
       ${lesson.dossier?`<h3>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}
       ${lesson.activity?`<h3>Exercice</h3><p>${text(lesson.activity)}</p><details><summary>Corrigé</summary><p>${text(lesson.correction)}</p></details>`:''}
-      ${quiz}${sources?`<h3>Références</h3><ol>${sources}</ol>`:''}
+      ${quiz}${sources?`<h3>Références</h3>${sources}`:''}
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
   }).join('');
   return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>

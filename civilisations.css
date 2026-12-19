@@ -906,3 +906,10 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .au-video .au-video-link:hover{text-decoration:underline}
 .au-video .au-video-guide small{display:block;white-space:normal;margin:.45rem 0;font-size:.81rem}
 .au-video button{margin-top:.75rem;max-width:100%;white-space:normal}
+.reading-group { margin-block:.65rem; border-inline-start:3px solid currentColor; padding-inline:.7rem; }
+.reading-group summary { font-weight:700; cursor:pointer; padding-block:.8rem; }
+.reading-group li { margin-block:.8rem; overflow-wrap:anywhere; }
+.reading-group ol { padding-inline-start:1.55rem; }
+.reading-badge { display:inline-block; font-size:.86rem; padding:.15rem .6rem; border:1px solid currentColor; border-radius:1rem; }
+.reading-filter button { min-width:0; padding-inline:.3rem; }
+@media print { .reading-group { display:block; } }

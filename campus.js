@@ -343,6 +343,9 @@ const documentLevels=['Essentiel','Universitaire','Recherche'];
 const documentTiers=new Map();
 // Essentiel
 for(const address of [
+  "https://oyc.yale.edu/psychology/psyc-110/lecture-1",
+  "https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
+  "https://www.open.edu/openlearn/history-the-arts/literature/approaching-prose-fiction/",
   "https://openstax.org/books/prealgebra-2e/pages/1-introduction",
   "https://www.phrasebank.manchester.ac.uk/reporting-results/",
   "https://nvlpubs.nist.gov/nistpubs/jres/72C/jresv72Cn1p1_A1b.pdf",
@@ -474,6 +477,8 @@ for(const address of [
 ]) documentTiers.set(address,0);
 // Universitaire
 for(const address of [
+  "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
+  "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
   "https://exo7.emath.fr/cours/ch_logique.pdf",
   "https://exo7.emath.fr/cours/ch_reels.pdf",
   "https://exo7.emath.fr/cours/ch_ensembles.pdf",
@@ -938,6 +943,17 @@ function documentTier(url){
  return documentTiers.get(url)??1;
 }
 
+function readingBadge(url){
+ return '<strong class="reading-badge">'+documentLevels[documentTier(url)]+'</strong> ';
+}
+function readingGroups(sources,render){
+ const groups=documentLevels.map(()=>[]);
+ sources.forEach((source,index)=>groups[documentTier(source.url??source[3])].push(render(source,index)));
+ const hints=['Découvrir la notion','Approfondir le cours','Examiner les preuves et les méthodes'];
+ return '<div class="reading-set"><p data-reading-note hidden></p>'+groups.map((rows,i)=>rows.length?
+  `<details class="reading-group" data-reading-tier="${i}" open><summary>${documentLevels[i]} · ${rows.length}</summary><p>${hints[i]}</p><ol>${rows.join('')}</ol></details>`:'').join('')+'</div>';
+}
+
 function libraryCatalog(){
  const records=new Map();
  function add(resource,link){
@@ -961,9 +977,9 @@ function libraryCatalog(){
 }
 function showCampusLibrary(){
  const resources=libraryCatalog();
- const filters=[['theme','Thème'],['region','Région'],['language','Langue'],['type','Type'],['level','Niveau'],['access','Accès'],['author','Auteur / organisme'],['discipline','Discipline'],['year','Année du cursus'],['status','Ma bibliothèque']];
+ const filters=[['theme','Thème'],['region','Région'],['language','Langue'],['type','Type'],['level','Niveau d’origine'],['access','Accès'],['author','Auteur / organisme'],['discipline','Discipline'],['year','Année du cursus'],['status','Ma bibliothèque']];
  const values=(r,key)=>key==='discipline'?r.links.map(x=>x.discipline):key==='year'?r.links.map(x=>String(x.year)):key==='status'?[S.libraryShelf?.[r.url]||'none']:[String(r[key]||'Non renseigné')];
- v.innerHTML='<h2>Bibliothèque scientifique</h2><p>Références des cours et catalogues universitaires. Les métadonnées manquantes restent à vérifier.</p><label>Rechercher <input type="search" id="library-search" placeholder="Titre, auteur, notion…"></label><details><summary>Filtres du catalogue</summary><div class="library-filters"></div></details><p role="status" id="library-count"></p><button id="library-export">Exporter toutes les références filtrées</button><div id="library-records"></div><div class="library-pages"><button id="library-prev">Précédent</button> <span id="library-page" role="status"></span> <button id="library-next">Suivant</button></div>';
+ v.innerHTML='<h2>Bibliothèque scientifique</h2><p>Références des cours et catalogues universitaires. Choisis un niveau de lecture ou explore toutes les références.</p><label>Rechercher <input type="search" id="library-search" placeholder="Titre, auteur, notion…"></label><details><summary>Filtres du catalogue</summary><div class="library-filters"></div></details><p role="status" id="library-count"></p><button id="library-export">Exporter toutes les références filtrées</button><div id="library-records"></div><div class="library-pages"><button id="library-prev">Précédent</button> <span id="library-page" role="status"></span> <button id="library-next">Suivant</button></div>';
  const controls=v.querySelector('.library-filters'),search=v.querySelector('#library-search'),list=v.querySelector('#library-records');
  const statusLabels={none:'Non enregistré',saved:'Favori',reading:'En cours',read:'Lu'};
  const picks=filters.map(([key,label])=>{
@@ -973,6 +989,24 @@ function showCampusLibrary(){
   options.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=key==='status'?statusLabels[value]:value;select.append(option);});
   select.onchange=resetPage;return {key,select};
  });
+ const levels=document.createElement('div');
+ levels.className='au-library-quick reading-filter';
+ levels.setAttribute('role','group');
+ levels.setAttribute('aria-label','Niveau de lecture');
+ search.closest('label').before(levels);
+ let selectedLevel='';
+ for(const value of ['',...documentLevels]){
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=value||'Tous';
+   button.setAttribute('aria-pressed',String(!value));
+   button.onclick=()=>{
+     selectedLevel=value;
+     for(const other of levels.children)other.setAttribute('aria-pressed',String(other===button));
+     resetPage();
+   };
+   levels.append(button);
+ }
  let matches=[],page=0;
  const pageSize=20;
  function resetPage(){page=0;draw();}
@@ -980,7 +1014,7 @@ function showCampusLibrary(){
  prev.onclick=()=>{page--;draw();};next.onclick=()=>{page++;draw();};
  function draw(){
   const terms=searchableText(search.value.trim()).split(/\s+/).filter(Boolean);
-  matches=resources.filter(r=>picks.every(({key,select})=>!select.value||values(r,key).includes(select.value))&&terms.every(t=>searchableText([r.title,r.author,r.evidence,r.theme,...r.links.map(x=>x.title+' '+x.discipline)].join(' ')).includes(t)));
+  matches=resources.filter(r=>(!selectedLevel||r.readingLevel===selectedLevel)&&picks.every(({key,select})=>!select.value||values(r,key).includes(select.value))&&terms.every(t=>searchableText([r.title,r.author,r.evidence,r.theme,...r.links.map(x=>x.title+' '+x.discipline)].join(' ')).includes(t)));
   v.querySelector('#library-count').textContent=matches.length+' références sur '+resources.length;
   list.replaceChildren();
   const pages=Math.ceil(matches.length/pageSize);
@@ -989,6 +1023,7 @@ function showCampusLibrary(){
   v.querySelector('#library-page').textContent=pages?'Page '+(page+1)+' / '+pages:'Aucune référence';
   matches.slice(page*pageSize,(page+1)*pageSize).forEach(r=>{
    const card=document.createElement('article');card.className='card library-record';
+   const badge=document.createElement('strong');badge.className='reading-badge';badge.textContent=r.readingLevel;card.append(badge);
    const h=document.createElement('h3'),a=document.createElement('a');a.href=r.readUrl||r.url;a.target='_blank';a.rel='noopener';a.textContent=r.title;h.append(a);card.append(h);
    for(const line of [[r.author,r.year,r.language,r.region,r.type,r.level].filter(Boolean).join(' · '),r.evidence,[r.access,r.rights,r.consulted?'Consulté le '+r.consulted:'Date de consultation non renseignée'].filter(Boolean).join(' · ')]){
     const p=document.createElement('p');p.textContent=line||'';card.append(p);
@@ -1011,7 +1046,7 @@ function showCampusLibrary(){
  const sync=()=>quick.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.shelf===shelf.value)));
  shelf.addEventListener('change',sync);sync();search.closest('label').after(quick);
  v.querySelector('#library-export').onclick=()=>{
-  const text=matches.map(r=>[r.author,r.year,r.title,r.readUrl||r.url,r.access,r.rights].filter(Boolean).join(' · ')).join('\n\n');
+  const text=matches.map(r=>[r.readingLevel,r.author,r.year,r.title,r.readUrl||r.url,r.access,r.rights].filter(Boolean).join(' · ')).join('\n\n');
   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='academia-bibliographie.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  draw();

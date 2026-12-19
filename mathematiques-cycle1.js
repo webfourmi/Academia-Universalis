@@ -364,7 +364,7 @@ const mathDiagnosticItems = [
 
 function mathFoundationSource(key) {
   const [title,url,language,scope,credit] = mathFoundationSources[key];
-  return `<p><a href="${url}" target="_blank" rel="noopener">${title}</a> · ${credit} · ${language} · accès libre, connexion requise · ${scope} · consulté le 28/11/2026.</p>`;
+  return `<p>${readingBadge(url)}<a href="${url}" target="_blank" rel="noopener">${title}</a> · ${credit} · ${language} · accès libre, connexion requise · ${scope} · consulté le 28/11/2026.</p>`;
 }
 
 function showMathFoundationIndex(content) {
@@ -559,7 +559,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const documents=`    <h3 id="math-documents" tabindex="-1">Lecture guidée et bibliographie</h3>${mathFoundationSource(lesson.source)}${a1CharterDocument('math',lesson.id)}
     ${lesson.id==='fondements-6'?mathSource('recurrence'):''}
     ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
-      <p>${e(lesson.engineeringExtension[1])}</p><p><a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
+      <p>${e(lesson.engineeringExtension[1])}</p><p>${readingBadge(lesson.engineeringExtension[2][3])}<a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
 `;
   const proof=learningSection('exercice-1',exerciseHeading(1,'Exercice rédigé','',
     S.done[key]?'Autoévalué':initial?'Réponse enregistrée':'À faire'),

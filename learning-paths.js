@@ -198,9 +198,21 @@ function bindLessonPath(view,course,lesson,mathQuiz,customRequirements) {
   const content=document.createElement('div');
   root.replaceChildren(progress,picker,content);
   const syncQuick=installQuickPath(view,buttons,requirements);
+  let previousReadingLevel;
   const render=()=>{
     const record=state();
     const chosen=Math.min(record.selected??0,maxLevel);
+    if(previousReadingLevel!==chosen){
+      for(const set of view.querySelectorAll('.reading-set')){
+        const groups=[...set.querySelectorAll('[data-reading-tier]')];
+        const active=groups.find(g=>Number(g.dataset.readingTier)===chosen);
+        const note=set.querySelector('[data-reading-note]');
+        note.hidden=Boolean(active);
+        note.textContent=active?'':'Aucune lecture classée « '+learningPaths[chosen].label+' » ici. Tu peux consulter les autres niveaux ci-dessous.';
+        for(const group of groups)group.open=group===active;
+      }
+      previousReadingLevel=chosen;
+    }
     syncQuick(chosen);
     const attained=record.level??-1;
     const evidence=requirements.map(item=>{
