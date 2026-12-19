@@ -373,7 +373,7 @@ function physicsPracticeCorrection(answer,section,label,notion){
 }
 const physicsRemediationLast=new Set(['mesures','maths-physicien','vitesse-acceleration','prevoir-mouvement','forces','frottements-equilibre','conservation-energie','quantite-mouvement','thermodynamique-premier','son-acoustique','interference-diffraction','reflexion-refraction','lentilles-images','courant-resistance','kirchhoff-circuits','relativite','quantique-introduction','questions-contemporaines','puissance','moments','induction-rotation']);
 const physicsQuizOffsets = {
- 'intro-physique':2,mesures:1,'maths-physicien':1,referentiels:0,'vitesse-acceleration':1,'prevoir-mouvement':2,
+ 'intro-physique':4,mesures:2,'maths-physicien':2,referentiels:0,'vitesse-acceleration':2,'prevoir-mouvement':3,
  forces:2,'gravitation-chute':2,'frottements-equilibre':1,energie:2,'conservation-energie':5,'quantite-mouvement':1,
  'etats-matiere':2,'pression-fluides':2,'agitation-thermique':1,'chaleur-changements':1,'thermodynamique-premier':2,'entropie-second':1,
  'oscillations-pendules':2,ondes:1,'son-acoustique':2,'interference-diffraction':2,'reflexion-refraction':2,'lentilles-images':2,
