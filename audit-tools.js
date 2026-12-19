@@ -3592,8 +3592,15 @@ function offlineCourseDocument(course) {
       ${quiz}${sources?`<h3>Références</h3>${sources}`:''}
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
   }).join('');
-  return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
-    <style>.power-step{padding:.75rem 0;border-bottom:1px solid #b8cbc5}.power-step summary{font-weight:bold}.power-step aside{margin:1rem 0;padding:.75rem;background:white}.power-rule strong,.power-break{display:block;margin-top:.7rem}.power-figure{margin:1rem auto;max-width:28rem;break-inside:avoid}.power-figure svg{display:block;width:100%}body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}pre{max-width:100%;overflow-x:auto}summary{cursor:pointer}</style>
+  return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
+    <style>.marine-photo { margin:1.15rem auto; max-width:35rem; break-inside:avoid; overflow-wrap:anywhere; }
+.marine-photo img { display:block; margin:auto; width:auto; max-width:100%; height:auto; max-height:26rem; border-radius:.8rem; }
+.marine-photo figcaption { padding:.85rem .25rem; text-align:left; font-size:1rem; line-height:1.55; }
+.marine-photo figcaption strong { font-size:1.1rem; }
+.marine-photo figcaption p { margin:.45rem 0; }
+.marine-photo summary { padding:.7rem 0; cursor:pointer; font-weight:600; }
+.marine-photo figcaption small { display:block; margin-top:.6rem; font-size:.84rem; white-space:normal; }
+.power-step{padding:.75rem 0;border-bottom:1px solid #b8cbc5}.power-step summary{font-weight:bold}.power-step aside{margin:1rem 0;padding:.75rem;background:white}.power-rule strong,.power-break{display:block;margin-top:.7rem}.power-figure{margin:1rem auto;max-width:28rem;break-inside:avoid}.power-figure svg{display:block;width:100%}body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}pre{max-width:100%;overflow-x:auto}summary{cursor:pointer}</style>
     <h1>${text(course.title)}</h1><p>Academia Universalis · Année ${course.year||1} · Copie du ${localStudyDate()}</p><p>Les références externes s’ouvrent avec Internet. Pour retrouver tes notes et enregistrer ta progression, ouvre le campus.</p>
     <h2 id="sommaire">Sommaire</h2><ol>${course.lessons.map((lesson,index)=>`<li><a href="#lecon-${index+1}">${text(isMouvement(lesson)?mathMouvementDossier.title:lesson.title)}</a></li>`).join('')}</ol>${lessons}</html>`;
 }
