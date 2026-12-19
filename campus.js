@@ -343,6 +343,8 @@ const documentLevels=['Essentiel','Universitaire','Recherche'];
 const documentTiers=new Map();
 // Essentiel
 for(const address of [
+  "https://www.noaa.gov/education/resource-collections/marine-life/aquatic-food-webs",
+  "https://askabiologist.asu.edu/explore/building-blocks-life",
   "https://oyc.yale.edu/psychology/psyc-110/lecture-1",
   "https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
   "https://www.open.edu/openlearn/history-the-arts/literature/approaching-prose-fiction/",
@@ -477,6 +479,8 @@ for(const address of [
 ]) documentTiers.set(address,0);
 // Universitaire
 for(const address of [
+  "https://pressbooks.bccampus.ca/bcbiomajors1e/chapter/chapter-28-invertebrates/",
+  "https://planet-vie.ens.fr/thematiques/ecologie/biodiversite/plancton-la-nouvelle-frontiere",
   "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
   "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
   "https://exo7.emath.fr/cours/ch_logique.pdf",

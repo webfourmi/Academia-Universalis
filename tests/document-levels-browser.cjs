@@ -34,10 +34,21 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   assert.equal(await p.locator('.library-record').count(),1);
   await ctx.setOffline(true);
   await p.reload();
-  await p.evaluate(()=>spaceLesson('biologie-marine','plancton'));
+  // Simuler le catalogue antérieur, qui ne proposait aucune lecture intermédiaire.
+  await p.evaluate(()=>{
+   const lesson=marineBiologyCourse.lessons.find(l=>l.id==='plancton');
+   const original=lesson.sources;
+   try{
+    lesson.sources=original.filter(s=>documentTier(s[3])!==1);
+    spaceLesson('biologie-marine','plancton');
+   }finally{lesson.sources=original;}
+  });
   await p.locator('.quick-path button').nth(1).click();
   assert.match(await p.locator('[data-reading-note]').textContent(),/Aucune lecture classée « Universitaire »/);
   assert.equal(await p.locator('.reading-group').count(),2);
+  await p.evaluate(()=>spaceLesson('biologie-marine','plancton'));
+  assert.equal(await p.locator('.reading-group').count(),3);
+  assert.match(await p.locator('[data-reading-tier="1"]').textContent(),/Plancton, la nouvelle frontière/);
   await p.evaluate(()=>spaceLesson('biologie-marine','ocean-monde-vivant'));
   const expected=await p.evaluate(()=>marineBiologyCourse.lessons.find(l=>l.id==='ocean-monde-vivant').sources.map(s=>[s[1],documentTier(s[3])]));
   for(const [i,[title,tier]] of expected.entries()){
@@ -55,6 +66,19 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   assert.equal(await p.locator('.quick-path button').first().getAttribute('aria-pressed'),'true');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=321));
   assert.equal(await p.evaluate(()=>new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html').querySelectorAll('.reading-group li').length),await p.evaluate(()=>marineBiologyCourse.lessons.reduce((n,l)=>n+l.sources.length,0)));
+  assert.equal(await p.evaluate(()=>new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html').querySelectorAll('.marine-document details').length),24);
+  for(const id of await p.evaluate(()=>marineCycleOneIds)){
+    await p.evaluate(id=>spaceLesson('biologie-marine',id),id);
+    await p.locator('[data-learning-section="documents"] > summary').click();
+    for(const level of [0,1,2]){
+      await p.locator('.quick-path button').nth(level).click();
+      const guide=p.locator('[data-reading-tier="'+level+'"] .marine-document');
+      assert.equal(await guide.count(),1,id);
+      await guide.locator('summary').click();
+      assert.ok(await guide.locator('details p').isVisible(),id);
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=321),id);
+    }
+  }
   assert.deepEqual(errors,[]);
   console.log('Catalogue, favoris, parcours, renvois et références hors ligne à 320 px',counts);
  }finally{await browser.close();}

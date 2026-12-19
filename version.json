@@ -1,7 +1,11 @@
 {
-  "version": "1.5.0",
-  "note": "Bibliothèque et bibliographies des cours par niveau de lecture",
+  "version": "1.5.1",
+  "note": "Biologie marine · 24 lectures guidées et corrigées sur les trois niveaux du cycle I",
   "history": [
+    {
+      "version": "1.5.0",
+      "note": "Bibliothèque et bibliographies des cours par niveau de lecture"
+    },
     {
       "version": "1.4.0",
       "note": "Vidéothèque du Campus et huit vidéos guidées en biologie marine"
