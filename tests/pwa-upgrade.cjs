@@ -93,7 +93,8 @@ const releaseBaselines=[
   ['84fa58020a0a88f28207708a812f44b63f8e16f6','V1.4.0','academia-v1.4.0'],
   ['6b179402cc839222ff9915d0ab6eb4cd915c800a','V1.5.0','academia-v1.5.0'],
   ['9df7664d64f8b8664242c0d047ad3d60aeb0f54b','V1.5.1','academia-v1.5.1'],
-  ['847ef3b861910638921ca7c9e0020a3e2b6103b6','V1.5.2','academia-v1.5.2']
+  ['847ef3b861910638921ca7c9e0020a3e2b6103b6','V1.5.2','academia-v1.5.2'],
+  ['d64c06fd65b7d2db6ce676f829f45b31a4b5dce6','V1.6.0','academia-v1.6.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -414,14 +415,14 @@ async function verifyUpgrade(base,version,oldCache){
       })),editorialMathIds);
       Object.assign(original.quizAttempts,mathAttempts);
     }
-    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2'].includes(oldCache);
+    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0'].includes(oldCache);
     if(fromMobile){
       original.studentProfile={displayName:'Lucie'};
       original.readingTools={theme:'sepia',size:100,marks:{'physique:energie:7':{highlight:true,note:'Relire le travail'}}};
       original.history['physique:energie']=true;
-      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2'].includes(oldCache)){
+      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0'].includes(oldCache)){
         original.curriculum='biologie-marine';
-        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2'].includes(oldCache))original.libraryShelf={'https://oceanservice.noaa.gov/facts/plankton.html':'saved'};
+        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0'].includes(oldCache))original.libraryShelf={'https://oceanservice.noaa.gov/facts/plankton.html':'saved'};
         original.history['biologie-marine:plancton']=true;
         original.readingTools.marks['biologie-marine:plancton:6']={highlight:true,note:'Migration verticale'};
       }
@@ -492,7 +493,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.locator('.physics-reference-notes #lesson-section-7').count(),1);
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:energie:7'].note),'Relire le travail');
       assert.equal(await page.evaluate(()=>S.history['physique:energie']),true);
-      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2'].includes(oldCache)){
+      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0'].includes(oldCache)){
         assert.ok(journal.indexOf('V1.2.0')>0);
         await page.evaluate(()=>spaceLesson('biologie-marine','plancton','lesson-section-6'));
         assert.equal(await page.evaluate(()=>S.curriculum),'biologie-marine');
@@ -501,11 +502,12 @@ async function verifyUpgrade(base,version,oldCache){
         assert.equal(await page.locator('.power-figure svg').count(),3);
         assert.ok(await page.locator('#lesson-section-6').isVisible());
         assert.equal(await page.locator('.au-video-link').count(),1);
-        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2'].includes(oldCache)){
+        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0'].includes(oldCache)){
           assert.deepEqual(await page.evaluate(()=>S.libraryShelf),original.libraryShelf);
           assert.equal(await page.locator('.reading-group').count(),3);
           assert.equal(await page.locator('.marine-document').count(),3);
           await page.locator('.marine-photo img').evaluate(img=>img.decode());
+          assert.equal(await page.evaluate(()=>Object.keys(marineFieldQuiz).length),8);
           assert.equal(await page.locator('[data-campus-click="marineAtlas|plancton"]').count(),1);
         }
       }
