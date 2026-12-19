@@ -888,3 +888,5 @@ html {
 #view .quick-path-menu summary {cursor:pointer; padding:.45rem 0; font-weight:600}
 #view .quick-path-menu ul {padding:0; list-style:none; margin:.25rem 0}
 #view .quick-path-menu button {text-align:start; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere}
+[data-marine-reading] .power-figure small {display:block;white-space:normal;overflow-wrap:anywhere;margin-top:.3rem}
+[data-marine-reading] .power-step {overflow-wrap:anywhere}

@@ -1,4 +1,6 @@
 # Biologie marine — cycle I — dossier de reprise
+> Note du 19 décembre 2026. Le cadrage ci-dessous est historique. Les huit cours du cycle I et leur épreuve sont intégrés. Pour la lecture progressive et les vérifications, consulter [le dossier V1.3](v1.3-marine-reprise.md).
+
 17 décembre 2026. Base observée : main V0.98.0. Branche de travail : biologie-marine-cycle1.
 Statut : cadrage technique et audit scientifique partiel, pas de publication.
 

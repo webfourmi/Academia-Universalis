@@ -860,7 +860,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const hasAnnualInquiry=Boolean(a1InquiryFor(key,lesson.id));
   const charterDocument=a1CharterDocument(key,lesson.id);
-  const lessonPlan = lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || hasAnnualInquiry || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite, key) : null;
+  const lessonPlan = marineQuiz ? marineReadingPlan(lesson,cite) : lesson.physicsExplained ? renderPhysicsExplained(lesson,cite) : lesson.plan || hasAnnualInquiry || key === 'histoire' || key === 'antiquite' ? renderLessonPlan(lesson, cite, key) : null;
   const noteKey = `${key}:${lesson.id}`;
   const directedWork = historyDirectedWork(course,lesson);
   const seminarCorrection = lesson.seminarCorrection || cityStudy?.seminar;
@@ -1130,7 +1130,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   bindPathResearch(v,noteKey);
   bindLessonPath(v,course,vectorApplied?{...lesson,quizItems:appliedQuiz,revision:(lesson.revision??1)+1}:lesson);
-  if(lesson.powerPilot)readingView.savePower=bindPowerReading(v,lesson,offset!==undefined);
+  if(lesson.powerPilot||marineQuiz)readingView.savePower=bindPowerReading(v,lesson,offset!==undefined,marineQuiz?marineReading[lesson.id]:null);
 }
 
 function guidedJourney() {

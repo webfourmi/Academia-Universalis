@@ -3555,7 +3555,8 @@ function offlineCourseDocument(course) {
     const table=lesson.diagram?`<table><caption>${text(caption)}</caption><thead><tr>${columns.map(col=>`<th scope="col">${text(col)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${text(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
     const vectorApplied=isEngineeringVectorLesson(course.key,lesson.id);
     const evolution=course.key==='histoire'&&lesson.id==='evolution-humaine';
-    const quizItems=vectorApplied?engineeringVectorQuizItems():[
+    const marineCopy=course.key==='biologie-marine';
+    const quizItems=marineCopy?lesson.quizItems:vectorApplied?engineeringVectorQuizItems():[
       lesson.quiz?historyQuiz(lesson):null,lesson.practiceQuiz,...(lesson.quizComplement||[])
     ].filter(Boolean);
     const intervalQuestion=evolution?quizItems.length+1:-1;
@@ -3565,7 +3566,8 @@ function offlineCourseDocument(course) {
       ${itemIndex===Number(Boolean(lesson.quiz))&&lesson.practiceQuiz&&lesson.practiceQuizContext?`<p>${text(lesson.practiceQuizContext)}</p>`:''}
       <ol>${options.map(option=>`<li>${text(option)}</li>`).join('')}</ol>
       <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p>
-        ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
+        ${marineCopy?`<p>${lesson.quizSections[itemIndex].map(n=>`<a href="#${lesson.id}-lesson-section-${n}">${text(lesson.sections[n][0])}</a>`).join(' · ')}</p>`:''}
+      ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
       </details>`).join(''):'';
     const sources=(lesson.sources||[]).map(([author,title,year,url])=>`<li>${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`).join('');
     const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
@@ -3576,7 +3578,7 @@ function offlineCourseDocument(course) {
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);
     const courseSections=lesson.historyProofReading?[...lesson.sections.slice(0,-1),lesson.historyProofReading,lesson.sections.at(-1)]:lesson.sections;
-    const main=vectorApplied?`<section aria-label="Avant la théorie"><h3>Avant la théorie</h3>${a1InquirySetupMarkup(a1)}<p>${text(a1[0])}</p><p>${text(a1[1])}</p></section>
+    const main=course.key==='biologie-marine'?marineReadingPlan(lesson,text,true).body:vectorApplied?`<section aria-label="Avant la théorie"><h3>Avant la théorie</h3>${a1InquirySetupMarkup(a1)}<p>${text(a1[0])}</p><p>${text(a1[1])}</p></section>
       ${engineeringVectorReading()}${mathMouvementSources()}
       <details><summary>Exemple guidé du parcours ingénieur</summary><p>${text(mathematiquesAppliqueesA1WorkedCases[lesson.id][1])}</p></details>`+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p>`:''):chapter?(inquiry?`<h3>Avant la théorie : ${text(inquiry.question)}</h3>${physicsInquirySetup(inquiry)}<p>${text(inquiry.prediction)}</p><p>Note ta prédiction avant de lire la suite. Le campus permet de la confronter à la mise à l’épreuve et de relire le retour.</p>`:'')+(lesson.powerPilot?lesson.sections.slice(chapter.start).map((_,i)=>powerSequence(lesson,i,t=>t,true)).join(''):sectionText(lesson.sections.slice(chapter.start)))+
       `<h3>Vérifier que j’ai compris</h3><p>${text(chapter.check[0])}</p>
