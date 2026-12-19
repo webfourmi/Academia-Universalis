@@ -500,7 +500,7 @@ async function verifyUpgrade(base,version,oldCache){
         assert.equal(await page.locator('.au-video-link').count(),1);
         if(oldCache==='academia-v1.4.0'){
           assert.deepEqual(await page.evaluate(()=>S.libraryShelf),original.libraryShelf);
-          assert.equal(await page.locator('.reading-group').count(),2);
+          assert.equal(await page.locator('.reading-group').count(),3);
         }
       }
       if(oldCache==='academia-v1.1.1'){

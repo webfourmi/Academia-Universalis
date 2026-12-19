@@ -751,6 +751,15 @@ const marineBiologyCourse = {
           "Résumé public ; résultats, méthode et incertitudes.",
           "anglais",
           "17/12/2026"
+        ],
+        [
+          "Shyamala Iyer · Arizona State University",
+          "Cells – The Building Blocks of Life",
+          "2009",
+          "https://askabiologist.asu.edu/explore/building-blocks-life",
+          "Observer le dessin de la membrane plasmique et repérer ce qui peut la traverser.",
+          "anglais",
+          "19/12/2026"
         ]
       ],
       "research": "Comparer le modèle cubique aux estimations de taille de [6]. Choisir deux tailles, calculer les rapports S/V et discuter les limites d’assimiler une cellule à un cube. Distinguer mesures publiées et résultats calculés.",
@@ -1507,6 +1516,15 @@ const marineBiologyCourse = {
           "Étude primaire, diversité génétique ; résumé public.",
           "anglais",
           "17/12/2026"
+        ],
+        [
+          "Flora Vincent · Planet-Vie",
+          "Plancton, la nouvelle frontière",
+          "2019",
+          "https://planet-vie.ens.fr/thematiques/ecologie/biodiversite/plancton-la-nouvelle-frontiere",
+          "Suivre l’expédition Tara Océans du prélèvement à la description de la diversité génétique.",
+          "français",
+          "19/12/2026"
         ]
       ],
       "research": "Comparer [5] et [6] : question, type de publication, méthode, ce qui est mesuré et ce qui est estimé. Proposer un protocole de suivi vertical avec observations répétées à plusieurs profondeurs, témoins et limites.",
@@ -2192,6 +2210,15 @@ const marineBiologyCourse = {
           "Étude primaire, annotation génomique.",
           "anglais",
           "18/12/2026"
+        ],
+        [
+          "BCcampus · BC Introductory Biology Majors",
+          "Chapter 28 – Invertebrates, section 28.3",
+          "s. d.",
+          "https://pressbooks.bccampus.ca/bcbiomajors1e/chapter/chapter-28-invertebrates/",
+          "Manuel en cours d’édition. Comparer les structures des mollusques, en particulier la cavité du manteau et les branchies des bivalves.",
+          "anglais",
+          "19/12/2026"
         ]
       ],
       "research": "Choisir trois espèces sur WoRMS et justifier leur classification à partir de documents. Pour le poulpe, formuler une hypothèse reliant expression d’un gène et tissu, puis indiquer une autre expérience nécessaire.",
@@ -2909,6 +2936,15 @@ const marineBiologyCourse = {
           "Étude primaire, résumé public.",
           "anglais",
           "18/12/2026"
+        ],
+        [
+          "NOAA",
+          "Aquatic food webs",
+          "s. d.",
+          "https://www.noaa.gov/education/resource-collections/marine-life/aquatic-food-webs",
+          "Reconstituer les liens entre kelp, oursins et loutres. Comparer cette présentation simplifiée aux observations régionales de la référence 3.",
+          "anglais",
+          "19/12/2026"
         ]
       ],
       "research": "Construire un réseau de cinq à huit espèces, préciser les interactions observées ou hypothétiques, puis prédire l’effet d’un changement de ressources ou de prédation. Proposer des observations susceptibles d’infirmer la prédiction.",
