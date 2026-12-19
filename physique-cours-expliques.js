@@ -286,7 +286,9 @@ function renderPhysicsExplained(lesson,cite){
     <li><a href="#physics-check" data-plan-link>Vérifier que j’ai compris</a></li>
     ${methodPilot?`<li><a href="#physics-practice-method-choice" data-plan-link>${e(methodPilot.links[0])}</a></li><li><a href="#physics-practice-method-transfer" data-plan-link>${e(methodPilot.links[1])}</a></li>`:''}
     ${Object.hasOwn(physicsExcellenceSeminars,lesson.id)?'<li><a href="#physics-excellence-seminar" data-plan-link>Nouveau séminaire de transfert</a></li>':''}</ol></nav>`;
- const compact=lesson.powerPilot?`<div class="power-guide"><div data-power-route></div>
+ const compact=lesson.powerPilot?`<div class="power-switch" role="group" aria-label="Parcours de lecture rapide">
+    ${learningPaths.map(({id,label},i)=>`<button type="button" data-power-choice="${i}" data-power-level="${id}" aria-pressed="false">${e(label)}</button>`).join('')}
+    </div><div class="power-guide"><div data-power-route role="status"></div>
     <button type="button" data-power-resume hidden>Reprendre</button>
     <details><summary>Sommaire des séquences</summary>${plan}</details></div>`:plan;
  const intro=`<section class="physics-explained" aria-label="Cours expliqué" data-physics-explained>
@@ -616,7 +618,7 @@ function bindPowerReading(view,lesson,resume){
  function record(){
   const y=innerHeight*.25;
   if(!root.isConnected||root.getBoundingClientRect().top>y||steps.at(-1).getBoundingClientRect().bottom<y)return;
-  const visible=paragraphs.filter(p=>p.getClientRects().length);
+  const visible=paragraphs.filter(p=>!p.closest('details:not([open])')&&p.getClientRects().length);
   const p=visible.filter(el=>el.getBoundingClientRect().top<=y).at(-1)||visible[0];
   if(!p)return;
   saved={id:p.dataset.powerParagraph,fraction:Math.min(.95,Math.max(0,(y-p.getBoundingClientRect().top)/p.offsetHeight))};
@@ -625,9 +627,58 @@ function bindPowerReading(view,lesson,resume){
  }
  refresh();
  button.onclick=restore;
- const level=()=>S.lessonPaths?.['physique:puissance']?.selected??0;
+ const choices=[...view.querySelectorAll('[data-path-choice]')];
+ const bar=view.querySelector('.power-switch');
+ const quick=[...bar.querySelectorAll('[data-power-choice]')];
+ const level=()=>choices.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ const prompts=[
+  'Quelles mesures permettraient de comparer les consommations électriques des deux monte-charges ?',
+  'Le calcul reste-t-il valable si la caisse arrive avec une vitesse supérieure à celle du départ ? Distingue travail utile et travail de traction.',
+  'Quels profils de vitesse différents pourraient produire la même puissance moyenne sur douze secondes ?',
+  'Un relevé toutes les deux secondes suffit-il pour repérer une pointe de puissance de 0,1 seconde ? Justifie avec un exemple.',
+  'Comment vérifier expérimentalement que le moteur ne stocke plus d’énergie au moment de la mesure ?',
+  'Quelles mesures aux deux extrémités du réducteur permettraient d’estimer ses pertes ?',
+  'Comment mesurer l’énergie reçue si la tension et le courant varient simultanément ?',
+  null,
+  'Quelle autre mesure faudrait-il encadrer si la hauteur était connue à deux centimètres près ?',
+  'Choisis deux méthodes indépendantes pour estimer la puissance de levage et explique un écart possible.'
+ ];
+ for(const [i,step] of steps.entries()){
+  if(!prompts[i])continue;
+  const question=document.createElement('aside');
+  question.dataset.powerQuestion='';
+  question.innerHTML='<strong>Question de recherche</strong>'+e(prompts[i]);
+  step.querySelector('[data-power-next]').before(question);
+ }
+ function switchHere(i){
+  if(i===level()||choices[i].disabled)return;
+  // Rester sur le même élément malgré les changements de hauteur en amont.
+  const line=bar.getBoundingClientRect().bottom+12;
+  const candidates=[...root.querySelectorAll('summary,h3,[data-power-paragraph],.power-figure,.power-rule,.power-take,.power-trap,.power-calculation,button[data-power-next]')];
+  const anchor=candidates.find(el=>{
+   const container=el.matches('summary')?el.parentElement.parentElement:el;
+   if(container.closest('details:not([open])')||!el.getClientRects().length)return false;
+   const box=el.getBoundingClientRect();
+   return box.bottom>line&&box.top<innerHeight;
+  });
+  const fallback=anchor?.closest('.power-extra')?.querySelector('summary');
+  const top=anchor?.getBoundingClientRect().top;
+  choices[i].click();
+  if(!anchor)return;
+  // Laisser Chromium appliquer son ancrage natif avant de corriger le décalage résiduel.
+  const scrollOrigin=window.scrollY;
+  const node=!anchor.closest('.power-extra:not([open])')?anchor:fallback;
+  if(node)window.scrollTo({top:scrollOrigin+node.getBoundingClientRect().top-(node===anchor?top:line),behavior:'instant'});
+  record();
+ }
+ quick.forEach((b,i)=>{
+  b.disabled=choices[i].disabled;
+  b.onclick=()=>switchHere(i);
+ });
  function adjust(){
   const chosen=level();
+  quick.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
+  root.querySelectorAll('[data-power-question]').forEach(q=>q.hidden=chosen!==2);
   view.querySelector('[data-power-route]').textContent=[
    'Essentiel · 6 séquences · environ 36 min',
    'Universitaire · 10 séquences avec les démonstrations',
@@ -647,7 +698,7 @@ function bindPowerReading(view,lesson,resume){
   }
  }
  adjust();
- view.querySelectorAll('[data-path-choice]').forEach(b=>b.addEventListener('click',adjust));
+ choices.forEach(b=>b.addEventListener('click',adjust));
  if(resume&&target())restore();
  return record;
 }

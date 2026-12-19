@@ -43,3 +43,11 @@ Dans l’application seulement, auPowerReading.v1 conserve dans le stockage loca
 Contrôles locaux — 38/38 suites statiques réussies, cohérence du manifeste de version et contrôle Git réussis, sept figures et dix séquences présentes dans les deux rendus, synthèse inspectée avec librsvg. Trois tests navigateur adaptés après les échecs du premier pilote (nouveau glossaire, nouveau laboratoire, réouverture du panneau quiz). Syntaxe vérifiée. Chromium local indisponible. Contrôle navigateur fonctionnel restant sur GitHub Actions.
 
 Reprise — lire le résultat de la CI du commit de confort sur audit-profondeur-v1. Vérifier la réouverture du bon passage, les trois parcours et les figures à 320 et 390 px, puis recueillir le retour de lecture avant généralisation ou fusion. Complexité moyenne pour les contrôles (Sol moyen), haute pour une extension éditoriale à d’autres leçons (Sol élevé).
+
+## Phase 2 — passage rapide entre les trois parcours, 19 décembre 2026
+
+Le sélecteur reste sous la barre du campus pendant la lecture de Travail et puissance. Il utilise les boutons de validation existants pour enregistrer le parcours choisi, sans modifier les acquis. Le niveau Recherche propose désormais une question dans chacune des neuf autres séquences en complément du dossier NREL. Lorsqu’un développement se referme, le lecteur est ramené à son intitulé.
+
+Vérifications locales réussies — 38/38 suites statiques, cohérence de version et contrôle Git. Sous Chromium 143 avec Playwright 1.58.2, les suites du pilote et des enquêtes de physique ont réussi. Les suites du cursus et de physique annuelle ont également réussi pendant la mise au point. Le test du pilote vérifie le changement de niveau à 320, 390 et 800 px, le passage conservé à moins de 4 px sur le titre testé, la synchronisation dans les deux sens, la persistance hors ligne, les annotations et les quiz. Inspection visuelle en largeur mobile. Aucun essai sur téléphone physique.
+
+Reprise — consulter le résultat de la suite GitHub Actions du commit contenant cette entrée, corriger tout écart, puis recueillir le retour utilisateur avant extension ou fusion. La barre est interactive dans l’application du pilote uniquement. Le Markdown de lecture reste une copie statique. Réception technique de complexité moyenne, Sol avec raisonnement moyen recommandé.

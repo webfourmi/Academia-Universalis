@@ -27,8 +27,28 @@ const {chromium,devices}=require('playwright');
   assert.equal(await reading.locator('.power-optional').count(),4);
   await reading.locator('[data-power-next="0"]').click();
   assert.ok(await page.locator('#lesson-section-9').isVisible());
+  const quick=page.locator('.power-switch');
+  assert.deepEqual(await quick.locator('button').allTextContents(),['Essentiel','Universitaire','Recherche']);
+  for(const width of [320,390,800]){
+   await page.setViewportSize({width,height:800});
+   await page.evaluate(()=>jumpToStudySection('lesson-section-9'));
+   const position=()=>page.locator('#lesson-section-9').evaluate(el=>el.getBoundingClientRect().top);
+   const before=await position();
+   for(const level of [1,2,0]){
+    const choice=quick.locator('[data-power-choice="'+level+'"]');
+    await choice.click();
+    assert.equal(await choice.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('[data-path-choice="'+level+'"]').getAttribute('aria-pressed'),'true');
+    assert.ok(Math.abs((await position())-before)<4,'Passage stable à '+width+' px');
+    assert.ok(await quick.evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('#lesson-section-9').getBoundingClientRect().top));
+    assert.ok(await quick.locator('button').evaluateAll(items=>items.every(b=>b.scrollWidth<=b.clientWidth+1&&b.offsetHeight>=44)));
+    assert.equal(await reading.locator('[data-power-question]:not([hidden])').count(),level===2?9:0);
+   }
+  }
+  await page.setViewportSize({width:390,height:800});
   for(const level of [1,2,0]){
    await page.locator('[data-path-choice="'+level+'"]').click();
+   assert.equal(await quick.locator('[data-power-choice="'+level+'"]').getAttribute('aria-pressed'),'true');
    assert.equal(await reading.locator('.power-extra[open]').count(),level?13:0);
    assert.equal(await reading.locator('[data-power-research]').evaluate(el=>el.hidden),level!==2);
   }
@@ -83,8 +103,11 @@ const {chromium,devices}=require('playwright');
    })));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),'Débordement à '+width+' px');
   }
+  await quick.locator('[data-power-choice="2"]').click();
   await context.setOffline(true);
   await page.reload();await open();
+  assert.equal(await quick.locator('[data-power-choice="2"]').getAttribute('aria-pressed'),'true');
+  await quick.locator('[data-power-choice="0"]').click();
   assert.equal(await diagrams.count(),7);
   assert.equal(await page.evaluate(()=>{
    const c=glossaryCourses().find(c=>c.key==='physique');

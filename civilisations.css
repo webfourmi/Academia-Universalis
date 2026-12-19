@@ -857,3 +857,29 @@ html {
 .power-extra { margin:.85rem 0; }
 .power-extra > summary { cursor:pointer; font-weight:600; }
 .power-step button, .power-guide button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+
+/* Le sélecteur reste dans le cours et laisse les cibles de navigation visibles. */
+#view #lesson-reading .power-switch {
+ position:sticky; top:calc(3.75rem + env(safe-area-inset-top)); z-index:12;
+ display:grid; grid-template-columns: .92fr 1.24fr 1fr; gap:2px;
+ padding:3px; margin:.6rem auto; max-width:32rem; border-radius:14px;
+ background:#e7eeec; box-shadow:0 2px 6px #183b3820;
+}
+#view #lesson-reading .power-switch button {
+ min-height:44px; margin:0; min-width:0; padding:.25rem .08rem;
+ font:600 clamp(.7rem,3.55vw,.94rem)/1.2 var(--au-sans,system-ui);
+ border:0; border-radius:11px; background:transparent; color:#27463e;
+ white-space:normal; overflow-wrap:anywhere;
+}
+#view #lesson-reading .power-switch button[aria-pressed=true] {color:white;background:#13654e;font-weight:750}
+#view #lesson-reading .power-switch [data-power-level=universitaire][aria-pressed=true] {background:#395eaa}
+#view #lesson-reading .power-switch [data-power-level=recherche][aria-pressed=true] {background:#734988}
+#view #lesson-reading .power-switch button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+#view #lesson-reading .power-switch button:disabled {opacity:.55}
+#lesson-reading[data-reading-theme=dark] .power-switch {background:#233e39}
+#lesson-reading[data-reading-theme=dark] .power-switch button {color:#fff}
+#lesson-reading[data-reading-theme=sepia] .power-switch {background:#eee3cf}
+#view #lesson-reading:has(.power-switch) :is([id],summary,button,input,textarea,a):not(.power-switch *) {scroll-margin-block-start:3.85rem}
+@media (forced-colors:active) {
+ #view #lesson-reading .power-switch button[aria-pressed=true] {outline:3px solid Highlight;outline-offset:-3px}
+}
