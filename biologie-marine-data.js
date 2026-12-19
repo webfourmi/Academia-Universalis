@@ -3567,7 +3567,7 @@ function marineReadingPlan(lesson,cite,offline=false){
   return `<details class="power-step" data-power-step="${i}" ${i===0||offline?'open':''}>
    <summary id="${prefix}marine-step-${i}" tabindex="-1">${i+1}. ${e(title)}</summary>
    <p data-power-paragraph="${i}-intro" tabindex="-1">${intro}</p>
-   ${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
+   ${marinePhotograph(lesson.id,i)}${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
    <details class="power-extra" ${offline?'open':''}><summary>Approfondir · ${e(lesson.sections[start][0].replace(/^\d+\. /,''))}</summary>${full}</details>
    ${offline?`<aside><strong>Question de recherche</strong>${e(inquiry)}</aside>`:`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
  }).join('');
@@ -3688,4 +3688,28 @@ function marineDocumentGuide(lesson,index){
  const row=marineDocumentGuides[lesson.id]?.find(([n])=>n===index+1);
  if(!row)return '';
  return `<aside class="marine-document"><strong>Lecture guidée</strong><p>${e(row[1])}</p><details><summary>Comparer ma réponse</summary><p>${e(row[2])}</p></details></aside>`;
+}
+
+// Chaque légende distingue le détail visible de l’interprétation proposée.
+const marinePhotoNotes={
+ 'ocean-monde-vivant':['Au voisinage des sources hydrothermales','Des panaches rouges émergent de tubes blancs serrés sur la roche sombre.','Repère les panaches rouges des vers Riftia pachyptila, photographiés sur la dorsale des Galápagos.','Comment ces vers vivent-ils sans lumière ?','Le panache capte notamment du dioxygène et du sulfure. Des bactéries hébergées dans le ver utilisent l’énergie de l’oxydation du sulfure pour fabriquer de la matière organique à partir du CO₂. La photo montre les vers, les bactéries restent invisibles.'],
+ 'cellule-marine':['La paroi d’une diatomée','Un disque presque circulaire porte un motif régulier de petits points, au microscope.','Observe le motif qui couvre la valve de Coscinodiscus radiatus, photographiée au microscope à un grossissement de 600×.','Voit-on la membrane plasmique ?','Le disque ornementé est une partie du frustule, l’enveloppe rigide de silice. La membrane qui contrôle les échanges se trouve en dessous. On ne la distingue pas sur cette image.'],
+ 'origine-evolution':['Dickinsonia, une empreinte énigmatique','Empreinte ovale dans la roche, avec une ligne centrale et des reliefs répétés de part et d’autre.','Suis les motifs répétés de Dickinsonia costata de part et d’autre de l’axe médian. Le spécimen a été photographié au musée à Bruxelles.','Ces reliefs suffisent-ils pour établir une parenté ?','Des organismes éloignés peuvent présenter des motifs semblables. Les molécules étudiées sur d’autres fossiles de Dickinsonia apportent un indice indépendant en faveur d’une appartenance aux animaux.'],
+ 'plancton':['Les yeux d’un copépode','Deux lentilles claires surmontent le corps translucide d’un petit crustacé aux appendices latéraux.','Chez ce copépode du genre Corycaeus, repère les deux lentilles frontales. Le photographe indique une largeur de 200 µm, soit 0,2 mm, pour une lentille.','Des yeux et des appendices suffisent-ils à le classer parmi les nageurs autonomes ?','Il peut détecter son environnement et se déplacer localement. Pour distinguer plancton et necton, on compare sa capacité de déplacement à celle des masses d’eau. La photo seule ne mesure ni sa vitesse ni le courant.'],
+ 'algues-plantes':['Sous la canopée de posidonie','De longs rubans verts dressés côte à côte se détachent sur le bleu de l’eau.','À La Ciotat, les feuilles de Posidonia oceanica forment un couvert dense. Compare la lumière au sommet et à la base des faisceaux.','Comment vérifier l’effet de ce couvert sur la lumière ?','Compare simultanément l’éclairement au-dessus et sous les feuilles, puis au même niveau sur un fond voisin dégagé. Les zones sombres de la photo suggèrent une différence, sans en donner la mesure.'],
+ 'invertebres':['Les bras du poulpe commun','Un poulpe sur la roche déploie plusieurs bras. Des rangées de ventouses apparaissent sous les bras recourbés.','Sur Octopus vulgaris, suis un bras jusqu’à sa face interne pour repérer les ventouses.','Quel rapport avec le pied de la moule ?','Chez les céphalopodes, le pied ancestral des mollusques a notamment donné les bras. Chez la moule, le pied intervient dans la mise en place des filaments de fixation. Cette parenté repose sur l’anatomie comparée et le développement.'],
+ 'poissons-vertebres':['Reconnaître un hippocampe','Un hippocampe jaune moucheté se tient presque à la verticale devant un support alvéolé.','Observe le profil et les taches de cet hippocampe à long museau, Hippocampus guttulatus, photographié à l’aquarium de Monterey.','Comment comparer deux clichés sans compter deux fois le même individu ?','Photographie le même flanc sous un angle comparable. Compare plusieurs repères dont la stabilité a été vérifiée pour cette espèce. Si le flanc est masqué, garde la correspondance comme incertaine. La couleur seule ne suffit pas.'],
+ 'reseaux-trophiques':['La loutre et l’oursin','Une loutre de mer flotte sur le dos et tient un oursin sombre entre ses pattes.','Repère l’oursin entre les pattes de la loutre. Dans le réseau du cours, l’énergie passe de l’oursin vers la loutre.','La présence d’une loutre garantit-elle une forêt de kelp ?','L’image illustre une interaction entre deux individus. Pour tester un effet indirect sur le kelp, il faut aussi suivre le nombre d’oursins, leur activité de broutage et la couverture algale sur plusieurs sites.']
+};
+function marinePhotograph(id,step){
+ const p=marinePhotoAssets[id];
+ if(!p||p.step!==step)return '';
+ const [title,alt,caption,question,answer]=marinePhotoNotes[id];
+ const link=(url,label)=>`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
+ return `<figure class="marine-photo">
+ <img src="data:image/webp;base64,${p.image}" width="${p.width}" height="${p.height}" alt="${e(alt)}" decoding="async">
+ <figcaption><strong>${e(title)}</strong><p>${e(caption)}</p>
+ <details><summary>${e(question)}</summary><p>${e(answer)}</p></details>
+ <small>${link(p.source,p.credit)} · ${p.rights?link(p.rights,p.label):e(p.label)} · ${e(p.change)}</small>
+ </figcaption></figure>`;
 }
