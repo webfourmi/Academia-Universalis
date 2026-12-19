@@ -2,7 +2,7 @@
 
 Édition consolidée du 19 décembre 2026 · Référence du dépôt.
 
-La présente édition complète celle du 4 décembre 2026 par la section 4 septies.
+La présente édition complète celle du 4 décembre 2026 par les sections 4 septies et 4 octies.
 
 Charte fondatrice et cahier des charges · 26 novembre 2026
 Sapere aude — Ose savoir. Un monde, mille regards, une quête du savoir.
@@ -291,6 +291,16 @@ Un schéma répond à une question et s’insère près de l’explication. Four
 
 Lors d’une refonte, conserver les identifiants et les passages annotés ou prévoir leur migration vérifiée. Tester la navigation entre niveaux, le retour au cours depuis chaque quiz, les sauvegardes, les notes et les résultats antérieurs. La vérification des cinq questions corrigées inclut les exercices d’application déjà comptés dans le quiz.
 
+
+## 4 octies. Vidéos pédagogiques et vidéothèque · 19 décembre 2026
+
+Une vidéo facultative accompagne le passage qu’elle éclaire. Le cours écrit, ses exercices et ses évaluations restent utilisables sans connexion et sans compte externe. Aucun visionnage ne conditionne la progression.
+
+1. Privilégier les universités, organismes de recherche, musées et équipes pédagogiques identifiables. Vérifier la provenance, la pertinence pour le chapitre, les sources et les éventuelles limites scientifiques. Distinguer une sélection sur notice ou chapitrage d’un visionnage intégral. Réexaminer les liens signalés comme obsolètes.
+2. Privilégier le français. Pour une ressource en anglais, vérifier les sous-titres utilisables et préciser leur langue. Indiquer le titre, la chaîne ou l’intervenant, l’année de publication, la durée et les passages utiles lorsque ces informations sont vérifiables.
+3. Classer selon l’objectif pédagogique. Essentiel illustre une notion, Universitaire développe une explication et Recherche interroge une méthode, un résultat ou les limites d’une étude. Les durées indicatives de 3 à 10, 10 à 30 et 30 à 90 minutes sont des repères. Une animation courte ou un passage ciblé d’une conférence plus longue peut être préférable.
+4. Donner une consigne d’observation et une question de retour au cours avec une piste de réponse. Une ressource externe ne remplace ni une référence scientifique ni la correction du cours.
+5. Regrouper les fiches dans la vidéothèque du Campus par matière, année, chapitre et niveau. Ouvrir les liens dans un autre onglet, sans lecture automatique ni chargement de contenu tiers à l’ouverture du cours. Conserver les fiches dans la copie hors connexion et signaler que la lecture de la vidéo nécessite Internet.
 
 ## 5. Feuille de route
 V0.1 : socle, 32 matières et 40 thèmes de première année. V0.2 : charte, atlas documentaire,
