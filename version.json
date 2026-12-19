@@ -1,7 +1,11 @@
 {
-  "version": "1.1.0",
-  "note": "Le sélecteur Essentiel, Universitaire et Recherche accompagne la lecture des cours. En physique, cinq chapitres illustrés permettent d’avancer par séquences et de reprendre sa lecture. Les anciens passages annotés restent accessibles dans la fiche de révision.",
+  "version": "1.1.1",
+  "note": "Les quiz de frottements et de conservation de l’énergie comptent chacun cinq questions, exercice d’application inclus. Les questions complémentaires retrouvent leur ordre et leur nombre d’origine.",
   "history": [
+    {
+      "version": "1.1.0",
+      "note": "Le sélecteur Essentiel, Universitaire et Recherche accompagne la lecture des cours. En physique, cinq chapitres illustrés permettent d’avancer par séquences et de reprendre sa lecture. Les anciens passages annotés restent accessibles dans la fiche de révision."
+    },
     {
       "version": "1.0.0",
       "note": "Nouvelle navigation mobile à cinq onglets, accueil personnalisé et profil local facultatif. Le programme du jour réutilise le planning existant ; les cours, annotations et progrès restent conservés. Les cartes matières indiquent les leçons validées et disposent d’un accès unique par titre ; les liens redondants de l’accueil sont réduits. Le sommaire de lecture est compact, les choix de quiz adaptés au toucher et les réglages de confort partagés avec les mathématiques. Campus filtrable par catégorie, carnet unique donnant priorité aux matières annotées et planning quotidien par onglets, avec réglages repliés."

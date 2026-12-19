@@ -1120,8 +1120,6 @@ function installMechanicsReadings(){
   l.revision++;
   l.sources.push(...cfg.sources.map(([slug,title,note])=>['OpenStax · Rice University','University Physics Volume 1 · '+title,'2016','https://openstax.org/books/university-physics-volume-1/pages/'+slug,note,'anglais','19/12/2026']));
   l.quizComplement=l.quizComplement.map((row,i)=>[...row.slice(0,4),start+cfg.offsets[i]]);
-  if(id==="frottements-equilibre")l.quizComplement.push(["Un bloc glisse vers la droite. La poussée vaut 7 N vers la droite et le frottement cinétique 6 N. Quelle est la résultante horizontale ?",["0 N","1 N vers la droite","13 N vers la droite"],1,"Le glissement est établi. La somme algébrique vaut 7 − 6 = 1 N.",start+2]);
-  if(id==="conservation-energie")l.quizComplement.push(["Le mobile part du repos à 20 cm et remonte à 12 cm. Quelle fraction de son énergie mécanique initiale reste au point de retour, avec le fond pour origine et sans rotation ?",["40 %","60 %","80 %"],1,"Aux deux arrêts, seule la pesanteur intervient. Le rapport vaut 12 / 20 = 0,60.",start+4]);
   l.assessmentGuide={...l.assessmentGuide,exercise:[start+1,start+3],quiz:physicsQuizSection(l),seminar:[start+4,start+5]};
  }
 }
