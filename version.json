@@ -1,7 +1,11 @@
 {
-  "version": "1.6.0",
-  "note": "Atlas naturaliste marin · huit fiches photographiques, quiz visuel et révision des erreurs hors ligne",
+  "version": "1.7.0",
+  "note": "Atlas marin · cinq espèces supplémentaires et défi Méditerranée sur huit photos inédites",
   "history": [
+    {
+      "version": "1.6.0",
+      "note": "Atlas naturaliste marin · huit fiches photographiques, quiz visuel et révision des erreurs hors ligne"
+    },
     {
       "version": "1.5.2",
       "note": "Biologie marine · huit photographies légendées et questions d’observation hors ligne au cycle I"

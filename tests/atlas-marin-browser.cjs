@@ -12,7 +12,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   const open=async()=>{await p.evaluate(()=>go(11));await click('[data-space="Atlas naturaliste marin"]');};
   await open();
-  assert.equal(await el('[data-specimen]').count(),8);
+  assert.equal(await el('[data-specimen]').count(),13);
   await fit();
   if(process.env.ATLAS_SHOT)await p.screenshot({path:'/tmp/atlas.png'});
   await el('.sea-filters input').fill('copepode');
