@@ -13,3 +13,16 @@ for(const photo of Object.values(photos)){
  assert.equal(buf.readUInt32LE(4)+8,buf.length);
 }
 console.log('Treize nouvelles photos créditées dont huit réservées à la reconnaissance.');
+const {catalog,challenge,lessons}=new Function(load(['biologie-marine-data','atlas-marin'])+';return {catalog:marineAtlas,challenge:marineFieldQuiz,lessons:marineReading}')();
+assert.equal(Object.keys(catalog).length,13);
+assert.equal(Object.keys(challenge).length,8);
+for(const [id,q] of Object.entries(challenge)){
+ const item=catalog[id];
+ assert.ok(item&&photos['quiz-'+id]&&q.why&&q.prompt&&q.alt!==item.alt);
+ assert.equal(new Set(q.choices).size,3);
+ if(item.lesson){
+  assert.ok(photos[id]&&lessons[item.lesson][item.step]&&item.limit&&item.name&&item.scientific);
+  assert.equal(item.features.length,2);
+  assert.match(item.ref[1],/^https:\/\/doris.ffessm.fr\//);
+ }
+}

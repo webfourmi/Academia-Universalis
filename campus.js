@@ -7,7 +7,7 @@ const campusResources = [
 ];
 
 const campusSpaces = {
-  'Atlas naturaliste marin': 'Reconnaître le vivant du cycle I de biologie marine sur huit photographies et tester son regard.',
+  'Atlas naturaliste marin': 'Explorer treize fiches de biologie marine et reconnaître des espèces de Méditerranée sur des photos inédites.',
   'Vidéothèque': 'Retrouver les vidéos des cours par matière, année, chapitre et niveau.',
   'Mathématiques': 'Expérimenter, démontrer, résoudre des problèmes et réviser les formules.',
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',
