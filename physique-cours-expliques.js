@@ -367,6 +367,7 @@ function installPhysicsCharterReading(){
    }
  }
  registerA1CharterInstaller(installPhysicsPowerPilot);
+ registerA1CharterInstaller(installMomentReading);
 }
 
 /* Pilote de profondeur V1 : les passages déjà publiés gardent leur texte et leur indice.
@@ -542,7 +543,7 @@ function powerFigure(section,paragraph){
 }
 function powerFigureMarkup(lesson,section,paragraph){
  if(!lesson.powerPilot)return '';
- const f=powerFigure(section,paragraph);
+ const f=lesson.id==='moments'?momentFigure(section,paragraph):powerFigure(section,paragraph);
  return f?`<figure class="power-figure" data-power-figure="${f.name}">${f.svg}<figcaption>${f.caption}</figcaption></figure>`:'';
 }
 
@@ -567,11 +568,12 @@ const powerExample={
  '5-2':['Convertir la vitesse','120 ÷ 60 = 2 tr/s, soit 4π rad/s','Appliquer le couple','3 × 4π ≈ 37,7 W']
 };
 function powerSequence(lesson,i,cite,offline=false){
- const [title,minutes,formula,meaning,take,trap]=powerSteps[i];
+ const moments=lesson.id==='moments';
+ const [title,minutes,formula,meaning,take,trap]=(moments?momentSteps:powerSteps)[i];
  const start=lesson.physicsExplained.start;
  const [heading,body]=lesson.sections[start+i];
  const blocks=body.split('\n\n').map((p,j)=>{
-  const key=i+'-'+j,more=powerDeeper[key],steps=powerExample[key];
+  const key=i+'-'+j,more=(moments?momentDeep:powerDeeper)[key],steps=(moments?momentExamples:powerExample)[key];
   const parts=p.split(/(?<=[.!?]) (?=[A-ZÀÉÈÎÇ])/u);
   const prose=parts.map((part,k)=>`<span${k&&k%2===0?' class="power-break"':''}>${cite(e(part))}</span>`).join(' ');
   let text=`<p data-power-paragraph="${key}" tabindex="-1">${prose}</p>`;
@@ -583,7 +585,7 @@ function powerSequence(lesson,i,cite,offline=false){
   const relation=j===0?`<aside class="power-rule"><strong>${formula}</strong>${meaning}</aside>`:'';
   return text+relation+powerFigureMarkup(lesson,i,j);
  }).join('');
- const research=i===7?`<aside data-power-research><strong>Enquête sur le rapport NREL</strong><p>Retrouve dans le tableau 5-1 deux données de conception. Quel relevé faudrait-il ajouter pour estimer la production d’un mois ? Explique comment tu traiterais les périodes d’arrêt. ${cite('[4]')}</p></aside>`:'';
+ const research=i!==7?'':moments?`<aside data-power-research><strong>Enquête sur les balances</strong><p>Propose un protocole pour séparer un défaut de zéro et un déséquilibre de charge. Compare tes hypothèses avec les exemples de statique ${cite('[4]')}.</p></aside>`:`<aside data-power-research><strong>Enquête sur le rapport NREL</strong><p>Retrouve dans le tableau 5-1 deux données de conception. Quel relevé faudrait-il ajouter pour estimer la production d’un mois ? Explique comment tu traiterais les périodes d’arrêt. ${cite('[4]')}</p></aside>`;
  return `<details class="power-step" data-power-step="${i}" ${i===0?'open':''}>
  <summary>${i+1}. ${title} <small>≈ ${minutes} min</small></summary>
  <h3 id="lesson-section-${start+i}" tabindex="-1">${e(heading)}</h3>
@@ -594,7 +596,8 @@ function powerSequence(lesson,i,cite,offline=false){
 function bindPowerReading(view,lesson,resume){
  const root=view.querySelector('[data-physics-explained]');
  const steps=[...root.querySelectorAll('.power-step')];
- const key='auPowerReading.v1',button=view.querySelector('[data-power-resume]');
+ const moments=lesson.id==='moments',sequence=moments?momentSteps:powerSteps,essential=moments?[0,1,2,3,4,6]:powerEssential;
+ const key=moments?'auMomentsReading.v1':'auPowerReading.v1',button=view.querySelector('[data-power-resume]');
  const paragraphs=[...root.querySelectorAll('[data-power-paragraph],.power-calculation,.power-figure,.power-rule,.power-take,.power-trap')];
  for(const el of paragraphs)if(!el.dataset.powerParagraph){
   el.dataset.powerParagraph=el.closest('.power-step').dataset.powerStep+'-'+(el.dataset.powerFigure||el.className);
@@ -606,7 +609,7 @@ function bindPowerReading(view,lesson,resume){
  function refresh(){
   const p=target();
   button.hidden=!p;
-  if(p)button.textContent='Reprendre · '+powerSteps[Number(p.closest('.power-step').dataset.powerStep)][0];
+  if(p)button.textContent='Reprendre · '+sequence[Number(p.closest('.power-step').dataset.powerStep)][0];
  }
  function restore(){
   const p=target();
@@ -631,7 +634,7 @@ function bindPowerReading(view,lesson,resume){
  const bar=view.querySelector('.power-switch');
  const quick=[...bar.querySelectorAll('[data-power-choice]')];
  const level=()=>choices.findIndex(b=>b.getAttribute('aria-pressed')==='true');
- const prompts=[
+ const prompts=moments?momentPrompts:[
   'Quelles mesures permettraient de comparer les consommations électriques des deux monte-charges ?',
   'Le calcul reste-t-il valable si la caisse arrive avec une vitesse supérieure à celle du départ ? Distingue travail utile et travail de traction.',
   'Quels profils de vitesse différents pourraient produire la même puissance moyenne sur douze secondes ?',
@@ -679,18 +682,18 @@ function bindPowerReading(view,lesson,resume){
   const chosen=level();
   quick.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
   root.querySelectorAll('[data-power-question]').forEach(q=>q.hidden=chosen!==2);
-  view.querySelector('[data-power-route]').textContent=[
+  view.querySelector('[data-power-route]').textContent=moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
    'Essentiel · 6 séquences · environ 36 min',
    'Universitaire · 10 séquences avec les démonstrations',
    'Recherche · 10 séquences et une enquête sur le rapport NREL'
   ][chosen];
   root.querySelector('[data-power-research]').hidden=chosen!==2;
   for(const [i,step] of steps.entries()){
-   step.classList.toggle('power-optional',!chosen&&!powerEssential.includes(i));
+   step.classList.toggle('power-optional',!chosen&&!essential.includes(i));
    for(const extra of step.querySelectorAll('.power-extra'))extra.open=chosen>0;
-   const next=chosen?i+1:powerEssential.find(n=>n>i);
+   const next=chosen?i+1:essential.find(n=>n>i);
    const advance=step.querySelector('[data-power-next]');
-   advance.textContent=steps[next]?'Suite · '+powerSteps[next][0]:'Vérifier ma compréhension';
+   advance.textContent=steps[next]?'Suite · '+sequence[next][0]:'Vérifier ma compréhension';
    advance.onclick=()=>{
     if(steps[next])step.open=false;
     jumpToStudySection(steps[next]?'lesson-section-'+(lesson.physicsExplained.start+next):'physics-check');
@@ -701,4 +704,81 @@ function bindPowerReading(view,lesson,resume){
  choices.forEach(b=>b.addEventListener('click',adjust));
  if(resume&&target())restore();
  return record;
+}
+
+const momentSections=[
+ [
+  "Une batterie change de place",
+  "Un petit robot porte une batterie que l’on peut faire coulisser entre les roues arrière et les roues avant. On glisse une balance sous chaque essieu. Quand on avance la batterie, la balance avant indique davantage et la balance arrière indique moins. Pourtant, personne n’a ajouté ni retiré de pièce. Quelle grandeur la batterie a-t-elle modifiée pour que les deux instruments s’en aperçoivent ?\n\nAvant tout calcul, imagine une planche que deux personnes tiennent par les extrémités. Une troisième dépose un sac au milieu. Par symétrie, chacune des deux premières personnes supporte la moitié du poids ajouté. Déplace maintenant le sac jusqu’à une main. La personne de ce côté sent presque toute la charge. L’autre main reste en place, mais son effort diminue. La position du sac a changé la façon dont le poids tend à faire tourner la planche autour de chaque main.\n\nRemplaçons les mains par deux appuis et le sac par une batterie. Les balances mesurent chacune une force de contact. Sur une balance graduée en kilogrammes, l’affichage habituel représente une masse équivalente. Pour travailler en newtons, multiplie cette indication par l’accélération locale de la pesanteur, environ 9,81 m/s². Dans les exemples qui suivent, les forces sont déjà données en newtons.\n\nNous chercherons d’abord à prévoir les lectures des balances. Nous ferons ensuite le chemin inverse pour localiser le centre de masse sans démonter le robot. À la fin du cours, tu pourras expliquer pourquoi une roue motrice peut perdre de l’adhérence alors même que la masse totale du véhicule reste identique."
+ ],
+ [
+  "Dessiner les actions extérieures",
+  "Regarde le châssis de profil, l’arrière à gauche. Appelons A le contact arrière et B le contact avant. La distance horizontale entre les deux vaut L. Une verticale passant par le centre de masse G coupe la ligne AB à la distance x de A. Ce choix d’origine doit accompagner chaque valeur de position. Dire « à cinq centimètres » ne permet aucun calcul tant que l’on ignore depuis quel appui on mesure.\n\nIsole le robot entier, batterie et roues comprises. Dans un champ de pesanteur pratiquement uniforme, les poids des pièces ont le même effet global qu’une force unique P dirigée vers le bas et appliquée en G. L’action de la batterie sur son support appartient aux interactions internes du système choisi. Si tu ajoutes cette action au poids total, tu comptes deux fois sa contribution.\n\nLe sol pousse le robot vers le haut en A et en B. Nous notons ces réactions normales Rₐ et Rᵦ. Sur le dessin du robot isolé, les deux flèches montent. Les forces vers le bas exercées par les roues sur les balances figureraient sur un dessin des balances elles-mêmes. Cette distinction permet d’éviter une erreur classique qui consisterait à annuler chaque réaction par son action réciproque. [3]\n\nNous supposons un sol horizontal, un châssis rigide, deux contacts actifs et aucune autre action extérieure que le poids et ces réactions. Chaque appui représente ici un essieu entier. Le dessin de profil ne fournit aucune information sur la répartition entre roues gauche et droite. Pour la déterminer, il faudrait notamment connaître la position latérale du centre de masse et la façon dont la suspension se déforme."
+ ],
+ [
+  "Trouver le vrai bras de levier",
+  "Imagine une clé qui serre un écrou. Pousse son extrémité dans le prolongement du manche. Même avec un effort important, tu tournes difficilement l’écrou. Sans déplacer ta main, pousse maintenant perpendiculairement au manche. L’effet de rotation devient maximal pour cette même intensité de force. La distance entre la main et l’écrou est restée constante. La direction de la poussée a changé.\n\nTrace la droite qui prolonge la flèche de la force dans les deux sens. C’est sa ligne d’action. Depuis le centre O de l’écrou, trace la plus courte distance jusqu’à cette droite. Ce segment lui est perpendiculaire. Sa longueur d constitue le bras de levier. La valeur absolue du moment est le produit de la force F par cette distance. Une droite qui traverse O donne d = 0, même si la main est loin de O. [1]\n\nAvec une clé de 20 cm et une force de 15 N perpendiculaire, le moment a pour norme 15 × 0,20 = 3 N·m. Si l’angle entre le manche et la force vaut 30°, le bras de levier devient 0,20 × sin 30° = 0,10 m. Le moment tombe à 1,5 N·m. La composante parallèle au manche ne contribue pas à la rotation autour de l’écrou.\n\nPour retrouver le sinus, considère le triangle rectangle formé par O, la main et le pied de la perpendiculaire. La distance r de O à la main constitue l’hypoténuse. Le côté opposé à l’angle aigu vaut r sin θ. Pour un angle obtus, son supplémentaire donne le même sinus. On retrouve ainsi d = r sin θ pour un angle compris entre 0° et 180°. Le signe du moment se détermine séparément.\n\nAu laboratoire « Forces et moments », règle la force sur 12 N et la distance sur 0,05 m. Prédis ce qui se passe quand l’angle signé passe de −90° à −30°, puis à 0°. Le sinus vaut successivement −1, −0,5 et 0. Le moment passe donc de −0,60 à −0,30 N·m puis s’annule. Cette fois l’angle signé encode directement le sens de rotation."
+ ],
+ [
+  "Donner un signe à chaque rotation",
+  "Fixons une convention pour toute la page. Une rotation dans le sens inverse des aiguilles d’une montre reçoit le signe positif. Une rotation dans le sens horaire reçoit le signe négatif. Pour attribuer un signe, imagine que la pièce puisse tourner autour du point choisi et que seule la force étudiée subsiste. Dans quel sens partirait-elle ?\n\nUne force de 10 N vers le bas située à 0,30 m à droite de A ferait descendre le côté droit. Son moment autour de A vaut donc −3,0 N·m. Une réaction vers le haut appliquée au même endroit fait l’inverse. À gauche de A, la même force descendante donnerait un moment positif. Le mot « vers le bas » ne détermine donc pas à lui seul le signe du moment.\n\nPour un corps au repos dans un référentiel supposé galiléen, les composantes horizontales et verticales de la résultante doivent être nulles. Il faut également que la somme des moments autour d’un même point soit nulle. Dans notre problème plan, ces conditions maintiennent le repos initial tant que le modèle reste valable. [3]\n\nPourquoi deux vérifications ? Pose mentalement deux forces de 5 N sur une barre horizontale, l’une vers le bas à gauche et l’autre vers le haut à droite. La somme vectorielle vaut zéro. Si les lignes d’action sont distantes de 0,40 m, le moment total autour du point gauche vaut pourtant +2 N·m. Ce couple peut mettre la barre en rotation. À l’inverse, une poussée unique passant par le centre de masse peut accélérer la translation sans produire de moment autour de ce centre."
+ ],
+ [
+  "Résoudre le problème des deux balances",
+  "Le robot pèse 12 N. L’empattement, c’est-à-dire la distance entre les deux essieux, vaut 20 cm. Le centre de masse se projette 5 cm devant A. Avant d’écrire les équations, prédis quel appui porte le plus. Le poids agit près de A. Nous attendons donc une réaction arrière supérieure à la réaction avant.\n\nLe bilan vertical donne Rₐ + Rᵦ = 12 N. Les couples de valeurs 6 et 6, 8 et 4 ou encore 9 et 3 satisfont tous cette égalité. Pour trancher, prenons les moments autour de A. La réaction arrière passe par A et son bras de levier est nul. Elle disparaît de cette équation, tout en restant présente dans le bilan vertical. C’est précisément l’intérêt de ce choix de pivot. [4]\n\nLa réaction avant donne un moment positif de 0,20 Rᵦ. Le poids donne un moment négatif de −0,05 × 12 = −0,60 N·m. À l’équilibre, 0,20 Rᵦ − 0,60 = 0. En divisant 0,60 N·m par 0,20 m, on obtient Rᵦ = 3 N. Il reste Rₐ = 12 − 3 = 9 N à l’arrière. La prédiction est confirmée et les deux appuis poussent effectivement vers le haut.\n\nVérifie maintenant le même résultat autour de B. Le poids se situe 0,15 m à sa gauche. Son moment vaut +1,80 N·m. La réaction arrière donne −0,20 × 9 = −1,80 N·m. La somme vaut zéro. Si tu trouves une valeur différente en changeant de pivot, vérifie d’abord les distances et les signes avant de recommencer les divisions."
+ ],
+ [
+  "Déplacer la charge et vérifier les limites",
+  "En remplaçant les nombres par leurs symboles, le bilan autour de A devient L Rᵦ = x P. Divise par L. La fraction du poids portée à l’avant vaut x/L. La part arrière vaut ce qui reste, soit (L − x)/L. Ces rapports sans dimension permettent une vérification immédiate. Au milieu, x/L vaut un demi. À la verticale de A, il vaut zéro. À la verticale de B, il vaut un.\n\nReviens à la tablette de l’enquête. Deux appuis sont espacés de 0,50 m. Un poids supplémentaire de 10 N est posé à 0,10 m du gauche. La réaction droite augmente de 10 × 0,10 / 0,50 = 2 N et la gauche de 8 N. Il s’agit des variations dues au poids ajouté. Pour obtenir les lectures totales, il faut aussi connaître les réactions dues à la tablette vide.\n\nDéplace ce poids à 0,30 m de gauche. La droite reçoit maintenant 6 N supplémentaires. Pour vérifier la gauche, choisis B. Le bras du poids vaut 0,20 m et son moment a pour norme 2,0 N·m. La réaction supplémentaire gauche vaut 2,0 ÷ 0,50 = 4,0 N. Le déplacement a transféré 4 N d’un appui à l’autre sans changer la somme.\n\nQue prédirait la formule si le centre de masse de l’ensemble se projetait au-delà de B ? Avec L = 0,20 m et x = 0,22 m, le modèle donne Rᵦ = 13,2 N et Rₐ = −1,2 N pour un poids de 12 N. Un appui simple peut pousser, mais ne retient pas le châssis vers le bas. Cette solution signale que l’équilibre supposé avec deux contacts est impossible. À la limite x = L, la réaction arrière s’annule. Une fixation capable de tirer conduirait à un autre modèle."
+ ],
+ [
+  "Relier répartition du poids et adhérence",
+  "Le moteur entraîne les roues arrière. Sur sol horizontal, quel effort longitudinal pourraient-elles transmettre sans glisser ? Dans le modèle simple de frottement sec, la valeur absolue de la force tangentielle statique est au plus égale au coefficient de frottement statique μₛ multiplié par la réaction normale N. Cette limite dépend des surfaces en contact et de la charge normale. [2]\n\nChoisissons μₛ = 0,60 pour un exemple fictif. Lorsque l’arrière porte 9 N, sa borne d’adhérence vaut 0,60 × 9 = 5,4 N. Si une résistance extérieure équilibrée exige une traction de 2 N et que les réactions restent inchangées, le frottement mobilisé vaut 2 N. Il reste une marge de 3,4 N. En l’absence de sollicitation tangentielle, le frottement peut être nul.\n\nSi la projection du centre de masse avance jusqu’à 0,18 m de A, l’avant porte 12 × 0,18 / 0,20 = 10,8 N. L’arrière ne porte plus que 1,2 N. Sa borne tombe à 0,72 N. Une demande de 2 N dépasse maintenant cette valeur. Le modèle permet de détecter la perte possible d’adhérence. Il ne donne ni la vitesse de glissement ni le comportement précis du pneu.\n\nCe raisonnement compare deux états à répartition verticale supposée connue. Une force horizontale appliquée en hauteur peut aussi modifier les réactions par son moment. Un démarrage rapide introduit des accélérations. Une pente modifie les composantes du poids. Dans chacune de ces situations, il faut redessiner les actions et reprendre les équations avant d’utiliser la borne de frottement."
+ ],
+ [
+  "Retrouver le centre de masse par la mesure",
+  "Deux balances indiquent 7,5 N à l’arrière et 4,5 N à l’avant. Les appuis sont espacés de 20 cm. Où passe la verticale du centre de masse ? La somme donne le poids de 12 N. La balance avant porte 4,5 / 12 = 0,375 du total. La projection se trouve donc à 0,375 × 20 = 7,5 cm de A. Le modèle fournit une position horizontale. Il ne révèle pas à quelle hauteur la batterie est installée.\n\nPour contrôler l’expérience, place les deux surfaces d’appui au même niveau et vérifie leur zéro. Relève les deux indications ensemble, puis permute les instruments en conservant le même sens du châssis. Une différence qui suit la balance suggère un décalage instrumental. Une différence qui reste liée à la position peut être due à la répartition de la masse ou à la géométrie des appuis. Répéter une mesure permet d’en observer la dispersion.\n\nAvec un poids total supposé connu exactement, une variation de 0,1 N sur l’indication avant déplace la position calculée de 20 × 0,1 / 12 cm, soit environ 1,7 mm. Lorsque le poids total provient lui aussi des deux balances, la même lecture intervient au numérateur et au dénominateur. Il faut alors recalculer la fraction avec les deux mesures modifiées de façon cohérente.\n\nPour finir, cache les calculs et décris la démarche à quelqu’un qui n’a pas vu le dessin. Nomme les actions extérieures. Indique l’origine des distances et le sens des rotations. Choisis le point qui élimine une inconnue, résous les deux bilans puis teste les signes des réactions. La meilleure vérification consiste à prévoir ce qui doit se produire quand on déplace la charge, avant de regarder les balances."
+ ]
+];
+const momentSteps=[
+ ['Déplacer la batterie',5,'Même poids, appuis différents','La somme des lectures reste constante sur sol horizontal, au repos.','La position de la charge modifie les efforts.','Comparer directement des kilogrammes et des newtons.'],
+ ['Isoler le châssis',5,'Rₐ + Rᵦ = P','Les réactions verticales équilibrent le poids P.','Dessine les actions reçues par le système.','Compter deux fois la batterie.'],
+ ['Mesurer le bras de levier',6,'|M| = F × d','d est la distance perpendiculaire à la ligne d’action.','Une force passant par le pivot a un moment nul.','Employer toute la longueur de la clé pour une force oblique.'],
+ ['Choisir les signes',5,'ΣF⃗ = 0 et ΣMₐ = 0','Les deux bilans doivent être satisfaits simultanément.','Choisis un sens positif et conserve-le.','Changer de point au milieu du bilan.'],
+ ['Calculer les réactions',7,'Rᵦ = P × x / L','x se mesure depuis A et L sépare les appuis.','Choisir A élimine le moment de sa réaction.','Répartir automatiquement la charge à parts égales.'],
+ ['Tester les cas limites',6,'Rₐ = P × (L − x) / L','Ce modèle suppose les deux contacts actifs.','Vérifie que chaque réaction est possible.','Confondre charge ajoutée et poids total.'],
+ ['Prévoir le glissement',6,'|fₛ| ≤ μₛ N','N désigne ici la réaction normale au contact.','Le frottement s’adapte à la demande dans sa limite.','Remplacer systématiquement une inégalité par une égalité.'],
+ ['Exploiter les mesures',7,'x = L × Rᵦ / (Rₐ + Rᵦ)','Les deux indications doivent utiliser la même unité.','Vérifie le résultat en changeant de pivot.','Déduire la hauteur du centre de masse des deux seules lectures.']
+];
+const momentDeep={'0-2':'Interpréter une balance','1-3':'Limites de la vue de profil','2-3':'Retrouver le sinus','3-3':'Pourquoi les deux bilans sont nécessaires','4-3':'Vérification autour de B','5-3':'Perte de contact','6-3':'Limites du modèle statique','7-2':'Sensibilité de la mesure'};
+const momentExamples={'4-2':['Équilibrer les moments','Rᵦ = 0,60 / 0,20 = 3 N','Équilibrer les forces','Rₐ = 12 − 3 = 9 N'],'6-1':['Calculer la borne','0,60 × 9 = 5,4 N','Comparer à la demande','5,4 − 2 = 3,4 N de marge']};
+const momentPrompts=['Comment distinguer un déplacement de batterie d’un ajout de masse ?','Pourquoi deux balances ne permettent-elles pas de connaître la charge de chaque roue ?','Quelle direction maximise le moment à force donnée ?','Comment vérifier le résultat en inversant toute la convention de signe ?','Quel choix de pivot permet de calculer directement la réaction arrière ?','Comment une fixation modifierait-elle la condition de basculement ?','Quelles données manquent pour étudier un démarrage en pente ?',null];
+function installMomentReading(){
+ const l=physique.find(row=>row.id==='moments');
+ const start=l.sections.length;
+ l.powerPilot={start,previousStart:l.physicsExplained.start};
+ l.physicsExplained={start,check:['Une tablette porte 10 N à 30 cm de l’appui gauche, sur une portée de 50 cm. Pourquoi deux réactions supplémentaires de 5 N ne conviennent-elles pas ?','Autour de la gauche, le poids produit −3 N·m et 5 N à droite ne donnent que +2,5 N·m. Il faut 6 N à droite et 4 N à gauche.']};
+ l.sections.push(...momentSections);
+ l.revision++;
+ l.sources.push(...[['12-1-conditions-for-static-equilibrium','12.1 Conditions for Static Equilibrium','Équilibre en translation et en rotation.'],['12-2-examples-of-static-equilibrium','12.2 Examples of Static Equilibrium','Diagrammes, choix du pivot et calcul des réactions.']].map(([slug,title,note])=>['OpenStax · Rice University',title,'2016','https://openstax.org/books/university-physics-volume-1/pages/'+slug,note,'anglais','19/12/2026']));
+ l.quizComplement=l.quizComplement.map(([q,o,a,r],i)=>[i?q:q.replace('verticale de 10 N','verticale de 10 N dirigée vers le bas'),o,a,r,start+[3,4,6,5][i]]);
+ l.assessmentGuide={...l.assessmentGuide,exercise:[start+1,start+4],quiz:start+2,seminar:[start+4,start+6]};
+ l.research='Les balances indiquent 7,5 N et 4,5 N. Propose deux explications concurrentes à cet écart. Construis un tableau de mesures après permutation des appareils, prédis les résultats selon chaque hypothèse et précise ce que le protocole ne permet pas de trancher. Justifie ton modèle à partir des bilans du chapitre et de la référence [4].';
+ l.dossier='À partir des lectures de 7,5 N et 4,5 N, retrouve la position de la charge. Compare les deux choix de pivot. Les exemples [3,4] permettent de prolonger cette étude.';
+ l.glossary.push(['Réaction normale','Force exercée perpendiculairement à la surface de contact.'],['Empattement','Distance longitudinale entre les essieux.'],['Couple de forces','Deux forces opposées, de même intensité et de lignes distinctes.'],['Adhérence','Contact sans glissement relatif.'],['Ligne d’action','Droite passant par le point d’application et parallèle à la force.']);
+}
+function momentFigure(i,j){
+ const text=(x,y,t,c='#183c49')=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="15" font-weight="600">${t}</text>`;
+ const path=(d,c='#183c49',w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+ const fig=(name,title,art,caption)=>({name,title,caption,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 204" role="img" aria-label="${title}" font-family="DejaVu Sans,sans-serif"><rect width="360" height="204" rx="14" fill="#f3f8f6"/>${art}</svg>`});
+ const teal='#006c63',red='#a13e20';
+ if(i===2&&j===2)return fig('cle','Clé de 20 cm et force inclinée à 30 degrés',
+ path('M60 155H260',teal,8)+path('M110 68L260 155L337 199','#839b9c',1)+path('M260 155L156 95M160 105L156 95L167 94',red)+path('M60 155L110 68L121 74L115 84',teal,2)+text(55,103,'10 cm',teal)+text(160,182,'20 cm')+text(191,83,'15 N',red)+text(193,146,'30°')+text(38,161,'O')+text(180,30,'Bras de levier perpendiculaire'),'Le segment oblique vert mesure 10 cm. Il rejoint à angle droit la ligne de la force. Le manche mesure 20 cm.');
+ if(i===6&&j===2)return fig('adherence','Bornes de traction arrière pour deux positions de la batterie',
+ text(180,26,'Traction maximale à l’arrière')+text(118,58,'Charge arrière de 9 N')+path('M40 78H310',teal,18).replace('round','butt')+text(274,63,'5,4 N',teal)+text(123,120,'Charge arrière de 1,2 N')+path('M40 142H76',red,18).replace('round','butt')+text(117,147,'0,72 N',red)+text(180,185,'Même coefficient de 0,60'),'La seconde borne ne représente que 13,3 % de la première. Une demande de 2 N la dépasse.');
+ const data={'0-0':[.5,'P','P / 2','P / 2','Charge centrée','Les deux balances reçoivent la même charge lorsque le centre de masse est au milieu.'],'1-0':[.35,'P','Rₐ','Rᵦ','Vue de profil','Les appuis poussent vers le haut et le poids agit vers le bas. Les flèches indiquent les directions.'],'4-2':[.25,'12 N','9 N','3 N','5 cm sur 20 cm','Le poids est au quart de la portée. L’avant porte un quart de la charge.'],'5-2':[.6,'10 N','4 N','6 N','30 cm sur 50 cm','Les flèches représentent uniquement les forces supplémentaires dues au poids ajouté.'],'7-0':[.375,'12 N','7,5 N','4,5 N','7,5 cm sur 20 cm','La position se déduit de la part de charge mesurée à droite.']}[i+'-'+j];
+ if(!data)return;
+ const [ratio,p,a,b,title,caption]=data,x=50+260*ratio;
+ return fig('appuis-'+i,title,path('M50 104H310',teal,10)+path(`M${x} 59v37m-6 -8l6 8 6 -8`,red)+text(x,50,p,red)+
+ [50,310].map((u,k)=>path(`M${u} 157V113m-6 8l6 -8 6 8`,teal)+text(u,180,k?b:a,teal)+text(u,89,k?'B':'A')).join('')+text(180,22,title)+path(`M50 134H${x}v-7`,'#8e9b9b',1)+text((50+x)/2,151,'x'),caption+' Les longueurs des flèches sont indicatives.');
 }

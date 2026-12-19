@@ -379,7 +379,7 @@ const physicsQuizOffsets = {
  'oscillations-pendules':2,ondes:1,'son-acoustique':2,'interference-diffraction':2,'reflexion-refraction':2,'lentilles-images':2,
  'charges-coulomb':2,'champ-potentiel':2,'courant-resistance':2,'kirchhoff-circuits':2,'champs-magnetiques':2,'induction-ondes-em':2,
  'limites-classique':1,relativite:1,'photons-photoelectrique':2,'quantique-introduction':1,'noyaux-radioactivite':1,'questions-contemporaines':1,
- puissance:1,moments:1,'induction-rotation':1,'champs-et-courant':1
+ puissance:1,moments:2,'induction-rotation':1,'champs-et-courant':1
 };
 function physicsQuizSection(lesson){
   return lesson.physicsExplained.start+physicsQuizOffsets[lesson.id];
