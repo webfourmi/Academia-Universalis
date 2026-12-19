@@ -1,7 +1,11 @@
 {
-  "version": "1.1.1",
-  "note": "Les quiz de frottements et de conservation de l’énergie comptent chacun cinq questions, exercice d’application inclus. Les questions complémentaires retrouvent leur ordre et leur nombre d’origine.",
+  "version": "1.2.0",
+  "note": "Physique · Cycle I complet. Les six cours du Langage de la nature proposent 36 séquences, 24 schémas et 30 questions de quiz. Passez du résumé aux démonstrations et aux enquêtes avec le sélecteur de parcours. Un TP corrigé prépare à l’épreuve du cycle. Les anciens passages annotés restent accessibles.",
   "history": [
+    {
+      "version": "1.1.1",
+      "note": "Les quiz de frottements et de conservation de l’énergie comptent chacun cinq questions, exercice d’application inclus. Les questions complémentaires retrouvent leur ordre et leur nombre d’origine."
+    },
     {
       "version": "1.1.0",
       "note": "Le sélecteur Essentiel, Universitaire et Recherche accompagne la lecture des cours. En physique, cinq chapitres illustrés permettent d’avancer par séquences et de reprendre sa lecture. Les anciens passages annotés restent accessibles dans la fiche de révision."
