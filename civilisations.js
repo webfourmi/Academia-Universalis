@@ -1130,6 +1130,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   installSavedAnswer(v.querySelector('#history-notes'),noteKey);
   bindPathResearch(v,noteKey);
   bindLessonPath(v,course,vectorApplied?{...lesson,quizItems:appliedQuiz,revision:(lesson.revision??1)+1}:lesson);
+  if(lesson.powerPilot)readingView.savePower=bindPowerReading(v,lesson,offset!==undefined);
 }
 
 function guidedJourney() {

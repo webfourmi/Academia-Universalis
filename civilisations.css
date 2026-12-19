@@ -836,3 +836,55 @@ html {
   #view .planning-day-tabs{gap:.15rem}
   #view .planning-day-tabs button small{font-size:clamp(.61rem,2.5vw,.72rem)}
 }
+
+.physics-explained .power-figure { margin: 1.4rem auto; max-width: 28rem; break-inside: avoid; }
+.physics-explained .power-figure svg { display: block; width: 100%; height: auto; }
+.physics-explained .power-figure figcaption { margin-top: .55rem; line-height: 1.5; font-size: .96em; }
+.power-guide, .power-step { margin: .8rem 0; line-height: 1.6; }
+.power-guide details { margin-top: .5rem; }
+.power-step { border-block-end: 1px solid #829d9a77; padding-block-end: .7rem; }
+.power-step > summary { cursor:pointer; font-weight:650; padding:.65rem 0; }
+.power-step small { display:inline-block; font-weight:400; white-space:nowrap; }
+.power-step.power-optional > summary::after { content:" · Facultatif"; font-weight:400; font-size:.86em; }
+.power-step p { max-width:64ch; line-height:1.75; }
+.power-break { display:block; margin-top:.75em; }
+.power-step aside, .power-calculation { margin:1rem 0; padding:.85rem 1rem; border-inline-start:3px solid #309887; background:#30988712; border-radius:.3rem; }
+.power-step .power-trap { border-color:#c7823d; background:#c7823d12; }
+.power-step aside > strong { display:block; }
+.power-step .power-rule strong { font-size:1.18em; margin-bottom:.4rem; overflow-wrap:anywhere; }
+.power-calculation { padding-inline-start:2.1rem; }
+.power-calculation li + li { margin-top:.7rem; }
+.power-extra { margin:.85rem 0; }
+.power-extra > summary { cursor:pointer; font-weight:600; }
+.power-step button, .power-guide button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+
+/* Le sélecteur reste dans le cours et laisse les cibles de navigation visibles. */
+#view [data-learning-section="cours"] .quick-path {
+ position:sticky; top:calc(3.75rem + env(safe-area-inset-top)); z-index:12;
+ display:grid; grid-template-columns: .92fr 1.24fr 1fr; gap:2px;
+ padding:3px; margin:.6rem auto; max-width:32rem; border-radius:14px;
+ background:#e7eeec; box-shadow:0 2px 6px #183b3820;
+}
+#view [data-learning-section="cours"] .quick-path button {
+ min-height:44px; margin:0; min-width:0; padding:.25rem .08rem;
+ font:600 clamp(.7rem,3.55vw,.94rem)/1.2 var(--au-sans,system-ui);
+ border:0; border-radius:11px; background:transparent; color:#27463e;
+ white-space:normal; overflow-wrap:anywhere;
+}
+#view [data-learning-section="cours"] .quick-path button[aria-pressed=true] {color:white;background:#13654e;font-weight:750}
+#view [data-learning-section="cours"] .quick-path [data-quick-level=universitaire][aria-pressed=true] {background:#395eaa}
+#view [data-learning-section="cours"] .quick-path [data-quick-level=recherche][aria-pressed=true] {background:#734988}
+#view [data-learning-section="cours"] .quick-path button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+#view [data-learning-section="cours"] .quick-path button:disabled {opacity:.55}
+#view [data-learning-section="cours"][data-learning-theme=dark] .quick-path {background:#233e39}
+#view [data-learning-section="cours"][data-learning-theme=dark] .quick-path button {color:#fff}
+#view [data-learning-section="cours"][data-learning-theme=sepia] .quick-path {background:#eee3cf}
+#view [data-learning-section="cours"]:has(.quick-path) :is([id],summary,button,input,textarea,a):not(.quick-path *) {scroll-margin-block-start:3.85rem}
+@media (forced-colors:active) {
+ #view [data-learning-section="cours"] .quick-path button[aria-pressed=true] {outline:3px solid Highlight;outline-offset:-3px}
+}
+
+#view .quick-path-menu {margin:.3rem 0 1rem; font-size:.9rem; line-height:1.5}
+#view .quick-path-menu summary {cursor:pointer; padding:.45rem 0; font-weight:600}
+#view .quick-path-menu ul {padding:0; list-style:none; margin:.25rem 0}
+#view .quick-path-menu button {text-align:start; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere}

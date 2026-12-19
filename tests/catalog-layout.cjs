@@ -16,6 +16,8 @@ async function verifyCatalog(browser, width) {
       const measure = (key, preset) => {
         if (v.querySelectorAll('[data-lesson-tutor]').length !== 1) failures.push(key + ' · tuteur');
         if (v.querySelectorAll('[data-learning-path]').length !== 1) failures.push(key + ' · parcours');
+        const bars=v.querySelectorAll('.quick-path');
+        if(bars.length!==1||bars[0].querySelectorAll('button').length!==3||bars[0].querySelectorAll('[aria-pressed=true]').length!==1)failures.push(key+' · sélecteur');
         for (const section of v.querySelectorAll('details.lesson-group')) {
           if (!section.querySelector(':scope > summary')?.textContent.trim()) failures.push(key + ' · titre de section');
           if (preset === 'ouvert') section.open = true;

@@ -12,7 +12,7 @@ const {chromium,devices}=require('playwright');
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await open();
   assert.equal(await page.locator('#history-progress').getAttribute('max'),'36');
-  assert.equal(await page.evaluate(()=>courseCampusActivities(firstYearCourses[3],'Laboratoire').filter(a=>a.section==='lesson-physics-lab').length),36);
+  assert.equal(await page.evaluate(()=>courseCampusActivities(firstYearCourses[3],'Laboratoire').filter(a=>a.section==='lesson-physics-lab').length),37);
   const titles=[];
   for(let i=1;i<=6;i++){
    const cycle=page.locator('section[aria-labelledby=physics-cycle-'+i+']');
@@ -23,7 +23,7 @@ const {chromium,devices}=require('playwright');
     assert.equal(await page.locator('#lesson-physics-lab').count(),1,name);
     assert.ok(await page.locator('li[id^=source-] a').count(),name);
     const core=page.locator('[data-physics-explained]');
-    assert.equal(await core.locator('h3[id^=lesson-section-]').count(),3,name);
+    assert.equal(await core.locator('h3[id^=lesson-section-]').count(),/^(Frottements et équilibre|Énergie ·|Conservation de l’énergie)/.test(name)?6:3,name);
     assert.ok((await core.locator('p').first().innerText()).length>180,name);
     assert.equal(await core.locator('a[href^="http"]').count(),0,name);
     assert.equal(await page.locator('details.physics-reference-notes').getAttribute('open'),null,name);
@@ -111,6 +111,6 @@ const {chromium,devices}=require('playwright');
   assert.equal(await page.locator('#exam-revised-'+exam+' + div').innerText(),'Bilan révisé avec unités.');
   assert.equal(await page.locator('#exam-second-'+exam+' + div').innerText(),'18');
   assert.deepEqual(errors,[]);
-  console.log('Physique A1 mobile : 36 leçons, 36 laboratoires, navigation, carnet et examen annuel hors connexion.');
+  console.log('Physique A1 mobile : 36 leçons annuelles, 37 laboratoires, navigation, carnet et examen annuel hors connexion.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
