@@ -3264,3 +3264,343 @@ function mountMarineCycleExam(container){
  }
  render();
 }
+
+// Début de section, question, explication, repère, enquête. Indices de la V0.99 conservés.
+const marineReading = {
+  "ocean-monde-vivant": [
+    [
+      0,
+      "Que change la profondeur ?",
+      "En descendant sous la surface, on perd de la lumière tandis que la pression augmente. L’eau absorbe et diffuse une partie du rayonnement. La pression, elle, augmente avec le poids de la colonne d’eau située au-dessus de nous. Deux sites à 30 m peuvent donc offrir des conditions lumineuses très différentes sous une pression presque identique. [2, 3]",
+      "À 30 m, compte environ 4 bars au total, dont un bar atmosphérique.",
+      "Pourquoi une observation à profondeur égale ne suffit-elle pas à comparer deux herbiers ?"
+    ],
+    [
+      3,
+      "Qui dérive, qui nage, qui vit au fond ?",
+      "Un organisme planctonique suit largement les courants, même s’il peut nager sur de courtes distances. Un thon peut progresser contre le courant et appartient au necton. Un oursin se déplace sur le fond et fait partie du benthos. Observe ce qui se passerait si le courant changeait de sens. Cette question aide davantage que la taille pour distinguer les modes de vie. [1]",
+      "La larve planctonique et l’adulte benthique peuvent appartenir à la même espèce.",
+      "Quelles données manquent pour classer un animal à partir d’une seule photographie ?"
+    ],
+    [
+      5,
+      "D’où vient l’énergie dans le noir ?",
+      "Dans un herbier, la lumière permet aux plantes de fabriquer de la matière organique à partir du carbone minéral. Près de certaines sources hydrothermales, des microorganismes tirent de l’énergie de réactions chimiques et fixent eux aussi du carbone. D’autres organismes les consomment ou les hébergent. Il faut donc distinguer la source d’énergie de la source de carbone. [6, 7]",
+      "Dans les profondeurs, les apports venus de la surface et la production locale peuvent coexister.",
+      "Quel indice permettrait de distinguer de la matière fabriquée sur place et des débris descendus de la surface ?"
+    ],
+    [
+      7,
+      "Que voit réellement un satellite ?",
+      "Une nappe colorée sur une image du golfe de Gascogne attire le regard. Le satellite enregistre de la lumière renvoyée vers son capteur. Pour passer de cette couleur à une affirmation sur les êtres vivants présents, il faut confronter plusieurs indices. Une carte montre l’étendue d’un phénomène. Une observation locale peut renseigner sur sa composition. [8, 9]",
+      "Une couleur inhabituelle ne permet pas à elle seule de nommer une espèce.",
+      "Dans l’étude Tara Oceans, quelles régions manquent si l’on veut généraliser aux eaux profondes de tous les océans ?"
+    ]
+  ],
+  "cellule-marine": [
+    [
+      0,
+      "Que partagent les cellules ?",
+      "Une bactérie marine et une cellule d’algue possèdent une membrane, du matériel génétique et des ribosomes qui participent à la fabrication des protéines. Dans la bactérie, l’ADN n’est pas enfermé dans un noyau. Chez les eucaryotes, une enveloppe délimite ce noyau. Cette différence concerne l’organisation interne de la cellule. [1, 2]",
+      "Un organisme unicellulaire peut être eucaryote.",
+      "Quels caractères seraient invisibles sur une image qui montrerait seulement le contour ?"
+    ],
+    [
+      3,
+      "Pourquoi des compartiments ?",
+      "Dans une cellule d’algue photosynthétique, les chloroplastes permettent de capter l’énergie lumineuse. Les mitochondries participent à la respiration cellulaire. Une même cellule peut donc réaliser la photosynthèse et respirer. Les membranes internes séparent des réactions et permettent de maintenir des conditions différentes dans des espaces voisins. [2, 3]",
+      "La respiration peut se poursuivre quand la lumière disparaît.",
+      "Quelles observations appuient une origine endosymbiotique plutôt qu’une simple ressemblance de forme ?"
+    ],
+    [
+      5,
+      "Dans quel sens l’eau se déplace-t-elle ?",
+      "Imagine deux compartiments séparés par une membrane laissant passer l’eau mais retenant le soluté. À pression initiale égale, le flux net d’eau va vers le compartiment le plus concentré en particules retenues. C’est l’osmose. L’eau circule dans les deux sens, mais les quantités qui traversent ne se compensent pas encore. [4, 5]",
+      "À l’équilibre, des échanges individuels persistent même si le flux net est nul.",
+      "Que faudrait-il connaître de la membrane pour transposer cette prédiction à une vraie cellule ?"
+    ],
+    [
+      7,
+      "Pourquoi la taille compte-t-elle ?",
+      "Imagine une cellule cubique. En doublant son côté, on multiplie par quatre la surface disponible pour les échanges et par huit le volume intérieur. Chaque unité de volume dispose alors de deux fois moins de surface. Une cellule réelle peut s’écarter de cette géométrie, notamment en présentant une forme allongée. [1, 6]",
+      "Pour un cube de côté a, le rapport surface sur volume vaut 6/a.",
+      "Chez Smyth et ses collègues, quelles hypothèses séparent un signal optique d’une estimation du diamètre ?"
+    ]
+  ],
+  "origine-evolution": [
+    [
+      0,
+      "Comment lire le temps profond ?",
+      "Un fossile daté atteste la présence d’un organisme à une époque donnée. Sa lignée pouvait déjà exister longtemps avant le plus ancien fossile retrouvé. Pour reconstituer cette histoire, on compare les âges des roches et les traces qu’elles ont conservées. Les périodes géologiques servent de repères communs entre régions. [1, 4]",
+      "Une première occurrence connue fixe un âge minimal pour la présence d’une lignée.",
+      "Comment une nouvelle découverte plus ancienne modifierait-elle cette borne ?"
+    ],
+    [
+      3,
+      "Comment une population change-t-elle ?",
+      "Dans une population, les individus diffèrent. Si certaines différences sont héréditaires et que leurs porteurs laissent en moyenne davantage de descendants, leur fréquence peut augmenter au fil des générations. Le résultat dépend du milieu. Le hasard, notamment dans un petit groupe, peut lui aussi modifier les fréquences. [2]",
+      "L’évolution se mesure sur plusieurs générations dans la population.",
+      "Pourquoi une hausse de fréquence dans un seul groupe ne permet-elle pas d’écarter la dérive génétique ?"
+    ],
+    [
+      5,
+      "Comment lire une parenté ?",
+      "Sur un arbre, suis deux branches vers leur point de rencontre. Ce nœud représente leur dernier ancêtre commun. Deux espèces actuelles sont les extrémités de deux histoires. L’endosymbiose ajoute un autre mécanisme à cette histoire, lorsqu’un organisme intégré durablement à un autre donne naissance à un compartiment cellulaire hérité. [3]",
+      "Tourner deux branches autour d’un nœud conserve leurs liens de parenté.",
+      "Comment représenter l’histoire d’une mitochondrie et celle de sa cellule hôte sur le même dessin ?"
+    ],
+    [
+      7,
+      "Qu’apporte une signature chimique ?",
+      "Une empreinte fossile permet de décrire un contour. Elle renseigne moins directement sur les molécules que contenait l’organisme. Pour Dickinsonia, les chercheurs ont comparé les traces chimiques associées au fossile à celles du matériau qui l’entoure. La différence observée appuie une affinité animale. Elle ne restitue pas tous les détails de l’anatomie. [5]",
+      "Le contexte de conservation est une partie de la preuve.",
+      "Que deviendrait l’argument si les mêmes proportions de molécules apparaissaient dans toute la roche environnante ?"
+    ]
+  ],
+  "plancton": [
+    [
+      0,
+      "Un nageur peut-il dériver ?",
+      "Un copépode peut se déplacer vers la surface la nuit et rester entraîné horizontalement par les courants. Le terme plancton décrit cette dépendance au mouvement de l’eau. Il réunit des organismes très différents. Le phytoplancton réalise la photosynthèse et le zooplancton se nourrit de matière organique. Certains organismes combinent plusieurs modes de nutrition. [1, 2]",
+      "Distingue le mouvement par rapport à l’eau et le trajet observé depuis le rivage.",
+      "Une photographie prise à midi suffit-elle à décrire l’abondance du zooplancton dans la couche superficielle ?"
+    ],
+    [
+      4,
+      "Pourquoi une efflorescence apparaît-elle ?",
+      "Une population de phytoplancton augmente lorsque les gains dépassent les pertes. Un meilleur éclairement peut accélérer la production si des nutriments sont disponibles. Dans le même temps, les consommateurs prélèvent des cellules et les courants peuvent déplacer la nappe. Une image plus verte peut donc avoir plusieurs explications. [2, 3]",
+      "Pour expliquer un changement local, compare croissance, consommation et transport.",
+      "Comment distinguer une nappe arrivée avec un courant d’une augmentation sur place ?"
+    ],
+    [
+      6,
+      "Quel trajet suit le carbone ?",
+      "Une partie du carbone fixé en surface est consommée dans la couche éclairée. Une autre descend avec des particules. Certains animaux se nourrissent près de la surface la nuit puis rejoignent des eaux plus profondes où ils respirent et rejettent de la matière. Ces trajets contribuent à des voies distinctes de transport. [4, 5]",
+      "Franchir une profondeur donnée et rester longtemps hors de l’atmosphère sont deux questions différentes.",
+      "Quelles mesures supplémentaires faudrait-il pour passer d’une distance de migration à un flux de carbone ?"
+    ],
+    [
+      8,
+      "Comment interpréter un pourcentage ?",
+      "Suppose que 20 unités de carbone sur 100 franchissent un premier niveau. Si 40 % de ce qui arrive franchit chaque niveau suivant, il en reste successivement 8, puis 3,2, puis 1,28. Les pertes successives portent chaque fois sur un stock plus petit. Ce calcul fictif illustre le modèle du laboratoire. [4]",
+      "Indique toujours si le pourcentage porte sur la quantité initiale ou sur l’étape précédente.",
+      "Dans la synthèse de Clements et ses collègues, pourquoi les estimations de transport actif dépendent-elles de la profondeur de référence ?"
+    ]
+  ],
+  "algues-plantes": [
+    [
+      0,
+      "Feuille ou lame ?",
+      "Une laminaire et une posidonie forment toutes deux un couvert sous l’eau. La laminaire est une algue brune maintenue au substrat par un crampon. La posidonie est une plante à fleurs, avec des racines et une tige appelée rhizome. La ressemblance des silhouettes tient en partie aux mêmes contraintes du milieu. [1, 2, 3]",
+      "Pour identifier une plante marine, cherche plusieurs caractères concordants.",
+      "Une photo limitée aux extrémités des lames permet-elle de trancher entre ces deux organisations ?"
+    ],
+    [
+      3,
+      "Jusqu’où pénètre la lumière ?",
+      "Deux herbiers placés à la même profondeur peuvent recevoir des éclairements différents. Dans un modèle d’atténuation exponentielle, chaque mètre supplémentaire retire une fraction de la lumière restante. À dix mètres, deux eaux fictives laissent passer environ 37 % et 14 % de la lumière de surface. La différence s’accumule pendant la traversée. [2, 4]",
+      "Un seuil lumineux choisi pour un exercice ne fixe pas une limite universelle pour les herbiers.",
+      "Quel effet aurait un changement de turbidité sur l’interprétation d’une carte des profondeurs ?"
+    ],
+    [
+      5,
+      "Que change un couvert végétal ?",
+      "Les feuilles de posidonie et les grandes lames de kelp créent des espaces où des organismes trouvent des abris. Dans un herbier, les parties souterraines contribuent aussi à stabiliser les sédiments. La disparition du couvert transforme ainsi les conditions physiques offertes aux animaux qui y vivent. [3, 4]",
+      "Distingue l’effet du couvert sur l’habitat de son rôle dans la production de matière organique.",
+      "Quels facteurs autres que le couvert expliqueraient un écart de richesse entre deux sites ?"
+    ],
+    [
+      7,
+      "Davantage de fleurs, meilleure santé ?",
+      "Dans l’étude de Ruiz et ses collègues, la floraison a augmenté dans le groupe exposé à la chaleur alors que la croissance des feuilles diminuait. Ces deux résultats peuvent coexister. La floraison renseigne sur une étape de la reproduction. La survie des jeunes plantes et le maintien de la surface de l’herbier demandent d’autres observations. [5]",
+      "Une réponse à court terme ne décrit pas à elle seule l’avenir d’un herbier.",
+      "Quelle observation à plus long terme permettrait de relier la floraison au renouvellement de la population ?"
+    ]
+  ],
+  "invertebres": [
+    [
+      0,
+      "Que signifie « invertébré » ?",
+      "Une éponge et un poulpe n’ont ni l’un ni l’autre de colonne vertébrale. Ce constat rassemble des animaux dont l’organisation diffère profondément. Pour comprendre leurs parentés, compare des caractères qu’ils possèdent et replace ces caractères sur un arbre. La seule absence de vertèbres ne résout pas la question. [1, 2]",
+      "Un regroupement commode pour décrire des animaux ne correspond pas toujours à une branche de l’arbre.",
+      "Pourquoi les échinodermes compliquent-ils une classification fondée sur la silhouette adulte ?"
+    ],
+    [
+      2,
+      "Comment obtenir de la nourriture ?",
+      "Chez une éponge, l’eau circule dans un ensemble de canaux et des cellules captent des particules. Chez de nombreux cnidaires, les tentacules portent des cellules spécialisées qui contribuent à saisir les proies. Dans les deux cas, mettre de la nourriture à portée et la retenir sont deux fonctions à distinguer. [1]",
+      "Le volume d’eau traversé et la quantité réellement captée sont des grandeurs différentes.",
+      "Comment deux filtreurs traitant le même volume d’eau peuvent-ils retenir des quantités différentes ?"
+    ],
+    [
+      4,
+      "Pourquoi comparer une moule et un poulpe ?",
+      "La moule reste fixée et se nourrit par filtration. Le poulpe se déplace et capture des proies. Tous deux appartiennent aux mollusques. Leur manteau et les transformations du pied musculaire renseignent sur leur histoire commune. Chercher seulement une coquille externe ferait manquer de nombreux mollusques. [1]",
+      "Le mode de nutrition peut changer au sein d’une même lignée.",
+      "Quel caractère utiliserais-tu pour vérifier une identification lorsque la coquille est absente ?"
+    ],
+    [
+      8,
+      "Que mesure un débit de filtration ?",
+      "Un filtre fictif reçoit deux litres d’eau par heure contenant chacun cent particules. Deux cents particules lui parviennent donc en une heure. Avec une efficacité de 60 %, il en retient cent vingt. Si la même eau repasse sans apport nouveau, la concentration baisse et ce rythme ne peut pas rester constant.",
+      "Avant de multiplier un débit par une durée, vérifie que l’apport reste stable.",
+      "Dans l’étude du génome du poulpe, pourquoi le nombre de gènes ne suffit-il pas à expliquer un comportement ?"
+    ]
+  ],
+  "poissons-vertebres": [
+    [
+      0,
+      "Comment respirer en mer ?",
+      "Les branchies de nombreux poissons offrent une grande surface où l’oxygène dissous passe de l’eau vers le sang. Un dauphin possède des poumons. Il doit rejoindre la surface pour renouveler l’air, même quand son corps reste presque entièrement immergé. Une silhouette adaptée à la nage ne révèle donc pas le mode respiratoire. [1, 2]",
+      "Distingue l’endroit où vit l’animal et le milieu dans lequel il prélève son oxygène.",
+      "Comment la nécessité de respirer en surface influence-t-elle la probabilité d’observer un mammifère marin ?"
+    ],
+    [
+      3,
+      "Pourquoi le sel pose-t-il problème ?",
+      "Chez beaucoup de poissons osseux marins, les liquides corporels sont moins concentrés en solutés que l’eau de mer. Une perte d’eau par osmose tend à se produire. Boire de l’eau de mer aide à la compenser, mais apporte des sels. Les branchies participent à l’élimination de l’excès de certains ions. [1]",
+      "Une solution au problème de l’eau crée une contrainte sur le bilan des sels.",
+      "Pourquoi faut-il vérifier le groupe étudié avant d’appliquer ce modèle à un requin ?"
+    ],
+    [
+      5,
+      "Que révèle un déplacement ?",
+      "Un vertébré marin peut changer de zone pour se nourrir, rejoindre un site de reproduction ou trouver des conditions thermiques différentes. Une carte des positions décrit son trajet. Pour en comprendre la cause, confronte les dates de passage aux conditions du milieu et au stade de vie de l’animal. [2, 4]",
+      "Une trajectoire compatible avec une hypothèse peut aussi en admettre une autre.",
+      "Quelle information aiderait à distinguer migration saisonnière et déplacement lié aux proies ?"
+    ],
+    [
+      8,
+      "Compter sans compter deux fois",
+      "Sur quarante hippocampes photographiés une première fois, dix sont reconnus parmi cinquante individus lors d’une seconde observation fictive. Si la proportion de 10 sur 50 reflète celle des 40 individus connus dans la population, on estime un effectif de 40 ÷ 0,20 = 200. Ce résultat dépend de la reconnaissance des individus. [3]",
+      "Si deux correspondances échappent à l’observateur, l’estimation monte à 250 à effectifs observés inchangés.",
+      "Comment les performances différentes de la reconnaissance chez les adultes et les jeunes pourraient-elles fausser une estimation ?"
+    ]
+  ],
+  "reseaux-trophiques": [
+    [
+      0,
+      "Dans quel sens tracer la flèche ?",
+      "Une flèche allant du phytoplancton vers un copépode signifie que le copépode consomme le phytoplancton. Elle suit le transfert de matière vers le consommateur. Si un poisson consomme plusieurs proies, plusieurs flèches arrivent sur lui. Une suite de flèches est une chaîne parmi les nombreux trajets possibles du réseau. [1]",
+      "Formule chaque lien en une phrase pour vérifier le sens choisi.",
+      "Quelles voies disparaissent du dessin si l’on oublie les débris organiques ?"
+    ],
+    [
+      3,
+      "Pourquoi l’énergie disponible diminue-t-elle ?",
+      "Sur 10 000 unités de production initiale, un transfert de 10 % donne 1 000 unités de production au niveau suivant. Deux autres transferts identiques donnent 100 puis 10. Une partie des ressources reste non consommée, une autre est rejetée ou utilisée dans la respiration. Le taux de 10 % est ici une hypothèse. [1]",
+      "La production se rapporte à une durée. La biomasse est un stock mesuré à une date.",
+      "Comment une faible biomasse de phytoplancton peut-elle soutenir une production importante ?"
+    ],
+    [
+      5,
+      "Que se passe-t-il si un prédateur disparaît ?",
+      "Une loutre de mer peut consommer des oursins qui broutent les kelps. Si les oursins échappent davantage à la prédation, leur broutage peut augmenter et le couvert de kelp régresser. L’effet de la loutre sur les algues est indirect. Il dépend entre autres du nombre de jeunes oursins qui rejoignent la population. [3]",
+      "Un même lien alimentaire peut avoir des conséquences différentes selon les sites.",
+      "Quelles variations du milieu pourraient modifier le kelp indépendamment des loutres ?"
+    ],
+    [
+      7,
+      "Comment reconstituer un régime ?",
+      "Un contenu digestif renseigne sur des repas récents. Les signatures chimiques des tissus peuvent intégrer une période plus longue. Pour les interpréter, il faut disposer de références adaptées au réseau local. Un écart entre les deux approches peut traduire un changement de régime ou des périodes d’observation différentes. [2]",
+      "Une position trophique moyenne peut résulter de plusieurs combinaisons de proies.",
+      "Dans le tableau de la mer des Wadden, quelles estimations peut-on vraiment distinguer en tenant compte des incertitudes ?"
+    ]
+  ]
+};
+for(const lesson of marineBiologyCourse.lessons)lesson.revision=(lesson.revision??1)+1;
+
+function marineReadingPlan(lesson,cite,offline=false){
+ const steps=marineReading[lesson.id];
+ const prefix=offline?lesson.id+'-':'';
+ const plan=offline?'':`<div class="power-switch" role="group" aria-label="Parcours de lecture rapide">
+  ${learningPaths.map(({id,label},i)=>`<button type="button" data-power-choice="${i}" data-power-level="${id}" aria-pressed="false">${e(label)}</button>`).join('')}
+  </div><div class="power-guide"><div data-power-route role="status"></div>
+  <button type="button" data-power-resume hidden>Reprendre</button></div>
+  <details class="quick-path-menu"><summary id="lesson-plan" tabindex="-1">Sommaire du cours</summary>
+  <ol>${steps.map((row,i)=>`<li><a href="#marine-step-${i}" data-plan-link>${e(row[1])}</a></li>`).join('')}</ol></details>`;
+ const body=steps.map(([start,title,explanation,tip,inquiry],i)=>{
+  const end=steps[i+1]?.[0]??lesson.sections.length;
+  const full=lesson.sections.slice(start,end).map(([heading,text],k)=>{
+   const n=start+k;
+   return `<h3 id="${prefix}lesson-section-${n}" tabindex="-1">${e(heading)}</h3>`+
+    text.split('\n\n').map((p,j)=>`<p data-power-paragraph="${i}-s${n}-${j}" tabindex="-1">${cite(p)}</p>`).join('');
+  }).join('');
+  const figure=marineFigure(lesson.id,i);
+  const intro=explanation.split(/(?<=[.!?]) (?=[A-ZÀÉÈÎÇ])/u).map((t,j)=>`<span${j&&j%2===0?' class="power-break"':''}>${cite(t)}</span>`).join(' ');
+  return `<details class="power-step" data-power-step="${i}" ${i===0||offline?'open':''}>
+   <summary id="${prefix}marine-step-${i}" tabindex="-1">${i+1}. ${e(title)}</summary>
+   <p data-power-paragraph="${i}-intro" tabindex="-1">${intro}</p>
+   ${figure}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
+   <details class="power-extra" ${offline?'open':''}><summary>Approfondir · ${e(lesson.sections[start][0].replace(/^\d+\. /,''))}</summary>${full}</details>
+   ${offline?`<aside><strong>Question de recherche</strong>${e(inquiry)}</aside>`:`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
+ }).join('');
+ return {plan,body:`<section class="physics-explained" data-marine-reading aria-label="Cours illustré">${body}</section>`};
+}
+
+// Schémas originaux. Les données numériques sont distinguées des croquis conceptuels.
+function marineFigure(id,i){
+ const ink='#153b4d',sea='#126883',leaf='#126445',amber='#a84318',light='#b8ded6';
+ const label=(x,y,t,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="15" font-weight="600">${e(t)}</text>`;
+ const path=(d,c=ink,w=2,f='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const dot=(x,y,r,c=sea)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const arrow=(x,y,n,a=0,c=sea)=>`<g transform="translate(${x} ${y}) rotate(${a})">${path('M0 0H'+n,c,3)}${path('M'+n+' 0l-9 -4v8Z',c,1,c)}</g>`;
+ const fig=(caption,art,ref)=>`<figure class="power-figure" data-power-figure="${id}-${i}">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 360 180" role="img" aria-label="${e(caption)}">
+  <rect width="360" height="180" rx="14" fill="#eff7f5"/>${art}</svg>
+  <figcaption>${e(caption)} <small>Schéma original · ${e(ref)}</small></figcaption></figure>`;
+ const bars=(caption,rows,scale,ref='Exemple fictif, échelle linéaire')=>fig(caption,rows.map(([t,n,u],k)=>{
+  const y=90+(k-(rows.length-1)/2)*41;
+  return label(58,y+5,t)+`<rect x="116" y="${y-10}" width="${n*scale}" height="20" rx="2" fill="${[sea,leaf,amber,ink][k]}"/>`+label(317,y+5,u);
+ }).join(''),ref);
+ const flow=(caption,nodes,ref)=>fig(caption,nodes.map(([a,b],k)=>{
+  const x=60+k*120;
+  return dot(x,80,40,light)+label(x,85,a)+label(x,151,b)+(k<2?arrow(x+43,80,32):'');
+ }).join(''),ref);
+ const fish=(x,y,c=sea)=>`<g transform="translate(${x} ${y})">${path('M-25 0Q0 -24 29 0Q0 24 -25 0L-39 12V-12Z',c,1,c)}${dot(15,-2,2.4,'white')}</g>`;
+ const grass=(x,y,c=leaf)=>[-1,0,1].map(s=>path(`M${x} ${y}q${s*14} -35 ${s*26} -60`,c,5)).join('');
+ const a=marineCycleOneIds.indexOf(id);
+ switch(a+'-'+i){
+ case '0-0':return fig('À 30 m, la pression absolue approche 4 bars. La lumière restante dépend aussi de la transparence.',
+   [0,1,2,3].map(k=>`<rect x="80" y="${10+40*k}" width="145" height="40" fill="${['#c4e8e5','#92d4d7','#559bb0','#1b5779'][k]}"/>`+label(41,32+40*k,k*10+' m')+label(280,32+40*k,(1+k)+(k?' bars':' bar'))).join('')+arrow(154,18,140,90,ink),'NOAA [2, 3] · ordre de grandeur');
+ case '0-1':return fig('Le plancton dérive dans la colonne d’eau, le poisson nage et l’oursin se déplace sur le fond.',
+   arrow(20,25,133)+[0,1,2,3,4].map(k=>dot(37+k*22,46+7*(k%2),4,leaf)).join('')+label(240,41,'Plancton')+fish(135,91)+label(240,96,'Necton')+path('M20 155Q140 140 340 155',amber,4)+dot(81,133,15,ink)+Array.from({length:12},(_,k)=>path(`M81 133l${21*Math.cos(k*Math.PI/6)} ${21*Math.sin(k*Math.PI/6)}`,ink)).join('')+label(240,137,'Benthos'),'Repères écologiques [1] · tailles relatives simplifiées');
+ case '0-2':return fig('Deux sources d’énergie permettent de fixer du carbone minéral et de produire de la matière organique.',
+   dot(64,43,20,'#edb251')+label(64,83,'Lumière')+label(260,42,'Réactions')+label(260,62,'chimiques')+arrow(85,94,58,27)+arrow(260,82,66,142)+label(180,153,'Matière organique',leaf),'NASA et NOAA [5, 7] · voies simplifiées');
+ case '1-0':return fig('L’ADN est dans une région sans enveloppe nucléaire à gauche, dans un noyau à droite.',
+   '<rect x="20" y="46" width="130" height="62" rx="31" fill="#c6e7dc" stroke="#126445" stroke-width="3"/>'+path('M44 76q18 -39 31 0t27 -1t24 5',sea,4)+dot(261,77,56,light)+dot(261,77,29,sea)+label(261,82,'Noyau','white')+label(85,157,'Bactérie')+label(261,157,'Eucaryote'),'OpenStax [1, 2] · tailles non comparables');
+ case '1-2':return fig('La membrane retient les solutés. À pression initiale égale, davantage d’eau passe vers la droite que vers la gauche.',
+   path('M17 25V138H343V25',ink,3)+path('M180 24V138',leaf,4)+[39,90,135,210,230,260,280,305,330,218,292].map((x,k)=>dot(x,k<9?104+15*(k%2):43,6,amber)).join('')+arrow(96,60,158)+arrow(213,82,64,180)+label(86,160,'Moins concentré')+label(266,160,'Plus concentré'),'OpenStax [4] · solutés en orange, flux d’eau en bleu');
+ case '1-3':return bars('Rapport surface sur volume en unités inverses de longueur. Chaque doublement du côté divise le rapport par deux.',[['Côté 1',6,'6'],['Côté 2',3,'3'],['Côté 4',1.5,'1,5']],26,'Modèle géométrique du cube');
+ case '2-0':return fig('Une trace datée établit une présence à cette date. Une origine plus ancienne reste possible.',
+   arrow(26,94,307)+path('M65 70H194',amber,4)+dot(194,94,8,leaf)+label(118,48,'Origine possible',amber)+label(194,127,'Fossile daté',leaf)+label(57,159,'Passé')+label(303,159,'Présent'),'Temps relatif · principe de lecture [1, 4]');
+ case '2-1':return fig('Le caractère orange passe de deux à cinq individus sur dix. Ce décompte seul ne distingue pas sélection et hasard.',
+   [2,5].map((n,r)=>label(64,56+r*72,r?'Plus tard':'Départ')+Array.from({length:10},(_,k)=>dot(129+k*22,51+72*r,8,k<n?amber:sea)).join('')).join(''),'Population fictive [2]');
+ case '2-2':return fig('A et B partagent un ancêtre commun plus récent que celui qu’ils partagent avec C.',
+   path('M26 90H91V53H195V26H309M195 53V82H309M91 90V146H309',sea,4)+dot(91,90,6,amber)+dot(195,53,6,amber)+['A','B','C'].map((t,k)=>label(330,[31,87,151][k],t)).join('')+label(184,120,'Ancêtres communs',amber),'Arbre fictif · longueurs sans échelle de temps');
+ case '3-0':return fig('La dérive horizontale et une nage verticale peuvent coexister.',
+   arrow(35,42,270)+label(166,28,'Courant')+arrow(174,142,79,-90,leaf)+dot(174,143,9,amber)+label(243,110,'Remontée',leaf)+label(64,150,'Profondeur'),'NOAA [1] · directions indicatives');
+ case '3-2':return fig('Sur un trajet fictif de 20 à 120 m, la migration représente 100 m dans un sens et 200 m aller-retour.',
+   path('M22 18H338',sea,4)+label(75,49,'Nuit · 20 m')+label(85,157,'Jour · 120 m')+arrow(177,43,108,90)+arrow(219,151,108,-90,leaf)+label(280,101,'100 m'),'Calcul de distance [5] · profil fictif');
+ case '3-3':return bars('Quantité restante par rapport aux 100 unités initiales. À partir du premier niveau, chaque étape en conserve 40 %.',[['Niveau 1',20,'20'],['Niveau 2',8,'8'],['Niveau 3',3.2,'3,2'],['Niveau 4',1.28,'1,28']],8);
+ case '4-0':return fig('Le crampon de la laminaire assure sa fixation. Chez la posidonie, les racines partent du rhizome.',
+   path('M15 111H345',amber,3)+path('M82 106Q61 75 82 62Q50 34 100 15Q128 44 91 65L86 107Z',leaf,2,light)+path('M63 113L82 104L102 113M211 116H310',leaf,6)+grass(232,110)+grass(288,110)+[222,244,268,292].map(x=>path('M'+x+' 117l-7 19',amber,3)).join('')+label(80,161,'Crampon')+label(257,161,'Rhizome et racines'),'OFB et NOAA [2, 3] · morphologie simplifiée');
+ case '4-1':return bars('Lumière restante à 10 m pour deux coefficients d’atténuation en m⁻¹. La surface sert de référence.',[['Surface',100,'100 %'],['k = 0,1',marineLight(10,.1),'36,8 %'],['k = 0,2',marineLight(10,.2),'13,5 %']],1.6);
+ case '4-3':return fig('Après exposition à la chaleur, les fleurs sont plus fréquentes et le développement des feuilles diminue par rapport au témoin.',
+   label(180,30,'Comparaison au témoin')+arrow(90,123,65,-90,leaf)+arrow(268,58,65,90,amber)+label(90,151,'Floraison',leaf)+label(268,151,'Croissance foliaire',amber),'Ruiz et coll. [5] · sens des effets uniquement');
+ case '5-1':return fig('Sur dix particules qui arrivent, six sont retenues et quatre passent. Les nombres illustrent une efficacité de 60 %.',
+   path('M183 21V132',leaf,6)+Array.from({length:10},(_,n)=>dot(39+n%2*20,34+20*Math.floor(n/2),5)).join('')+arrow(77,78,66)+Array.from({length:6},(_,n)=>dot(172,31+18*n,6,amber)).join('')+arrow(205,78,52)+[0,1,2,3].map(n=>dot(292,45+n*20,5)).join('')+label(53,155,'10 entrées')+label(177,155,'6 retenues')+label(292,155,'4 sorties'),'Bilan fictif du laboratoire');
+ case '5-2':return fig('La moule et le poulpe partagent une parenté malgré des modes de nutrition différents.',
+   path('M35 89H163V41H207M163 89V133H207',sea,3)+label(89,74,'Mollusques')+label(271,35,'Moule')+label(271,57,'Filtration',leaf)+label(271,125,'Poulpe')+label(271,147,'Prédation',leaf),'OpenStax [1] · deux exemples parmi les mollusques');
+ case '5-3':return bars('Sur 200 particules arrivant en une heure, 120 sont retenues et 80 poursuivent leur trajet.',[['Arrivée',200,'200'],['Rétention',120,'120'],['Sortie',80,'80']],.8);
+ case '6-0':return fig('Le poisson prélève l’oxygène dissous par les branchies. Le dauphin renouvelle l’air de ses poumons en surface.',
+   path('M22 78H338',sea,4)+label(81,34,'Air')+arrow(145,17,45,90)+label(249,45,'Dauphin')+label(248,66,'Poumons',leaf)+fish(70,121)+arrow(145,121,39,180)+label(244,114,'Poisson')+label(244,137,'Branchies',leaf)+label(69,157,'Eau'),'OpenStax [1, 2] · représentation fonctionnelle');
+ case '6-1':return fig('Chez de nombreux poissons osseux marins, boire compense des pertes d’eau. Les branchies excrètent certains ions.',
+   fish(162,92)+arrow(310,92,102,180)+label(279,74,'Eau bue')+arrow(149,66,44,-90)+label(237,35,'Eau perdue')+arrow(149,115,41,90,amber)+label(249,149,'Ions excrétés',amber),'Bilan partiel [1] · sens des échanges');
+ case '6-3':return bars('Population estimée pour 40 puis 50 observations. Moins de correspondances reconnues augmente l’estimation.',[['10 reprises',200,'200'],['8 reprises',250,'250']],.64,'Exemple fictif de photo-identification [3]');
+ case '7-0':return flow('La flèche va de la ressource au consommateur. Chaque organisme ne représente ici qu’un maillon possible.',[['Algue','Producteur'],['Copépode','Brouteur'],['Poisson','Prédateur']],'Chaîne simplifiée [1]');
+ case '7-1':return bars('Production après trois transferts, en kJ/m²/an. Le modèle part de 10 000 kJ/m²/an avec un rendement identique à chaque étape.',[['10 %',10,'10'],['15 %',33.75,'33,75'],['20 %',80,'80']],2);
+ case '7-2':return flow('Les oursins broutent le kelp et les loutres consomment les oursins. Les flèches suivent les transferts alimentaires.',[['Kelp','Producteur'],['Oursin','Brouteur'],['Loutre','Prédateur']],'Estes et Duggins [3] · extrait du réseau');
+ default:return '';
+ }
+}

@@ -87,7 +87,8 @@ const releaseBaselines=[
   ['4da03b19250206ab80b365d6d5cd71e26305fa9c','V0.98.0','academia-v0.98.0'],
   ['fedd28a95ab8408735df09236fac27b8797f8915','V0.99.0','academia-v0.99.0'],
   ['8aec8d2c5be8582022e7f24d97acb7564e4ddaee','V1.0.0','academia-v1.0.0'],
-  ['6cdc95fa0854bc997d3f703e50a04f32658d9b4c','V1.1.1','academia-v1.1.1']
+  ['6cdc95fa0854bc997d3f703e50a04f32658d9b4c','V1.1.1','academia-v1.1.1'],
+  ['519c8b1b60ca1c0330497b62e0b720d5d6f02ad1','V1.2.0','academia-v1.2.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -408,11 +409,16 @@ async function verifyUpgrade(base,version,oldCache){
       })),editorialMathIds);
       Object.assign(original.quizAttempts,mathAttempts);
     }
-    const fromMobile=['academia-v1.0.0','academia-v1.1.1'].includes(oldCache);
+    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0'].includes(oldCache);
     if(fromMobile){
       original.studentProfile={displayName:'Lucie'};
       original.readingTools={theme:'sepia',size:100,marks:{'physique:energie:7':{highlight:true,note:'Relire le travail'}}};
       original.history['physique:energie']=true;
+      if(oldCache==='academia-v1.2.0'){
+        original.curriculum='biologie-marine';
+        original.history['biologie-marine:plancton']=true;
+        original.readingTools.marks['biologie-marine:plancton:6']={highlight:true,note:'Migration verticale'};
+      }
       if(oldCache==='academia-v1.1.1'){
         original.readingTools.marks['physique:mesures:16']={highlight:true,note:'Vérifier la dispersion'};
         original.history['physique:mesures']=true;
@@ -480,6 +486,15 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.locator('.physics-reference-notes #lesson-section-7').count(),1);
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:energie:7'].note),'Relire le travail');
       assert.equal(await page.evaluate(()=>S.history['physique:energie']),true);
+      if(oldCache==='academia-v1.2.0'){
+        assert.ok(journal.indexOf('V1.2.0')>0);
+        await page.evaluate(()=>spaceLesson('biologie-marine','plancton','lesson-section-6'));
+        assert.equal(await page.evaluate(()=>S.curriculum),'biologie-marine');
+        assert.equal(await page.evaluate(()=>S.history['biologie-marine:plancton']),true);
+        assert.equal(await page.evaluate(()=>S.readingTools.marks['biologie-marine:plancton:6'].note),'Migration verticale');
+        assert.equal(await page.locator('.power-figure svg').count(),3);
+        assert.ok(await page.locator('#lesson-section-6').isVisible());
+      }
       if(oldCache==='academia-v1.1.1'){
         assert.ok(journal.indexOf('V1.1.1')>0);
         await page.evaluate(()=>spaceLesson('physique','mesures'));

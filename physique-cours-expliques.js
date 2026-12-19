@@ -594,11 +594,11 @@ function powerSequence(lesson,i,cite,offline=false){
  <aside class="power-trap"><strong>Erreur fréquente</strong> ${trap}</aside>
  ${offline?'':`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
 }
-function bindPowerReading(view,lesson,resume){
- const root=view.querySelector('[data-physics-explained]');
+function bindPowerReading(view,lesson,resume,marine=null){
+ const root=view.querySelector(marine?'[data-marine-reading]':'[data-physics-explained]');
  const steps=[...root.querySelectorAll('.power-step')];
- const cfg=mechanicsReadings[lesson.id],moments=lesson.id==='moments',sequence=cfg?.steps||(moments?momentSteps:powerSteps),essential=cfg?[0,1,2,3,4,5]:moments?[0,1,2,3,4,6]:powerEssential;
- const key=cfg?'auPhysicsReading.'+lesson.id:moments?'auMomentsReading.v1':'auPowerReading.v1',button=view.querySelector('[data-power-resume]');
+ const cfg=mechanicsReadings[lesson.id],moments=lesson.id==='moments',sequence=marine?marine.map(row=>[row[1]]):cfg?.steps||(moments?momentSteps:powerSteps),essential=marine?marine.map((_,i)=>i):cfg?[0,1,2,3,4,5]:moments?[0,1,2,3,4,6]:powerEssential;
+ const key=marine?'auMarineReading.'+lesson.id:cfg?'auPhysicsReading.'+lesson.id:moments?'auMomentsReading.v1':'auPowerReading.v1',button=view.querySelector('[data-power-resume]');
  const paragraphs=[...root.querySelectorAll('[data-power-paragraph],.power-calculation,.power-figure,.power-rule,.power-take,.power-trap')];
  for(const el of paragraphs)if(!el.dataset.powerParagraph){
   el.dataset.powerParagraph=el.closest('.power-step').dataset.powerStep+'-'+(el.dataset.powerFigure||el.className);
@@ -635,7 +635,7 @@ function bindPowerReading(view,lesson,resume){
  const bar=view.querySelector('.power-switch');
  const quick=[...bar.querySelectorAll('[data-power-choice]')];
  const level=()=>choices.findIndex(b=>b.getAttribute('aria-pressed')==='true');
- const prompts=cfg?cfg.prompts:moments?momentPrompts:[
+ const prompts=marine?marine.map(row=>row[4]):cfg?cfg.prompts:moments?momentPrompts:[
   'Quelles mesures permettraient de comparer les consommations électriques des deux monte-charges ?',
   'Le calcul reste-t-il valable si la caisse arrive avec une vitesse supérieure à celle du départ ? Distingue travail utile et travail de traction.',
   'Quels profils de vitesse différents pourraient produire la même puissance moyenne sur douze secondes ?',
@@ -683,12 +683,12 @@ function bindPowerReading(view,lesson,resume){
   const chosen=level();
   quick.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
   root.querySelectorAll('[data-power-question]').forEach(q=>q.hidden=chosen!==2);
-  view.querySelector('[data-power-route]').textContent=cfg?['Essentiel · 6 séquences et schémas','Universitaire · 6 séquences et '+Object.keys(cfg.deep).length+' approfondissements','Recherche · 6 séquences et 6 questions d’enquête'][chosen]:moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
+  view.querySelector('[data-power-route]').textContent=marine?['Essentiel · 4 séquences','Universitaire · Cours détaillé','Recherche · 4 enquêtes'][chosen]:cfg?['Essentiel · 6 séquences et schémas','Universitaire · 6 séquences et '+Object.keys(cfg.deep).length+' approfondissements','Recherche · 6 séquences et 6 questions d’enquête'][chosen]:moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
    'Essentiel · 6 séquences · environ 36 min',
    'Universitaire · 10 séquences avec les démonstrations',
    'Recherche · 10 séquences et une enquête sur le rapport NREL'
   ][chosen];
-  if(!cfg)root.querySelector('[data-power-research]').hidden=chosen!==2;
+  if(!cfg&&!marine)root.querySelector('[data-power-research]').hidden=chosen!==2;
   for(const [i,step] of steps.entries()){
    step.classList.toggle('power-optional',!chosen&&!essential.includes(i));
    for(const extra of step.querySelectorAll('.power-extra'))extra.open=chosen>0;
@@ -697,7 +697,10 @@ function bindPowerReading(view,lesson,resume){
    advance.textContent=steps[next]?'Suite · '+sequence[next][0]:'Vérifier ma compréhension';
    advance.onclick=()=>{
     if(steps[next])step.open=false;
-    jumpToStudySection(steps[next]?'lesson-section-'+(lesson.physicsExplained.start+next):'physics-check');
+    if(marine){
+     if(!steps[next]&&view.querySelector('.reading-immersive'))view.querySelector('[data-focus]')?.click();
+     jumpToStudySection(steps[next]?'marine-step-'+next:'history-quiz');
+    }else jumpToStudySection(steps[next]?'lesson-section-'+(lesson.physicsExplained.start+next):'physics-check');
    };
   }
  }
