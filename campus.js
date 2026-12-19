@@ -7,6 +7,7 @@ const campusResources = [
 ];
 
 const campusSpaces = {
+  'Vidéothèque': 'Retrouver les vidéos des cours par matière, année, chapitre et niveau.',
   'Mathématiques': 'Expérimenter, démontrer, résoudre des problèmes et réviser les formules.',
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',
   'Qualité scientifique': 'Consulter les contrôles structurels des leçons et les vérifications restant à effectuer.',
@@ -67,7 +68,7 @@ function recordReview(course,lesson,correct){
 }
 
 const campusGroups=[
-  ['Étudier', ['Planning','Amphithéâtre','Séminaires','Mathématiques','Salon de lecture']],
+  ['Étudier', ['Planning','Amphithéâtre','Vidéothèque','Séminaires','Mathématiques','Salon de lecture']],
   ['Expérimenter', ['Laboratoire','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
   ['Approfondir', ['Portfolio','Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
 ];
@@ -271,6 +272,7 @@ function showSpace(name,projectId) {
     v.innerHTML='<button data-campus-click="go|11">Retour aux espaces</button><h2>Banc d’essai</h2>';
     v.append(engineeringLabCatalog());return;
   }
+  if(name==='Vidéothèque'){showVideoLibrary();return;}
   if(name==='Salon de lecture'){literaryPanel(name);return;}
   if(name==='Projets universitaires'){showPractice(name);return;}
   if(name==='Compétences et erreurs'){showCompetencies();return;}
@@ -633,7 +635,7 @@ const campusVideos=[
   focus:'Observe le bec et le siphon. Associe chaque structure à une fonction.',
   question:'Pourquoi le poulpe et la moule sont-ils deux bons exemples de la diversité des mollusques ?',
   answer:'Le poulpe capture des proies et peut se propulser en expulsant de l’eau. La moule se nourrit par filtration. Leur parenté ne suppose pas des modes de vie identiques.'},
- {lesson:'poissons-vertebres',step:0,id:'lCExcak7EzM',title:'Respiration des poissons',author:'Éditions Larousse',year:2020,level:'Essentiel',duration:'14 s',
+ {lesson:'poissons-vertebres',step:0,id:'lCExcak7EzM',title:'Respiration des poissons',author:'Éditions Larousse',year:2020,level:'Essentiel',duration:'Animation brève',
   focus:'Suis le trajet de l’eau de la bouche aux branchies. Repasse l’animation si nécessaire.',
   question:'Que prélève le poisson dans l’eau à travers les branchies ?',
   answer:'L’oxygène dissous passe vers le sang au niveau des lamelles branchiales. Le trajet de l’eau et le passage de l’oxygène à travers la surface d’échange sont deux phénomènes différents.'},
@@ -648,4 +650,70 @@ function campusVideoUrl(item){
 }
 function videoTime(seconds){
  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+
+function videoGuide(item,offline=false){
+ const excerpt=item.start?`<p>Passage conseillé de ${videoTime(item.start)} à ${videoTime(item.end)} · ${Math.floor((item.end-item.start)/60)} min${(item.end-item.start)%60?' '+((item.end-item.start)%60)+' s':''}</p>`:'';
+ return `<div class="au-video-guide">
+  <p>${e(item.focus)}</p>${excerpt}
+  <a class="au-video-link" href="${e(campusVideoUrl(item))}" target="_blank" rel="noopener noreferrer">▶ ${item.start?'Voir le passage':'Voir sur YouTube'} ↗</a>
+  <small>${offline?'Connexion nécessaire pour lire la vidéo.':'YouTube · Internet requis · nouvel onglet'}</small>
+  <p><strong>Après la vidéo</strong><br>${e(item.question)}</p>
+  <details><summary>Comparer avec le cours</summary><p>${e(item.answer)}</p></details>
+ </div>`;
+}
+function videoInfo(item){
+ return `<div class="au-video-info"><strong>${e(item.title)}</strong><br>${e(item.author)} · ${item.year}<br>${e(item.level)} · ${e(item.language)} · ${e(item.duration)}</div>`;
+}
+function lessonVideos(course,id,step,offline){
+ return campusVideos.filter(v=>v.course===course&&v.lesson===id&&v.step===step).map(item=>
+  `<details class="au-video" data-video="${item.id}"><summary>▶ Comprendre en vidéo · ${e(item.duration)}</summary>
+  ${videoInfo(item)}${videoGuide(item,offline)}
+  ${offline?'':'<button type="button" data-campus-click="showSpace|Vidéothèque">Toute la vidéothèque</button>'}</details>`).join('');
+}
+const videoFilters={query:'',subject:'',studyYear:'',lesson:'',level:''};
+function showVideoLibrary(){
+ const rows=campusVideos.map(item=>{
+  const course=allStudyCourses().find(c=>c.key===item.course);
+  const number=course.lessons.findIndex(l=>l.id===item.lesson);
+  const chapter=course.lessons[number].title;
+  return {...item,chapter,number:number+1,search:searchableText([item.title,item.author,item.subject,item.focus,item.question,chapter].join(' '))};
+ });
+ const options=(key,title,all,format=x=>x)=>`<label>${title}<select name="${key}">
+  <option value="">${all}</option>${[...new Set(rows.map(r=>String(r[key])))].map(value=>`<option value="${e(value)}">${e(format(value))}</option>`).join('')}</select></label>`;
+ v.innerHTML=`<section class="au-videos">
+  <button type="button" data-campus-click="go|11">Retour au Campus</button>
+  <h2>Vidéothèque</h2>
+  <p>Choisis une vidéo ou rejoins directement la séquence du cours. Les questions et leurs corrigés restent accessibles hors connexion.</p>
+  <form class="card au-video-filters">
+   <label>Rechercher une vidéo<input type="search" name="query" placeholder="Sujet, chaîne, intervenant…" autocomplete="off"></label>
+   <div>${options('subject','Matière','Toutes')}${options('studyYear','Année','Toutes',x=>'Année '+x)}
+   ${options('lesson','Chapitre','Tous',x=>rows.find(r=>r.lesson===x).chapter)}${options('level','Niveau','Tous')}</div>
+   <button type="reset">Effacer les filtres</button>
+  </form>
+  <p role="status" id="video-count"></p>
+  <div class="au-video-grid"></div>
+  <details><summary>Comment les vidéos sont-elles choisies ?</summary><p>Sélection du 19 décembre 2026 à partir des chaînes, des notices et des chapitres disponibles, rapprochés des références du cours. Les vidéos n’ont pas toutes été visionnées en intégralité. Le niveau indique l’usage conseillé. Les extraits sont facultatifs.</p></details>
+ </section>`;
+ const form=v.querySelector('.au-video-filters');
+ const grid=v.querySelector('.au-video-grid');
+ const count=v.querySelector('#video-count');
+ const fields=Object.keys(videoFilters);
+ for(const key of fields)form.elements[key].value=videoFilters[key];
+ function display(){
+  for(const key of fields)videoFilters[key]=form.elements[key].value;
+  const terms=searchableText(videoFilters.query).trim().split(/\s+/);
+  const matches=rows.filter(row=>terms.every(t=>row.search.includes(t))&&fields.slice(1).every(k=>!videoFilters[k]||String(row[k])===videoFilters[k]));
+  count.textContent=matches.length?matches.length+(matches.length>1?' vidéos':' vidéo'):'Aucune vidéo trouvée. Essaie un autre mot ou efface les filtres.';
+  grid.innerHTML=matches.map(item=>`<article class="card au-video" data-video="${item.id}">
+    <div class="au-video-context">${e(item.subject)} · Année ${item.studyYear} · Cycle ${e(item.cycle)}</div>
+    <h3>${item.number}. ${e(item.chapter)}</h3>
+    ${videoInfo(item)}${videoGuide(item)}
+    <button type="button" data-campus-click="spaceLesson|${item.course}|${item.lesson}|marine-step-${item.step}">Ouvrir la séquence du cours</button>
+   </article>`).join('');
+ }
+ form.onsubmit=event=>event.preventDefault();
+ form.oninput=display;
+ form.onreset=event=>{event.preventDefault();for(const key of fields)form.elements[key].value='';display();};
+ display();
 }

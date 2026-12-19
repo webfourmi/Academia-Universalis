@@ -890,3 +890,19 @@ html {
 #view .quick-path-menu button {text-align:start; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere}
 [data-marine-reading] .power-figure small {display:block;white-space:normal;overflow-wrap:anywhere;margin-top:.3rem}
 [data-marine-reading] .power-step {overflow-wrap:anywhere}
+.au-video-filters label,.au-video-filters input,.au-video-filters select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.au-video-filters input,.au-video-filters select{min-height:44px;margin:.3rem 0 .7rem}
+.au-video-filters>div,.au-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
+.au-video-filters>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+.au-video-grid{align-items:start;margin-bottom:1.2rem}
+.au-video-grid .au-video{margin:0;min-width:0}
+.au-video{overflow-wrap:anywhere;line-height:1.55;border-top:3px solid #22806f}
+.au-video h3{margin:.5rem 0}
+.au-video summary{cursor:pointer;font-weight:650;padding:.6rem 0}
+details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:.5rem}
+.au-video-context{font-size:.84rem;font-weight:600}
+.au-video-info{font-size:.94rem;margin:.5rem 0}
+.au-video .au-video-link{display:inline-flex;align-items:center;min-height:44px;border-radius:.6rem;background:#105d53;color:#fff!important;padding:.15rem .8rem;text-decoration:none}
+.au-video .au-video-link:hover{text-decoration:underline}
+.au-video .au-video-guide small{display:block;white-space:normal;margin:.45rem 0;font-size:.81rem}
+.au-video button{margin-top:.75rem;max-width:100%;white-space:normal}

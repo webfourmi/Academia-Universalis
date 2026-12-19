@@ -3531,7 +3531,7 @@ function marineReadingPlan(lesson,cite,offline=false){
   return `<details class="power-step" data-power-step="${i}" ${i===0||offline?'open':''}>
    <summary id="${prefix}marine-step-${i}" tabindex="-1">${i+1}. ${e(title)}</summary>
    <p data-power-paragraph="${i}-intro" tabindex="-1">${intro}</p>
-   ${figure}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
+   ${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
    <details class="power-extra" ${offline?'open':''}><summary>Approfondir · ${e(lesson.sections[start][0].replace(/^\d+\. /,''))}</summary>${full}</details>
    ${offline?`<aside><strong>Question de recherche</strong>${e(inquiry)}</aside>`:`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
  }).join('');
