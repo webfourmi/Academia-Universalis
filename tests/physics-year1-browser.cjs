@@ -23,7 +23,7 @@ const {chromium,devices}=require('playwright');
     assert.equal(await page.locator('#lesson-physics-lab').count(),1,name);
     assert.ok(await page.locator('li[id^=source-] a').count(),name);
     const core=page.locator('[data-physics-explained]');
-    assert.equal(await core.locator('h3[id^=lesson-section-]').count(),/^(Frottements et équilibre|Énergie ·|Conservation de l’énergie)/.test(name)?6:3,name);
+    assert.equal(await core.locator('h3[id^=lesson-section-]').count(),i===1||/^(Frottements et équilibre|Énergie ·|Conservation de l’énergie)/.test(name)?6:3,name);
     assert.ok((await core.locator('p').first().innerText()).length>180,name);
     assert.equal(await core.locator('a[href^="http"]').count(),0,name);
     assert.equal(await page.locator('details.physics-reference-notes').getAttribute('open'),null,name);

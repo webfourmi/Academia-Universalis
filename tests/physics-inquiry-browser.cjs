@@ -131,6 +131,7 @@ const {chromium,devices}=require('playwright');
   assert.ok(await feedback.getByText(/Appareil B. Dispersion.*0,2 cm .*Biais estimé : 0,0 cm/).isVisible());
   const choice=page.locator('#physics-practice-method-choice');
   const transfer=page.locator('#physics-practice-method-transfer');
+  await page.locator('.power-guide > details > summary').click();
   await page.getByRole('link',{name:'Choisir le bon test',exact:true}).click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'physics-practice-method-choice');
   assert.match(await choice.textContent(),/37,2 °C/);

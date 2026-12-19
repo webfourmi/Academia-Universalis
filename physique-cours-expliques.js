@@ -683,7 +683,7 @@ function bindPowerReading(view,lesson,resume){
   const chosen=level();
   quick.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
   root.querySelectorAll('[data-power-question]').forEach(q=>q.hidden=chosen!==2);
-  view.querySelector('[data-power-route]').textContent=cfg?['Essentiel · 6 séquences et schémas','Universitaire · 6 séquences et 5 approfondissements','Recherche · 6 séquences et 6 questions d’enquête'][chosen]:moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
+  view.querySelector('[data-power-route]').textContent=cfg?['Essentiel · 6 séquences et schémas','Universitaire · 6 séquences et '+Object.keys(cfg.deep).length+' approfondissements','Recherche · 6 séquences et 6 questions d’enquête'][chosen]:moments?['Essentiel · 6 séquences · environ 34 min','Universitaire · 8 séquences avec les démonstrations','Recherche · 8 séquences et une enquête expérimentale'][chosen]:[
    'Essentiel · 6 séquences · environ 36 min',
    'Universitaire · 10 séquences avec les démonstrations',
    'Recherche · 10 séquences et une enquête sur le rapport NREL'
@@ -1118,6 +1118,7 @@ function installMechanicsReadings(){
   l.physicsExplained={...l.physicsExplained,start};
   l.sections.push(...cfg.sections);
   l.revision++;
+  if(id==='mesures')l.sources.push(['NIST','Evaluating uncertainty components · Type A','s. d.','https://physics.nist.gov/cuu/Uncertainty/typea.html','Incertitude-type de la moyenne de mesures indépendantes.','anglais','19/12/2026']);
   l.sources.push(...cfg.sources.map(([slug,title,note])=>['OpenStax · Rice University','University Physics Volume 1 · '+title,'2016','https://openstax.org/books/university-physics-volume-1/pages/'+slug,note,'anglais','19/12/2026']));
   l.quizComplement=l.quizComplement.map((row,i)=>[...row.slice(0,4),start+cfg.offsets[i]]);
   l.assessmentGuide={...l.assessmentGuide,exercise:[start+1,start+3],quiz:physicsQuizSection(l),seminar:[start+4,start+5]};
@@ -1135,6 +1136,7 @@ function mechanicsFigure(id,i,j){
   const y=30+r*44;
   return label(58,y+5,t)+`<rect x="118" y="${y-10}" width="${v*k}" height="20" rx="3" fill="${c||blue}"/>`+label(320,y+5,u);
  }).join(''));
+ if(mechanicsReadings[id]?.cycleOne)return cycleOneFigure(id,i,{fig,line,label,arrow,bars,ink,blue,green,gold});
  if(id==='frottements-equilibre'){
   if(i===0)return fig('Sur le livre, la traction et le frottement se compensent, tout comme le poids et la réaction normale. Longueurs schématiques.',
    '<rect x="126" y="70" width="108" height="40" rx="4" fill="#c1dfda"/>'+line('M25 111H335')+arrow(180,90,60,-90,green)+arrow(180,90,60,90,gold)+arrow(180,90,104,0,blue)+arrow(180,90,104,180,gold)+label(180,20,'Normale')+label(180,171,'Poids')+label(72,59,'Frottement')+label(285,59,'Traction'));
@@ -1156,5 +1158,701 @@ function mechanicsFigure(id,i,j){
   if(i===3)return bars('Sur 9,81 J libérés, le gain cinétique est de 7 J. Le reste doit être expliqué.',[['Disponibles',9.81,'9,81 J'],['Mouvement',7,'7 J',green],['Écart',2.81,'2,81 J',gold]],16);
   if(i===4)return bars('Les hauteurs atteintes représentent 90 % puis 60 % de la hauteur initiale.',[['Départ',20,'20 cm'],['Retour A',18,'18 cm',green],['Retour B',12,'12 cm',gold]],8);
   if(i===5)return bars('Une baisse de 20 J avec une dissipation de 5 J donne un gain cinétique de 15 J.',[['Baisse',20,'20 J'],['Dissipation',5,'5 J',gold],['Gain',15,'15 J',green]],8);
+ }
+}
+
+// Cycle I · Les nouvelles lectures sont ajoutées après les sections déjà annotées.
+Object.assign(mechanicsReadings,{
+  "intro-physique": {
+    "steps": [
+      [
+        "Reconnaître un aller-retour",
+        5,
+        "T = durée totale / nombre de cycles",
+        "Le départ compte zéro.",
+        "Repère à la fois la position et le sens.",
+        "Compter deux passages opposés comme un tour."
+      ],
+      [
+        "Construire une expérience",
+        5,
+        "L = distance du pivot au centre de la masse",
+        "Le fil seul peut être trop court pour représenter L.",
+        "Décris le dispositif de façon reproductible.",
+        "Confondre longueur utile et longueur de fil."
+      ],
+      [
+        "Comprendre la racine carrée",
+        5,
+        "T ≈ 2π√(L/g)",
+        "La longueur augmente plus vite que la période.",
+        "Quadrupler L double T à petit angle.",
+        "Faire une règle de trois directement sur T."
+      ],
+      [
+        "Prédire avant de simuler",
+        5,
+        "T²/L ≈ 4π²/g",
+        "Cette constante s’exprime en s²/m.",
+        "Une droite peut apparaître après transformation des données.",
+        "Prendre un résultat calculé pour une observation."
+      ],
+      [
+        "Confronter deux durées",
+        5,
+        "T mesurée = Δt / 10",
+        "Pour dix cycles, une erreur totale de 0,2 s se répartit sur dix périodes.",
+        "Répète des séries complètes.",
+        "Confondre répétition et suppression d’un biais."
+      ],
+      [
+        "Défendre une conclusion",
+        5,
+        "Écart = observation − prédiction",
+        "Le signe indique de quel côté se situe la mesure.",
+        "Indique toujours le domaine testé.",
+        "Changer la tolérance après avoir vu les résultats."
+      ]
+    ],
+    "sections": [
+      [
+        "Qu’est-ce qu’une période ?",
+        "Deux balançoires vides oscillent côte à côte. Celle dont les cordes sont longues semble prendre plus de temps pour revenir. Pour faire de cette impression une question de physique, il faut décider exactement ce qu’on va compter. Appelons période le temps mis par la balançoire pour retrouver la même position avec le même sens de mouvement. Deux passages devant le même repère, l’un vers la droite et l’autre vers la gauche, ne délimitent donc pas une période complète.\n\nLe phénomène observé dépend de plusieurs éléments : la longueur des cordes, le siège, la façon dont on le lâche et l’air. Une explication commence par choisir lesquels on retient. Ici, on fait varier la longueur, on garde les autres conditions comparables et on cherche une relation entre la longueur et la période.\n\nPlace une bande de papier derrière la position la plus basse. Au premier passage vers la droite, lance le chronomètre. Laisse passer le retour vers la gauche sans compter. Au passage suivant vers la droite, annonce « un ». Pour dix périodes, il faut ainsi onze passages dans le sens choisi, départ compris.\n\nÀ une extrémité, le siège ralentit, s’arrête puis repart. Plusieurs images successives paraissent presque identiques. Au centre, la vitesse est plus grande. Un même flou sur la position se traduit généralement par une hésitation plus courte sur l’instant du passage. On peut le vérifier en demandant à deux observateurs de dater les mêmes événements sur une vidéo."
+      ],
+      [
+        "Changer un seul paramètre",
+        "Imagine deux groupes qui comparent leurs résultats. Le premier utilise un fil court et une petite bille. Le second prend un fil long et une boule plus lourde. Le second pendule revient plus tard. Quelle modification explique le retard ? Même une mesure parfaite laisserait la question ouverte puisque deux caractéristiques ont changé ensemble.\n\nUtilise le même lest et repère son centre. Règle la distance depuis le point de suspension. Lâche le pendule sans pousser, toujours depuis un petit angle identique. Pour chaque longueur, note la durée de dix oscillations et répète la série. Ainsi, les résultats d’une même ligne renseignent la répétabilité, tandis que les différences entre lignes renseignent l’effet possible de la longueur.\n\nÀ distance horizontale identique du point bas, le fil court est davantage incliné. Avec un décalage de 5 cm, le rapport décalage sur longueur vaut 0,20 pour 25 cm et 0,05 pour 1 m. Ce rapport vaut le sinus de l’angle. Une consigne apparemment identique a donc changé une deuxième variable. Un gabarit angulaire placé au pivot évite ce problème."
+      ],
+      [
+        "Du dispositif au modèle idéal",
+        "Le modèle du pendule simple remplace le siège par une masse ponctuelle suspendue à un fil de longueur L. On suppose le fil tendu, de masse négligeable, et on écarte peu le pendule de la verticale afin que l’approximation des petits angles convienne. On néglige aussi les frottements. Sous ces hypothèses, la période est T = 2π√(L/g), où g est l’accélération locale de la pesanteur. [1]\n\nÀ g constant, le rapport de deux périodes est la racine carrée du rapport des longueurs : le facteur 2π et g se simplifient. Ainsi, passer de 0,25 m à 1 m multiplie L par quatre et T par deux. Le modèle donne aussi une vérification d’unités : diviser des mètres par des mètres par seconde carrée donne des secondes carrées, dont la racine s’exprime en secondes. Ces contrôles produisent une prédiction même sans connaître séparément les deux périodes.\n\nLa pesanteur ramène le pendule vers la verticale. La masse traverse le point bas avec une vitesse acquise pendant la descente. Son inertie l’entraîne de l’autre côté, où elle ralentit. Le passage par la position d’équilibre et l’arrêt aux extrémités sont donc deux événements différents.\n\nPour un angle θ en radians, l’accélération tangentielle est −g sin θ. La longueur d’arc vaut Lθ. En divisant l’accélération par L et en remplaçant sin θ par θ à petit angle, on obtient θ″ ≈ −(g/L)θ. Une fonction cosinus de pulsation ω a pour dérivée seconde −ω² fois elle-même. Il faut donc ω² = g/L. Un cycle correspond à une phase de 2π radians, d’où T = 2π/ω. [1]"
+      ],
+      [
+        "Comparer trois longueurs",
+        "Ouvre le laboratoire après avoir écrit une prédiction. Pour 0,20 m, divise 0,20 par 9,81, prends la racine puis multiplie par 2π. Tu obtiens environ 0,90 s. Pour 0,80 m, inutile de tout recommencer. La longueur a quadruplé, donc la période prévue est proche de 1,79 s en utilisant les valeurs non arrondies.\n\nEssaie maintenant 0,40 m. Le facteur attendu est √2 par rapport à la première longueur. La période vaut environ 1,27 s. Le doublement de longueur ne produit donc pas un doublement de période. La colonne des carrés, en revanche, passe approximativement de 0,805 à 1,610 puis 3,219 s².\n\nSur un graphique de T² en fonction de L, la pente prévue est 4π²/g. Une pente mesurée de 4,05 s²/m conduirait à g ≈ 39,48 / 4,05 ≈ 9,75 m/s². On vérifierait ensuite les incertitudes sur la longueur et le temps avant de discuter l’écart avec la valeur utilisée par le simulateur. Évite de calculer la pente à partir d’un seul point si l’origine est incertaine."
+      ],
+      [
+        "Ce que permet une mesure indépendante",
+        "Choisis un repère de passage et un sens. Chronomètre dix périodes, puis divise la durée par dix. Dans un exemple fictif, dix périodes durent 10 s à 0,25 m et 20 s à 1 m. Les périodes estimées valent donc 1 s et 2 s. Leur rapport vaut 2, ce qui concorde avec le modèle dans ce dossier. Chronométrer plusieurs tours réduit l’importance relative d’un retard de réaction aux deux déclenchements. Répéter la série aide ensuite à évaluer la dispersion.\n\nUn simulateur donne aussi un rapport de 2 s’il utilise la même formule, mais il n’a rien mesuré. Il permet de contrôler le calcul. Un chronométrage indépendant teste la prédiction sur un dispositif. Si un écart dépasse ce que les mesures permettent d’expliquer, vérifie la longueur jusqu’au centre de la masse, le choix du passage et l’amplitude. Une variation avec l’amplitude peut signaler une limite du modèle des petits angles. [1]\n\nSi le départ est enregistré 0,1 s trop tard et l’arrivée 0,3 s trop tard, le chronomètre indique 0,2 s de trop. Pour dix oscillations, le décalage de la période estimée vaut 0,02 s. Si les deux retards étaient identiques, ils se compenseraient. Un retard de réaction et une erreur sur la durée ne sont donc pas interchangeables."
+      ],
+      [
+        "Atelier de validation du modèle",
+        "Trois chronométrages fictifs à 0,40 m donnent 12,6 s, 12,8 s et 12,7 s pour dix périodes. Avant de les examiner, le groupe a fixé une règle pédagogique. Il accepte provisoirement le modèle si la période moyenne est à moins de 0,03 s de la prédiction de 1,269 s. Quelle conclusion peut-il écrire ?\n\nLa moyenne des durées vaut 12,7 s, donc la période estimée vaut 1,270 s. L’écart d’environ +0,001 s satisfait la règle. Les millièmes servent ici à comparer les nombres fournis et ne décrivent pas la précision du chronomètre. L’accord porte sur cette longueur, cet angle et cette tolérance. Pour chercher une limite, conserve le même dispositif et augmente progressivement l’angle. Compare les écarts à la dispersion de plusieurs séries. Une dérive reproductible mérite une nouvelle hypothèse. La tolérance de l’exercice devrait être justifiée par un bilan d’incertitude dans une véritable étude."
+      ]
+    ],
+    "deep": {
+      "0-3": "Pourquoi choisir le point bas ?",
+      "1-2": "Même angle ou même écart latéral ?",
+      "2-3": "D’où vient le facteur 2π ?",
+      "3-2": "Retrouver g sur un graphique",
+      "4-2": "Estimer l’effet d’un déclenchement tardif",
+      "5-1": "Corrigé et contre-épreuve"
+    },
+    "prompts": [
+      "Quel événement un capteur optique détecterait-il deux fois par période ?",
+      "Comment distinguer un effet de la masse d’un effet de la forme du lest ?",
+      "Quel rapport des périodes prédirait une loi proportionnelle à L ?",
+      "Pourquoi une droite T² en fonction de L pourrait-elle manquer l’origine ?",
+      "Comment comparer un chronométrage manuel et une vidéo sans changer de pendule ?",
+      "Comment tester l’influence de l’amplitude sans changer la longueur ?"
+    ],
+    "examples": {},
+    "sources": [],
+    "cycleOne": true,
+    "offsets": [
+      0,
+      2,
+      4,
+      4
+    ]
+  },
+  "mesures": {
+    "steps": [
+      [
+        "Définir la longueur cherchée",
+        5,
+        "C = πD",
+        "Un tour correspond à la circonférence si la roue roule sans glisser.",
+        "Précise les conditions de mesure.",
+        "Donner un nombre sans définir l’objet mesuré."
+      ],
+      [
+        "Lire une série de mesures",
+        5,
+        "Étendue = maximum − minimum",
+        "La moyenne et l’étendue répondent à deux questions différentes.",
+        "Conserve toutes les lectures.",
+        "Déclarer parfait un affichage immobile."
+      ],
+      [
+        "Identifier un décalage",
+        5,
+        "Biais estimé = moyenne − référence",
+        "Une correction de signe opposé compense un décalage connu.",
+        "Teste plusieurs points de la plage.",
+        "Appliquer partout une correction établie en un seul point."
+      ],
+      [
+        "Quantifier la dispersion",
+        5,
+        "s = √[Σ(xᵢ − moyenne)² / (n − 1)]",
+        "Chaque écart est pris par rapport à la moyenne des n lectures.",
+        "L’écart-type retrouve l’unité de départ.",
+        "Additionner directement les écarts signés."
+      ],
+      [
+        "Estimer la moyenne",
+        5,
+        "uₐ = s / √n",
+        "Cette contribution décrit la moyenne de lectures indépendantes obtenues dans des conditions stables.",
+        "Pour diviser cette contribution par deux, quadruple l’effectif à dispersion comparable.",
+        "Diviser le biais de zéro par √n."
+      ],
+      [
+        "Décider si la roue convient",
+        5,
+        "ΔC = π × ΔD",
+        "Une erreur de diamètre se répète à chaque tour dans ce modèle.",
+        "Vérifie le résultat sur une distance indépendante.",
+        "Attribuer tout écart au seul instrument."
+      ]
+    ],
+    "sections": [
+      [
+        "Une roue peut avoir plusieurs diamètres utiles",
+        "Un robot doit avancer d’un mètre. Son programme compte les tours de roue. Avec une roue rigide et circulaire, la distance par tour se calcule à partir du diamètre. Avec un pneu souple, une charge peut modifier la distance réellement parcourue. Avant de choisir un instrument, décide si tu veux connaître une dimension géométrique ou prévoir un déplacement.\n\nDessine un trait sur la roue et un autre au sol. Après cinq tours en ligne droite, mesure la distance entre le départ et l’arrivée. Divise par cinq pour trouver la distance moyenne par tour. Cette expérience inclut le comportement de la roue sur ce sol et dans ces conditions.\n\nUn diamètre de 150 mm donne π × 150 ≈ 471 mm par tour. Cinq tours représentent environ 2,36 m. Le nombre de tours et π sont sans dimension. Pour une surface, au contraire, 1 cm² vaut 100 mm² puisque chacune des deux longueurs est multipliée par dix. Écris les facteurs de conversion avant d’appliquer la puissance. [1, 7]"
+      ],
+      [
+        "Deux instruments sur la même référence",
+        "Pour prévoir la distance parcourue par une roue dans un tour sans glisser, il faut connaître son diamètre. Un instrument donne 15,3 cm presque à chaque lecture. Un autre donne des lectures un peu dispersées. Peut-on choisir entre eux en regardant seulement quelle série se répète le mieux ? Il manque la longueur d’une pièce de référence et les conditions dans lesquelles la comparaison a été faite.\n\nOn exprime d’abord toutes les valeurs dans la même unité. Quinze centimètres valent 150 millimètres, puisque 1 cm = 10 mm. Cette conversion change l’écriture et laisse la longueur intacte. Lorsque l’affichage progresse par pas de 0,1 cm, on connaît le plus petit incrément affiché, appelé résolution d’indication. On ne déduit pas de ce pas la qualité de l’étalonnage ni la dispersion des lectures. [1, 5]\n\nDans notre essai fictif, la référence est de 15,0 cm. L’instrument A indique trois fois 15,3 cm. B indique 14,9, 15,0 et 15,1 cm. Pour comparer les lectures d’une série, l’étendue donne la différence entre le maximum et le minimum. Pour comparer le centre d’une série à la valeur de référence, on calcule d’abord sa moyenne.\n\nChez A, l’étendue observée est nulle parce que l’affichage a répété le même nombre. L’instrument peut cependant cacher des variations plus petites que le pas d’affichage. Chez B, l’étendue est de 15,1 − 14,9 = 0,2 cm et sa moyenne vaut 15,0 cm. On sait maintenant que les deux instruments diffèrent à la fois par leur répétabilité observée et par la proximité de leur moyenne à la référence.\n\nPrends 15,0 cm comme origine provisoire. Les écarts valent −0,1 cm, zéro et +0,1 cm. Leur somme est nulle. Leur moyenne l’est donc aussi et la moyenne des lectures vaut 15,0 cm. Cette méthode permet de repérer une faute de saisie sans additionner de grands nombres."
+      ],
+      [
+        "Distinguer erreur de zéro et erreur d’échelle",
+        "La moyenne de A est 15,3 cm. En retirant la valeur de référence, on estime un écart de +0,3 cm, soit +3 mm à ce point de contrôle. Le signe positif indique que la lecture moyenne est supérieure à la référence. Chez B, l’écart de la moyenne à la référence vaut 0,0 cm. Ce résultat porte sur l’essai réalisé ; il n’établit pas l’absence de biais ailleurs.\n\nPour examiner la cause, contrôle d’abord ce que l’instrument indique quand la grandeur attendue vaut zéro, puis recommence sur plusieurs longueurs connues. Une lecture qui coïncide au zéro n’exclut pas une erreur d’échelle ailleurs. Une même correction à tous les points suppose un résultat compatible sur la plage de mesure. [5]\n\nLe laboratoire part d’une autre série dont la moyenne est 15,1 cm. Ajoute +0,2 cm à chaque lecture. La moyenne passe à 15,3 cm. La différence entre la plus grande et la plus petite lecture reste identique puisque le même terme s’annule dans la soustraction.\n\nAux références 10 et 20 cm, C affiche 10,2 puis 20,2 cm. D affiche 10,2 puis 20,4 cm. Pour C, soustraire 0,2 cm rend compte des deux contrôles. Pour D, diviser par 1,02 rend compte des deux résultats. Une troisième référence indépendante permettrait de vérifier ces propositions entre les points déjà utilisés."
+      ],
+      [
+        "Du nuage de points à l’écart-type",
+        "Reviens aux trois lectures de B. Les écarts signés s’annulent. Pour mesurer leur importance malgré cette compensation, élève chaque écart au carré. Les contributions valent 0,01, 0 et 0,01 cm². La somme atteint 0,02 cm². Divise par deux puis prends la racine carrée. L’écart-type expérimental vaut 0,10 cm. [8]\n\nL’étendue et sa moitié décrivent ici les lectures observées. La demi-étendue de B est 0,2 ÷ 2 = 0,1 cm. Elle ne donne pas seule une incertitude sur la longueur réelle. Un bilan prend aussi en compte la qualité de la référence, la résolution et les conditions de mesure. Répéter peut améliorer l’estimation de la moyenne, sans supprimer un décalage systématique. [5]\n\nÉcris enfin la valeur avec son unité et précise la méthode. La lecture de 15,3 cm vaut 153 mm ou 0,153 m. Si le diamètre entre dans un calcul d’une distance par tour, une lecture trop élevée conduit à une estimation trop élevée dans le modèle sans glissement. Distinguer les limites de la mesure de celles du modèle aide à décider quel contrôle faire en premier.\n\nUne fois la moyenne calculée sur ces mêmes données, les écarts doivent avoir une somme nulle. Si tu connais les deux premiers écarts sur trois, le dernier est imposé. Sous les hypothèses usuelles de tirages indépendants de même distribution à variance finie, diviser par n − 1 corrige le biais de l’estimateur de la variance. La racine carrée ne conserve pas exactement cette propriété."
+      ],
+      [
+        "Que gagne-t-on en répétant ?",
+        "Si trois mesures indépendantes ont un écart-type expérimental de 0,10 cm, l’incertitude-type estimée de leur moyenne due à la répétabilité vaut 0,10 / √3 ≈ 0,058 cm. Pour douze lectures avec la même dispersion estimée, elle descend à environ 0,029 cm. Une longue série est utile lorsque les fluctuations indépendantes dominent le bilan. [8]\n\nSi l’appareil chauffe et que les indications montent progressivement, les dernières valeurs dépendent de l’histoire du dispositif. Trace les lectures dans l’ordre avant de les regrouper. Une tendance régulière demande d’abord une enquête sur la stabilité de la mesure.\n\nSuppose une incertitude-type de référence de 0,040 cm et une contribution de répétabilité de 0,058 cm, sans corrélation et avec des coefficients de sensibilité de module un. La somme quadratique donne √(0,058² + 0,040²) ≈ 0,070 cm. Ce bilan simplifié suppose les autres contributions négligeables. Un intervalle de confiance à 95 % demanderait des hypothèses supplémentaires. [5]"
+      ],
+      [
+        "Atelier de contrôle du déplacement",
+        "Un programme utilise 15,3 cm au lieu de 15,0 cm pour le diamètre d’une roue rigide. Il estime la distance effectuée après dix tours complets. Prévois le signe de l’erreur, puis calcule sa valeur. Quelle information manque encore pour savoir si le robot atteint sa cible sur un sol lisse ?\n\nLa distance affichée est trop grande. Le diamètre est surestimé de 0,3 cm, donc la distance de dix tours est surestimée de 10π × 0,3 ≈ 9,42 cm. Cela représente 2 % de la distance théorique réelle de 150π cm. Sur le terrain, mesure séparément le déplacement avec un ruban contrôlé. Compare plusieurs passages à vitesse différente. Si l’écart change avec la surface ou la vitesse, un diamètre fixe incorrect ne suffit probablement pas à l’expliquer."
+      ]
+    ],
+    "deep": {
+      "0-2": "Contrôler la dimension du résultat",
+      "1-4": "Reconstruire la moyenne de B",
+      "2-3": "Comparer deux instruments sur deux références",
+      "3-3": "Pourquoi diviser par n moins un ?",
+      "4-2": "Combiner deux contributions indépendantes",
+      "5-1": "Corrigé et contrôle sur piste"
+    },
+    "prompts": [
+      "Comment comparer le diamètre à vide et le diamètre effectif sous charge ?",
+      "Une résolution plus fine ferait-elle apparaître une dispersion chez A ?",
+      "Quels étalons permettraient de séparer pente et décalage ?",
+      "Pourquoi trois lectures donnent-elles une estimation fragile de la dispersion ?",
+      "Comment repérer une dérive dans l’ordre des lectures ?",
+      "Quelle expérience séparerait un glissement d’un défaut d’étalonnage ?"
+    ],
+    "examples": {},
+    "sources": [],
+    "cycleOne": true,
+    "offsets": [
+      2,
+      3,
+      2,
+      1
+    ]
+  },
+  "maths-physicien": {
+    "steps": [
+      [
+        "Lire les axes",
+        5,
+        "x(t) se lit « position à l’instant t »",
+        "Une abscisse en secondes indique un instant.",
+        "Lis les unités avant la forme de la courbe.",
+        "Imaginer une côte parce que la ligne monte."
+      ],
+      [
+        "Changer d’échelle",
+        5,
+        "x = x₀ + vt",
+        "Une vitesse constante rend le déplacement proportionnel à la durée.",
+        "La position initiale se lit pour t = 0.",
+        "Confondre le quotient x/t et la pente."
+      ],
+      [
+        "Mesurer une pente",
+        5,
+        "v moyenne = Δx / Δt",
+        "Soustrais les coordonnées dans le même ordre.",
+        "La pente dépend des graduations des axes.",
+        "Mesurer un angle à l’écran pour obtenir des m/s."
+      ],
+      [
+        "Compter les retours",
+        5,
+        "Δx = aire signée sous v(t)",
+        "Une zone sous l’axe du temps contribue négativement.",
+        "Pour la distance, additionne les valeurs absolues des aires par tranche de signe constant.",
+        "Annuler les kilomètres parcourus au retour."
+      ],
+      [
+        "Projeter un vecteur",
+        5,
+        "‖v‖ = √(vₓ² + vᵧ²)",
+        "Les axes doivent être orthogonaux avec des unités cohérentes.",
+        "Chaque composante est signée.",
+        "Additionner directement deux composantes perpendiculaires."
+      ],
+      [
+        "Vérifier une équation",
+        5,
+        "[x] = L et [v] = L/T",
+        "Les crochets désignent la dimension de la grandeur.",
+        "Tous les termes additionnés doivent être comparables.",
+        "Croire qu’une équation homogène est forcément correcte."
+      ]
+    ],
+    "sections": [
+      [
+        "Une trajectoire ou un graphique ?",
+        "Un chariot est représenté par un point sur une carte. Quand on trace x en fonction de t, le point donne à la fois un instant et une position sur l’axe choisi. Le couple (3 s ; 5 m) dit que la coordonnée vaut 5 m à l’instant 3 s. La courbe peut monter sur le papier alors que la piste est horizontale. Elle représente l’évolution d’une mesure ; la forme de la piste appartiendrait à une autre représentation.\n\nPour lire un graphe, nomme la grandeur et l’unité de chaque axe. Un même dessin peut ensuite soutenir plusieurs calculs. Sur x(t), on cherche un rapport de variations. Sur v(t), ce calcul renseigne l’accélération, tandis qu’une aire renseigne un déplacement. Vérifier les unités permet de reconnaître le sens du résultat avant d’interpréter son nombre. [2]\n\nSur un film, arrête l’image toutes les secondes et relève la position du centre de la roue. À chaque arrêt tu obtiens un couple de valeurs. Sur le graphique, les points correspondent à ces observations. Le trait entre les points raconte ce que tu supposes sur le mouvement intermédiaire.\n\nUn chariot est à 2 m au départ et à 5 m après trois secondes. Il peut rouler à 1 m/s tout le temps. Il peut aussi rester immobile une seconde puis avancer à 1,5 m/s pendant deux secondes. Les deux relevés extrêmes ne permettent pas de trancher. À une seconde, les modèles prévoient respectivement 3 m et 2 m. C’est un bon instant pour ajouter une mesure."
+      ],
+      [
+        "Distinguer relation affine et proportionnalité",
+        "Le laboratoire fixe le départ à 2 m. Règle la pente à +3 m/s. Au bout d’une seconde, le chariot est à 5 m. Au bout de trois secondes, il est à 11 m. Multiplier la durée par trois a multiplié le déplacement par trois, de 3 à 9 m. La position, elle, est passée de 5 à 11 m.\n\nRecommence avec −1 m/s. Aux instants 0, 1, 2 et 3 s, tu lis 2, 1, 0 et −1 m. La traversée de l’origine à deux secondes est un événement géométrique. La pente reste inchangée et le mobile ne s’y arrête pas.\n\nÉcris 3 mm sous la forme 3 × 10⁻³ m et 2 ms sous la forme 2 × 10⁻³ s. Les facteurs 10⁻³ s’annulent dans le rapport. La vitesse vaut 1,5 m/s, soit 1,5 × 3 600 / 1 000 = 5,4 km/h. Un ordre de grandeur plausible permet de détecter une puissance de dix oubliée."
+      ],
+      [
+        "De la sécante à la tangente",
+        "À 0 s, le chariot est à 2 m. À 3 s, il est à 5 m. Le déplacement vaut 5 − 2 = 3 m et la durée vaut 3 − 0 = 3 s. La pente de la sécante reliant ces deux points est le rapport 3 m ÷ 3 s = 1 m/s. La sécante renseigne le changement moyen de position entre deux instants. Si x(t) est une droite, tous les intervalles non nuls ont la même pente.\n\nSur une courbe, fixe l’instant qui t’intéresse et choisis un second instant de plus en plus proche. La pente de la droite qui joint leurs deux points vaut la variation de position divisée par la durée signée entre ces instants. Si ces pentes tendent vers une même limite quand le second instant rejoint le premier par l’avant ou par l’arrière, cette limite est la vitesse instantanée suivant l’axe. Par exemple, pour x(t) = 2 m + (1 m/s²)t², les positions à 1 s et 2 s sont 3 m et 6 m, d’où une pente de 3 m/s sur cet intervalle. Entre 1 s et 1,1 s, on obtient (3,21 − 3,00) m ÷ 0,1 s = 2,1 m/s. La pente dépend de l’intervalle tant que le mouvement n’est pas uniforme. [2]\n\nExprime t en secondes et x en mètres. Pour x = 2 + t², compare les instants 1 et 1 + h. La variation de position vaut (1 + h)² − 1 = 2h + h². Pour h non nul, la pente vaut 2 + h. Que h tende vers zéro par valeurs positives ou négatives, le résultat approche 2 m/s. La division a été effectuée avant le passage à la limite."
+      ],
+      [
+        "De la vitesse au déplacement",
+        "De 5 m à 2 m en 3 s, le rapport vaut −1 m/s. Le signe indique une diminution de la coordonnée dans le sens choisi. Le chariot peut rouler à la même cadence qu’un autre à +1 m/s en parcourant le même nombre de mètres par seconde dans l’autre sens.\n\nSuppose que le chariot aille de 2 m à 5 m puis revienne à 2 m en 6 s. Le déplacement total vaut zéro, de sorte que la vitesse moyenne signée vaut 0 m/s. La distance parcourue est 3 m + 3 m. Son allure moyenne est 6 m ÷ 6 s = 1 m/s. Compter la distance et calculer la variation de coordonnée donnent deux résultats compatibles parce qu’ils répondent à deux questions différentes. [2]\n\nSur le graphique des vitesses, trace deux rectangles de largeur trois secondes. Le premier a une hauteur de +1 m/s, le second de −1 m/s. Leurs aires algébriques valent +3 et −3 m. Les secondes disparaissent du produit. La vitesse change instantanément dans ce dessin idéal. Le mobile réel doit ralentir et repartir.\n\nPendant deux secondes, la vitesse augmente régulièrement de 1 à 3 m/s. Décompose le trapèze en un rectangle de hauteur 1 et un triangle de hauteur 2. Tu trouves 2 × 1 + 2 × 2 / 2 = 4 m. Cela correspond à une vitesse moyenne de 2 m/s. Si le changement se concentre à la fin, les mêmes vitesses extrêmes ne garantissent plus cette aire."
+      ],
+      [
+        "Deux composantes pour une seule flèche",
+        "Un bateau se déplace de 3 m vers l’est et 4 m vers le nord en une seconde, suivant une ligne droite à vitesse constante. Les déplacements ont lieu simultanément. Dessine la flèche depuis le départ jusqu’au point (3, 4). Sa longueur est l’hypoténuse d’un triangle rectangle de côtés 3 et 4. Le bateau parcourt donc 5 m en une seconde. [1]\n\nPour connaître l’orientation depuis l’est, divise la composante nord par la composante est. La tangente de l’angle vaut 4/3. L’angle vaut environ 53° au nord de l’est. Si la composante est devient négative, dessine d’abord le quadrant pour éviter de choisir la mauvaise direction.\n\nÀ partir de la norme 5 m/s et de l’angle θ mesuré depuis l’est, on retrouve vₓ = 5 cos θ et vᵧ = 5 sin θ en m/s. La projection sur un axe donne ce qu’un observateur qui mesure seulement le long de cet axe détecte. Une trajectoire oblique peut donc paraître plus lente dans une mesure à une dimension."
+      ],
+      [
+        "Atelier de cohérence dimensionnelle",
+        "On te propose deux lois pour un mobile qui part du repos à l’origine et accélère uniformément. La première donne x = at et la seconde x = at². Laquelle peux-tu écarter par les unités ? Utilise ensuite le graphe v(t) pour vérifier le coefficient de la loi restante.\n\nLe produit at est une vitesse. Le produit at² est une longueur. Pourtant, la seconde expression prévoit deux fois trop de déplacement pour une accélération constante non nulle. La vitesse part de zéro et atteint at. L’aire vaut la moitié du rectangle de largeur t et de hauteur at. On trouve x = ½at². Pour 2 m/s² pendant 3 s, cela donne 9 m et non 18 m. Les unités ont éliminé une erreur, la géométrie a corrigé l’autre."
+      ]
+    ],
+    "deep": {
+      "0-3": "Construire un contre-exemple",
+      "1-2": "Passer des millimètres au kilomètre",
+      "2-2": "Calculer la limite sans logiciel",
+      "3-3": "Comparer deux aires de même largeur",
+      "4-2": "Retrouver les composantes",
+      "5-1": "Corrigé par l’aire du triangle"
+    },
+    "prompts": [
+      "Comment deux pistes différentes peuvent-elles produire la même courbe x(t) ?",
+      "Comment estimer x₀ si le premier instant observé vaut 2 s ?",
+      "Comment choisir un intervalle lorsque la position est bruitée ?",
+      "Peut-on retrouver le point de départ à partir de v(t) seule ?",
+      "Que conserve-t-on si les axes tournent de 90° ?",
+      "Quelle mesure permettrait de départager deux coefficients sans dimension ?"
+    ],
+    "examples": {},
+    "sources": [],
+    "cycleOne": true,
+    "offsets": [
+      0,
+      2,
+      3,
+      2
+    ]
+  },
+  "referentiels": {
+    "steps": [
+      [
+        "Dire ce qui bouge",
+        5,
+        "Repos relatif ⇔ position constante dans le repère choisi",
+        "L’observation doit couvrir une durée.",
+        "Nomme le corps de référence.",
+        "Déduire le sens du mouvement du signe de la position."
+      ],
+      [
+        "Repérer un événement",
+        5,
+        "Événement sur une ligne → (t, x)",
+        "Le zéro des temps est une convention partagée.",
+        "Inscris la date et l’endroit de chaque observation.",
+        "Comparer deux images portant des horodatages incompatibles."
+      ],
+      [
+        "Changer d’origine",
+        5,
+        "x = X + x′",
+        "X repère l’origine mobile depuis le sol.",
+        "Pour passer dans le chariot, soustrais X.",
+        "Oublier la position initiale de l’origine mobile."
+      ],
+      [
+        "Composer les vitesses",
+        5,
+        "v au sol = U + v relative",
+        "Conserve la même orientation positive pour les deux axes.",
+        "Additionne les vitesses avec leurs signes.",
+        "Soustraire systématiquement deux valeurs positives."
+      ],
+      [
+        "Comparer deux accélérations",
+        5,
+        "a′ = a − A",
+        "A désigne l’accélération de l’origine mobile, sans rotation des axes.",
+        "Une translation uniforme préserve l’accélération.",
+        "Appliquer cette égalité simple dans un manège tournant."
+      ],
+      [
+        "Prévoir une rencontre",
+        5,
+        "Durée = écart initial / vitesse de rapprochement",
+        "Cette relation suppose une vitesse de rapprochement constante et positive.",
+        "Au croisement, les positions sont égales.",
+        "Exiger que les vitesses soient égales au croisement."
+      ]
+    ],
+    "sections": [
+      [
+        "Choisir l’objet et l’observateur",
+        "Une tasse ne bouge pas sur la tablette d’un train qui avance. Dans le train, sa coordonnée est constante. Pour une personne sur le quai, sa position change pendant que le train passe. Avant de dire qu’un objet est immobile, il faut donc indiquer par rapport à quoi on le décrit. Le référentiel est le système de référence utilisé pour suivre le mouvement ; le repère fixe notamment l’origine et le sens des axes qui donnent les coordonnées.\n\nChoisissons le même sens positif sur le quai et dans le train. Une coordonnée négative indique alors un côté de l’origine. Elle ne signifie pas que l’objet se dirige vers l’arrière. Une voiture peut avoir une coordonnée négative et avancer dans le sens positif. Le signe de la vitesse renseigne le changement de position au fil du temps. [1]\n\nImagine une caméra fixée au plafond du wagon et une autre sur le quai. Dans la première vidéo, le paysage défile derrière la tasse. Dans la seconde, la tasse défile devant le paysage. Pour comparer les films, choisis un même événement, par exemple le passage du bord de la tasse devant un poteau identifié.\n\nUne photographie donne des positions relatives à un instant. Deux trains parallèles peuvent se trouver côte à côte en roulant ensemble ou pendant un dépassement. Mesurer leur séparation un peu plus tard permet de calculer une vitesse relative moyenne. Une séparation identique aux deux dates laisse encore ouverte la possibilité d’un écart intermédiaire."
+      ],
+      [
+        "Origine des temps et origine des positions",
+        "Aligne un ruban gradué sur une piste. Une première caméra commence à filmer deux secondes avant le départ du robot. Une seconde démarre au moment du départ. Quand la seconde indique 3 s, il faut chercher l’image de la première à 5 s. Le décalage entre les horloges peut faire croire à un désaccord sur la position.\n\nChoisis le passage devant une ligne commune comme événement zéro. Mesure ensuite les dates par rapport à ce passage. Les coordonnées spatiales peuvent elles aussi être décalées. Si le deuxième ruban commence deux mètres plus loin et garde la même orientation, son indication sera inférieure de deux mètres au même endroit.\n\nÀ vitesse constante de 2 m/s, un décalage de 0,10 s représente 0,20 m de déplacement. Un écart de cet ordre entre les positions lues sur les films devrait donc conduire à vérifier la synchronisation. Deux événements communs éloignés dans le temps permettent aussi de détecter une dérive des horloges."
+      ],
+      [
+        "Décomposer une position en deux segments",
+        "Pour les positions, additionne à chaque instant la position de l’origine mobile vue du sol et la coordonnée de l’objet mesurée dans le repère mobile. Si l’origine du chariot est à 6 m et la boîte 2 m derrière cette origine, on obtient 6 + (−2) = 4 m. La boîte peut se trouver derrière l’origine, qu’elle y reste ou qu’elle avance.\n\nDans ce modèle classique sur un axe commun, deux repères en translation uniforme donnent des vitesses qui diffèrent d’une constante. Sur une même durée, cette constante disparaît lorsqu’on calcule la différence entre deux vitesses : les accélérations sont alors les mêmes. Une rotation du repère ou des vitesses proches de celle de la lumière demandent un autre traitement. Quand tu écris une relation, énonce donc les axes et le mouvement relatif des repères. [1]\n\nDans le laboratoire, le point observé se trouve à 8 m dans le repère du sol à l’instant 3 s. L’origine mobile part de zéro et avance à 2 m/s. Elle est alors à 6 m. Le point est donc 2 m devant elle. Avec une vitesse de 3 m/s, elle atteint 9 m et la coordonnée relative devient −1 m.\n\nSi les deux axes ont la même orientation et si la vitesse de translation U est constante, X(t) = X₀ + Ut. Alors x′(t) = x(t) − X₀ − Ut. Pour X₀ = 10 m, U = 2 m/s et x(3 s) = 8 m, on obtient −8 m. La formule raccourcie sans X₀ aurait donné +2 m."
+      ],
+      [
+        "Une bille roule dans un chariot",
+        "Un chariot avance à +0,40 m/s par rapport au sol. En une seconde, son origine avance de 0,40 m. Si une bille avance à +0,10 m/s dans le chariot, elle gagne encore 0,10 m par rapport à cette origine en une seconde. Le sol décrit un changement total de +0,50 m, donc une vitesse de +0,50 m/s.\n\nSi la bille se déplace à −0,10 m/s dans le chariot, le résultat devient +0,40 + (−0,10) = +0,30 m/s. Elle avance toujours par rapport au sol. Pour qu’elle soit immobile au sol, il faudrait −0,40 m/s par rapport au chariot, ce qui annulerait exactement la vitesse de l’origine. Pour éviter une erreur de signe, écris les deux vitesses avec leur référentiel avant de les additionner. [1]\n\nÉcris la relation x = X + x′ au début puis à la fin de la même durée. La soustraction donne Δx = ΔX + Δx′. En divisant chaque terme par cette durée, on obtient la composition des vitesses moyennes. Lorsque les dérivées existent, le passage à la limite donne la même relation pour les vitesses instantanées."
+      ],
+      [
+        "Que change un train qui démarre ?",
+        "Sur un quai, un robot roule à 3 m/s puis à 5 m/s deux secondes plus tard. Depuis un wagon qui avance à 2 m/s constants, on lit 1 puis 3 m/s. Chaque observateur mesure une augmentation de 2 m/s en deux secondes. Les accélérations moyennes coïncident et valent 1 m/s².\n\nModifie maintenant le mouvement du wagon. Il passe lui aussi de 3 à 5 m/s en deux secondes. La vitesse relative du robot est nulle aux deux extrémités. Son accélération relative moyenne est donc nulle, alors que le quai mesure toujours 1 m/s².\n\nEn dérivant v′ = v − U, on obtient a′ = a − dU/dt. Dans un wagon accéléré, un objet libre horizontalement peut sembler partir vers l’arrière. Pour appliquer la deuxième loi de Newton dans le wagon, il faut alors tenir compte du caractère accéléré du référentiel. Dans un repère tournant, les directions des axes varient elles aussi, ce qui ajoute d’autres termes."
+      ],
+      [
+        "Atelier du tapis roulant",
+        "Deux robots circulent sur deux voies parallèles. A part de la graduation zéro à 1,2 m/s. B est 6 m devant lui et avance à 0,7 m/s dans le même sens. Quand A arrivera-t-il à hauteur de B ? Trouve d’abord la durée depuis B, puis la position depuis le sol.\n\nDepuis B, A se rapproche à 1,2 − 0,7 = 0,5 m/s. Il lui faut 6 / 0,5 = 12 s. Depuis le sol, A atteint 1,2 × 12 = 14,4 m et B atteint 6 + 0,7 × 12 = 14,4 m. Les deux descriptions identifient le même événement. Si B accélère, la séparation ne diminue plus régulièrement. Il faut alors reprendre les deux lois de position et chercher l’instant où elles coïncident."
+      ]
+    ],
+    "deep": {
+      "0-3": "Une image suffit-elle ?",
+      "1-2": "Une erreur de temps devient une erreur de position",
+      "2-3": "Écrire la loi générale",
+      "3-2": "Démontrer la composition",
+      "4-2": "Distinguer description et explication",
+      "5-1": "Corrigé dans les deux référentiels"
+    },
+    "prompts": [
+      "Quel repère utiliser pour vérifier la fermeture d’une porte du train ?",
+      "Comment synchroniser deux vidéos après le tournage ?",
+      "Quelle erreur commet-on si X vaut déjà 10 m au départ ?",
+      "Quand le sol et le chariot voient-ils la bille partir en sens opposés ?",
+      "Comment repérer une accélération du wagon sans regarder le quai ?",
+      "Comment tester la prévision si le tapis accélère ?"
+    ],
+    "examples": {},
+    "sources": [],
+    "cycleOne": true,
+    "offsets": [
+      0,
+      3,
+      2,
+      4
+    ]
+  },
+  "vitesse-acceleration": {
+    "steps": [
+      [
+        "Lire le compteur",
+        5,
+        "vitesse = norme, direction et sens",
+        "Le compteur ne donne que la norme.",
+        "Une vitesse vectorielle constante impose une direction fixe.",
+        "Croire qu’un compteur stable implique une accélération nulle."
+      ],
+      [
+        "Mesurer à partir d’images",
+        5,
+        "v ≈ (x après − x avant) / durée totale",
+        "Les deux images encadrent l’instant étudié.",
+        "Utilise les dates réelles des images.",
+        "Diviser par un seul pas de temps pour deux intervalles."
+      ],
+      [
+        "Interpréter le signe",
+        5,
+        "a moyenne = Δv / Δt",
+        "Une accélération positive peut réduire la rapidité.",
+        "Compare le signe de v et celui de a.",
+        "Lire une accélération négative comme un freinage automatique."
+      ],
+      [
+        "Relier deux graphiques",
+        5,
+        "Δv = a Δt pour a constante",
+        "Sur v(t), la pente donne l’accélération et l’aire donne le déplacement.",
+        "Écris les unités du quotient et du produit.",
+        "Utiliser la hauteur du tracé comme accélération."
+      ],
+      [
+        "Tourner à allure constante",
+        5,
+        "a centripète = v² / r",
+        "La vitesse est tangente et l’accélération est radiale dans le mouvement circulaire uniforme.",
+        "À vitesse égale, une courbe plus serrée exige davantage d’accélération.",
+        "Dessiner la vitesse vers le centre."
+      ],
+      [
+        "Diagnostiquer un trajet",
+        5,
+        "Δ²x = x suivant − 2x actuel + x précédent",
+        "À pas de temps fixe, une seconde différence constante est compatible avec une accélération constante.",
+        "Vérifie les dates avant de comparer les écarts.",
+        "Conclure à partir de la seule première et dernière position."
+      ]
+    ],
+    "sections": [
+      [
+        "Quelle information manque dans un virage ?",
+        "Une voiture entre dans un virage en gardant la même indication au compteur. Son déplacement change pourtant de direction. La vitesse est un vecteur, c’est-à-dire qu’elle donne une norme et une direction orientée. L’accélération décrit le changement de ce vecteur, qu’il s’agisse d’une variation de norme, de direction ou des deux. Lire seulement le compteur ne suffit donc pas pour reconnaître une accélération.\n\nSur une piste droite, choisissons l’avant comme sens positif. Une vitesse positive signifie qu’on avance suivant l’axe choisi. Une accélération positive indique que la composante de la vitesse augmente. Si elle passe de −5 à −2 m/s, elle augmente alors même que la norme diminue. Le signe de l’accélération et le fait de prendre de la vitesse sont deux informations distinctes. [1]\n\nSur un plan, trace deux flèches de même longueur, l’une vers l’est, l’autre vers le nord. Pour passer de la première à la seconde, il faut faire disparaître une composante et en créer une autre. Le changement de vitesse existe même si la longueur de la flèche reste identique.\n\nÀ l’entrée d’un virage, les composantes valent (3, 0) en m/s. À la sortie, elles valent (0, 3). La différence finale moins initiale donne (−3, 3) en m/s. Sa norme vaut √18 ≈ 4,24 m/s. Si le virage dure deux secondes, la norme de l’accélération moyenne vaut environ 2,12 m/s². Cette moyenne vectorielle ne décrit pas toutes les directions rencontrées."
+      ],
+      [
+        "De la position à une vitesse locale",
+        "Un film fournit trois positions successives. À 0,9 s, le centre du robot est à 0,81 m. À 1,0 s, il est à 1,00 m. À 1,1 s, il est à 1,21 m. Combien indique un compteur idéal vers 1 s ? La première tranche donne 1,9 m/s et la suivante 2,1 m/s.\n\nEntre les deux images extrêmes, le déplacement de 0,40 m s’effectue en 0,20 s. Le rapport donne 2,0 m/s. On l’attribue au milieu de l’intervalle comme estimation locale. Pour une position quadratique en temps, cette estimation centrée est exacte en l’absence d’erreur de mesure.\n\nSuppose une erreur maximale de 2 mm sur chaque position. Dans la différence, les erreurs peuvent s’ajouter jusqu’à 4 mm. En divisant par 0,20 s, cela donne jusqu’à 0,02 m/s sur le rapport. Avec 0,02 s entre les images extrêmes, on obtient 0,20 m/s. Raccourcir la durée rapproche du calcul instantané mais amplifie les erreurs de position."
+      ],
+      [
+        "Accélérer vers les coordonnées croissantes",
+        "Un mobile passe de +2 à +5 m/s en 3 s. La variation de vitesse vaut +5 − (+2) = +3 m/s. Son accélération moyenne vaut donc +3 m/s ÷ 3 s = +1 m/s². L’unité se lit comme une variation d’un mètre par seconde de vitesse pour chaque seconde écoulée. La valeur moyenne vaut à tout instant seulement si l’accélération est constante sur cette phase.\n\nSur un axe, un mobile qui passe de −5 à −2 m/s en 3 s a une accélération moyenne de [−2 − (−5)] ÷ 3 = +1 m/s². Il avance toujours vers les coordonnées décroissantes, mais sa célérité passe de 5 à 2 m/s. Pour une accélération instantanée, compare des vitesses sur des durées de plus en plus courtes. Si la pente de v(t) possède une limite à cet instant, elle donne l’accélération locale. [1]\n\nImagine un mobile à −2 m/s avec une accélération constante de +1 m/s². À chaque seconde, ajoute une unité à sa vitesse signée. Tu obtiens −1, puis 0, puis +1 m/s. La rapidité diminue jusqu’à l’arrêt, puis augmente. La même accélération produit deux effets successifs.\n\nEn une dimension, la dérivée de v² vaut 2va. Si v et a ont le même signe, le carré de la vitesse augmente. Si leurs signes sont opposés, il diminue. À v = 0, ce produit est nul. Il faut regarder le mouvement au voisinage de l’instant pour savoir si l’objet repart."
+      ],
+      [
+        "Une pente et une aire sur le même tracé",
+        "Le laboratoire part du repos. Règle l’accélération à 2 m/s². À 1, 2 et 3 s, les vitesses valent 2, 4 et 6 m/s. Un graphique de la vitesse en fonction du temps donne une droite dont la pente vaut 2 m/s². La vitesse finale est la hauteur du dernier point.\n\nCalcule aussi la surface du triangle sous la droite. Sa base vaut 3 s et sa hauteur 6 m/s. Il représente 9 m de déplacement. Multiplier la vitesse finale par toute la durée donnerait 18 m. Ce calcul attribuerait au mobile sa vitesse maximale dès le départ.\n\nLa vitesse moyenne pendant la première seconde vaut 1 m/s, puis 3 m/s et enfin 5 m/s sur les deux intervalles suivants. Les distances valent donc 1, 3 et 5 m. Le total de 9 m confirme l’aire. Les écarts de 2 m entre distances successives reflètent ici l’accélération constante et les intervalles égaux."
+      ],
+      [
+        "Pourquoi l’accélération vise le centre",
+        "Dans un cercle parcouru à allure constante, le vecteur vitesse est tangent à la trajectoire, mais sa direction tourne sans cesse. La différence entre deux vecteurs vitesse proches a une direction qui tend vers le centre lorsque l’intervalle diminue. Pour un rayon r, la norme de cette accélération vaut v²/r, où v désigne ici la norme de la vitesse.\n\nÀ 2 m/s sur un cercle de rayon 2 m, on obtient (2 m/s)² ÷ 2 m = 2 m/s². La direction de l’accélération répond à ce qui change dans le mouvement. Dans ce cas, elle est perpendiculaire à la vitesse instantanée et ne fait pas augmenter sa norme. Pour expliquer un autre trajet, distingue d’abord la partie du changement qui porte sur l’allure et la partie qui porte sur la direction.\n\nPour préparer l’enquête, calcule aussi le cas d’un robot roulant à 1 m/s sur un cercle de rayon 0,50 m. On obtient 2 m/s². Les deux exemples donnent la même accélération avec des rayons et des vitesses différents. [5]\n\nLorsque le rayon tourne d’un petit angle Δθ, la tangente tourne du même angle. La pointe du vecteur vitesse décrit un petit arc de longueur v Δθ si l’on dessine les vitesses à partir d’une origine commune. Pour un angle qui tend vers zéro, la corde approche cette longueur. Or Δθ / Δt tend vers v/r. Le rapport des variations de vitesse à la durée tend donc vers v × v/r."
+      ],
+      [
+        "Atelier de lecture de positions",
+        "Un robot passe aux positions 0, 1, 4 et 9 m aux dates 0, 1, 2 et 3 s. Une étudiante affirme qu’il avance uniformément à 3 m/s puisqu’il parcourt 9 m en 3 s. Vérifie sa moyenne puis cherche une loi compatible avec tous les relevés.\n\nLa vitesse moyenne vaut bien +3 m/s. Les déplacements successifs valent 1, 3 et 5 m pendant des durées égales. Ils excluent une vitesse constante. Les secondes différences valent toutes deux 2 m. Divisées par le carré du pas de 1 s, elles suggèrent 2 m/s². Un modèle de départ au repos avec cette accélération prévoit x = t² en unités SI, donc 16 m à 4 s. Vérifie ce point avec une mesure gardée à part."
+      ]
+    ],
+    "deep": {
+      "0-3": "Calculer une variation vectorielle",
+      "1-2": "Pourquoi des images plus proches peuvent gêner",
+      "2-3": "Justifier la règle des signes",
+      "3-2": "Retrouver les déplacements seconde par seconde",
+      "4-3": "Dériver la relation à partir d’un petit angle",
+      "5-1": "Corrigé et prédiction vérifiable"
+    },
+    "prompts": [
+      "Quelles mesures compléteront celles du compteur sur un circuit ?",
+      "À quelle cadence filmer si la position est incertaine de 2 mm ?",
+      "Comment traiter un intervalle qui contient un changement de sens ?",
+      "Deux accélérations variables peuvent-elles donner la même vitesse finale ?",
+      "À rayon fixé, comment vérifier expérimentalement la dépendance en v² ?",
+      "Quel mouvement irrégulier entre les mesures pourrait passer inaperçu ?"
+    ],
+    "examples": {},
+    "sources": [
+      [
+        "4-4-uniform-circular-motion",
+        "4.4 Uniform and Nonuniform Circular Motion",
+        "Accélération normale et rayon de courbure."
+      ]
+    ],
+    "cycleOne": true,
+    "offsets": [
+      2,
+      2,
+      4,
+      3
+    ]
+  },
+  "prevoir-mouvement": {
+    "steps": [
+      [
+        "Découper le trajet",
+        5,
+        "Distance totale = distance du délai + freinage",
+        "Les deux distances s’ajoutent si le sens ne change pas.",
+        "Date la commande puis l’effet réel.",
+        "Faire commencer le ralentissement à la détection sans le vérifier."
+      ],
+      [
+        "Calculer l’instant d’arrêt",
+        5,
+        "t arrêt = −v₀/a",
+        "Il faut que v₀ et a soient de signes opposés pour obtenir une durée positive.",
+        "Fixe la fin de validité de la formule.",
+        "Accepter une durée négative comme une attente future."
+      ],
+      [
+        "Mesurer l’aire du freinage",
+        5,
+        "Δx = ½(v₀ + v finale) Δt pour v affine",
+        "Une vitesse affine varie à taux constant.",
+        "Vérifie la forme du tracé entre les extrémités.",
+        "Appliquer la moyenne des deux vitesses à toute courbe."
+      ],
+      [
+        "Construire la position",
+        5,
+        "x(t) = x₀ + v₀t + ½at²",
+        "Cette loi vaut sur une phase d’accélération constante.",
+        "Indique la position et la vitesse initiales.",
+        "Oublier la contribution de la vitesse déjà acquise."
+      ],
+      [
+        "Choisir entre deux modèles",
+        5,
+        "Résidu = position mesurée − position prévue",
+        "Réserve une mesure qui ne servira pas à construire la loi.",
+        "Annonce le critère avant de découvrir la mesure.",
+        "Réajuster la loi sur le point censé la vérifier."
+      ],
+      [
+        "Préparer l’épreuve du cycle",
+        5,
+        "x′(t) = x(t) − Ut pour des origines initialement confondues",
+        "Les deux axes sont parallèles, orientés de la même façon, et la translation est uniforme.",
+        "Présente les données, le modèle, le test et les limites.",
+        "Confondre origine mobile et point de départ du robot."
+      ]
+    ],
+    "sections": [
+      [
+        "Quand le frein commence-t-il à agir ?",
+        "Pour estimer la place nécessaire à l’arrêt d’un chariot, commence par distinguer les phases. Avant que le freinage ne commence, la vitesse peut rester constante pendant un délai. Après son déclenchement, elle décroît. Il faut une règle de mouvement pour chaque phase et une indication du moment où elle s’applique.\n\nSupposons un chariot roulant à 0,30 m/s et un freinage qui réduit sa vitesse de 0,60 m/s chaque seconde. Choisissons l’avant comme sens positif, et prenons l’origine des temps au début du freinage. Sur cette phase, l’accélération constante vaut −0,60 m/s². La distance du délai éventuel s’ajoute à part, avec le modèle approprié à ce délai. [1]\n\nSur une vidéo, marque trois événements. La diode de commande s’allume, les distances entre images successives commencent à diminuer, puis la position se stabilise. Le premier intervalle renseigne le délai de réponse. Le second renseigne le freinage lui-même. Une seule durée globale ne permet pas de retrouver ces deux informations.\n\nAvec 0,40 s de délai à vitesse constante de 0,30 m/s, le mobile avance encore de 0,12 m avant le début du ralentissement. Cette distance n’est pas comprise dans le calcul qui prend le début du freinage comme origine. À 0,60 m/s, un délai identique ajoute 0,24 m. La contribution du délai est proportionnelle à la vitesse initiale."
+      ],
+      [
+        "Résoudre une équation de vitesse",
+        "Sous accélération constante, la variation de vitesse au bout d’une durée t vaut at. En partant de v₀, la vitesse s’écrit donc v(t) = v₀ + at. Quand le chariot s’arrête, v(t) = 0. En remplaçant, on obtient 0 = 0,30 − 0,60t, soit t = 0,50 s. Les unités se vérifient en divisant des mètres par seconde par des mètres par seconde carrée : on obtient des secondes.\n\nOn utilise l’équation jusqu’à cet instant. Au-delà, le modèle algébrique continuerait à diminuer v et produirait une vitesse négative. Pour affirmer que le chariot repartirait en arrière, il faudrait connaître les forces et la commande après l’arrêt. Cette étape montre comment un résultat fixe la fin d’une phase du modèle. [1]\n\nSi le chronomètre part à la commande et que le frein agit après 0,40 s, le temps de freinage écoulé vaut t − 0,40 en secondes. Entre 0,40 et 0,90 s, la vitesse en m/s vaut 0,30 − 0,60(t − 0,40). À 0,40 s, cette expression redonne 0,30 m/s. À 0,90 s, elle donne zéro. Tester les deux bornes évite une erreur de raccordement."
+      ],
+      [
+        "Deux profils avec les mêmes extrémités",
+        "Dans le graphe vitesse–temps, le déplacement est l’aire orientée sous la courbe. Pendant ce freinage, la vitesse reste positive ou nulle et décroît de 0,30 à 0 en 0,50 s. L’aire du triangle vaut ½ × 0,50 s × 0,30 m/s = 0,075 m, soit 7,5 cm. À vitesse affine, on peut aussi prendre la moyenne des deux extrémités, 0,15 m/s, puis multiplier par 0,50 s.\n\nCompare une seconde trajectoire avec une attente à 0,30 m/s pendant 0,40 s, suivie d’un freinage uniforme en 0,10 s. Le rectangle suivi du triangle donne 0,30 × 0,40 + (0,30 ÷ 2) × 0,10 = 0,135 m, soit 13,5 cm au lieu de 7,5 cm. Les deux vitesses extrêmes et la durée totale sont les mêmes. La forme de la courbe change le résultat. Enfin, lorsque a est constante tout au long de la phase, l’aire du trapèze est (v₀ + v(t))t/2 = v₀t + ½at². En ajoutant x₀, on obtient la position x(t). [1]\n\nAttention aux deux expériences. Avec 0,40 s de délai puis 0,50 s de freinage, le total vaut 12 + 7,5 = 19,5 cm en 0,90 s. Le profil de 13,5 cm ne freine que pendant 0,10 s. Sa décélération a une intensité de 3 m/s².\n\nEn remplaçant le temps d’arrêt par v₀/|a| dans l’aire triangulaire, on obtient d = v₀²/(2|a|) pour un freinage uniforme sans délai. À 0,60 m/s avec une décélération de 0,60 m/s², la distance vaut 0,30 m. Doubler la vitesse a quadruplé la distance de freinage. Une distance de délai s’ajouterait séparément."
+      ],
+      [
+        "Que faut-il connaître au départ ?",
+        "Le laboratoire propose un autre mobile. Il commence à l’origine avec une vitesse de 1 m/s et garde une accélération constante pendant trois secondes. Sans accélération, il atteint 3 m. Pour a = 2 m/s², le terme ½ × 2 × 3² ajoute 9 m. La position prévue atteint 12 m. Vérifie les deux réglages dans le simulateur.\n\nAvec a = −1 m/s², le même modèle donne 3 − 4,5 = −1,5 m. Cette fois, la consigne maintient l’accélération après le passage à vitesse nulle. Le mobile repart dans l’autre sens. La position finale négative ne dit pas combien de mètres il a parcourus.\n\nEn unités SI, v = 1 − t s’annule à 1 s. La position à cet instant vaut 1 − ½ = 0,50 m. Le mobile effectue 0,50 m vers l’avant puis 2 m vers l’arrière pour rejoindre −1,50 m. La distance parcourue vaut 2,50 m, alors que le déplacement signé vaut −1,50 m. Il fallait examiner la vitesse avant de soustraire les positions."
+      ],
+      [
+        "Ajuster des paramètres puis prévoir",
+        "Un mobile est à 1 m au départ, 2 m après une seconde et 5 m après deux secondes. On propose un mouvement uniforme reliant le premier et le dernier point. La pente vaut (5 − 1) / 2 = 2 m/s. À une seconde, ce modèle donne 3 m. Le résidu vaut −1 m.\n\nUn second modèle, en mètres et secondes, est x = 1 + t². Il passe par les trois observations et prévoit 10 m après trois secondes. Fixons pour l’exercice une tolérance de 0,15 m en valeur absolue. La mesure indépendante fictive vaut 9,90 m. Le résidu de −0,10 m respecte cette tolérance.\n\nOn pourrait ajouter à la position calculée un terme proportionnel à t(t − 1)(t − 2) en utilisant les valeurs numériques en secondes. Il s’annule aux trois dates de départ, mais vaut six fois le coefficient à trois secondes. Plusieurs courbes peuvent donc traverser exactement les mêmes points. Une hypothèse physique et des observations indépendantes permettent de les départager."
+      ],
+      [
+        "Travaux pratiques sur une piste graduée",
+        "Filme de côté un objet roulant sur une piste horizontale avec une règle dans le plan du mouvement. Garde la caméra fixe, vise perpendiculairement à la piste et suis le même point. Note les positions à intervalles réguliers. Réserve la dernière image et estime l’incertitude de lecture en répétant le pointage. Si tu ne peux pas filmer, utilise le jeu fictif suivant.\n\nAux dates 0, 1 et 2 s, le mobile occupe les positions 0, 0,50 et 2,00 m. Compare un mouvement uniforme et une accélération constante depuis le repos. Calcule la vitesse à 2 s dans le repère du sol puis depuis un chariot avançant à 0,75 m/s. Prévois la position au sol à 3 s. Retient-on le modèle si la lecture vaut 4,44 m pour une tolérance fixée à 0,08 m ?\n\nLe modèle uniforme reliant les extrémités prévoit 1 m à 1 s. Il manque le point intermédiaire de 0,50 m. La loi x = ½t² en unités SI reproduit les trois points. Son accélération vaut 1 m/s² et sa vitesse à 2 s vaut 2 m/s, soit 1,25 m/s depuis le chariot. À 3 s, la prévision au sol vaut 4,50 m. Le résidu de −0,06 m respecte la tolérance. Dans le compte rendu, précise le repère, les dates, les unités et le point suivi. Présente les écarts observés et explique comment tu vérifierais l’échelle de l’image, la régularité des dates et la répétabilité de la trajectoire."
+      ]
+    ],
+    "deep": {
+      "0-3": "Estimer la place prise par le délai",
+      "1-2": "Changer l’origine des temps",
+      "2-3": "Doubler la vitesse d’entrée",
+      "3-2": "Calculer la distance avec changement de sens",
+      "4-2": "Pourquoi garder une mesure à part ?",
+      "5-2": "Corrigé du TP et trame du compte rendu"
+    },
+    "prompts": [
+      "Quel capteur permettrait de dater le début du ralentissement ?",
+      "Une vitesse mesurée nulle sur une image garantit-elle l’arrêt définitif ?",
+      "Quelle mesure supplémentaire distinguerait les deux profils ?",
+      "Comment déterminer v₀ si la première image est manquante ?",
+      "Que révèle une suite de résidus de même signe qui grandissent ?",
+      "Comment la perspective de la caméra pourrait-elle imiter une accélération ?"
+    ],
+    "examples": {},
+    "sources": [],
+    "cycleOne": true,
+    "offsets": [
+      1,
+      2,
+      0,
+      2
+    ]
+  }
+});
+
+// Les graphiques utilisent les valeurs du cours dans leurs unités physiques.
+function cycleOneFigure(id,i,{fig,line,label,arrow,bars,ink,blue,green,gold}){
+ const dot=(x,y,c=blue,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const fmt=n=>String(n).replace('.',',');
+
+ const plot=(caption,unit,xs,ys,series,xunit='t (s)')=>{
+  const X=x=>54+238*(x-xs[0])/(xs.at(-1)-xs[0]);
+  const Y=y=>145-109*(y-ys[0])/(ys.at(-1)-ys[0]);
+  let body=label(73,20,unit)+label(328,165,xunit);
+  for(const x of xs)body+=line('M'+X(x)+' 36V145','#dae7e4')+label(X(x),166,fmt(x));
+  for(const y of ys)body+=line('M54 '+Y(y)+'H292',y===0?ink:'#dae7e4')+label(29,Y(y)+5,fmt(y));
+  body+=line('M54 36V145');
+  for(const [values,c=blue,style] of series){
+   const path=values.map(([x,y])=>X(x)+' '+Y(y)).join('L');
+   if(style==='area')body+=`<path d="M${path}L${X(values.at(-1)[0])} ${Y(0)}H${X(values[0][0])}Z" fill="${c}" opacity=".17"/>`;
+   if(style!=='dots')body+=line('M'+path,c);
+   if(style!=='curve')body+=values.map(([x,y])=>dot(X(x),Y(y),c)).join('');
+  }
+  return fig(caption,body);
+ };
+ const axis=(caption,xs,extra)=>fig(caption,line('M22 104H335')+xs.map(([x,t])=>line('M'+x+' 98v12')+label(x,134,t)).join('')+extra);
+ if(id==='intro-physique'){
+  if(i===0)return fig('À chaque passage au centre, regarde le sens. De gauche à droite, le premier et le troisième passages délimitent une période.',
+   [0,1,2].map(n=>{const x=62+n*118;return line(`M${x} 30v65`)+dot(x,30,ink)+dot(x,95,n===1?gold:blue,11)+arrow(x+(n===1?32:-32),119,64,n===1?180:0,n===1?gold:blue)+label(x,152,['Départ','Retour','Un cycle'][n]);}).join(''));
+  if(i===1)return fig('Mesure L depuis le pivot jusqu’au centre de la bille. Le rayon du lest fait partie de la longueur utile.',
+   line('M42 25H162M102 25V132')+dot(102,132,blue,20)+dot(102,132,'white',4)+dot(102,25,ink)+line('M127 25H200M127 132H200',green)+arrow(180,26,105,90,green)+label(242,31,'Pivot')+label(205,84,'L',green)+label(266,137,'Centre du lest'));
+  if(i===3)return plot('Quand la longueur quadruple, le carré de la période quadruple aussi. Les points sont calculés avec g = 9,81 m/s².','T² (s²)',[0,.2,.4,.6,.8],[0,1,2,3,4],[[[0,.2,.4,.8].map(x=>[x,4*Math.PI**2*x/9.81])]],'L (m)');
+  if(i===5)return bars('Durées de dix oscillations, en secondes. Les trois séries encadrent la prévision de 12,69 s.',[['Essai A',12.6,'12,6 s'],['Essai B',12.8,'12,8 s'],['Essai C',12.7,'12,7 s'],['Modèle',12.69,'12,69 s',gold]],12);
+ }
+ if(id==='mesures'){
+  if(i===0)return fig('Un tour sans glisser déroule une longueur πD sur le sol. Les deux roues représentent le départ et l’arrivée.',
+   [70,290].map(x=>`<circle cx="${x}" cy="81" r="35" fill="#dbeae7" stroke="${blue}" stroke-width="3"/>`+line('M'+x+' 46v70',blue)+dot(x,116,gold)).join('')+line('M16 119H344')+arrow(70,139,220,0,green)+label(180,164,'πD ≈ 47,1 cm',green)+label(180,75,'D = 15 cm')+label(70,28,'Départ')+label(290,28,'Arrivée'));
+  if(i===1)return fig('Une pastille par lecture. A répète trois fois le même écart. B se disperse autour de la référence de 15,0 cm.',
+   line('M135 25V139',green)+label(52,54,'A')+label(52,110,'B')+[0,1,2].map(n=>dot(300,35+n*14,gold,6)+dot(80+55*n,105,blue,6)).join('')+line('M70 136H317')+[14.9,15,15.1,15.2,15.3].map((n,k)=>label(80+55*k,158,n.toFixed(1).replace('.',','))).join('')+label(32,158,'cm'));
+  if(i===2)return plot('Écart à la référence. Le bleu garde un décalage constant. En orange, l’écart double quand la longueur double.','Écart (cm)',[0,10,20],[0,.2,.4],[[[[0,.2],[10,.2],[20,.2]],blue],[[[0,0],[10,.2],[20,.4]],gold]],'L (cm)');
+  if(i===4)return bars('Pour une dispersion estimée de 0,10 cm, la contribution de répétabilité à l’incertitude de la moyenne (en cm) diminue avec le nombre de lectures.',[3,12,48].map(n=>[n+' lectures',.1/Math.sqrt(n),fmt((.1/Math.sqrt(n)).toFixed(3))]),2650);
+ }
+ if(id==='maths-physicien'){
+  if(i===0)return plot('La ligne bleue représente une progression uniforme. En orange, le chariot attend une seconde. Le relevé à 1 s les distingue.','x (m)',[0,1,2,3],[0,1,2,3,4,5],[[[[0,2],[1,3],[3,5]]],[[[0,2],[1,2],[3,5]],gold]]);
+  if(i===2)return plot('Sur la courbe bleue, la droite orange relie les relevés à 1 et 2 s. Sa pente vaut 3 m/s.','x (m)',[0,1,2],[0,2,4,6],[[Array.from({length:41},(_,k)=>[k/20,2+(k/20)**2]),blue,'curve'],[[[1,3],[2,6]],gold]]);
+  if(i===3)return plot('Pendant trois secondes dans chaque sens, les aires +3 m et −3 m se compensent. La distance parcourue vaut 6 m.','v (m/s)',[0,3,6],[-1,0,1],[[[[0,1],[3,1]],green,'area'],[[[3,-1],[6,-1]],gold,'area']]);
+  if(i===4)return fig('Le bateau avance en diagonale. Les deux projections perpendiculaires de 3 m et 4 m donnent une distance de 5 m.',
+   arrow(120,146,90,0,green)+arrow(210,146,120,-90,green)+arrow(120,146,150,-53.13,blue)+label(168,167,'3 m · Est')+label(269,89,'4 m · Nord')+label(132,75,'5 m',blue)+label(74,146,'Départ')+dot(120,146));
+ }
+ if(id==='referentiels'){
+  if(i===0)return fig('La tasse garde la même place dans le wagon. Sur le quai, sa position se décale de 4 m.',
+   [0,1].map(n=>{const x=62+n*125,y=35+n*72;return label(30,y+14,n?'2 s':'0 s')+line(`M${x} ${y-15}h110v41h-110Z`,blue)+line(`M${x+40} ${y-5}l4 15h18l4 -15Z`,gold)+line(`M54 ${y+28}H335`)+dot(x+53,y+28,gold);}).join('')+label(115,160,'0 m')+label(240,160,'4 m'));
+  if(i===2)return axis('À 3 s, le mobile est à 8 m du zéro fixe et à 2 m devant l’origine du chariot.',[[40,'0 m'],[235,'6 m'],[300,'8 m']],arrow(40,70,195,0,blue)+arrow(235,70,65,0,gold)+label(135,51,'Origine mobile',blue)+label(268,47,'+2 m',gold));
+  if(i===3)return fig('La bille recule de 0,10 m dans le chariot. Sur la même seconde, elle avance de 0,30 m par rapport au sol.',
+   arrow(82,53,192,0,blue)+arrow(274,83,48,180,gold)+arrow(82,121,144,0,green)+label(177,32,'Chariot +0,40 m',blue)+label(157,88,'Bille −0,10 m',gold)+label(153,148,'Bilan +0,30 m',green));
+  if(i===5)return plot('A en bleu part derrière B en orange. L’intersection à 12 s donne le lieu de rencontre, à 14,4 m.','x (m)',[0,4,8,12,16],[0,6,14.4,20],[[[[0,0],[12,14.4],[16,19.2]]],[[[0,6],[12,14.4],[16,17.2]],gold]]);
+ }
+ if(id==='vitesse-acceleration'){
+  if(i===0)return fig('Même point de départ pour les deux vitesses. La flèche orange joint leurs pointes et représente la variation du vecteur vitesse.',
+   arrow(115,139,104,0,blue)+arrow(115,139,104,-90,green)+arrow(219,139,147,-135,gold)+label(61,32,'Sortie',green)+label(260,146,'Entrée',blue)+label(230,77,'Variation',gold));
+  if(i===2)return plot('La vitesse signée augmente de 1 m/s chaque seconde. Le mobile ralentit jusqu’à 2 s puis repart en sens inverse.','v (m/s)',[0,1,2,3],[-2,-1,0,1],[[[[0,-2],[1,-1],[2,0],[3,1]]]]);
+  if(i===3)return plot('La pente vaut 2 m/s². L’aire colorée, égale à la moitié du rectangle de 3 s par 6 m/s, représente 9 m.','v (m/s)',[0,1,2,3],[0,2,4,6],[[[[0,0],[1,2],[2,4],[3,6]],blue,'area']]);
+  if(i===4)return fig('En mouvement circulaire uniforme, la vitesse est tangente au cercle et l’accélération est dirigée vers le centre.',
+   '<circle cx="139" cy="93" r="68" fill="none" stroke="#90b5ad" stroke-width="3"/>'+dot(139,93,ink)+dot(207,93,ink)+arrow(207,93,64,-90,blue)+arrow(207,93,65,180,gold)+label(261,37,'Vitesse',blue)+label(163,119,'Accélération',gold)+label(106,84,'Centre'));
+ }
+ if(id==='prevoir-mouvement'){
+  if(i===0)return plot('Après 0,40 s de délai, le freinage dure 0,50 s. Les deux surfaces représentent 12 cm et 7,5 cm.','v (m/s)',[0,.4,.9],[0,.15,.3],[[[[0,.3],[.4,.3]],gold,'area'],[[[.4,.3],[.9,0]],green,'area']]);
+  if(i===2)return plot('Même durée de 0,50 s. Le freinage immédiat en bleu couvre 7,5 cm. Le freinage tardif en orange couvre 13,5 cm.','v (m/s)',[0,.2,.4,.5],[0,.15,.3],[[[[0,.3],[.5,0]],blue,'area'],[[[0,.3],[.4,.3],[.5,0]],gold]]);
+  if(i===3)return plot('Maintenir une accélération de −1 m/s² conduit à un demi-tour à 1 s. La coordonnée revient à zéro à 2 s.','x (m)',[0,1,2,3],[-1.5,-1,-.5,0,.5],[[Array.from({length:61},(_,k)=>[k/20,k/20-.5*(k/20)**2]),blue,'curve'],[[[1,.5],[3,-1.5]],gold,'dots']]);
+  if(i===4)return plot('La loi uniforme en orange manque le point à 1 s. La courbe bleue prévoit 10 m à 3 s. Les trois points de départ sont en vert.','x (m)',[0,1,2,3],[0,2,5,10],[[Array.from({length:61},(_,k)=>[k/20,1+(k/20)**2]),blue,'curve'],[[[0,1],[3,7]],gold],[[[0,1],[1,2],[2,5]],green,'dots']]);
  }
 }
