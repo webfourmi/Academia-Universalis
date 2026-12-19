@@ -1,6 +1,8 @@
 # Charte d’Academia Universalis
 
-Édition consolidée du 4 décembre 2026 · Référence du dépôt.
+Édition consolidée du 19 décembre 2026 · Référence du dépôt.
+
+La présente édition complète celle du 4 décembre 2026 par la section 4 septies.
 
 Charte fondatrice et cahier des charges · 26 novembre 2026
 Sapere aude — Ose savoir. Un monde, mille regards, une quête du savoir.
@@ -274,6 +276,21 @@ Un chapitre ne peut passer en réception s’il comporte un saut de raisonnement
 **Quiz de fin de cours.** Lors de chaque réécriture, mettre à jour le quiz en même temps que le chapitre. Chaque cours réécrit présente au moins cinq questions corrigées. Les questions couvrent plusieurs objectifs, avec des repères de compréhension, une application et un transfert ou une analyse de limite selon la discipline. Chaque énoncé donne le raisonnement, le document ou les données nécessaires pour répondre. Un QCM propose des réponses plausibles et une seule réponse correcte. Chaque correction explique le raisonnement et renvoie au passage utile. Les quiz plus longs et les tentatives enregistrées sont conservés.
 
 Le [dossier de mise en œuvre](excellence-editoriale/REPRISE.md) consigne les contrôles éditoriaux et techniques. Les passes assistées sont datées et décrites comme telles. La décision sur le style et une éventuelle expertise humaine indépendante ont chacune leur propre statut.
+
+## 4 septies. Lecture progressive et illustrée · 19 décembre 2026
+
+Ces modalités précisent les trois niveaux de lecture déjà prévus par la charte. Elles concernent toutes les disciplines, dans les cours généraux et les cursus spécialisés. Leur déploiement se vérifie chapitre par chapitre.
+
+- **Essentiel.** Une question concrète ouvre la séquence. Le texte définit les notions nécessaires, explique le mécanisme et propose une application. Un repère de synthèse aide à reformuler la réponse. Les ressources externes restent facultatives.
+- **Universitaire.** Le même fil de lecture donne accès aux étapes du raisonnement, aux preuves, aux données commentées, aux hypothèses et aux erreurs fréquentes. Les approfondissements peuvent être repliés séparément.
+- **Recherche.** Une enquête relie une publication ou un document identifié à une question précise. Distinguer ce qui est observé, la méthode employée, les conclusions possibles et les limites. Proposer une explication concurrente ou une vérification.
+
+Le sélecteur reste accessible pendant la lecture. Un changement de niveau garde le passage en vue ou ramène au titre de la partie repliée. Il ne valide aucune activité. Le sommaire, les renvois et la reprise de lecture permettent de retrouver un passage sans parcourir tout le chapitre.
+
+Un schéma répond à une question et s’insère près de l’explication. Fournir une légende, une alternative textuelle, la provenance, les unités et les échelles utiles. Signaler les représentations simplifiées, les données fictives et les limites des modèles. Vérifier la lisibilité sur téléphone et l’accès hors connexion, y compris dans les copies de cours.
+
+Lors d’une refonte, conserver les identifiants et les passages annotés ou prévoir leur migration vérifiée. Tester la navigation entre niveaux, le retour au cours depuis chaque quiz, les sauvegardes, les notes et les résultats antérieurs. La vérification des cinq questions corrigées inclut les exercices d’application déjà comptés dans le quiz.
+
 
 ## 5. Feuille de route
 V0.1 : socle, 32 matières et 40 thèmes de première année. V0.2 : charte, atlas documentaire,
