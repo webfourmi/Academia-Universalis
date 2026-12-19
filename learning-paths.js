@@ -88,6 +88,82 @@ function pathRequirements(course,lesson,view,mathQuiz) {
   return evidence;
 }
 
+// Même sélection que dans les objectifs. Aucun état de validation supplémentaire.
+function installQuickPath(view,buttons,requirements){
+  const body=view.querySelector('[data-learning-section="cours"] > .lesson-group-body');
+  if(!body)return ()=>{};
+  const pilot=body.querySelector('.power-switch');
+  if(pilot){
+    pilot.classList.add('quick-path');
+    pilot.querySelectorAll('button').forEach((el,i)=>el.dataset.quickLevel=learningPaths[i].id);
+    return ()=>{};
+  }
+  const bar=document.createElement('div');
+  bar.className='quick-path';
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Parcours de lecture rapide');
+  const menu=document.createElement('details');
+  menu.className='quick-path-menu';
+  const summary=document.createElement('summary');
+  const list=document.createElement('ul');
+  menu.append(summary,list);
+  const links=requirements.map(item=>{
+    const row=document.createElement('li');
+    const link=document.createElement('button');
+    link.type='button';
+    link.className='title-action';
+    link.textContent=item.label;
+    link.onclick=()=>{
+      if(view.querySelector('.reading-immersive')&&!body.contains(document.getElementById(item.anchor))){
+        view.querySelector('[data-focus]')?.click();
+      }
+      jumpToStudySection(item.anchor);
+    };
+    row.append(link);
+    list.append(row);
+    return row;
+  });
+  const quick=learningPaths.map(({id,label},i)=>{
+    const choice=document.createElement('button');
+    choice.type='button';
+    choice.textContent=label;
+    choice.dataset.quickLevel=id;
+    choice.disabled=buttons[i].disabled;
+    if(choice.disabled)choice.title=buttons[i].title;
+    choice.onclick=()=>{
+      if(choice.getAttribute('aria-pressed')==='true')return;
+      // Le panneau Objectifs change de hauteur au-dessus du cours.
+      const reading=menu.nextElementSibling;
+      const before=reading?.getBoundingClientRect().top;
+      const keep=before<bar.getBoundingClientRect().bottom+12;
+      buttons[i].click();
+      if(keep){
+        const delta=reading.getBoundingClientRect().top-before;
+        if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+      }
+    };
+    bar.append(choice);
+    return choice;
+  });
+  const reading=body.querySelector('#lesson-reading')||body.firstElementChild;
+  reading.before(bar,menu);
+  let current=-1;
+  return chosen=>{
+    if(current===chosen)return;
+    current=chosen;
+    quick.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
+    let count=0;
+    links.forEach((row,i)=>{
+      const item=requirements[i];
+      row.hidden=item.level>chosen||!document.getElementById(item.anchor);
+      if(!row.hidden)count++;
+    });
+    const path=learningPaths[chosen];
+    summary.textContent=path.label+' · '+count+' activité'+(count===1?'':'s')+' · '+path.duration;
+    menu.hidden=count===0;
+  };
+}
+
 function bindLessonPath(view,course,lesson,mathQuiz,customRequirements) {
   const root=view.querySelector('[data-learning-path]');
   if(!root)return;
@@ -121,9 +197,11 @@ function bindLessonPath(view,course,lesson,mathQuiz,customRequirements) {
   picker.append(...buttons);
   const content=document.createElement('div');
   root.replaceChildren(progress,picker,content);
+  const syncQuick=installQuickPath(view,buttons,requirements);
   const render=()=>{
     const record=state();
     const chosen=Math.min(record.selected??0,maxLevel);
+    syncQuick(chosen);
     const attained=record.level??-1;
     const evidence=requirements.map(item=>{
       const grade=item.grade?.();
