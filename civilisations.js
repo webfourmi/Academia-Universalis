@@ -890,7 +890,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     ${charterDocument}${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
       ${readingGroups(lesson.sources,([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li value="${sourceIndex+1}" id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small><div class="source-return"></div></li>`)}
+        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small>${key==='biologie-marine'?marineDocumentGuide(lesson,sourceIndex):''}<div class="source-return"></div></li>`)}
 `:''}`;
   const application=lesson.activity?learningSection('exercice-1',
     exerciseHeading(1,lesson.exerciseTitle||'Exercice d’application',lesson.exerciseDifficulty,

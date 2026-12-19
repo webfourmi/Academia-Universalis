@@ -7,3 +7,10 @@ for(const l of lessons){
  assert.deepEqual(new Set(urls.map(url=>tiers.get(url))),new Set([0,1,2]),l.id);
 }
 console.log('Cycle I · trois niveaux couverts dans les huit bibliographies.');
+const guides=new Function(fs.readFileSync('biologie-marine-data.js','utf8')+';return marineDocumentGuides')();
+for(const l of lessons){
+ const rows=guides[l.id];
+ assert.deepEqual(rows.map(([n])=>tiers.get(l.sources[n-1][3])),[0,1,2],l.id);
+ assert.ok(rows.every(([,q,a])=>q.includes('?')&&a.length>80));
+}
+console.log('24 lectures guidées et corrigées au niveau attendu.');

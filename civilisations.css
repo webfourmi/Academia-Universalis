@@ -913,3 +913,6 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .reading-badge { display:inline-block; font-size:.86rem; padding:.15rem .6rem; border:1px solid currentColor; border-radius:1rem; }
 .reading-filter button { min-width:0; padding-inline:.3rem; }
 @media print { .reading-group { display:block; } }
+.marine-document { margin-block:.6rem; padding:.75rem; border-inline-start:.2rem solid currentColor; background:color-mix(in srgb,currentColor 5%,transparent); }
+.marine-document p { margin-block:.4rem; }
+.marine-document summary { padding-block:.5rem; }

@@ -3640,3 +3640,52 @@ function marineFigure(id,i){
  default:return '';
  }
 }
+
+// Numéros bibliographiques historiques et pistes de correction rédigées pour le cours.
+const marineDocumentGuides={
+ 'ocean-monde-vivant':[
+  [2,'Deux plongeurs descendent à 15 m, l’un en eau claire, l’autre après une crue. Lequel reçoit le plus de lumière à éclairement de surface égal ?','Les particules en suspension diffusent ou absorbent une partie de la lumière. Une eau plus trouble laisse généralement parvenir moins de lumière au plongeur, même à profondeur identique.'],
+  [1,'Au-dessus d’un plateau continental, une méduse nage à deux mètres du fond. Faut-il la classer dans le benthos ?','La proximité du fond ne suffit pas. L’animal évolue ici dans la colonne d’eau, en milieu pélagique. Une anémone fixée au même endroit sur le substrat serait benthique.'],
+  [8,'L’étude porte sur la couche éclairée. Quelle affirmation sur la diversité des abysses dépasserait ses résultats ?','Conclure que les organismes non détectés en surface sont absents des grandes profondeurs serait injustifié. Il faudrait des prélèvements profonds et une méthode de détection comparable.']
+ ],
+ 'cellule-marine':[
+  [7,'Sur le dessin de la cellule, suis le trajet d’une molécule d’eau depuis le milieu marin jusqu’au cytoplasme. Quelle frontière franchit-elle ?','Elle traverse la membrane plasmique. Même en présence d’une paroi externe, la membrane règle sélectivement les échanges entre l’intérieur de la cellule et le milieu.'],
+  [4,'Une cellule passe dans une eau moins salée. Les solutés restent de leur côté de la membrane. Dans quel sens débute le flux net d’eau si les pressions sont égales et le milieu extérieur moins concentré ?','L’eau entre par osmose. Des molécules passent dans les deux sens, mais le bilan initial est dirigé vers le compartiment le plus concentré en solutés non diffusibles.'],
+  [6,'Deux populations donnent un signal optique différent. Peut-on déduire laquelle contient le plus de cellules ?','La taille des cellules et leurs propriétés optiques influencent aussi le signal. Il faut un comptage indépendant ou un étalonnage adapté avant de convertir le signal en abondance.']
+ ],
+ 'origine-evolution':[
+  [4,'Pourquoi des empreintes de parties molles changent-elles notre représentation des mers anciennes ?','Les organismes dépourvus de squelette se conservent rarement. Un site exceptionnel révèle une part de la diversité qui échappe aux assemblages dominés par les coquilles.'],
+  [2,'Après une tempête, seuls quelques individus subsistent. La fréquence d’un allèle augmente. Est-ce une preuve de sélection ?','Un échantillon de survivants peut différer par hasard de la population de départ. Pour défendre la sélection, il faut relier le caractère héréditaire au succès de survie ou de reproduction.'],
+  [5,'Dans l’étude de Dickinsonia, pourquoi comparer les molécules du fossile à celles du sédiment voisin ?','Le sédiment donne un témoin du fond chimique local. Un profil distinct associé au fossile renforce l’interprétation biologique, sans restituer à lui seul toute son anatomie.']
+ ],
+ 'plancton':[
+  [1,'Une larve de poisson remue ses nageoires. Peut-elle néanmoins faire partie du plancton ?','Oui. Elle peut nager sur une courte distance tout en restant entraînée par les courants à l’échelle de son déplacement. Ce statut peut changer au cours de sa vie.'],
+  [7,'Dans la partie sur Tara Océans, repère deux étapes qui séparent l’eau de mer d’un inventaire génétique. Que risque-t-on de manquer ?','Le prélèvement et le fractionnement par taille déterminent ce qui sera analysé. Le séquençage renseigne ensuite sur le matériel génétique récupéré. Un organisme exclu par le filet peut manquer à l’inventaire.'],
+  [5,'Un copépode mange près de la surface la nuit puis redescend. Quel processus laisse une partie du carbone en profondeur même si l’animal remonte ?','La respiration en profondeur libère du carbone inorganique dissous. L’excrétion et les déjections peuvent aussi contribuer au transfert. La seule distance parcourue ne mesure donc pas le flux de carbone.']
+ ],
+ 'algues-plantes':[
+  [2,'Sur une posidonie, quelles structures permettent de la distinguer d’une grande algue brune ?','Cherche les feuilles portées par un rhizome et les véritables racines. La posidonie est une plante à fleurs. Un crampon d’algue peut assurer la fixation sans être une racine.'],
+  [1,'Compare une diatomée et une algue brune. La taille suffit-elle pour déduire leur parenté ?','Une diatomée unicellulaire et une grande algue brune appartiennent toutes deux aux straménopiles. La taille renseigne ici sur leur organisation, mais leur parenté exige d’autres caractères.'],
+  [5,'Compare le dispositif expérimental à la floraison observée en mer dans la référence 6. Quelle hypothèse le dispositif teste-t-il mieux ?','Un traitement thermique comparé à un témoin permet de tester l’effet du réchauffement dans les conditions étudiées. En mer, température, éclairement et état des herbiers peuvent varier ensemble. Fleurir ne garantit pas la survie des plantules.']
+ ],
+ 'invertebres':[
+  [1,'Une méduse et une moule sont toutes deux des invertébrés. Quelle différence de construction corporelle peux-tu décrire ?','Chez la méduse, l’organisation est principalement radiaire. Le corps de la moule présente un plan bilatéral. L’absence de vertèbres réunit ici des animaux très différents.'],
+  [5,'Chez un bivalve filtreur, suis une particule portée par le courant d’eau. Quel autre rôle jouent les branchies ?','Les branchies ciliées retiennent des particules qui peuvent être acheminées vers la bouche. Elles assurent aussi les échanges gazeux. Une particule retenue peut être rejetée avant ingestion.'],
+  [4,'Une famille de gènes est particulièrement nombreuse chez le poulpe. Que faudrait-il pour la relier à un comportement précis ?','Le nombre de copies ne décrit pas leur fonction. Il faudrait établir où et quand ces gènes sont exprimés et disposer de résultats fonctionnels indépendants reliant leur activité au comportement étudié.']
+ ],
+ 'poissons-vertebres':[
+  [2,'Un dauphin et un thon ont une silhouette fuselée. Quel caractère te permet de les distinguer au moment de respirer ?','Le dauphin ventile des poumons en prenant de l’air à la surface. Le thon extrait l’oxygène dissous avec ses branchies. La forme hydrodynamique est une ressemblance fonctionnelle.'],
+  [1,'Comment un poisson osseux muni d’une vessie natatoire et un requin peuvent-ils maintenir leur position dans l’eau ?','Le premier peut ajuster le volume de gaz de sa vessie. Chez les requins, le foie riche en lipides contribue à la flottabilité et la nage peut fournir de la portance. Les besoins varient selon les espèces.'],
+  [3,'Une photographie floue empêche de reconnaître un hippocampe déjà observé. Dans quel sens cela déplace-t-il l’estimation de l’effectif par capture-recapture ?','À nombres de captures constants, le nombre de correspondances diminue au dénominateur. L’effectif estimé augmente. Si aucune correspondance ne subsiste, le calcul simple devient impossible.']
+ ],
+ 'reseaux-trophiques':[
+  [4,'Trace deux flèches du consommé vers le consommateur entre le kelp, l’oursin et la loutre. Que prévois-tu si les loutres se raréfient ?','Le kelp nourrit l’oursin, qui nourrit la loutre. Si les oursins augmentent, le broutage peut réduire le kelp. C’est une prédiction à vérifier localement.'],
+  [1,'Sur 1 000 kJ de production primaire, 15 % passent dans la production des herbivores puis 10 % dans celle des carnivores. Combien reste-t-il à ce dernier niveau ?','Les herbivores produisent 150 kJ et les carnivores 15 kJ. Le rendement global est de 1,5 %. Ces valeurs illustratives dépendent du réseau et de la période considérés.'],
+  [3,'Confronte le récit simplifié de la NOAA aux comparaisons entre sites en Alaska. Quelles observations permettraient de tester une cascade trophique ?','Mesure l’abondance des loutres, la densité et la taille des oursins, puis la couverture du kelp. Compare plusieurs sites et plusieurs dates en tenant compte de la houle. Une seule photographie du kelp ne distingue pas ces mécanismes.']
+ ]
+};
+function marineDocumentGuide(lesson,index){
+ const row=marineDocumentGuides[lesson.id]?.find(([n])=>n===index+1);
+ if(!row)return '';
+ return `<aside class="marine-document"><strong>Lecture guidée</strong><p>${e(row[1])}</p><details><summary>Comparer ma réponse</summary><p>${e(row[2])}</p></details></aside>`;
+}

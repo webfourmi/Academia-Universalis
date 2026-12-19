@@ -3569,7 +3569,7 @@ function offlineCourseDocument(course) {
         ${marineCopy?`<p>${lesson.quizSections[itemIndex].map(n=>`<a href="#${lesson.id}-lesson-section-${n}">${text(lesson.sections[n][0])}</a>`).join(' · ')}</p>`:''}
       ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
       </details>`).join(''):'';
-    const sources=readingGroups(lesson.sources||[],([author,title,year,url],i)=>`<li value="${i+1}">${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}</li>`);
+    const sources=readingGroups(lesson.sources||[],([author,title,year,url],i)=>`<li value="${i+1}">${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}${marineCopy?marineDocumentGuide(lesson,i):''}</li>`);
     const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
       lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():
       index===2&&lesson.periodOverview?lesson.periodOverview:
