@@ -586,6 +586,8 @@ async function verifyPhysics(browser, viewport) {
   const openLesson = index => page.evaluate(i => showLesson(firstYearCourses[3], i), index);
   for (let index=0; index<11; index++) {
     await openLesson(index);
+    const compactPlan=page.locator('.power-guide > details:not([open]) > summary');
+    if(await compactPlan.count())await compactPlan.click();
     const plan=page.getByRole('navigation',{name:'Plan du cours de physique'});
     const first=plan.locator('a[href^="#lesson-section-"]').first();
     const id=(await first.getAttribute('href')).slice(1);
