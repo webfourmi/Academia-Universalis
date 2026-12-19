@@ -1,7 +1,11 @@
 {
-  "version": "1.4.0",
-  "note": "Vidéothèque du Campus et huit vidéos guidées en biologie marine",
+  "version": "1.5.0",
+  "note": "Bibliothèque et bibliographies des cours par niveau de lecture",
   "history": [
+    {
+      "version": "1.4.0",
+      "note": "Vidéothèque du Campus et huit vidéos guidées en biologie marine"
+    },
     {
       "version": "1.3.0",
       "note": "Biologie marine · Les huit cours du cycle I proposent 32 séquences, 24 schémas et trois niveaux de lecture. Les copies hors ligne incluent les 40 questions corrigées. La charte du 19 décembre précise la lecture progressive et illustrée. Retrouvez-la dans Profil, puis Charte universitaire."
