@@ -1,7 +1,11 @@
 {
-  "version": "1.7.0",
-  "note": "Atlas marin · cinq espèces supplémentaires et défi Méditerranée sur huit photos inédites",
+  "version": "1.8.0",
+  "note": "Biologie marine · microscope virtuel, six lames et exercices progressifs hors ligne",
   "history": [
+    {
+      "version": "1.7.0",
+      "note": "Atlas marin · cinq espèces supplémentaires et défi Méditerranée sur huit photos inédites"
+    },
     {
       "version": "1.6.0",
       "note": "Atlas naturaliste marin · huit fiches photographiques, quiz visuel et révision des erreurs hors ligne"
