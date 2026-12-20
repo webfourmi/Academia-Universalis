@@ -3,7 +3,7 @@ function bindCampusEvents() {
   const numeric = value => /^\d{1,2}$/.test(value);
   const slug = value => /^[a-z0-9][a-z0-9-]{0,119}$/i.test(value);
   const archiveKey = value => /^\d-\d{1,2}-\d{1,2}$/.test(value);
-  const ranges = ['Atlas naturaliste marin','Microscope virtuel','Vidéothèque','Banc d’essai','Compétences et erreurs','Hangar robotique','Planning','Portfolio'];
+  const ranges = ['Réseaux trophiques marins','Atlas naturaliste marin','Microscope virtuel','Vidéothèque','Banc d’essai','Compétences et erreurs','Hangar robotique','Planning','Portfolio'];
   const action = (run, ...signatures) => ({run, signatures:signatures.length ? signatures : [[]]});
   const noArgs = fn => action(() => fn());
   const oneNumber = fn => action((_, n) => fn(Number(n)), [numeric]);
