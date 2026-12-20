@@ -10,7 +10,7 @@ const campusSpaces = {
   'Plongée virtuelle': 'Explorer cinq stations de la surface aux fosses océaniques.',
   'Réseaux trophiques marins': 'Simuler trois perturbations et suivre leurs effets sur cinq groupes marins.',
   'Microscope virtuel': 'Observer le plancton sur six lames et tester ses hypothèses.',
-  'Atlas naturaliste marin': 'Explorer treize fiches de biologie marine et reconnaître des espèces de Méditerranée sur des photos inédites.',
+  'Atlas naturaliste marin': 'Explorer 50 espèces et un copépode identifié au genre et reconnaître des espèces de Méditerranée sur des photos inédites.',
   'Vidéothèque': 'Retrouver les vidéos des cours par matière, année, chapitre et niveau.',
   'Mathématiques': 'Expérimenter, démontrer, résoudre des problèmes et réviser les formules.',
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',

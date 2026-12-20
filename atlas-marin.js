@@ -77,7 +77,7 @@ const marineAtlas = {
 const marineAtlasFilter={query:'',group:''};
 const marineRounds={quiz:null,terrain:null};
 function marineAsset(id,field){
- return field?marineMediterraneanPhotos['quiz-'+id]:marinePhotoAssets[id]??marineMediterraneanPhotos[id];
+ return field?marineMediterraneanPhotos['quiz-'+id]:marinePhotoAssets[id]??marineMediterraneanPhotos[id]??marineOceanPhotos[id];
 }
 function marineShuffle(values){
  const result=values.slice();
@@ -102,7 +102,7 @@ function atlasCredit(id,field=false){
 function marineAtlasMatches(id){
  const item=marineAtlas[id],{query,group}=marineAtlasFilter;
  const med=Object.hasOwn(marineFieldQuiz,id);
- if(group==='med'?!med:group&&group!==item.group)return false;
+ if(group==='med'?!med:group&&group!==item.group&&group!==item.place)return false;
  const words=searchableText([med?'Méditerranée':'',item.name,item.scientific,item.group,item.place,item.alt,...item.features].join(' '));
  return searchableText(query).trim().split(/\s+/).every(t=>words.includes(t));
 }
@@ -146,13 +146,14 @@ function showMarineAtlas(page){
   showMarineAtlas(key);
  };
  const groups=[...new Set(ids.map(id=>marineAtlas[id].group))];
+ const families=[...new Set(Object.keys(marineOceanPhotos).map(id=>marineAtlas[id].place))].sort((a,b)=>a.localeCompare(b,'fr'));
  shell(`<p class="sea-meta">Biologie marine · Cycle I</p><h2>Atlas naturaliste marin</h2>
-  <p>Les noms scientifiques proviennent des notices. Entraîne-toi à repérer les indices sur d’autres clichés.</p>
+  <p>50 espèces et un copépode identifié au genre. Choisis une fiche, puis compare les indices en passant à la suivante.</p>
   <button type="button" data-campus-click="marineKey">Clé de détermination · 8 espèces méditerranéennes</button>
   <button class="sea-start" type="button" data-atlas-field>${pending('terrain')?'Reprendre le défi Méditerranée':'Défi Méditerranée · 8 photos inédites'}</button>
   <button class="sea-basics" type="button" data-atlas-start>${pending('quiz')?'Reprendre le quiz visuel':'Quiz du cours · 8 photos'}</button>
   <div class="sea-filters"><label>Rechercher<input type="search" placeholder="Nom, lieu ou indice…" value="${e(marineAtlasFilter.query)}"></label>
-  <label>Collection<select><option value="">Toutes</option><option value="med">Méditerranée</option>${groups.map(g=>'<option>'+e(g)+'</option>').join('')}</select></label></div>
+  <label>Collection<select><option value="">Toutes</option><option value="med">Défi Méditerranée</option><optgroup label="Grands groupes">${groups.map(g=>'<option>'+e(g)+'</option>').join('')}</optgroup><optgroup label="Séries photographiques">${families.map(g=>'<option>'+e(g)+'</option>').join('')}</optgroup></select></label></div>
   <p role="status" id="sea-count"></p><div class="sea-grid">${ids.map(id=>{
     const item=marineAtlas[id];
     return `<button type="button" data-specimen="${id}">${atlasImage(id)}<strong>${e(item.name)}</strong><i>${e(item.scientific)}</i></button>`;

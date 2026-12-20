@@ -22,6 +22,8 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   const upload=data=>p.locator('[data-campus-change=restore]').setInputFiles({name:'carnet.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
   await p.evaluate(()=>auditSave({notes:{'biologie-marine:plancton':'Note antérieure'}}));
   await click('[data-field-new]');await fit();
+  assert.equal(await el("#field-species option").count(),51);
+  assert.equal(await el("#field-species option[value=Orque]").textContent(),"Orcinus orca");
   await el('[name=identification]').fill('Méduse <test>');await el('[name=place]').fill('Sète');
   await el('[name=certainty]').selectOption('Probable');await el('[name=depth]').fill('0');
   await el('[name=notes]').fill('Ombrelle translucide');
