@@ -73,23 +73,35 @@ function octoNerves(){
  <path d="M598 400Q608 387 619 397M635 397Q649 387 659 400M600 443Q624 455 653 442M544 410Q548 398 558 398M680 409Q684 398 694 397" stroke="#fff1ba" fill="none"/>
  </g>`;
 }
-function octoFigure(layer,ids,selected,testing){
+function octoOverlay(layer){return layer===1?octoCirculation():layer===2?octoNerves():'';}
+function octoFigure(layer,ids,selected,testing,parts=octoParts,overlay=octoOverlay){
+
  const svg=`<svg viewBox="0 0 1254 1254" aria-hidden="true">
- ${layer===1?octoCirculation():layer===2?octoNerves():''}
+ ${overlay(layer)}
  ${ids.map(id=>{
-  const [,,x,y,a,b]=octoParts[id];
+  const [,,x,y,a,b]=parts[id];
   return `<g stroke="${id===selected?'#073a40':'#39585a'}" stroke-width="6">
   <path d="M${a} ${b}L${x} ${y}" stroke="#fffef5" stroke-width="12"/>
   <path d="M${a} ${b}L${x} ${y}"/><circle cx="${x}" cy="${y}" r="12" fill="white"/></g>`;
  }).join('')}</svg>`;
  return svg+ids.map(id=>{
-  const [,,,,a,b]=octoParts[id];
+  const [,,,,a,b]=parts[id];
   return `<button type="button" class="oc-pin" style="left:${a/12.54}%;top:${b/12.54}%" data-pin="${id}" aria-label="Repère ${testing?'à identifier':id+1}" aria-pressed="${selected===id}" ${testing?'disabled':''}>${testing?'?':id+1}</button>`;
  }).join('');
 }
 function showOctopus(){
- rememberCampusRoute('space',{name:'Atlas naturaliste marin',projectId:'poulpe'});
- const all=octoParts.map((_,i)=>i);
+ showAnatomy({route:'poulpe',fiche:'invertebres',label:'Fiche du poulpe',number:'01',title:'Le poulpe commun',scientific:'Octopus vulgaris',
+ parts:octoParts,layers:octoLayers,image:octoSpecimen,overlay:octoOverlay,
+ alt:layer=>'Poulpe commun vu du côté des ventouses, manteau en haut et huit bras étalés.',
+ caption:layer=>`Vue ventrale schématique · Manteau en haut, bras étalés. Organes agrandis et projetés sur un même plan. ${layer===1?'Bleu et rouge indiquent le sang pauvre et riche en oxygène, par convention.':layer===2?'Les principaux trajets nerveux sont figurés en jaune.':''}`,
+ references:source=>`<p>Illustration naturaliste générée, complétée par des tracés anatomiques schématiques. Le dessin simplifie la disposition des organes et omet une partie des vaisseaux et des nerfs. Les positions des bras sont illustratives.</p>
+  <ul><li>${source('https://link.springer.com/chapter/10.1007/978-3-030-11330-8_3','Anatomie fonctionnelle · fig. 3.9')}</li>
+  <li>${source('https://pmc.ncbi.nlm.nih.gov/articles/PMC10792511/','Évolution du système nerveux des céphalopodes')}</li>
+  <li>${source('https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives','Smithsonian Ocean · locomotion')}</li></ul>`});
+}
+function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,image,overlay,alt,caption,references}){
+ rememberCampusRoute('space',{name:'Atlas naturaliste marin',projectId:route});
+ const all=parts.map((_,i)=>i);
  let mode='Explorer',current=0,zoom=1,queue=[],answers=[],review=false,options=[];
  // La copie terminée reste disponible pendant la consultation de ses repères.
  let recap=null;
@@ -102,41 +114,38 @@ function showOctopus(){
  const pick=id=>{
   current=id;review=false;
   if(mode!=='Explorer')zoom=1;
-  options=marineShuffle([id,...octoParts[id].slice(8)]);
+  options=marineShuffle([id,...parts[id].slice(8)]);
  };
  function draw(){
   const study=mode==='Explorer',training=mode==='Entraînement',done=!study&&answers.length===queue.length&&!review;
-  const [layer,name,,,,,meaning,question]=octoParts[current];
-  const ids=study?all.filter(i=>octoParts[i][0]===layer):[current];
+  const [layer,name,,,,,meaning,question]=parts[current];
+  const ids=study?all.filter(i=>parts[i][0]===layer):[current];
   const last=answers.at(-1),missed=answers.filter(([i,a])=>i!==a).map(([i])=>i);
-  const mark=([id,choice])=>`<strong>${id===choice?'Correct':'À revoir'} · ${octoParts[id][1]}</strong>${id===choice?'':'<p>Ta réponse était « '+octoParts[choice][1]+' ».</p>'}<p>${octoParts[id][6]}</p>`;
-  view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${button('fiche','Fiche du poulpe')}</nav>
-  <header><small>ANATOMIE COMPARÉE　/　01</small><h2>Le poulpe commun</h2><i>Octopus vulgaris</i></header>
+  const mark=([id,choice])=>`<strong>${id===choice?'Correct':'À revoir'} · ${parts[id][1]}</strong>${id===choice?'':'<p>Ta réponse était « '+parts[choice][1]+' ».</p>'}<p>${parts[id][6]}</p>`;
+  view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${button('fiche',label)}</nav>
+  <header><small>ANATOMIE COMPARÉE　/　${number}</small><h2>${title}</h2><i>${scientific}</i></header>
   <div class="oc-row" aria-label="Mode de travail">${['Explorer','Entraînement','Examen'].map(m=>button(m,m,pressed(mode===m))).join('')}</div>
   ${recap?`<div class="oc-row">${button('backResult','‹ Retour au bilan · '+octoScore(answers)+' / '+answers.length*2)}</div>`:''}
   ${done?`<article tabindex="-1" class="oc-result"><h3>${mode} · ${octoScore(answers)} / ${answers.length*2}</h3>
    <p>${answers.length-missed.length} sur ${answers.length} · 2 points par légende correcte. Résultat de cette séance, indépendant de la note du cycle.</p>
    <div class="oc-row">${missed.length?button('retry','Retravailler mes erreurs'):''}${button('again','Nouvelle série')}</div>
-   ${answers.map((a,n)=>`<details><summary>${n+1}. ${octoParts[a[0]][1]} · ${a[0]===a[1]?'2':'0'}/2</summary>${mark(a)}${button('see'+a[0],'Situer sur la planche')}</details>`).join('')}</article>`:`
-  ${study?`<div class="oc-row oc-layers">${octoLayers.map((l,i)=>button('layer'+i,l,pressed(layer===i))).join('')}</div>`:
+   ${answers.map((a,n)=>`<details><summary>${n+1}. ${parts[a[0]][1]} · ${a[0]===a[1]?'2':'0'}/2</summary>${mark(a)}${button('see'+a[0],'Situer sur la planche')}</details>`).join('')}</article>`:`
+  ${study?`<div class="oc-row oc-layers">${layers.map((l,i)=>button('layer'+i,l,pressed(layer===i))).join('')}</div>`:
   `<p class="oc-progress">${review?answers.length:answers.length+1} / ${queue.length} · Quelle légende correspond au point blanc ?</p>`}
   <div class="oc-layout"><div class="oc-plate">
-   <div class="oc-window" tabindex="0" aria-label="Planche en vue ventrale, défilement possible après agrandissement">
-   <div class="oc-chart"><img src="${octoSpecimen}" width="1254" height="1254" alt="Poulpe commun vu du côté des ventouses, manteau en haut et huit bras étalés.">${octoFigure(layer,ids,current,!study)}</div></div>
+   <div class="oc-window" tabindex="0" aria-label="Planche anatomique, défilement possible après agrandissement">
+   <div class="oc-chart"><img src="${image}" width="1254" height="1254" alt="${study?alt(layer):'Planche à légender'}">${octoFigure(layer,ids,current,!study,parts,overlay)}</div></div>
    <div class="oc-scale">${button('minus','−','aria-label="Réduire"')}<output>100 %</output>${button('plus','+','aria-label="Agrandir"')}</div>
   </div>
   <article class="oc-info" aria-live="polite">
    ${study?`<small>REPÈRE ${current+1} / 10</small><h3>${name}</h3><p>${meaning}</p><aside>${question}</aside>
    <div class="oc-row">${button('prev','‹ Précédent')}${button('next','Suivant ›')}</div>`:
    review?`${mark(last)}${button('advance',answers.length===queue.length?'Voir le bilan':'Repère suivant ›')}`:
-   `<div class="oc-choices">${options.map(i=>button('answer'+i,octoParts[i][1])).join('')}</div>
+   `<div class="oc-choices">${options.map(i=>button('answer'+i,parts[i][1])).join('')}</div>
     <small>${training?'Correction après chaque réponse.':'10 légendes · 2 points chacune. Correction à la fin.'} Changer de mode quitte la série.</small>`}
   </article></div>
-  <p class="oc-caption">Vue ventrale schématique · Manteau en haut, bras étalés. Organes agrandis et projetés sur un même plan. ${layer===1?'Bleu et rouge indiquent le sang pauvre et riche en oxygène, par convention.':layer===2?'Les principaux trajets nerveux sont figurés en jaune.':''}</p>`}
-  <details><summary>Repères scientifiques et limites</summary><p>Illustration naturaliste générée, complétée par des tracés anatomiques schématiques. Le dessin simplifie la disposition des organes et omet une partie des vaisseaux et des nerfs. Les positions des bras sont illustratives.</p>
-  <ul><li>${source('https://link.springer.com/chapter/10.1007/978-3-030-11330-8_3','Anatomie fonctionnelle · fig. 3.9')}</li>
-  <li>${source('https://pmc.ncbi.nlm.nih.gov/articles/PMC10792511/','Évolution du système nerveux des céphalopodes')}</li>
-  <li>${source('https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives','Smithsonian Ocean · locomotion')}</li></ul></details>`;
+  <p class="oc-caption">${caption(layer)}</p>`}
+  <details><summary>Repères scientifiques et limites</summary>${references(source)}</details>`;
   if(!done)scale();
  }
  function scale(){
@@ -145,7 +154,7 @@ function showOctopus(){
   view.querySelector('output').textContent=zoom*100+' %';
   view.querySelector('[data-oc=minus]').disabled=zoom===1;
   view.querySelector('[data-oc=plus]').disabled=zoom===2.5;
-  const [,,x,y,a,b]=octoParts[current];
+  const [,,x,y,a,b]=parts[current];
   win.scrollLeft=(x+a)/2508*chart.clientWidth-win.clientWidth/2;
   win.scrollTop=(y+b)/2508*chart.clientHeight-win.clientHeight/2;
  }
@@ -154,7 +163,7 @@ function showOctopus(){
   if(!btn||btn.disabled)return;
   const cmd=btn.dataset.oc||'';
   if(cmd==='atlas')return showMarineAtlas();
-  if(cmd==='fiche')return showMarineAtlas('invertebres');
+  if(cmd==='fiche')return showMarineAtlas(fiche);
   if(cmd==='plus'||cmd==='minus'){zoom+=cmd==='plus' ? .5 : -.5;return scale();}
   if(cmd===mode)return;
   if(recap&&(cmd==='backResult'||cmd===recap.mode)){
@@ -169,7 +178,7 @@ function showOctopus(){
    return;
   }
   if(btn.dataset.pin!==undefined)current=Number(btn.dataset.pin);
-  else if(cmd.startsWith('layer'))pick(octoParts.findIndex(x=>x[0]===Number(cmd.slice(5))));
+  else if(cmd.startsWith('layer'))pick(parts.findIndex(x=>x[0]===Number(cmd.slice(5))));
   else if(cmd==='prev'||cmd==='next')pick((current+(cmd==='prev'?9:1))%10);
   else if(cmd.startsWith('answer')||cmd==='advance'){
    if(!review)answers.push([current,Number(cmd.slice(6))]);
