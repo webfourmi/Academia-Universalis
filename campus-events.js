@@ -10,6 +10,10 @@ function bindCampusEvents() {
   const optionalTrue = fn => action((_, flag) => fn(flag === 'true'), [], [x=>x==='true']);
   const click = {
     go:oneNumber(go),
+    marineKey:noArgs(()=>{
+      openSubjectNotebook(notebookCourseSubject(marineBiologyCourse));
+      v.querySelector('[data-key-new]').click();
+    }),
     marineNotes:noArgs(()=>openSubjectNotebook(notebookCourseSubject(marineBiologyCourse))),
     marineLibrary:noArgs(()=>{
       go(5);
