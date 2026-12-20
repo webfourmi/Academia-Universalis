@@ -3577,9 +3577,10 @@ function marineReadingPlan(lesson,cite,offline=false){
    <p data-power-paragraph="${i}-intro" tabindex="-1">${intro}</p>
    ${marinePhotograph(lesson.id,i,offline)}${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
    <details class="power-extra" ${offline?'open':''}><summary>Approfondir · ${e(lesson.sections[start][0].replace(/^\d+\. /,''))}</summary>${full}</details>
+   ${!offline&&i===steps.length-1?'<p><a data-plan-link href="#marine-method">Préparer l’exercice avec des exemples résolus</a></p>':''}
    ${offline?`<aside><strong>Question de recherche</strong>${e(inquiry)}</aside>`:`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
  }).join('');
- return {plan,body:`<section class="physics-explained" data-marine-reading aria-label="Cours illustré">${body}</section>`};
+ return {plan,body:`<section class="physics-explained" data-marine-reading aria-label="Cours illustré">${body}</section>${marineMethodMarkup(lesson.id,offline)}`};
 }
 
 // Schémas originaux. Les données numériques sont distinguées des croquis conceptuels.
@@ -3799,3 +3800,24 @@ const marineMethods={
   check:['Un animal assimile autant de ressources de niveau 2 que de niveau 3. Quelle est sa PT ?','La moyenne vaut 0,5 × 2 + 0,5 × 3 = 2,5. La position du consommateur vaut 3,5.']
  }
 };
+
+function marineMethodMarkup(id,offline=false){
+ const {title,steps,check}=marineMethods[id];
+ const anchor=offline?'method-'+id:'marine-method';
+ return `<section class="sea-method" aria-labelledby="${anchor}">
+  <h3 id="${anchor}" tabindex="-1">Méthode · ${e(title)}</h3>
+  <p>Les exemples utilisent d’autres valeurs que l’exercice. Refais chaque calcul avant de lire la suite.</p>
+  ${steps.map(([heading,rule,formula,example],i)=>`<section>
+   <h4>${i+1}. ${e(heading)}</h4><p>${e(rule)}</p>
+   <p class="sea-rule"><strong>${e(formula)}</strong></p>
+   <p><strong>Exemple résolu.</strong> ${e(example)}</p>
+  </section>`).join('')}
+  <aside><strong>À toi de vérifier</strong><p>${e(check[0])}</p>
+   <details><summary>Vérifier mon raisonnement</summary><p>${e(check[1])}</p></details>
+  </aside>
+  ${offline?'':'<a data-plan-link href="#lesson-exercise">Passer à l’exercice ↓</a>'}
+ </section>`;
+}
+function marineTaskMarkup(lesson){
+ return '<ol class="sea-tasks">'+lesson.activity.split('\n').map(task=>'<li>'+e(task)+'</li>').join('')+'</ol>';
+}

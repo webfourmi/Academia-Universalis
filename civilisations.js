@@ -897,7 +897,8 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     exerciseHeading(1,lesson.exerciseTitle||'Exercice d’application',lesson.exerciseDifficulty,
       exercisePracticeLabel(S.exerciseEvidence?.[lessonProgressKey(key,lesson.id)],lesson)),
     `<h3 id="lesson-exercise" class="au-activity-heading au-workshop-heading" tabindex="-1">Exercice d’application</h3>
-      <p>${lesson.activity}</p>${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
+      ${marineQuiz?`<p class="sea-method-link"><a href="#marine-method" data-plan-link>Revoir la méthode et les exemples résolus ↑</a></p>${marineTaskMarkup(lesson)}`:`<p>${lesson.activity}</p>`}
+      ${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>`,{inner:true}):'';
   const physicsTasks=lesson.physicsExplained?['transfer','delayed',...(physicsMixedPractice[lesson.id]?['mixed']:[])].map(stage=>physicsPracticeCard(lesson,stage)).join(''):'';
   const a1Tasks=a1InquiryTransfer(key,lesson.id);
