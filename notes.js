@@ -280,7 +280,7 @@ async function restore(input) {
     if (file.size > 10 * 1024 * 1024 && !data?.fieldImages) throw new Error('Fichier trop volumineux');
     if (!safeBackupTree(data)) throw new Error('Structure invalide');
   } catch {
-    status.textContent = 'Choisis le fichier .json téléchargé depuis Academia Universalis.';
+    status.textContent = file.size>100*1024*1024?'Le fichier dépasse la limite de restauration de 100 Mo.':'Choisis le fichier .json téléchargé depuis Academia Universalis.';
     input.value = '';
     return;
   }
@@ -420,6 +420,7 @@ function showNotebook() {
   const passageSubjects=notebookPassages().map(x=>x.target?notebookCourseSubject(x.target.course):'Autres notes');
   const usedSubjects=new Set([...categories.map(([,subject])=>subject),...passageSubjects]);
   // Les copies verrouillées n’ont pas de bouton Modifier ; la clé de la note reste stable après le tri chronologique.
+  if(S.fieldRecords?.length)usedSubjects.add(notebookCourseSubject(marineBiologyCourse));
   const categoriesByKey=new Map(entries.map(([key],index)=>[key,categories[index]]));
   const subjects=[...new Set([
     'Mathématiques', 'Littérature',
@@ -435,6 +436,8 @@ function showNotebook() {
       ${['',...subjects].map((subject,index)=>`<button type="button" data-notebook-tab="${index}" aria-pressed="${subject===notebookSubject}">${e(subject||'Toutes')}</button>`).join('')}
     </nav>
     <div class="notebook-page">
+    <button type="button" id="field-shortcut" hidden>Carnet naturaliste · Biologie marine</button>
+    <section id="field-notebook" hidden></section>
     <div class="library-filters notebook-filters"><label for="note-year">Année
       <select id="note-year"><option value="">Toutes</option>
       ${years.map((_,index)=>`<option value="${index+1}">Année ${index+1}</option>`).join('')}<option value="0">Autres notes</option></select>
@@ -484,6 +487,12 @@ function showNotebook() {
     function selectSubject(subject) {
       notebookSubject=subject;
       tabs.forEach((button,index)=>button.setAttribute('aria-pressed',String(tabSubjects[index]===subject)));
+      const shortcut=v.querySelector('#field-shortcut');
+      shortcut.hidden=Boolean(subject)||(!S.fieldRecords?.length&&curriculumMode()!=='biologie-marine');
+      shortcut.onclick=()=>selectSubject(notebookCourseSubject(marineBiologyCourse));
+      const natural=v.querySelector('#field-notebook');
+      natural.hidden=subject!==notebookCourseSubject(marineBiologyCourse);
+      if(!natural.hidden&&!natural.hasChildNodes())mountFieldNotebook(natural);
       math.hidden=subject!=='Mathématiques';
       literature.hidden=subject!=='Littérature';
       if(!math.hidden&&!math.hasChildNodes())showMathNotebook(math);

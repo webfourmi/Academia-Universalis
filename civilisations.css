@@ -1030,3 +1030,18 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .au-dive [data-dive-choice]{width:100%;margin:4px 0}
 .au-dive summary{padding:12px 0;cursor:pointer}
 .au-dive .dive-reading{border-left:4px solid #259486;padding:8px 12px}
+
+#field-notebook{margin:0 auto 20px;max-width:720px;overflow-wrap:anywhere;min-width:0}
+#field-notebook header{padding:16px;background:linear-gradient(120deg,#08394b,#09675f);color:#fff;border-radius:16px}
+#field-notebook header :is(small,h3){color:#fff;margin:4px 0 12px}
+#field-notebook [data-field-new]{background:#faf0cd;color:#173c42;border:0}
+#field-notebook [hidden]{display:none!important}
+#field-notebook button,#field-notebook summary{min-height:44px;white-space:normal}
+#field-notebook label{display:block;margin:12px 0;font-weight:600}
+#field-notebook :is(input,textarea,select){box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;margin:5px 0;font-size:1rem;font-weight:400;min-height:46px}
+#field-notebook input[type=file]{padding:6px;overflow:hidden}
+#field-notebook img{display:block;width:100%;max-height:380px;object-fit:contain;background:#082e40;border-radius:12px;margin:12px 0}
+#field-notebook .field-notes{white-space:pre-wrap}
+#field-notebook :is(form,article){scroll-margin-top:90px}
+#field-notebook .field-entry h4{font-size:1.13rem;margin:5px 0}
+#field-notebook summary{cursor:pointer;padding:12px 0}
