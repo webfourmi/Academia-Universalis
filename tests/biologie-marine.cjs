@@ -95,7 +95,7 @@ for(const [,file] of html.matchAll(/<script src="([^"]+)"/g)){
 }
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].split('initializeCampusHistory();')[0],context);
 const integration=JSON.parse(vm.runInContext(`JSON.stringify((()=>{
- const c=marineBiologyCourse, ids=marineCycleOneIds;
+ const c=marineBiologyCourse, ids=[...marineCycleOneIds,...marineCycleTwoIds];
  const activities=Object.fromEntries(['Amphithéâtre','Laboratoire','Cabinet de recherche','Séminaires','Atelier'].map(space=>[space,courseCampusActivities(c,space)]));
  const glossary=buildUniversityGlossary().entries.flatMap(entry=>[...entry.senses.values()].flatMap(sense=>sense.sources)).filter(source=>source.key===c.key);
  const library=libraryCatalog();

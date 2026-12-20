@@ -255,17 +255,102 @@ Un rapport de flux dépasse 100 %. Que faire ?|Vérifier décalage temporel et a
 
 // Chaque expérience compare deux relevés. Les effectifs inclus dans le total ne peuvent le dépasser.
 const ecosystemMeasures=[
- [100,' %',24,40,15,30,'Comparer deux grilles de taille différente','Conserve le nombre de points verts et double les points lisibles.'],
- [100,' %',6,30,8,40,'Recompter les survivantes','Garde le nombre de blanchies fixe et diminue le nombre de vivantes.'],
+ [100,' %',24,80,21,30,'Comparer deux grilles de taille différente','Conserve le nombre de points verts et double les points lisibles.'],
+ [100,' %',6,40,12,40,'Recompter les survivantes','Garde le nombre de blanchies fixe et diminue le nombre de vivantes.'],
  [1,' g/m²',15,3,36,6,'Changer la surface des collecteurs','Double à la fois la masse et la surface.'],
- [100,' %',45,180,60,120,'Changer la fenêtre d’observation','Garde le temps à l’air fixe et ajoute une heure sous l’eau.'],
+ [100,' %',45,150,60,120,'Changer la fenêtre d’observation','Garde le temps à l’air fixe et ajoute une heure sous l’eau.'],
  [1,' individus/m²',20,5,45,9,'Changer la taille du quadrat','Double les effectifs et la surface, puis seulement les effectifs.'],
- [100,' %',9,15,8,20,'Décaler le pic de nourriture','Réduis les jours communs sans modifier la durée du besoin.'],
- [1,'',6,2,4,2,'Comparer les stations','Inverse les concentrations A et B puis multiplie les deux rapports.'],
- [100,' %',15,50,20,50,'Faire varier les pertes apparentes','Augmente le flux profond au-delà du flux supérieur.']
+ [100,' %',9,12,8,16,'Décaler le pic de nourriture','Réduis les jours communs sans modifier la durée du besoin.'],
+ [1,'',7,2,4,2,'Comparer les stations','Inverse les concentrations A et B puis multiplie les deux rapports.'],
+ [100,' %',15,50,20,40,'Faire varier les pertes apparentes','Augmente le flux profond au-delà du flux supérieur.']
 ];
 const ecosystemLabs={};
 const ecoNumber=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const ecosystemStudies=[
+ [
+  "Ceccherelli, Campo et Milazzo",
+  "Short-term response of the slow growing seagrass Posidonia oceanica to simulated anchor impact.",
+  2007,
+  "https://pubmed.ncbi.nlm.nih.gov/17175019/",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "Morais et coll.",
+  "Dangerous demographics in post-bleach corals reveal boom-bust versus protracted declines",
+  2021,
+  "https://www.nature.com/articles/s41598-021-98239-7",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "USGS",
+  "Differential rates of vertical accretion and elevation change among aerial root types in Micronesian mangrove forests",
+  2003,
+  "https://www.usgs.gov/publications/differential-rates-vertical-accretion-and-elevation-change-among-aerial-root-types",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "Helmuth et Hofmann",
+  "Microhabitats, Thermal Heterogeneity, and Patterns of Physiological Stress in the Rocky Intertidal Zone",
+  2001,
+  "https://www.journals.uchicago.edu/doi/10.2307/1543615",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "Ecology Letters",
+  "Alternations in the foraging behaviour of a primary consumer drive patch transition dynamics in a temperate rocky reef ecosystem",
+  2022,
+  "https://onlinelibrary.wiley.com/doi/10.1111/ele.14064",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "Thorpe, Tarling et Murphy",
+  "Circumpolar patterns in Antarctic krill larval recruitment: an environmentally-driven model",
+  2019,
+  "https://www.bas.ac.uk/data/our-data/publication/circumpolar-patterns-in-antarctic-krill-larval-recruitment-an-environmentally-driven-model/",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "Mahadevan et coll.",
+  "Eddy-driven stratification initiates North Atlantic spring phytoplankton blooms.",
+  2012,
+  "https://pubmed.ncbi.nlm.nih.gov/22767922/",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ],
+ [
+  "Deep Sea Research II",
+  "Temporally-resolved mechanisms of deep-ocean particle flux and impact on the seafloor carbon cycle in the northeast Pacific",
+  2020,
+  "https://www.sciencedirect.com/science/article/pii/S0967064519302395",
+  "Article de recherche · résumé ou texte selon accès.",
+  "anglais",
+  "20/12/2026"
+ ]
+];
+const ecosystemEvidence=[
+ ['Pourquoi simuler une ancre plutôt que comparer deux plages ?','Ceccherelli et ses collègues ont reproduit une perturbation d’ancrage à petite échelle. Cette approche permet de fixer le type de dommage et de suivre les pousses proches. Elle ne reproduit pas toutes les trajectoires des chaînes ni des mouillages répétés pendant des années. Pour interpréter une série de photos, sépare la surface retirée de la rupture de continuité entre pousses.'],
+ ['Pourquoi faut-il retrouver les colonies individuellement ?','Sur la Grande Barrière, le suivi de 1 069 colonies appartenant à Acropora et aux Porites massifs a couvert trois épisodes de blanchissement sur une période allant jusqu’à cinq ans. Les stratégies de croissance, mortalité et recrutement diffèrent selon les groupes. Le retour d’une couverture élevée peut donc associer croissance des survivantes et apparition de nouvelles colonies.'],
+ ['Pourquoi distinguer épaisseur déposée et altitude du sol ?','En Micronésie, les chercheurs ont placé des couches repères et des tiges pour comparer les dépôts et les variations de niveau du sol dans trois forêts. Une couche neuve peut s’ajouter pendant que le sol sous-jacent se tasse. Il faut une référence extérieure pour distinguer ces processus et interpréter l’évolution du rivage.'],
+ ['La température de l’eau suffit-elle à prévoir la chaleur subie par une moule ?','Helmuth et Hofmann ont comparé des modèles de moule sur des surfaces orientées différemment et dans une cuvette. À marée basse, la température du corps simulé pouvait évoluer autrement que celle de l’eau. Les capteurs reproduisent une exposition thermique, tandis que le stress physiologique demande un indicateur biologique complémentaire.'],
+ ['Voir plus d’oursins signifie-t-il que des jeunes viennent de naître ?','Dans le sud de la baie de Monterey, des adultes quittant leurs refuges ont pu expliquer une grande partie de la hausse initiale du nombre d’oursins visibles en 2014. Si les individus deviennent plus faciles à détecter, un comptage augmente même sans recrutement équivalent. Compare les tailles et inspecte les refuges avant de conclure.'],
+ ['Une sortie de modèle équivaut-elle à un comptage de larves ?','Thorpe et ses collègues ont modélisé les conditions favorables au recrutement larvaire autour de l’Antarctique. Pour une ponte en janvier, leur modèle donne un recrutement dans le détroit de Bransfield neuf années sur douze. Ces résultats dépendent des hypothèses sur la survie hivernale. Un contrôle indépendant consisterait à comparer les prévisions à des observations régionales.'],
+ ['La surface doit-elle nécessairement se réchauffer pour qu’une floraison débute ?','Dans l’Atlantique Nord subpolaire, Mahadevan et ses collègues ont confronté observations et modèle tridimensionnel. Des tourbillons peuvent organiser des couches de densités différentes avant le réchauffement saisonnier. Dans cette étude, la floraison en taches commence vingt à trente jours avant ce que donnerait le seul réchauffement. Ce délai ne constitue pas un calendrier universel.'],
+ ['Que perd-on en regroupant les particules sur une longue période ?','Dans le Pacifique nord-est, des observations d’images à intervalles de deux heures ont été comparées à des collectes conventionnelles. Les images ont permis de mieux distinguer des arrivées brèves de matière et de les relier aux variations de consommation au fond. Le flux de carbone est estimé à partir des images, ce qui suppose une conversion entre apparence des agrégats et quantité de carbone.']
+];
+
 const ecosystemLessons=ecosystemCases.map((text,k)=>{
  const [[id,title,goal,prerequisite],...rows]=text.split('\n').map(s=>s.split('|'));
  const steps=rows.slice(0,4);
@@ -284,13 +369,20 @@ const ecosystemLessons=ecosystemCases.map((text,k)=>{
  marineReading[id]=steps.map(([heading,lead,,tip,q],i)=>[i,heading,lead,tip,q]);
  marineMethods[id]={title:metric,steps:[
  ['Définir les deux mesures','Le premier terme est « '+x+' ». La référence est « '+y+' ». Utilise un dénominateur strictement positif.',formula,work(m,n)+'.'],
- ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.','Écart = second indicateur − premier indicateur',work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion]
+ ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.','Écart = second indicateur − premier indicateur',work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
+ ['Éprouver le résultat',steps[3][3],'Observation → hypothèse → vérification',steps[2][2]]
  ],check:['Si les deux mesures sont doublées, comment change le résultat ?',work(2*m,2*n)+'. Le rapport est inchangé.']};
+ const [problem,evidence]=ecosystemEvidence[k];
+ if(k===0)sources.push(['Parcs nationaux de France','Herbier de posidonie','s. d.','https://parcsnationaux.fr/explorer-comprendre/flore/herbier-de-posidonie','Identifier les organes et les enjeux de protection.','français','20/12/2026']);
+ sources.push(ecosystemStudies[k]);
+ const ref=sources.length;
+ sections[3][1]+='\n\n'+problem+' '+evidence+' ['+ref+']';
  const reference=Number(a)/Number(b)*factor;
- const difference=reference-u/v*factor;
- const task='Relevé A · '+x+' = '+a+', '+y+' = '+b+'. Relevé B · '+x+' = '+u+', '+y+' = '+v+'.';
- const correction='A. '+work(a,b)+'. '+meaning+' B. '+work(u,v)+'. A moins B donne '+ecoNumber(difference)+(factor===100?' points de pourcentage':unit)+'. '+limit+' '+argument;
- ecosystemLabs[id]={title:lab,intro:'Simulation sur données fictives. '+instruction+' Prédis le résultat avant de déplacer les curseurs.',inputs:[['eco-x',x,k===6?1:0,Math.max(100,2*a),1,+a],['eco-y',y,1,Math.max(100,2*b),1,+b]],calc,correction:work(a,b)+'. '+limit+' '+conclusion};
+ const [other,total]=[[35,70],[12,60],[55,5],[120,300],[48,8],[21,35],[9,3],[8,100]][k];
+ const difference=reference-other/total*factor;
+ const task='Relevé A · '+x+' = '+a+', '+y+' = '+b+'. Relevé B · '+x+' = '+other+', '+y+' = '+total+'.';
+ const correction='A. '+work(a,b)+'. '+meaning+' B. '+work(other,total)+'. A moins B donne '+ecoNumber(difference)+(factor===100?' points de pourcentage':unit)+'. '+limit+' '+argument;
+ ecosystemLabs[id]={title:lab,intro:'Simulation sur données fictives. '+instruction+' Prédis le résultat avant de déplacer les curseurs.',inputs:[['eco-x',x,k===6?1:0,Math.max(100,2*a),1,m],['eco-y',y,1,Math.max(100,2*b),1,n]],calc,correction:work(m,n)+'. '+limit+' '+conclusion};
  function question([prompt,correct,d1,d2,explanation],i){
   const choices=[d1,d2],pos=(k*2+i)%3;choices.splice(pos,0,correct);return [prompt,choices,pos,explanation];
  }
@@ -300,8 +392,8 @@ const ecosystemLessons=ecosystemCases.map((text,k)=>{
  question(['Quelle définition convient à « '+alt[0]+' » ?',alt[1],glossary[2][1],glossary[5][1],alt.join(' — ')],4)];
  const rubric=['Mécanisme écologique · 6 points','Appui sur les relevés · 4 points','Explication concurrente · 4 points','Protocole de vérification · 4 points','Conclusion nuancée · 2 points'];
  const seminarCorrection=conclusion+' '+steps[2][2]+' '+correction+' '+steps[3][2];
- marineDocumentGuides[id]=[[1,steps[0][4],steps[0][2]],[2,steps[1][4],steps[1][2]]];
- return {id,title,goal,prerequisite,sections,glossary,plan:steps.map(([t],i)=>[i,t]),sources,revision:1,cycle:2,
+ marineDocumentGuides[id]=[[1,steps[0][4],steps[0][2]],[2,steps[1][4],steps[1][2]],[ref,problem,evidence]];
+ return {id,title,goal,prerequisite,ecosystemLab:ecosystemLabs[id],sections,glossary,plan:steps.map(([t],i)=>[i,t]),sources,revision:1,cycle:2,
  campusSpaces:['Laboratoire','Atelier','Cabinet de recherche'],
  diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(u),String(v)]]],
  dossier:'Distingue le mécanisme décrit dans les documents [1, 2] des valeurs fictives utilisées dans le TD.',
@@ -309,7 +401,7 @@ const ecosystemLessons=ecosystemCases.map((text,k)=>{
  correction,correctionAfterAttempt:true,quiz:quizItems[0],quizItems,quizSections:[[0,1],[0,1,2,3],[1,2,3],[4],[0,1,2,3]],
  seminar:seminar+' En 250 à 350 mots, explique le mécanisme, mobilise les deux relevés du TD, discute une autre explication et propose une vérification qui pourrait changer ta conclusion.',
  seminarCorrection,assessmentGuide:{quiz:2,exercise:[2,4],seminar:[1,2,3],rubric,answer:seminarCorrection},
- research:steps[3][4]+' Compare les documents [1] et [2]. Relève une observation, une inférence et une mesure qui manque. Précise où et quand la recueillir.',
+ research:problem+' Confronte l’étude ['+ref+'] aux documents [1] et [2]. Relève une observation, une inférence et une mesure qui manque. Précise où et quand la recueillir.',
  flashcards:glossary.map(([name,def])=>['Que signifie « '+name+' » ?',def]),
  review:'J+1 · '+steps[0][4]+' J+3 · Refais les calculs sans le modèle. J+7 · '+seminar,
  revisionQuestions:steps.map((s,i)=>({kind:'recall',prompt:s[4],answer:s[2],notionIds:glossary.map(g=>g[0]).slice(i,i+2),difficulty:'application',remediation:'Reprendre « '+s[0]+' ».'})),
@@ -322,12 +414,40 @@ marineBiologyCourse.introduction='Deux cycles disponibles, seize cours et deux e
 const marineCycleTwoExam={
  id:'biologie-marine-cycle2-examen',title:'Biologie marine · Examen universitaire du cycle II (90 min)',course:'biologie-marine',minutes:90,a1Graded:true,
  question:'Huit questions, étude comparative de deux côtes et synthèse sur les sources de matière organique.',
- rubric:['8 QCM · 1 point chacun','Herbiers · calculs 2 points, comparaison 2 points, critique 2 points','Synthèse · mécanismes 2 points, exemples liés 2 points, protocole et limites 2 points'],
+ rubric:['QCM · 1 point chacun · 8 points','Herbiers · calculs 2 points, comparaison 2 points, critique 2 points · 6 points','Synthèse · mécanismes 2 points, exemples liés 2 points, protocole et limites 2 points · 6 points'],
  assessmentQuiz:ecosystemLessons.map(l=>l.examItem),
  document:['Suivi fictif · Restrictions de mouillage dans la baie A seulement entre T0 et T1. Grilles photographiques à profondeur et saison comparables.',['Baie','Date','Points sur feuilles','Points lisibles'],[['A','T0','60','100'],['A','T1','84','120'],['B','T0','55','100'],['B','T1','60','100']]],
  analysisPrompt:'Calcule les quatre recouvrements. Compare les variations en points de pourcentage puis soustrais la variation de B de celle de A. La réglementation a-t-elle causé le changement ? Donne une autre hypothèse et une amélioration du suivi.',
  synthesisPrompt:'Une communauté vivant dans le noir dépend-elle de la lumière ? Relie haute mer, plaine abyssale et sources hydrothermales. Distingue source de carbone et source d’énergie. Propose deux observations et indique leurs limites.',
  analysisCorrection:[['Mesure · 2 points','Divise chaque nombre de points sur feuilles par le total lisible. A passe de 60 % à 70 % (84 ÷ 120), B de 55 % à 60 %.'],['Contraste · 2 points','A gagne 10 points, B en gagne 5. L’écart de variations est de +5 points. Comparer les nombres bruts aurait ignoré le changement de grille.'],['Inférence · 2 points','Le gain supplémentaire est compatible avec la réglementation. Une variation locale de transparence pourrait aussi intervenir. Suivre plusieurs baies témoins et réglementées, plusieurs années avant et après.']],
  synthesisCorrection:[['Mécanismes · 2 points','Le phytoplancton utilise la lumière pour fixer du carbone minéral. Des microbes peuvent fixer du carbone minéral grâce à l’énergie de réactions chimiques.'],['Lien entre milieux · 2 points','Une part de la production de surface descend sous forme de neige marine et nourrit des détritivores. Une source hydrothermale peut aussi entretenir une production locale. Ces voies peuvent coexister.'],['Épreuve et limites · 2 points','Comparer des flux de particules à plusieurs profondeurs et des mesures de fixation du carbone dans le noir près et loin des sources. Les courants déplacent les particules. Une activité locale ne donne pas sa part dans le régime de chaque animal.']],
- correction:'Le corrigé raisonné est disponible après remise de la copie.'
+ correction:'Le corrigé présente les huit réponses motivées, le calcul du contraste entre les baies et une synthèse sur les deux origines de la matière organique.'
 };
+
+// Trois représentations par cours, dont un contre-exemple et un calcul transférable.
+const ecosystemFigures=[
+ [['Tache continue','Îlots séparés'],'Six mailles vertes dans chaque grille. La disposition change, le nombre reste le même.',[['Feuilles','frein'],['Dépôts','particules'],['Matte','fond']], 'Les feuilles ralentissent localement le courant. Les sédiments s’ajoutent aux racines et aux rhizomes.'],
+ [['Vivantes','Blanchies'],'Parmi douze colonies vivantes, trois sont blanchies. Le groupe de droite est inclus dans celui de gauche.',[['Stress','chaleur'],['Algues','perte'],['Corail','pâleur']], 'La pâleur est un signe de stress. Le devenir de la colonie exige une seconde visite.'],
+ [['Abrité','Exposé'],'Chaque case représente un piège. Les cases vertes dépassent un même seuil de dépôt pendant une marée.',[['Racines','obstacle'],['Courant','ralenti'],['Dépôt','favorisé']], 'Une partie du sédiment déposé peut repartir à la marée suivante.'],
+ [['Haut','Bas'],'Douze intervalles de durée égale. En vert, les intervalles pendant lesquels la roche est à l’air.',[['Marée','retrait'],['Valves','fermeture'],['Filtration','réduite']], 'Une économie d’eau pendant l’émersion s’accompagne d’un coût alimentaire.'],
+ [['Site A','Site B'],'Une case verte correspond à un oursin dans des quadrats de même surface. Une grappe peut laisser une partie du fond libre.',[['Loutres','davantage'],['Oursins','moins'],['Kelp','favorisé']], 'Effet indirect possible dans un réseau où le broutage limite la croissance.'],
+ [['Besoin','Ressource'],'Du premier au douzième jour, lis chaque grille ligne par ligne. Trois jours verts sont communs aux deux séries.',[['Glace','habitat'],['Algues','nourriture'],['Krill','consommateur']], 'Une voie alimentaire sous la banquise parmi plusieurs voies possibles.'],
+ [['Surface','Profondeur'],'Chaque case verte figure une unité de pigment dans un volume identique. Un maximum profond peut échapper au satellite.',[['Mélange','transport'],['Sels','apport'],['Cellules','croissance']], 'La croissance dépend aussi du temps passé dans la lumière.'],
+ [['Piège haut','Piège bas'],'Une maille verte représente une unité de carbone collectée pendant une durée identique sur la même surface.',[['Surface','débris'],['Chute','agrégats'],['Fond','détritivores']], 'Les organismes de pleine eau interceptent une partie des particules avant leur arrivée au fond.']
+];
+function ecosystemFigure(id,i,{fig,flow,bars,label}){
+ const k=marineCycleTwoIds.indexOf(id);
+ if(k<0||i>2)return '';
+ const [names,caption,chain,explanation]=ecosystemFigures[k];
+ if(i===1)return flow(explanation,chain,'Relation simplifiée · voir les documents du cours');
+ const [factor,unit,m,n,u,v]=ecosystemMeasures[k];
+ if(i===2){
+  const values=[m/n*factor,u/v*factor];
+  return bars(ecosystemLabs[id].title+' · Comparaison des deux exemples résolus de la méthode.',values.map((z,j)=>['Exemple '+(j+1),z,ecoNumber(z)+(unit===' %'?' %':'')]),150/Math.max(...values),'Données simulées'+(unit?' · '+unit:' · rapport sans unité'));
+ }
+ const masks=[['111011100000','101001011010'],['111111111111','010000011000'],['111111011011','010001001000'],['111111111000','111000000000'],['111011100000','001010010000'],['111111000000','000111111000'],['010000001000','111110101011'],['111111111100','010001000000']][k];
+ return fig(caption,masks.map((mask,j)=>{
+  const left=23+j*178;
+  return label(left+67,30,names[j])+[...mask].map((bit,n)=>`<rect x="${left+n%4*34}" y="${45+Math.floor(n/4)*34}" width="30" height="30" rx="4" fill="${bit==='1'?'#117466':'#d0e0e5'}"/>`).join('')+label(left+67,164,[...mask].filter(x=>x==='1').length+' / 12');
+ }).join(''),'Exemple fictif · lire de gauche à droite');
+}

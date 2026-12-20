@@ -4,7 +4,7 @@ assert.equal(new Set(lessons.map(l=>l.id)).size,8);
 const expected=['60 %','25 %','12 g/m²','25 %','7 individus/m²','40 %','1,5','15 %'];
 for(const [i,l] of lessons.entries()){
  const spec=labs[l.id];
- assert.equal(spec.calc(spec.inputs.map(x=>x[5])),expected[i]);
+ assert.equal(spec.calc(l.diagram[2][0].slice(1).map(Number)),expected[i]);
  assert.ok(l.correction.includes(expected[i]));
  assert.equal(l.quizItems.length,5);
  assert.equal(reading[l.id].length,4);

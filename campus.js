@@ -484,6 +484,13 @@ for(const address of [
   "https://www.bloomsbury.com/uk/woman-at-point-zero-9780755651481/",
   "https://whc.unesco.org/en/list/1114",
   "https://en.chnmuseum.cn/collections_577/collection_highlights_608/artifacts_handed___down_from_ancient_times_612/201911/t20191121_172610.html",
+  "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+  "https://oceanservice.noaa.gov/facts/mangroves.html",
+  "https://oceanservice.noaa.gov/facts/intertidal-zone.html",
+  "https://oceanservice.noaa.gov/facts/kelplives.html",
+  "https://oceantoday.noaa.gov/animalsoftheice_krill/",
+  "https://oceanexplorer.noaa.gov/ocean-fact/what-are-abyssal-plains/",
+  "https://oceanexplorer.noaa.gov/ocean-fact/marinesnow/"
 ]) documentTiers.set(address,0);
 // Universitaire
 for(const address of [
@@ -817,6 +824,14 @@ for(const address of [
   "https://zh.wikisource.org/wiki/%E7%8B%82%E4%BA%BA%E6%97%A5%E8%A8%98",
   "https://www.npm.gov.tw/Exhibition-Content.aspx?l=1&sno=04006182",
   "https://zh.wikisource.org/wiki/%E9%9D%9C%E5%A4%9C%E6%80%9D",
+  "https://parcsnationaux.fr/explorer-comprendre/flore/herbier-de-posidonie",
+  "https://www.noaa.gov/education/resource-collections/marine-life/coral-reef-ecosystems",
+  "https://oceanservice.noaa.gov/education/tutorial_estuaries/est07_adaptations.html",
+  "https://oceanservice.noaa.gov/facts/tide-pool.html",
+  "https://sanctuaries.noaa.gov/visit/ecosystems/kelpdesc.html",
+  "https://nsidc.org/learn/parts-cryosphere/sea-ice/why-sea-ice-matters",
+  "https://science.nasa.gov/earth/earth-observatory/ocean-crossroads-49492/",
+  "https://oceanexplorer.noaa.gov/ocean-fact/photochemo/"
 ]) documentTiers.set(address,1);
 // Recherche
 for(const address of [
@@ -950,6 +965,14 @@ for(const address of [
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744/",
   "https://databank.worldbank.org/id/94b87a54",
   "https://marinespecies.org/about.php",
+  "https://pubmed.ncbi.nlm.nih.gov/17175019/",
+  "https://www.nature.com/articles/s41598-021-98239-7",
+  "https://www.usgs.gov/publications/differential-rates-vertical-accretion-and-elevation-change-among-aerial-root-types",
+  "https://www.journals.uchicago.edu/doi/10.2307/1543615",
+  "https://onlinelibrary.wiley.com/doi/10.1111/ele.14064",
+  "https://www.bas.ac.uk/data/our-data/publication/circumpolar-patterns-in-antarctic-krill-larval-recruitment-an-environmentally-driven-model/",
+  "https://pubmed.ncbi.nlm.nih.gov/22767922/",
+  "https://www.sciencedirect.com/science/article/pii/S0967064519302395"
 ]) documentTiers.set(address,2);
 function documentTier(url){
  return documentTiers.get(url)??1;

@@ -63,6 +63,7 @@ function showCurriculum(yearIndex) {
       <h3 id="semester-${index}">${marine?'Cycle '+(index+1):'Semestre '+(yearIndex*2+index+1)}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
       ${!marine&&yearIndex===0?`<p><button type="button" data-campus-click="showEngineeringExam|semestre${index+1}">Examen du semestre ${index+1}</button></p>`:''}
       ${marine&&index===0?`<p><button type="button" class="title-action" data-a1-project="${e(marineCycleOneExam.id)}">Examen universitaire du cycle I · sur 20</button></p>`:''}
+      ${marine&&index===1&&typeof marineCycleTwoExam!=='undefined'?`<p><button type="button" class="title-action" data-a1-project="${e(marineCycleTwoExam.id)}">Examen universitaire du cycle II · sur 20</button></p>`:''}
       ${year.workload?.[index]?`<p>${year.workload[index].units.reduce((sum,hours)=>sum+hours,year.workload[index].project)} h de travail indicatif, dont ${year.workload[index].project} h de projet intégré.</p>`:''}
       <div class="grid">${[
         ...groups,

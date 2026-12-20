@@ -71,7 +71,7 @@ const {chromium}=require('playwright');
   await page.setViewportSize({width:390,height:844});
   const examAnswers=await page.evaluate(()=>marineCycleOneExam.assessmentQuiz.map(q=>q[3]));
   const submitExam=async(stage,choices)=>{
-    const form=page.locator('[data-marine-submission="'+stage+'"]');
+    const form=page.locator('[data-marine-exam="'+examId+'"] [data-marine-submission="'+stage+'"]');
     for(let i=0;i<choices.length;i++)await form.locator('input[name="marine-exam-'+stage+'-'+i+'"][value="'+choices[i]+'"]').check();
     await form.locator('[name=analysis]').fill('Analyse '+stage+' : comparaison et limites.');
     await form.locator('[name=synthesis]').fill('Synthèse '+stage+' : mécanismes, études et protocole.');
@@ -80,7 +80,7 @@ const {chromium}=require('playwright');
   await submitExam('first',examAnswers.map((a,i)=>i===0?0:a));
   assert.match(await page.locator('[data-marine-qcm="first"]').innerText(),/7\/8/);
   assert.equal(await page.locator('[data-marine-correction]').count(),1);
-  assert.equal(await page.locator('[data-marine-submission="first"]').count(),0);
+  assert.equal(await page.locator('[data-marine-exam="biologie-marine-cycle1-examen"] [data-marine-submission="first"]').count(),0);
   await page.locator('[data-marine-grade="first"] input').fill('10.5');
   await page.locator('[data-marine-grade="first"] button[type=submit]').click();
   assert.match(await page.locator('[data-marine-qcm="first"]').innerText(),/17,5\/20/);
