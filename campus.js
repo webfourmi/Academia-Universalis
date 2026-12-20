@@ -7,6 +7,7 @@ const campusResources = [
 ];
 
 const campusSpaces = {
+  'Plongée virtuelle': 'Explorer cinq stations de la surface aux fosses océaniques.',
   'Réseaux trophiques marins': 'Simuler trois perturbations et suivre leurs effets sur cinq groupes marins.',
   'Microscope virtuel': 'Observer le plancton sur six lames et tester ses hypothèses.',
   'Atlas naturaliste marin': 'Explorer treize fiches de biologie marine et reconnaître des espèces de Méditerranée sur des photos inédites.',
@@ -72,7 +73,7 @@ function recordReview(course,lesson,correct){
 
 const campusGroups=[
   ['Étudier', ['Planning','Amphithéâtre','Vidéothèque','Atlas naturaliste marin','Séminaires','Mathématiques','Salon de lecture']],
-  ['Expérimenter', ['Laboratoire','Microscope virtuel','Réseaux trophiques marins','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
+  ['Expérimenter', ['Laboratoire','Plongée virtuelle','Microscope virtuel','Réseaux trophiques marins','Banc d’essai','Atelier','Bureau d’études','Hangar robotique','Projets universitaires']],
   ['Approfondir', ['Portfolio','Compétences et erreurs','Qualité scientifique','Cabinet de recherche','Musée','Observatoire','Vie du campus']]
 ];
 
@@ -277,6 +278,7 @@ function showSpace(name,projectId) {
     v.append(engineeringLabCatalog());return;
   }
   if(name==='Réseaux trophiques marins'){showMarineWeb();return;}
+  if(name==='Plongée virtuelle'){showDive();return;}
   if(name==='Microscope virtuel'){showMicroscope();return;}
   if(name==='Vidéothèque'){showVideoLibrary();return;}
   if(name==='Salon de lecture'){literaryPanel(name);return;}
@@ -313,7 +315,7 @@ function showSpace(name,projectId) {
     (showDescription?'<article class="card">'+(name==='Planning'?'<details><summary>Rythme indicatif et révisions</summary>'+activities[name]+'</details>':activities[name])+'</article>':'');
   v.querySelectorAll('[data-course]').forEach(button=>button.onclick=()=>spaceLesson(button.dataset.course,button.dataset.lessonId));
   if(Object.hasOwn(campusActivitySections,name))v.querySelector('h2').after(campusCourseActivityPanel(name));
-  if(name==='Laboratoire'){v.querySelector('h2').insertAdjacentHTML('afterend','<button type="button" data-campus-click="showSpace|Microscope virtuel">Microscope virtuel</button> <button type="button" data-campus-click="showSpace|Réseaux trophiques marins">Réseaux trophiques marins</button>');v.append(engineeringLabCatalog());}
+  if(name==='Laboratoire'){v.querySelector('h2').insertAdjacentHTML('afterend','<button type="button" data-campus-click="showSpace|Microscope virtuel">Microscope virtuel</button> <button type="button" data-campus-click="showSpace|Plongée virtuelle">Plongée virtuelle</button> <button type="button" data-campus-click="showSpace|Réseaux trophiques marins">Réseaux trophiques marins</button>');v.append(engineeringLabCatalog());}
   if(['Séminaires','Laboratoire','Atelier','Cabinet de recherche'].includes(name))v.append(practicePanel(name));
   if(name==='Planning')v.querySelector('article').before(planningPanel());
   if(!engineering && ['Atelier','Musée','Cabinet de recherche'].includes(name))v.append(historyDocumentCampusPanel(name));
