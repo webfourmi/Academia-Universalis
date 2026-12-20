@@ -13,3 +13,6 @@ Tests de référence réussis : node tests/biologie-marine.cjs. Prochaine étape
 14. [Why Sea Ice Matters](https://nsidc.org/learn/parts-cryosphere/sea-ice/why-sea-ice-matters) · [Animals of the Ice: Antarctic Krill](https://oceantoday.noaa.gov/animalsoftheice_krill/)
 15. [What are Phytoplankton?](https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton/) · [Ocean Crossroads](https://science.nasa.gov/earth/earth-observatory/ocean-crossroads-49492/)
 16. [What are abyssal plains?](https://oceanexplorer.noaa.gov/ocean-fact/what-are-abyssal-plains/) · [What is "marine snow"?](https://oceanexplorer.noaa.gov/ocean-fact/marinesnow/) · [What is the difference between photosynthesis and chemosynthesis?](https://oceanexplorer.noaa.gov/ocean-fact/photochemo/)
+
+## Phase 2 · Contenus
+Huit études de milieux, 32 étapes, 56 termes, 40 questions, huit exercices, modèles et séminaires, épreuve indépendante de 90 minutes. Données simulées explicitement distinguées des ressources. Test node tests/ecosystemes.cjs réussi après correction de la comparaison numérique des dénominateurs. Prochaine étape : relier le catalogue aux cours, générer les activités et séparer les deux examens.
