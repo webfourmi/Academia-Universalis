@@ -3079,6 +3079,7 @@ function mountMarineAdditionalLabs(root,lesson){
  fields.forEach(({i})=>i.addEventListener('input',update));
  const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser le modèle';reset.onclick=()=>{fields.forEach(({i,value})=>i.value=value);update();};panel.append(reset);
  const correction=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Correction et limites';answer.textContent=spec.correction;correction.append(summary,answer);panel.append(correction);update();root.append(panel);
+ if(['plancton','cellule-marine'].includes(lesson.id))panel.insertAdjacentHTML('beforeend','<button type="button" data-campus-click="showSpace|Microscope virtuel">Microscope virtuel</button>');
 }
 
 /* Épreuve terminale du cycle I. Le Carnet et la progression lisent les mêmes notes

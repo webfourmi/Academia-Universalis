@@ -73,3 +73,101 @@ const scopeSlides=[
   ref:['NOAA Corps Collection · McMurdo','https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg']
  }
 ];
+
+const scopeSession={index:0,answers:[]};
+function showMicroscope(){
+ const state=scopeSession,i=state.index,s=scopeSlides[i],p=s.photo;
+ const levels=['Essentiel','Universitaire','Recherche'];
+ const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+ const score=()=>scopeSlides.filter((x,j)=>state.answers[j]===x.answer).length;
+ v.innerHTML=`<section class="au-scope">
+ <button data-campus-click="go|11">Retour au Campus</button>
+ <h2 tabindex="-1">Microscope virtuel</h2>
+ <small>Biologie marine · Cycle I</small>
+ <div class="scope-row">${levels.map((level,j)=>`<button data-slide="${j*2}" aria-pressed="${Math.floor(i/2)===j}">${level}</button>`).join('')}</div>
+ <div class="scope-row">${[i-i%2,i-i%2+1].map(j=>`<button data-slide="${j}" aria-pressed="${i===j}">Lame ${j+1}${state.answers[j]===scopeSlides[j].answer?' ✓':''}</button>`).join('')}</div>
+ <p>${s.task}</p>
+ <canvas width="960" height="720" tabindex="0" role="img" aria-label="${s.alt} Utilise les flèches pour déplacer la photo agrandie."></canvas>
+ <div class="scope-row"><button data-zoom="-1" aria-label="Réduire">−</button><output></output><button data-zoom="1" aria-label="Agrandir">+</button><button data-reset>Vue entière</button></div>
+ <small>Zoom numérique · Fais glisser la photo agrandie ou utilise les flèches. Le zoom ne donne pas la taille réelle.</small>
+ <details><summary>Repères guidés</summary>${s.points.map((pt,j)=>`<button data-point="${j}">${pt[2]}</button>`).join(' ')}</details>
+ <details><summary>Crédit et licence</summary>${link(p.source,p.file)} · ${p.credit} · ${p.rights?link(p.rights,p.label):p.label}. WebP adapté.</details>
+ <form class="card"><h3>Mon hypothèse</h3><fieldset><legend>${s.question}</legend>
+ ${s.options.map((x,j)=>`<label><input type="radio" name="choice" value="${j}" required> ${x}</label>`).join('')}</fieldset>
+ <button type="submit">Vérifier mon hypothèse</button></form>
+ <div class="scope-result" tabindex="-1"></div>
+ <p class="scope-score"></p>
+ <button data-restart>Recommencer les six lames</button></section>`;
+ const root=v.querySelector('.au-scope'),q=sel=>root.querySelector(sel);
+ function move(j){
+  state.index=j;showMicroscope();
+  const heading=v.querySelector('.au-scope h2');
+  heading.focus();heading.scrollIntoView({block:'center'});
+ }
+ root.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>move(+b.dataset.slide));
+ q('[data-restart]').onclick=()=>{state.answers=[];move(0);};
+ mountScopeImage(root,s);
+ const form=q('form'),result=q('.scope-result');
+ function feedback(){
+  const choice=state.answers[i],ok=choice===s.answer;
+  q('.scope-score').textContent=score()+' / 6 lames résolues · Entraînement temporaire, sans effet sur tes notes.';
+  if(choice===undefined)return;
+  form.elements.choice.value=String(choice);
+  q('fieldset').disabled=true;q('[type=submit]').hidden=true;
+  result.innerHTML=`<h3>${ok?'Bien vu !':'À revoir'} · ${s.title}</h3>
+   <p><strong>${s.options[s.answer]}</strong> · <i>${s.name}</i></p><p>${s.why}</p>
+   <p><strong>Limite de l’observation</strong> · ${s.limit}</p>
+   <p>${link(...s.ref)}</p><button data-campus-click="spaceLesson|biologie-marine|${s.lesson}|marine-step-${s.step}">Revoir le cours</button>
+   ${ok?'':'<button data-retry>Réessayer</button>'}
+   ${score()===6?'<p>Les six lames sont résolues.</p>':'<button data-next>Lame suivante</button>'}`;
+  if(!ok)q('[data-retry]').onclick=()=>{delete state.answers[i];move(i);};
+  if(q('[data-next]'))q('[data-next]').onclick=()=>{
+   let next=(i+1)%6;
+   while(state.answers[next]===scopeSlides[next].answer)next=(next+1)%6;
+   move(next);
+  };
+ }
+ form.onsubmit=event=>{event.preventDefault();state.answers[i]=Number(form.elements.choice.value);feedback();result.focus();};
+ feedback();
+}
+
+function mountScopeImage(root,s){
+ const c=root.querySelector('canvas'),ctx=c.getContext('2d'),img=new Image();
+ let x=.5,y=.5,z=1,mark=null,drag=null;
+ function draw(){
+  if(!img.naturalWidth)return;
+  const scale=z*Math.min(c.width/img.naturalWidth,c.height/img.naturalHeight);
+  const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+  const clamp=(n,m)=>m >= .5 ? .5 : Math.max(m,Math.min(1-m,n));
+  x=clamp(x,480/w);y=clamp(y,360/h);
+  const left=480-x*w,top=360-y*h;
+  ctx.clearRect(0,0,960,720);ctx.drawImage(img,left,top,w,h);
+  if(mark){
+   ctx.beginPath();ctx.arc(left+mark[0]*w,top+mark[1]*h,48,0,2*Math.PI);
+   ctx.lineWidth=9;ctx.strokeStyle='#062337';ctx.stroke();
+   ctx.lineWidth=5;ctx.strokeStyle='#ffdf69';ctx.stroke();
+  }
+  root.querySelector('output').textContent='× '+z.toLocaleString('fr-FR');
+  root.querySelector('[data-zoom="-1"]').disabled=z===1;
+  root.querySelector('[data-zoom="1"]').disabled=z===4;
+  c.dataset.ready='true';
+ }
+ img.onload=draw;img.src='data:image/webp;base64,'+s.photo.image;
+ root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{z+=.5*Number(b.dataset.zoom);draw();});
+ root.querySelector('[data-reset]').onclick=()=>{x=y=.5;z=1;mark=null;draw();};
+ root.querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>{
+  mark=s.points[b.dataset.point];[x,y]=mark;z=2.5;draw();c.focus({preventScroll:true});
+ });
+ c.onpointerdown=e=>{if(e.isPrimary&&img.naturalWidth){c.setPointerCapture(e.pointerId);drag=e;}};
+ c.onpointermove=e=>{
+  if(!drag||drag.pointerId!==e.pointerId)return;
+  const scale=z*Math.min(c.clientWidth/img.naturalWidth,c.clientHeight/img.naturalHeight);
+  x-=(e.clientX-drag.clientX)/(scale*img.naturalWidth);
+  y-=(e.clientY-drag.clientY)/(scale*img.naturalHeight);drag=e;draw();
+ };
+ c.onlostpointercapture=c.onpointercancel=c.onpointerup=()=>{drag=null;};
+ c.onkeydown=e=>{
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(delta){e.preventDefault();x+=delta[0]*.1/z;y+=delta[1]*.1/z;draw();}
+ };
+}
