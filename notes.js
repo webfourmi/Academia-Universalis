@@ -113,6 +113,10 @@ async function backup(asDownload=false) {
     const date=localStudyDate();
     const {studySession,...data}=S;
     if(studySession)data.studySession={...studySession,elapsed:sessionElapsed(studySession),started:null};
+    if(data.fieldRecords?.length){
+      try{Object.assign(data,await fieldSnapshot(data));}
+      catch{backupFolderMessage('Export interrompu. Une photo du carnet naturaliste est indisponible. Vérifie les fiches avant de réessayer.');return;}
+    }
     const folder=!asDownload&&canChooseBackupFolder()?await readBackupFolder():null;
     let message='Dernier export lancé le '+date+'.';
     if(folder){
@@ -265,16 +269,18 @@ function validHistoryArchives(data){
 }
 
 async function restore(input) {
+  let importedPhotos=[];
   const file = input.files[0];
   if (!file) return;
   const status = v.querySelector('#notes-import-status');
   let data;
   try {
-    if (file.size > 10 * 1024 * 1024) throw new Error('Fichier trop volumineux');
+    if (file.size > 100 * 1024 * 1024) throw new Error('Fichier trop volumineux');
     data = JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+    if (file.size > 10 * 1024 * 1024 && !data?.fieldImages) throw new Error('Fichier trop volumineux');
     if (!safeBackupTree(data)) throw new Error('Structure invalide');
   } catch {
-    status.textContent = 'Choisis le fichier .json téléchargé depuis Academia Universalis.';
+    status.textContent = file.size>100*1024*1024?'Le fichier dépasse la limite de restauration de 100 Mo.':'Choisis le fichier .json téléchargé depuis Academia Universalis.';
     input.value = '';
     return;
   }
@@ -285,7 +291,7 @@ async function restore(input) {
   const records = (value,type) => value && typeof value === 'object' &&
     !Array.isArray(value) && Object.values(value).every(entry=>typeof entry === type);
   try {
-    if (!validStudentProfile(data?.studentProfile) || !validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validQuizAttempts(data.quizAttempts) || !validLessonPaths(data.lessonPaths) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) || !validPhysicsStudy(data?.physicsStudy) || !validA1InquiryState(data?.a1Inquiry) ||
+    if (!fieldBackupValid(data||{}) || !validStudentProfile(data?.studentProfile) || !validEngineeringLabReports(data?.engineeringLabReports) || !validEngineeringMastery(data?.engineeringMastery) || !validEngineeringProjects(data?.engineeringProjects) || !validCurriculum(data?.curriculum) || !validAdaptiveBackup(data) || !validHistoryArchives(data) || !validSeminarGrades(data.seminarGrades) || !validNoteDates(data.noteDates) || !validAuditState(data) || !validQuizAttempts(data.quizAttempts) || !validLessonPaths(data.lessonPaths) || !validLiteraryState(data?.literary) || !validPracticeProjects(data?.practiceProjects) || !validLibraryShelf(data?.libraryShelf) || !validMemoryCards(data?.memoryCards) || !validBookmarks(data?.bookmarks) || !validReadingTools(data?.readingTools) || !validStudyMinutes(data?.studyMinutes) || !validAssessments(data?.assessments) || !validReviews(data?.reviews) || !validPhysicsStudy(data?.physicsStudy) || !validA1InquiryState(data?.a1Inquiry) ||
         !records(data?.done,'boolean') || !records(data.notes,'string') ||
         (data.history !== undefined && !records(data.history,'boolean')) ||
         (data.lessonRevisions !== undefined && (!records(data.lessonRevisions,'number') ||
@@ -294,7 +300,11 @@ async function restore(input) {
       status.textContent = 'Ce fichier JSON ne correspond pas à une sauvegarde Academia valide.';
       return;
     }
-    if (!confirm('Remplacer les notes, la progression, le rythme et le profil (s’il figure dans le fichier) sur cet appareil par cette sauvegarde ?')) return;
+    if (!confirm('Remplacer les notes, la progression, le rythme et le profil (s’il figure dans le fichier) sur cet appareil par cette sauvegarde ?'+(data.fieldRecords?' Les fiches naturalistes et leurs photos seront aussi remplacées.':''))) return;
+    if(data.fieldImages)importedPhotos=await fieldRestoreImages(data);
+    if(data.fieldRecords===undefined&&S.fieldRecords)data.fieldRecords=S.fieldRecords;
+    let oldPhotos=[];
+    try{oldPhotos=(JSON.parse(localStorage.getItem('au-before-restore')||'{}').fieldRecords||[]).map(r=>r.photo).filter(Boolean);}catch{}
     const previous = JSON.stringify(S);
     localStorage.setItem('au-before-restore', previous);
     if(data.studySession)data.studySession.started=null;
@@ -302,9 +312,12 @@ async function restore(input) {
     data=migrateCampusRevisionIdentities(data);
     persistCampusState(data);
     S = data;
+    importedPhotos=[];
+    if(oldPhotos.length)void fieldDiscard(oldPhotos);
     render();
     v.querySelector('#notes-import-status')?.append('Sauvegarde restaurée.');
   } catch {
+    if(importedPhotos.length)await fieldDiscard(importedPhotos);
     if (status) status.textContent = 'Impossible de terminer la restauration. Une copie préalable est conservée si son enregistrement a réussi.';
   } finally {
     input.value = '';
@@ -407,6 +420,7 @@ function showNotebook() {
   const passageSubjects=notebookPassages().map(x=>x.target?notebookCourseSubject(x.target.course):'Autres notes');
   const usedSubjects=new Set([...categories.map(([,subject])=>subject),...passageSubjects]);
   // Les copies verrouillées n’ont pas de bouton Modifier ; la clé de la note reste stable après le tri chronologique.
+  if(S.fieldRecords?.length)usedSubjects.add(notebookCourseSubject(marineBiologyCourse));
   const categoriesByKey=new Map(entries.map(([key],index)=>[key,categories[index]]));
   const subjects=[...new Set([
     'Mathématiques', 'Littérature',
@@ -422,6 +436,8 @@ function showNotebook() {
       ${['',...subjects].map((subject,index)=>`<button type="button" data-notebook-tab="${index}" aria-pressed="${subject===notebookSubject}">${e(subject||'Toutes')}</button>`).join('')}
     </nav>
     <div class="notebook-page">
+    <button type="button" id="field-shortcut" hidden>Carnet naturaliste · Biologie marine</button>
+    <section id="field-notebook" hidden></section>
     <div class="library-filters notebook-filters"><label for="note-year">Année
       <select id="note-year"><option value="">Toutes</option>
       ${years.map((_,index)=>`<option value="${index+1}">Année ${index+1}</option>`).join('')}<option value="0">Autres notes</option></select>
@@ -471,6 +487,12 @@ function showNotebook() {
     function selectSubject(subject) {
       notebookSubject=subject;
       tabs.forEach((button,index)=>button.setAttribute('aria-pressed',String(tabSubjects[index]===subject)));
+      const shortcut=v.querySelector('#field-shortcut');
+      shortcut.hidden=Boolean(subject)||(!S.fieldRecords?.length&&curriculumMode()!=='biologie-marine');
+      shortcut.onclick=()=>selectSubject(notebookCourseSubject(marineBiologyCourse));
+      const natural=v.querySelector('#field-notebook');
+      natural.hidden=subject!==notebookCourseSubject(marineBiologyCourse);
+      if(!natural.hidden&&!natural.hasChildNodes())mountFieldNotebook(natural);
       math.hidden=subject!=='Mathématiques';
       literature.hidden=subject!=='Littérature';
       if(!math.hidden&&!math.hasChildNodes())showMathNotebook(math);
@@ -536,14 +558,14 @@ function showNotebook() {
 }
 
 
-function recoverPreviousBackup() {
+async function recoverPreviousBackup() {
   const status = v.querySelector('#notes-import-status');
   try {
     const raw = localStorage.getItem('au-before-restore');
     if (!raw) { status.textContent = 'Aucune copie précédente disponible.'; return; }
     const previous = JSON.parse(raw);
     if (!safeBackupTree(previous) || !previous || typeof previous.notes !== 'object' || !previous.notes || typeof previous.done !== 'object' || !previous.done) throw new Error('Copie invalide');
-    downloadBackup(previous, 'academia-sauvegarde-precedente.json');
+    downloadBackup(await fieldSnapshot(previous), 'academia-sauvegarde-precedente.json');
     status.textContent = 'Copie précédente exportée. Pour la restaurer, utilise le bouton Importer.';
   } catch {
     status.textContent = 'Impossible de récupérer la copie précédente.';

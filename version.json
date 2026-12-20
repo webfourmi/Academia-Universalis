@@ -1,7 +1,11 @@
 {
-  "version": "1.10.0",
-  "note": "Biologie marine · plongée virtuelle jusqu’à 8 000 m, cinq stations illustrées et exercices hors ligne",
+  "version": "1.11.0",
+  "note": "Biologie marine · fiches naturalistes avec photo, identification, lieu, profondeur et sauvegarde hors ligne",
   "history": [
+    {
+      "version": "1.10.0",
+      "note": "Biologie marine · plongée virtuelle jusqu’à 8 000 m, cinq stations illustrées et exercices hors ligne"
+    },
     {
       "version": "1.9.0",
       "note": "Biologie marine · réseaux trophiques interactifs, trois scénarios et cinq groupes à suivre hors ligne"
