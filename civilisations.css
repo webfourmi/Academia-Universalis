@@ -970,3 +970,20 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .sea-atlas .sea-compare figure img {width:100%;height:clamp(7rem,25vw,15rem);object-fit:contain;background:#123d3b;}
 .sea-compare figcaption {font-weight:600;font-size:.95rem;}
 @media(max-width:440px){.sea-compare > div {grid-template-columns:1fr;}.sea-atlas .sea-compare figure img {height:11rem;}}
+
+/* Microscope du cycle I */
+.au-scope{max-width:680px;margin:auto;overflow-wrap:anywhere}
+.au-scope canvas{display:block;width:100%;height:auto;background:#062337;border-radius:16px;touch-action:none;cursor:grab}
+.au-scope canvas:active{cursor:grabbing}
+.au-scope .scope-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0}
+#view .au-scope button{min-height:44px;margin:3px 0}
+#view .au-scope .scope-row button{flex:1 0 auto;min-width:44px;width:auto;padding:6px;font-size:.92rem}
+#view .au-scope button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}
+#view .au-scope button[aria-pressed=true]{background:#08655f;color:white}
+.au-scope output{min-width:48px;text-align:center}
+.au-scope fieldset{border:0;padding:0;min-width:0}
+.au-scope legend{font-weight:bold;margin-bottom:10px}
+#view .au-scope label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#view .au-scope input[type=radio]{width:20px;height:20px;flex:none;margin:0}
+.au-scope summary{padding:12px 0;cursor:pointer}
+.au-scope .scope-result:not(:empty){border-left:4px solid #269487;padding-left:14px}
