@@ -405,7 +405,7 @@ function marineToolsGuide(compact=false){
   ['Laboratoires des cours','Commence par la colonne d’eau. Fais varier la profondeur et observe comment la pression évolue.','spaceLesson|biologie-marine|ocean-monde-vivant|marine-lab','M9 3h6m-5 0v7l-6 10h16l-6-10V3M7 15h10'],
   ['Vidéothèque','Choisis une vidéo par chapitre et par niveau. Lis la question avant de lancer la vidéo sur YouTube.','showSpace|Vidéothèque','M3 5h18v14H3zM10 9l5 3-5 3z'],
   ['Bibliothèque scientifique','Retrouve les sources des cours par niveau de lecture et ajoute les références utiles à tes favoris.','marineLibrary','M4 4h4v16H4zM8 6h4v14H8zM14 5l4-1 3 15-4 1z'],
-  ['Carnet naturaliste','Crée une fiche avec photo, lieu, profondeur et identification. Retrouve aussi tes notes de biologie marine.','marineNotes','M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6'],
+  ['Carnet naturaliste','Compare huit espèces avec la clé illustrée et complète ta fiche avec photo, lieu et profondeur.','marineNotes','M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6'],
   ['Réseaux trophiques marins','Que devient le plancton si la morue disparaît ? Teste trois scénarios et suis leurs effets dans le réseau.','showSpace|Réseaux trophiques marins','M12 5L5 12l7 7 7-7zM10 3h4v4h-4zM3 10h4v4H3zM17 10h4v4h-4zM10 17h4v4h-4z'],
   ['Plongée virtuelle','Descends à 8 000 m. Suis la lumière, la température et la pression, puis rencontre les habitants de cinq stations.','showSpace|Plongée virtuelle','M12 2v13m-5-5 5 5 5-5M2 19q3-3 6 0t6 0 6 0']
  ];

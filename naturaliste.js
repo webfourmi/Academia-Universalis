@@ -100,10 +100,13 @@ function mountFieldNotebook(root){
  const q=selector=>root.querySelector(selector);
  const levels=fieldCertainties.map(x=>`<option>${x}</option>`).join('');
  root.innerHTML=`<header><small>Biologie marine · Cycle I</small><h3>Carnet naturaliste</h3>
-  <button type="button" data-field-new>Nouvelle observation</button></header>
+  <button type="button" data-field-new>Nouvelle observation</button>
+  <button type="button" data-key-new>Clé de détermination</button></header>
+  <section class="field-key" hidden></section>
   <p class="field-message" role="status"></p>
   <form hidden>
    <h4></h4>
+   <button type="button" data-key-open>Identifier avec la clé méditerranéenne</button>
    <label>Espèce ou description courte
     <input required name="identification" maxlength="160" placeholder="Ex. Petite méduse translucide" list="field-species"></label>
    <datalist id="field-species">${Object.values(marineAtlas).map(x=>`<option value="${e(x.name)}">${e(x.scientific)}</option>`).join('')}</datalist>
@@ -141,13 +144,13 @@ function mountFieldNotebook(root){
   preview.hidden=!url;remove.hidden=!photo&&!replacement;
  }
  function close(){
-  token++;form.hidden=true;form.reset();editing=null;photo=replacement='';displayPhoto('');
+  token++;form.hidden=true;q('[data-key-new]').hidden=false;form.reset();editing=null;photo=replacement='';displayPhoto('');
   add.hidden=false;list.hidden=false;q('.field-filters').hidden=false;q('.field-count').hidden=false;
  }
  async function start(row){
   const current=++token;
   message.textContent=status.textContent='';form.reset();editing=row;
-  form.hidden=false;add.hidden=true;list.hidden=true;q('.field-filters').hidden=true;q('.field-count').hidden=true;
+  form.hidden=false;add.hidden=true;q('[data-key-new]').hidden=true;list.hidden=true;q('.field-filters').hidden=true;q('.field-count').hidden=true;
   q('form h4').textContent=row?'Modifier l’observation':'Nouvelle observation';
   fields.date.value=localStudyDate();
   if(row)for(const key of ['date','identification','place','depth','certainty','notes'])fields[key].value=row[key]??'';
@@ -168,6 +171,22 @@ function mountFieldNotebook(root){
  remove.onclick=()=>{token++;photo=replacement='';displayPhoto('');status.textContent='La photo sera retirée à l’enregistrement.';};
  q('[data-field-cancel]').onclick=()=>{close();add.focus();};
  add.onclick=()=>start(null);
+ const keyPanel=q('.field-key');
+ function identify(){
+  if(busy)return;
+  form.hidden=true;
+  openMarineKey(keyPanel,preview,name=>{
+   if(name){
+    if((fields.identification.value.trim()||fields.certainty.value==='Confirmée')&&
+       !confirm('Remplacer le nom et le degré de certitude par « '+name+' » au statut Probable ?'))return;
+    fields.identification.value=name;fields.certainty.value='Probable';
+   }
+   keyPanel.hidden=true;keyPanel.replaceChildren();form.hidden=false;
+   fields.identification.focus({preventScroll:true});form.scrollIntoView({block:'start'});
+  });
+ }
+ q('[data-key-open]').onclick=identify;
+ q('[data-key-new]').onclick=()=>{start(null);identify();};
  q('[data-field-backup]').onclick=async()=>{
   await backup();
   q('.field-export').textContent=v.querySelector('#backup-folder-status')?.textContent||'';

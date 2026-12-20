@@ -148,6 +148,7 @@ function showMarineAtlas(page){
  const groups=[...new Set(ids.map(id=>marineAtlas[id].group))];
  shell(`<p class="sea-meta">Biologie marine · Cycle I</p><h2>Atlas naturaliste marin</h2>
   <p>Les noms scientifiques proviennent des notices. Entraîne-toi à repérer les indices sur d’autres clichés.</p>
+  <button type="button" data-campus-click="marineKey">Clé de détermination · 8 espèces méditerranéennes</button>
   <button class="sea-start" type="button" data-atlas-field>${pending('terrain')?'Reprendre le défi Méditerranée':'Défi Méditerranée · 8 photos inédites'}</button>
   <button class="sea-basics" type="button" data-atlas-start>${pending('quiz')?'Reprendre le quiz visuel':'Quiz du cours · 8 photos'}</button>
   <div class="sea-filters"><label>Rechercher<input type="search" placeholder="Nom, lieu ou indice…" value="${e(marineAtlasFilter.query)}"></label>
