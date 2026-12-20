@@ -73,7 +73,12 @@ function bindCampusEvents() {
       const [name,...args]=element.getAttribute(attr).split('|');
       if(!Object.hasOwn(actions,name))return;
       const {run,signatures}=actions[name];
-      if(signatures.some(signature=>signature.length===args.length&&signature.every((valid,i)=>valid(args[i]))))run(element,...args);
+      if(signatures.some(signature=>signature.length===args.length&&signature.every((valid,i)=>valid(args[i])))){
+        const source=type==='click'&&element.closest('.marine-tools');
+        if(source)source.dataset.selectedTool=element.dataset.campusClick;
+        try{run(element,...args);}
+        finally{if(source)delete source.dataset.selectedTool;}
+      }
     });
   }
 }

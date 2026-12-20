@@ -1,7 +1,11 @@
 {
-  "version": "1.8.1",
-  "note": "Biologie marine · six outils présentés et accessibles dès l’introduction du cycle I",
+  "version": "1.8.2",
+  "note": "Biologie marine · le bouton Retour rouvre le guide sur le dernier outil consulté",
   "history": [
+    {
+      "version": "1.8.1",
+      "note": "Biologie marine · six outils présentés et accessibles dès l’introduction du cycle I"
+    },
     {
       "version": "1.8.0",
       "note": "Biologie marine · microscope virtuel, six lames et exercices progressifs hors ligne"

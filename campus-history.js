@@ -17,7 +17,8 @@ function rememberCampusRoute(kind, fields = {}) {
   if (previous) {
     const search=previous.route?.kind==='tab'&&previous.route.tab===11&&v.querySelector('#campus-space-search');
     const directory=search?{query:search.value,group:campusDirectorySelection,space:v.contains(document.activeElement)?document.activeElement.dataset.space:undefined}:previous.directory;
-    history.replaceState({academia:{...previous,scroll:scrollY,directory}},'');
+    const marineTool=v.querySelector('.marine-tools[data-selected-tool]')?.dataset.selectedTool;
+    history.replaceState({academia:{...previous,scroll:scrollY,directory,marineTool}},'');
     history.pushState({academia:{route,scroll:0}},'');
   } else {
     history.replaceState({academia:{route,scroll:0}},'');
@@ -88,7 +89,13 @@ function restoreCampusRoute(entry) {
       const space=[...v.querySelectorAll('[data-space]')].find(button=>button.dataset.space===entry.directory.space&&!button.closest('[hidden]'));
       space?.focus({preventScroll:true});
     }
-    if(route.kind!=='tools')focusCampusContent(false);
+    const tool=entry.marineTool&&[...v.querySelectorAll('.marine-tools button')].find(
+      button=>button.dataset.campusClick===entry.marineTool);
+    if(tool){
+      const guide=tool.closest('details');
+      if(guide)guide.open=true;
+      tool.focus({preventScroll:true});
+    }else if(route.kind!=='tools')focusCampusContent(false);
     window.scrollTo({top:entry.scroll||0,behavior:'instant'});
   } finally {
     restoringCampusRoute = false;
