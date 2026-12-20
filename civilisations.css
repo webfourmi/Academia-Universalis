@@ -1112,3 +1112,6 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .sea-tasks {padding-inline-start:1.5rem;}
 .sea-tasks li {margin-bottom:.85rem;}
 .sea-tasks li::marker {font-weight:bold;}
+
+.sea-atlas .marine-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px;margin-block:12px}
+.sea-atlas .marine-plates button{margin:0;white-space:normal;height:auto}

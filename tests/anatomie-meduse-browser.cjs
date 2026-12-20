@@ -9,11 +9,11 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   await p.context().setOffline(true);await p.reload();
   const cmd=name=>p.click('[data-oc="'+name+'"]');
-  for(const species of ['meduse','sar']){
+  for(const species of ['meduse','sar','crabe','oursin','moule','hippocampe']){
   const open=()=>p.click('[data-campus-click="marineAtlas|anatomie-'+species+'"]');
   if(species==='meduse'){await p.evaluate(()=>go(11));await p.click('[data-space="Atlas naturaliste marin"]');}await open();
   await p.locator('.oc-chart img').evaluate(img=>img.decode());
-  await cmd('fiche');await open();
+  if(!['crabe','moule'].includes(species)){await cmd('fiche');await open();}
   await cmd('plus');
   for(let id=0;id<10;id++){
    if(id)await cmd('next');
@@ -36,6 +36,6 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   await p.click('[data-campus-click="marineAtlas|poulpe"]');
   assert.match(await p.textContent('.oc-lab h2'),/poulpe/);
   assert.deepEqual(errors,[]);
-  console.log('Méduse et sar · 20 repères hors ligne, examen, bilan et navigation vers le poulpe.');
+  console.log('Méduse, sar et littoral · 60 repères hors ligne, examen, bilan et navigation vers le poulpe.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

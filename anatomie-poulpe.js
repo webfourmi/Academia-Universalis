@@ -122,7 +122,7 @@ function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,ima
   const ids=study?all.filter(i=>parts[i][0]===layer):[current];
   const last=answers.at(-1),missed=answers.filter(([i,a])=>i!==a).map(([i])=>i);
   const mark=([id,choice])=>`<strong>${id===choice?'Correct':'À revoir'} · ${parts[id][1]}</strong>${id===choice?'':'<p>Ta réponse était « '+parts[choice][1]+' ».</p>'}<p>${parts[id][6]}</p>`;
-  view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${button('fiche',label)}</nav>
+  view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${fiche?button('fiche',label):''}</nav>
   <header><small>ANATOMIE COMPARÉE　/　${number}</small><h2>${title}</h2><i>${scientific}</i></header>
   <div class="oc-row" aria-label="Mode de travail">${['Explorer','Entraînement','Examen'].map(m=>button(m,m,pressed(mode===m))).join('')}</div>
   ${recap?`<div class="oc-row">${button('backResult','‹ Retour au bilan · '+octoScore(answers)+' / '+answers.length*2)}</div>`:''}
@@ -144,7 +144,7 @@ function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,ima
    `<div class="oc-choices">${options.map(i=>button('answer'+i,parts[i][1])).join('')}</div>
     <small>${training?'Correction après chaque réponse.':'10 légendes · 2 points chacune. Correction à la fin.'} Changer de mode quitte la série.</small>`}
   </article></div>
-  <p class="oc-caption">${caption(layer)}</p>`}
+  <p class="oc-caption">${study||review?caption(layer):'Observe le point blanc avant de choisir ta réponse.'}</p>`}
   <details><summary>Repères scientifiques et limites</summary>${references(source)}</details>`;
   if(!done)scale();
  }

@@ -3721,8 +3721,8 @@ function marinePhotograph(id,step,offline=false){
  <details><summary>${e(question)}</summary><p>${e(answer)}</p></details>
  <small>${link(p.source,p.credit)} · ${p.rights?link(p.rights,p.label):e(p.label)} · ${e(p.change)}</small>
  ${offline?'':'<button type="button" class="title-action" data-campus-click="marineAtlas|'+e(id)+'">Voir la fiche dans l’atlas</button>'}
- ${!offline&&id==='invertebres'?'<button type="button" class="title-action" data-campus-click="marineAtlas|poulpe">Anatomie interactive du poulpe</button><button class="title-action" type="button" data-campus-click="marineAtlas|anatomie-etoile">Anatomie interactive de l’étoile de mer</button>':''}
- ${!offline&&id==='poissons-vertebres'?'<button class="title-action" type="button" data-campus-click="marineAtlas|anatomie-sar">Anatomie interactive · Le sar à tête noire</button>':''}
+ ${!offline&&id==='invertebres'?'<button type="button" class="title-action" data-campus-click="marineAtlas|poulpe">Anatomie interactive du poulpe</button><button class="title-action" type="button" data-campus-click="marineAtlas|anatomie-etoile">Anatomie interactive de l’étoile de mer</button><button type="button" class="title-action" data-campus-click="marineAtlas|anatomie-crabe">Anatomie interactive · Le crabe vert</button><button type="button" class="title-action" data-campus-click="marineAtlas|anatomie-oursin">Anatomie interactive · L’oursin violet</button><button type="button" class="title-action" data-campus-click="marineAtlas|anatomie-moule">Anatomie interactive · La moule commune</button>':''}
+ ${!offline&&id==='poissons-vertebres'?'<button class="title-action" type="button" data-campus-click="marineAtlas|anatomie-sar">Anatomie interactive · Le sar à tête noire</button><button type="button" class="title-action" data-campus-click="marineAtlas|anatomie-hippocampe">Anatomie interactive · L’hippocampe moucheté</button>':''}
  ${!offline&&id==='plancton'?'<button class="title-action" type="button" data-campus-click="marineAtlas|anatomie-meduse">Anatomie interactive · La méduse œuf au plat</button>':''}
  </figcaption></figure>`;
 }
