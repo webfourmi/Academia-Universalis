@@ -1,7 +1,11 @@
 {
-  "version": "1.8.2",
-  "note": "Biologie marine · le bouton Retour rouvre le guide sur le dernier outil consulté",
+  "version": "1.9.0",
+  "note": "Biologie marine · réseaux trophiques interactifs, trois scénarios et cinq groupes à suivre hors ligne",
   "history": [
+    {
+      "version": "1.8.2",
+      "note": "Biologie marine · le bouton Retour rouvre le guide sur le dernier outil consulté"
+    },
     {
       "version": "1.8.1",
       "note": "Biologie marine · six outils présentés et accessibles dès l’introduction du cycle I"

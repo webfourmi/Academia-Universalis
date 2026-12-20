@@ -993,3 +993,18 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 #view .marine-tools button:is(:hover,:focus-visible){background:#319b991a;border-color:currentColor}
 .marine-tools svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .marine-tools span{grid-column:1/-1;font-size:.95rem;font-weight:400}
+
+.web-lab{max-width:680px;margin:auto;overflow-wrap:anywhere}
+.web-lab .web-levels{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#view .web-lab .web-levels button{flex:1 0 auto;width:auto;min-height:44px;margin:0;padding:7px;font-size:.92rem}
+#view .web-lab [aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}
+#view .web-lab [aria-pressed=true]{background:#08655f;color:white}
+.web-lab select{display:block;width:100%;max-width:100%;min-height:44px;margin:6px 0 14px;font-size:1rem}
+.web-lab .web-controls{padding:10px 12px;border:1px solid #388d9780;border-radius:14px}
+.web-lab [hidden]{display:none!important}
+.web-lab label:not([hidden]){display:block}
+.web-lab output{font-weight:bold;white-space:nowrap}
+#view .web-lab input[type=range]{display:block;min-height:40px;width:100%;margin:0;accent-color:#08807b}
+.web-lab .web-figure svg{display:block;width:100%;height:auto;max-width:390px;margin:14px auto}
+.web-lab .web-result{border-left:4px solid #269487;padding:10px}
+.web-lab summary{padding:12px 0;cursor:pointer}

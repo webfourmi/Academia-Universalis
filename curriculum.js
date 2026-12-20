@@ -405,7 +405,8 @@ function marineToolsGuide(compact=false){
   ['Laboratoires des cours','Commence par la colonne d’eau. Fais varier la profondeur et observe comment la pression évolue.','spaceLesson|biologie-marine|ocean-monde-vivant|marine-lab','M9 3h6m-5 0v7l-6 10h16l-6-10V3M7 15h10'],
   ['Vidéothèque','Choisis une vidéo par chapitre et par niveau. Lis la question avant de lancer la vidéo sur YouTube.','showSpace|Vidéothèque','M3 5h18v14H3zM10 9l5 3-5 3z'],
   ['Bibliothèque scientifique','Retrouve les sources des cours par niveau de lecture et ajoute les références utiles à tes favoris.','marineLibrary','M4 4h4v16H4zM8 6h4v14H8zM14 5l4-1 3 15-4 1z'],
-  ['Carnet de biologie marine','Retrouve tes notes et les passages surlignés. Pour chaque observation, distingue ce que tu vois de ce que tu en déduis.','marineNotes','M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6']
+  ['Carnet de biologie marine','Retrouve tes notes et les passages surlignés. Pour chaque observation, distingue ce que tu vois de ce que tu en déduis.','marineNotes','M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6'],
+  ['Réseaux trophiques marins','Que devient le plancton si la morue disparaît ? Teste trois scénarios et suis leurs effets dans le réseau.','showSpace|Réseaux trophiques marins','M12 5L5 12l7 7 7-7zM10 3h4v4h-4zM3 10h4v4H3zM17 10h4v4h-4zM10 17h4v4h-4z']
  ];
  const title='Les outils du cycle I';
  const body=`<p>Pour commencer, choisis un organisme dans l’atlas et cherche deux indices qui te permettront de le reconnaître.</p>
