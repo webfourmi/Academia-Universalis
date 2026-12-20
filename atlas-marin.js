@@ -109,6 +109,7 @@ function marineAtlasMatches(id){
 function showMarineAtlas(page){
  if(page==='poulpe')return showOctopus();
  if(page==='anatomie-etoile')return showSeaStar();
+ if(page==='anatomie-meduse')return showJelly();
  const ids=Object.keys(marineAtlas);
  if(!Object.hasOwn(marineAtlas,page)&&!Object.hasOwn(marineRounds,page))page='';
  rememberCampusRoute('space',{name:'Atlas naturaliste marin',projectId:page});
@@ -135,6 +136,7 @@ function showMarineAtlas(page){
    <figure>${atlasImage(page)}<figcaption>${atlasCredit(page)}</figcaption></figure>
    ${page==='invertebres'?'<button type="button" data-campus-click="marineAtlas|poulpe">Explorer l’anatomie du poulpe</button>':''}
    ${page==='etoile'?'<button type="button" data-campus-click="marineAtlas|anatomie-etoile">Explorer l’anatomie de l’étoile</button>':''}
+   ${page==='meduse'?'<button type="button" data-campus-click="marineAtlas|anatomie-meduse">Explorer la planche anatomique</button>':''}
    <h3>Deux indices à repérer</h3><ol>${item.features.map(x=>'<li>'+e(x)+'</li>').join('')}</ol>
    <aside><strong>Jusqu’où peut-on conclure ?</strong><p>${e(item.limit)}</p></aside>
    <p>Pour vérifier · <a href="${e(item.ref[1])}" target="_blank" rel="noopener noreferrer">${e(item.ref[0])} ↗</a></p>
@@ -155,6 +157,7 @@ function showMarineAtlas(page){
   <p>50 espèces et un copépode identifié au genre. Choisis une fiche, puis compare les indices en passant à la suivante.</p>
   <button type="button" data-campus-click="marineAtlas|poulpe">Anatomie interactive · Le poulpe commun</button>
   <button type="button" data-campus-click="marineAtlas|anatomie-etoile">Anatomie interactive · L’étoile de mer rouge</button>
+  <button type="button" data-campus-click="marineAtlas|anatomie-meduse">Anatomie interactive · La méduse œuf au plat</button>
   <button type="button" data-campus-click="marineKey">Clé de détermination · 8 espèces méditerranéennes</button>
   <button class="sea-start" type="button" data-atlas-field>${pending('terrain')?'Reprendre le défi Méditerranée':'Défi Méditerranée · 8 photos inédites'}</button>
   <button class="sea-basics" type="button" data-atlas-start>${pending('quiz')?'Reprendre le quiz visuel':'Quiz du cours · 8 photos'}</button>
