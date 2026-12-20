@@ -3,13 +3,20 @@ function bindCampusEvents() {
   const numeric = value => /^\d{1,2}$/.test(value);
   const slug = value => /^[a-z0-9][a-z0-9-]{0,119}$/i.test(value);
   const archiveKey = value => /^\d-\d{1,2}-\d{1,2}$/.test(value);
-  const ranges = ['Microscope virtuel','Vidéothèque','Banc d’essai','Compétences et erreurs','Hangar robotique','Planning','Portfolio'];
+  const ranges = ['Atlas naturaliste marin','Microscope virtuel','Vidéothèque','Banc d’essai','Compétences et erreurs','Hangar robotique','Planning','Portfolio'];
   const action = (run, ...signatures) => ({run, signatures:signatures.length ? signatures : [[]]});
   const noArgs = fn => action(() => fn());
   const oneNumber = fn => action((_, n) => fn(Number(n)), [numeric]);
   const optionalTrue = fn => action((_, flag) => fn(flag === 'true'), [], [x=>x==='true']);
   const click = {
     go:oneNumber(go),
+    marineNotes:noArgs(()=>openSubjectNotebook(notebookCourseSubject(marineBiologyCourse))),
+    marineLibrary:noArgs(()=>{
+      go(5);
+      const discipline=v.querySelector('[data-library-filter="discipline"]');
+      discipline.value=marineBiologyCourse.title;
+      discipline.dispatchEvent(new Event('change'));
+    }),
     openTopTool:oneNumber(openTopTool),
     course:action((_, y, i, archived) => course(Number(y), Number(i), archived === 'true'),
       [numeric,numeric], [numeric,numeric,x=>x==='true']),
