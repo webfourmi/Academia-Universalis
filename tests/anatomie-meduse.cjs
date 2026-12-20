@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-for(const [id,fn] of [['meduse','showJelly']]){
+for(const [id,fn] of [['meduse','showJelly'],['sar','showBream']]){
  const read=name=>fs.readFileSync(name+'.js','utf8');
  const plate=new Function('showAnatomy',read(id+'-illustration')+read('anatomie-'+id)+';let result;showAnatomy=p=>result=p;'+fn+'();return result')();
  assert.equal(plate.parts.length,10);
