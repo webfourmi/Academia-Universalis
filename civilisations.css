@@ -1058,3 +1058,18 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 #field-notebook .key-nav{display:flex;flex-wrap:wrap;gap:6px}
 #field-notebook .key-nav button{flex:1 0 100px}
 #field-notebook .key-personal img{max-height:210px}
+
+/* Méthodes du cycle I de biologie marine */
+.sea-method,.sea-tasks,.sea-method-link {overflow-wrap:anywhere;line-height:1.55;}
+.sea-method {margin-block:1.2rem;padding:clamp(.65rem,2vw,1.3rem);background:#f4faf8;color:#173c3f;border:1px solid #aecdc6;border-radius:1rem;}
+.sea-method :is(h3,h4,p,summary),.sea-method aside {color:inherit;white-space:normal;}
+.sea-method h3 {margin-top:0;scroll-margin-top:6rem;}
+.sea-method section {border-top:1px solid #bfd8d0;padding-top:.7rem;}
+.sea-method h4 {font-size:1.04rem;margin:0;}
+.sea-method .sea-rule {background:#dcefe9;border-left:4px solid #137867;padding:.65rem;white-space:pre-wrap;font-variant-numeric:tabular-nums;}
+.sea-method aside {background:white;border-radius:.7rem;padding:.8rem;margin-block:.6rem;}
+.sea-method summary,.sea-method a {cursor:pointer;color:#075d56;font-weight:650;}
+.sea-method a,.sea-method-link a {display:inline-block;padding-block:.65rem;text-decoration:underline;}
+.sea-tasks {padding-inline-start:1.5rem;}
+.sea-tasks li {margin-bottom:.85rem;}
+.sea-tasks li::marker {font-weight:bold;}
