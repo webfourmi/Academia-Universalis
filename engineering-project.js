@@ -415,6 +415,7 @@ function showEngineeringWorkspace(name,projectId=engineeringProjectKey) {
     <p>Vérifie le profil choisi dans le trancheur et mesure le coupon refroidi avant de reporter les jeux au châssis.</p></section>`);
   v.append(engineeringProjectCatalogPanel());
   if(projectId===engineeringProjectKey)v.append(engineeringTechnicalDossier(office));
+  if(!office&&def.id===engineeringProjectKey)v.append(dobbyAu01Panel());
   v.append(engineeringProjectFieldsPanel(name,projectId));
   if(!office){
     v.append(engineeringMissionsPanel(projectId),engineeringAcceptancePanel(projectId),engineeringValidationPanel(projectId));
