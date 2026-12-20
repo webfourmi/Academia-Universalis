@@ -85,6 +85,8 @@ function showOctopus(){
  rememberCampusRoute('space',{name:'Atlas naturaliste marin',projectId:'poulpe'});
  const all=octoParts.map((_,i)=>i);
  let mode='Explorer',current=0,zoom=1,queue=[],answers=[],review=false,options=[];
+ // La copie terminée reste disponible pendant la consultation de ses repères.
+ let recap=null;
  const button=(cmd,label,extra='')=>`<button type="button" data-oc="${cmd}" ${extra}>${label}</button>`;
  const pressed=yes=>'aria-pressed="'+yes+'"';
  const source=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
@@ -92,7 +94,8 @@ function showOctopus(){
  view.className='oc-lab';
  v.replaceChildren(view);
  const pick=id=>{
-  current=id;zoom=1;review=false;
+  current=id;review=false;
+  if(mode!=='Explorer')zoom=1;
   options=marineShuffle([id,...octoParts[id].slice(8)]);
  };
  function draw(){
@@ -104,6 +107,7 @@ function showOctopus(){
   view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${button('fiche','Fiche du poulpe')}</nav>
   <header><small>ANATOMIE COMPARÉE　/　01</small><h2>Le poulpe commun</h2><i>Octopus vulgaris</i></header>
   <div class="oc-row" aria-label="Mode de travail">${['Explorer','Entraînement','Examen'].map(m=>button(m,m,pressed(mode===m))).join('')}</div>
+  ${recap?`<div class="oc-row">${button('backResult','‹ Retour au bilan · '+octoScore(answers)+' / '+answers.length*2)}</div>`:''}
   ${done?`<article tabindex="-1" class="oc-result"><h3>${mode} · ${octoScore(answers)} / ${answers.length*2}</h3>
    <p>${answers.length-missed.length} sur ${answers.length} · 2 points par légende correcte. Résultat de cette séance, indépendant de la note du cycle.</p>
    <div class="oc-row">${missed.length?button('retry','Retravailler mes erreurs'):''}${button('again','Nouvelle série')}</div>
@@ -147,6 +151,17 @@ function showOctopus(){
   if(cmd==='fiche')return showMarineAtlas('invertebres');
   if(cmd==='plus'||cmd==='minus'){zoom+=cmd==='plus' ? .5 : -.5;return scale();}
   if(cmd===mode)return;
+  if(recap&&(cmd==='backResult'||cmd===recap.mode)){
+   mode=recap.mode;
+   const id=recap.id;
+   recap=null;
+   draw();
+   const origin=view.querySelector('[data-oc="see'+id+'"]');
+   origin.closest('details').open=true;
+   origin.focus({preventScroll:true});
+   origin.scrollIntoView({block:'center'});
+   return;
+  }
   if(btn.dataset.pin!==undefined)current=Number(btn.dataset.pin);
   else if(cmd.startsWith('layer'))pick(octoParts.findIndex(x=>x[0]===Number(cmd.slice(5))));
   else if(cmd==='prev'||cmd==='next')pick((current+(cmd==='prev'?9:1))%10);
@@ -155,8 +170,12 @@ function showOctopus(){
    review=mode==='Entraînement'&&!review;
    if(!review&&answers.length<queue.length)pick(queue[answers.length]);
   }else if(cmd.startsWith('see')||cmd==='Explorer'){
-   mode='Explorer';pick(cmd==='Explorer'?0:Number(cmd.slice(3)));
+   if(answers.length&&answers.length===queue.length&&!review){
+    recap={mode,id:cmd==='Explorer'?answers[0][0]:Number(cmd.slice(3))};
+   }
+   mode='Explorer';zoom=1;pick(recap?.id??0);
   }else{
+   recap=null;
    queue=marineShuffle(cmd==='retry'?answers.filter(([id,a])=>id!==a).map(([id])=>id):all);
    mode=cmd==='retry'?'Entraînement':cmd==='again'?mode:cmd;
    answers=[];pick(queue[0]);
@@ -164,7 +183,9 @@ function showOctopus(){
   draw();
   const focus=view.querySelector('.oc-result')||view.querySelector('.oc-choices button,[data-oc=advance]')||view.querySelector('[data-pin="'+current+'"]');
   focus?.focus({preventScroll:true});
-  if(cmd.startsWith('see')||cmd==='again'||cmd==='retry')view.scrollIntoView({block:'start'});
+  if(cmd.startsWith('see')||cmd==='again'||cmd==='retry'||cmd==='Explorer'||focus?.matches('.oc-result')){
+   view.scrollIntoView({block:'start'});
+  }
  });
  draw();
 }

@@ -19,6 +19,10 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   assert.equal(await el('.oc-info h3').textContent(),'Cœur systémique');
   for(let i=0;i<3;i++)await cmd('plus');
   assert.equal(await el('.oc-scale output').textContent(),'250 %');await fit();
+  await cmd('prev');
+  assert.equal(await el('.oc-scale output').textContent(),'250 %');
+  assert.equal(await el('.oc-info h3').textContent(),'Branchies');
+  await cmd('next');
   await cmd('layer2');await click('[data-pin="9"]');await fit();
   await cmd('fiche');await open();await p.goBack();
   assert.equal(await el('.sea-atlas h2').textContent(),'Poulpe commun');
@@ -34,9 +38,18 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   }
   assert.equal(seen.size,10);
   assert.match(await el('.oc-result h3').textContent(),/18 \/ 20/);
+  const first=[...seen][0];
+  await el('.oc-result details summary').first().click();
+  await cmd('see'+first);
+  assert.equal(await el('.oc-pin[aria-pressed=true]').getAttribute('data-pin'),first);
+  await cmd('next');await cmd('backResult');
+  assert.match(await el('.oc-result h3').textContent(),/18 \/ 20/);
+  assert.equal(await el('.oc-result details[open] button').getAttribute('data-oc'),'see'+first);
   await cmd('retry');await cmd('answer'+[...seen][0]);
   assert.match(await el('.oc-info strong').textContent(),/Correct/);
   await cmd('advance');assert.match(await el('.oc-result h3').textContent(),/2 \/ 2/);
+  await cmd('Explorer');await cmd('backResult');
+  assert.match(await el('.oc-result h3').textContent(),/2 \/ 2/);
   await cmd('again');await cmd('Explorer');await fit();
   await p.setViewportSize({width:1100,height:850});await cmd('layer1');await fit();
   if(process.env.OC_SCREEN)await el('.oc-lab').screenshot({path:'/tmp/ocwide.png'});
