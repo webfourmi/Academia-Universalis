@@ -12,7 +12,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   const open=async()=>{await p.evaluate(()=>go(11));await click('[data-space="Atlas naturaliste marin"]');};
   await open();
-  assert.equal(await el('[data-specimen]').count(),13);
+  assert.equal(await el('[data-specimen]').count(),51);
   await fit();
   if(process.env.ATLAS_SHOT)await p.screenshot({path:'/tmp/atlas.png'});
   await el('.sea-filters input').fill('copepode');
@@ -27,6 +27,23 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.reload();
   await p.setViewportSize({width:320,height:780});
   await open();
+  await el('.sea-grid img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+  await el('.sea-filters select').selectOption({label:'Requins'});
+  assert.equal(await el('[data-specimen]:visible').count(),4);
+  await click('[data-specimen="rhincodon-typus"]');
+  await fit();
+  await click('[data-atlas-next]');
+  assert.equal(await el('.sea-atlas h2').textContent(),'Grand requin blanc');
+  await click('[data-atlas-home]');
+  await click('[data-atlas-clear]');
+  await el('.sea-filters input').fill('fucus vesiculosus');
+  await click('[data-specimen="fucus-vesiculosus"]');
+  await fit();
+  assert.ok(await el('[data-atlas-next]').isHidden());
+  await click('.sea-atlas [data-campus-click^="spaceLesson"]');
+  await el('#marine-step-0').waitFor();
+  await open();
+  await click('[data-atlas-clear]');
   const ids=await p.evaluate(()=>marineCycleOneIds);
   for(const id of ids){
    await click('[data-specimen="'+id+'"]');

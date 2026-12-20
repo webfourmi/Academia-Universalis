@@ -1,7 +1,11 @@
 {
-  "version": "1.12.0",
-  "note": "Biologie marine · clé illustrée de huit espèces méditerranéennes dans l’atlas et le carnet",
+  "version": "1.13.0",
+  "note": "Atlas marin · 50 espèces et une fiche au genre, 38 nouvelles photographies accessibles hors ligne et filtres par série",
   "history": [
+    {
+      "version": "1.12.0",
+      "note": "Biologie marine · clé illustrée de huit espèces méditerranéennes dans l’atlas et le carnet"
+    },
     {
       "version": "1.11.0",
       "note": "Biologie marine · fiches naturalistes avec photo, identification, lieu, profondeur et sauvegarde hors ligne"
