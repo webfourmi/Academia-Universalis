@@ -1059,6 +1059,45 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 #field-notebook .key-nav button{flex:1 0 100px}
 #field-notebook .key-personal img{max-height:210px}
 
+/* Planche de biologie marine */
+.oc-lab {max-width:970px;margin:auto;--oc-ink:#103f42;--oc-line:#b6d2ca;--oc-teal:#076961;color:var(--oc-ink);background:#fcfbf6;border:1px solid var(--oc-line);border-radius:20px;overflow:hidden;padding:clamp(10px,2vw,24px);}
+.oc-lab header {position:static;display:block;padding:1rem;background:#103f42;color:#fff4d8;border-radius:14px;margin:.6rem 0;box-shadow:none;}
+.oc-lab header h2,.oc-lab article h3 {font-family:Georgia,serif;letter-spacing:normal;line-height:1.16;color:inherit;margin:.28rem 0;white-space:normal;}
+.oc-lab header h2 {font-size:clamp(1.45rem,4vw,2.1rem);}
+.oc-lab article h3 {font-size:1.5rem;}
+.oc-lab small {font-size:.82rem;letter-spacing:.04em;color:inherit;}
+.oc-lab header small {color:#bde7d7;}
+.oc-lab nav,.oc-row,.oc-scale {display:flex;align-items:center;gap:5px;flex-wrap:wrap;position:static;background:none;padding:0;box-shadow:none;}
+.oc-lab nav {justify-content:space-between;}
+.oc-row {margin:.45rem 0;}
+.oc-lab button {background:white;color:var(--oc-ink);margin:0;min-height:44px;width:auto;min-width:0;padding:6px 9px;border:1px solid var(--oc-line);border-radius:10px;font-size:.91rem;line-height:1.22;box-shadow:none;white-space:normal;font-weight:600;}
+.oc-lab button:focus-visible {outline:3px solid #c46229;outline-offset:1px;}
+.oc-row button {flex:1 1 auto;}
+.oc-lab button[aria-pressed=true],.oc-lab button:hover:not(:disabled) {background:var(--oc-teal);color:white;}
+.oc-lab .oc-layers button[aria-pressed=true] {background:#dcefe9;border-color:var(--oc-teal);color:var(--oc-ink);}
+.oc-layout {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;}
+.oc-plate {position:relative;background:radial-gradient(ellipse,#fffdf5,#e6f3ee);border:1px solid var(--oc-line);border-radius:14px;overflow:hidden;}
+.oc-window {overflow:auto;aspect-ratio:1;}
+.oc-chart {position:relative;}
+.oc-chart img {display:block;width:100%;height:auto;max-height:none;margin:0;}
+.oc-chart svg {position:absolute;inset:0;width:100%;height:100%;max-height:none;pointer-events:none;}
+.oc-lab .oc-pin {position:absolute;width:36px;height:36px;min-height:36px;padding:0;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;background:#133e43;color:white;box-shadow:0 0 0 1px #133e43;font-size:1rem;opacity:1;}
+.oc-lab .oc-pin[aria-pressed=true] {background:#ffcf77;color:#342312;box-shadow:0 0 0 2px #80491c;}
+.oc-scale {justify-content:center;border-top:1px solid var(--oc-line);padding:3px;}
+.oc-scale output {min-width:5rem;text-align:center;font-size:.9rem;}
+.oc-scale button {width:44px;font-size:1.25rem;}
+.oc-lab article {padding:.85rem;border-radius:14px;background:white;color:var(--oc-ink);border:1px solid var(--oc-line);margin:0;line-height:1.55;}
+.oc-lab p,.oc-lab summary,.oc-lab a {color:inherit;white-space:normal;}
+.oc-lab p {margin:.55rem 0;}
+.oc-info aside {padding:.8rem;background:#fbefd8;border-left:3px solid #cb742f;color:#5a371e;}
+.oc-choices {display:grid;gap:6px;}
+.oc-caption {font-size:.87rem;line-height:1.45;}
+.oc-lab details {background:transparent;padding:.65rem 0;border:0;border-top:1px solid var(--oc-line);}
+.oc-lab summary {cursor:pointer;font-weight:650;}
+@media(max-width:740px){.oc-layout {grid-template-columns:minmax(0,1fr);gap:8px;}.oc-plate{width:min(100%,410px);margin:auto;}.oc-row button{font-size:.83rem;padding:5px;}.oc-lab .oc-pin{width:30px;height:30px;min-height:30px;}}
+.oc-lab .oc-pin::after {content:"";position:absolute;inset:-8px;}
+.oc-chart .oc-pin:disabled {pointer-events:none;}
+.oc-lab {scroll-margin-top:5rem;}
 /* Méthodes du cycle I de biologie marine */
 .sea-method,.sea-tasks,.sea-method-link {overflow-wrap:anywhere;line-height:1.55;}
 .sea-method {margin-block:1.2rem;padding:clamp(.65rem,2vw,1.3rem);background:#f4faf8;color:#173c3f;border:1px solid #aecdc6;border-radius:1rem;}
@@ -1073,3 +1112,6 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .sea-tasks {padding-inline-start:1.5rem;}
 .sea-tasks li {margin-bottom:.85rem;}
 .sea-tasks li::marker {font-weight:bold;}
+
+.sea-atlas .marine-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px;margin-block:12px}
+.sea-atlas .marine-plates button{margin:0;white-space:normal;height:auto}

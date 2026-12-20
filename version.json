@@ -1,7 +1,11 @@
 {
-  "version": "1.13.1",
-  "note": "Biologie marine · les huit exercices du cycle I sont précédés de méthodes, d’exemples résolus et de questions de vérification accessibles hors ligne",
+  "version": "1.14.0",
+  "note": "Biologie marine · anatomie interactive du poulpe, dix repères, trois vues et examen sur 20 hors connexion",
   "history": [
+    {
+      "version": "1.13.1",
+      "note": "Biologie marine · les huit exercices du cycle I sont précédés de méthodes, d’exemples résolus et de questions de vérification accessibles hors ligne"
+    },
     {
       "version": "1.13.0",
       "note": "Atlas marin · 50 espèces et une fiche au genre, 38 nouvelles photographies accessibles hors ligne et filtres par série"

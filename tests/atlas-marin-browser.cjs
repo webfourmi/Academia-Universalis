@@ -52,7 +52,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
    await fit();
    await click('.sea-atlas [data-campus-click^="spaceLesson"]');
    assert.ok(await el('.marine-photo img').isVisible(),id);
-   await click('.marine-photo button[data-campus-click]');
+   await click('.marine-photo button[data-campus-click="marineAtlas|'+id+'"]');
    assert.equal(await el('.sea-atlas h2').textContent(),await p.evaluate(id=>marineAtlas[id].name,id));
    await click('[data-atlas-home]');
   }
