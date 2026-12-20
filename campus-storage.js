@@ -46,6 +46,7 @@ function campusStateChecks(){
     ...['studyPlan','studySession','quizEvidence','studyJournal','exerciseEvidence'].map(key=>grouped(key,validAuditState)),
     single('quizAttempts',validQuizAttempts),single('lessonPaths',validLessonPaths),
     single('literary',validLiteraryState),single('practiceProjects',validPracticeProjects),single('libraryShelf',validLibraryShelf),
+    single('fieldRecords',validFieldRecords),
     single('memoryCards',validMemoryCards),single('bookmarks',validBookmarks),single('readingTools',validReadingTools),
     single('studyMinutes',validStudyMinutes),single('assessments',validAssessments),single('reviews',campusLegacyReviews),
     single('physicsStudy',validPhysicsStudy),single('a1Inquiry',validA1InquiryState)
