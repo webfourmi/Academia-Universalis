@@ -46,7 +46,7 @@ function showCurriculum(yearIndex) {
         <h3><button type="button" class="title-action" data-curriculum-year="${index}">Année ${index+1} · ${e(item.title)}</button></h3>
         <p>${marine?'Quatre cycles':`Semestres ${index*2+1} et ${index*2+2}`} · ${item.hours} h</p>
         <p>${e(item.project)}</p>${curriculumUnitProgress(item.semesters.flat().flatMap(([, , refs=[]])=>refs),catalog)}<p class="curriculum-state">${curriculumYearStatus(item,catalog)}</p>
-      </article>`).join('')}</div>${marine?'':engineeringCompetencyPanel()}`;
+      </article>`).join('')}</div>${marine?marineToolsGuide():engineeringCompetencyPanel()}`;
     if(!marine)bindEngineeringCompetencies();
     v.querySelectorAll('[data-curriculum-year]').forEach(button=>button.onclick=()=>showCurriculum(Number(button.dataset.curriculumYear)));
     return;
@@ -58,6 +58,7 @@ function showCurriculum(yearIndex) {
     ${!marine&&yearIndex===0?`<p><button type="button" data-campus-click="showSpace|Hangar robotique">${curriculumBadge()}Ouvrir AU-01</button>
     <button type="button" data-campus-click="showEngineeringExam">Examen de synthèse</button>
     <button type="button" data-campus-click="showEngineeringExam|dossier-annuel">Dossier annuel et soutenance</button></p>`:''}
+    ${marine?marineToolsGuide(true):''}
     ${year.semesters.map((groups,index)=>`<section class="curriculum-semester" aria-labelledby="semester-${index}">
       <h3 id="semester-${index}">${marine?'Cycle '+(index+1):'Semestre '+(yearIndex*2+index+1)}</h3>${curriculumUnitProgress(curriculumSemesterReferences(year,index),catalog)}
       ${!marine&&yearIndex===0?`<p><button type="button" data-campus-click="showEngineeringExam|semestre${index+1}">Examen du semestre ${index+1}</button></p>`:''}
@@ -394,4 +395,23 @@ function curriculumUnitProgress(refs,catalog){
  const available=[...new Set(refs)].map(ref=>catalog.get(ref)).filter(Boolean);
  const done=available.filter(item=>item.done).length;
  return available.length?`<p>${done} / ${available.length} leçons disponibles validées</p><progress aria-label="Leçons disponibles validées" value="${done}" max="${available.length}"></progress>`:'<p>Contenu à venir</p>';
+}
+
+// Une même présentation sur l’accueil du cursus et dans le parcours libre.
+function marineToolsGuide(compact=false){
+ const tools=[
+  ['Atlas naturaliste marin','Compare les photos et repère les caractères distinctifs. Essaie ensuite le défi Méditerranée.','showSpace|Atlas naturaliste marin','M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v14'],
+  ['Microscope virtuel','Explore six lames de plancton. Agrandis un détail, propose une identification et vérifie ton hypothèse.','showSpace|Microscope virtuel','M9 3h6v10H9zM12 13v3M15 7a7 7 0 0 1 0 14H4M4 17h10'],
+  ['Laboratoires des cours','Commence par la colonne d’eau. Fais varier la profondeur et observe comment la pression évolue.','spaceLesson|biologie-marine|ocean-monde-vivant|marine-lab','M9 3h6m-5 0v7l-6 10h16l-6-10V3M7 15h10'],
+  ['Vidéothèque','Choisis une vidéo par chapitre et par niveau. Lis la question avant de lancer la vidéo sur YouTube.','showSpace|Vidéothèque','M3 5h18v14H3zM10 9l5 3-5 3z'],
+  ['Bibliothèque scientifique','Retrouve les sources des cours par niveau de lecture et ajoute les références utiles à tes favoris.','marineLibrary','M4 4h4v16H4zM8 6h4v14H8zM14 5l4-1 3 15-4 1z'],
+  ['Carnet de biologie marine','Retrouve tes notes et les passages surlignés. Pour chaque observation, distingue ce que tu vois de ce que tu en déduis.','marineNotes','M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 8h6M10 12h6']
+ ];
+ const title='Les outils du cycle I';
+ const body=`<p>Pour commencer, choisis un organisme dans l’atlas et cherche deux indices qui te permettront de le reconnaître.</p>
+ <div class="marine-tools">${tools.map(([name,description,action,icon])=>`<button type="button" data-campus-click="${action}">
+ ${campusIcon(icon)}<strong>${name}</strong><span>${description}</span></button>`).join('')}</div>
+ <p><small>Les cours, l’atlas et le microscope restent disponibles hors connexion après la mise à jour. Les vidéos et les articles externes nécessitent Internet.</small></p>`;
+ return compact?`<details class="card"><summary>${title}</summary>${body}</details>`:
+  `<section aria-labelledby="marine-tools-title"><h3 id="marine-tools-title">${title}</h3>${body}</section>`;
 }

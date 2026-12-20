@@ -141,6 +141,7 @@ function showCourse(course) {
         <p><button type="button" class="title-action" data-campus-click="openHistoryAssessment|history-semester-two-assessment">Semestre II · Deux politiques impériales</button></p>
         <p><button type="button" class="title-action" data-campus-click="openHistoryAssessment|history-annual-assessment">Dossier annuel · Comparaison et défense orale</button></p>
       </details>`:''}
+    ${key==='biologie-marine'?marineToolsGuide(true):''}
     ${key==='physique'?'<details class="card"><summary>Explorer la physique librement</summary><p>Chaque leçon commence par une question et une prédiction à mettre à l’épreuve, puis développe le raisonnement et un exemple résolu. Tu n’as pas besoin d’ouvrir les articles pour apprendre. Les six cycles sont accessibles dans l’ordre ou séparément. Les laboratoires restent virtuels.</p></details>':''}
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les six cycles de première année sont accessibles librement. Les exercices et les évaluations permettent de travailler les acquis de chaque cycle.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}

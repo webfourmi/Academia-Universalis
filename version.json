@@ -1,7 +1,11 @@
 {
-  "version": "1.8.0",
-  "note": "Biologie marine · microscope virtuel, six lames et exercices progressifs hors ligne",
+  "version": "1.8.1",
+  "note": "Biologie marine · six outils présentés et accessibles dès l’introduction du cycle I",
   "history": [
+    {
+      "version": "1.8.0",
+      "note": "Biologie marine · microscope virtuel, six lames et exercices progressifs hors ligne"
+    },
     {
       "version": "1.7.0",
       "note": "Atlas marin · cinq espèces supplémentaires et défi Méditerranée sur huit photos inédites"

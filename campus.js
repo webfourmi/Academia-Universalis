@@ -995,7 +995,7 @@ function showCampusLibrary(){
   const all=document.createElement('option');all.value='';all.textContent='Tous';select.append(all);
   const options=key==='status'?Object.keys(statusLabels):[...new Set(resources.flatMap(r=>values(r,key)))].sort((a,b)=>a.localeCompare(b,'fr'));
   options.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=key==='status'?statusLabels[value]:value;select.append(option);});
-  select.onchange=resetPage;return {key,select};
+  select.dataset.libraryFilter=key;select.onchange=resetPage;return {key,select};
  });
  const levels=document.createElement('div');
  levels.className='au-library-quick reading-filter';
@@ -1018,11 +1018,13 @@ function showCampusLibrary(){
  let matches=[],page=0;
  const pageSize=20;
  function resetPage(){page=0;draw();}
+ const disciplineFilter=picks.find(p=>p.key==='discipline').select;
  const prev=v.querySelector('#library-prev'),next=v.querySelector('#library-next');
  prev.onclick=()=>{page--;draw();};next.onclick=()=>{page++;draw();};
  function draw(){
   const terms=searchableText(search.value.trim()).split(/\s+/).filter(Boolean);
   matches=resources.filter(r=>(!selectedLevel||r.readingLevel===selectedLevel)&&picks.every(({key,select})=>!select.value||values(r,key).includes(select.value))&&terms.every(t=>searchableText([r.title,r.author,r.evidence,r.theme,...r.links.map(x=>x.title+' '+x.discipline)].join(' ')).includes(t)));
+  controls.closest('details').querySelector('summary').textContent='Filtres du catalogue'+(disciplineFilter.value?' · '+disciplineFilter.value:'');
   v.querySelector('#library-count').textContent=matches.length+' références sur '+resources.length;
   list.replaceChildren();
   const pages=Math.ceil(matches.length/pageSize);

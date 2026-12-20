@@ -987,3 +987,9 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 #view .au-scope input[type=radio]{width:20px;height:20px;flex:none;margin:0}
 .au-scope summary{padding:12px 0;cursor:pointer}
 .au-scope .scope-result:not(:empty){border-left:4px solid #269487;padding-left:14px}
+
+.marine-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:12px}
+#view .marine-tools button{display:grid;grid-template-columns:24px minmax(0,1fr);align-content:start;align-items:center;gap:8px 12px;width:100%;margin:0;padding:16px;text-align:left;background:transparent;color:inherit;border:1px solid #388d9780;border-radius:16px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#view .marine-tools button:is(:hover,:focus-visible){background:#319b991a;border-color:currentColor}
+.marine-tools svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.marine-tools span{grid-column:1/-1;font-size:.95rem;font-weight:400}
