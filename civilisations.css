@@ -1008,3 +1008,25 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 .web-lab .web-figure svg{display:block;width:100%;height:auto;max-width:390px;margin:14px auto}
 .web-lab .web-result{border-left:4px solid #269487;padding:10px}
 .web-lab summary{padding:12px 0;cursor:pointer}
+
+.au-dive{max-width:660px;margin:auto;overflow-wrap:anywhere}
+.au-dive .dive-levels,.au-dive .dive-values{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#view .au-dive button{min-height:44px;white-space:normal}
+#view .au-dive .dive-levels button{flex:1 0 auto;width:auto;margin:0;padding:7px;font-size:.92rem}
+#view .au-dive :is([data-dive-level],[data-dive-choice])[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}
+#view .au-dive :is([data-dive-level],[data-dive-choice])[aria-pressed=true]{background:#08655f;color:white}
+.au-dive .dive-dial{padding:12px;background:#072841;color:#fff;border-radius:16px;margin:10px 0}
+#view .au-dive .dive-dial :is(small,label,output,strong){color:#fff}
+.au-dive .dive-values>div{flex:1 0 76px;text-align:center}
+.au-dive .dive-values strong{display:block;font-size:.97rem}
+#view #dive-depth{width:100%;margin:0;min-height:40px;accent-color:#69e8d7}
+.au-dive [hidden]{display:none!important}
+.au-dive .dive-column{overflow:hidden;border-radius:16px;background:linear-gradient(#08788b,#095570 25%,#0a3458 45%,#101e3f 68%,#080d23);margin:12px 0}
+#view .dive-column button{display:grid;grid-template-columns:1fr 40%;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid #ffffff36;border-radius:0;background:transparent;color:white;margin:0;padding:6px 12px;box-shadow:none}
+#view .dive-column button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffdb79;background:#ffffff0d}
+#view .dive-column button:focus-visible{outline:3px dashed white;outline-offset:-6px}
+#view .dive-column button :is(small,strong){display:block;color:white;line-height:1.55}
+.au-dive .dive-column svg{width:100%;height:auto;max-height:88px}
+.au-dive [data-dive-choice]{width:100%;margin:4px 0}
+.au-dive summary{padding:12px 0;cursor:pointer}
+.au-dive .dive-reading{border-left:4px solid #259486;padding:8px 12px}

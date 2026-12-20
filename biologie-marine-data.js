@@ -3029,6 +3029,7 @@ function mountMarineLabs(root, lesson) {
     <label for="marine-nutrients">Nutriments</label><input id="marine-nutrients" type="range" min="0" max="100" step="5" value="20">
     <p role="status" id="marine-production-result"></p>
     <button type="button" id="marine-reset">Réinitialiser les modèles</button>
+    <button type="button" data-campus-click="showSpace|Plongée virtuelle">Plongée virtuelle</button>
     <p>Comparer A (80,20), B (30,70), C (80,70). Le modèle ne représente ni les interactions physiologiques, ni la température, ni les seuils propres aux espèces.</p>
     <details><summary>Correction et limites</summary><p>A : 20, B : 30, C : 70. À 10 m, 100 m et 1 000 m : environ 2, 11 et 101 bars. Relire l’exercice pour interpréter les résultats.</p></details>`;
   const depth=panel.querySelector('#marine-depth'), light=panel.querySelector('#marine-light'), nutrients=panel.querySelector('#marine-nutrients');

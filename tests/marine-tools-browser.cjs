@@ -19,9 +19,9 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
    assert.ok(await buttons.nth(i).evaluate(b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}));
    await fit();
   };
-  for(const [i,target] of ['.sea-atlas [data-atlas-field]','.au-scope canvas[data-ready]','#marine-depth','.au-video-filters','#library-records article','.notebook-tabs [aria-pressed=true]','.web-question'].entries()){
+  for(const [i,target] of ['.sea-atlas [data-atlas-field]','.au-scope canvas[data-ready]','#marine-depth','.au-video-filters','#library-records article','.notebook-tabs [aria-pressed=true]','.web-question','#dive-depth'].entries()){
    await p.evaluate(()=>go(12));
-   assert.equal(await buttons.count(),7);
+   assert.equal(await buttons.count(),8);
    await fit();
    if(!i&&process.env.GUIDE_SHOT)await p.locator('.marine-tools').screenshot({path:'/tmp/guide.png'});
    await buttons.nth(i).click();await p.locator(target).first().waitFor();
@@ -31,7 +31,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   }
   await p.evaluate(()=>go(12));await p.locator('[data-curriculum-year="0"]').click();
   await p.getByText('Les outils du cycle I',{exact:true}).click();await fit();
-  assert.equal(await buttons.count(),7);
+  assert.equal(await buttons.count(),8);
   await buttons.nth(1).click();await p.locator('.au-scope canvas').waitFor();await backToTool(1);
   await p.locator('[data-curriculum-lesson]').first().click();
   await p.locator('.reading-title').waitFor();
@@ -40,12 +40,12 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.locator('#curriculum-mode').selectOption('libre');
   await p.evaluate(()=>showCourse(marineBiologyCourse));
   await p.getByText('Les outils du cycle I',{exact:true}).click();
-  assert.equal(await buttons.count(),7);await fit();
+  assert.equal(await buttons.count(),8);await fit();
   await buttons.first().click();await p.locator('.sea-atlas').waitFor();await backToTool(0);
   await p.addStyleTag({content:'html {font-size:200% !important} .marine-tools button {font-size:32px !important}'});
   assert.ok(await buttons.evaluateAll(list=>list.every(b=>b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1&&b.getBoundingClientRect().right<=innerWidth+1)));
   await p.locator('#curriculum-mode').selectOption('mecatronique');
   assert.equal(await buttons.count(),0);assert.deepEqual(errors,[]);
-  console.log('Sept accès hors ligne, cursus, année, parcours libre et isolation à 320 px.');
+  console.log('Huit accès hors ligne, cursus, année, parcours libre et isolation à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
