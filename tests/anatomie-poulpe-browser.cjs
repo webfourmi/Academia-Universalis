@@ -14,6 +14,17 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   const open=()=>click('[data-campus-click="marineAtlas|poulpe"]');
   await p.evaluate(()=>go(11));await click('[data-space="Atlas naturaliste marin"]');await open();
   await fit();
+  for(let id=0;id<10;id++){
+   if(id)await cmd('next');
+   const aligned=await el('.oc-chart').evaluate(async chart=>{
+    const img=chart.querySelector('img');await img.decode();
+    const a=img.getBoundingClientRect(),b=chart.querySelector('svg').getBoundingClientRect();
+    return img.naturalWidth===1254&&img.naturalHeight===1254&&['left','top','width','height'].every(k=>Math.abs(a[k]-b[k])<1);
+   });
+   assert.ok(aligned,'alignement au repère '+(id+1));
+   assert.equal(await el('.oc-pin[aria-pressed=true]').getAttribute('data-pin'),String(id));
+  }
+  await cmd('layer0');
   if(process.env.OC_SCREEN)await el('.oc-lab').screenshot({path:'/tmp/oc.png'});
   await cmd('layer1');await click('[data-pin="7"]');
   assert.equal(await el('.oc-info h3').textContent(),'Cœur systémique');

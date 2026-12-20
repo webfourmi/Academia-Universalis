@@ -16,3 +16,13 @@ for(const layer of [0,1,2]){
  assert.doesNotMatch(svg,/NaN|undefined/);
 }
 console.log('Poulpe · trois couches, dix repères, choix distincts et barème de 0 à 20.');
+const specimen=new Function(fs.readFileSync('poulpe-illustration.js','utf8')+';return octoSpecimen')();
+assert.match(specimen,/^data:image\/webp;base64,/);
+const bytes=Buffer.from(specimen.split(',')[1],'base64');
+assert.equal(bytes.toString('ascii',8,12),'WEBP');
+assert.equal(bytes.readUInt32LE(4)+8,bytes.length);
+assert.ok(fs.readFileSync('sw.js','utf8').includes("'./poulpe-illustration.js'"));
+for(const [,,x,y,a,b] of parts){
+ assert.ok([x,y,a,b].every(v=>v>0&&v<1254));
+ assert.ok(Math.max(Math.abs(x-a),Math.abs(y-b))<1254/2.5);
+}
