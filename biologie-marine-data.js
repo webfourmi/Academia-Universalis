@@ -98,8 +98,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Lecture introductive : OpenStax, Aquatic Biomes [1]. Étude scientifique : de Vargas et al. [8]. Observer le document satellite NASA du 16 mai 2004 [9]. Relever pour chaque source ce qu’elle mesure réellement, une limite et une question de suivi. Aucun achat requis.",
-      "activity": "Laboratoire : dans un modèle fictif, lumière L et nutriments N sont des indices normalisés de 0 à 100. L’indice de production vaut min(L,N). Comparer A (L=80,N=20), B (L=30,N=70) et C (L=80,N=70). Pour chaque cas calculer l’indice, identifier le facteur limitant et prédire l’effet d’un doublement de lumière plafonné à 100. Puis calculer P à 10, 100 et 1 000 m. Énoncer les limites des deux modèles.",
-      "correction": "A : 20, nutriments limitants ; doubler la lumière ne change pas la production. B : 30, lumière limitante ; après augmentation à 60, production 60. C : 70, nutriments limitants ; augmenter la lumière ne change pas la production. Pressions absolues approximatives : 2, 11 et 101 bars. Le modèle min(L,N) n’est pas une loi de croissance réelle ; les indices ne sont pas des mesures et les interactions, la température et les seuils physiologiques sont ignorés.",
+      "activity": "Les indices de lumière L et de nutriments N vont de 0 à 100. La production vaut min(L, N). Pour A (L = 80, N = 20), B (L = 30, N = 70) et C (L = 80, N = 70), indique la production et le facteur limitant. Double ensuite L sans dépasser 100, garde N fixe et recalcule la production dans chaque cas.\nCalcule séparément la pression absolue P à 10, 100 et 1 000 m. Donne une limite de chacun des deux modèles.",
+      "correction": "A. On retient 20, la valeur des nutriments. La lumière passe de 80 à 100 après plafonnement, mais min(100, 20) vaut toujours 20.\n\nB. La lumière limite la production à 30. Elle passe à 60 et reste sous 70. La production double donc, de 30 à 60.\n\nC. Les nutriments limitent la production à 70. Même avec 100 de lumière, elle reste à 70.\n\nPression absolue. On ajoute le bar atmosphérique à la contribution de l’eau. À 10 m, 1 + 10/10 = 2 bars. À 100 m, 1 + 100/10 = 11 bars. À 1 000 m, 1 + 1 000/10 = 101 bars environ.\n\nLe minimum ignore notamment l’effet de la température et les interactions entre ressources. La pression est approximative car la masse volumique de l’eau peut varier.",
       "quiz": [
         "O1–O2 · § 2–3. Quelle est la pression absolue approximative à 100 m ?",
         [
@@ -375,7 +375,6 @@ const marineBiologyCourse = {
       "assessmentGuide": {
         "quiz": 2,
         "exercise": [
-          1,
           2,
           4
         ],
@@ -501,8 +500,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Lire [1] et [2] et comparer les schémas scientifiques des cellules. Puis relever dans [6] le principe de la cytométrie, les unités et les limites. Images consultables dans leurs notices ; aucune reproduction locale.",
-      "activity": "Laboratoire : comparer des cubes de côté 1, 2 et 4 µm (surface, volume, S/V). Modèle osmotique : cellule à 300 unités de soluté non perméant, extérieur à 100, 300 puis 500 unités ; prédire le sens du flux d’eau. Calculer aussi les variations de masse de l’atelier § 10 et expliquer une limite du modèle.",
-      "correction": "Côté 1 : 6 µm², 1 µm³, 6 µm⁻¹ ; côté 2 : 24, 8, 3 ; côté 4 : 96, 64, 1,5. Pour l’osmose : entrée nette, pas de flux net dans le modèle, sortie nette. Les variations de masse sont +5 % et −10 %. Le modèle ignore la pression, la paroi, les solutés perméants et les transports actifs.",
+      "activity": "Pour des cubes de côté 1, 2 et 4 µm, calcule la surface, le volume et leur rapport avec les unités.\nÀ pression égale, une cellule contient un soluté qui ne franchit pas la membrane. Sa concentration intérieure vaut 300 unités. Prévois le flux net initial d’eau pour des concentrations extérieures de 100, 300 puis 500 unités.\nDeux bâtonnets végétaux passent respectivement de 10,0 à 10,5 g dans l’eau et de 10,0 à 9,0 g en solution salée. Calcule les deux variations en pourcentage et donne une limite du modèle.",
+      "correction": "Pour 1 µm, les six faces totalisent 6 µm², le volume vaut 1 µm³ et S/V vaut 6 µm⁻¹. Pour 2 µm, 6 × 4 = 24 µm², 2³ = 8 µm³ et 24/8 = 3 µm⁻¹. Pour 4 µm, 96 µm², 64 µm³ et 96/64 = 1,5 µm⁻¹.\n\nÀ 100, l’intérieur est plus concentré, donc l’eau entre. À 300, les passages se compensent. À 500, l’extérieur est plus concentré, donc l’eau sort.\n\nDans l’eau, 100 × 0,5/10 = +5 %. Dans la solution salée, 100 × (−1)/10 = −10 %. La paroi des cellules végétales et la pression qu’elle permet de développer limitent la transposition à une cellule animale.",
       "quiz": [
         "O1–O2. Quel caractère distingue une cellule eucaryote typique ?",
         [
@@ -885,8 +884,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Lire la charte chronostratigraphique ICS [1], puis la galerie du schiste de Burgess [4] et le résumé de l’article Dickinsonia [5]. Identifier séparément âge géologique, spécimen observé et interprétation scientifique. Liens vers originaux, droits de reproduction non établis.",
-      "activity": "Laboratoire : une population fictive contient 50 individus résistants R et 50 sensibles S. À chaque génération, chaque R donne deux descendants, chaque S un, sans mutation ni migration. Calculer la fraction R après 1, 3 et 5 générations. Comparer avec un scénario où les deux types donnent un descendant. Calculer aussi le nombre de jours écoulés depuis le 1er janvier pour 558 Ma.",
-      "correction": "Après g générations : R = 50×2^g, S = 50 ; fraction R = 2^g/(2^g+1). À g=1 : 66,7 %, g=3 : 88,9 %, g=5 : 97,0 %. Sans différence reproductive : 50 %. À 558 Ma : 365×(4,54−0,558)/4,54 ≈ 320,1 jours, vers le 17 novembre. Modèle déterministe sans compétition, hasard ni densité limite ; il illustre la sélection, pas une population mesurée.",
+      "activity": "Au départ, 50 individus résistants R et 50 sensibles S. Chaque R laisse deux R et chaque S laisse un S à la génération suivante. Les descendants remplacent les parents. Sans mutation ni migration, quelle proportion de R obtiens-tu après 1, 3 et 5 générations ? Compare avec un descendant par individu dans les deux groupes.\nSur une année de 365 jours représentant les 4,54 Ga de la Terre, combien de jours après le début du 1er janvier se situe un événement datant de 558 Ma ?",
+      "correction": "À chaque génération, R double et S reste à 50. Après une génération, 100/(100 + 50) ≈ 66,7 %. Après trois, 400/450 ≈ 88,9 %. Après cinq, 1 600/1 650 ≈ 97,0 %. Le dénominateur change à chaque étape.\n\nAvec un descendant par individu, les deux effectifs restent à 50. La proportion reste donc de 50 %. Le modèle ignore la compétition et le hasard.\n\n558 Ma = 0,558 Ga. Il s’est écoulé 4,54 − 0,558 = 3,982 Ga depuis la formation de la Terre. Le calcul 365 × 3,982/4,54 donne environ 320,1 jours écoulés, soit le 17 novembre.",
       "quiz": [
         "O1–O2. LUCA désigne-t-il la première cellule démontrée ?",
         [
@@ -1261,8 +1260,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Lire NOAA [1], observer les documents NASA [2,3], puis comparer la synthèse Clements [5] à l’étude Tara [6]. Distinguer acquisition d’image, mesure individuelle, estimation de flux et hypothèse écologique.",
-      "activity": "1. Migration fictive : nuit 50 m, jour 450 m. Calculer amplitude et trajet aller-retour. 2. Export fictif : 1 000 unités initiales ; 20 % à 200 m puis 40 % du niveau précédent à 1 000, 2 000 et 4 000 m. Calculer les valeurs et la fraction finale. 3. Observer Dueling Blooms [3] et formuler une hypothèse et une mesure qui pourrait la réfuter.",
-      "correction": "1. Amplitude 400 m, trajet vertical minimal 800 m. 2. 200, 80, 32, 12,8 unités ; 1,28 % du départ. Aucune valeur ne décrit une mesure in situ. 3. Les changements de couleur peuvent être liés à une succession de groupes ; prélèvements, microscopie ou pigments permettent de confronter cette hypothèse aux observations. Une image seule ne démontre pas l’espèce ni le flux de carbone.",
+      "activity": "Un organisme passe de 50 m la nuit à 450 m le jour puis revient. Calcule l’amplitude verticale et la distance verticale minimale aller-retour.\nSur 1 000 unités de carbone initiales, 20 % atteignent 200 m. À 1 000, 2 000 puis 4 000 m, il reste à chaque étape 40 % du niveau précédent. Donne les quatre quantités et le pourcentage final du départ.\nDans Dueling Blooms (NASA, source 3), le 10 juillet 2014, des zones vertes côtoient des volutes bleu laiteux en mer de Barents. Le 3 août, le bleu laiteux domine. À partir de ces observations ou des images, propose une hypothèse, une mesure et un résultat qui la contredirait.",
+      "correction": "La différence de profondeur vaut 450 − 50 = 400 m. Le retour ajoute 400 m, soit 800 m au minimum.\n\n200 m → 1 000 × 0,20 = 200. Puis 200 × 0,40 = 80, 80 × 0,40 = 32 et 32 × 0,40 = 12,8 unités. Le pourcentage restant vaut 100 × 12,8/1 000 = 1,28 %. Ces valeurs sont simulées.\n\nHypothèse possible : la part des coccolithophores a augmenté au détriment des diatomées. Comparer les proportions des deux groupes au microscope sur des échantillons représentatifs des mêmes zones aux deux dates. Une proportion stable ou moindre de coccolithophores malgré le changement de couleur contredirait cette hypothèse.",
       "quiz": [
         "O1. Quel caractère définit un organisme planctonique ?",
         [
@@ -1352,6 +1351,7 @@ const marineBiologyCourse = {
           5,
           6,
           7,
+          8,
           10
         ],
         "seminar": [
@@ -1633,8 +1633,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Examiner les notices OFB [2,4] et NOAA [3], puis comparer l’expérience Ruiz [5] au suivi méditerranéen [6]. Distinguer preuves expérimentales et association.",
-      "activity": "1. À z=10 m, calculer I/I₀ pour k=0,1 et 0,2 m⁻¹. 2. Calculer les profondeurs à 10 % d’éclairement. 3. Expliquer pourquoi une hausse de floraison ne prouve pas une amélioration de l’état d’un herbier. 4. Proposer deux mesures complémentaires.",
-      "correction": "1. exp(−1)=36,8 % et exp(−2)=13,5 %. 2. ln(10)/0,1=23,0 m et ln(10)/0,2=11,5 m. 3. La croissance foliaire était diminuée dans l’expérience ; reproduction, survie et recrutement sont distincts. 4. Suivre la densité des pousses et la survie/recrutement sur plusieurs saisons.",
+      "activity": "À 10 m, calcule la fraction I/I₀ et le pourcentage de lumière restante pour k = 0,1 puis 0,2 m⁻¹. À quelle profondeur reste-t-il 10 % dans chaque eau ? Arrondis les pourcentages et les profondeurs au dixième.\nDans l’expérience de Ruiz et ses collègues (source 5), la plupart des plants chauffés ont fleuri, aucun témoin n’a fleuri et la croissance des feuilles a ralenti sous l’effet de la chaleur. Pourquoi la floraison ne suffit-elle pas à juger de la santé de l’herbier ? Propose deux mesures complémentaires.",
+      "correction": "À 10 m, −0,1 × 10 = −1 et exp(−1) ≈ 0,368, soit 36,8 %. Avec k = 0,2, exp(−2) ≈ 0,135, soit 13,5 %.\n\nPour 10 %, −ln(0,10) ≈ 2,302585. On divise par 0,1 puis par 0,2, soit 23,0 m et 11,5 m. Le seuil est atteint moins profond quand k augmente.\n\nLa floraison et la croissance des feuilles évoluent en sens opposés. Une fleur ne garantit pas l’installation d’un nouveau plant. Suivre, par exemple, le nombre de pousses par m² et la proportion de jeunes plants survivant après une saison, en comparant avec des témoins.",
       "quizItems": [
         [
           "O1. La posidonie est-elle une algue ?",
@@ -1880,8 +1880,9 @@ const marineBiologyCourse = {
       "assessmentGuide": {
         "quiz": 1,
         "exercise": [
+          4,
           7,
-          8,
+          9,
           10
         ],
         "seminar": [
@@ -2012,8 +2013,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Examiner les figures du chapitre 28 [1] et les noms acceptés sur WoRMS [3]. Comparer avec le travail génomique d’Albertin [4].",
-      "activity": "1. Filtre : 2 L/h, 100 particules/L, capture 60 %. Calculer la capture horaire et en quatre heures. 2. Débit doublé, concentration identique : résultat ? 3. Expliquer pourquoi le terme invertébrés ne désigne pas un clade et pourquoi un nombre de gènes ne mesure pas l’intelligence.",
-      "correction": "1. 2×100×0,60=120 particules/h ; 480 en quatre heures. 2. 240/h, si l’efficacité reste constante. 3. Le groupe exclut les vertébrés malgré leurs parentés à l’intérieur des animaux ; les comportements dépendent de nombreux facteurs, dont expression des gènes, organisation nerveuse et apprentissage.",
+      "activity": "Un animal filtre 2 L/h dans une eau à 100 particules/L et retient 60 % des particules qui passent. Calcule le nombre retenu en une heure puis en quatre heures. Recommence avec un débit doublé, à concentration et efficacité constantes.\nPourquoi les invertébrés ne constituent-ils pas un clade ? Pourquoi compter les gènes du poulpe ne suffit-il pas pour mesurer son intelligence ?",
+      "correction": "En une heure, 2 × 100 = 200 particules passent. Il en reste 200 × 0,60 = 120 capturées. En quatre heures, 120 × 4 = 480.\n\nÀ 4 L/h, 4 × 100 × 0,60 = 240 particules par heure, soit 960 en quatre heures. Le calcul suppose une eau renouvelée et une filtration continue.\n\nLes descendants de l’ancêtre commun des invertébrés incluent aussi les vertébrés. Les exclure rompt la définition du clade. Le décompte des gènes ignore leur expression et l’organisation des réseaux nerveux. Pour étudier l’apprentissage, on pourrait mesurer les progrès à une tâche répétée.",
       "quizItems": [
         [
           "O1. Les invertébrés forment-ils un clade unique ?",
@@ -2249,8 +2250,9 @@ const marineBiologyCourse = {
       "assessmentGuide": {
         "quiz": 1,
         "exercise": [
-          7,
-          8,
+          1,
+          2,
+          9,
           10
         ],
         "seminar": [
@@ -2376,8 +2378,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Examiner les figures anatomiques [1,2], le résumé de l’étude de reconnaissance photographique [3] et les résultats comparatifs de suivi [4].",
-      "activity": "1. Première visite 40, deuxième 50, 10 réobservés : estimer N. 2. Recalculer avec 20 puis zéro réobservé. 3. Identifier deux biais de photo-identification. 4. Expliquer pourquoi le facteur 2–3 de [4] n’est pas une preuve causale individuelle.",
-      "correction": "1. 200. 2. 100 ; non calculable avec zéro. 3. Probabilité de détection hétérogène, évolution des motifs ou erreurs d’identification. 4. Comparaison entre espèces, ajustée statistiquement mais sujets et autres caractères diffèrent ; pas de manipulation isolée du muscle rouge.",
+      "activity": "On distingue 40 animaux sur une première série de photos et 50 sur une seconde. Dix sont communs aux deux séries. Estime l’effectif total N, puis refais le calcul avec 20 et avec zéro individu commun. Indique deux sources de biais.\nDans l’étude de Watanabe et ses collègues (source 4), les espèces qui réchauffent leurs muscles rouges ont des vitesses de croisière et des distances maximales de migration annuelle deux à trois fois plus grandes que les autres. Pourquoi ce facteur ne prédit-il pas l’effet d’un réchauffement musculaire chez un seul poisson ?",
+      "correction": "10/50 = 0,20. Si les 40 premiers représentent environ 20 % de la population, N ≈ 40/0,20 = 200. Avec 20 retrouvailles, 20/50 = 0,40 et N ≈ 40/0,40 = 100.\n\nAvec zéro retrouvaille, la division par zéro est impossible. Cet estimateur ne donne aucune valeur finie. Un motif mal reconnu peut faire manquer des retrouvailles et gonfler N. Des animaux faciles à voir aux deux visites peuvent au contraire accroître le chevauchement et diminuer N.\n\nL’étude compare des espèces différentes, même après prise en compte de leur parenté. Taille et physiologie peuvent aussi différer. On n’a pas manipulé la seule température musculaire chez le même poisson.",
       "quizItems": [
         [
           "O1. Quel animal est un mammifère ?",
@@ -2607,7 +2609,7 @@ const marineBiologyCourse = {
         "quiz": 1,
         "exercise": [
           7,
-          8,
+          9,
           10
         ],
         "seminar": [
@@ -2745,8 +2747,8 @@ const marineBiologyCourse = {
         ]
       ],
       "dossier": "Lire le tableau 1 de [2] en distinguant estimations isotopiques et contenus digestifs. Examiner les observations de cascade de [3]. Tracer le réseau avec une convention de flèche explicite.",
-      "activity": "1. Production 10 000 kJ/m²/an ; transfert 10 % : calculer trois niveaux successifs. 2. Régime 70 % de niveau 2, 30 % de niveau 3 : calculer PT. 3. Calculer l’écart de moyenne entre hareng et méduse dans [2] et interpréter les ES. 4. Tracer l’effet indirect loutre → oursin → kelp.",
-      "correction": "1. 1 000, 100, 10 kJ/m²/an. 2. 3,3. 3. 0,1 ; les ES indiquent l’incertitude de moyenne (0,0 est arrondi). Impossible de conclure à une différence significative à partir de ce seul écart. 4. Effet négatif de la loutre sur les oursins et des oursins sur les kelps ; effet indirect positif, modulé par le contexte.",
+      "activity": "Une production initiale de 10 000 kJ/m²/an est transférée à 10 % par étape. Calcule la production après chacun des trois transferts. Un consommateur assimile 70 % de ressources de niveau 2 et 30 % de niveau 3. Calcule sa position trophique PT.\nMer des Wadden, tableau 1 de la source 2. Hareng (Clupea harengus) : moyenne 3,4, ES 0,0, n = 10. Méduse (Chrysaora hysoscella) : moyenne 3,5, ES 0,1, n = 8. Soustrais la moyenne du hareng à celle de la méduse et interprète les erreurs standards.\nLa loutre mange les oursins qui broutent les kelps. Trace les effets de la loutre sur les oursins, puis des oursins sur les kelps, avec leur signe. Déduis l’effet indirect attendu de la loutre sur les kelps.",
+      "correction": "Après chaque transfert, multiplie par 0,10. On passe de 10 000 à 1 000, puis à 100 et enfin à 10 kJ/m²/an.\n\nLes ressources ont pour moyenne 0,70 × 2 + 0,30 × 3 = 2,3. Le consommateur occupe une position de plus, soit 3,3.\n\nMéduse moins hareng : 3,5 − 3,4 = 0,1. Les ES renseignent sur la précision des moyennes. La valeur 0,0 est arrondie. Ce seul écart ne démontre pas une différence statistiquement significative.\n\nDavantage de loutres peut réduire les oursins (−). Davantage d’oursins réduit les kelps (−). En diminuant le broutage, la loutre favorise donc indirectement les kelps (+), toutes choses égales par ailleurs.",
       "quizItems": [
         [
           "O1. Dans la convention du cours, une flèche alimentaire va ?",
@@ -2975,8 +2977,11 @@ const marineBiologyCourse = {
       "assessmentGuide": {
         "quiz": 1,
         "exercise": [
-          7,
+          3,
+          4,
+          6,
           8,
+          9,
           10
         ],
         "seminar": [
@@ -3572,9 +3577,10 @@ function marineReadingPlan(lesson,cite,offline=false){
    <p data-power-paragraph="${i}-intro" tabindex="-1">${intro}</p>
    ${marinePhotograph(lesson.id,i,offline)}${figure}${lessonVideos("biologie-marine",lesson.id,i,offline)}<aside class="power-take"><strong>À retenir</strong>${e(tip)}</aside>
    <details class="power-extra" ${offline?'open':''}><summary>Approfondir · ${e(lesson.sections[start][0].replace(/^\d+\. /,''))}</summary>${full}</details>
+   ${!offline&&i===steps.length-1?'<p><a data-plan-link href="#marine-method">Préparer l’exercice avec des exemples résolus</a></p>':''}
    ${offline?`<aside><strong>Question de recherche</strong>${e(inquiry)}</aside>`:`<button type="button" data-power-next="${i}">Suite</button>`}</details>`;
  }).join('');
- return {plan,body:`<section class="physics-explained" data-marine-reading aria-label="Cours illustré">${body}</section>`};
+ return {plan,body:`<section class="physics-explained" data-marine-reading aria-label="Cours illustré">${body}</section>${marineMethodMarkup(lesson.id,offline)}`};
 }
 
 // Schémas originaux. Les données numériques sont distinguées des croquis conceptuels.
@@ -3717,4 +3723,102 @@ function marinePhotograph(id,step,offline=false){
  ${offline?'':'<button type="button" class="title-action" data-campus-click="marineAtlas|'+e(id)+'">Voir la fiche dans l’atlas</button>'}
  ${!offline&&id==='invertebres'?'<button type="button" class="title-action" data-campus-click="marineAtlas|poulpe">Anatomie interactive du poulpe</button>':''}
  </figcaption></figure>`;
+}
+
+// Les exemples utilisent des paramètres différents de ceux de la copie évaluée.
+const marineMethods={
+ 'ocean-monde-vivant':{
+  title:'Quelle ressource manque en premier ?',
+  steps:[
+   ['Comparer deux ressources','Pour produire de la matière organique, le phytoplancton a besoin de lumière et de nutriments. Dans ce modèle fictif, L et N indiquent ce que chaque ressource permettrait de produire sur une échelle commune de 0 à 100. Le facteur limitant est celui qui fixe le plafond le plus bas.','Production = min(L, N)','Min signifie « la plus petite valeur ». Si L = 35 et N = 50, la production vaut 35. Ajouter des nutriments ne change rien tant que la lumière manque.'],
+   ['Doubler la lumière sans dépasser 100','Multiplie seulement L par deux. Si le résultat dépasse 100, remplace-le par 100. Compare cette nouvelle valeur à N, qui reste fixe.','Nouvelle lumière = min(2 × L, 100)','Avec L = 35, on obtient 70. La production atteint min(70, 50) = 50. Ce sont désormais les nutriments qui limitent. Avec L = 65 et N = 90, on plafonne 130 à 100, puis on retient 90. Si L et N sont égaux, augmenter une seule ressource ne suffit plus.'],
+   ['Passer de la profondeur à la pression','On change de modèle. P désigne la pression absolue en bars et z la profondeur en mètres. L’air exerce déjà environ 1 bar à la surface. Chaque tranche de 10 m d’eau ajoute environ 1 bar.','P ≈ 1 + z / 10','À 45 m, l’eau ajoute 45 / 10 = 4,5 bars. On trouve 1 + 4,5 = 5,5 bars au total. À 0 m, on retrouve bien 1 bar. Cette approximation suppose une masse volumique constante.']
+  ],
+  check:['Si L = 60 et N = 40, combien produit-on après doublement de L ? À 25 m, quelle est la pression absolue ?','On plafonne 120 à 100. Les nutriments maintiennent la production à 40. Séparément, 1 + 25 / 10 donne environ 3,5 bars.']
+ },
+ 'cellule-marine':{
+  title:'Relier les dimensions de la cellule aux échanges',
+  steps:[
+   ['Construire le rapport surface sur volume','Un cube de côté a possède six faces carrées. La surface S mesure l’interface disponible pour les échanges et le volume V représente l’espace intérieur. Un micromètre (µm) vaut un millionième de mètre.','S = 6 × a²     V = a³     S/V = 6/a','Pour a = 3 µm, S = 6 × 3 × 3 = 54 µm² et V = 3 × 3 × 3 = 27 µm³. Donc S/V = 54/27 = 2 µm⁻¹. En doublant le côté, on divise ce rapport par deux.'],
+   ['Prévoir le déplacement de l’eau','À pression égale, si seule l’eau franchit la membrane, compare les concentrations du même soluté. Le flux net initial d’eau va vers le côté le plus concentré.','Moins concentré → plus concentré','Avec 200 unités à l’intérieur et 250 à l’extérieur, l’eau sort de la cellule. À égalité, des molécules passent encore dans les deux sens, mais leurs flux se compensent.'],
+   ['Mesurer un gain ou une perte','La référence est la masse de départ. Soustrais-la à la masse finale avant de diviser. Les deux masses doivent être dans la même unité.','Variation (%) = 100 × (fin − départ) / départ','De 8 à 7 g, la différence vaut −1 g. Le calcul 100 × (−1) / 8 donne −12,5 %. Le signe indique une perte. Un tissu végétal comporte des parois qui modifient sa réponse au gonflement.']
+  ],
+  check:['Un bâtonnet passe de 8 à 9 g. Son gain vaut-il 1 % ?','Il gagne 1 g sur 8 g, soit 100 × 1/8 = 12,5 %.']
+ },
+ 'origine-evolution':{
+  title:'Compter les descendants et situer un événement',
+  steps:[
+   ['Suivre chaque lignée','La génération 0 correspond au départ. Multiplie séparément chaque effectif par le nombre de descendants du même type. Recommence avec les nouveaux effectifs, sans ajouter les parents.','Fréquence de R = R / (R + S)','Au départ, 10 R et 20 S. Si chaque R laisse deux R et chaque S un S, on obtient 20 R et 20 S, puis 40 R et 20 S. La part de R passe de 10/30 à 20/40, puis à 40/60, soit 66,7 % à la deuxième génération.'],
+   ['Choisir le bon dénominateur','Une proportion se calcule sur la population entière de la génération considérée. Pour l’exprimer en pourcentage, multiplie la fraction par 100.','Effectif après g doublements = départ × 2ᵍ','Trois doublements donnent 10 × 2 × 2 × 2 = 80. Si les deux groupes sont multipliés par le même nombre positif, leurs proportions restent les mêmes.'],
+   ['Convertir un âge en jours écoulés','Ma signifie million d’années et Ga milliard d’années. Divise les Ma par 1 000 pour obtenir des Ga. L’âge t est compté depuis aujourd’hui, alors que le calendrier démarre à la formation de la Terre.','Jours écoulés = 365 × (4,54 − t) / 4,54','Un événement vieux de 1 135 Ma date de 1,135 Ga. Il survient après 4,54 − 1,135 = 3,405 Ga. Cela représente 365 × 3,405 / 4,54 = 273,75 jours. Un événement plus ancien tombe plus tôt dans cette année.']
+  ],
+  check:['Après deux générations, on compte 18 R et 6 S. Quelle est la proportion de R ?','18 sur 24, donc 18/24 = 0,75, soit 75 %. Le rapport 18/6 compare les deux groupes entre eux.']
+ },
+ plancton:{
+  title:'Choisir la référence à chaque étape',
+  steps:[
+   ['Distinguer amplitude et trajet','L’amplitude est l’écart positif entre les deux profondeurs. L’aller-retour vertical minimal comporte deux fois cet écart.','Amplitude = profondeur maximale − profondeur minimale','Entre 20 et 170 m, la différence vaut 150 m. L’aller-retour vaut 300 m. Un trajet oblique peut être plus long.'],
+   ['Suivre ce qui subsiste','Convertis le pourcentage en fraction en divisant par 100. À chaque transfert, pars de la quantité qui a atteint l’étape précédente. Pour le bilan final, reprends la quantité initiale comme référence.','Quantité suivante = quantité reçue × fraction conservée','Sur 800 unités, 25 % passent, soit 800 × 0,25 = 200. Deux transferts à 50 % laissent 100 puis 50 unités. Il reste 100 × 50 / 800 = 6,25 % du départ.'],
+   ['Construire un test qui peut échouer','Une variation de couleur admet plusieurs causes. Sépare ce qui est visible de ton explication, puis précise ce que tu mesurerais au même endroit et aux mêmes dates.','Observation → hypothèse → prédiction → résultat contraire','Une eau brunit après une pluie. Si des sédiments en suspension l’expliquent, leur concentration devrait augmenter. Des concentrations durablement inchangées lors de plusieurs épisodes comparables fragiliseraient cette explication.']
+  ],
+  check:['Après deux transferts à 30 %, quelle part reste-t-il ?','0,30 × 0,30 = 0,09, soit 9 % du départ. Le second transfert porte sur les 30 % restants.']
+ },
+ 'algues-plantes':{
+  title:'Calculer la lumière reçue ou retrouver une profondeur',
+  steps:[
+   ['Passer de la profondeur à la lumière','I₀ est l’éclairement en surface, I celui qui reste à la profondeur z en mètres. Le coefficient k en m⁻¹ indique la rapidité de l’atténuation. Le produit k × z est sans unité.','Fraction restante I/I₀ = exp(−k × z)','À 5 m avec k = 0,08 m⁻¹, tape eˣ avec l’exposant −0,08 × 5 = −0,4. On obtient 0,6703, soit 67,0 %. La touche eˣ est parfois accessible par la seconde fonction de ln.'],
+   ['Inverser le calcul','Pour chercher z, écris la fraction restante f entre 0 et 1. Le logarithme naturel ln défait l’exponentielle. Ainsi ln(f) = −k × z. Divise par −k pour isoler z.','z = −ln(f) / k','Pour 25 %, f = 0,25. Avec k = 0,08, calcule −ln(0,25) / 0,08 ≈ 17,3 m. Pour 10 %, utilise f = 0,10. Si ta calculatrice manque, exp(−1) ≈ 0,36788, exp(−2) ≈ 0,13534 et ln(0,10) ≈ −2,30259.'],
+   ['Choisir des indicateurs de santé','Une floraison mesure une étape de la reproduction. Pour évaluer une population, distingue la croissance des individus, leur survie et le recrutement, c’est-à-dire l’arrivée de nouveaux individus établis.','Indicateur mesuré → conclusion possible → suivi à prévoir','Dans une parcelle fictive, 30 fleurs au lieu de 15 mais seulement 2 nouveaux plants au lieu de 5 indiquent une floraison accrue et un recrutement plus faible. Il faut suivre les deux au cours du temps.']
+  ],
+  check:['À seuil identique, que devient la profondeur si k double ?','Le numérateur ne change pas. Diviser par un coefficient deux fois plus grand donne une profondeur deux fois plus faible.']
+ },
+ invertebres:{
+  title:'Relier un débit à une capture et justifier une comparaison',
+  steps:[
+   ['Compter les particules retenues','Le débit Q est le volume d’eau traité par heure. La concentration C donne les particules par litre. L’efficacité E est la fraction capturée. Multiplie le débit par la concentration pour annuler les litres, puis par E.','Capture horaire = Q × C × E','Avec 3 L/h et 80 particules/L, 240 particules passent chaque heure. Si 25 % restent dans le filtre, on en retient 240 × 0,25 = 60 par heure. En 5 h, cela donne 60 × 5 = 300.'],
+   ['Changer une seule variable','Un calcul proportionnel suppose ici une eau renouvelée et une efficacité stable. À concentration et efficacité fixes, multiplie la capture par le même facteur que le débit.','Capture totale = capture horaire × durée','Passer de 3 à 9 L/h triple le débit. La capture passe donc de 60 à 180 particules par heure, puis à 900 en 5 h.'],
+   ['Justifier une classification ou un indicateur','Un clade comprend un ancêtre et tous ses descendants. Pour juger une capacité, précise quel comportement tu observes et comment tu le mesures.','Définition → critère → vérification','Un ancêtre donne trois lignées A, B et C. En garder seulement deux en excluant C ne restitue pas tout ce clade. De même, compter les pièces d’un instrument ne mesure pas sa précision. Un nombre de gènes décrit un génome, alors qu’un test d’apprentissage suit des comportements.']
+  ],
+  check:['Une eau apporte 90 particules par heure. Le filtre en retient un tiers. Combien en 2 h ?','90 × 1/3 = 30 particules par heure, soit 60 en deux heures.']
+ },
+ 'poissons-vertebres':{
+  title:'Estimer les individus non observés',
+  steps:[
+   ['Raisonner avec une proportion','On reconnaît M individus à la première visite. À la seconde, on en observe n, dont r déjà vus. Si la population est fermée, bien mélangée, les individus également détectables et les identifications fiables, r/n estime la part M/N du total N déjà repérée.','r/n ≈ M/N donc N ≈ M × n / r','Avec M = 24, n = 30 et r = 6, on retrouve 6/30 = 0,20. Si 24 animaux représentent 20 % du total, celui-ci vaut environ 24/0,20 = 120.'],
+   ['Repérer les biais','Le nombre de retrouvailles est au dénominateur. Une correspondance manquée le diminue. Des individus particulièrement visibles peuvent au contraire être retrouvés trop souvent.','Plus r augmente, plus N estimé diminue, à M et n fixes','Avec 12 retrouvailles, 24 × 30 / 12 = 60. Si r vaut zéro, la division est impossible. Cela ne veut pas dire que la population est vide.'],
+   ['Ne pas changer d’échelle sans preuve','Une comparaison entre espèces associe des caractères. Elle ne modifie pas isolément un caractère chez un même individu. Cherche une autre variable qui pourrait expliquer le résultat.','Qui compare-t-on ? Quel facteur a été modifié ?','Si les grandes espèces parcourent en moyenne le double de la distance des petites, on ne peut pas en déduire qu’un individu doublera son trajet en grandissant. Les habitats peuvent aussi différer.']
+  ],
+  check:['Si une photographie floue empêche de reconnaître un animal déjà vu, quel est le sens du biais à effectifs observés fixes ?','Le nombre r diminue. Tant qu’il reste positif, la division donne une estimation trop grande par rapport au calcul sans cette erreur.']
+ },
+ 'reseaux-trophiques':{
+  title:'Distinguer transfert, régime alimentaire et effet indirect',
+  steps:[
+   ['Suivre un flux d’énergie','Une production en kJ/m²/an est une énergie par surface et par an. À chaque niveau, multiplie la production précédente par la fraction transférée. Garde la même unité.','Production suivante = production précédente × efficacité','Avec 2 000 kJ/m²/an et 20 % de transfert, on obtient 2 000 × 0,20 = 400, puis 80, puis 16 kJ/m²/an. Le taux est une hypothèse du modèle.'],
+   ['Pondérer les ressources','La position trophique PT du consommateur est un niveau au-dessus de la moyenne de ses ressources. Chaque poids représente la part assimilée. Vérifie que le total vaut 1.','PT = 1 + somme des produits (part × niveau)','Avec 80 % de niveau 2 et 20 % de niveau 3, la moyenne vaut 0,80 × 2 + 0,20 × 3 = 2,2. Ajoute 1 pour obtenir 3,2.'],
+   ['Lire une moyenne','n compte les observations. L’erreur standard (ES) mesure l’incertitude de la moyenne estimée. Un arrondi peut masquer une petite valeur.','Écart orienté = moyenne comparée − moyenne de référence','Si les moyennes sont 2,8 et 2,6, leur écart vaut 0,2. Une ES de 0,04 arrondie au dixième s’écrit 0,0. Le seul écart ne suffit pas pour établir une différence statistiquement significative.'],
+   ['Donner un signe aux effets','Une flèche d’effet va de ce qui change à ce qui réagit. Écris + si la cible tend à augmenter et − si elle tend à diminuer lorsque la cause augmente. La flèche de consommation, elle, suit le transfert de nourriture.','Deux effets négatifs successifs donnent un effet indirect positif','Si les poissons réduisent les brouteurs et si les brouteurs réduisent les algues, davantage de poissons peut favoriser les algues. On suppose les autres influences inchangées.']
+  ],
+  check:['Un animal assimile autant de ressources de niveau 2 que de niveau 3. Quelle est sa PT ?','La moyenne vaut 0,5 × 2 + 0,5 × 3 = 2,5. La position du consommateur vaut 3,5.']
+ }
+};
+
+function marineMethodMarkup(id,offline=false){
+ const {title,steps,check}=marineMethods[id];
+ const anchor=offline?'method-'+id:'marine-method';
+ return `<section class="sea-method" aria-labelledby="${anchor}">
+  <h3 id="${anchor}" tabindex="-1">Méthode · ${e(title)}</h3>
+  <p>Les exemples utilisent d’autres valeurs que l’exercice. Refais chaque calcul avant de lire la suite.</p>
+  ${steps.map(([heading,rule,formula,example],i)=>`<section>
+   <h4>${i+1}. ${e(heading)}</h4><p>${e(rule)}</p>
+   <p class="sea-rule"><strong>${e(formula)}</strong></p>
+   <p><strong>Exemple résolu.</strong> ${e(example)}</p>
+  </section>`).join('')}
+  <aside><strong>À toi de vérifier</strong><p>${e(check[0])}</p>
+   <details><summary>Vérifier mon raisonnement</summary><p>${e(check[1])}</p></details>
+  </aside>
+  ${offline?'':'<a data-plan-link href="#lesson-exercise">Passer à l’exercice ↓</a>'}
+ </section>`;
+}
+function marineTaskMarkup(lesson){
+ return '<ol class="sea-tasks">'+lesson.activity.split('\n').map(task=>'<li>'+e(task)+'</li>').join('')+'</ol>';
 }

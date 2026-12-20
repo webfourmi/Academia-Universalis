@@ -3588,12 +3588,12 @@ function offlineCourseDocument(course) {
     return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2><p>${text(lesson.goal)}</p><p>${text(lesson.overview)}</p>
       ${main}${table}${lessonProgramMarkup(lesson)}
       ${lesson.dossier?`<h3>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}
-      ${lesson.activity?`<h3>Exercice</h3><p>${text(lesson.activity)}</p><details><summary>Corrigé</summary><p>${text(lesson.correction)}</p></details>`:''}
+      ${lesson.activity?`<h3>Exercice</h3>${course.key==='biologie-marine'?marineTaskMarkup(lesson):`<p>${text(lesson.activity)}</p>`}<details><summary>Corrigé</summary><p>${course.key==='biologie-marine'?text(lesson.correction).replaceAll('\n\n','</p><p>'):text(lesson.correction)}</p></details>`:''}
       ${quiz}${sources?`<h3>Références</h3>${sources}`:''}
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
   }).join('');
   return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${text(course.title)} · Academia Universalis</title>
-    <style>.marine-photo { margin:1.15rem auto; max-width:35rem; break-inside:avoid; overflow-wrap:anywhere; }
+    <style>.sea-method,.sea-tasks{overflow-wrap:anywhere}.sea-rule{padding:.6em;border-left:3px solid #08786d;white-space:pre-wrap}.sea-tasks li{margin-bottom:.8em}.marine-photo { margin:1.15rem auto; max-width:35rem; break-inside:avoid; overflow-wrap:anywhere; }
 .marine-photo img { display:block; margin:auto; width:auto; max-width:100%; height:auto; max-height:26rem; border-radius:.8rem; }
 .marine-photo figcaption { padding:.85rem .25rem; text-align:left; font-size:1rem; line-height:1.55; }
 .marine-photo figcaption strong { font-size:1.1rem; }
