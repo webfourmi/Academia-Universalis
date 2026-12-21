@@ -44,3 +44,9 @@ Complexité moyenne pour la sélection et les fiches (modèle mini, raisonnement
 24. [Enregistrement de clics et sifflements de Grands dauphins en Guadeloupe](https://www.youtube.com/watch?v=qzbxPYmvTmI) · Mon École Ma Baleine · Français
 
 Tests videos.cjs et videos-browser.cjs réussis. 32 liens distincts, navigation aller-retour à 320 pixels et copie hors ligne. Reprise — ajouter les observations comparées au microscope et à l’atlas (complexité haute, modèle général avec raisonnement élevé), puis raccorder les missions et les contrôles de sauvegarde (complexité moyenne, mini moyen). Vérification des libellés de complexité faible, mini faible.
+
+## Phase 5 · Atlas comparatif et microscope
+
+Les huit modèles vectoriels sont originaux et signalés comme schématiques. Les mouvements, sons et orientations sont des représentations de données et non des clichés microscopiques. Les 14 photographies restent dans les deux premiers cycles. Tests navigateur réussis à 320 pixels pour le microscope (22 observations), les quatre suites atlas, les 24 états A/B/comparaison, les huit retours depuis le cours et les repères tactiles hors connexion.
+
+Reprise — raccorder les missions aux boutons des planches et des laboratoires, isoler la progression par cycle et vérifier les migrations.

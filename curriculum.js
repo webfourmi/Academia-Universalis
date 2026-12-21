@@ -403,7 +403,7 @@ function curriculumUnitProgress(refs,catalog){
 function marineToolsGuide(compact=false){
  const tools=[
   ['Atlas naturaliste marin','Compare les photos et repère les caractères distinctifs. Essaie ensuite le défi Méditerranée.','showSpace|Atlas naturaliste marin','M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v14'],
-  ['Microscope virtuel','Explore les quatorze lames des deux cycles. Agrandis un détail, propose une identification et vérifie ton hypothèse.','showSpace|Microscope virtuel','M9 3h6v10H9zM12 13v3M15 7a7 7 0 0 1 0 14H4M4 17h10'],
+  ['Microscope virtuel','Explore quatorze clichés et huit schémas du vivant. Agrandis un détail, propose une identification et vérifie ton hypothèse.','showSpace|Microscope virtuel','M9 3h6v10H9zM12 13v3M15 7a7 7 0 0 1 0 14H4M4 17h10'],
   ['Laboratoires des cours','Commence par la colonne d’eau. Fais varier la profondeur et observe comment la pression évolue.','spaceLesson|biologie-marine|ocean-monde-vivant|marine-lab','M9 3h6m-5 0v7l-6 10h16l-6-10V3M7 15h10'],
   ['Vidéothèque','Choisis une vidéo par chapitre et par niveau. Lis la question avant de lancer la vidéo sur YouTube.','showSpace|Vidéothèque','M3 5h18v14H3zM10 9l5 3-5 3z'],
   ['Bibliothèque scientifique','Retrouve les sources des cours par niveau de lecture et ajoute les références utiles à tes favoris.','marineLibrary','M4 4h4v16H4zM8 6h4v14H8zM14 5l4-1 3 15-4 1z'],
