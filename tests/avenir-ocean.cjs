@@ -23,3 +23,17 @@ for(const l of lessons){
  assert.equal(l.sources.length,3);
  assert.equal(l.cycle,4);
 }
+const missions=new Function(fs.readFileSync('outils-ocean.js','utf8').split('const oceanSurveys=')[1].replace(/^/,'return '))();
+assert.equal(missions.length,8);
+const check=[(a,b)=>b-a,(a,b)=>(b-a)*2,(a,b,c)=>(a-c)/5,(a,b,c)=>c/3,(a,b,c)=>(a-(b+c)/2)*5,(a,b,c)=>c/2,a=>a/20,(a,b,c)=>c*20];
+missions.forEach((s,i)=>{
+ assert.equal(check[i](...s.sites.map(x=>x[2])),s.result);
+ assert.equal(new Set(s.choices).size,3);
+ assert.ok(s.choices[s.correct]&&s.example&&s.work&&s.report&&s.protocol);
+});
+const expectedB=['20 %','10 %','2 suspects/L','12 kg/h','50 %','20 %','0,2 ind./m²','50 %'];
+for(const [i,l] of lessons.entries()){
+ assert.equal(labs[l.id].calc(l.diagram[2][1].slice(1)),expectedB[i]);
+ assert.doesNotMatch(JSON.stringify(l),/NaN|undefined/);
+ assert.ok(l.sections[3][1].includes('[3]')&&!l.sections[3][1].includes(l.examItem[1]));
+}

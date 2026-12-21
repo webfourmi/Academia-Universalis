@@ -1,7 +1,11 @@
 {
-  "version": "1.16.0",
-  "note": "Biologie marine · Le cycle III ajoute huit cours sur les stratégies du vivant, 24 schémas, huit exercices guidés, 40 questions corrigées et un examen sur 20 avec deux rendus. Huit vidéos guidées, huit planches manipulables, huit observations comparées et huit missions scientifiques complètent le parcours.",
+  "version": "1.17.0",
+  "note": "Biologie marine · Le cycle IV, L’avenir de l’océan, complète l’année avec huit cours, quarante questions, un examen sur 20, huit vidéos guidées en français, huit planches manipulables, huit observations comparées et huit missions scientifiques.",
   "history": [
+    {
+      "version": "1.16.0",
+      "note": "Biologie marine · Le cycle III ajoute huit cours sur les stratégies du vivant, 24 schémas, huit exercices guidés, 40 questions corrigées et un examen sur 20 avec deux rendus. Huit vidéos guidées, huit planches manipulables, huit observations comparées et huit missions scientifiques complètent le parcours."
+    },
     {
       "version": "1.15.0",
       "note": "Biologie marine · cycle II, huit cours sur les écosystèmes, travaux dirigés, modèles interactifs, huit nouvelles lames au microscope, seize vidéos guidées, vingt-quatre planches naturalistes, huit missions scientifiques et examen indépendant sur 20."

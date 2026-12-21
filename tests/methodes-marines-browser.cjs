@@ -9,7 +9,7 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   await p.context().setOffline(true);
   await p.reload();
-  const ids=await p.evaluate(()=>[...marineCycleOneIds,...marineCycleTwoIds,...marineCycleThreeIds]),el=s=>p.locator(s);
+  const ids=await p.evaluate(()=>[...marineCycleOneIds,...marineCycleTwoIds,...marineCycleThreeIds,...marineCycleFourIds]),el=s=>p.locator(s);
   const open=id=>p.evaluate(id=>spaceLesson('biologie-marine',id),id);
   const fit=async id=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=321),id);
   for(const id of ids){
@@ -47,11 +47,11 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   const html=await p.evaluate(()=>offlineCourseDocument(marineBiologyCourse));
   const copy=p;
   await copy.setContent(html);
-  assert.equal(await copy.locator('.sea-method').count(),24);
-  assert.equal(await copy.locator('.sea-tasks').count(),24);
-  assert.equal(await copy.locator('.sea-rule').count(),73);
+  assert.equal(await copy.locator('.sea-method').count(),32);
+  assert.equal(await copy.locator('.sea-tasks').count(),32);
+  assert.equal(await copy.locator('.sea-rule').count(),97);
   assert.ok(await copy.locator('.sea-method').evaluateAll(ns=>ns.every(n=>n.getBoundingClientRect().right<=321&&n.closest('article').querySelector('.sea-tasks').compareDocumentPosition(n)&Node.DOCUMENT_POSITION_PRECEDING)));
   assert.deepEqual(errors,[]);
-  console.log('Méthodes · 24 cours × 3 parcours hors ligne, liens, corrigé, réponse après rechargement et copie autonome à 320 px.');
+  console.log('Méthodes · 32 cours × 3 parcours hors ligne, liens, corrigé, réponse après rechargement et copie autonome à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

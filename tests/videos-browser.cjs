@@ -18,9 +18,9 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const cards=p.locator('.au-video-grid article');
   const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=321));
   await fit();
-  assert.equal(await cards.count(),32);
+  assert.equal(await cards.count(),40);
   const urls=await p.locator('.au-video-grid a.au-video-link').evaluateAll(ns=>ns.map(n=>[n.href,n.target,n.rel]));
-  assert.equal(urls.length,32);
+  assert.equal(urls.length,40);
   assert.ok(urls.every(([href,target,rel])=>href.startsWith('https://www.youtube.com/watch?v=')&&target==='_blank'&&rel.includes('noopener')));
   for(const [name,value] of [['subject','Biologie marine'],['studyYear','1'],['level','Recherche'],['lesson','ocean-monde-vivant']]){
    await p.locator('.au-video-filters [name="'+name+'"]').selectOption(value);
@@ -43,6 +43,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.equal(await cards.count(),1);
   await p.locator('.au-video-filters button').click();
   const cycle=p.locator('.au-video-filters [name=cycle]');
+  await cycle.selectOption('IV');assert.equal(await cards.count(),8);
   await cycle.selectOption('III');assert.equal(await cards.count(),8);
   await cycle.selectOption('II');assert.equal(await cards.count(),16);
   await p.locator('.au-video-filters [name=lesson]').selectOption('recifs-coralliens');
@@ -50,7 +51,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await cycle.selectOption('I');assert.equal(await cards.count(),8);
   await p.locator('.au-video-filters button').click();
   await p.context().setOffline(true);
-  for(let n=0;n<32;n++){
+  for(let n=0;n<40;n++){
    await cards.nth(n).locator('button').click();
    await p.locator('.power-step[open] .au-video[open] > summary').waitFor();
    const guide=p.locator('.power-step[open] .au-video[open]');
@@ -63,16 +64,16 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.context().setOffline(true);await p.reload();
   await p.evaluate(()=>go(7));
   await p.locator('#charte-lecture button').click();
-  assert.equal(await cards.count(),32);
+  assert.equal(await cards.count(),40);
   await p.evaluate(()=>changeCurriculum('biologie-marine'));
   await open();
-  assert.equal(await cards.count(),32);
+  assert.equal(await cards.count(),40);
   const copy=await p.evaluate(()=>{
    const d=new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html');
    return [d.querySelectorAll('a.au-video-link').length,d.querySelectorAll('.au-video-guide details').length,d.querySelectorAll('iframe').length];
   });
-  assert.deepEqual(copy,[32,32,0]);
+  assert.deepEqual(copy,[40,40,0]);
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
-  console.log('Vidéothèque · 32 allers-retours, filtres, fiches, quiz, liens externes et mode avion à 320 px.');
+  console.log('Vidéothèque · 40 allers-retours, filtres, fiches, quiz, liens externes et mode avion à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

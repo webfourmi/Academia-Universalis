@@ -104,7 +104,8 @@ const releaseBaselines=[
   ['fe98c18ad2b3803847bf3191e7ee4cbcfd9246a9','V1.13.0','academia-v1.13.0'],
   ['c889e01b25112828d028cd73c1d4c329ca7ec0aa','V1.13.1','academia-v1.13.1'],
   ['fb4532c37ed63282ac2e572a9ddf903d533b444e','V1.14.0','academia-v1.14.0'],
-  ['4d00ffdfb62c0701ab3b8cb3ba5f2d13e69262c0','V1.15.0','academia-v1.15.0']
+  ['4d00ffdfb62c0701ab3b8cb3ba5f2d13e69262c0','V1.15.0','academia-v1.15.0'],
+  ['dddf2ec36ad604e0df0e5b1344a09abc3e28f6a9','V1.16.0','academia-v1.16.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -425,14 +426,14 @@ async function verifyUpgrade(base,version,oldCache){
       })),editorialMathIds);
       Object.assign(original.quizAttempts,mathAttempts);
     }
-    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0'].includes(oldCache);
+    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0'].includes(oldCache);
     if(fromMobile){
       original.studentProfile={displayName:'Lucie'};
       original.readingTools={theme:'sepia',size:100,marks:{'physique:energie:7':{highlight:true,note:'Relire le travail'}}};
       original.history['physique:energie']=true;
-      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0'].includes(oldCache)){
+      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0'].includes(oldCache)){
         original.curriculum='biologie-marine';
-        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0'].includes(oldCache))original.libraryShelf={'https://oceanservice.noaa.gov/facts/plankton.html':'saved'};
+        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0'].includes(oldCache))original.libraryShelf={'https://oceanservice.noaa.gov/facts/plankton.html':'saved'};
         original.history['biologie-marine:plancton']=true;
         original.readingTools.marks['biologie-marine:plancton:6']={highlight:true,note:'Migration verticale'};
       }
@@ -503,7 +504,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.locator('.physics-reference-notes #lesson-section-7').count(),1);
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:energie:7'].note),'Relire le travail');
       assert.equal(await page.evaluate(()=>S.history['physique:energie']),true);
-      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0'].includes(oldCache)){
+      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0'].includes(oldCache)){
         assert.ok(journal.indexOf('V1.2.0')>0);
         await page.evaluate(()=>spaceLesson('biologie-marine','plancton','lesson-section-6'));
         assert.equal(await page.evaluate(()=>S.curriculum),'biologie-marine');
@@ -512,7 +513,7 @@ async function verifyUpgrade(base,version,oldCache){
         assert.equal(await page.locator('.power-figure svg').count(),3);
         assert.ok(await page.locator('#lesson-section-6').isVisible());
         assert.equal(await page.locator('.au-video-link').count(),1);
-        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0'].includes(oldCache)){
+        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0'].includes(oldCache)){
           assert.deepEqual(await page.evaluate(()=>S.libraryShelf),original.libraryShelf);
           assert.equal(await page.locator('.reading-group').count(),3);
           assert.equal(await page.locator('.marine-document').count(),3);
@@ -523,8 +524,9 @@ async function verifyUpgrade(base,version,oldCache){
             scopeSlides.filter(s=>marineCycleTwoIds.includes(s.lesson)).length
           ]),[6,8]);
           assert.deepEqual(await page.evaluate(()=>scopeSlides.slice(cycleOneSize,cycleThreeStart).map(s=>s.lesson)),await page.evaluate(()=>marineCycleTwoIds));
-          assert.equal(await page.evaluate(()=>scopeSlides.length),22);
-          assert.deepEqual(await page.evaluate(()=>scopeSlides.slice(cycleThreeStart).map(s=>s.lesson)),await page.evaluate(()=>marineCycleThreeIds));
+          assert.equal(await page.evaluate(()=>scopeSlides.length),30);
+          assert.deepEqual(await page.evaluate(()=>scopeSlides.slice(cycleFourStart).map(s=>s.lesson)),await page.evaluate(()=>marineCycleFourIds));
+          assert.deepEqual(await page.evaluate(()=>scopeSlides.slice(cycleThreeStart,cycleFourStart).map(s=>s.lesson)),await page.evaluate(()=>marineCycleThreeIds));
           assert.equal(await page.evaluate(()=>marineCascade(0,100)[1][2]),124);
           assert.equal(await page.evaluate(()=>diveReadings(8000).zone),4);
           assert.equal(await page.evaluate(()=>validFieldRecords(S.fieldRecords)),true);

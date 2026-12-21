@@ -335,9 +335,9 @@ Deux visites indépendantes avec une chance sur deux de détection chacune. Quel
 Quelle unité utiliser pour comparer les roches de deux régions ?|Plusieurs sites distincts par région|Une seule photo répétée|Le nombre de pages du carnet|Des sites indépendants permettent de séparer l’effet local de la tendance régionale.
 Comment distinguer absence et observation imparfaite ?|MacKenzie et ses collègues montrent comment des historiques de visites répétées permettent d’estimer séparément occupation et probabilité de détection sous certaines hypothèses. Le simple rapport de visites positives ne procède pas à cette correction.
 8|16|A · eau claire. B · eau trouble. Les visites annulées ont déjà été retirées. Chaque visite dure quinze minutes.|Site,visites/Indice,détection/Bilan,incertitude`.split('\n~\n');
-const oceanLabs={},oceanInfo=oceanData.map(t=>t.split('\n')[10].split('|'));
+const oceanLabs={},oceanInfo=oceanData.map(t=>t.split('\n').at(-1).split('|'));
 const oceanConfig={cycle:4,labs:oceanLabs,sourcesByLesson:oceanReferences.map(r=>r.slice(0,2)),studies:oceanReferences.map(r=>r[2]),
- evidenceByLesson:oceanData.map(t=>t.split('\n')[9].split('|')),comparisons:oceanInfo.map(r=>r.slice(0,2).map(Number)),
+ evidenceByLesson:oceanData.map(t=>t.split('\n').at(-2).split('|')),comparisons:oceanInfo.map(r=>r.slice(0,2).map(Number)),
  measures:[[100,' %',4,20,3,10],[100,' %',9,20,3,12],[1,' suspects/L',18,6,8,4],[1,' kg/h',48,6,30,3],[100,' %',25,50,12,20],[100,' %',4,20,9,30],[1,' ind./m²',8,40,9,20],[100,' %',6,10,3,6]].map((r,k)=>[...r,oceanData[k].split('\n')[6].split('|')[0],oceanInfo[k][2]])};
 const oceanLessons=oceanData.map((t,k)=>marineInquiry(t,k,oceanConfig));
 const marineCycleFourIds=oceanLessons.map(l=>l.id);

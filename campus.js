@@ -7,10 +7,10 @@ const campusResources = [
 ];
 
 const campusSpaces = {
-  'Plongée virtuelle': 'Explorer cinq stations et mener seize missions scientifiques des cycles II et III.',
+  'Plongée virtuelle': 'Explorer cinq stations et mener vingt-quatre missions scientifiques des cycles II à IV.',
   'Réseaux trophiques marins': 'Simuler trois perturbations et suivre leurs effets sur cinq groupes marins.',
-  'Microscope virtuel': 'Examiner quatorze clichés et huit schémas comparatifs.',
-  'Atlas naturaliste marin': 'Explorer les planches des trois cycles et reconnaître les espèces sur les photos du cycle I.',
+  'Microscope virtuel': 'Examiner quatorze clichés et seize schémas comparatifs.',
+  'Atlas naturaliste marin': 'Explorer les planches des quatre cycles et reconnaître les espèces sur les photos du cycle I.',
   'Vidéothèque': 'Retrouver les vidéos des cours par matière, année, chapitre et niveau.',
   'Mathématiques': 'Expérimenter, démontrer, résoudre des problèmes et réviser les formules.',
   'Salon de lecture': 'Lire les œuvres et retrouver les éditions gratuites.',
@@ -262,7 +262,7 @@ function historyDocumentCampusPanel(name){
 }
 
 function showSpace(name,projectId) {
-  if(name==='Plongée virtuelle'&&projectId&&(projectId==='missions'||projectId==='strategies'||marineCycleTwoIds.includes(projectId)||marineCycleThreeIds.includes(projectId))){
+  if(name==='Plongée virtuelle'&&projectId&&(projectId==='missions'||projectId==='strategies'||projectId==='avenir'||marineCycleFourIds.includes(projectId)||marineCycleTwoIds.includes(projectId)||marineCycleThreeIds.includes(projectId))){
     rememberCampusRoute('space',{name,projectId});
     showMarineSurvey(projectId);return;
   }
@@ -1659,6 +1659,120 @@ const campusVideos=[
   "focus": "À faible volume, distingue les impulsions brèves des sons dont la hauteur varie.",
   "question": "Peut-on attribuer chaque sifflement à un individu à l’oreille ?",
   "answer": "Il faudrait connaître les émetteurs et comparer plusieurs contours enregistrés chez chacun. Le son seul ne donne pas leur identité."
+ }
+,
+
+ {
+  "lesson": "vagues-chaleur",
+  "title": "Canicule marine : la Méditerranée en surchauffe, sa biodiversité menacée | Explication",
+  "id": "MQkTxmK1gMc",
+  "author": "Le Blob",
+  "year": 2024,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 3,
+  "level": "Universitaire",
+  "focus": "Repère où la chaleur est mesurée et quels animaux sont observés.",
+  "question": "Un record de surface décrit-il l’exposition de toutes les colonies ?",
+  "answer": "Il faut une série thermique à la profondeur des colonies et des observations de leur état avant et après."
+ },
+ {
+  "lesson": "ph-ocean",
+  "title": "L’acidification des oceans",
+  "id": "WkXp-6Yt_70",
+  "author": "Pêches et Océans Canada",
+  "year": 2018,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "Suis le trajet du CO₂ entre air et mer.",
+  "question": "Pourquoi une eau à pH 8,1 peut-elle avoir subi une acidification ?",
+  "answer": "Le pH peut avoir baissé depuis 8,2 tout en restant supérieur à 7. Le mot décrit une évolution."
+ },
+ {
+  "lesson": "debris-plastiques",
+  "title": "L’ingestion des microplastiques par les animaux marins",
+  "id": "yRvJd2Rg6Dc",
+  "author": "Ifremer",
+  "year": 2018,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 3,
+  "level": "Universitaire",
+  "focus": "Distingue l’entrée des particules dans le corps de leurs effets éventuels.",
+  "question": "Quel constat manque pour passer de l’ingestion à un effet biologique ?",
+  "answer": "Il faudrait observer une réponse comme une variation de croissance à conditions et stades comparables."
+ },
+ {
+  "lesson": "effort-peche",
+  "title": "Les ressources halieutiques : gestion et conservation",
+  "id": "PuQpNWp7AE0",
+  "author": "UVED",
+  "year": 2021,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "Sépare quantité débarquée et état de la population exploitée.",
+  "question": "Quels renseignements demander avec les prises ?",
+  "answer": "Il faut au minimum l’effort, la zone, la période et le matériel. Une campagne indépendante complète ces données."
+ },
+ {
+  "lesson": "protection-marine",
+  "title": "Webinaire « Aires marines protégées : préserver pêche et biodiversité »",
+  "id": "f3H9r7QwX0w",
+  "author": "Humanité et Biodiversité",
+  "year": 2025,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 1,
+  "level": "Recherche",
+  "focus": "Relève une mesure de gestion puis propose un indicateur pour juger son effet.",
+  "question": "Pourquoi choisir un site témoin ?",
+  "answer": "Une amélioration commune à toute la côte peut être indépendante de la mesure. La tendance témoin aide à l’identifier."
+ },
+ {
+  "lesson": "algues-materiaux",
+  "title": "Les super pouvoirs des algues | Sur le fil de l'innovation",
+  "id": "nZM8JGWbDwk",
+  "author": "CNRS",
+  "year": 2026,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "Choisis une propriété des algues et reformule le besoin auquel elle répond.",
+  "question": "Pourquoi comparer des services équivalents ?",
+  "answer": "Deux matériaux de même masse peuvent avoir des durées de vie différentes et nécessiter des quantités différentes."
+ },
+ {
+  "lesson": "fonds-sonar",
+  "title": "Plongée scientifique à la découverte des coraux d'eau froide 🤩",
+  "id": "cnAbKZimNf4",
+  "author": "Ifremer",
+  "year": 2022,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 2,
+  "level": "Recherche",
+  "focus": "Dans le canyon de Lampaul, cherche un repère de taille et les zones masquées par le relief.",
+  "question": "Peut-on comparer deux minutes de film sans connaître la vitesse ?",
+  "answer": "La surface parcourue dépend de la vitesse et de la largeur utile du champ. Il faut aussi écarter les images redondantes."
+ },
+ {
+  "lesson": "suivi-littoral",
+  "title": "Avec BioLit, explorer le littoral pour mieux le préserver",
+  "id": "KKe-fzy_dyM",
+  "author": "Planète Mer",
+  "year": 2024,
+  "cycle": "IV",
+  "language": "Français",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "Relève les informations qu’un autre observateur devrait connaître pour reproduire une sortie.",
+  "question": "Que signifie une fiche sans espèce renseignée ?",
+  "answer": "Sans savoir si la cible a été recherchée, on ne peut distinguer une visite négative d’une absence de prospection."
  }
 
 ].map(item=>({course:'biologie-marine',subject:'Biologie marine',studyYear:1,cycle:'I',language:'Français',...item}));

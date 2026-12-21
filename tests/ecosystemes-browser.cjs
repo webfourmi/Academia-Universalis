@@ -9,7 +9,7 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   await p.locator('#curriculum-mode').selectOption('biologie-marine');
   await p.evaluate(()=>showCurriculum(0));
   const ids=await p.evaluate(()=>marineCycleTwoIds);
-  assert.equal(await p.locator('[data-curriculum-lesson^="biologie-marine:"]').count(),24);
+  assert.equal(await p.locator('[data-curriculum-lesson^="biologie-marine:"]').count(),32);
   for(const id of ids){
    await p.evaluate(id=>spaceLesson('biologie-marine',id),id);
    assert.equal(await p.locator('#marine-model-result').count(),1);
@@ -41,6 +41,6 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   assert.equal(await p.evaluate(()=>S.notes[marineExamKey('first')]||''),'');
   assert.equal(await p.evaluate(()=>portfolioSnapshot().exams.find(x=>x.id===marineCycleTwoExam.id).grades.revised),20);
   assert.deepEqual(errors,[]);
-  console.log('Cycle II · 24 accès, 40 réponses, 8 modèles et deux rendus indépendants hors ligne.');
+  console.log('Cycle II · 32 accès, 40 réponses, 8 modèles et deux rendus indépendants hors ligne.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
