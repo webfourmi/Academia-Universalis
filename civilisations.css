@@ -1115,3 +1115,34 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 
 .sea-atlas .marine-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px;margin-block:12px}
 .sea-atlas .marine-plates button{margin:0;white-space:normal;height:auto}
+
+/* Missions du cycle II */
+.sea-mission{max-width:720px;margin:auto;overflow-wrap:anywhere}
+.sea-mission [hidden]{display:none!important}
+#view .sea-mission button,#view .au-dive [data-missions]{min-height:44px;white-space:normal;height:auto}
+.sea-trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+#view .sea-trips button{display:flex;align-items:center;text-align:left;gap:12px;border-radius:16px;padding:8px;background:#073844;color:white;margin:0}
+.sea-trips img{width:34%;border-radius:11px}
+.sea-trips span{font-size:.85rem;color:#c0e8e4}
+.sea-trips strong,.sea-trips small{display:block;color:white;margin-bottom:5px}
+.sea-trips strong{font:600 1.12rem Georgia,serif}
+.sea-mission label{display:block;margin:10px 0}
+.sea-mission textarea,.sea-mission input:not([type=radio]){width:100%;display:block;box-sizing:border-box;font:inherit;padding:9px;margin:6px 0}
+.sea-mission fieldset{min-width:0;border:1px solid #769b99;border-radius:12px}
+.sea-mission input[type=radio]{width:auto;margin-right:6px}
+.sea-pane{border-radius:15px;padding:13px;background:#06263b;color:white}
+#view .sea-pane :is(h4,strong,small,label,p){color:white}
+.sea-pane svg{display:block;width:100%;max-height:360px}
+.sea-scene{border-radius:10px;overflow:hidden;height:clamp(155px,32vw,240px)}
+.sea-scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.32);transform-origin:center}
+.sea-controls{display:flex;gap:7px;align-items:center}
+#view .sea-controls button{flex:1;background:#134557;border:1px solid #7cc5d4;color:white;padding:6px;margin:8px 0}
+#view .sea-controls button[aria-pressed=true],#view .sea-mission [data-log]:enabled{background:#ffcf77;color:#152e3b}
+#view .sea-controls [data-lamp]{flex:3}
+.sea-pane [data-reading]{margin:12px 0;border-left:3px solid #ffcf77;padding-left:10px}
+.sea-pane [data-reading] :is(h4,p){margin:4px 0}
+.sea-mission [data-table]>div{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #809fa877;padding:9px 0}
+.sea-mission [data-table] strong{text-align:right}
+
+.sea-mission [data-table]>div{position:relative;padding-bottom:13px}
+.sea-mission .trip-bar{position:absolute;height:5px;bottom:2px;left:0;background:#239b92;border-radius:4px}

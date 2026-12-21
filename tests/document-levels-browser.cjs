@@ -66,7 +66,7 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
   assert.equal(await p.locator('.quick-path button').first().getAttribute('aria-pressed'),'true');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=321));
   assert.equal(await p.evaluate(()=>new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html').querySelectorAll('.reading-group li').length),await p.evaluate(()=>marineBiologyCourse.lessons.reduce((n,l)=>n+l.sources.length,0)));
-  assert.equal(await p.evaluate(()=>new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html').querySelectorAll('.marine-document details').length),24);
+  assert.equal(await p.evaluate(()=>new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html').querySelectorAll('.marine-document details').length),48);
   for(const id of await p.evaluate(()=>marineCycleOneIds)){
     await p.evaluate(id=>spaceLesson('biologie-marine',id),id);
     await p.locator('[data-learning-section="documents"] > summary').click();

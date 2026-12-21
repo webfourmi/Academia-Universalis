@@ -40,13 +40,32 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   }
   assert.match(await el('.scope-score').innerText(),/6 \/ 6/);
   for(const j of [4,2]){
-   await click('.scope-row:first-of-type [data-slide="'+j+'"]');await click('.scope-result [data-campus-click]');
+   await click('div.scope-row:first-of-type [data-slide="'+j+'"]');await click('.scope-result [data-campus-click]');
    await el('#marine-lab').waitFor({state:'attached'});
    await p.getByRole('navigation',{name:'Sommaire de la leçon',exact:true}).getByRole('button',{name:'Laboratoire',exact:true}).click();
    await click('[data-campus-click="showSpace|Microscope virtuel"]');await c.waitFor();
   }
+  await click('[data-cycle="1"]');
+  for(let i=6;i<14;i++){
+   await c.waitFor();await fit();
+   const item=await p.evaluate(()=>{const s=scopeSlides[scopeSession.index];return [scopeSession.index,s.lesson,s.answer,s.step,s.ref[1]]});
+   assert.equal(item[0],i);
+   await click('.au-scope details:first-of-type summary');
+   for(let j=0;j<2;j++)await click('[data-point="'+j+'"]');
+   await click('.au-scope [name=choice][value="'+item[2]+'"]');await click('.au-scope [type=submit]');
+   assert.equal(await el('.scope-result a').getAttribute('href'),item[4]);
+   await click('.scope-result [data-campus-click]');
+   await el('#marine-step-'+item[3]).waitFor({state:'attached'});
+   await p.getByRole('navigation',{name:'Sommaire de la leçon',exact:true}).getByRole('button',{name:'Laboratoire',exact:true}).click();
+   await click('[data-scope-lesson="'+item[1]+'"]');await c.waitFor();await fit();
+   assert.equal(await p.evaluate(()=>scopeSession.index),i);
+   if(i<13)await click('[data-next]');
+  }
+  assert.match(await el('.scope-score').innerText(),/8 \/ 8/);
+  await click('[data-restart]');assert.match(await el('.scope-score').innerText(),/0 \/ 8/);
+  await click('[data-cycle="0"]');assert.match(await el('.scope-score').innerText(),/6 \/ 6/);
   await click('[data-restart]');assert.match(await el('.scope-score').innerText(),/0 \/ 6/);
   await p.evaluate(()=>showSpace('Laboratoire'));await click('[data-campus-click="showSpace|Microscope virtuel"]');await c.waitFor();
-  assert.deepEqual(errors,[]);console.log('Microscope · six lames hors ligne, tactile, corrections et navigation à 320 px.');
+  assert.deepEqual(errors,[]);console.log('Microscope · 14 lames hors ligne, tactile, corrections et navigation à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

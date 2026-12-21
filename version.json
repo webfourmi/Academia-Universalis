@@ -1,7 +1,11 @@
 {
-  "version": "1.14.0",
-  "note": "Biologie marine · anatomie interactive du poulpe, dix repères, trois vues et examen sur 20 hors connexion",
+  "version": "1.15.0",
+  "note": "Biologie marine · cycle II, huit cours sur les écosystèmes, travaux dirigés, modèles interactifs, huit nouvelles lames au microscope, seize vidéos guidées, vingt-quatre planches naturalistes, huit missions scientifiques et examen indépendant sur 20.",
   "history": [
+    {
+      "version": "1.14.0",
+      "note": "Biologie marine · anatomie interactive du poulpe, dix repères, trois vues et examen sur 20 hors connexion"
+    },
     {
       "version": "1.13.1",
       "note": "Biologie marine · les huit exercices du cycle I sont précédés de méthodes, d’exemples résolus et de questions de vérification accessibles hors ligne"

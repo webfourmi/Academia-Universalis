@@ -22,7 +22,11 @@ function portfolioSnapshot() {
     exams:[...Object.entries(engineeringExams).flatMap(([id,exam])=>{
       const grades=S.seminarGrades?.[engineeringExamStorage(id)];
       return grades?[{id,title:exam.title,grades}]:[];
-    }),...(()=>{const grades=marineExamGradeSummary(S.notes);return Object.values(grades).some(Number.isFinite)?[{id:marineCycleOneExam.id,title:marineCycleOneExam.title,grades}]:[];})()],
+    }),...(()=>{const grades=marineExamGradeSummary(S.notes);return Object.values(grades).some(Number.isFinite)?[{id:marineCycleOneExam.id,title:marineCycleOneExam.title,grades}]:[];})(),
+    ...(()=>{if(typeof marineCycleTwoExam==='undefined')return [];
+      const grades=marineExamGradeSummary(S.notes,marineCycleTwoExam);
+      return Object.values(grades).some(Number.isFinite)?[{id:marineCycleTwoExam.id,title:marineCycleTwoExam.title,grades}]:[];
+    })()],
     seminars:gradedSeminars(allStudyCourses()).map(({title,course,grades,max})=>({title,course,grades,max})),
     assessments:Object.entries(S.assessments||{}).map(([id,{last,best,total}])=>({id,title:options.get(id)||id,last,best,total}))
   };

@@ -171,7 +171,7 @@ function showWrittenProjects(projectId) {
       ${cycle?`<p>Cette épreuve clôt le cycle ${cycle}.</p>`:''}
       ${historyWorkMarkup(work,key)}
     </details></article>`).join('')+
-    writtenProjects.map(project => project.id===marineCycleOneExam.id?marineExamProjectMarkup():`<article class="card"><details><summary>${project.title}</summary>
+    writtenProjects.map(project => project.course==='biologie-marine'&&project.assessmentQuiz?marineExamProjectMarkup(project):`<article class="card"><details><summary>${project.title}</summary>
       <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
@@ -193,6 +193,7 @@ function showWrittenProjects(projectId) {
   bindSeminarGrades(v);
   bindExcellenceTransfers(v);
   mountMarineCycleExam(v);
+  if(typeof marineCycleTwoExam!=='undefined')mountMarineCycleExam(v,marineCycleTwoExam);
   if(projectId&&writtenProjects.some(project=>project.id===projectId))jumpToStudySection('project-'+projectId);
 }
 

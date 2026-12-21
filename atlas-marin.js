@@ -107,6 +107,7 @@ function marineAtlasMatches(id){
  return searchableText(query).trim().split(/\s+/).every(t=>words.includes(t));
 }
 function showMarineAtlas(page){
+ if(typeof page==='string'&&page.startsWith('milieu-')&&Object.hasOwn(ecosystemPlates,page.slice(7)))return showEcosystemPlate(page.slice(7));
  if(page==='poulpe')return showOctopus();
  if(page==='anatomie-etoile')return showSeaStar();
  if(typeof page==='string'&&page.startsWith('anatomie-')&&Object.hasOwn(shoreAtlas,page.slice(9)))return showShore(page.slice(9));
@@ -158,7 +159,10 @@ function showMarineAtlas(page){
  };
  const groups=[...new Set(ids.map(id=>marineAtlas[id].group))];
  const families=[...new Set(Object.keys(marineOceanPhotos).map(id=>marineAtlas[id].place))].sort((a,b)=>a.localeCompare(b,'fr'));
- shell(`<p class="sea-meta">Biologie marine · Cycle I</p><h2>Atlas naturaliste marin</h2>
+ shell(`<p class="sea-meta">Biologie marine · Cycles I et II</p><h2>Atlas naturaliste marin</h2>
+  <h3>Cycle II · Huit espèces dans leur milieu</h3>
+  <div class="marine-plates">${Object.entries(ecosystemPlates).map(([id,x])=>`<button type="button" data-campus-click="marineAtlas|milieu-${id}">${x.number} · ${x.title} · ${x.place}</button>`).join('')}</div>
+  <h3>Cycle I · Planches et photographies</h3>
   <p>50 espèces et un copépode identifié au genre. Choisis une fiche, puis compare les indices en passant à la suivante.</p>
   <div class="marine-plates"><button type="button" data-campus-click="marineAtlas|poulpe">Anatomie interactive · Le poulpe commun</button>
   <button type="button" data-campus-click="marineAtlas|anatomie-etoile">Anatomie interactive · L’étoile de mer rouge</button>

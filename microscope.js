@@ -74,18 +74,93 @@ const scopeSlides=[
  }
 ];
 
+const cycleOneSize=scopeSlides.length;
+function ecosystemSlide(key,lesson,step,habitat,title,name,alt,task,points,question,options,answer,why,limit,ref){
+ const photo=scopeEcosystems[key];
+ return {photo,lesson,step,habitat,title,name,alt,task,points,question,options,answer,why,limit,ref:ref||['Notice de la planche',photo.source]};
+}
+scopeSlides.push(
+ ecosystemSlide('posidonie','herbier-mediterraneen',0,'Herbier','Une feuille habitée','Posidonia oceanica',
+ 'Quatre vues électroniques. Des ovales marqués par des étoiles apparaissent en bas à gauche.',
+ 'Compare A (jeune feuille) et C (feuille âgée) au même grossissement. Cherche les ovales marqués par des étoiles. B et D agrandissent les carrés blancs.',
+ [[.12,.29,'A · zone agrandie'],[.224,.715,'C · étoile blanche']],
+ 'Où les grandes formes ovales sont-elles les plus apparentes ?',['Sur A','Sur C','Uniquement sur B'],1,
+ 'Sur C, les étoiles signalent des diatomées. Ces organismes vivent à la surface de la feuille. On les appelle épiphytes. Une feuille de posidonie constitue donc aussi un habitat.',
+ 'Deux champs ne permettent pas de mesurer un effet général de l’âge. Il faudrait comparer plusieurs feuilles à surface observée égale.',
+ ['Kohn et coll. · Biofilms de posidonie','https://doi.org/10.3389/fmicb.2020.01458']),
+ ecosystemSlide('corail','recifs-coralliens',1,'Récif','Les partenaires du polype','Zooxanthelles',
+ 'Nombreux disques brun doré au contenu granuleux sur un fond clair.',
+ 'Observe une cellule dorée puis le fond entre les cellules. Le corail héberge ces algues dans ses tissus. Imagine deux prélèvements de même surface avant et après un épisode chaud.',
+ [[.41,.32,'Cellule dorée'],[.74,.62,'Autre cellule']],
+ 'Quelle comparaison testerait une perte de cellules symbiotiques ?',['Leur nombre par surface de tissu','Le diamètre du plus grand disque','La largeur de la photo'],0,
+ 'Comparer la même surface de tissu avec la même méthode permet de repérer une baisse de densité. La perte de symbiotes peut contribuer au blanchissement.',
+ 'Ce champ isolé ne renseigne ni sur la température passée ni sur la survie du corail.',
+ ['NOAA · Coraux et zooxanthelles','https://oceanservice.noaa.gov/education/tutorial_corals/coral02_zooxanthellae.html']),
+ ecosystemSlide('vase','mangroves',2,'Mangrove','Des diatomées sur le fond','Diatomées marines',
+ 'Formes allongées et striées qui se chevauchent sur un cliché électronique.',
+ 'Suis le bord de la forme centrale, puis les stries de celle de gauche. Ce cliché marin sert de comparaison. En mangrove, on peut chercher de telles cellules dans les premiers millimètres du sédiment.',
+ [[.56,.54,'Contours superposés'],[.22,.55,'Stries transversales']],
+ 'Comment comparer le fond près des racines et à découvert ?',['Choisir le champ le plus dense','Compter toutes les stries','Répéter des relevés de même surface à marée comparable'],2,
+ 'Les stries appartiennent à la paroi des cellules. On compare des effectifs sur des surfaces équivalentes. Nunes et ses collègues ont étudié les diatomées du fond dans 17 estuaires à mangrove en Afrique du Sud.',
+ 'La provenance de cette photo ne permet pas de la rattacher à ces estuaires. Il faudrait aussi tenir compte du type de sédiment.',
+ ['Nunes et coll. · Estuaires à mangrove','https://pubmed.ncbi.nlm.nih.gov/39002218/']),
+ ecosystemSlide('cypris','estran-rocheux',2,'Estran','Avant la fixation','Larve cypris de balane',
+ 'Corps translucide en forme de goutte, avec un point sombre et une barre de 0,5 mm.',
+ 'La larve nage avant de se fixer. Compare sa longueur à la barre en bas à gauche. Combien de fois la barre tient-elle entre ses deux extrémités ?',
+ [[.56,.60,'Tache sombre'],[.24,.88,'Échelle de 0,5 mm']],
+ 'Quel ordre de grandeur obtiens-tu ?',['0,1 mm','1 mm','10 mm'],1,
+ 'Le grand axe représente un peu plus de deux barres, soit environ 1,1 mm. La répartition des adultes sur le rivage dépend en partie des endroits où les larves se fixent.',
+ 'La barre et la larve grandissent ensemble au zoom. Cette vue ne permet pas de prévoir le site de fixation ni la survie après fixation.'),
+ ecosystemSlide('kelp','forets-kelp',0,'Kelp','Une forêt à ses débuts','Saccharina latissima',
+ 'Six vues. En b, de petits points dorés bordent un tissu brun. En f, une structure dressée est attachée à un filament.',
+ 'Agrandis b. Les sporanges (sp) libèrent de minuscules spores. Compare avec f, où les triangles désignent de très jeunes algues issues de la reproduction sexuée.',
+ [[.735,.18,'b · spores libérées'],[.68,.8,'f · jeune sporophyte']],
+ 'Après la disparition des grandes lames, que pourrait manquer un relevé de surface ?',['Des stades microscopiques','La couleur du ciel','La hauteur des vagues'],0,
+ 'Les spores donnent des gamétophytes, visibles en d et e. Après fécondation apparaît le jeune sporophyte, stade qui formera la grande algue. La canopée ne révèle donc pas tous les stades présents.',
+ 'La planche réunit plusieurs observations à différentes échelles. Elle ne suit pas une seule spore et ne garantit pas la reconstitution de la forêt.',
+ ['Goecke et coll. · Figure 2','https://doi.org/10.1007/s10126-022-10137-9']),
+ ecosystemSlide('glace','banquise-australe',1,'Banquise','Une diatomée polaire','Fragilariopsis cylindrus',
+ 'Une forme allongée en diagonale sur fond noir avec une barre de 5 micromètres.',
+ 'Repère les deux extrémités de la cellule. Compare sa longueur à la barre de 5 µm en bas à droite. Cette diatomée peut vivre dans la glace de mer.',
+ [[.16,.71,'Extrémité inférieure'],[.79,.955,'Barre de 5 µm']],
+ 'La cellule mesure environ quatre barres. Quelle est sa longueur approximative ?',['4 µm','5 µm','20 µm'],2,
+ 'Quatre fois 5 µm donnent environ 20 µm. Pour étudier les ressources disponibles pour le krill, il faudrait aussi connaître l’abondance de ces algues au fil des saisons.',
+ 'La photo documente la forme d’une cellule. Elle ne date pas la floraison et ne localise pas le prélèvement en Antarctique.',
+ ['Fragilariopsis cylindrus et la vie au froid','https://pubmed.ncbi.nlm.nih.gov/36856453/']),
+ ecosystemSlide('pelagos','haute-mer',2,'Haute mer','Une armure de plaques','Emiliania huxleyi',
+ 'Deux vues électroniques. Une sphère faite de plaques ovales à gauche et une plaque isolée à droite.',
+ 'Cherche sur la sphère un motif ressemblant à la plaque de droite. Les plaques calcaires de cette algue unicellulaire sont appelées coccolithes.',
+ [[.23,.54,'Plaques assemblées'],[.76,.52,'Plaque isolée']],
+ 'Que représente la vue de droite ?',['Une colonie','Un coccolithe','Un pixel satellite'],1,
+ 'Plusieurs coccolithes entourent une seule cellule. Une plaque détachée reste une particule qui peut diffuser la lumière. Une mesure optique de surface ne compte donc pas directement les cellules.',
+ 'Les deux vues n’ont pas nécessairement la même échelle. Elles ne mesurent pas la production de carbone.',
+ ['Neukermans et Fournier · Diffusion de la lumière','https://doi.org/10.3389/fmars.2018.00146']),
+ ecosystemSlide('benthos','plaines-abyssales',1,'Abysses','Des loges sur le fond','Foraminifères benthiques',
+ 'Quatre vues sur fond noir. À gauche, plusieurs renflements dessinent des spirales. En bas à droite, ils composent une forme allongée.',
+ 'Compare les contours en haut à gauche et en bas à droite. Suis les séparations entre les loges de chaque enveloppe, appelée test.',
+ [[.24,.23,'Loges en spirale'],[.76,.74,'Loges étagées']],
+ 'Que peut-on décrire avec cette seule planche ?',['La disposition des loges','La profondeur du prélèvement','La quantité de nourriture reçue'],0,
+ 'Le test d’un seul foraminifère peut comporter plusieurs loges. Leur disposition varie entre ces spécimens benthiques, qui vivent sur le fond ou dans le sédiment.',
+ 'Benthique ne signifie pas forcément abyssal. Ces exemples de l’USGS ne prouvent pas une origine abyssale. Pour étudier les apports alimentaires, il faudrait mesurer aussi le flux de particules.')
+);
+
 const scopeSession={index:0,answers:[]};
 function showMicroscope(){
  const state=scopeSession,i=state.index,s=scopeSlides[i],p=s.photo;
  const levels=['Essentiel','Universitaire','Recherche'];
  const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
- const score=()=>scopeSlides.filter((x,j)=>state.answers[j]===x.answer).length;
+ const second=i>=cycleOneSize,start=second?cycleOneSize:0,end=second?scopeSlides.length:cycleOneSize,total=end-start;
+ const score=()=>scopeSlides.slice(start,end).filter((x,j)=>state.answers[start+j]===x.answer).length;
+ const indices=second?Array.from({length:total},(_,j)=>start+j):[i-i%2,i-i%2+1];
  v.innerHTML=`<section class="au-scope">
  <button data-campus-click="go|11">Retour au Campus</button>
  <h2 tabindex="-1">Microscope virtuel</h2>
- <small>Biologie marine · Cycle I</small>
- <div class="scope-row">${levels.map((level,j)=>`<button data-slide="${j*2}" aria-pressed="${Math.floor(i/2)===j}">${level}</button>`).join('')}</div>
- <div class="scope-row">${[i-i%2,i-i%2+1].map(j=>`<button data-slide="${j}" aria-pressed="${i===j}">Lame ${j+1}${state.answers[j]===scopeSlides[j].answer?' ✓':''}</button>`).join('')}</div>
+ <nav class="scope-row" aria-label="Cycle de biologie marine">
+ <button data-cycle="0" aria-pressed="${!second}">Cycle I · Plancton</button>
+ <button data-cycle="1" aria-pressed="${second}">Cycle II · Écosystèmes</button></nav>
+ ${second?'<h3>Cours '+(9+i-start)+' · '+s.habitat+'</h3>':`
+ <div class="scope-row">${levels.map((level,j)=>`<button data-slide="${j*2}" aria-pressed="${Math.floor(i/2)===j}">${level}</button>`).join('')}</div>`}
+ <div class="scope-row">${indices.map(j=>`<button data-slide="${j}" aria-pressed="${i===j}">${second?scopeSlides[j].habitat:'Lame '+(j+1)}${state.answers[j]===scopeSlides[j].answer?' ✓':''}</button>`).join('')}</div>
  <p>${s.task}</p>
  <canvas width="960" height="720" tabindex="0" role="img" aria-label="${s.alt} Utilise les flèches pour déplacer la photo agrandie."></canvas>
  <div class="scope-row"><button data-zoom="-1" aria-label="Réduire">−</button><output></output><button data-zoom="1" aria-label="Agrandir">+</button><button data-reset>Vue entière</button></div>
@@ -97,33 +172,34 @@ function showMicroscope(){
  <button type="submit">Vérifier mon hypothèse</button></form>
  <div class="scope-result" tabindex="-1"></div>
  <p class="scope-score"></p>
- <button data-restart>Recommencer les six lames</button></section>`;
+ <button data-restart>Recommencer ce cycle</button></section>`;
  const root=v.querySelector('.au-scope'),q=sel=>root.querySelector(sel);
  function move(j){
   state.index=j;showMicroscope();
   const heading=v.querySelector('.au-scope h2');
   heading.focus();heading.scrollIntoView({block:'center'});
  }
+ root.querySelectorAll('[data-cycle]').forEach(b=>b.onclick=()=>move(+b.dataset.cycle?cycleOneSize:0));
  root.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>move(+b.dataset.slide));
- q('[data-restart]').onclick=()=>{state.answers=[];move(0);};
+ q('[data-restart]').onclick=()=>{state.answers.fill(undefined,start,end);move(start);};
  mountScopeImage(root,s);
  const form=q('form'),result=q('.scope-result');
  function feedback(){
   const choice=state.answers[i],ok=choice===s.answer;
-  q('.scope-score').textContent=score()+' / 6 lames résolues · Entraînement temporaire, sans effet sur tes notes.';
+  q('.scope-score').textContent=score()+' / '+total+' lames résolues · Entraînement temporaire, sans effet sur tes notes.';
   if(choice===undefined)return;
   form.elements.choice.value=String(choice);
   q('fieldset').disabled=true;q('[type=submit]').hidden=true;
   result.innerHTML=`<h3>${ok?'Bien vu !':'À revoir'} · ${s.title}</h3>
    <p><strong>${s.options[s.answer]}</strong> · <i>${s.name}</i></p><p>${s.why}</p>
    <p><strong>Limite de l’observation</strong> · ${s.limit}</p>
-   <p>${link(...s.ref)}</p><button data-campus-click="spaceLesson|biologie-marine|${s.lesson}|marine-step-${s.step}">Revoir le cours</button>
+   <p>${link(s.ref[1],s.ref[0])}</p><button data-campus-click="spaceLesson|biologie-marine|${s.lesson}|marine-step-${s.step}">Revoir le cours</button>
    ${ok?'':'<button data-retry>Réessayer</button>'}
-   ${score()===6?'<p>Les six lames sont résolues.</p>':'<button data-next>Lame suivante</button>'}`;
+   ${score()===total?'<p>Toutes les lames du cycle sont résolues.</p>':'<button data-next>Lame suivante</button>'}`;
   if(!ok)q('[data-retry]').onclick=()=>{delete state.answers[i];move(i);};
   if(q('[data-next]'))q('[data-next]').onclick=()=>{
-   let next=(i+1)%6;
-   while(state.answers[next]===scopeSlides[next].answer)next=(next+1)%6;
+   let next=start+(i-start+1)%total;
+   while(state.answers[next]===scopeSlides[next].answer)next=start+(next-start+1)%total;
    move(next);
   };
  }

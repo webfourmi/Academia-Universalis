@@ -3071,7 +3071,7 @@ function mountMarineAdditionalLabs(root,lesson){
   'reseaux-trophiques':{title:'Transferts et position trophique',intro:'Flux et fractions fictifs ; efficacité constante par transfert ; régime composé de deux types de ressources assimilées.',inputs:[['transfer','Efficacité de transfert (%)',0,40,5,10],['prey','Ressources de position 3 (%)',0,100,5,30]],calc:([e,p])=>'Productions successives : '+marineTrophicEnergy(10000,e/100).map(fmt).join(' ; ')+' kJ/m²/an · position trophique : '+fmt(marineTrophicPosition(p/100))+'.',correction:'À 10 % : 1 000, 100, 10 kJ/m²/an. À 15 % : 1 500, 225, 33,75. Avec 30 % de ressources de position 3 : PT 3,3.'}
  };
  const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
- const spec=specs[lesson.id];if(!spec)return;
+ const spec=specs[lesson.id]||lesson.ecosystemLab;if(!spec)return;
  const panel=document.createElement('section');panel.className='card';
  const h=document.createElement('h3');h.className='au-lab-heading';h.id='marine-lab';h.textContent='Laboratoire · '+spec.title;panel.append(h);
  const p=document.createElement('p');p.textContent=spec.intro;panel.append(p);
@@ -3086,7 +3086,33 @@ function mountMarineAdditionalLabs(root,lesson){
  const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser le modèle';reset.onclick=()=>{fields.forEach(({i,value})=>i.value=value);update();};panel.append(reset);
  const correction=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Correction et limites';answer.textContent=spec.correction;correction.append(summary,answer);panel.append(correction);update();root.append(panel);
  if(lesson.id==='reseaux-trophiques')panel.insertAdjacentHTML('beforeend','<button type="button" data-campus-click="showSpace|Réseaux trophiques marins">Réseaux trophiques marins</button>');
- if(['plancton','cellule-marine'].includes(lesson.id))panel.insertAdjacentHTML('beforeend','<button type="button" data-campus-click="showSpace|Microscope virtuel">Microscope virtuel</button>');
+ if(lesson.ecosystemLab && typeof ecosystemPlates!=='undefined' && Object.hasOwn(ecosystemPlates,lesson.id)){
+  const trip=document.createElement('button');trip.type='button';trip.dataset.survey=lesson.id;
+  trip.textContent='Plongée virtuelle · Mission du cycle II';
+  trip.onclick=()=>showSpace('Plongée virtuelle',lesson.id);
+  panel.append(trip);
+  const plate=document.createElement('button');plate.type='button';
+  plate.dataset.campusClick='marineAtlas|milieu-'+lesson.id;
+  plate.textContent='Atlas · '+ecosystemPlates[lesson.id].title;
+  panel.append(plate);
+ }
+ if(lesson.ecosystemLab && typeof scopeSlides!=='undefined'){
+  const idx=scopeSlides.findIndex(s=>s.lesson===lesson.id);
+  if(idx>=0){
+   const button=document.createElement('button');button.type='button';button.dataset.scopeLesson=lesson.id;
+   button.textContent='Microscope virtuel · '+scopeSlides[idx].habitat;
+   button.onclick=()=>{scopeSession.index=idx;showSpace('Microscope virtuel');v.querySelector('.au-scope h2').focus();};
+   panel.append(button);
+  }
+ }
+ if(['plancton','cellule-marine'].includes(lesson.id)){
+  const button=document.createElement('button');button.type='button';
+  button.textContent='Microscope virtuel';button.dataset.campusClick='showSpace|Microscope virtuel';
+  button.onclick=()=>{
+   if(scopeSlides[scopeSession.index].lesson!==lesson.id)scopeSession.index=scopeSlides.findIndex(s=>s.lesson===lesson.id);
+  };
+  panel.append(button);
+ }
 }
 
 /* Épreuve terminale du cycle I. Le Carnet et la progression lisent les mêmes notes
@@ -3233,16 +3259,16 @@ const marineCycleOneExam = {
     ]
   ]
 };
-const marineExamKey=(stage,grade=false)=>'synthese:'+marineCycleOneExam.id+(grade?stage==='revised'?'-note-revisee':'-note-initiale':stage==='revised'?'-revision':'');
-function marineExamOwnsNote(key){return ['first','revised'].some(stage=>key===marineExamKey(stage)||key===marineExamKey(stage,true));}
-function marineExamQcmScore(choices){
- if(!Array.isArray(choices)||choices.length!==marineCycleOneExam.assessmentQuiz.length||choices.some((choice,i)=>!Number.isInteger(choice)||!Object.hasOwn(marineCycleOneExam.assessmentQuiz[i][2],choice)))return null;
- return choices.reduce((sum,choice,i)=>sum+Number(choice===marineCycleOneExam.assessmentQuiz[i][3]),0);
+const marineExamKey=(stage,grade=false,exam=marineCycleOneExam)=>'synthese:'+exam.id+(grade?stage==='revised'?'-note-revisee':'-note-initiale':stage==='revised'?'-revision':'');
+function marineExamOwnsNote(key){return [marineCycleOneExam,...(typeof marineCycleTwoExam==='undefined'?[]:[marineCycleTwoExam])].some(exam=>['first','revised'].some(stage=>[false,true].some(grade=>key===marineExamKey(stage,grade,exam))));}
+function marineExamQcmScore(choices,exam=marineCycleOneExam){
+ if(!Array.isArray(choices)||choices.length!==exam.assessmentQuiz.length||choices.some((choice,i)=>!Number.isInteger(choice)||!Object.hasOwn(exam.assessmentQuiz[i][2],choice)))return null;
+ return choices.reduce((sum,choice,i)=>sum+Number(choice===exam.assessmentQuiz[i][3]),0);
 }
-function marineExamSubmission(choices,analysis,synthesis){
- const score=marineExamQcmScore(choices);
+function marineExamSubmission(choices,analysis,synthesis,exam=marineCycleOneExam){
+ const score=marineExamQcmScore(choices,exam);
  if(score===null||typeof analysis!=='string'||typeof synthesis!=='string'||!analysis.trim()||!synthesis.trim()||analysis.length>12000||synthesis.length>18000)return null;
- return ['QCM : '+score+'/8',...choices.map((choice,i)=>(i+1)+'. '+marineCycleOneExam.assessmentQuiz[i][1]+'\nRéponse : '+String.fromCharCode(65+choice)+' — '+marineCycleOneExam.assessmentQuiz[i][2][choice]),'Analyse du document\n'+analysis.trim(),'Synthèse\n'+synthesis.trim()].join('\n\n');
+ return ['QCM : '+score+'/8',...choices.map((choice,i)=>(i+1)+'. '+exam.assessmentQuiz[i][1]+'\nRéponse : '+String.fromCharCode(65+choice)+' — '+exam.assessmentQuiz[i][2][choice]),'Analyse du document\n'+analysis.trim(),'Synthèse\n'+synthesis.trim()].join('\n\n');
 }
 function marineExamScoreFromCopy(copy){
  const match=/^QCM : ([0-8])\/8(?:\r?\n|$)/.exec(copy||'');
@@ -3252,57 +3278,58 @@ function marineExamSum(qcm,written){
  if(!Number.isInteger(qcm)||qcm<0||qcm>8||typeof written!=='number'||!Number.isFinite(written)||written<0||written>12||!Number.isInteger(written*2))return null;
  return qcm+written;
 }
-function marineExamGradeSummary(notes){
+function marineExamGradeSummary(notes,exam=marineCycleOneExam){
  const grade=stage=>{
-  const qcm=marineExamScoreFromCopy(notes?.[marineExamKey(stage)]);
-  const raw=notes?.[marineExamKey(stage,true)];
+  const qcm=marineExamScoreFromCopy(notes?.[marineExamKey(stage,false,exam)]);
+  const raw=notes?.[marineExamKey(stage,true,exam)];
   const total=typeof raw==='string'&&raw.trim()?Number(raw.replace(',','.')):NaN;
   return Number.isFinite(total)&&marineExamSum(qcm,total-qcm)===total?total:undefined;
  };
  return {first:grade('first'),revised:grade('revised')};
 }
-function marineExamProjectMarkup(){
- return '<article class="card"><details><summary>'+e(marineCycleOneExam.title)+'</summary><section data-marine-exam><h3 id="project-'+marineCycleOneExam.id+'" tabindex="-1">'+e(marineCycleOneExam.title)+'</h3><div data-marine-exam-body></div></section></details></article>';
+function marineExamProjectMarkup(exam=marineCycleOneExam){
+ return '<article class="card"><details><summary>'+e(exam.title)+'</summary><section data-marine-exam="'+exam.id+'"><h3 id="project-'+exam.id+'" tabindex="-1">'+e(exam.title)+'</h3><div data-marine-exam-body></div></section></details></article>';
 }
 function marineExamSave(key,value){
  return auditSave({notes:{...S.notes,[key]:value},noteDates:updatedNoteDates(key)});
 }
-function mountMarineCycleExam(container){
- const root=container.querySelector('[data-marine-exam-body]');if(!root)return;
- const exam=marineCycleOneExam;
+function mountMarineCycleExam(container,exam=marineCycleOneExam){
+ const root=container.querySelector('[data-marine-exam="'+exam.id+'"] [data-marine-exam-body]');if(!root)return;
+ const second=!!exam.document;
+ const prefix=second?'eco-':'';
  const doc=marineBiologyCourse.lessons.find(l=>l.id==='reseaux-trophiques');
- const [caption,columns,rows]=doc.diagram;
+ const [caption,columns,rows]=exam.document||doc.diagram;
  const link=(id,label)=>'<button type="button" class="title-action" data-campus-click="spaceLesson|biologie-marine|'+id+'">'+e(label)+'</button>';
- const documentMarkup=()=>'<div class="lesson-table" role="region" aria-label="Document scientifique de la mer des Wadden" tabindex="0"><table><caption>'+e(caption)+'</caption><thead><tr>'+columns.map(c=>'<th scope="col">'+e(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>i===0?'<th scope="row">'+e(x)+'</th>':'<td>'+e(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>ES = erreur standard ; n = effectif. Source : <a href="'+e(doc.sources[1][3])+'" target="_blank" rel="noopener">article de 2022, tableau 1 (connexion nécessaire pour l’original)</a>. Les données du document sont disponibles hors ligne.</p>';
+ const documentMarkup=()=>'<div class="lesson-table" role="region" aria-label="Document à analyser" tabindex="0"><table><caption>'+e(caption)+'</caption><thead><tr>'+columns.map(c=>'<th scope="col">'+e(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>i===0?'<th scope="row">'+e(x)+'</th>':'<td>'+e(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(second?'<p>Données simulées pour cette épreuve.</p>':'<p>ES = erreur standard ; n = effectif. Source : <a href="'+e(doc.sources[1][3])+'" target="_blank" rel="noopener">article de 2022, tableau 1 (connexion nécessaire pour l’original)</a>. Les données du document sont disponibles hors ligne.</p>');
  const formatStage=stage=>stage==='first'?'Premier rendu':'Rendu après révision';
  const renderStage=stage=>{
-  const copy=S.notes?.[marineExamKey(stage)],qcm=marineExamScoreFromCopy(copy),suffix=stage==='first'?'first':'second';
-  const headingId=stage==='first'?'marine-exam-first':'exam-revised-'+exam.id;
-  const total=marineExamGradeSummary(S.notes)[stage];
+  const copy=S.notes?.[marineExamKey(stage,false,exam)],qcm=marineExamScoreFromCopy(copy),suffix=stage==='first'?'first':'second';
+  const headingId=stage==='first'?prefix+'marine-exam-first':'exam-revised-'+exam.id;
+  const total=marineExamGradeSummary(S.notes,exam)[stage];
   if(copy&&qcm===null)return '<section><h4 id="'+headingId+'">'+formatStage(stage)+'</h4><p>Copie importée non reconnue : elle est conservée dans le Carnet. La note automatique ne peut pas être recalculée.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(copy)+'</pre></section>';
-  if(copy)return '<section><h4 id="'+headingId+'" tabindex="-1">'+formatStage(stage)+'</h4><p data-marine-qcm="'+stage+'"><strong>QCM : '+qcm+'/8</strong> · '+(total===undefined?'Note écrite à renseigner':'Note totale : '+total.toLocaleString('fr-FR')+'/20')+'</p><details><summary>Relire ma copie enregistrée</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(copy)+'</p></details><form data-marine-grade="'+stage+'"><h5 id="exam-'+suffix+'-'+exam.id+'" tabindex="-1">Noter les réponses écrites</h5><p>Utiliser le barème : document /6 et synthèse /6. Reporter la somme, en demi-points. Academia additionne automatiquement le QCM ; les écrits sont évalués par toi ou un correcteur, pas par un algorithme.</p><label for="marine-written-'+stage+'">Total écrit sur 12</label><input id="marine-written-'+stage+'" name="written" type="number" min="0" max="12" step="0.5" required value="'+(total===undefined?'':total-qcm)+'"><button type="submit">Enregistrer la note sur 20</button><p role="status"></p></form></section>';
-  return '<section><h4 id="'+headingId+'" tabindex="-1">'+formatStage(stage)+'</h4><p>La copie est enregistrée lorsque tu la rends. Remplis les huit QCM et les deux réponses avant de valider.</p><form data-marine-submission="'+stage+'"><h5>A. QCM · 8 points (20 min)</h5>'+exam.assessmentQuiz.map(([,question,choices],i)=>'<fieldset><legend>'+ (i+1)+'. '+e(question)+'</legend>'+choices.map((choice,value)=>'<label class="quiz-option"><input type="radio" name="marine-exam-'+stage+'-'+i+'" value="'+value+'" required> '+e(choice)+'</label>').join('')+'</fieldset>').join('')+'<h5>B. Analyse scientifique · 6 points (30 min)</h5>'+documentMarkup()+'<p>'+e(exam.analysisPrompt)+'</p><label for="marine-analysis-'+stage+'">Mon analyse</label><textarea id="marine-analysis-'+stage+'" name="analysis" rows="7" required maxlength="12000"></textarea><h5>C. Synthèse · 6 points (40 min)</h5><p>'+e(exam.synthesisPrompt)+'</p><label for="marine-synthesis-'+stage+'">Ma synthèse</label><textarea id="marine-synthesis-'+stage+'" name="synthesis" rows="9" required maxlength="18000"></textarea><button type="submit">Rendre la copie '+(stage==='first'?'initiale':'révisée')+'</button><p role="status"></p></form></section>';
+  if(copy)return '<section><h4 id="'+headingId+'" tabindex="-1">'+formatStage(stage)+'</h4><p data-marine-qcm="'+stage+'"><strong>QCM : '+qcm+'/8</strong> · '+(total===undefined?'Note écrite à renseigner':'Note totale : '+total.toLocaleString('fr-FR')+'/20')+'</p><details><summary>Relire ma copie enregistrée</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+e(copy)+'</p></details><form data-marine-grade="'+stage+'"><h5 id="exam-'+suffix+'-'+exam.id+'" tabindex="-1">Noter les réponses écrites</h5><p>Utiliser le barème : document /6 et synthèse /6. Reporter la somme, en demi-points. Academia additionne automatiquement le QCM ; les écrits sont évalués par toi ou un correcteur, pas par un algorithme.</p><label for="'+prefix+'marine-written-'+stage+'">Total écrit sur 12</label><input id="'+prefix+'marine-written-'+stage+'" name="written" type="number" min="0" max="12" step="0.5" required value="'+(total===undefined?'':total-qcm)+'"><button type="submit">Enregistrer la note sur 20</button><p role="status"></p></form></section>';
+  return '<section><h4 id="'+headingId+'" tabindex="-1">'+formatStage(stage)+'</h4><p>La copie est enregistrée lorsque tu la rends. Remplis les huit QCM et les deux réponses avant de valider.</p><form data-marine-submission="'+stage+'"><h5>A. QCM · 8 points (20 min)</h5>'+exam.assessmentQuiz.map(([,question,choices],i)=>'<fieldset><legend>'+ (i+1)+'. '+e(question)+'</legend>'+choices.map((choice,value)=>'<label class="quiz-option"><input type="radio" name="marine-exam-'+stage+'-'+i+'" value="'+value+'" required> '+e(choice)+'</label>').join('')+'</fieldset>').join('')+'<h5>B. Analyse scientifique · 6 points (30 min)</h5>'+documentMarkup()+'<p>'+e(exam.analysisPrompt)+'</p><label for="'+prefix+'marine-analysis-'+stage+'">Mon analyse</label><textarea id="'+prefix+'marine-analysis-'+stage+'" name="analysis" rows="7" required maxlength="12000"></textarea><h5>C. Synthèse · 6 points (40 min)</h5><p>'+e(exam.synthesisPrompt)+'</p><label for="'+prefix+'marine-synthesis-'+stage+'">Ma synthèse</label><textarea id="'+prefix+'marine-synthesis-'+stage+'" name="synthesis" rows="9" required maxlength="18000"></textarea><button type="submit">Rendre la copie '+(stage==='first'?'initiale':'révisée')+'</button><p role="status"></p></form></section>';
  };
- const feedback=()=>'<details class="card" data-marine-correction><summary>Corrigé détaillé et pistes de révision</summary><h4>A. QCM · 8 points</h4><ol>'+exam.assessmentQuiz.map(([id,q,choices,correct,explanation])=>'<li><strong>'+e(choices[correct])+'</strong> — '+e(explanation)+' '+link(id,'Relire : '+marineBiologyCourse.lessons.find(l=>l.id===id).title)+'</li>').join('')+'</ol><h4>B. Analyse · 6 points</h4><ul>'+exam.analysisCorrection.map(([label,answer])=>'<li><strong>'+e(label)+'</strong> : '+e(answer)+'</li>').join('')+'</ul><p>'+link('reseaux-trophiques','Relire le cours sur les réseaux trophiques')+'</p><h4>C. Synthèse · 6 points</h4><ul>'+exam.synthesisCorrection.map(([label,answer])=>'<li><strong>'+e(label)+'</strong> : '+e(answer)+'</li>').join('')+'</ul><p>'+link('algues-plantes','Relire les habitats et les producteurs')+' · '+link('invertebres','Relire les invertébrés')+' · '+link('reseaux-trophiques','Relire les cascades trophiques')+'</p></details>';
+ const feedback=()=>'<details class="card" data-marine-correction><summary>Corrigé détaillé et pistes de révision</summary><h4>A. QCM · 8 points</h4><ol>'+exam.assessmentQuiz.map(([id,q,choices,correct,explanation])=>'<li><strong>'+e(choices[correct])+'</strong> — '+e(explanation)+' '+link(id,'Relire : '+marineBiologyCourse.lessons.find(l=>l.id===id).title)+'</li>').join('')+'</ol><h4>B. Analyse · 6 points</h4><ul>'+exam.analysisCorrection.map(([label,answer])=>'<li><strong>'+e(label)+'</strong> : '+e(answer)+'</li>').join('')+'</ul><p>'+(second?link('herbier-mediterraneen','Revoir la grille de suivi'):link('reseaux-trophiques','Relire le cours sur les réseaux trophiques'))+'</p><h4>C. Synthèse · 6 points</h4><ul>'+exam.synthesisCorrection.map(([label,answer])=>'<li><strong>'+e(label)+'</strong> : '+e(answer)+'</li>').join('')+'</ul><p>'+(second?link('haute-mer','Revoir les producteurs du large'):link('algues-plantes','Relire les habitats et les producteurs'))+' · '+(second?link('plaines-abyssales','Revoir la neige marine'):link('invertebres','Relire les invertébrés'))+' · '+link('reseaux-trophiques','Relire les cascades trophiques')+'</p></details>';
  function render(){
-  const initial=marineExamScoreFromCopy(S.notes?.[marineExamKey('first')])!==null;
-  root.innerHTML='<p>Épreuve de fin de cycle I · 90 min · sur 20. Une réponse par QCM, sans pénalité. Aucun service externe requis.</p><ul>'+exam.rubric.map(r=>'<li>'+e(r)+'</li>').join('')+'</ul>'+renderStage('first')+(initial?feedback()+'<p>Le second rendu est un entraînement après lecture du corrigé : il mesure la révision, pas une nouvelle épreuve à l’aveugle. Le premier rendu est conservé.</p>'+renderStage('revised'):'<p>Le corrigé et le second rendu se débloquent après enregistrement de la première copie.</p>');
+  const initial=marineExamScoreFromCopy(S.notes?.[marineExamKey('first',false,exam)])!==null;
+  root.innerHTML='<p>Épreuve de fin de cycle '+(second?'II':'I')+' · 90 min · sur 20. Une réponse par QCM, sans pénalité. Aucun service externe requis.</p><ul>'+exam.rubric.map(r=>'<li>'+e(r)+'</li>').join('')+'</ul>'+renderStage('first')+(initial?feedback()+'<p>Le second rendu est un entraînement après lecture du corrigé : il mesure la révision, pas une nouvelle épreuve à l’aveugle. Le premier rendu est conservé.</p>'+renderStage('revised'):'<p>Le corrigé et le second rendu se débloquent après enregistrement de la première copie.</p>');
   root.querySelectorAll('[data-marine-submission]').forEach(form=>form.onsubmit=event=>{
    event.preventDefault();const stage=form.dataset.marineSubmission,status=form.querySelector('[role="status"]');
-   if(S.notes?.[marineExamKey(stage)]){status.textContent='Une copie est déjà enregistrée.';return;}
-   if(stage==='revised'&&marineExamScoreFromCopy(S.notes?.[marineExamKey('first')])===null)return;
+   if(S.notes?.[marineExamKey(stage,false,exam)]){status.textContent='Une copie est déjà enregistrée.';return;}
+   if(stage==='revised'&&marineExamScoreFromCopy(S.notes?.[marineExamKey('first',false,exam)])===null)return;
    const data=new FormData(form),choices=exam.assessmentQuiz.map((_,i)=>{const v=data.get('marine-exam-'+stage+'-'+i);return v===null?null:Number(v)});
-   const copy=marineExamSubmission(choices,data.get('analysis'),data.get('synthesis'));
+   const copy=marineExamSubmission(choices,data.get('analysis'),data.get('synthesis'),exam);
    if(!copy){status.textContent='Compléter les huit QCM et les deux réponses écrites.';return;}
-   if(!marineExamSave(marineExamKey(stage),copy)){status.textContent='Échec de sauvegarde : ta copie reste dans les champs.';return;}
+   if(!marineExamSave(marineExamKey(stage,false,exam),copy)){status.textContent='Échec de sauvegarde : ta copie reste dans les champs.';return;}
    render();root.querySelector('[data-marine-qcm="'+stage+'"]')?.scrollIntoView({block:'center'});
   });
   root.querySelectorAll('[data-marine-grade]').forEach(form=>form.onsubmit=event=>{
    event.preventDefault();const stage=form.dataset.marineGrade,input=form.elements.written,status=form.querySelector('[role="status"]');
-   const total=marineExamSum(marineExamScoreFromCopy(S.notes?.[marineExamKey(stage)]),input.valueAsNumber);
+   const total=marineExamSum(marineExamScoreFromCopy(S.notes?.[marineExamKey(stage,false,exam)]),input.valueAsNumber);
    if(total===null){status.textContent='Saisir une note écrite de 0 à 12, en demi-points.';return;}
-   if(!marineExamSave(marineExamKey(stage,true),String(total))){status.textContent='Échec de sauvegarde.';return;}
-   root.querySelector('[data-marine-qcm="'+stage+'"]').textContent='QCM : '+marineExamScoreFromCopy(S.notes[marineExamKey(stage)])+'/8 · Note totale : '+total.toLocaleString('fr-FR')+'/20';
+   if(!marineExamSave(marineExamKey(stage,true,exam),String(total))){status.textContent='Échec de sauvegarde.';return;}
+   root.querySelector('[data-marine-qcm="'+stage+'"]').textContent='QCM : '+marineExamScoreFromCopy(S.notes[marineExamKey(stage,false,exam)])+'/8 · Note totale : '+total.toLocaleString('fr-FR')+'/20';
    status.textContent='Note enregistrée dans le Carnet et la progression.';
   });
  }
@@ -3605,6 +3632,7 @@ function marineFigure(id,i){
  const fish=(x,y,c=sea)=>`<g transform="translate(${x} ${y})">${path('M-25 0Q0 -24 29 0Q0 24 -25 0L-39 12V-12Z',c,1,c)}${dot(15,-2,2.4,'white')}</g>`;
  const grass=(x,y,c=leaf)=>[-1,0,1].map(s=>path(`M${x} ${y}q${s*14} -35 ${s*26} -60`,c,5)).join('');
  const a=marineCycleOneIds.indexOf(id);
+ if(a<0&&typeof ecosystemFigure==="function")return ecosystemFigure(id,i,{fig,flow,bars,label});
  switch(a+'-'+i){
  case '0-0':return fig('À 30 m, la pression absolue approche 4 bars. La lumière restante dépend aussi de la transparence.',
    [0,1,2,3].map(k=>`<rect x="80" y="${10+40*k}" width="145" height="40" fill="${['#c4e8e5','#92d4d7','#559bb0','#1b5779'][k]}"/>`+label(41,32+40*k,k*10+' m')+label(280,32+40*k,(1+k)+(k?' bars':' bar'))).join('')+arrow(154,18,140,90,ink),'NOAA [2, 3] · ordre de grandeur');

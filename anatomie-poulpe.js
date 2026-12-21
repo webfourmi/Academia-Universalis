@@ -99,7 +99,7 @@ function showOctopus(){
   <li>${source('https://pmc.ncbi.nlm.nih.gov/articles/PMC10792511/','Évolution du système nerveux des céphalopodes')}</li>
   <li>${source('https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives','Smithsonian Ocean · locomotion')}</li></ul>`});
 }
-function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,image,overlay,alt,caption,references}){
+function showAnatomy({route,fiche,lesson,label,number,title,scientific,parts,layers,image,overlay,alt,caption,references}){
  rememberCampusRoute('space',{name:'Atlas naturaliste marin',projectId:route});
  const all=parts.map((_,i)=>i);
  let mode='Explorer',current=0,zoom=1,queue=[],answers=[],review=false,options=[];
@@ -122,7 +122,7 @@ function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,ima
   const ids=study?all.filter(i=>parts[i][0]===layer):[current];
   const last=answers.at(-1),missed=answers.filter(([i,a])=>i!==a).map(([i])=>i);
   const mark=([id,choice])=>`<strong>${id===choice?'Correct':'À revoir'} · ${parts[id][1]}</strong>${id===choice?'':'<p>Ta réponse était « '+parts[choice][1]+' ».</p>'}<p>${parts[id][6]}</p>`;
-  view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${fiche?button('fiche',label):''}</nav>
+  view.innerHTML=`<nav>${button('atlas','‹ Atlas')}${fiche?button('fiche',label):''}${lesson?button('lesson','Revoir le cours '+number):''}</nav>
   <header><small>ANATOMIE COMPARÉE　/　${number}</small><h2>${title}</h2><i>${scientific}</i></header>
   <div class="oc-row" aria-label="Mode de travail">${['Explorer','Entraînement','Examen'].map(m=>button(m,m,pressed(mode===m))).join('')}</div>
   ${recap?`<div class="oc-row">${button('backResult','‹ Retour au bilan · '+octoScore(answers)+' / '+answers.length*2)}</div>`:''}
@@ -134,7 +134,7 @@ function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,ima
   `<p class="oc-progress">${review?answers.length:answers.length+1} / ${queue.length} · Quelle légende correspond au point blanc ?</p>`}
   <div class="oc-layout"><div class="oc-plate">
    <div class="oc-window" tabindex="0" aria-label="Planche anatomique, défilement possible après agrandissement">
-   <div class="oc-chart"><img src="${image}" width="1254" height="1254" alt="${study?alt(layer):'Planche à légender'}">${octoFigure(layer,ids,current,!study,parts,overlay)}</div></div>
+   <div class="oc-chart"><img src="${Array.isArray(image)?image[layer]:image}" width="1254" height="1254" alt="${study?alt(layer):'Planche à légender'}">${octoFigure(layer,ids,current,!study,parts,overlay)}</div></div>
    <div class="oc-scale">${button('minus','−','aria-label="Réduire"')}<output>100 %</output>${button('plus','+','aria-label="Agrandir"')}</div>
   </div>
   <article class="oc-info" aria-live="polite">
@@ -163,6 +163,7 @@ function showAnatomy({route,fiche,label,number,title,scientific,parts,layers,ima
   if(!btn||btn.disabled)return;
   const cmd=btn.dataset.oc||'';
   if(cmd==='atlas')return showMarineAtlas();
+  if(cmd==='lesson'&&lesson)return spaceLesson('biologie-marine',lesson.id,'marine-step-'+lesson.step);
   if(cmd==='fiche')return showMarineAtlas(fiche);
   if(cmd==='plus'||cmd==='minus'){zoom+=cmd==='plus' ? .5 : -.5;return scale();}
   if(cmd===mode)return;
