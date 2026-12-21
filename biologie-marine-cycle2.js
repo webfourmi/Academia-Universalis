@@ -351,18 +351,18 @@ const ecosystemEvidence=[
  ['Que perd-on en regroupant les particules sur une longue période ?','Dans le Pacifique nord-est, des observations d’images à intervalles de deux heures ont été comparées à des collectes conventionnelles. Les images ont permis de mieux distinguer des arrivées brèves de matière et de les relier aux variations de consommation au fond. Le flux de carbone est estimé à partir des images, ce qui suppose une conversion entre apparence des agrégats et quantité de carbone.']
 ];
 
-const ecosystemLessons=ecosystemCases.map((text,k)=>{
+function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,studies,comparisons,labs}){
  const [[id,title,goal,prerequisite],...rows]=text.split('\n').map(s=>s.split('|'));
  const steps=rows.slice(0,4);
  const glossary=rows[4].map(t=>t.split('='));
  const [metric,x,y,a,b,meaning,limit,seminar,argument,conclusion]=rows[5];
- const [factor,unit,m,n,u,v,lab,instruction]=ecosystemMeasures[k];
- const bounded=factor===100&&k!==7;
+ const [factor,unit,m,n,u,v,lab,instruction]=measures[k];
+ const bounded=factor===100&&(cycle!==2||k!==7);
  const calc=([num,den])=>bounded&&Number(num)>Number(den)?'Impossible ici. La partie ne peut pas dépasser le total.':
-  ecoNumber(num/den*factor)+unit+(k===7&&Number(num)>Number(den)?' · Examiner apports latéraux et synchronisation des pièges.':'');
+  ecoNumber(num/den*factor)+unit+(cycle===2&&k===7&&Number(num)>Number(den)?' · Examiner apports latéraux et synchronisation des pièges.':'');
  const formula=x+' ÷ '+y+(factor===100?' × 100':'');
  const work=(num,den)=>num+' ÷ '+den+(factor===100?' × 100':'')+' = '+calc([num,den]);
- const sources=ecosystemSources[k];
+ const sources=sourcesByLesson[k];
  sources.forEach((s,j)=>s[4]=steps[j][3]+' '+steps[j][4]);
  const sections=steps.map(([heading,lead,detail],i)=>[(i+1)+'. '+heading,detail]);
  sections.push(['5. Vérifier son résultat',formula+'. '+work(m,n)+'. '+(bounded?'Une partie du total représente entre 0 et 100 %.':'Indique les unités des deux mesures avant de diviser.')],['6. Synthèse',conclusion+' '+limit]);
@@ -372,17 +372,17 @@ const ecosystemLessons=ecosystemCases.map((text,k)=>{
  ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.','Écart = second indicateur − premier indicateur',work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
  ['Éprouver le résultat',steps[3][3],'Observation → hypothèse → vérification',steps[2][2]]
  ],check:['Si les deux mesures sont doublées, comment change le résultat ?',work(2*m,2*n)+'. Le rapport est inchangé.']};
- const [problem,evidence]=ecosystemEvidence[k];
- if(k===0)sources.push(['Parcs nationaux de France','Herbier de posidonie','s. d.','https://parcsnationaux.fr/explorer-comprendre/flore/herbier-de-posidonie','Identifier les organes et les enjeux de protection.','français','20/12/2026']);
- sources.push(ecosystemStudies[k]);
+ const [problem,evidence]=evidenceByLesson[k];
+ if(cycle===2&&k===0)sources.push(['Parcs nationaux de France','Herbier de posidonie','s. d.','https://parcsnationaux.fr/explorer-comprendre/flore/herbier-de-posidonie','Identifier les organes et les enjeux de protection.','français','20/12/2026']);
+ sources.push(studies[k]);
  const ref=sources.length;
  sections[3][1]+='\n\n'+problem+' '+evidence+' ['+ref+']';
  const reference=Number(a)/Number(b)*factor;
- const [other,total]=[[35,70],[12,60],[55,5],[120,300],[48,8],[21,35],[9,3],[8,100]][k];
+ const [other,total]=comparisons[k];
  const difference=reference-other/total*factor;
  const task='Relevé A · '+x+' = '+a+', '+y+' = '+b+'. Relevé B · '+x+' = '+other+', '+y+' = '+total+'.';
  const correction='A. '+work(a,b)+'. '+meaning+' B. '+work(other,total)+'. A moins B donne '+ecoNumber(difference)+(factor===100?' points de pourcentage':unit)+'. '+limit+' '+argument;
- ecosystemLabs[id]={title:lab,intro:'Simulation sur données fictives. '+instruction+' Prédis le résultat avant de déplacer les curseurs.',inputs:[['eco-x',x,k===6?1:0,Math.max(100,2*a),1,m],['eco-y',y,1,Math.max(100,2*b),1,n]],calc,correction:work(m,n)+'. '+limit+' '+conclusion};
+ labs[id]={title:lab,intro:'Simulation sur données fictives. '+instruction+' Prédis le résultat avant de déplacer les curseurs.',inputs:[['eco-x',x,cycle===2&&k===6?1:0,Math.max(100,2*a),1,m],['eco-y',y,1,Math.max(100,2*b),1,n]],calc,correction:work(m,n)+'. '+limit+' '+conclusion};
  function question([prompt,correct,d1,d2,explanation],i){
   const choices=[d1,d2],pos=(k*2+i)%3;choices.splice(pos,0,correct);return [prompt,choices,pos,explanation];
  }
@@ -393,11 +393,11 @@ const ecosystemLessons=ecosystemCases.map((text,k)=>{
  const rubric=['Mécanisme écologique · 6 points','Appui sur les relevés · 4 points','Explication concurrente · 4 points','Protocole de vérification · 4 points','Conclusion nuancée · 2 points'];
  const seminarCorrection=conclusion+' '+steps[2][2]+' '+correction+' '+steps[3][2];
  marineDocumentGuides[id]=[[1,steps[0][4],steps[0][2]],[2,steps[1][4],steps[1][2]],[ref,problem,evidence]];
- return {id,title,goal,prerequisite,ecosystemLab:ecosystemLabs[id],sections,glossary,plan:steps.map(([t],i)=>[i,t]),sources,revision:1,cycle:2,
+ return {id,title,goal,prerequisite,ecosystemLab:labs[id],sections,glossary,plan:steps.map(([t],i)=>[i,t]),sources,revision:1,cycle,
  campusSpaces:['Laboratoire','Atelier','Cabinet de recherche'],
- diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(u),String(v)]]],
+ diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(cycle===3?other:u),String(cycle===3?total:v)]]],
  dossier:'Distingue le mécanisme décrit dans les documents [1, 2] des valeurs fictives utilisées dans le TD.',
- activity:'Données simulées. '+task+'\nCalcule « '+metric+' » pour chaque relevé en appliquant la méthode. Donne l’écart A moins B'+(factor===100?' en points de pourcentage':'')+'.\nInterprète le résultat et propose un contrôle face à cette question. '+seminar,
+ activity:'Données simulées. '+(cycle===3?instruction+' ':'')+task+'\nCalcule « '+metric+' » pour chaque relevé en appliquant la méthode. Donne l’écart A moins B'+(factor===100?' en points de pourcentage':'')+'.\nInterprète le résultat et propose un contrôle face à cette question. '+seminar,
  correction,correctionAfterAttempt:true,quiz:quizItems[0],quizItems,quizSections:[[0,1],[0,1,2,3],[1,2,3],[4],[0,1,2,3]],
  seminar:seminar+' En 250 à 350 mots, explique le mécanisme, mobilise les deux relevés du TD, discute une autre explication et propose une vérification qui pourrait changer ta conclusion.',
  seminarCorrection,assessmentGuide:{quiz:2,exercise:[2,4],seminar:[1,2,3],rubric,answer:seminarCorrection},
@@ -406,7 +406,12 @@ const ecosystemLessons=ecosystemCases.map((text,k)=>{
  review:'J+1 · '+steps[0][4]+' J+3 · Refais les calculs sans le modèle. J+7 · '+seminar,
  revisionQuestions:steps.map((s,i)=>({kind:'recall',prompt:s[4],answer:s[2],notionIds:glossary.map(g=>g[0]).slice(i,i+2),difficulty:'application',remediation:'Reprendre « '+s[0]+' ».'})),
  examItem:[id,...question(rows[8],[1,0,2,2,0,1,0,2][k])]};
-});
+}
+
+const ecosystemLessons=ecosystemCases.map((text,k)=>marineInquiry(text,k,{
+ cycle:2,measures:ecosystemMeasures,sourcesByLesson:ecosystemSources,evidenceByLesson:ecosystemEvidence,
+ studies:ecosystemStudies,comparisons:[[35,70],[12,60],[55,5],[120,300],[48,8],[21,35],[9,3],[8,100]],labs:ecosystemLabs
+}));
 const marineCycleTwoIds=ecosystemLessons.map(l=>l.id);
 marineBiologyCourse.lessons.push(...ecosystemLessons);
 marineBiologyCourse.title='Biologie marine · Fondements et écosystèmes';

@@ -16,3 +16,9 @@ Branche v1.16.0-strategies-marines, base V1.15.0. Les huit thèmes suivent curri
 Pour la suite, modèle mini en raisonnement faible pour l’inventaire simple, mini moyen pour l’intégration répétitive de complexité moyenne et modèle général en raisonnement élevé pour l’interprétation scientifique et la validation pédagogique de complexité haute.
 
 Reprise après cadrage — mutualiser le générateur du cycle II, écrire les huit enquêtes puis tester les corrigés avant le raccordement au campus.
+
+## Phase 2 · Contenu
+
+Le générateur d’enquêtes est partagé avec le deuxième cycle. Les tests Node ecosystemes.cjs et strategies-marines.cjs passent. Les valeurs des deux relevés, les options des 40 questions, les huit modèles et les barèmes ont été contrôlés.
+
+Reprise — raccorder les huit identifiants, schémas et examen aux écrans, au portfolio et au cache, puis vérifier les deux rendus hors ligne.
