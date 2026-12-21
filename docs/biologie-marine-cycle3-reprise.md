@@ -50,3 +50,11 @@ Tests videos.cjs et videos-browser.cjs réussis. 32 liens distincts, navigation 
 Les huit modèles vectoriels sont originaux et signalés comme schématiques. Les mouvements, sons et orientations sont des représentations de données et non des clichés microscopiques. Les 14 photographies restent dans les deux premiers cycles. Tests navigateur réussis à 320 pixels pour le microscope (22 observations), les quatre suites atlas, les 24 états A/B/comparaison, les huit retours depuis le cours et les repères tactiles hors connexion.
 
 Reprise — raccorder les missions aux boutons des planches et des laboratoires, isoler la progression par cycle et vérifier les migrations.
+
+## Phase 6 · Missions et raccordement
+
+Les missions simulées sont accessibles depuis les cours, les planches et Plongée virtuelle. Chaque cycle garde ses propres comptes rendus. Les textes libres sont à comparer au corrigé et ne sont pas notés automatiquement.
+
+Tests réussis le 21 décembre 2026 — 62/62 suites statiques, missions-marines-browser (16 missions, 48 relevés et restauration des conclusions), atlas-strategies-browser (liaisons dans les deux sens), strategies-marines-browser (40 réponses et deux rendus), release:check et git diff --check. Migration locale depuis l’arbre de la V1.15.0 vers V1.16.0 réussie avec Chromium mobile simulé. Les autres migrations et les vérifications GitHub restent à contrôler. Pas de test sur téléphone physique.
+
+Reprise — sur la PR 160, vérifier les contrôles distants et le parcours Cours 19 → Laboratoire → Atlas → Mission → Revoir le cours. Vérifier la lecture des médias sur l’appareil cible. Pas de fusion à cette étape.

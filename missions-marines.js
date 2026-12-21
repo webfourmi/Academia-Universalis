@@ -83,28 +83,31 @@ const marineSurveys=[
 ];
 
 function showMarineSurvey(id){
- const i=marineCycleTwoIds.indexOf(id);
+ const third=id==='strategies'||marineCycleThreeIds.includes(id);
+ const ids=third?marineCycleThreeIds:marineCycleTwoIds,plates=third?strategyPlates:ecosystemPlates;
+ const surveys=third?strategySurveys:marineSurveys,start=third?17:9;
+ const i=ids.indexOf(id);
  if(i<0){
-  const count=marineCycleTwoIds.filter(key=>S.diveReports?.[key]?.submitted).length;
+  const count=ids.filter(key=>S.diveReports?.[key]?.submitted).length;
   v.innerHTML=`<section class="sea-mission"><button data-first>‹ Plongée du cycle I</button>
-   <h2 tabindex="-1">Missions scientifiques</h2><p>Cycle II · ${count} / 8 comptes rendus terminés</p>
-   <p>Choisis un milieu. Propose une hypothèse, compare trois stations puis confronte ton compte rendu au corrigé. Les observations et les mesures sont simulées.</p>
-   <div class="sea-trips">${marineSurveys.map((m,j)=>{
-    const key=marineCycleTwoIds[j],record=S.diveReports?.[key];
-    return `<button data-trip="${key}"><img alt="" src="${ecosystemPlates[key].images[2]}"><span><small>Cours ${9+j} · ${record?.submitted?'Terminé':record?'À reprendre':'À explorer'}</small><strong>${m.title}</strong>${m.gear}</span></button>`;
+   <h2 tabindex="-1">Missions scientifiques</h2><p>Cycle ${third?'III':'II'} · ${count} / 8 comptes rendus terminés</p>
+   <p>Choisis une mission. Propose une hypothèse, compare trois relevés puis confronte ton compte rendu au corrigé. Les observations et les mesures sont simulées.</p>
+   <div class="sea-trips">${surveys.map((m,j)=>{
+    const key=ids[j],record=S.diveReports?.[key];
+    return `<button data-trip="${key}"><img alt="" src="${plates[key].images[2]}"><span><small>Cours ${start+j} · ${record?.submitted?'Terminé':record?'À reprendre':'À explorer'}</small><strong>${m.title}</strong>${m.gear}</span></button>`;
    }).join('')}</div></section>`;
   v.querySelector('[data-first]').onclick=()=>showSpace('Plongée virtuelle');
   v.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>showSpace('Plongée virtuelle',b.dataset.trip));
   v.querySelector('h2').focus();return;
  }
- const m=marineSurveys[i],plate=ecosystemPlates[id],source=ecosystemSources[i][m.source],deep=i===7;
+ const m=surveys[i],plate=plates[id],source=(third?strategyReferences:ecosystemSources)[i][m.source],deep=!third&&i===7;
  const record={sites:[],hyp:'',value:'',choice:-1,text:'',submitted:false,...S.diveReports?.[id]};
  let current=0,light=false,x=0,z=0;
  const num=n=>n.toLocaleString('fr-FR');
  const dock=[[1,500],[3,2000],[2,4100]];
  v.innerHTML=`<section class="sea-mission">
  <button data-all>‹ Les huit missions</button>
- <small>COURS ${9+i}　/　${plate.place}　·　Simulation</small>
+ <small>COURS ${start+i}　/　${plate.place}　·　Simulation</small>
  <h2 tabindex="-1">${m.title}</h2><p><strong>${m.aim}</strong></p>
  <label>Mon hypothèse avant les relevés<textarea name="hyp" maxlength="800" rows="2" placeholder="Je prévois que… parce que…"></textarea></label>
  <h3>1 · ${m.gear}</h3><p>${m.protocol}</p>
@@ -121,8 +124,8 @@ function showMarineSurvey(id){
  <div class="sea-controls"><button data-up>↑ 100 m</button><button data-down>↓ 100 m</button></div>
  <div class="sea-controls"><button data-west aria-label="Vers la gauche">←</button><button data-lamp>Projecteurs</button><button data-east aria-label="Vers la droite">→</button></div>
  <small>A · colonne 1 à 500 m<br>B · colonne 3 à 2 000 m<br>C · colonne 2 à 4 100 m</small>`:
- `<div class="sea-scene"><img src="${plate.images[2]}" alt="${e(plate.caps[2])}"></div>
- <small>Illustration du milieu, hors échelle. Utilise les mesures de la sonde pour les calculs.</small>
+ `<div class="sea-scene${third?' strategy-scene':''}"><img src="${plate.images[2]}" alt="${e(plate.caps[2])}"></div>
+ <small>${third?'Schéma du mécanisme, hors échelle. Choisis A, B ou C pour lire les mesures simulées.':'Illustration du milieu, hors échelle. Utilise les mesures de la sonde pour les calculs.'}</small>
  <div class="sea-controls">${m.sites.map((s,j)=>`<button data-station="${j}">${'ABC'[j]}</button>`).join('')}</div>`}
  <div data-camera></div>
  <div data-reading aria-live="polite"></div><button data-log>Consigner ce relevé</button></div>
@@ -135,11 +138,11 @@ function showMarineSurvey(id){
  <button type="submit">Comparer au corrigé</button></form>
  <div data-result tabindex="-1"></div><p role="status" data-saved></p>
  <details><summary>Source et limites</summary><p>Les données et les stations sont fictives. Les illustrations proviennent de l’atlas pédagogique. Le document éclaire le phénomène étudié.</p><a href="${e(source[3])}" target="_blank" rel="noopener noreferrer">${e(source[0])} · ${e(source[1])}</a></details>
- <button data-campus-click="spaceLesson|biologie-marine|${id}|marine-step-${plate.step}">Revoir le cours ${i+9}</button>
- <button data-campus-click="marineAtlas|milieu-${id}">Atlas · ${plate.title}</button>
+ <button data-campus-click="spaceLesson|biologie-marine|${id}|marine-step-${plate.step}">Revoir le cours ${i+start}</button>
+ <button data-campus-click="marineAtlas|${third?'strategie-':'milieu-'}${id}">Atlas · ${plate.title}</button>
  </section>`;
  const root=v.querySelector('.sea-mission'),q=s=>root.querySelector(s);
- q('[data-all]').onclick=()=>showSpace('Plongée virtuelle','missions');
+ q('[data-all]').onclick=()=>showSpace('Plongée virtuelle',third?'strategies':'missions');
  const form=q('form'),result=q('[data-result]');
  function saveReport(){
   const ok=auditSave({diveReports:{...S.diveReports,[id]:{...record,sites:[...record.sites]}}});
@@ -170,7 +173,7 @@ function showMarineSurvey(id){
   q('[data-table]').innerHTML=m.sites.map(([name,,n],j)=>{
    const logged=record.sites.includes(j);
    return `<div><span>${name}</span><strong>${logged?num(n)+' '+m.unit:'—'}</strong>
-    ${logged&&record.sites.length===3&&i!==3?`<span aria-hidden="true" class="trip-bar" style="width:${100*n/max}%"></span>`:''}</div>`;
+    ${logged&&record.sites.length===3&&(third?i!==4:i!==3)?`<span aria-hidden="true" class="trip-bar" style="width:${100*n/max}%"></span>`:''}</div>`;
   }).join('');
   form.hidden=record.sites.length!==3;q('[data-unlock]').hidden=!form.hidden;
  }
@@ -206,3 +209,18 @@ function showMarineSurvey(id){
  };
  display();if(record.submitted)correct();q('h2').focus();
 }
+
+// A, B et C correspondent à des relevés simulés et indépendants du TD.
+const strategySurveys=[
+ ['La nuit des pontes','Chronologie du récif','Les pontes rapprochées coïncident-elles avec davantage de fécondations ?','Sur trois récifs, compare 50 ovules par site au même stade. Les horaires indiquent le décalage entre les deux principales émissions.', ['5 minutes','20 minutes','45 minutes'],[39,30,18],'ovules fécondés sur 50','De combien de points le taux de A dépasse-t-il celui de C ?','points','Sur 50 observations, chaque succès vaut 2 points. Pour 20 et 12 succès, (20 − 12) × 2 = 16 points.',42,'(39 − 18) × 2 = 42 points. A atteint 78 % et C 36 %.',['Le taux diminue avec le décalage dans ces trois relevés.','Toutes les larves de A survivront.','Un décalage de 45 minutes empêche toute fécondation.'],0,'La différence de 42 points concorde avec un effet de synchronie. Les courants pourraient aussi diluer les gamètes. Comparer plusieurs récifs à courant semblable.'],
+ ['Le bord du manteau','Affût photographique','Quel motif réduit le repérage sur les galets ?','Pour chaque série de 40 photos, les observateurs disposent de cinq secondes par cible. Taille et éclairage sont constants.', ['Contour continu','Petites taches internes','Taches coupant le bord'],[32,24,10],'détections sur 40','Quel pourcentage des cibles de C a échappé aux observateurs ?','%','Soustrais les détections du total. Avec 16 sur 40, il reste 24 cibles, soit 60 %.',75,'(40 − 10) ÷ 40 × 100 = 75 %.',['Les grandes taches protègent sur tous les fonds.','C est la série la moins détectée ici.','La seiche devient transparente.'],1,'Seuls 25 % des contours brouillés sont repérés, contre 80 % des contours continus. Présenter les mêmes motifs sur le sable pour tester le rôle du décor.'],
+ ['L’ombre du calmar','Photomètre sous-marin','Quelle émission rend le ventre le moins visible depuis le bas ?','Le fond reste à 20 unités de luminance. Compare l’écart absolu entre la face ventrale et le fond, dans la même direction.', ['Émission faible','Émission intermédiaire','Émission forte'],[8,19,27],'unités de luminance','Quel est le plus petit écart absolu au fond ?','unité','Avec un fond de 20 et une lecture de 23, la distance vaut 3. Calcule les trois distances et garde la plus petite.',1,'Les distances à 20 sont 12, 1 et 7. Le minimum est 1.',['C est le mieux camouflé car il est le plus lumineux.','Les trois émissions sont équivalentes.','B minimise le contraste de luminance mesuré.'],2,'B est à une unité du fond. En C le ventre est plus clair que le fond. Vérifier aussi les couleurs et les autres directions de vue.'],
+ ['Le choix de la seiche','Caméra de suivi','Quelle relation observe-t-on entre délai et attente réussie ?','Chaque série regroupe 20 essais. La proie immédiate reste accessible. Compte les essais où la seiche attend puis prend la favorite.', ['Délai de 5 s','Délai de 15 s','Délai de 30 s'],[17,12,7],'attentes réussies sur 20','Quel est le taux de réussite des trois séries réunies ?','%','Additionne les succès et les essais avant de diviser. Avec 6, 8 et 10 succès sur 60 essais, le taux vaut 40 %.',60,'(17 + 12 + 7) ÷ 60 × 100 = 60 %.',['La réussite diminue dans ces séries.','Chaque seiche échoue à trente secondes.','Les 60 essais correspondent forcément à 60 seiches.'],0,'Le taux passe de 85 % à 35 %. Le résultat groupé masque cette variation. Alterner les délais chez chaque individu pour contrôler la satiété.'],
+ ['Le nord invisible','Boussole circulaire','Deux caps proches du nord peuvent-ils sembler opposés sur une règle graduée ?','Observe trois caps instantanés. Le nord correspond à 0° et 360°. La plus courte distance angulaire est au maximum de 180°.', ['Premier cap','Deuxième cap','Troisième cap'],[350,10,75],'degrés','Quel est le plus petit angle entre A et B ?','degrés','Si le trajet traverse le nord, additionne le trajet restant jusqu’à 360° et la partie après 0°. Entre 340° et 5° cela donne 25°.',20,'360 − 350 + 10 = 20°. L’autre arc représente 340°.',['Le cap moyen de A et B est plein sud.','A et B encadrent le nord.','Le courant est nul.'],1,'A et B sont chacun à 10° du nord. C en est à 75°. Comparer le cap à la trace de la balise pour estimer la dérive.'],
+ ['Une ration pour le polype','Bilan de carbone','Une grande fraction transférée signifie-t-elle toujours un apport important ?','Sur des surfaces égales et pendant une même durée, la fixation totale vaut 40 mg en A, 80 mg en B et 100 mg en C. Relève les masses transférées.', ['40 mg fixés','80 mg fixés','100 mg fixés'],[32,48,50],'mg transférés','Quelle fraction de la fixation est transférée en B, en pourcentage ?','%','Masse transférée ÷ masse fixée × 100. Avec 12 mg sur 30 mg, le transfert atteint 40 %.',60,'48 ÷ 80 × 100 = 60 %. A transfère 80 % et C 50 %.',['A livre le plus de carbone.','Les masses sont égales.','A livre la plus grande fraction et C la plus grande masse.'],2,'A donne 32 mg, C en donne 50 malgré sa fraction plus basse. Vérifier la lumière reçue et la densité de symbiotes avant d’expliquer cet écart.'],
+ ['Les cristaux persistants','Suivi pendant le dégel','À réchauffement égal, quels cristaux restent visibles ?','Chaque vue suit 25 cristaux initialement de même taille. Le relevé final est effectué au même instant dans trois milieux simulés.', ['Sans protéines','Fixation intermédiaire','Fixation forte'],[3,11,19],'cristaux restants sur 25','Quel pourcentage des cristaux de C a fondu ?','%','Sur 25 cristaux initiaux, 5 restants signifient que 20 ont fondu. Cela représente 80 %.',24,'(25 − 19) ÷ 25 × 100 = 24 %.',['La persistance est plus grande en C.','Tous les cristaux de C ont fondu.','Le poisson subit nécessairement des lésions.'],0,'Il reste 76 % des cristaux en C contre 12 % en A. Ce constat est compatible avec un frein à la fonte. Il faudrait une mesure de fonction pour conclure à un dommage.'],
+ ['Écouter sans voir','Hydrophone et caméra','La réponse change-t-elle quand le contour change ?','Chaque série contient 30 diffusions au même niveau sonore. Compte les orientations dans les cinq secondes. Les contours de référence sont connus des animaux.', ['Original familier','Même contour synthétique','Contour inconnu synthétique'],[24,21,9],'orientations sur 30','De combien de points le taux de B dépasse-t-il celui de C ?','points','Divise la différence des effectifs par 30 puis multiplie par 100. Un écart de 6 réponses correspond à 20 points.',40,'(21 − 9) ÷ 30 × 100 = 40 points. B atteint 70 % et C 30 %.',['Le dauphin prononce une phrase.','Les réponses diffèrent même avec le même timbre synthétique.','Le timbre naturel est indispensable.'],1,'La différence entre B et C suggère que le contour apporte une information. La familiarité est une autre explication. Comparer plusieurs signatures également familières.']
+].map(([title,gear,aim,protocol,labels,values,unit,task,suffix,example,result,work,choices,correct,report],k)=>({
+ title,gear,aim,protocol,unit,task,suffix,example,result,work,choices,correct,report,source:2,
+ sites:labels.map((label,j)=>['ABC'[j]+' · '+label,['Premier relevé','Deuxième relevé','Troisième relevé'][j],values[j]])
+}));

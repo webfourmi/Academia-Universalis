@@ -19,6 +19,8 @@ const assert=require('node:assert/strict'),{chromium,devices}=require('playwrigh
     assert.equal(await el('[data-model]').evaluate(async img=>{await img.decode();return img.naturalWidth}),action==='pair'?960:480);
     await fit();
    }
+   await click('[data-strategy-trip]');
+   await click('[data-campus-click="marineAtlas|strategie-'+id+'"]');
    await click('[data-observe]');
    await el('canvas[data-ready]').waitFor();
    assert.equal(await p.evaluate(()=>scopeSlides[scopeSession.index].lesson),id);
