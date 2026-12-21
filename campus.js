@@ -1314,7 +1314,232 @@ const campusVideos=[
  {lesson:'reseaux-trophiques',step:2,id:'2UeXRAEt18c',title:'Surpêche et effets sur la biodiversité et le fonctionnement des écosystèmes',author:'UVED · Philippe Cury',year:2015,level:'Universitaire',duration:'≈ 10 min',
   focus:'Repère une conséquence de la pêche sur une espèce qui n’est pas directement ciblée.',
   question:'Pourquoi une diminution des prédateurs peut-elle modifier l’abondance des producteurs ?',
-  answer:'Si les prédateurs consomment des brouteurs, leur raréfaction peut favoriser ces derniers et accentuer le broutage. Pour tester cette explication, il faut aussi suivre les autres ressources et les conditions du milieu.'}
+  answer:'Si les prédateurs consomment des brouteurs, leur raréfaction peut favoriser ces derniers et accentuer le broutage. Pour tester cette explication, il faut aussi suivre les autres ressources et les conditions du milieu.'},
+ // Cycle II · voir docs/videotheque-cycle2-reprise.md
+ {
+  "lesson": "herbier-mediterraneen",
+  "cycle": "II",
+  "id": "nc1zw7_xXRY",
+  "title": "Qu'elle était verte ma Posidonie",
+  "author": "Le Blob",
+  "year": 2018,
+  "duration": "5 min 40 s",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "À Calvi, distingue ce que la prairie apporte aux animaux de ce que les chercheurs cherchent à mesurer.",
+  "question": "Pourquoi trouver des poissons parmi les feuilles ne suffit-il pas pour conclure que l’herbier est en bonne santé ?",
+  "answer": "Les feuilles peuvent encore servir d’abri dans une prairie qui régresse. Pour connaître son évolution, on peut mesurer la couverture sur les mêmes parcelles à la même saison et suivre les limites de l’herbier."
+},
+ {
+  "lesson": "herbier-mediterraneen",
+  "cycle": "II",
+  "id": "Z10bvQ9XhgM",
+  "title": "Des ailes pour la science | Sur les traces de la posidonie",
+  "author": "Le Blob",
+  "year": 2014,
+  "duration": "8 min 49 s",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "À Samos, repère ce que la vue aérienne révèle sur les contours de la prairie. Imagine une grille posée sur la photographie.",
+  "question": "Deux cartes donnent 60 % de couverture. Comment reconnaître l’herbier le plus morcelé ?",
+  "answer": "À échelle identique, compare le nombre de taches séparées et la taille de la plus grande zone continue. Soixante cases végétalisées peuvent former un bloc ou plusieurs îlots. Une vérification en plongée aidera à distinguer les trouées des ombres."
+},
+ {
+  "lesson": "recifs-coralliens",
+  "cycle": "II",
+  "id": "lzRT8NAG8Fs",
+  "title": "CORAIL - Le blanchissement",
+  "author": "Musée océanographique de Monaco",
+  "year": 2020,
+  "duration": "57 s",
+  "step": 1,
+  "level": "Essentiel",
+  "focus": "Identifie les deux partenaires de la symbiose et repère celui qui donne une partie de sa couleur au corail.",
+  "question": "Un polype qui perd ses algues perd-il seulement sa couleur ?",
+  "answer": "Il perd aussi une partie des produits de leur photosynthèse. Son tissu peut rester vivant et laisser voir le squelette clair. Un suivi est nécessaire pour distinguer récupération et mortalité."
+},
+ {
+  "lesson": "recifs-coralliens",
+  "cycle": "II",
+  "id": "wr5gxjaebZU",
+  "title": "Des algues entraînées au labo pour sauver le corail | Actu de science",
+  "author": "Le Blob",
+  "year": 2020,
+  "duration": "1 min 49 s",
+  "step": 2,
+  "level": "Recherche",
+  "focus": "Dans l’expérience australienne, identifie le partenaire exposé à la chaleur avant l’association au corail.",
+  "question": "Quel groupe témoin faudrait-il pour attribuer une meilleure tolérance aux algues préalablement exposées ?",
+  "answer": "Comparer des coraux semblables hébergeant soit les algues préexposées, soit des algues de la même souche initiale maintenues à température habituelle. Les deux groupes doivent subir le même test thermique. Un résultat en laboratoire ne prédit pas à lui seul la survie du récif."
+},
+ {
+  "lesson": "mangroves",
+  "cycle": "II",
+  "id": "XLWDif_4vd8",
+  "title": "Les mangroves de Martinique : un rempart naturel menacé par la montée des eaux | Reportage",
+  "author": "Le Blob",
+  "year": 2026,
+  "duration": "8 min 2 s",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "En Martinique, observe la position des palétuviers par rapport à l’eau. Choisis un point fixe d’où tu pourrais suivre le rivage.",
+  "question": "Pourquoi deux photographies prises à des marées différentes pourraient-elles faire croire à un recul de la mangrove ?",
+  "answer": "Le bord de l’eau se déplace avec la marée. Pour suivre le peuplement, compare la limite des arbres enracinés par rapport à des repères fixes, avec le même cadrage et à hauteur de marée comparable."
+},
+ {
+  "lesson": "mangroves",
+  "cycle": "II",
+  "id": "RN0ZFkPl2Jg",
+  "title": "La mangrove, un trésor de biodiversité à protéger (version longue)",
+  "author": "Comité français de l'UICN",
+  "year": 2018,
+  "duration": "9 min 28 s",
+  "step": 3,
+  "level": "Essentiel",
+  "focus": "Cherche un animal qui utilise la mangrove. Distingue ce qu’il fait au moment de la prise de vue de ce qu’il pourrait y faire plus tard.",
+  "question": "La présence de jeunes poissons suffit-elle à prouver un rôle de nurserie ?",
+  "answer": "Elle montre que les jeunes fréquentent ce milieu. Pour évaluer sa contribution aux populations adultes, il faut aussi comparer leur survie, leur croissance et leur départ vers les habitats adultes avec ceux de jeunes vivant ailleurs."
+},
+ {
+  "lesson": "estran-rocheux",
+  "cycle": "II",
+  "id": "uqfk6mBiHmk",
+  "title": "Le stress du bigorneau",
+  "author": "Le Blob",
+  "year": 2018,
+  "duration": "5 min 49 s",
+  "step": 1,
+  "level": "Essentiel",
+  "focus": "Suis le passage de l’immersion à l’exposition à l’air. Cherche un endroit qui pourrait rester humide sur le rocher.",
+  "question": "À même hauteur sur l’estran, pourquoi comparer une fissure à une surface découverte ?",
+  "answer": "Les durées d’émersion sont proches mais la fissure peut conserver de l’eau et rester plus fraîche. Mesurer température et humidité dans plusieurs paires de sites permet de tester cette explication."
+},
+ {
+  "lesson": "estran-rocheux",
+  "cycle": "II",
+  "id": "GgxNh_SdDos",
+  "title": "Littoral: le petit monde de l'estran, les steppes",
+  "author": "France TV - ICI Bretagne",
+  "year": 2025,
+  "duration": "5 min 14 s",
+  "step": 3,
+  "level": "Universitaire",
+  "focus": "Compare l’aspect du rocher à distance et en gros plan. Repère des animaux qu’un observateur debout pourrait manquer.",
+  "question": "Comment éviter qu’un changement de distance fausse un comptage le long de l’estran ?",
+  "answer": "Photographier des cadres de même surface à distance et résolution constantes, puis appliquer le même critère de comptage. Des gros plans de contrôle permettent d’estimer combien d’animaux ont échappé au premier relevé."
+},
+ {
+  "lesson": "forets-kelp",
+  "cycle": "II",
+  "id": "tG_1JhyhAxc",
+  "title": "Littoral · La forêt des laminaires",
+  "author": "France TV - ICI Bretagne",
+  "year": 2025,
+  "duration": "4 min 41 s",
+  "step": 1,
+  "level": "Essentiel",
+  "focus": "Parcours la forêt depuis les crampons jusqu’aux grandes lames. Repère deux endroits où un animal peut se cacher.",
+  "question": "Si la canopée disparaît mais que les crampons restent, quels habitats sont encore disponibles ?",
+  "answer": "Des interstices persistent à la base, entre les crampons et le rocher. Les surfaces offertes par les lames en hauteur et leur ombrage diminuent. Il faut donc inventorier séparément la base et la canopée."
+},
+ {
+  "lesson": "forets-kelp",
+  "cycle": "II",
+  "id": "w-RBZGhxFsM",
+  "title": "Blog #7 : Des forêts d'algues en profondeur : Les laminaires de Méditerranée",
+  "author": "Prince Albert II of Monaco Foundation",
+  "year": 2020,
+  "duration": "3 min 24 s",
+  "step": 3,
+  "level": "Recherche",
+  "focus": "Relève la profondeur du sommet du banc rocheux méditerranéen exploré par l’équipe de Laurent Ballesta. Pense à ce que voit un observateur en surface.",
+  "question": "Un site sans laminaires visibles depuis la surface est-il nécessairement dépourvu de forêt ?",
+  "answer": "Le sommet du banc présenté se trouve vers 80 m. Pour vérifier la présence de laminaires en profondeur, une caméra peut parcourir plusieurs transects sur le fond. Mesurer aussi la lumière disponible aiderait à comparer les sites."
+},
+ {
+  "lesson": "banquise-australe",
+  "cycle": "II",
+  "id": "hHsFH74F-Go",
+  "title": "La banquise Antarctique mal en point au sortir de l'hiver • RFI",
+  "author": "RFI",
+  "year": 2023,
+  "duration": "3 min 55 s",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "Dans ce reportage de septembre 2023, repère l’hémisphère, la saison et la grandeur dont il est question.",
+  "question": "Pourquoi comparer cette observation de fin d’hiver austral à la même période des années précédentes ?",
+  "answer": "La banquise s’étend et se rétracte au fil des saisons. Une comparaison à saison égale permet de situer l’anomalie de 2023. Une faible étendue ne mesure ni l’épaisseur de la glace ni la durée locale de sa présence."
+},
+ {
+  "lesson": "banquise-australe",
+  "cycle": "II",
+  "id": "c_3Sw0u1yiQ",
+  "title": "Krill antarctique : le convoyeur de carbone de l'océan Austral",
+  "author": "Pew",
+  "year": 2020,
+  "duration": "1 min 58 s",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "Suis le carbone depuis les algues consommées par le krill jusqu’aux particules qui s’enfoncent dans l’océan.",
+  "question": "Pourquoi tout le carbone ingéré par le krill ne parvient-il pas au fond de la mer ?",
+  "answer": "Une partie sert à la croissance ou à la respiration du krill. Les particules rejetées peuvent être consommées ou décomposées pendant leur descente. Un flux mesuré sous la surface ne donne donc pas directement le flux abyssal."
+},
+ {
+  "lesson": "haute-mer",
+  "cycle": "II",
+  "id": "Olgac0nAxfI",
+  "title": "À Brest : l'Ifremer observe le plancton grâce à des satellites depuis 20 ans",
+  "author": "France TV - ICI Bretagne",
+  "year": 2019,
+  "duration": "1 min 56 s",
+  "step": 2,
+  "level": "Essentiel",
+  "focus": "À Brest, suis le trajet des données satellitaires jusqu’aux cartes produites à l’Ifremer. Distingue la couleur observée de la grandeur estimée.",
+  "question": "Une zone sans données sous un nuage indique-t-elle une absence de phytoplancton ?",
+  "answer": "Le nuage peut masquer la surface au capteur. Il faut signaler une donnée manquante, puis chercher une autre image ou un prélèvement proche dans le temps. Attribuer zéro à cette zone ferait baisser artificiellement la moyenne."
+},
+ {
+  "lesson": "haute-mer",
+  "cycle": "II",
+  "id": "3mEl6DIYPy8",
+  "title": "[Conférence] Océans : la couleur de l'eau vue de l'espace",
+  "author": "CNES",
+  "year": 2024,
+  "duration": "1 h 52 min 38 s",
+  "step": 3,
+  "level": "Recherche",
+  "focus": "Conférence facultative. Pour une écoute courte, arrête-toi dès que tu peux distinguer la lumière mesurée par le satellite de l’information biologique recherchée.",
+  "question": "Comment vérifier qu’une estimation satellitaire de chlorophylle est fiable près des côtes ?",
+  "answer": "Comparer plusieurs estimations à des mesures sur des prélèvements de surface réalisés près du passage du satellite. Vérifier si les écarts augmentent dans les eaux chargées en particules. La chlorophylle reste un indicateur de pigment et ne mesure pas directement une vitesse de production."
+},
+ {
+  "lesson": "plaines-abyssales",
+  "cycle": "II",
+  "id": "EEUmUuu-9mA",
+  "title": "Qu’est-ce que la neige marine ?",
+  "author": "Fondation Tara Océan",
+  "year": 2023,
+  "duration": "50 s",
+  "step": 1,
+  "level": "Essentiel",
+  "focus": "Observe ce qui tombe dans l’eau. Relie le nom de neige marine à l’aspect des particules et à leur origine.",
+  "question": "Pourquoi une particule formée près de la surface peut-elle nourrir un animal vivant dans le noir ?",
+  "answer": "Des restes d’organismes et des déjections peuvent former des agrégats qui coulent. La matière organique transporte de l’énergie produite ailleurs. Seule la fraction qui échappe à la consommation et à la décomposition en route parvient au fond."
+},
+ {
+  "lesson": "plaines-abyssales",
+  "cycle": "II",
+  "id": "ZM0SabwngFc",
+  "title": "Quand on arrive sur une cheminée hydrothermale... 👀 #Nautile #Genavir",
+  "author": "Ifremer",
+  "year": 2024,
+  "duration": "23 s",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "Pendant l’approche du Nautile, repère la cheminée et ce qui l’entoure. Sépare ce qui est visible de l’explication proposée dans le cours.",
+  "question": "La présence d’animaux près de la cheminée démontre-t-elle à elle seule une production locale par chimiosynthèse ?",
+  "answer": "La proximité est un indice spatial. Pour tester l’hypothèse, il faut documenter les composés réduits disponibles et la fixation de carbone minéral par des microorganismes. La température du fluide à elle seule ne suffit pas à expliquer cette production."
+}
 ].map(item=>({course:'biologie-marine',subject:'Biologie marine',studyYear:1,cycle:'I',language:'Français',...item}));
 
 function campusVideoUrl(item){
@@ -1339,11 +1564,11 @@ function videoInfo(item){
 }
 function lessonVideos(course,id,step,offline){
  return campusVideos.filter(v=>v.course===course&&v.lesson===id&&v.step===step).map(item=>
-  `<details class="au-video" data-video="${item.id}"><summary>▶ Comprendre en vidéo · ${e(item.duration)}</summary>
+  `<details class="au-video" data-video="${item.id}"><summary id="marine-video-${item.lesson}-${item.step}">▶ Comprendre en vidéo · ${e(item.duration)}${item.cycle==='II'?' · '+e(item.level):''}</summary>
   ${videoInfo(item)}${videoGuide(item,offline)}
   ${offline?'':'<button type="button" data-campus-click="showSpace|Vidéothèque">Toute la vidéothèque</button>'}</details>`).join('');
 }
-const videoFilters={query:'',subject:'',studyYear:'',lesson:'',level:''};
+const videoFilters={query:'',subject:'',studyYear:'',cycle:'',lesson:'',level:''};
 function showVideoLibrary(){
  const rows=campusVideos.map(item=>{
   const course=allStudyCourses().find(c=>c.key===item.course);
@@ -1360,12 +1585,12 @@ function showVideoLibrary(){
   <form class="card au-video-filters">
    <label>Rechercher une vidéo<input type="search" name="query" placeholder="Sujet, chaîne, intervenant…" autocomplete="off"></label>
    <div>${options('subject','Matière','Toutes')}${options('studyYear','Année','Toutes',x=>'Année '+x)}
-   ${options('lesson','Chapitre','Tous',x=>rows.find(r=>r.lesson===x).chapter)}${options('level','Niveau','Tous')}</div>
+   ${options('cycle','Cycle','Tous',x=>'Cycle '+x)}${options('lesson','Chapitre','Tous',x=>rows.find(r=>r.lesson===x).chapter)}${options('level','Niveau','Tous')}</div>
    <button type="reset">Effacer les filtres</button>
   </form>
   <p role="status" id="video-count"></p>
   <div class="au-video-grid"></div>
-  <details><summary>Comment les vidéos sont-elles choisies ?</summary><p>Sélection du 19 décembre 2026 à partir des chaînes, des notices et des chapitres disponibles, rapprochés des références du cours. Les vidéos n’ont pas toutes été visionnées en intégralité. Le niveau indique l’usage conseillé. Les extraits sont facultatifs.</p></details>
+  <details><summary>Comment les vidéos sont-elles choisies ?</summary><p>Sélection des 19 et 21 décembre 2026 à partir des chaînes, des notices et des chapitres disponibles, rapprochés des références du cours. Les vidéos n’ont pas toutes été visionnées en intégralité. Le niveau indique l’usage conseillé. Les vidéos sont facultatives. La date correspond à la mise en ligne.</p></details>
  </section>`;
  const form=v.querySelector('.au-video-filters');
  const grid=v.querySelector('.au-video-grid');
@@ -1374,6 +1599,12 @@ function showVideoLibrary(){
  for(const key of fields)form.elements[key].value=videoFilters[key];
  function display(){
   for(const key of fields)videoFilters[key]=form.elements[key].value;
+  const chapter=form.elements.lesson;
+  for(const opt of chapter.options){
+   opt.hidden=!!(opt.value&&videoFilters.cycle&&!rows.some(r=>r.lesson===opt.value&&r.cycle===videoFilters.cycle));
+   opt.disabled=opt.hidden;
+  }
+  if(chapter.selectedOptions[0]?.disabled)chapter.value=videoFilters.lesson='';
   const terms=searchableText(videoFilters.query).trim().split(/\s+/);
   const matches=rows.filter(row=>terms.every(t=>row.search.includes(t))&&fields.slice(1).every(k=>!videoFilters[k]||String(row[k])===videoFilters[k]));
   count.textContent=matches.length?matches.length+(matches.length>1?' vidéos':' vidéo'):'Aucune vidéo trouvée. Essaie un autre mot ou efface les filtres.';
@@ -1381,7 +1612,7 @@ function showVideoLibrary(){
     <div class="au-video-context">${e(item.subject)} · Année ${item.studyYear} · Cycle ${e(item.cycle)}</div>
     <h3>${item.number}. ${e(item.chapter)}</h3>
     ${videoInfo(item)}${videoGuide(item)}
-    <button type="button" data-campus-click="spaceLesson|${item.course}|${item.lesson}|marine-step-${item.step}">Ouvrir la séquence du cours</button>
+    <button type="button" data-campus-click="spaceLesson|${item.course}|${item.lesson}|marine-video-${item.lesson}-${item.step}">Ouvrir la fiche dans le cours</button>
    </article>`).join('');
  }
  form.onsubmit=event=>event.preventDefault();

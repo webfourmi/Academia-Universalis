@@ -18,9 +18,9 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const cards=p.locator('.au-video-grid article');
   const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=321));
   await fit();
-  assert.equal(await cards.count(),8);
+  assert.equal(await cards.count(),24);
   const urls=await p.locator('.au-video-grid a.au-video-link').evaluateAll(ns=>ns.map(n=>[n.href,n.target,n.rel]));
-  assert.equal(urls.length,8);
+  assert.equal(urls.length,24);
   assert.ok(urls.every(([href,target,rel])=>href.startsWith('https://www.youtube.com/watch?v=')&&target==='_blank'&&rel.includes('noopener')));
   for(const [name,value] of [['subject','Biologie marine'],['studyYear','1'],['level','Recherche'],['lesson','ocean-monde-vivant']]){
    await p.locator('.au-video-filters [name="'+name+'"]').selectOption(value);
@@ -34,7 +34,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.equal(await cards.count(),1);
   await cards.locator('button').click();
   await p.locator('#marine-step-2').waitFor();
-  await p.locator('.au-video > summary').click();
+  await p.locator('.au-video[open] > summary').waitFor();
   await fit();
   assert.match(await p.locator('.au-video-link').getAttribute('href'),/1lpLErAX-MM&t=320s$/);
   await p.locator('.au-video-guide summary').click();
@@ -42,26 +42,36 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.locator('.au-video button').click();
   assert.equal(await cards.count(),1);
   await p.locator('.au-video-filters button').click();
-  for(let n=0;n<8;n++){
+  const cycle=p.locator('.au-video-filters [name=cycle]');
+  await cycle.selectOption('II');assert.equal(await cards.count(),16);
+  await p.locator('.au-video-filters [name=lesson]').selectOption('recifs-coralliens');
+  assert.equal(await cards.count(),2);
+  await cycle.selectOption('I');assert.equal(await cards.count(),8);
+  await p.locator('.au-video-filters button').click();
+  await p.context().setOffline(true);
+  for(let n=0;n<24;n++){
    await cards.nth(n).locator('button').click();
-   await p.locator('.power-step[open] .au-video summary').first().click();
-   assert.equal(await p.locator('.au-video-link').getAttribute('href'),urls[n][0]);
+   await p.locator('.power-step[open] .au-video[open] > summary').waitFor();
+   const guide=p.locator('.power-step[open] .au-video[open]');
+   assert.equal(await guide.locator('.au-video-link').getAttribute('href'),urls[n][0]);
+   await guide.locator('.au-video-guide summary').click();
+   assert.ok((await guide.locator('.au-video-guide details p').innerText()).length>40);
    await fit();
-   await p.locator('.au-video button').click();
+   await guide.locator('button').click();
   }
   await p.context().setOffline(true);await p.reload();
   await p.evaluate(()=>go(7));
   await p.locator('#charte-lecture button').click();
-  assert.equal(await cards.count(),8);
+  assert.equal(await cards.count(),24);
   await p.evaluate(()=>changeCurriculum('biologie-marine'));
   await open();
-  assert.equal(await cards.count(),8);
+  assert.equal(await cards.count(),24);
   const copy=await p.evaluate(()=>{
    const d=new DOMParser().parseFromString(offlineCourseDocument(marineBiologyCourse),'text/html');
    return [d.querySelectorAll('a.au-video-link').length,d.querySelectorAll('.au-video-guide details').length,d.querySelectorAll('iframe').length];
   });
-  assert.deepEqual(copy,[8,8,0]);
+  assert.deepEqual(copy,[24,24,0]);
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
-  console.log('Vidéothèque · 8 allers-retours, filtres, fiches, quiz, liens externes et mode avion à 320 px.');
+  console.log('Vidéothèque · 24 allers-retours, filtres, fiches, quiz, liens externes et mode avion à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -48,3 +48,14 @@ Pour chaque fiche, requête sur la page publique YouTube et vérification de l�
 - [Quand on arrive sur une cheminée hydrothermale... 👀 #Nautile #Genavir](https://www.youtube.com/watch?v=ZM0SabwngFc) · Ifremer · 2024-01-16 · 23 s
 
 Résultat du contrôle initial, 16 réponses HTTP 200, 16 statuts OK et 16 identifiants distincts. Reprise dans campusVideos, lessonVideos et showVideoLibrary. Ajouter les consignes, filtres et tests de navigation hors connexion avant de mettre à jour le brouillon.
+
+## Phase 2 · Intégration et réception
+
+Complexité moyenne pour les filtres et la navigation (mini, raisonnement moyen). Chaque cours du cycle II reçoit deux fiches à des étapes différentes. Le premier test a révélé une ambiguïté quand deux étapes étaient ouvertes. Le lien du Campus cible désormais directement le résumé de la fiche choisie. Le filtre de cycle écarte les chapitres incompatibles. Les 16 questions distinguent les indices du film des raisonnements à mener avec le cours.
+
+Tests réussis le 21 décembre 2026
+- npm run test:static, 59 suites sur 59, dont 24 liens distincts, deux fiches pour chacun des huit nouveaux cours.
+- npm run test:browser sous Chromium à 320 px avec les filtres videos, ecosystemes et marine-tools, trois suites sur trois. Les 24 allers-retours atteignent le bon lien, les corrigés fonctionnent sans réseau et la copie autonome conserve les 24 fiches sans lecteur embarqué.
+- npm run release:check et git diff --check.
+
+Reprise sur la PR 159 en brouillon. Dans Campus → Vidéothèque, filtrer sur Cycle II, puis sur un chapitre et ouvrir la seconde fiche. Pour un contrôle physique Android, lancer la lecture en ligne et revenir au cours. Prochaine phase proposée après validation, inventorier les espèces de l’atlas pour les cours 9 à 16 dans atlas-marin.js. Pas de fusion.
