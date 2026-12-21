@@ -29,3 +29,18 @@ Reprise — raccorder les huit identifiants, schémas et examen aux écrans, au 
 - Chromium mobile simulé à 320 pixels. Les deux rendus et notes de l’examen restent accessibles après rechargement hors ligne. Copie autonome de 24 cours, 193 passages, 72 schémas et 120 réponses.
 - Test de migration depuis V1.15.0 réussi sur la base locale a31480e, dont l’arbre est identique à la base distante 4d00ffdf. release:check et git diff --check réussis. Livret autonome de 36 pages produit séparément.
 - Reprise — contrôler les vérifications GitHub de la branche et la navigation depuis le cours 17 sur Android physique avant décision de fusion. Atlas, vidéos, microscope et plongées spécifiques au cycle III restent hors de cette livraison.
+
+## Phase 4 · Vidéothèque
+
+Complexité moyenne pour la sélection et les fiches (modèle mini, raisonnement moyen). Notices consultées le 21 décembre 2026. Vérification des titres, chaînes et dates sur les fiches indexées, sans lecture intégrale ni contrôle de disponibilité géographique. Les exercices n’exigent pas de lire les vidéos. Le minutage du passage de Nausicaá reprend les chapitres indiqués par la chaîne.
+
+17. [La ponte du corail, un phénomène prévisible et synchronisé](https://www.youtube.com/watch?v=cwJvYOvnrCg) · Tahiti Nui Television · Français
+18. [NOVA scienceNOW | NOVA Short | Meet the Cuttlefish](https://www.youtube.com/watch?v=JzAfwWTFkTQ) · NOVA PBS Official · Anglais
+19. [Deep-sea squid bioluminescence](https://www.youtube.com/watch?v=SfNBLR72W7g) · oceancontent · Anglais
+20. [Can this Cuttlefish Pass an Intelligence Test Designed for Children?](https://www.youtube.com/watch?v=m0CZ6quPyls) · NOVA PBS Official · Anglais
+21. [Sea Turtles Navigate Using Earth’s Magnetic Field](https://www.youtube.com/watch?v=Zo9T4hhjjr0) · Museum of Science · Anglais
+22. [Tout comprendre sur... Les coraux](https://www.youtube.com/watch?v=tLkFzuLxNqg) · Nausicaá · Centre national de la mer · Français
+23. [Des poissons ANTIGEL en Antarctique ?](https://www.youtube.com/watch?v=e_jXbFkLVMc) · MkF editions · Français
+24. [Enregistrement de clics et sifflements de Grands dauphins en Guadeloupe](https://www.youtube.com/watch?v=qzbxPYmvTmI) · Mon École Ma Baleine · Français
+
+Tests videos.cjs et videos-browser.cjs réussis. 32 liens distincts, navigation aller-retour à 320 pixels et copie hors ligne. Reprise — ajouter les observations comparées au microscope et à l’atlas (complexité haute, modèle général avec raisonnement élevé), puis raccorder les missions et les contrôles de sauvegarde (complexité moyenne, mini moyen). Vérification des libellés de complexité faible, mini faible.

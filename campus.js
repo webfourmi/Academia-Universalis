@@ -1543,7 +1543,124 @@ const campusVideos=[
   "focus": "Pendant l’approche du Nautile, repère la cheminée et ce qui l’entoure. Sépare ce qui est visible de l’explication proposée dans le cours.",
   "question": "La présence d’animaux près de la cheminée démontre-t-elle à elle seule une production locale par chimiosynthèse ?",
   "answer": "La proximité est un indice spatial. Pour tester l’hypothèse, il faut documenter les composés réduits disponibles et la fixation de carbone minéral par des microorganismes. La température du fluide à elle seule ne suffit pas à expliquer cette production."
-}
+},
+
+ {
+  "lesson": "ponte-coraux",
+  "cycle": "III",
+  "title": "La ponte du corail, un phénomène prévisible et synchronisé",
+  "id": "cwJvYOvnrCg",
+  "author": "Tahiti Nui Television",
+  "year": 2021,
+  "language": "Français",
+  "step": 1,
+  "level": "Essentiel",
+  "focus": "Repère le moment où les gamètes quittent les colonies.",
+  "question": "Que faut-il noter pour vérifier une synchronisation ?",
+  "answer": "L’heure d’émission de chaque colonie et la durée de présence des gamètes. Une seule image ne donne pas le décalage entre les pontes."
+ },
+ {
+  "lesson": "seiche-motifs",
+  "cycle": "III",
+  "title": "NOVA scienceNOW | NOVA Short | Meet the Cuttlefish",
+  "id": "JzAfwWTFkTQ",
+  "author": "NOVA PBS Official",
+  "year": 2007,
+  "language": "Anglais",
+  "step": 1,
+  "level": "Universitaire",
+  "focus": "Suis le bord du manteau de la seiche. Cuttlefish signifie seiche.",
+  "question": "Comment tester si un motif la dissimule mieux ?",
+  "answer": "Présente les images dans un ordre aléatoire pendant le même temps. Compare les taux de détection sur chaque fond."
+ },
+ {
+  "lesson": "lumiere-ventrale",
+  "cycle": "III",
+  "title": "Deep-sea squid bioluminescence",
+  "id": "SfNBLR72W7g",
+  "author": "oceancontent",
+  "year": 2008,
+  "language": "Anglais",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "Imagine le point de vue du prédateur placé dessous. Belly désigne le ventre.",
+  "question": "Pourquoi une émission ventrale trop forte serait-elle risquée ?",
+  "answer": "Elle crée une tache plus claire que le fond. Le réglage dépend de la lumière descendante et de la direction de vue."
+ },
+ {
+  "lesson": "seiche-attente",
+  "cycle": "III",
+  "title": "Can this Cuttlefish Pass an Intelligence Test Designed for Children?",
+  "id": "m0CZ6quPyls",
+  "author": "NOVA PBS Official",
+  "year": 2021,
+  "language": "Anglais",
+  "step": 1,
+  "level": "Recherche",
+  "focus": "Note quand chaque proie devient accessible. Delay signifie délai.",
+  "question": "Que se passerait-il si on retirait la première proie ?",
+  "answer": "L’attente deviendrait obligatoire. Il faut laisser la possibilité de renoncer à la récompense différée."
+ },
+ {
+  "lesson": "tortue-cap",
+  "cycle": "III",
+  "title": "Sea Turtles Navigate Using Earth’s Magnetic Field",
+  "id": "Zo9T4hhjjr0",
+  "author": "Museum of Science",
+  "year": 2026,
+  "language": "Anglais",
+  "step": 2,
+  "level": "Recherche",
+  "focus": "Distingue magnetic field, le champ magnétique, de la route dessinée sur une carte.",
+  "question": "Comment changer la position apparente sans transporter la tortue ?",
+  "answer": "On reproduit localement un champ régional différent. Un changement de cap indique une réponse à cet indice."
+ },
+ {
+  "lesson": "corail-carbone",
+  "cycle": "III",
+  "title": "Tout comprendre sur... Les coraux",
+  "id": "tLkFzuLxNqg",
+  "author": "Nausicaá · Centre national de la mer",
+  "year": 2025,
+  "language": "Français",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "Identifie le partenaire qui capte la lumière, puis celui qui héberge les cellules.",
+  "question": "Une partie du carbone fixé passe au polype. Comment mesurer cette part ?",
+  "answer": "Rapporte le carbone transféré au carbone fixé sur la même durée et multiplie par 100. Le stock final seul ignore le carbone déjà respiré.",
+  "start": 62,
+  "end": 89,
+  "duration": "Extrait de 27 s"
+},
+ {
+  "lesson": "poisson-glace",
+  "cycle": "III",
+  "title": "Des poissons ANTIGEL en Antarctique ?",
+  "id": "e_jXbFkLVMc",
+  "author": "MkF editions",
+  "year": 2013,
+  "language": "Français",
+  "step": 2,
+  "level": "Universitaire",
+  "focus": "Repère à quel moment la glace constitue un risque pour le poisson.",
+  "question": "Quelle autre phase étudier après le refroidissement ?",
+  "answer": "Pendant le réchauffement, compare la persistance des cristaux. Une protéine qui gêne leur croissance peut aussi freiner leur fonte."
+ },
+ {
+  "lesson": "dauphin-signature",
+  "cycle": "III",
+  "title": "Enregistrement de clics et sifflements de Grands dauphins en Guadeloupe",
+  "id": "qzbxPYmvTmI",
+  "author": "Mon École Ma Baleine",
+  "year": 2019,
+  "language": "Français",
+  "step": 0,
+  "level": "Essentiel",
+  "focus": "À faible volume, distingue les impulsions brèves des sons dont la hauteur varie.",
+  "question": "Peut-on attribuer chaque sifflement à un individu à l’oreille ?",
+  "answer": "Il faudrait connaître les émetteurs et comparer plusieurs contours enregistrés chez chacun. Le son seul ne donne pas leur identité."
+ }
+
 ].map(item=>({course:'biologie-marine',subject:'Biologie marine',studyYear:1,cycle:'I',language:'Français',...item}));
 
 function campusVideoUrl(item){
@@ -1564,11 +1681,11 @@ function videoGuide(item,offline=false){
  </div>`;
 }
 function videoInfo(item){
- return `<div class="au-video-info"><strong>${e(item.title)}</strong><br>${e(item.author)} · ${item.year}<br>${e(item.level)} · ${e(item.language)} · ${e(item.duration)}</div>`;
+ return `<div class="au-video-info"><strong>${e(item.title)}</strong><br>${e(item.author)} · ${item.year}<br>${e(item.level)} · ${e(item.language)}${item.duration?' · '+e(item.duration):''}</div>`;
 }
 function lessonVideos(course,id,step,offline){
  return campusVideos.filter(v=>v.course===course&&v.lesson===id&&v.step===step).map(item=>
-  `<details class="au-video" data-video="${item.id}"><summary id="marine-video-${item.lesson}-${item.step}">▶ Comprendre en vidéo · ${e(item.duration)}${item.cycle==='II'?' · '+e(item.level):''}</summary>
+  `<details class="au-video" data-video="${item.id}"><summary id="marine-video-${item.lesson}-${item.step}">▶ Comprendre en vidéo · ${e(item.duration||item.language)}${item.cycle!=='I'?' · '+e(item.level):''}</summary>
   ${videoInfo(item)}${videoGuide(item,offline)}
   ${offline?'':'<button type="button" data-campus-click="showSpace|Vidéothèque">Toute la vidéothèque</button>'}</details>`).join('');
 }
