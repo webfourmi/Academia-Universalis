@@ -369,7 +369,7 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
  marineReading[id]=steps.map(([heading,lead,,tip,q],i)=>[i,heading,lead,tip,q]);
  marineMethods[id]={title:metric,steps:[
  ['Définir les deux mesures','Le premier terme est « '+x+' ». La référence est « '+y+' ». Utilise un dénominateur strictement positif.',formula,work(m,n)+'.'],
- ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.','Écart = second indicateur − premier indicateur',work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
+ ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.',(cycle===3?'Exemple 2 moins exemple 1. Dans le TD, respecte l’ordre demandé, A moins B.':'Écart = second indicateur − premier indicateur'),work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
  ['Éprouver le résultat',steps[3][3],'Observation → hypothèse → vérification',steps[2][2]]
  ],check:['Si les deux mesures sont doublées, comment change le résultat ?',work(2*m,2*n)+'. Le rapport est inchangé.']};
  const [problem,evidence]=evidenceByLesson[k];

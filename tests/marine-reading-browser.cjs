@@ -7,7 +7,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   p.on('pageerror',err=>errors.push(err.message));
   await p.goto(process.env.CAMPUS_URL);
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
-  const ids=await p.evaluate(()=>[...marineCycleOneIds,...marineCycleTwoIds]);
+  const ids=await p.evaluate(()=>[...marineCycleOneIds,...marineCycleTwoIds,...marineCycleThreeIds]);
   const open=id=>p.evaluate(id=>spaceLesson('biologie-marine',id),id);
   for(const id of ids){
    await open(id);
@@ -51,8 +51,8 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
    const links=answers.flatMap(el=>[...el.querySelectorAll('a')]);
    return [answers.length,links.length>=40&&links.every(el=>d.getElementById(el.hash.slice(1))),d.querySelectorAll('.power-figure svg').length,new Set([...d.querySelectorAll('[data-marine-reading] h3')].map(n=>n.id)).size];
   });
-  assert.deepEqual(pack,[80,true,48,145]);
+  assert.deepEqual(pack,[120,true,72,193]);
   assert.deepEqual(errors,[]);
-  console.log('Biologie marine · 16 cours à 320 px, 3 niveaux, renvois des quiz, 145 passages et 48 schémas hors ligne.');
+  console.log('Biologie marine · 24 cours à 320 px, 3 niveaux, renvois des quiz, 193 passages et 72 schémas hors ligne.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

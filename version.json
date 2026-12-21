@@ -1,7 +1,11 @@
 {
-  "version": "1.15.0",
-  "note": "Biologie marine · cycle II, huit cours sur les écosystèmes, travaux dirigés, modèles interactifs, huit nouvelles lames au microscope, seize vidéos guidées, vingt-quatre planches naturalistes, huit missions scientifiques et examen indépendant sur 20.",
+  "version": "1.16.0",
+  "note": "Biologie marine · Le cycle III ajoute huit cours sur les stratégies du vivant, 24 schémas, huit exercices guidés, 40 questions corrigées et un examen sur 20 avec deux rendus.",
   "history": [
+    {
+      "version": "1.15.0",
+      "note": "Biologie marine · cycle II, huit cours sur les écosystèmes, travaux dirigés, modèles interactifs, huit nouvelles lames au microscope, seize vidéos guidées, vingt-quatre planches naturalistes, huit missions scientifiques et examen indépendant sur 20."
+    },
     {
       "version": "1.14.0",
       "note": "Biologie marine · anatomie interactive du poulpe, dix repères, trois vues et examen sur 20 hors connexion"

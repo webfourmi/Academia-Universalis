@@ -9,7 +9,7 @@ const curricula = {
       semesters: [
         [['Les fondements de la biologie marine','Milieu, cellules, évolution, plancton, algues, invertébrés, poissons et réseaux trophiques.', ['biologie-marine:ocean-monde-vivant','biologie-marine:cellule-marine','biologie-marine:origine-evolution','biologie-marine:plancton','biologie-marine:algues-plantes','biologie-marine:invertebres','biologie-marine:poissons-vertebres','biologie-marine:reseaux-trophiques']]],
         [['Les écosystèmes marins','Méditerranée, récifs, mangroves, littoral, kelp, régions polaires, haute mer et abysses.',typeof marineCycleTwoIds==='undefined'?[]:marineCycleTwoIds.map(id=>'biologie-marine:'+id)]],
-        [['Les stratégies du vivant','Reproduction, camouflage, bioluminescence, cognition, migrations, symbioses, adaptations et communication.']],
+        [['Les stratégies du vivant','Reproduction, camouflage, bioluminescence, cognition, migrations, symbioses, adaptations et communication.',typeof marineCycleThreeIds==='undefined'?[]:marineCycleThreeIds.map(id=>'biologie-marine:'+id)]],
         [['L’avenir de l’océan','Climat, acidification, pollution, pêche, conservation, biotechnologies, exploration et recherche.']]
       ]
     }]

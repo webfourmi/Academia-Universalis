@@ -22,3 +22,10 @@ Reprise après cadrage — mutualiser le générateur du cycle II, écrire les h
 Le générateur d’enquêtes est partagé avec le deuxième cycle. Les tests Node ecosystemes.cjs et strategies-marines.cjs passent. Les valeurs des deux relevés, les options des 40 questions, les huit modèles et les barèmes ont été contrôlés.
 
 Reprise — raccorder les huit identifiants, schémas et examen aux écrans, au portfolio et au cache, puis vérifier les deux rendus hors ligne.
+
+## Phase 3 · Intégration V1.16.0
+
+- Tests statiques 62/62. Tests navigateur filtrés sur marine 8/8. Contrôles supplémentaires réussis pour ecosystemes, document-levels et a1-programmes.
+- Chromium mobile simulé à 320 pixels. Les deux rendus et notes de l’examen restent accessibles après rechargement hors ligne. Copie autonome de 24 cours, 193 passages, 72 schémas et 120 réponses.
+- Test de migration depuis V1.15.0 réussi sur la base locale a31480e, dont l’arbre est identique à la base distante 4d00ffdf. release:check et git diff --check réussis. Livret autonome de 36 pages produit séparément.
+- Reprise — contrôler les vérifications GitHub de la branche et la navigation depuis le cours 17 sur Android physique avant décision de fusion. Atlas, vidéos, microscope et plongées spécifiques au cycle III restent hors de cette livraison.
