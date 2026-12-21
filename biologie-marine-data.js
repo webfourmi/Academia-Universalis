@@ -3087,6 +3087,10 @@ function mountMarineAdditionalLabs(root,lesson){
  const correction=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Correction et limites';answer.textContent=spec.correction;correction.append(summary,answer);panel.append(correction);update();root.append(panel);
  if(lesson.id==='reseaux-trophiques')panel.insertAdjacentHTML('beforeend','<button type="button" data-campus-click="showSpace|Réseaux trophiques marins">Réseaux trophiques marins</button>');
  if(lesson.ecosystemLab && typeof ecosystemPlates!=='undefined' && Object.hasOwn(ecosystemPlates,lesson.id)){
+  const trip=document.createElement('button');trip.type='button';trip.dataset.survey=lesson.id;
+  trip.textContent='Plongée virtuelle · Mission du cycle II';
+  trip.onclick=()=>showSpace('Plongée virtuelle',lesson.id);
+  panel.append(trip);
   const plate=document.createElement('button');plate.type='button';
   plate.dataset.campusClick='marineAtlas|milieu-'+lesson.id;
   plate.textContent='Atlas · '+ecosystemPlates[lesson.id].title;

@@ -8,3 +8,9 @@ surveys.forEach((s,i)=>{
  assert.ok(s.choices[s.correct]&&s.report&&s.example&&s.work&&s.protocol);
 });
 console.log('8 missions, 24 relevés simulés, 8 calculs vérifiés.');
+const valid=new Function('marineCycleTwoIds',fs.readFileSync('campus-storage.js','utf8')+';return validDiveReports')(lessons.map(l=>l.id));
+const entry={sites:[0,1,2],hyp:'Une hypothèse',value:'46',text:'Un constat',choice:1,submitted:true};
+const wrap=r=>({[lessons[0].id]:r});
+assert.ok(valid(undefined)&&valid(wrap(entry)));
+assert.ok(!valid({unknown:entry}));
+for(const bad of [{sites:[0,0,1]},{sites:[1,2]},{text:''},{value:'<b>'},{choice:-1}])assert.ok(!valid(wrap({...entry,...bad})));

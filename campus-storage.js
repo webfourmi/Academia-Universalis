@@ -46,7 +46,7 @@ function campusStateChecks(){
     ...['studyPlan','studySession','quizEvidence','studyJournal','exerciseEvidence'].map(key=>grouped(key,validAuditState)),
     single('quizAttempts',validQuizAttempts),single('lessonPaths',validLessonPaths),
     single('literary',validLiteraryState),single('practiceProjects',validPracticeProjects),single('libraryShelf',validLibraryShelf),
-    single('fieldRecords',validFieldRecords),
+    single('diveReports',validDiveReports),single('fieldRecords',validFieldRecords),
     single('memoryCards',validMemoryCards),single('bookmarks',validBookmarks),single('readingTools',validReadingTools),
     single('studyMinutes',validStudyMinutes),single('assessments',validAssessments),single('reviews',campusLegacyReviews),
     single('physicsStudy',validPhysicsStudy),single('a1Inquiry',validA1InquiryState)
@@ -150,4 +150,14 @@ function appendCampusRecoveryCopies(root,storage){
     };section.append(button);
   }
   root.append(section);
+}
+
+function validDiveReports(rows){
+ if(rows===undefined)return true;
+ return !!rows&&typeof rows==='object'&&!Array.isArray(rows)&&Object.entries(rows).every(([id,r])=>
+  marineCycleTwoIds.includes(id)&&r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length===6&&
+  Array.isArray(r.sites)&&r.sites.every(i=>[0,1,2].includes(i))&&new Set(r.sites).size===r.sites.length&&
+  typeof r.hyp==='string'&&r.hyp.length<=800&&typeof r.text==='string'&&r.text.length<=3000&&
+  typeof r.value==='string'&&r.value.length<=20&&[-1,0,1,2].includes(r.choice)&&typeof r.submitted==='boolean'&&
+  (!r.submitted||r.sites.length===3&&r.choice>=0&&r.text.trim()!==''&&/^\d+([.,]\d+)?$/.test(r.value.trim())));
 }

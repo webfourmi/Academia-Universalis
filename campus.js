@@ -7,7 +7,7 @@ const campusResources = [
 ];
 
 const campusSpaces = {
-  'Plongée virtuelle': 'Explorer cinq stations de la surface aux fosses océaniques.',
+  'Plongée virtuelle': 'Explorer cinq stations et mener huit missions scientifiques du cycle II.',
   'Réseaux trophiques marins': 'Simuler trois perturbations et suivre leurs effets sur cinq groupes marins.',
   'Microscope virtuel': 'Observer le plancton et les écosystèmes sur quatorze lames.',
   'Atlas naturaliste marin': 'Explorer les planches des deux cycles et reconnaître les espèces sur les photos du cycle I.',
@@ -262,6 +262,10 @@ function historyDocumentCampusPanel(name){
 }
 
 function showSpace(name,projectId) {
+  if(name==='Plongée virtuelle'&&projectId&&(projectId==='missions'||marineCycleTwoIds.includes(projectId))){
+    rememberCampusRoute('space',{name,projectId});
+    showMarineSurvey(projectId);return;
+  }
   if(name==='Atlas naturaliste marin'){showMarineAtlas(projectId);return;}
   if(name==='Mathématiques'){showMath();return;}
   if(name==='Carnet littéraire'){openSubjectNotebook('Littérature');return;}
