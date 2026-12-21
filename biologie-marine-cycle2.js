@@ -369,7 +369,7 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
  marineReading[id]=steps.map(([heading,lead,,tip,q],i)=>[i,heading,lead,tip,q]);
  marineMethods[id]={title:metric,steps:[
  ['Définir les deux mesures','Le premier terme est « '+x+' ». La référence est « '+y+' ». Utilise un dénominateur strictement positif.',formula,work(m,n)+'.'],
- ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.',(cycle===3?'Exemple 2 moins exemple 1. Dans le TD, respecte l’ordre demandé, A moins B.':'Écart = second indicateur − premier indicateur'),work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
+ ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.',(cycle>=3?'Exemple 2 moins exemple 1. Dans le TD, respecte l’ordre demandé, A moins B.':'Écart = second indicateur − premier indicateur'),work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
  ['Éprouver le résultat',steps[3][3],'Observation → hypothèse → vérification',steps[2][2]]
  ],check:['Si les deux mesures sont doublées, comment change le résultat ?',work(2*m,2*n)+'. Le rapport est inchangé.']};
  const [problem,evidence]=evidenceByLesson[k];
@@ -395,9 +395,9 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
  marineDocumentGuides[id]=[[1,steps[0][4],steps[0][2]],[2,steps[1][4],steps[1][2]],[ref,problem,evidence]];
  return {id,title,goal,prerequisite,ecosystemLab:labs[id],sections,glossary,plan:steps.map(([t],i)=>[i,t]),sources,revision:1,cycle,
  campusSpaces:['Laboratoire','Atelier','Cabinet de recherche'],
- diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(cycle===3?other:u),String(cycle===3?total:v)]]],
+ diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(cycle>=3?other:u),String(cycle>=3?total:v)]]],
  dossier:'Distingue le mécanisme décrit dans les documents [1, 2] des valeurs fictives utilisées dans le TD.',
- activity:'Données simulées. '+(cycle===3?instruction+' ':'')+task+'\nCalcule « '+metric+' » pour chaque relevé en appliquant la méthode. Donne l’écart A moins B'+(factor===100?' en points de pourcentage':'')+'.\nInterprète le résultat et propose un contrôle face à cette question. '+seminar,
+ activity:'Données simulées. '+(cycle>=3?instruction+' ':'')+task+'\nCalcule « '+metric+' » pour chaque relevé en appliquant la méthode. Donne l’écart A moins B'+(factor===100?' en points de pourcentage':'')+'.\nInterprète le résultat et propose un contrôle face à cette question. '+seminar,
  correction,correctionAfterAttempt:true,quiz:quizItems[0],quizItems,quizSections:[[0,1],[0,1,2,3],[1,2,3],[4],[0,1,2,3]],
  seminar:seminar+' En 250 à 350 mots, explique le mécanisme, mobilise les deux relevés du TD, discute une autre explication et propose une vérification qui pourrait changer ta conclusion.',
  seminarCorrection,assessmentGuide:{quiz:2,exercise:[2,4],seminar:[1,2,3],rubric,answer:seminarCorrection},

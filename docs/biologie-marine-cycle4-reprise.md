@@ -14,3 +14,9 @@ Branche v1.17.0-avenir-ocean depuis main dddf2ec3. Test de référence strategie
 32. [Planète Mer](https://www.planetemer.org/nos-actions/biolit/) · [OBIS](https://manual.obis.org/contribute.html) · [MacKenzie et al.](https://www.usgs.gov/publications/estimating-site-occupancy-rates-when-detection-probabilities-are-less-one) · [Vidéo de Planète Mer](https://www.youtube.com/watch?v=KKe-fzy_dyM)
 
 Reprise — établir les huit séquences dans l’ordre du programme, vérifier les calculs des deux relevés, les quiz et l’examen avant le raccordement des outils.
+
+## 2 · Cours et évaluation
+
+Tests Node avenir-ocean.cjs et strategies-marines.cjs réussis. Huit études, huit calculs principaux, quarante questions, séminaires et examen. Les exercices distinguent unités physiques et pourcentages. Le cas final compare les changements dans deux baies et interroge le rôle de la visibilité.
+
+Reprise — préparer les schémas A et B, les trois relevés de chaque mission et les guides vidéo. Relier ensuite les quatre cycles dans les menus, les notes et les tests hors ligne.
