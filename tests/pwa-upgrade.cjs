@@ -516,7 +516,13 @@ async function verifyUpgrade(base,version,oldCache){
           assert.equal(await page.locator('.reading-group').count(),3);
           assert.equal(await page.locator('.marine-document').count(),3);
           await page.locator('.marine-photo img').evaluate(img=>img.decode());
-          assert.equal(await page.evaluate(()=>scopeSlides.length),6);
+          // Les six lames historiques restent distinctes des huit lames du cycle II.
+          assert.deepEqual(await page.evaluate(()=>[
+            scopeSlides.filter(s=>marineCycleOneIds.includes(s.lesson)).length,
+            scopeSlides.filter(s=>marineCycleTwoIds.includes(s.lesson)).length
+          ]),[6,8]);
+          assert.deepEqual(await page.evaluate(()=>scopeSlides.slice(cycleOneSize).map(s=>s.lesson)),await page.evaluate(()=>marineCycleTwoIds));
+          assert.equal(await page.evaluate(()=>scopeSlides.length),14);
           assert.equal(await page.evaluate(()=>marineCascade(0,100)[1][2]),124);
           assert.equal(await page.evaluate(()=>diveReadings(8000).zone),4);
           assert.equal(await page.evaluate(()=>validFieldRecords(S.fieldRecords)),true);
