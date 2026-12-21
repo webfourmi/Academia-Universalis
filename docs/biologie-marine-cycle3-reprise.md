@@ -1,0 +1,18 @@
+# Biologie marine · V1.16.0
+
+## Phase 1 · Cadrage
+
+Branche v1.16.0-strategies-marines, base V1.15.0. Les huit thèmes suivent curriculum-data.js. Test de référence réussi avec node tests/ecosystemes.cjs. Les notices et résumés permettent de traiter la question et les limites de chaque étude. Les séries chiffrées seront fictives.
+
+17. [What is coral spawning?](https://oceanservice.noaa.gov/facts/coral-spawning.html) · [Reef spawning in the SeaSim | AIMS](https://www.aims.gov.au/about/facilities/national-sea-simulator/reef-spawning-seasim) · [In vitro fertilization efficiency in coral Acropora digitifera.](https://pubmed.ncbi.nlm.nih.gov/19397839/)
+18. [Common Cuttlefish | Marine Biological Laboratory](https://www.mbl.edu/research/research-organisms/common-cuttlefish) · [Neural control of cephalopod camouflage.](https://pubmed.ncbi.nlm.nih.gov/37875091/) · [Cuttlefish camouflage: visual perception of size, contrast and number of white squares on artificial checkerboard substrata initiates disruptive coloration.](https://pubmed.ncbi.nlm.nih.gov/11441053/)
+19. [What is bioluminescence?](https://oceanservice.noaa.gov/facts/biolum.html) · [Midwater Squid, Abralia veranyi | Smithsonian Ocean](https://ocean.si.edu/ocean-life/invertebrates/midwater-squid-abralia-veranyi) · [Bioluminescence in mesopelagic squid: diel color change during counterillumination.](https://pubmed.ncbi.nlm.nih.gov/17830814/)
+20. [Cuttlefish show their intelligence by snubbing sub-standard snacks | University of Cambridge](https://www.cam.ac.uk/research/news/cuttlefish-show-their-intelligence-by-snubbing-sub-standard-snacks) · [Evidence of episodic-like memory in cuttlefish.](https://pubmed.ncbi.nlm.nih.gov/24309275/) · [Cuttlefish exert self-control in a delay of gratification task.](https://pubmed.ncbi.nlm.nih.gov/33653135/)
+21. [Loggerhead Turtle: Science | NOAA Fisheries](https://www.fisheries.noaa.gov/species/loggerhead-turtle/science) · [Journal of Comparative Physiology A (2022) 208:41–67](https://lohmannlab.web.unc.edu/wp-content/uploads/sites/8154/2023/09/2022_MagneticMapReview_Lohmann_et_al_JCPA.pdf#page=8) · [Regional magnetic fields as navigational markers for sea turtles.](https://pubmed.ncbi.nlm.nih.gov/11598298/)
+22. [Zooxanthellae and corals](https://oceanservice.noaa.gov/education/tutorial_corals/coral02_zooxanthellae.html) · [What is coral bleaching?](https://oceanservice.noaa.gov/facts/coral_bleach.html?os=win) · [Autotrophic carbon budget in coral tissue: a new 13C-based model of photosynthate translocation.](https://pubmed.ncbi.nlm.nih.gov/22442377/)
+23. [Fish survival in the extreme cold - British Antarctic Survey](https://www.bas.ac.uk/news/fish-survival-in-the-extreme-cold/) · [Fish antifreeze proteins](https://experts.illinois.edu/en/publications/fish-antifreeze-proteins/) · [Antifreeze protein-induced superheating of ice inside Antarctic notothenioid fishes inhibits melting during summer warming.](https://pubmed.ncbi.nlm.nih.gov/25246548/)
+24. [Dolphins whistle their ‘names’ | University of St Andrews news](https://news.st-andrews.ac.uk/archive/dolphins-whistle-their-names/) · [Research and facts – Dolphin Speak](https://dolphinspeak.wp.st-andrews.ac.uk/research-facts/) · [Signature whistle shape conveys identity information to bottlenose dolphins.](https://pubmed.ncbi.nlm.nih.gov/16698937/)
+
+Pour la suite, modèle mini en raisonnement faible pour l’inventaire simple, mini moyen pour l’intégration répétitive de complexité moyenne et modèle général en raisonnement élevé pour l’interprétation scientifique et la validation pédagogique de complexité haute.
+
+Reprise après cadrage — mutualiser le générateur du cycle II, écrire les huit enquêtes puis tester les corrigés avant le raccordement au campus.
