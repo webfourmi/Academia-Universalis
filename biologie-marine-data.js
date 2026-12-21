@@ -3086,7 +3086,23 @@ function mountMarineAdditionalLabs(root,lesson){
  const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser le modèle';reset.onclick=()=>{fields.forEach(({i,value})=>i.value=value);update();};panel.append(reset);
  const correction=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p');summary.textContent='Correction et limites';answer.textContent=spec.correction;correction.append(summary,answer);panel.append(correction);update();root.append(panel);
  if(lesson.id==='reseaux-trophiques')panel.insertAdjacentHTML('beforeend','<button type="button" data-campus-click="showSpace|Réseaux trophiques marins">Réseaux trophiques marins</button>');
- if(['plancton','cellule-marine'].includes(lesson.id))panel.insertAdjacentHTML('beforeend','<button type="button" data-campus-click="showSpace|Microscope virtuel">Microscope virtuel</button>');
+ if(lesson.ecosystemLab && typeof scopeSlides!=='undefined'){
+  const idx=scopeSlides.findIndex(s=>s.lesson===lesson.id);
+  if(idx>=0){
+   const button=document.createElement('button');button.type='button';button.dataset.scopeLesson=lesson.id;
+   button.textContent='Microscope virtuel · '+scopeSlides[idx].habitat;
+   button.onclick=()=>{scopeSession.index=idx;showSpace('Microscope virtuel');v.querySelector('.au-scope h2').focus();};
+   panel.append(button);
+  }
+ }
+ if(['plancton','cellule-marine'].includes(lesson.id)){
+  const button=document.createElement('button');button.type='button';
+  button.textContent='Microscope virtuel';button.dataset.campusClick='showSpace|Microscope virtuel';
+  button.onclick=()=>{
+   if(scopeSlides[scopeSession.index].lesson!==lesson.id)scopeSession.index=scopeSlides.findIndex(s=>s.lesson===lesson.id);
+  };
+  panel.append(button);
+ }
 }
 
 /* Épreuve terminale du cycle I. Le Carnet et la progression lisent les mêmes notes
