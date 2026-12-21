@@ -194,6 +194,7 @@ function showWrittenProjects(projectId) {
   bindExcellenceTransfers(v);
   mountMarineCycleExam(v);
   if(typeof marineCycleTwoExam!=='undefined')mountMarineCycleExam(v,marineCycleTwoExam);
+  if(typeof marineCycleThreeExam!=='undefined')mountMarineCycleExam(v,marineCycleThreeExam);
   if(projectId&&writtenProjects.some(project=>project.id===projectId))jumpToStudySection('project-'+projectId);
 }
 

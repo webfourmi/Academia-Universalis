@@ -144,12 +144,13 @@ scopeSlides.push(
  'Benthique ne signifie pas forcément abyssal. Ces exemples de l’USGS ne prouvent pas une origine abyssale. Pour étudier les apports alimentaires, il faudrait mesurer aussi le flux de particules.')
 );
 
+const cycleThreeStart=scopeSlides.length;
 const scopeSession={index:0,answers:[]};
 function showMicroscope(){
  const state=scopeSession,i=state.index,s=scopeSlides[i],p=s.photo;
  const levels=['Essentiel','Universitaire','Recherche'];
  const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
- const second=i>=cycleOneSize,start=second?cycleOneSize:0,end=second?scopeSlides.length:cycleOneSize,total=end-start;
+ const third=i>=cycleThreeStart,second=i>=cycleOneSize,start=third?cycleThreeStart:second?cycleOneSize:0,end=third?scopeSlides.length:second?cycleThreeStart:cycleOneSize,total=end-start;
  const score=()=>scopeSlides.slice(start,end).filter((x,j)=>state.answers[start+j]===x.answer).length;
  const indices=second?Array.from({length:total},(_,j)=>start+j):[i-i%2,i-i%2+1];
  v.innerHTML=`<section class="au-scope">
@@ -157,16 +158,17 @@ function showMicroscope(){
  <h2 tabindex="-1">Microscope virtuel</h2>
  <nav class="scope-row" aria-label="Cycle de biologie marine">
  <button data-cycle="0" aria-pressed="${!second}">Cycle I · Plancton</button>
- <button data-cycle="1" aria-pressed="${second}">Cycle II · Écosystèmes</button></nav>
- ${second?'<h3>Cours '+(9+i-start)+' · '+s.habitat+'</h3>':`
+ <button data-cycle="1" aria-pressed="${second&&!third}">Cycle II · Écosystèmes</button>
+ <button data-cycle="2" aria-pressed="${third}">Cycle III · Stratégies</button></nav>
+ ${second?'<h3>Cours '+(i-cycleOneSize+9)+' · '+s.habitat+'</h3>':`
  <div class="scope-row">${levels.map((level,j)=>`<button data-slide="${j*2}" aria-pressed="${Math.floor(i/2)===j}">${level}</button>`).join('')}</div>`}
  <div class="scope-row">${indices.map(j=>`<button data-slide="${j}" aria-pressed="${i===j}">${second?scopeSlides[j].habitat:'Lame '+(j+1)}${state.answers[j]===scopeSlides[j].answer?' ✓':''}</button>`).join('')}</div>
- <p>${s.task}</p>
- <canvas width="960" height="720" tabindex="0" role="img" aria-label="${s.alt} Utilise les flèches pour déplacer la photo agrandie."></canvas>
+ ${third?'<p><strong>Observation comparée · Schéma simulé hors échelle</strong></p>':''}<p>${s.task}</p>
+ <canvas width="960" height="720" tabindex="0" role="img" aria-label="${s.alt} Utilise les flèches pour déplacer la vue agrandie."></canvas>
  <div class="scope-row"><button data-zoom="-1" aria-label="Réduire">−</button><output></output><button data-zoom="1" aria-label="Agrandir">+</button><button data-reset>Vue entière</button></div>
- <small>Zoom numérique · Fais glisser la photo agrandie ou utilise les flèches. Le zoom ne donne pas la taille réelle.</small>
+ <small>Zoom numérique · Fais glisser la vue agrandie ou utilise les flèches. Le zoom ne donne pas la taille réelle.</small>
  <details><summary>Repères guidés</summary>${s.points.map((pt,j)=>`<button data-point="${j}">${pt[2]}</button>`).join(' ')}</details>
- <details><summary>Crédit et licence</summary>${link(p.source,p.file)} · ${p.credit} · ${p.rights?link(p.rights,p.label):p.label}. WebP adapté.</details>
+ ${third?'<p>Schéma original · Academia Universalis</p>':`<details><summary>Crédit et licence</summary>${link(p.source,p.file)} · ${p.credit} · ${p.rights?link(p.rights,p.label):p.label}. WebP adapté.</details>`}
  <form class="card"><h3>Mon hypothèse</h3><fieldset><legend>${s.question}</legend>
  ${s.options.map((x,j)=>`<label><input type="radio" name="choice" value="${j}" required> ${x}</label>`).join('')}</fieldset>
  <button type="submit">Vérifier mon hypothèse</button></form>
@@ -179,14 +181,14 @@ function showMicroscope(){
   const heading=v.querySelector('.au-scope h2');
   heading.focus();heading.scrollIntoView({block:'center'});
  }
- root.querySelectorAll('[data-cycle]').forEach(b=>b.onclick=()=>move(+b.dataset.cycle?cycleOneSize:0));
+ root.querySelectorAll('[data-cycle]').forEach(b=>b.onclick=()=>move([0,cycleOneSize,cycleThreeStart][+b.dataset.cycle]));
  root.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>move(+b.dataset.slide));
  q('[data-restart]').onclick=()=>{state.answers.fill(undefined,start,end);move(start);};
  mountScopeImage(root,s);
  const form=q('form'),result=q('.scope-result');
  function feedback(){
   const choice=state.answers[i],ok=choice===s.answer;
-  q('.scope-score').textContent=score()+' / '+total+' lames résolues · Entraînement temporaire, sans effet sur tes notes.';
+  q('.scope-score').textContent=score()+' / '+total+' observations résolues · Entraînement temporaire, sans effet sur tes notes.';
   if(choice===undefined)return;
   form.elements.choice.value=String(choice);
   q('fieldset').disabled=true;q('[type=submit]').hidden=true;
@@ -195,7 +197,7 @@ function showMicroscope(){
    <p><strong>Limite de l’observation</strong> · ${s.limit}</p>
    <p>${link(s.ref[1],s.ref[0])}</p><button data-campus-click="spaceLesson|biologie-marine|${s.lesson}|marine-step-${s.step}">Revoir le cours</button>
    ${ok?'':'<button data-retry>Réessayer</button>'}
-   ${score()===total?'<p>Toutes les lames du cycle sont résolues.</p>':'<button data-next>Lame suivante</button>'}`;
+   ${score()===total?'<p>Toutes les observations du cycle sont résolues.</p>':'<button data-next>Observation suivante</button>'}`;
   if(!ok)q('[data-retry]').onclick=()=>{delete state.answers[i];move(i);};
   if(q('[data-next]'))q('[data-next]').onclick=()=>{
    let next=start+(i-start+1)%total;
@@ -228,7 +230,7 @@ function mountScopeImage(root,s){
   root.querySelector('[data-zoom="1"]').disabled=z===4;
   c.dataset.ready='true';
  }
- img.onload=draw;img.src='data:image/webp;base64,'+s.photo.image;
+ img.onload=draw;img.src=s.diagram||'data:image/webp;base64,'+s.photo.image;
  root.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{z+=.5*Number(b.dataset.zoom);draw();});
  root.querySelector('[data-reset]').onclick=()=>{x=y=.5;z=1;mark=null;draw();};
  root.querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>{

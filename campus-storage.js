@@ -155,7 +155,7 @@ function appendCampusRecoveryCopies(root,storage){
 function validDiveReports(rows){
  if(rows===undefined)return true;
  return !!rows&&typeof rows==='object'&&!Array.isArray(rows)&&Object.entries(rows).every(([id,r])=>
-  marineCycleTwoIds.includes(id)&&r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length===6&&
+  (marineCycleTwoIds.includes(id)||(typeof marineCycleThreeIds!=="undefined"&&marineCycleThreeIds.includes(id)))&&r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length===6&&
   Array.isArray(r.sites)&&r.sites.every(i=>[0,1,2].includes(i))&&new Set(r.sites).size===r.sites.length&&
   typeof r.hyp==='string'&&r.hyp.length<=800&&typeof r.text==='string'&&r.text.length<=3000&&
   typeof r.value==='string'&&r.value.length<=20&&[-1,0,1,2].includes(r.choice)&&typeof r.submitted==='boolean'&&

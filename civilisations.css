@@ -1146,3 +1146,5 @@ details.au-video{margin:1rem 0;background:#398c8110;padding:.6rem;border-radius:
 
 .sea-mission [data-table]>div{position:relative;padding-bottom:13px}
 .sea-mission .trip-bar{position:absolute;height:5px;bottom:2px;left:0;background:#239b92;border-radius:4px}
+.sea-mission .strategy-view{display:block;width:100%;height:265px;object-fit:contain;background:#10334c;border-radius:10px}
+.sea-scene.strategy-scene img{transform:none;object-fit:contain;background:#10334c}

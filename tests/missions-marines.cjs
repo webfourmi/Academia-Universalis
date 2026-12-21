@@ -14,3 +14,12 @@ const wrap=r=>({[lessons[0].id]:r});
 assert.ok(valid(undefined)&&valid(wrap(entry)));
 assert.ok(!valid({unknown:entry}));
 for(const bad of [{sites:[0,0,1]},{sites:[1,2]},{text:''},{value:'<b>'},{choice:-1}])assert.ok(!valid(wrap({...entry,...bad})));
+const third=new Function(fs.readFileSync('missions-marines.js','utf8')+';return strategySurveys')();
+assert.equal(third.length,8);
+const solve=[(a,b,c)=>2*(a-c),(a,b,c)=>(40-c)*2.5,(...r)=>Math.min(...r.map(x=>Math.abs(x-20))),(a,b,c)=>(a+b+c)/60*100,(a,b)=>360-a+b,(a,b)=>b/80*100,(a,b,c)=>4*(25-c),(a,b,c)=>(b-c)/30*100];
+third.forEach((s,i)=>{
+ assert.equal(solve[i](...s.sites.map(x=>x[2])),s.result);
+ assert.equal(new Set(s.choices).size,3);
+ assert.ok(s.choices[s.correct]&&s.example&&s.work&&s.report&&s.protocol);
+});
+console.log('Cycle III · 24 relevés et 8 calculs vérifiés.');

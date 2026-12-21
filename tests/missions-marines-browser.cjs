@@ -9,17 +9,18 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await ctx.setOffline(true);await p.reload();
   const el=s=>p.locator(s),click=s=>el(s).click();
   const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  const home=async()=>{await p.evaluate(()=>go(11));await click('[data-space="Plongée virtuelle"]');await click('[data-missions]');};
+  for(const third of [false,true]){
+  const home=async()=>{await p.evaluate(()=>go(11));await click('[data-space="Plongée virtuelle"]');await click(third?'[data-strategies]':'[data-missions]');};
   await home();await fit();
-  const ids=await p.evaluate(()=>marineCycleTwoIds);
+  const ids=await p.evaluate(t=>t?marineCycleThreeIds:marineCycleTwoIds,third);
   assert.equal(await el('[data-trip]').count(),8);
   for(const [i,id] of ids.entries()){
    await click('[data-trip="'+id+'"]');await fit();
-   const [correct,value]=await p.evaluate(i=>[marineSurveys[i].correct,marineSurveys[i].result],i);
+   const [correct,value]=await p.evaluate(([i,t])=>{const s=(t?strategySurveys:marineSurveys)[i];return [s.correct,s.result]},[i,third]);
    await el('[name=hyp]').fill('Hypothèse <'+id+'>');
    assert.ok(await el('.sea-mission form').isHidden());
    for(let j=0;j<3;j++){
-    if(i===7){
+    if(!third&&i===7){
      const depth=[500,2000,4100][j];
      await el('[data-depth]').evaluate((b,d)=>{b.value=d;b.dispatchEvent(new Event('input',{bubbles:true}));},depth);
      assert.ok(await el('[data-log]').isDisabled());
@@ -53,9 +54,10 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await p.reload();await home();await fit();
   assert.match(await el('.sea-mission').innerText(),/8 \/ 8/);
   assert.ok(await p.evaluate(()=>validDiveReports(S.diveReports)));
-  await click('[data-trip="plaines-abyssales"]');
+  await click('[data-trip="'+ids[7]+'"]');
   assert.match(await el('[data-result]').innerText(),/Calcul juste/);
-  assert.equal(await el('.sea-mission [name=text]').inputValue(),'Conclusion plaines-abyssales');
-  assert.deepEqual(errors,[]);console.log('8 missions hors ligne, pilotage, 24 relevés, correction et restauration à 320 px.');
+  assert.equal(await el('.sea-mission [name=text]').inputValue(),'Conclusion '+ids[7]);
+  }
+  assert.deepEqual(errors,[]);console.log('16 missions hors ligne, pilotage, 48 relevés, correction et restauration à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
