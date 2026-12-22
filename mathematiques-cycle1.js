@@ -10,7 +10,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-1",
     "title": "Qu’est-ce que les mathématiques ?",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Savoir reconnaître un nombre entier pair.",
     "objective": "Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.",
@@ -25,7 +25,7 @@ const mathFoundationLessons = [
       ],
       [
         "Observer puis démontrer",
-        "Les calculs 2 + 4 = 6 et 6 + 8 = 14 suggèrent que la somme de deux entiers pairs est toujours paire. Cet énoncé proposé est une conjecture. Vérifier un nouveau couple donne un exemple utile, mais a priori il reste des couples jamais testés. Pour obtenir un théorème, il faut une preuve qui fonctionne pour tout couple autorisé.\n\nChoisis deux entiers pairs a et b sans les fixer. Le premier s’écrit 2k et le second 2m, avec k et m entiers. On additionne puis on factorise : a + b = 2k + 2m = 2(k + m). La somme k + m est entière. On retrouve donc l’écriture qui définit un entier pair. Les exemples n’ont pas disparu : ils montrent comment l’idée s’est formée. La preuve explique pourquoi ils obéissent à une règle commune."
+        "Une salle est aménagée en deux blocs de sièges. Dans chaque bloc, toutes les places vont par paires. Est-il possible que le total soit impair ? Avec 4 et 8 places on en compte 12. Avec 6 et 10 on en compte 16. Ces essais suggèrent une conjecture. Pour en faire un théorème, il faut expliquer ce qui garantit le résultat, y compris pour des tailles que personne n’a essayées.\n\nNommons k le nombre de paires du premier bloc et m celui du second. Écrire 2k + 2k imposerait deux blocs de même taille et laisserait de côté le cas 4 + 8. Les lettres k et m permettent toutes les tailles, y compris deux tailles égales.\n\nLe total vaut 2k + 2m. En distribuant le facteur 2 à l’envers, on trouve 2(k + m). Pourquoi ajouter que k + m est entier ? Parce que 7 aussi s’écrit 2 × 3,5. Seule la nature entière du facteur permet de conclure à la parité. La preuve vaut même pour des entiers négatifs, bien que l’image des sièges ne les représente pas.\n\nEssaie maintenant une différence de deux impairs. On obtient (2k + 1) − (2m + 1) = 2k + 1 − 2m − 1 = 2(k − m). Les unités se compensent. Pour une somme, surveille plutôt ce que deviennent les deux unités quand elles se rencontrent. Dans les deux opérations, termine en indiquant l’entier qui multiplie 2."
       ],
       [
         "Contrôler la portée",
@@ -67,7 +67,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-2",
     "title": "Nombres, opérations et structures numériques",
-    "revision": 2,
+    "revision": 3,
     "source": "reels",
     "prerequisite": "Rappel facultatif : Savoir comparer et simplifier des fractions.",
     "objective": "Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.",
@@ -78,7 +78,7 @@ const mathFoundationLessons = [
       ],
       [
         "Des ensembles emboîtés",
-        "Nous prenons ici ℕ = {0, 1, 2, …}. L’ensemble ℤ réunit tous les entiers, en ajoutant les négatifs. L’ensemble ℚ contient tous les quotients a/b d’entiers avec b non nul. L’ensemble ℝ contient les rationnels et les irrationnels, dont √2. En notant ⊂ l’inclusion stricte, on écrit ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est inclus dans le suivant, qui possède au moins un élément de plus. Pour le vérifier, prends −1, puis 1/2, puis √2.\n\nPour classer un nombre, simplifie son écriture avant de choisir le plus petit ensemble. Par exemple 16/4 = 4 relève de ℕ et appartient aussi aux trois ensembles plus grands. Le décimal 0,15 vaut 15/100 = 3/20, un rationnel non entier. Une notation avec une racine peut elle aussi désigner un entier, comme √9 = 3."
+        "Nous prenons ici ℕ = {0, 1, 2, …}. L’ensemble ℤ réunit tous les entiers, en ajoutant les négatifs. L’ensemble ℚ contient tous les quotients a/b d’entiers avec b non nul. L’ensemble ℝ contient les rationnels et les irrationnels, dont √2. En notant ⊂ l’inclusion stricte, on écrit ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est inclus dans le suivant, qui possède au moins un élément de plus. Pour le vérifier, prends −1, puis 1/2, puis √2.\n\nPour classer un nombre, simplifie son écriture avant de choisir le plus petit ensemble. Par exemple 16/4 = 4 relève de ℕ et appartient aussi aux trois ensembles plus grands. Le décimal 0,15 vaut 15/100 = 3/20, un rationnel non entier. Une notation avec une racine peut elle aussi désigner un entier, comme √9 = 3.\n\nPour comprendre ce que coûte un arrondi, compare 0,333 et 1/3. Multiplier le premier par 3 donne 0,999. Multiplier le second par 3 donne 1. Les deux écritures désignent donc deux rationnels distincts. Pour déterminer l’ensemble le plus petit, commence par la valeur exacte. Ainsi −18/6 = −3 appartient à ℤ et échoue au test de ℕ. À l’inverse, 0,375 = 375/1 000 = 3/8 reste non entier.\n\nReviens à la preuve sur √2. Un élève s’arrête dès qu’il trouve que le numérateur est pair. Essaie sa conclusion sur 4/7. La fraction est irréductible malgré son numérateur pair. L’étape décisive consiste à remplacer a par 2m dans l’égalité des carrés pour obtenir une information sur b. C’est la présence du même diviseur supérieur à 1 des deux côtés de la barre de fraction qui rend le choix initial impossible."
       ],
       [
         "Stabilité d’une opération",
@@ -124,7 +124,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-3",
     "title": "Ensembles, relations et applications",
-    "revision": 2,
+    "revision": 3,
     "source": "ensembles",
     "prerequisite": "Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.",
     "objective": "Calculer une union et une intersection, puis déterminer si une relation est une application.",
@@ -143,7 +143,7 @@ const mathFoundationLessons = [
       ],
       [
         "Comparer les images",
-        "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux."
+        "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux.\n\nPeut-on réparer l’application sans changer B ? Compte les flèches reçues par 1, 2 et 3. Le bilan est (2, 1, 0). Déplacer la flèche de c vers 3 donnerait (2, 0, 1). On a seulement déplacé le manque. Il faut prendre une flèche là où il y en a deux. En envoyant b sur 3, on obtient (1, 1, 1). En déplaçant a à sa place, on aurait aussi réussi. Le corrigé d’une telle question peut donc présenter une solution parmi plusieurs.\n\nChange maintenant l’arrivée en ajoutant 4. Même en réorganisant toutes les flèches, trois éléments de départ ne peuvent atteindre quatre valeurs. Ce qui paraissait être un problème de placement devient un problème de taille. Préciser l’ensemble d’arrivée fait partie de la définition de l’application."
       ]
     ],
     "prompt": "Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?",
@@ -181,7 +181,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-4",
     "title": "Logique et quantificateurs",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Savoir lire les symboles ∈ et ⊆.",
     "objective": "Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.",
@@ -196,7 +196,7 @@ const mathFoundationLessons = [
       ],
       [
         "Nier sans changer le domaine",
-        "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés."
+        "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés.\n\nÉcris deux colonnes de scores, A = {2, 5} et B = {3, 5}. Est-ce que chaque score de A est battu par au moins un score de B ? La ligne 2 a deux témoins possibles. Pour la ligne 5, aucun score de B ne convient, car une égalité ne suffit pas. Une seule ligne sans témoin rend la phrase entière fausse.\n\nAjoute 6 à B. La négation s’écrit toujours de la même façon, « il existe un score de A qui est supérieur ou égal à tous ceux de B ». Cette fois elle est fausse. Bien écrire une négation et établir qu’elle est vraie sont deux tâches séparées. Sur un domaine infini, remplace le balayage du tableau par une règle qui construit le témoin demandé à partir de la valeur reçue."
       ],
       [
         "Relier deux propositions",
@@ -238,7 +238,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-5",
     "title": "Démonstrations et contre-exemples",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Manier l’implication et sa contraposée.",
     "objective": "Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.",
@@ -253,7 +253,7 @@ const mathFoundationLessons = [
       ],
       [
         "Contraposée et absurde",
-        "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1."
+        "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1.\n\nUne difficulté surgit si la conclusion contient « et ». Pour nier « les deux lampes sont allumées », une seule lampe éteinte suffit. Les deux peuvent aussi être éteintes. De même, si la conclusion exige que a et b soient tous deux impairs, sa négation couvre le cas où a est pair ou b est pair. Il faudra traiter les deux possibilités ou expliquer pourquoi le calcul est symétrique.\n\nAttention au sens de l’implication sur les carrés. Pour déduire que n est pair de la parité de n², il faut encore prouver que si n est impair, son carré est impair. Développons (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1. La contraposée autorise maintenant la déduction. Une fois n écrit 2k, son carré vaut 4k². Tu sais donc davantage que sa seule parité."
       ],
       [
         "Réfuter un énoncé universel",
@@ -295,7 +295,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-6",
     "title": "Récurrence, conjectures et résolution de problèmes",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.",
     "objective": "Établir une conjecture par récurrence et expliquer le rôle du premier rang.",
@@ -314,7 +314,7 @@ const mathFoundationLessons = [
       ],
       [
         "Repérer une chaîne sans départ",
-        "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. L’exercice et le transfert permettent d’appliquer ces contrôles à d’autres sommes."
+        "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. Dans une somme, repère le nouveau terme. Pour une puissance, cherche le facteur qui permet de passer au rang suivant.\n\nUn passage au rang suivant peut aussi conserver une inégalité. Montrons que 2ⁿ ≥ n + 1 pour tout entier n ≥ 0. À zéro, 2⁰ = 1 et 0 + 1 = 1. Fixons n ≥ 0 et supposons 2ⁿ ≥ n + 1. Avant tout calcul, écris la cible du rang suivant, 2ⁿ⁺¹ ≥ n + 2.\n\nMultiplier l’hypothèse par 2 conserve l’ordre car 2 est positif. On obtient 2ⁿ⁺¹ ≥ 2n + 2. Il manque un lien avec la cible. La différence (2n + 2) − (n + 2) vaut n, donc elle est positive ou nulle. Ainsi 2ⁿ⁺¹ ≥ 2n + 2 ≥ n + 2. L’initialisation et cette transmission prouvent la propriété pour tout entier n ≥ 0.\n\nRefais le passage en couvrant la dernière ligne. Quelle expression vient de l’hypothèse ? Laquelle vient de l’objectif ? Les séparer évite de supposer ce qu’il reste à prouver."
       ]
     ],
     "prompt": "Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.",

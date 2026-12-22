@@ -2,7 +2,7 @@
   "id": "fondements-6",
   "title": "Récurrence, conjectures et résolution de problèmes",
   "year": 1,
-  "revision": 2,
+  "revision": 3,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -29,7 +29,7 @@
     },
     {
       "title": "Repérer une chaîne sans départ",
-      "text": "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. L’exercice et le transfert permettent d’appliquer ces contrôles à d’autres sommes."
+      "text": "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. Dans une somme, repère le nouveau terme. Pour une puissance, cherche le facteur qui permet de passer au rang suivant.\n\nUn passage au rang suivant peut aussi conserver une inégalité. Montrons que 2ⁿ ≥ n + 1 pour tout entier n ≥ 0. À zéro, 2⁰ = 1 et 0 + 1 = 1. Fixons n ≥ 0 et supposons 2ⁿ ≥ n + 1. Avant tout calcul, écris la cible du rang suivant, 2ⁿ⁺¹ ≥ n + 2.\n\nMultiplier l’hypothèse par 2 conserve l’ordre car 2 est positif. On obtient 2ⁿ⁺¹ ≥ 2n + 2. Il manque un lien avec la cible. La différence (2n + 2) − (n + 2) vaut n, donc elle est positive ou nulle. Ainsi 2ⁿ⁺¹ ≥ 2n + 2 ≥ n + 2. L’initialisation et cette transmission prouvent la propriété pour tout entier n ≥ 0.\n\nRefais le passage en couvrant la dernière ligne. Quelle expression vient de l’hypothèse ? Laquelle vient de l’objectif ? Les séparer évite de supposer ce qu’il reste à prouver."
     }
   ],
   "exercise": {

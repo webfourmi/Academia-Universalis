@@ -2,7 +2,7 @@
   "id": "fondements-5",
   "title": "Démonstrations et contre-exemples",
   "year": 1,
-  "revision": 2,
+  "revision": 3,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -25,7 +25,7 @@
     },
     {
       "title": "Contraposée et absurde",
-      "text": "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1."
+      "text": "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1.\n\nUne difficulté surgit si la conclusion contient « et ». Pour nier « les deux lampes sont allumées », une seule lampe éteinte suffit. Les deux peuvent aussi être éteintes. De même, si la conclusion exige que a et b soient tous deux impairs, sa négation couvre le cas où a est pair ou b est pair. Il faudra traiter les deux possibilités ou expliquer pourquoi le calcul est symétrique.\n\nAttention au sens de l’implication sur les carrés. Pour déduire que n est pair de la parité de n², il faut encore prouver que si n est impair, son carré est impair. Développons (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1. La contraposée autorise maintenant la déduction. Une fois n écrit 2k, son carré vaut 4k². Tu sais donc davantage que sa seule parité."
     },
     {
       "title": "Réfuter un énoncé universel",

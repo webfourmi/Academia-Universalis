@@ -20,7 +20,7 @@ const content=lessons.map(({sections,revision,recallIdentity,revisionQuestions,.
 assert.equal(createHash('sha256').update(JSON.stringify(canonical(content))).digest('hex'),
   '9d4f40dfab79e2a5462f6bfc6e5a4d15c98e651719833f2b66a89e774fd11790','Les activités, les références et l’ordre du cycle I sont conservés.');
 for(const lesson of lessons){
-  assert.equal(lesson.revision,2,lesson.id);
+  assert.equal(lesson.revision,3,lesson.id);
   assert.ok(lesson.sections.every(([,body])=>body.split('\n\n').length>=2),lesson.id);
 }
 console.log('Six chapitres réécrits, exercices, sources et rappels conservés.');

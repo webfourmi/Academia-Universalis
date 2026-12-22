@@ -2,7 +2,7 @@
   "id": "fondements-1",
   "title": "Qu’est-ce que les mathématiques ?",
   "year": 1,
-  "revision": 2,
+  "revision": 3,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -25,7 +25,7 @@
     },
     {
       "title": "Observer puis démontrer",
-      "text": "Les calculs 2 + 4 = 6 et 6 + 8 = 14 suggèrent que la somme de deux entiers pairs est toujours paire. Cet énoncé proposé est une conjecture. Vérifier un nouveau couple donne un exemple utile, mais a priori il reste des couples jamais testés. Pour obtenir un théorème, il faut une preuve qui fonctionne pour tout couple autorisé.\n\nChoisis deux entiers pairs a et b sans les fixer. Le premier s’écrit 2k et le second 2m, avec k et m entiers. On additionne puis on factorise : a + b = 2k + 2m = 2(k + m). La somme k + m est entière. On retrouve donc l’écriture qui définit un entier pair. Les exemples n’ont pas disparu : ils montrent comment l’idée s’est formée. La preuve explique pourquoi ils obéissent à une règle commune."
+      "text": "Une salle est aménagée en deux blocs de sièges. Dans chaque bloc, toutes les places vont par paires. Est-il possible que le total soit impair ? Avec 4 et 8 places on en compte 12. Avec 6 et 10 on en compte 16. Ces essais suggèrent une conjecture. Pour en faire un théorème, il faut expliquer ce qui garantit le résultat, y compris pour des tailles que personne n’a essayées.\n\nNommons k le nombre de paires du premier bloc et m celui du second. Écrire 2k + 2k imposerait deux blocs de même taille et laisserait de côté le cas 4 + 8. Les lettres k et m permettent toutes les tailles, y compris deux tailles égales.\n\nLe total vaut 2k + 2m. En distribuant le facteur 2 à l’envers, on trouve 2(k + m). Pourquoi ajouter que k + m est entier ? Parce que 7 aussi s’écrit 2 × 3,5. Seule la nature entière du facteur permet de conclure à la parité. La preuve vaut même pour des entiers négatifs, bien que l’image des sièges ne les représente pas.\n\nEssaie maintenant une différence de deux impairs. On obtient (2k + 1) − (2m + 1) = 2k + 1 − 2m − 1 = 2(k − m). Les unités se compensent. Pour une somme, surveille plutôt ce que deviennent les deux unités quand elles se rencontrent. Dans les deux opérations, termine en indiquant l’entier qui multiplie 2."
     },
     {
       "title": "Contrôler la portée",
