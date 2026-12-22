@@ -107,7 +107,7 @@ function showMathMouvement(content,legacyLesson){
    a1InquiryTransfer('math',mathMouvementInquiryId))+
   learningSection('laboratoire','Laboratoire interactif','<h3 id="mouv-lab" tabindex="-1">Essayer la limite</h3><p>Dans x(t) = 2t², choisis h autour de t = 3 s.</p><label>Écart h (s) <select id="mouv-h">'+
    ['-1','-0.1','-0.01','0.01','0.1','1'].map(h=>'<option value="'+h+'">'+h.replace('.',',')+'</option>').join('')+
-   '</select></label><p><output id="mouv-h-result" aria-live="polite"></output></p>')+
+   '</select></label><p><output id="mouv-h-result" aria-live="polite"></output></p>'+geometryPanel(13)+'<section class="card" data-foundation-trial></section>')+
   learningSection('quiz','Quiz',quizMarkup)+
   learningSection('travaux','Séminaire','<h3>Séminaire · barème sur '+d.seminar.totalPoints+'</h3>'+markup(d.seminar.prompt)+
    '<ul>'+d.seminar.rubric.map(r=>'<li>'+e(r.criterion)+' : '+r.points+' points</li>').join('')+'</ul>'+
@@ -124,6 +124,8 @@ function showMathMouvement(content,legacyLesson){
   learningSection('annotations','Mes annotations',field('annotation','Mes annotations')+
    (historicalNote?'<details><summary>Relire mon annotation de l’ancienne version</summary>'+markup(historicalNote)+'</details>':''))+
   learningSection('archive','Ancienne version et réponses conservées','<p>Le texte, le quiz et les réponses de l’ancienne version restent accessibles séparément.</p><button type="button" data-mouv-archive>Ouvrir l’ancienne version</button>');
+ bindGeometryPanel(content,13);
+ bindFoundationTrial(content,legacyLesson);
  bindA1Inquiry(content,'math',mathMouvementInquiryId);
  content.querySelector('[data-mouv-tutor]').replaceWith(tutorPanel({key:'math',title:'Mathématiques'},{
   id:mathMouvementLessonId,title:d.title,goal:d.objectives.join(' '),

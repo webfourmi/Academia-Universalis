@@ -554,7 +554,8 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const foundation=/^fondements-[1-6]$/.test(lesson.id);
   const algebra=lesson.cycle===2 && /^math-a1-(0[789]|1[012])$/.test(lesson.id);
   const rank=Number(lesson.id.slice(-2));
-  const lab=(algebra?algebraPanel(rank):mathVisualLab(lesson))+((foundation||algebra)?'<section class="card" data-foundation-trial></section>':'')+mathExplorationPanel(lesson);
+  const geometry=lesson.cycle===3 && rank>=14 && rank<=18 && !archived;
+  const lab=(geometry?geometryPanel(rank):algebra?algebraPanel(rank):mathVisualLab(lesson))+((foundation||algebra||geometry)?'<section class="card" data-foundation-trial></section>':'')+mathExplorationPanel(lesson);
   const initial=S.notes[key+'-tentative'] || '';
   const reading=`<div id="a1-inquiry-reading" tabindex="-1">${a1InquiryCard('math',lesson.id,'opening')}</div>
     <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
@@ -567,7 +568,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
     ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
       <p>${e(lesson.engineeringExtension[1])}</p><p>${readingBadge(lesson.engineeringExtension[2][3])}<a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
 `;
-  const method=algebra?[2,2,1,2,2,2][rank-7]:foundation?[2,2,4,3,3,4][Number(lesson.id.slice(-1))-1]:null;
+  const method=geometry?[2,1,1,3,2][rank-14]:algebra?[2,2,1,2,2,2][rank-7]:foundation?[2,2,4,3,3,4][Number(lesson.id.slice(-1))-1]:null;
   const proof=learningSection('exercice-1',exerciseHeading(1,'Exercice rédigé','',
     S.done[key]?'Autoévalué':initial?'Réponse enregistrée':'À faire'),
     `    <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
@@ -586,7 +587,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const transferFirst=S.notes[transferKey+'-tentative'] || '';
   const transferSection=learningSection('exercice-2',exerciseHeading(2,'Problème de transfert','',
     S.notes[transferKey]?'Brouillon enregistré':'À faire'),`    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
-    ${method?'<p>Revoir la méthode de transfert · '+mathSectionLinks(algebra?[[1,3],[3],[2,3],[3],[3],[1]][rank-7]:lesson.id==='fondements-4'?[4]:[method])+'</p>':''}
+    ${method?'<p>Revoir la méthode de transfert · '+mathSectionLinks(geometry?[[3],[2],[2,3],[2,3],[3]][rank-14]:algebra?[[1,3],[3],[2,3],[3],[3],[1]][rank-7]:lesson.id==='fondements-4'?[4]:[method])+'</p>':''}
     <label for="math-transfer">Mon essai de transfert</label><textarea id="math-transfer" data-math-transfer maxlength="12000">${e(S.notes[transferKey])}</textarea>
     <button type="button" data-math-transfer-submit>Enregistrer mon essai et comparer</button><p data-math-transfer-status role="status"></p>
     <div data-math-transfer-feedback>${transferFirst?mathTransferFeedback(lesson):''}</div>
@@ -632,6 +633,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
     seminar:lesson.transfer,review:lesson.recall.join(' — '),sources
   }));
   bindMathVisualLab(content);
+  if(geometry)bindGeometryPanel(content,rank);
   if(algebra)bindAlgebraPanel(content,rank);
   bindFoundationTrial(content,lesson);
   bindMathExploration(content,lesson);
@@ -1081,7 +1083,7 @@ function bindFoundationTrial(content,lesson){
   const n=Number(lesson.id.split('-').pop());
   let round=0;
   function render(){
-    const t=n>6?algebraTrial(n,round):foundationTrial(n,round),multi=Array.isArray(t.answer);
+    const t=n>=13?geometryTrial(n,round):n>6?algebraTrial(n,round):foundationTrial(n,round),multi=Array.isArray(t.answer);
     const order=t.chain?[2,0,3,1]:t.choices.map((_,i)=>i);
     for(let i=0;i<round%order.length;i++)order.push(order.shift());
     root.innerHTML=`<h3 tabindex="-1">${t.title}</h3>
@@ -1141,14 +1143,16 @@ const foundationMock=[
    'À zéro, 1 = 1 (1 pt). Fixe n ≥ 0 et suppose 4ⁿ ≥ 1 + 3n (1 pt). Multiplier par 4, positif, donne 4ⁿ⁺¹ ≥ 4 + 12n (1 pt). La cible est 1 + 3(n + 1) = 4 + 3n. La différence vaut 9n ≥ 0 (1 pt). L’initialisation et le passage prouvent l’inégalité pour tout n ≥ 0 (1 pt).']
 ];
 function mountFoundationMock(content,cycle=1){
-  const second=cycle===2;
-  const exercises=second?algebraMock:foundationMock;
-  const key=second?'math-algebre-blanc-v1':'math-fondements-blanc-v1';
-  const field=second?'algebra-copy':'foundation-copy';
+  const exercises=cycle===3?geometryMock:cycle===2?algebraMock:foundationMock;
+  const [prefix,storage,numeral,minutes]=[
+    ['foundation','fondements','I',30],['algebra','algebre','II',40],['geometry','geometrie','III',45]
+  ][cycle-1];
+  const key='math-'+storage+'-blanc-v1';
+  const field=prefix+'-copy';
   const root=document.createElement('section');
   root.className='card';
-  root.dataset[second?'algebraMock':'foundationMock']='';
-  root.innerHTML=`<h3>${second?"S’entraîner au cycle II":"Évaluer son raisonnement"}</h3>
+  root.dataset[prefix+'Mock']='';
+  root.innerHTML=`<h3>${cycle>1?"S’entraîner au cycle "+numeral:"Évaluer son raisonnement"}</h3>
     <details><summary>Examen blanc · 45 min · 20 points</summary>
     <p>Rédige les six réponses avant de déplier les solutions. Enregistre ta copie avant de quitter. Ta note d’entraînement reste séparée de l’examen du cycle.</p>
     <ol>${exercises.map(([title,max,q])=>`<li><strong>${title} · ${max} points</strong><p>${q}</p></li>`).join('')}</ol>
@@ -1158,8 +1162,8 @@ function mountFoundationMock(content,cycle=1){
     ${exercises.map(([title,max,,solution],i)=>`<h4>${i+1}. ${title}</h4><p>${solution}</p>
       <label>Points obtenus sur ${max} <select data-mark><option value="">À noter</option>${Array.from({length:max+1},(_,j)=>`<option>${j}</option>`).join('')}</select></label>`).join('')}
     <p role="status" data-total></p></details></details>
-    <p><button type="button" data-official>Passer l’examen du cycle ${second?"II · 40":"I · 30"} min</button></p>`;
-  if(second)content.after(root);
+    <p><button type="button" data-official>Passer l’examen du cycle ${numeral+" · "+minutes} min</button></p>`;
+  if(cycle>1)content.after(root);
   else content.append(root);
   installSavedAnswer(root.querySelector('textarea'),key);
   root.querySelector('[data-official]').onclick=()=>{showWrittenProjects();jumpToStudySection('project-math-cycle'+cycle+'-examen');};

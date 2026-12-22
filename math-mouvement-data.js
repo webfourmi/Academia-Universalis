@@ -2,7 +2,7 @@
 const mathMouvementDossier = {
   "schemaVersion": 1,
   "id": "math:vecteurs-trigonometrie-vitesse",
-  "revision": 3,
+  "revision": 4,
   "status": "redigee",
   "title": "Vecteurs, trigonométrie et vitesse instantanée : décrire un mouvement",
   "year": 1,
@@ -11,7 +11,8 @@ const mathMouvementDossier = {
     "Calculer les composantes d’un vecteur à partir de sa norme et de son angle, puis retrouver sa norme et sa direction.",
     "Additionner des vecteurs composante par composante et calculer une vitesse moyenne vectorielle.",
     "Distinguer vitesse moyenne vectorielle, vitesse instantanée et vitesse scalaire.",
-    "Calculer une vitesse instantanée comme limite de vitesses moyennes, en dimension 1 puis dans le plan."
+    "Calculer une vitesse instantanée comme limite de vitesses moyennes, en dimension 1 puis dans le plan.",
+    "Projeter un déplacement sur une direction non nulle et justifier une distance minimale."
   ],
   "prerequisites": {
     "notes": "Savoir lire des coordonnées cartésiennes, utiliser le théorème de Pythagore et développer le carré d’une somme. Les angles des exemples sont en degrés. Le sinus, le cosinus et la dérivée sont construits dans le chapitre."
@@ -26,7 +27,7 @@ const mathMouvementDossier = {
     {
       "id": "trigonometrie-composantes",
       "title": "Trigonométrie : de la norme et de l’angle aux composantes",
-      "body": "Comment retrouver les composantes si l’on connaît seulement la norme et la direction ? Reprenons la montée du drone. Dans la figure, le pied de la verticale qui passe par l’arrivée donne le point C sur l’axe horizontal. Le triangle ACB est rectangle en C. L’angle θ au départ est l’angle de la flèche avec l’axe horizontal positif. Dans un triangle rectangle, le cosinus d’un angle aigu est le rapport du côté adjacent à l’hypoténuse, et le sinus le rapport du côté opposé à l’hypoténuse. Les rapports restent les mêmes dans les triangles de même forme. Multiplier chaque rapport par la longueur de l’hypoténuse r redonne les longueurs des deux côtés.\n\nPour un angle quelconque, imagine maintenant la flèche sur un cercle centré au départ. Sur le cercle de rayon 1, l’abscisse et l’ordonnée de la pointe définissent cos θ et sin θ. Changer le rayon multiplie les deux coordonnées par r. On retrouve les mêmes formules et, cette fois, les composantes portent le signe du côté où tombe la projection. On compte les angles positifs dans le sens inverse des aiguilles d’une montre. [@s1]\n\nDans notre triangle, r = 120 m et θ = 30°. Pour l’horizontale, 120 cos 30° = 60√3 m, soit environ 103,9 m. Pour la verticale, 120 sin 30° = 60 m. Pour vérifier le calcul, élevons les deux valeurs exactes au carré. On obtient 10 800 + 3 600 = 14 400 m², d’où une norme de 120 m. Ce contrôle vérifie la longueur. La direction et le sens exigent de regarder aussi les signes et le mode de la calculatrice.\n\nInversement, pour le vecteur (−3 ; 4), la norme vaut 5. Le rapport 4/3 des longueurs du petit triangle donne un angle aigu de 53,1° depuis l’horizontale dirigée vers la gauche. Depuis l’axe x positif, l’angle est donc 180° − 53,1° = 126,9°. Une calculatrice à laquelle on donne seulement la tangente −4/3 renvoie couramment −53,1°, qui pointe dans le quadrant opposé. Sur l’axe vertical, la direction vaut 90° vers le haut et 270° vers le bas. Le vecteur nul a une norme nulle et ne fournit aucun sens."
+      "body": "Comment retrouver les composantes si l’on connaît seulement la norme et la direction ? Reprenons la montée du drone. Dans la figure, le pied de la verticale qui passe par l’arrivée donne le point C sur l’axe horizontal. Le triangle ACB est rectangle en C. L’angle θ au départ est l’angle de la flèche avec l’axe horizontal positif. Dans un triangle rectangle, le cosinus d’un angle aigu est le rapport du côté adjacent à l’hypoténuse, et le sinus le rapport du côté opposé à l’hypoténuse. Les rapports restent les mêmes dans les triangles de même forme. Multiplier chaque rapport par la longueur de l’hypoténuse r redonne les longueurs des deux côtés.\n\nPour un angle quelconque, imagine maintenant la flèche sur un cercle centré au départ. Sur le cercle de rayon 1, l’abscisse et l’ordonnée de la pointe définissent cos θ et sin θ. Changer le rayon multiplie les deux coordonnées par r. On retrouve les mêmes formules et, cette fois, les composantes portent le signe du côté où tombe la projection. On compte les angles positifs dans le sens inverse des aiguilles d’une montre. [@s1]\n\nDans notre triangle, r = 120 m et θ = 30°. Pour l’horizontale, 120 cos 30° = 60√3 m, soit environ 103,9 m. Pour la verticale, 120 sin 30° = 60 m. Pour vérifier le calcul, élevons les deux valeurs exactes au carré. On obtient 10 800 + 3 600 = 14 400 m², d’où une norme de 120 m. Ce contrôle vérifie la longueur. La direction et le sens exigent de regarder aussi les signes et le mode de la calculatrice.\n\nInversement, pour le vecteur (−3 ; 4), la norme vaut 5. Le rapport 4/3 des longueurs du petit triangle donne un angle aigu de 53,1° depuis l’horizontale dirigée vers la gauche. Depuis l’axe x positif, l’angle est donc 180° − 53,1° = 126,9°. Une calculatrice à laquelle on donne seulement la tangente −4/3 renvoie couramment −53,1°, qui pointe dans le quadrant opposé. Sur l’axe vertical, la direction vaut 90° vers le haut et 270° vers le bas. Le vecteur nul a une norme nulle et ne fournit aucun sens.\n\n**Du drone à la piste la plus proche**\n\nLe drone est au point P=(4,3) sur un plan en mètres. Une piste rectiligne passe par A=(1,0) et suit la direction v=(2,1). Quel point H de cette droite minimise la distance à P ? La piste est oblique. Garder la première coordonnée et annuler la seconde reviendrait à projeter sur l’axe horizontal.\n\nDans un repère orthonormé, le produit scalaire de u et v est u·v = u₁v₁ + u₂v₂. En particulier, v·v est le carré de sa norme. Pourquoi chercher un produit nul ? En développant les carrés des coordonnées, on trouve ‖u−v‖² = ‖u‖² + ‖v‖² − 2u·v. Pour deux vecteurs non nuls, l’égalité de Pythagore et sa réciproque relient donc u·v=0 à la perpendicularité.\n\n**Construire le pied H** [@s5]\n\nCommence par le déplacement u=P−A=(3,3). Tout point de la droite s’écrit A+tv. On cherche H tel que le résidu P−H=u−tv soit orthogonal à v. Ainsi (u−tv)·v=0, donc u·v=t(v·v). Comme v est non nul, on peut diviser. Le coefficient vaut t=(u·v)/(v·v). Le vecteur projeté est tv et le point recherché est A+tv. Ce sont trois objets différents.\n\nIci u·v=3×2+3×1=9 et v·v=4+1=5. On trouve t=9/5, puis H=(23/5,9/5). Le résidu vaut (−3/5,6/5). Son produit avec v vaut −6/5+6/5=0. La distance est √45/5 m, soit environ 1,34 m.\n\n**Pourquoi est-ce le minimum ?**\n\nTout autre point Q de la piste s’écrit H+sv. Par orthogonalité, ‖P−Q‖² = ‖P−H‖² + s²‖v‖². Dès que s est non nul, le second terme est strictement positif. H est donc l’unique point le plus proche.\n\nSi la piste s’arrête en B=A+v, seuls les paramètres de 0 à 1 sont permis. Ici 9/5 dépasse 1. Le paramètre admissible le plus proche de 9/5 est 1. Le point le plus proche du segment est B=(3,1), à √5 m du drone. Dans un exercice de projection sur une droite passant par l’origine, prends simplement A=(0,0) et laisse t parcourir tous les réels."
     },
     {
       "id": "vitesse-moyenne",
@@ -51,7 +52,7 @@ const mathMouvementDossier = {
     {
       "id": "synthese",
       "title": "Synthèse",
-      "body": "Le problème du drone posait deux questions. Pour la hauteur gagnée, il suffisait de projeter un déplacement connu sur l’axe vertical. Pour la vitesse au départ, le temps total et le segment ne suffisaient pas. Une loi de position ou des relevés rapprochés sont nécessaires pour estimer le changement local. Le premier calcul relève de la géométrie des vecteurs, le second mobilise la variation dans le temps.\n\nPour choisir une méthode, commence par nommer l’information demandée. Deux positions donnent un déplacement. Si elles sont datées, leur différence divisée par la durée donne une vitesse moyenne vectorielle. La longueur du chemin détermine plutôt une vitesse scalaire moyenne. Avec la loi de position, le quotient sur un intervalle de durée variable mène à la vitesse instantanée si sa limite existe. Dans le plan, la norme et le sens du vecteur final permettent de contrôler le retour à la situation initiale."
+      "body": "Le problème du drone posait deux questions. Pour la hauteur gagnée, il suffisait de projeter un déplacement connu sur l’axe vertical. Pour la vitesse au départ, le temps total et le segment ne suffisaient pas. Une loi de position ou des relevés rapprochés sont nécessaires pour estimer le changement local. Le premier calcul relève de la géométrie des vecteurs, le second mobilise la variation dans le temps.\n\nPour choisir une méthode, commence par nommer l’information demandée. Deux positions donnent un déplacement. Si elles sont datées, leur différence divisée par la durée donne une vitesse moyenne vectorielle. La longueur du chemin détermine plutôt une vitesse scalaire moyenne. Avec la loi de position, le quotient sur un intervalle de durée variable mène à la vitesse instantanée si sa limite existe. Dans le plan, la norme et le sens du vecteur final permettent de contrôler le retour à la situation initiale.\n\nPour une projection, vérifie que le point appartient à la droite et que le résidu est orthogonal à sa direction. Sur un segment, vérifie aussi les deux bornes."
     }
   ],
   "visuals": [
@@ -437,6 +438,17 @@ const mathMouvementDossier = {
       "access": "ouvert",
       "license": "Lien de consultation du cours, aucun visuel reproduit",
       "accessed": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "author": "Gilbert Strang · MIT OpenCourseWare",
+      "title": "Linear Algebra · Lecture 15 · Projections onto subspaces",
+      "year": "2010",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/",
+      "role": "Projection et orthogonalité du résidu",
+      "language": "anglais",
+      "access": "ouvert",
+      "accessed": "2026-12-22"
     }
   ]
 };
