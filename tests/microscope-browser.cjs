@@ -15,14 +15,28 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   const c=el('.au-scope canvas[data-ready]');
   await c.waitFor();await fit();
   await click('[data-zoom="1"]');
-  const pixels=()=>c.evaluate(n=>n.toDataURL().slice(0,20000));
-  const before=await pixels(),box=await c.boundingBox();
+  // Centrer le geste sur la zone visible après le défilement du bouton de zoom.
+  await c.evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+  const box=await c.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+  assert.ok(await c.evaluate((n,[x,y])=>document.elementFromPoint(x,y)===n,[x,y]));
+  // Comparer des pixels du centre, indépendamment de la compression PNG et des marges.
+  await c.evaluate(n=>{
+   const ctx=n.getContext('2d');
+   window.scopePatch=()=>ctx.getImageData(n.width/2-48,n.height/2-48,96,96).data;
+   window.beforeDrag=scopePatch();
+   window.moved=()=>scopePatch().some((v,i)=>v!==beforeDrag[i]);
+  });
   const client=await ctx.newCDPSession(p);
-  for(const [type,dx] of [['touchStart',0],['touchMove',45],['touchEnd',null]]){
-   await client.send('Input.dispatchTouchEvent',{type,touchPoints:dx===null?[]:[{x:box.x+90+dx,y:box.y+55}]});
+  for(const [type,dx] of [['touchStart',0],['touchMove',20],['touchMove',45],['touchEnd',null]]){
+   await client.send('Input.dispatchTouchEvent',{type,touchPoints:dx===null?[]:[{x:x+dx,y}]});
   }
-  assert.ok(before!==await pixels());await click('[data-reset]');
+  await p.waitForFunction(()=>window.moved());
+  assert.equal(await el('.au-scope output').innerText(),'× 1,5');
+  await click('[data-reset]');
   assert.equal(await el('.au-scope output').innerText(),'× 1');
+  await click('[data-zoom="1"]');
+  assert.equal(await p.evaluate(()=>window.moved()),false,'Le recentrage doit restaurer la zone initiale');
+  await click('[data-reset]');
   for(let i=0;i<6;i++){
    await c.waitFor();await fit();
    assert.equal(await p.evaluate(()=>scopeSession.index),i);
