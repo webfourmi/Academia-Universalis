@@ -2,7 +2,7 @@
   "id": "fondements-4",
   "title": "Logique et quantificateurs",
   "year": 1,
-  "revision": 2,
+  "revision": 3,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -25,7 +25,7 @@
     },
     {
       "title": "Nier sans changer le domaine",
-      "text": "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés."
+      "text": "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés.\n\nÉcris deux colonnes de scores, A = {2, 5} et B = {3, 5}. Est-ce que chaque score de A est battu par au moins un score de B ? La ligne 2 a deux témoins possibles. Pour la ligne 5, aucun score de B ne convient, car une égalité ne suffit pas. Une seule ligne sans témoin rend la phrase entière fausse.\n\nAjoute 6 à B. La négation s’écrit toujours de la même façon, « il existe un score de A qui est supérieur ou égal à tous ceux de B ». Cette fois elle est fausse. Bien écrire une négation et établir qu’elle est vraie sont deux tâches séparées. Sur un domaine infini, remplace le balayage du tableau par une règle qui construit le témoin demandé à partir de la valeur reçue."
     },
     {
       "title": "Relier deux propositions",

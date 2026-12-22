@@ -10,7 +10,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-1",
     "title": "Qu’est-ce que les mathématiques ?",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Savoir reconnaître un nombre entier pair.",
     "objective": "Distinguer définition, axiome, conjecture et théorème. Identifier ce qui permet de passer d’une observation à une preuve.",
@@ -25,7 +25,7 @@ const mathFoundationLessons = [
       ],
       [
         "Observer puis démontrer",
-        "Les calculs 2 + 4 = 6 et 6 + 8 = 14 suggèrent que la somme de deux entiers pairs est toujours paire. Cet énoncé proposé est une conjecture. Vérifier un nouveau couple donne un exemple utile, mais a priori il reste des couples jamais testés. Pour obtenir un théorème, il faut une preuve qui fonctionne pour tout couple autorisé.\n\nChoisis deux entiers pairs a et b sans les fixer. Le premier s’écrit 2k et le second 2m, avec k et m entiers. On additionne puis on factorise : a + b = 2k + 2m = 2(k + m). La somme k + m est entière. On retrouve donc l’écriture qui définit un entier pair. Les exemples n’ont pas disparu : ils montrent comment l’idée s’est formée. La preuve explique pourquoi ils obéissent à une règle commune."
+        "Une salle est aménagée en deux blocs de sièges. Dans chaque bloc, toutes les places vont par paires. Est-il possible que le total soit impair ? Avec 4 et 8 places on en compte 12. Avec 6 et 10 on en compte 16. Ces essais suggèrent une conjecture. Pour en faire un théorème, il faut expliquer ce qui garantit le résultat, y compris pour des tailles que personne n’a essayées.\n\nNommons k le nombre de paires du premier bloc et m celui du second. Écrire 2k + 2k imposerait deux blocs de même taille et laisserait de côté le cas 4 + 8. Les lettres k et m permettent toutes les tailles, y compris deux tailles égales.\n\nLe total vaut 2k + 2m. En distribuant le facteur 2 à l’envers, on trouve 2(k + m). Pourquoi ajouter que k + m est entier ? Parce que 7 aussi s’écrit 2 × 3,5. Seule la nature entière du facteur permet de conclure à la parité. La preuve vaut même pour des entiers négatifs, bien que l’image des sièges ne les représente pas.\n\nEssaie maintenant une différence de deux impairs. On obtient (2k + 1) − (2m + 1) = 2k + 1 − 2m − 1 = 2(k − m). Les unités se compensent. Pour une somme, surveille plutôt ce que deviennent les deux unités quand elles se rencontrent. Dans les deux opérations, termine en indiquant l’entier qui multiplie 2."
       ],
       [
         "Contrôler la portée",
@@ -67,7 +67,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-2",
     "title": "Nombres, opérations et structures numériques",
-    "revision": 2,
+    "revision": 3,
     "source": "reels",
     "prerequisite": "Rappel facultatif : Savoir comparer et simplifier des fractions.",
     "objective": "Classer des nombres dans ℕ, ℤ, ℚ et ℝ, puis vérifier si une opération conserve un ensemble.",
@@ -78,7 +78,7 @@ const mathFoundationLessons = [
       ],
       [
         "Des ensembles emboîtés",
-        "Nous prenons ici ℕ = {0, 1, 2, …}. L’ensemble ℤ réunit tous les entiers, en ajoutant les négatifs. L’ensemble ℚ contient tous les quotients a/b d’entiers avec b non nul. L’ensemble ℝ contient les rationnels et les irrationnels, dont √2. En notant ⊂ l’inclusion stricte, on écrit ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est inclus dans le suivant, qui possède au moins un élément de plus. Pour le vérifier, prends −1, puis 1/2, puis √2.\n\nPour classer un nombre, simplifie son écriture avant de choisir le plus petit ensemble. Par exemple 16/4 = 4 relève de ℕ et appartient aussi aux trois ensembles plus grands. Le décimal 0,15 vaut 15/100 = 3/20, un rationnel non entier. Une notation avec une racine peut elle aussi désigner un entier, comme √9 = 3."
+        "Nous prenons ici ℕ = {0, 1, 2, …}. L’ensemble ℤ réunit tous les entiers, en ajoutant les négatifs. L’ensemble ℚ contient tous les quotients a/b d’entiers avec b non nul. L’ensemble ℝ contient les rationnels et les irrationnels, dont √2. En notant ⊂ l’inclusion stricte, on écrit ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est inclus dans le suivant, qui possède au moins un élément de plus. Pour le vérifier, prends −1, puis 1/2, puis √2.\n\nPour classer un nombre, simplifie son écriture avant de choisir le plus petit ensemble. Par exemple 16/4 = 4 relève de ℕ et appartient aussi aux trois ensembles plus grands. Le décimal 0,15 vaut 15/100 = 3/20, un rationnel non entier. Une notation avec une racine peut elle aussi désigner un entier, comme √9 = 3.\n\nPour comprendre ce que coûte un arrondi, compare 0,333 et 1/3. Multiplier le premier par 3 donne 0,999. Multiplier le second par 3 donne 1. Les deux écritures désignent donc deux rationnels distincts. Pour déterminer l’ensemble le plus petit, commence par la valeur exacte. Ainsi −18/6 = −3 appartient à ℤ et échoue au test de ℕ. À l’inverse, 0,375 = 375/1 000 = 3/8 reste non entier.\n\nReviens à la preuve sur √2. Un élève s’arrête dès qu’il trouve que le numérateur est pair. Essaie sa conclusion sur 4/7. La fraction est irréductible malgré son numérateur pair. L’étape décisive consiste à remplacer a par 2m dans l’égalité des carrés pour obtenir une information sur b. C’est la présence du même diviseur supérieur à 1 des deux côtés de la barre de fraction qui rend le choix initial impossible."
       ],
       [
         "Stabilité d’une opération",
@@ -124,7 +124,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-3",
     "title": "Ensembles, relations et applications",
-    "revision": 2,
+    "revision": 3,
     "source": "ensembles",
     "prerequisite": "Rappel facultatif : Reconnaître une égalité et savoir lire une paire ordonnée.",
     "objective": "Calculer une union et une intersection, puis déterminer si une relation est une application.",
@@ -143,7 +143,7 @@ const mathFoundationLessons = [
       ],
       [
         "Comparer les images",
-        "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux."
+        "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux.\n\nPeut-on réparer l’application sans changer B ? Compte les flèches reçues par 1, 2 et 3. Le bilan est (2, 1, 0). Déplacer la flèche de c vers 3 donnerait (2, 0, 1). On a seulement déplacé le manque. Il faut prendre une flèche là où il y en a deux. En envoyant b sur 3, on obtient (1, 1, 1). En déplaçant a à sa place, on aurait aussi réussi. Le corrigé d’une telle question peut donc présenter une solution parmi plusieurs.\n\nChange maintenant l’arrivée en ajoutant 4. Même en réorganisant toutes les flèches, trois éléments de départ ne peuvent atteindre quatre valeurs. Ce qui paraissait être un problème de placement devient un problème de taille. Préciser l’ensemble d’arrivée fait partie de la définition de l’application."
       ]
     ],
     "prompt": "Soient A = {1, 2, 3} et B = {2, 3, 4}. Donne A ∩ B et A ∪ B. Les couples (1, 2), (2, 2), (3, 4) définissent-ils une application A → B ? Est-elle injective ou surjective ?",
@@ -181,7 +181,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-4",
     "title": "Logique et quantificateurs",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Savoir lire les symboles ∈ et ⊆.",
     "objective": "Nier une proposition quantifiée et distinguer implication, réciproque et contraposée.",
@@ -196,7 +196,7 @@ const mathFoundationLessons = [
       ],
       [
         "Nier sans changer le domaine",
-        "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés."
+        "Pour nier « tous les éléments de A sont strictement positifs », cherche un élément de A qui échappe à la règle. La négation est « il existe un élément de A inférieur ou égal à zéro ». Zéro compte comme témoin. Dire que tous les éléments sont négatifs demanderait bien davantage et écarterait zéro sans raison.\n\nLa négation d’une existence doit écarter tous les témoins. Par exemple « il existe un a dans A tel que a² = 4 » se nie en « pour tout a dans A, a² ≠ 4 ». En prenant A = {1, 2, 3}, le témoin 2 rend l’existence vraie et la négation fausse. Note les domaines avant de déplacer la négation. Pour « tout a dans A admet un b dans B plus grand », la contestation demande un a dans A pour lequel tous les b dans B sont inférieurs ou égaux à a. Dans un exemple de tutorat, pour réfuter « chaque élève a au moins un mentor accessible », il faudrait trouver un élève sans aucun mentor accessible, parmi les élèves concernés.\n\nÉcris deux colonnes de scores, A = {2, 5} et B = {3, 5}. Est-ce que chaque score de A est battu par au moins un score de B ? La ligne 2 a deux témoins possibles. Pour la ligne 5, aucun score de B ne convient, car une égalité ne suffit pas. Une seule ligne sans témoin rend la phrase entière fausse.\n\nAjoute 6 à B. La négation s’écrit toujours de la même façon, « il existe un score de A qui est supérieur ou égal à tous ceux de B ». Cette fois elle est fausse. Bien écrire une négation et établir qu’elle est vraie sont deux tâches séparées. Sur un domaine infini, remplace le balayage du tableau par une règle qui construit le témoin demandé à partir de la valeur reçue."
       ],
       [
         "Relier deux propositions",
@@ -238,7 +238,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-5",
     "title": "Démonstrations et contre-exemples",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Manier l’implication et sa contraposée.",
     "objective": "Choisir entre une preuve directe, une contraposée, un raisonnement par l’absurde et un contre-exemple.",
@@ -253,7 +253,7 @@ const mathFoundationLessons = [
       ],
       [
         "Contraposée et absurde",
-        "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1."
+        "La contraposée de P ⇒ Q est ¬Q ⇒ ¬P. On l’utilise quand la négation de la conclusion donne une écriture commode. Pour « si n² est impair, alors n est impair », suppose n pair. Il existe un entier k avec n = 2k. Alors n² = 4k² = 2(2k²), donc n² est pair. Cette preuve établit la contraposée et donc l’énoncé initial.\n\nPar l’absurde, supposons que n² soit impair et n pair. L’écriture précédente donne n² pair. Un entier ne peut pas être à la fois pair et impair. La situation supposée est donc impossible. Le calcul est commun aux deux preuves. Les hypothèses au départ diffèrent : la seconde maintient n² impair pour obtenir explicitement la contradiction. Tout entier relève bien de l’un de ces cas, pair ou impair : dans la division par 2, le reste vaut 0 ou 1.\n\nUne difficulté surgit si la conclusion contient « et ». Pour nier « les deux lampes sont allumées », une seule lampe éteinte suffit. Les deux peuvent aussi être éteintes. De même, si la conclusion exige que a et b soient tous deux impairs, sa négation couvre le cas où a est pair ou b est pair. Il faudra traiter les deux possibilités ou expliquer pourquoi le calcul est symétrique.\n\nAttention au sens de l’implication sur les carrés. Pour déduire que n est pair de la parité de n², il faut encore prouver que si n est impair, son carré est impair. Développons (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1. La contraposée autorise maintenant la déduction. Une fois n écrit 2k, son carré vaut 4k². Tu sais donc davantage que sa seule parité."
       ],
       [
         "Réfuter un énoncé universel",
@@ -295,7 +295,7 @@ const mathFoundationLessons = [
   {
     "id": "fondements-6",
     "title": "Récurrence, conjectures et résolution de problèmes",
-    "revision": 2,
+    "revision": 3,
     "source": "logique",
     "prerequisite": "Rappel facultatif : Comprendre les implications et calculer avec des expressions littérales.",
     "objective": "Établir une conjecture par récurrence et expliquer le rôle du premier rang.",
@@ -314,7 +314,7 @@ const mathFoundationLessons = [
       ],
       [
         "Repérer une chaîne sans départ",
-        "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. L’exercice et le transfert permettent d’appliquer ces contrôles à d’autres sommes."
+        "Considère l’énoncé P(n) : n ≥ 10. Si P(n) est vraie, alors P(n + 1) est vraie. L’hérédité est donc acquise pour les entiers à partir de 1. Pourtant P(1) est fausse. La chaîne de vérifications ne démarre qu’au rang 10 si on vérifie P(10). Ce raisonnement illustre le rôle indépendant de l’initialisation.\n\nPour rédiger une récurrence, indique d’abord le premier rang et la formule exacte. Vérifie ensuite ce rang. Dans l’hérédité, n’est autorisée que la formule déjà supposée au rang n. Isole le dernier terme ou le changement d’état, puis montre que l’expression obtenue est celle du rang suivant. Dans une somme, repère le nouveau terme. Pour une puissance, cherche le facteur qui permet de passer au rang suivant.\n\nUn passage au rang suivant peut aussi conserver une inégalité. Montrons que 2ⁿ ≥ n + 1 pour tout entier n ≥ 0. À zéro, 2⁰ = 1 et 0 + 1 = 1. Fixons n ≥ 0 et supposons 2ⁿ ≥ n + 1. Avant tout calcul, écris la cible du rang suivant, 2ⁿ⁺¹ ≥ n + 2.\n\nMultiplier l’hypothèse par 2 conserve l’ordre car 2 est positif. On obtient 2ⁿ⁺¹ ≥ 2n + 2. Il manque un lien avec la cible. La différence (2n + 2) − (n + 2) vaut n, donc elle est positive ou nulle. Ainsi 2ⁿ⁺¹ ≥ 2n + 2 ≥ n + 2. L’initialisation et cette transmission prouvent la propriété pour tout entier n ≥ 0.\n\nRefais le passage en couvrant la dernière ligne. Quelle expression vient de l’hypothèse ? Laquelle vient de l’objectif ? Les séparer évite de supposer ce qu’il reste à prouver."
       ]
     ],
     "prompt": "Démontre par récurrence que 2 + 4 + ⋯ + 2n = n(n + 1) pour tout entier n ≥ 1.",
@@ -389,6 +389,7 @@ function showMathFoundationIndex(content) {
     <p>${done} / ${foundations.length} leçons autoévaluées</p>
     <ol>${lessons}</ol>
     <p>Pour une séance, lis le cours, fais le quiz puis rédige l’exercice. Le parcours universitaire ajoute le transfert et le séminaire. Chaque leçon propose aussi une recherche facultative.</p></article>`;
+  mountFoundationMock(content);
   content.querySelectorAll('[data-math-open],[data-math-domain]').forEach(button=>button.onclick=()=>showMath(button.dataset.mathOpen||button.dataset.mathDomain));
 }
 
@@ -550,7 +551,8 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const quiz=model ? mathModelQuiz : guide.quiz;
   const complement=mathFoundationQuizComplements[lesson.id];
   const cards=mathFoundationCards(lesson);
-  const lab=mathVisualLab(lesson)+mathExplorationPanel(lesson);
+  const foundation=/^fondements-[1-6]$/.test(lesson.id);
+  const lab=mathVisualLab(lesson)+(foundation?'<section class="card" data-foundation-trial></section>':'')+mathExplorationPanel(lesson);
   const initial=S.notes[key+'-tentative'] || '';
   const reading=`<div id="a1-inquiry-reading" tabindex="-1">${a1InquiryCard('math',lesson.id,'opening')}</div>
     <nav aria-label="Passerelles mathématiques"><details><summary>Explorer une autre notion</summary>${mathFoundationLessons.filter(item=>item.id!==lesson.id).map(item=>`<p><button type="button" data-math-bridge="${item.id}">${e(item.title)}</button></p>`).join("")}</details></nav>
@@ -561,9 +563,11 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
     ${lesson.engineeringExtension?`<section class="card"><h3>${curriculumBadge('math',lesson.id)}${e(lesson.engineeringExtension[0])}</h3>
       <p>${e(lesson.engineeringExtension[1])}</p><p>${readingBadge(lesson.engineeringExtension[2][3])}<a href="${e(lesson.engineeringExtension[2][3])}" target="_blank" rel="noopener">${e(lesson.engineeringExtension[2][1])}</a> · consulté le ${engineeringSourceDate}</p></section>`:''}
 `;
+  const method=foundation?[2,2,4,3,3,4][Number(lesson.id.slice(-1))-1]:null;
   const proof=learningSection('exercice-1',exerciseHeading(1,'Exercice rédigé','',
     S.done[key]?'Autoévalué':initial?'Réponse enregistrée':'À faire'),
     `    <h3>Exercice rédigé</h3><p>${lesson.prompt}</p>
+    ${foundation?'<p>Besoin d’un exemple avant de rédiger ? '+mathSectionLinks([method])+'</p>':''}
     <p>${model?'Objectif 2':'Objectifs 1 et 2'} · ${mathSectionLinks(model?[3]:guide.exercise)}</p>
     <form data-math-proof><label for="math-reasoning">Mon raisonnement</label><textarea id="math-reasoning" name="reasoning" required maxlength="12000">${e(S.notes[key+'-brouillon'])}</textarea>
     <button type="submit">Comparer au corrigé</button><p role="status"></p></form>
@@ -578,6 +582,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
   const transferFirst=S.notes[transferKey+'-tentative'] || '';
   const transferSection=learningSection('exercice-2',exerciseHeading(2,'Problème de transfert','',
     S.notes[transferKey]?'Brouillon enregistré':'À faire'),`    <h3>Problème de transfert</h3><p>${lesson.transfer}</p>
+    ${foundation?'<p>Revoir la méthode de transfert · '+mathSectionLinks(lesson.id==='fondements-4'?[4]:[method])+'</p>':''}
     <label for="math-transfer">Mon essai de transfert</label><textarea id="math-transfer" data-math-transfer maxlength="12000">${e(S.notes[transferKey])}</textarea>
     <button type="button" data-math-transfer-submit>Enregistrer mon essai et comparer</button><p data-math-transfer-status role="status"></p>
     <div data-math-transfer-feedback>${transferFirst?mathTransferFeedback(lesson):''}</div>
@@ -623,6 +628,7 @@ function showMathFoundationLesson(content,lesson,{archived=false}={}) {
     seminar:lesson.transfer,review:lesson.recall.join(' — '),sources
   }));
   bindMathVisualLab(content);
+  bindFoundationTrial(content,lesson);
   bindMathExploration(content,lesson);
   bindMathAssessments(content,quiz,key);
   if(complement)bindMathLessonQuiz(content.querySelector('#math-quiz-complement'),complement,lessonQuizKey('math',lesson.id,'complement'));
@@ -1019,4 +1025,147 @@ function mathFoundationSeminar(key,guide,excellence=false) {
       <div ${excellence?'data-seminar-model hidden':''}><ol data-seminar-rubric>
       ${rubric.map(item=>`<li>2 points · ${item}</li>`).join('')}
     </ol><p>Toute démarche équivalente, explicitement justifiée, vaut les mêmes points.</p></div></details></section>`;
+}
+
+/* Ateliers du cycle I. Les essais restent indépendants des quiz notés. */
+function foundationTrial(n,round){
+  const k=3+round%10, a=2*k+1;
+  switch(n){
+    case 1:return {
+      title:'Reconstruire une démonstration',
+      question:`Montre que la somme de deux multiples de ${k} est un multiple de ${k}. Sélectionne les étapes dans l’ordre logique.`,
+      hint:['Commence par traduire « multiple » pour deux entiers quelconques.','Après la factorisation, il reste à vérifier la nature du facteur.'],
+      chain:[`Posons x = ${k}u et y = ${k}v avec u et v entiers.`,`En additionnant, x + y = ${k}u + ${k}v.`,`En factorisant, x + y = ${k}(u + v).`,`Comme u + v est entier, la somme est un multiple de ${k}.`],
+      why:'Deux indices permettent de traiter des multiples différents. La distributivité fait apparaître le diviseur commun.'};
+    case 2:{
+      const den=k+1, num=[-k*den,k*den,k*den+1][round%3];
+      return {title:'Reconnaître un nombre',question:`Quel est le plus petit ensemble proposé qui contient ${num}/${den} ?`,
+        choices:['ℕ','ℤ','ℚ','ℝ'],answer:[1,0,2][round%3],
+        hint:['Cherche le quotient et le reste avant de classer.','Un entier négatif est dans ℤ. Ici, 0 appartient à ℕ.'],
+        why:num%den?`${num} = ${k} × ${den} + 1. Le quotient vaut ${k} + 1/${den}, rationnel strictement entre deux entiers.`:
+          `La division donne ${num/den}. ${num<0?'Ce nombre est entier et négatif, donc hors de ℕ.':'C’est un entier naturel.'}`};
+    }
+    case 3:{
+      const A=[k,k+1,k+3],B=[k+1,k+2,k+3],union=round%2;
+      return {title:'Construire un ensemble',question:`A = {${A.join(', ')}} et B = {${B.join(', ')}}. Sélectionne tous les éléments de ${union?'A ∪ B':'A ∩ B'}.`,
+        choices:Array.from({length:5},(_,i)=>String(k+i)),answer:union?[0,1,2,3]:[1,3],
+        hint:['Pour chaque nombre, pose deux questions. Est-il dans A ? Dans B ?',union?'Une seule présence suffit.':'Il faut deux présences.'],
+        why:`${k+1} et ${k+3} sont communs. ${k} appartient seulement à A, ${k+2} seulement à B. ${k+4} est extérieur aux deux.`};
+    }
+    case 4:{
+      const max=k+(round%3)-1;
+      return {title:'Trouver un témoin',question:`A = {0, ${k}} et B = {1, ${max}}. La phrase « pour tout x de A, il existe y de B tel que y > x » est-elle vraie ? Si elle est fausse, indique la ligne sans témoin.`,
+        choices:['Vraie','Fausse pour x = 0',`Fausse pour x = ${k}`],answer:max>k?0:2,
+        hint:['Un même y peut servir plusieurs fois.','Compare le plus grand élément de B à chaque x.'],
+        why:`Pour 0, 1 convient. Pour ${k}, le maximum de B vaut ${max}. ${max>k?'Il convient aussi.':'Aucune valeur ne dépasse strictement '+k+'.'}`};
+    }
+    case 5:return {title:'Réfuter avec précision',question:`« Si un entier positif est multiple de ${k}, alors il est multiple de ${2*k}. » Choisis tous les contre-exemples.`,
+      choices:[k-1,k,2*k,3*k,4*k].map(String),answer:[1,3],
+      hint:['Écarte d’abord les nombres qui ne vérifient pas l’hypothèse.','Écris chaque multiple sous la forme '+k+' × m. Que se passe-t-il si m est impair ?'],
+      why:`${k} et ${3*k} conviennent. ${k-1} échoue dès l’hypothèse. ${2*k} et ${4*k} vérifient la conclusion.`};
+    case 6:return {title:'Passer au rang suivant',
+      question:`Pour Sₙ = 1 + 3 + … + (2n − 1), on suppose Sₙ = n². Au rang n = ${k}, quel terme faut-il ajouter pour atteindre le carré suivant ?`,
+      choices:[a-2,a,a+2].map(String),answer:1,
+      hint:['Écris le terme de rang n + 1 en remplaçant n dans 2n − 1.','Développe (n + 1)² et retranche n².'],
+      why:`${k*k} + ${a} = ${(k+1)**2}. En général, n² + 2(n + 1) − 1 = (n + 1)². Avec S₁ = 1, le passage suffit pour conclure par récurrence.`};
+  }
+}
+function bindFoundationTrial(content,lesson){
+  const root=content.querySelector('[data-foundation-trial]');
+  if(!root)return;
+  const n=Number(lesson.id.slice(-1));
+  let round=0;
+  function render(){
+    const t=foundationTrial(n,round),multi=Array.isArray(t.answer);
+    const order=t.chain?[2,0,3,1]:t.choices.map((_,i)=>i);
+    for(let i=0;i<round%order.length;i++)order.push(order.shift());
+    root.innerHTML=`<h3 tabindex="-1">${t.title}</h3>
+      <p>Essai libre · Série ${round+1} · Sans effet sur tes notes</p>
+      <fieldset style="min-inline-size:0"><legend>${t.question}</legend>
+      ${order.map(i=>t.chain?`<p><button type="button" data-step="${i}">${t.chain[i]}</button></p>`:
+        `<p><label><input type="${multi?'checkbox':'radio'}" name="foundation-choice" value="${i}"> ${t.choices[i]}</label></p>`).join('')}</fieldset>
+      ${t.chain?'<ol></ol>':'<button type="button" data-verify>Vérifier mon choix</button>'}
+      <p role="status"></p><button type="button" data-hint>Premier indice</button>
+      <p data-clue aria-live="polite"></p>
+      <details><summary>Voir la démarche</summary><p>${t.chain?t.chain.join(' '):'Réponse attendue · '+[t.answer].flat().map(i=>t.choices[i]).join(', ')+'.'}</p><p>${t.why}</p></details>
+      <p><button type="button" data-next>Autre exercice</button></p>`;
+    const status=root.querySelector('[role=status]');
+    let hints=0;
+    root.querySelector('[data-hint]').onclick=ev=>{
+      root.querySelector('[data-clue]').textContent=t.hint.slice(0,++hints).join(' ');
+      ev.currentTarget.textContent=hints===1?'Deuxième indice':'Indices affichés';
+      ev.currentTarget.disabled=hints===2;
+    };
+    if(t.chain){
+      const list=root.querySelector('ol');
+      root.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{
+        if(+btn.dataset.step!==list.children.length){
+          status.textContent=['Il faut encore définir x et y.','Écris la somme avant de la transformer.','Fais apparaître le facteur commun.'][list.children.length];
+          return;
+        }
+        const li=document.createElement('li');
+        li.textContent=btn.textContent;
+        list.append(li);
+        btn.disabled=true;
+        status.textContent=list.children.length===4?'Preuve complète. '+t.why:'Étape justifiée. Continue.';
+      });
+    }else{
+      root.querySelector('[data-verify]').onclick=()=>{
+        const selected=[...root.querySelectorAll('input:checked')].map(x=>+x.value).sort((a,b)=>a-b);
+        status.textContent=!selected.length?'Sélectionne une réponse.':selected.join() === [t.answer].flat().join()?'Exact. '+t.why:'À reprendre. '+t.hint[0];
+      };
+      root.onchange=()=>{status.textContent='';};
+    }
+    root.querySelector('[data-next]').onclick=()=>{round++;render();root.querySelector('h3').focus();};
+  }
+  render();
+}
+
+const foundationMock=[
+  ['Conjecture et preuve',3,'Un élève observe que 5 − 3 et 9 − 1 sont pairs. Prouve que la différence de deux impairs est toujours paire et explique la limite de ses essais.',
+   'Les deux exemples ne couvrent que deux couples (1 pt). Pour k et m entiers quelconques, les impairs s’écrivent 2k + 1 et 2m + 1 (1 pt). La différence vaut 2(k − m), paire puisque k − m est entier (1 pt).'],
+  ['Nombres',3,'Classe −12/4, 0,625 et √16 dans le plus petit ensemble possible parmi ℕ, ℤ, ℚ et ℝ. Justifie chaque choix.',
+   'Un point par classement justifié. −12/4 = −3 appartient à ℤ et est négatif. 0,625 = 625/1 000 = 5/8 est rationnel non entier, donc dans ℚ. √16 = 4 appartient à ℕ.'],
+  ['Applications',3,'De {a, b, c} vers {4, 5, 6}, les images respectives sont 5, 4, 5. Étudie injectivité et surjectivité. Rends la fonction bijective en modifiant une seule image.',
+   'a et c ont la même image, ce qui exclut l’injectivité (1 pt). 6 manque, ce qui exclut la surjectivité (1 pt). Envoyer a ou c sur 6 donne exactement un antécédent par valeur (1 pt).'],
+  ['Quantificateurs',3,'Pour tout entier relatif x, il existe un entier relatif y tel que 2y > x. Écris la négation puis décide si la phrase initiale est vraie.',
+   'La négation dit qu’il existe un entier x tel que pour tout entier y, 2y ≤ x (1 pt pour les quantificateurs, 1 pt pour ≤). La phrase initiale est vraie. Si x est négatif, y = 0 suffit. Si x ≥ 0, prendre y = x + 1 donne 2x + 2 > x (1 pt pour un choix justifié couvrant tous les cas).'],
+  ['Contraposée',3,'Pour un entier n, montre par contraposée que si n² est divisible par 4, alors n est pair. Réfute ensuite « si 4 divise ab, alors 4 divise a ou 4 divise b » pour des entiers a et b.',
+   'Suppose n impair et vise que 4 ne divise pas n² (1 pt). Alors (2k + 1)² = 4(k² + k) + 1 laisse le reste 1 (1 pt). Avec a = b = 2, le produit vaut 4 mais aucun facteur n’est divisible par 4 (1 pt).'],
+  ['Récurrence',5,'Démontre que 4ⁿ ≥ 1 + 3n pour tout entier n ≥ 0. Explique chaque comparaison.',
+   'À zéro, 1 = 1 (1 pt). Fixe n ≥ 0 et suppose 4ⁿ ≥ 1 + 3n (1 pt). Multiplier par 4, positif, donne 4ⁿ⁺¹ ≥ 4 + 12n (1 pt). La cible est 1 + 3(n + 1) = 4 + 3n. La différence vaut 9n ≥ 0 (1 pt). L’initialisation et le passage prouvent l’inégalité pour tout n ≥ 0 (1 pt).']
+];
+function mountFoundationMock(content){
+  const key='math-fondements-blanc-v1';
+  const root=document.createElement('section');
+  root.className='card';
+  root.dataset.foundationMock='';
+  root.innerHTML=`<h3>Évaluer son raisonnement</h3>
+    <details><summary>Examen blanc · 45 min · 20 points</summary>
+    <p>Rédige les six réponses avant de déplier les solutions. Enregistre ta copie avant de quitter. Ta note d’entraînement reste séparée de l’examen du cycle.</p>
+    <ol>${foundationMock.map(([title,max,q])=>`<li><strong>${title} · ${max} points</strong><p>${q}</p></li>`).join('')}</ol>
+    <label for="foundation-copy">Ma copie d’entraînement</label>
+    <textarea id="foundation-copy" maxlength="16000" rows="9">${e(S.notes[key]||'')}</textarea>
+    <details><summary>Corrigé et autoévaluation</summary>
+    ${foundationMock.map(([title,max,,solution],i)=>`<h4>${i+1}. ${title}</h4><p>${solution}</p>
+      <label>Points obtenus sur ${max} <select data-mark><option value="">À noter</option>${Array.from({length:max+1},(_,j)=>`<option>${j}</option>`).join('')}</select></label>`).join('')}
+    <p role="status" data-total></p></details></details>
+    <p><button type="button" data-official>Passer l’examen du cycle I · 30 min</button></p>`;
+  content.append(root);
+  installSavedAnswer(root.querySelector('textarea'),key);
+  root.querySelector('[data-official]').onclick=()=>{showWrittenProjects();jumpToStudySection('project-math-cycle1-examen');};
+  const marks=[...root.querySelectorAll('[data-mark]')];
+  const saved=(S.notes[key+'-points']||'').split(',');
+  function refresh(save){
+    const values=marks.map(m=>m.value);
+    const count=values.filter(Boolean).length;
+    const total=values.reduce((sum,v)=>sum+Number(v),0);
+    const ok=!save||auditSave({notes:{...S.notes,[key+'-points']:values.join(',')},noteDates:updatedNoteDates(key+'-points')});
+    root.querySelector('[data-total]').textContent=(count===marks.length?'Autoévaluation · '+total+' / 20':count+' / 6 réponses évaluées')+(ok?'':' · Non enregistré');
+  }
+  marks.forEach((m,i)=>{
+    if([...m.options].some(o=>o.value===saved[i]))m.value=saved[i];
+    m.onchange=()=>refresh(true);
+  });
+  refresh(false);
 }

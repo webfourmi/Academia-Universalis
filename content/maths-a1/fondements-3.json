@@ -2,7 +2,7 @@
   "id": "fondements-3",
   "title": "Ensembles, relations et applications",
   "year": 1,
-  "revision": 2,
+  "revision": 3,
   "status": "redigee",
   "estimatedMinutes": 30,
   "sources": [
@@ -29,7 +29,7 @@
     },
     {
       "title": "Comparer les images",
-      "text": "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux."
+      "text": "L’application est injective quand deux éléments distincts du départ ont des images distinctes. Elle est surjective quand chaque élément de l’ensemble d’arrivée est atteint. Si f(a) = 1, f(b) = 1 et f(c) = 2 dans B = {1, 2, 3}, la collision en 1 exclut l’injectivité, et l’absence de 3 exclut la surjectivité. L’ensemble des valeurs atteintes, appelé image, est {1, 2}. En prenant ce seul ensemble pour arrivée, la surjectivité est établie, mais la collision demeure.\n\nUne application à la fois injective et surjective est bijective. Toute valeur de l’arrivée possède alors exactement un antécédent. L’application inverse renvoie chaque valeur vers cet antécédent. Vérifie les deux conditions sur la correspondance du club : connaître un groupe commun à plusieurs inscrits ne permet pas de désigner exactement l’un d’eux.\n\nPeut-on réparer l’application sans changer B ? Compte les flèches reçues par 1, 2 et 3. Le bilan est (2, 1, 0). Déplacer la flèche de c vers 3 donnerait (2, 0, 1). On a seulement déplacé le manque. Il faut prendre une flèche là où il y en a deux. En envoyant b sur 3, on obtient (1, 1, 1). En déplaçant a à sa place, on aurait aussi réussi. Le corrigé d’une telle question peut donc présenter une solution parmi plusieurs.\n\nChange maintenant l’arrivée en ajoutant 4. Même en réorganisant toutes les flèches, trois éléments de départ ne peuvent atteindre quatre valeurs. Ce qui paraissait être un problème de placement devient un problème de taille. Préciser l’ensemble d’arrivée fait partie de la définition de l’application."
     }
   ],
   "exercise": {
