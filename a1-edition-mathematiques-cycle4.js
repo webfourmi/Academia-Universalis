@@ -155,3 +155,146 @@ En revenant à la température, T(t)=Tₐ+(T₀−Tₐ)exp(−kt). Pour t≥0, l
   lesson.revision=3;
  }
 });
+
+// Les courbes et leurs lectures chiffrées utilisent les mêmes paramètres.
+const calculusModels=[
+ ['Terme et somme','Additionne les termes à partir de 1. Compare le dernier terme rouge et la somme bleue. Essaie aussi une raison négative.',[['Nombre de termes',1,10,1,4],['Raison q',-0.5,0.5,1,0.5]],3,1,'series','Séries'],
+ ['Peut-on réparer la courbe ?','La courbe suit y = x + 2 sauf en 0. Déplace la valeur en 0, puis ajoute un saut de 1 à droite. Quelle valeur rétablit la continuité ?',[['Valeur en 0',0,4,0.5,1],['Saut à droite',0,1,1,0]],2,3,'fonctions','Limites et fonctions continues'],
+ ['De la sécante à la tangente','Sur y = x², compare la sécante rouge entre 1 et 1 + h à la tangente verte en 1. Approche zéro des deux côtés.',[['Pas h',-1,1,0.05,0.75]],2,2,'derivee','Dérivée d’une fonction'],
+ ['Un maximum sous contrainte','Avec 24 m de clôture, l’aire est x(12 − x). Limite la largeur x à une valeur b. Où le maximum autorisé se déplace-t-il ?',[['Largeur maximale b (m)',1,12,0.5,4]],1,3,'derivee','Variations et extrema'],
+ ['Aller et retour','La vitesse vaut v(t) = t − 2 en m/s, avec t en secondes. Avance jusqu’à 4 s. Compare les aires sous et au-dessus de l’axe.',[['Instant (s)',0,5,0.25,4]],2,3,'int','Intégration'],
+ ['Vers un équilibre','Une pièce reste à 20 °C. Compare les évolutions au-dessus et au-dessous de cette température. Que change le coefficient k ?',[['Température initiale (°C)',10,30,1,28],['Coefficient k (min⁻¹)',0.1,1,0.1,0.5]],2,3,'equadiff','Équations différentielles']
+];
+function calculusScene(n,a,b){
+ const blue='#105681',red='#a53619',green='#006852',gray='#75899c',ink='#21384a';
+ const fmt=v=>(Math.abs(v)<1e-8?0:v).toLocaleString('fr-FR',{maximumFractionDigits:5});
+ const [lo,hi,low,high,xTicks,yTicks]=[
+  [1,10,-0.6,2.1,[1,3,5,7,10],[-0.5,0,1,2]],
+  [-1,1,0,4,[-1,0,1],[0,1,2,3,4]],
+  [0,2,-1,4,[0,1,2],[-1,0,1,2,3,4]],
+  [0,12,0,40,[0,3,6,9,12],[0,12,24,36]],
+  [0,5,-2,3,[0,1,2,3,4,5],[-2,-1,0,1,2,3]],
+  [0,6,10,30,[0,1,2,3,4,5,6],[10,15,20,25,30]]
+ ][n-19];
+ const X=x=>36+246*(x-lo)/(hi-lo),Y=y=>166-148*(y-low)/(high-low);
+ const pt=(x,y)=>X(x)+','+Y(y);
+ const line=(x,y,u,v,c=gray,w=1,dash=false)=>`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(u)}" y2="${Y(v)}" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="5 3"':''}/>`;
+ const dot=(x,y,c,open=false,r=4)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${open?'white':c}" stroke="${c}" stroke-width="2"/>`;
+ const label=(x,y,t,align='middle')=>`<text x="${x}" y="${y}" text-anchor="${align}" fill="${ink}" font-family="system-ui,sans-serif" font-size="12">${t}</text>`;
+ const curve=(u,v,f,c,w=2.5)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" points="${Array.from({length:101},(_,i)=>{const x=u+(v-u)*i/100;return pt(x,f(x));}).join(' ')}"/>`;
+ const area=(points,c)=>`<polygon fill="${c}" fill-opacity=".26" points="${points.map(p=>pt(...p)).join(' ')}"/>`;
+ let art='',reading='';
+ for(const x of xTicks)art+=line(x,low,x,high,x===0?gray:'#dce5eb')+label(X(x),185,fmt(x));
+ for(const y of yTicks)art+=line(lo,y,hi,y,y===0?gray:'#dce5eb')+label(29,Y(y)+4,fmt(y),'end');
+ if(n===19){
+  const limit=1/(1-b);
+  art+=line(1,limit,10,limit,green,2,true);
+  let sum=0;
+  for(let j=1;j<=a;j++){
+   const term=b**(j-1);
+   sum+=term;
+   art+=dot(j,sum,blue,true,5)+dot(j,term,red,false,2);
+  }
+  reading=`Dernier terme ≈ ${fmt(b**(a-1))}. Somme ≈ ${fmt(sum)}. Limite en vert ≈ ${fmt(limit)}. Écart absolu ≈ ${fmt(Math.abs(limit-sum))}.`;
+ }else if(n===20){
+  art+=line(-1,1,0,2,blue,3)+line(0,2+b,1,3+b,blue,3)+dot(0,2,blue,true,5)+dot(0,2+b,blue,true,5)+dot(0,a,red,false,3);
+  reading=`Limite à gauche 2, à droite ${2+b}. ${b?'Aucune valeur en 0 ne répare le saut.':a===2?'La courbe est continue.':'Les limites coïncident mais la valeur rouge est différente.'}`;
+ }else if(n===21){
+  const x=1+a;
+  art+=curve(0,2,t=>t*t,blue)+line(0,-1,2,3,green,2.5,true);
+  if(a!==0)art+=line(1,1,x,x*x,red,2)+line(x,1+2*a,x,x*x,gray,2,true)+dot(x,x*x,red);
+  art+=dot(1,1,green);
+  reading=a===0?'À h = 0, le quotient est indéfini. Sa limite vaut 2. La tangente passe par (1, 1).':
+   `Pente de la sécante = ${fmt(2+a)}. À x = ${fmt(x)}, la tangente prédit ${fmt(1+2*a)} et le carré vaut ${fmt(x*x)}. Erreur = h² = ${fmt(a*a)}.`;
+ }else if(n===22){
+  const f=x=>x*(12-x),m=Math.min(6,a);
+  art+=curve(0,12,f,gray,1.5)+curve(0,a,f,blue,3)+line(a,0,a,f(a),blue,2,true)+dot(m,f(m),red);
+  reading=`Sur le domaine bleu [0, ${fmt(a)}], le maximum vaut ${fmt(f(m))} m² pour x = ${fmt(m)} m. ${a<6?'La contrainte arrête la croissance.':a===6?'Le sommet est exactement sur la borne.':'Le sommet est intérieur au domaine.'}`;
+ }else if(n===23){
+  const m=Math.min(2,a),back=2*m-m*m/2,forward=(a-m)**2/2;
+  art+=area([[0,0],[0,-2],[m,m-2],[m,0]],red);
+  if(a>2)art+=area([[2,0],[a,a-2],[a,0]],green);
+  art+=line(0,-2,5,3,blue,2.5)+line(a,0,a,a-2,ink,2,true)+dot(a,a-2,ink);
+  reading=`Recul en rouge = ${fmt(back)} m. Avance en vert = ${fmt(forward)} m. Déplacement = ${fmt(forward-back)} m. Distance = ${fmt(forward+back)} m.`;
+ }else{
+  const temp=t=>20+(a-20)*Math.exp(-b*t);
+  art+=line(0,20,6,20,green,2,true)+curve(0,6,temp,blue)+line(3,20,3,temp(3),red,2,true)+dot(3,temp(3),red);
+  reading=`Après 3 min, T ≈ ${fmt(temp(3))} °C. ${a===20?'La température reste à l’équilibre.':'L’écart initial de '+fmt(a-20)+' °C est multiplié par exp(−'+fmt(3*b)+').'}`;
+ }
+ return {art,reading};
+}
+function calculusPanel(n){
+ const [title,task,controls,section]=calculusModels[n-19];
+ const axes=['Nombre de termes · Valeurs','x · f(x)','x · y','Largeur (m) · Aire (m²)','Temps (s) · Vitesse (m/s)','Temps (min) · Température (°C)'][n-19];
+ return `<section class="card" data-calculus><h3>${title}</h3><p>${task}</p>
+  <svg viewBox="0 0 300 196" role="img" aria-label="${title}" style="display:block;width:100%;max-width:460px;margin:auto;background:white;border-radius:12px"></svg>
+  <p><small>Axes horizontal et vertical · ${axes}</small></p>
+  ${controls.map(([label,min,max,step,v])=>`<label>${label} = <output></output><input type="range" min="${min}" max="${max}" step="${step}" value="${v}" style="display:block;width:100%;min-height:44px"></label>`).join('')}
+  <p role="status"></p><button type="button" data-reset-calculus>Revenir au départ</button>
+  <p>Revoir la méthode · ${mathSectionLinks([section])}</p></section>`;
+}
+function bindCalculusPanel(content,n){
+ const root=content.querySelector('[data-calculus]');
+ const sliders=[...root.querySelectorAll('input')];
+ function update(){
+  const values=sliders.map(slider=>Number(slider.value));
+  root.querySelectorAll('output').forEach((el,i)=>el.textContent=values[i].toLocaleString('fr-FR'));
+  const {art,reading}=calculusScene(n,...values);
+  root.querySelector('svg').innerHTML=art;
+  root.querySelector('[role=status]').textContent=reading;
+ }
+ sliders.forEach(s=>s.oninput=update);
+ root.querySelector('[data-reset-calculus]').onclick=()=>{sliders.forEach(s=>s.value=s.defaultValue);update();};
+ update();
+}
+
+function calculusTrial(n,round){
+ const k=2+round%7,b=1+round%3;
+ const fmt=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:4});
+ function task(question,choices,answer,hint,why){
+  return {title:'À toi de résoudre',question,choices,answer,hint,why};
+ }
+ switch(n){
+  case 19:return task(`Quelle est la somme infinie de premier terme 1 et de raison 1/${k} ?`,
+   [`${k}/${k+1}`,`${k}/${k-1}`,`1/${k}`],1,
+   ['La valeur absolue de la raison est-elle inférieure à 1 ?','Réduis 1 − q au même dénominateur, puis prends son inverse.'],
+   `La raison est comprise entre 0 et 1. La somme vaut 1/(1 − 1/${k}) = ${k}/${k-1}. Elle dépasse 1 puisque tous les termes sont positifs.`);
+  case 20:return task(`Quelle valeur en ${k} prolonge par continuité (x² − ${k*k})/(x − ${k}) ?`,
+   [String(2*k),'0',String(k)],0,
+   ['Factorise la différence de deux carrés.','Simplifie seulement pour x différent du point étudié.'],
+   `Hors du point exclu, le quotient vaut x + ${k}. Les deux limites valent ${2*k}, ce qui impose la valeur du prolongement.`);
+  case 21:{
+   const h=(b===2?-k:k)/10;
+   return task(`La tangente à y = x² en ${b} sert à estimer le carré de ${fmt(b+h)}. Quelle est l’erreur absolue ?`,
+    [fmt(Math.abs(h)),fmt(2*Math.abs(h)),fmt(h*h)],2,
+    ['Soustrais le point de contact à la nouvelle abscisse.','Quel terme du développement du carré manque dans la tangente ?'],
+    `Le pas vaut ${fmt(h)}. Le carré exact vaut ${fmt((b+h)**2)} et la tangente donne ${fmt(b*b+2*b*h)}. L’écart vaut ${fmt(h*h)}.`);
+  }
+  case 22:return task(`À quelle abscisse x(${2*k} − x) atteint-elle son maximum sur [0, ${k+1}] ?`,
+   ['0',String(k),String(k+1)],1,
+   ['Calcule la dérivée après développement.','Compare le sommet aux deux bornes.'],
+   `La dérivée ${2*k} − 2x passe de positive à négative en ${k}. Le sommet vaut ${k*k}, contre 0 à gauche et ${k*k-1} à droite.`);
+  case 23:return task(`La vitesse en m/s vaut t − ${k} de 0 à ${2*k} s. Quelle distance le mobile parcourt-il ?`,
+   [`${k*k} m`,'0 m',`${fmt(k*k/2)} m`],0,
+   ['Repère l’instant où la vitesse change de signe.','Deux triangles égaux donnent deux distances à additionner.'],
+   `Avant et après ${k} s, chaque triangle représente ${fmt(k*k/2)} m. Le déplacement vaut zéro et la distance vaut ${k*k} m.`);
+  case 24:return task(`Si y′ = −${k}y et y(0) = ${b}, quelle est la pente initiale ?`,
+   [String(k*b),'0',String(-k*b)],2,
+   ['Le taux demandé est y′(0).','Utilise directement l’équation au temps zéro.'],
+   `On remplace y(0) par ${b}. On obtient −${k} × ${b} = ${-k*b}. Cette pente négative concorde avec la décroissance initiale.`);
+ }
+}
+const calculusMock=[
+ ['Somme et reste',3,'Additionne 1, 1/4, 1/16, … Donne la limite des sommes, la somme des trois premiers termes et le reste après ces trois termes.',
+ 'La raison 1/4 a une valeur absolue inférieure à 1, donc la limite est 4/3 (1 pt). Les trois termes donnent 21/16 (1 pt). Il manque 4/3 − 21/16 = 1/48 (1 pt).'],
+ ['Continuité',3,'Pour x différent de −2, f(x)=(x²−4)/(x+2). On fixe f(−2)=1. La fonction est-elle continue en −2 ? Justifie une éventuelle correction.',
+ 'Pour x ≠ −2, les facteurs x+2 se simplifient et donnent x−2 (1 pt). Les limites à gauche et à droite valent −4 (1 pt). La valeur 1 diffère de cette limite. Il faut la remplacer par −4 (1 pt).'],
+ ['Tangente',3,'Écris la tangente de f(x)=x³ en 1, donne son estimation de 1,1³ et calcule l’erreur absolue.',
+ 'La pente vaut 3 et la tangente est y=1+3(x−1) (1 pt). En 1,1 elle donne 1,3 (1 pt). Le cube exact vaut 1,331. L’erreur absolue vaut 0,031 (1 pt).'],
+ ['Optimisation',4,'Un rectangle de périmètre 32 m doit avoir une largeur x comprise entre 2 et 6 m. Donne son aire maximale. Que devient ce maximum si la largeur peut aller de 2 à 10 m ?',
+ 'La longueur vaut 16−x et l’aire x(16−x) (1 pt). Sa dérivée 16−2x est positive avant 8 et négative après (1 pt). Sur le premier intervalle le maximum est atteint en 6 et vaut 60 m² (1 pt). Sur le second, 8 est admis et le maximum vaut 64 m² (1 pt).'],
+ ['Trajet',4,'Un mobile part de x(0)=3 m avec v(t)=t−2 en m/s, t en secondes. De 0 à 5 s, calcule position, déplacement et distance parcourue.',
+ 'Une primitive donne x(t)=3+t²/2−2t (1 pt). La vitesse change de signe à 2 s et x(2)=1 m (1 pt). À 5 s, x(5)=5,5 m, donc le déplacement vaut 2,5 m (1 pt). La distance vaut 2+4,5=6,5 m (1 pt).'],
+ ['Équilibre',3,'Résous T′=−0,5(T−18) avec T(0)=12. Contrôle les deux conditions et indique le sens d’évolution.',
+ 'L’écart T−18 vérifie une loi exponentielle et démarre à −6, donc T(t)=18−6 exp(−0,5t) (1 pt). On vérifie T(0)=12 et T′=3 exp(−0,5t)=−0,5(T−18) (1 pt). La dérivée est positive et l’écart tend vers zéro par valeurs négatives. T croît vers 18 (1 pt).']
+];
