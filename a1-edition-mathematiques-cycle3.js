@@ -137,3 +137,130 @@ Une valeur propre répétée ne garantit pas une base propre. Pour A(x,y)=(x+y,y
   lesson.revision=3;
  }
 });
+
+// Les graduations sont identiques sur les deux axes pour conserver les angles.
+const geometryModels=[
+ ['La piste la plus proche','Déplace H = (t, t) sur la droite bleue. Quand la distance depuis P = (3, 1) est-elle minimale ?',[['t',0,3,0.25,1]],2],
+ ['Deux mesures, combien de solutions ?','La première droite vérifie x + y = 2. Modifie la seconde, x + ay = c. Essaie a = 1 avec deux valeurs de c.',[['a',0,3,1,2],['c',1,3,1,3]],3],
+ ['L’aire et son orientation','Le carré unité gris est transformé par la matrice [[2, 1], [0, h]]. Fais passer h par zéro. Que devient le carré ?',[['h',-3,3,0.5,2]],2],
+ ['Une cible, deux coordonnées','Atteins la cible (2, 1) avec u = (1, 0) et v = (1, 1). Le premier déplacement vaut au, le second bv.',[['a',-2,2,1,-1],['b',-2,2,1,2]],1],
+ ['Les entrées invisibles','Pour T(x, y) = (x + 2y, 0), suis les entrées bleues (s − 2t, t). Garde s fixe en déplaçant t, puis règle s sur zéro.',[['s',-2,2,1,1],['t',-1,1,0.25,0]],3],
+ ['Une direction conservée','Compare v = (1, t) en bleu à Bv en rouge pour B = [[2, 1], [1, 2]]. Cherche les deux valeurs de t qui alignent les vecteurs.',[['t',-1.5,1.5,0.25,0]],2]
+];
+function geometryScene(n,a,b){
+ const blue='#105681',red='#aa361b',green='#13614b',ink='#21384a';
+ const fmt=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:3});
+ const [ox,oy,scale]=({13:[78,172,46],14:[104,141,34],15:[78,103,29],16:[150,103,30],17:[150,103,30],18:[102,148,30]})[n];
+ const X=x=>ox+scale*x,Y=y=>oy-scale*y,pt=([x,y])=>X(x)+','+Y(y);
+ const line=(p,q,color,width=2,dash=false)=>`<polyline points="${pt(p)} ${pt(q)}" fill="none" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ const dot=(p,c,r=4,empty=false)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${r}" fill="${empty?'none':c}" stroke="${c}" stroke-width="2"/>`;
+ const polygon=(points,c)=>`<polygon points="${points.map(pt).join(' ')}" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="2"/>`;
+ const label=(x,y,t,c=ink)=>`<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="12" fill="${c}">${t}</text>`;
+ const origin=[0,0];
+ let art='',reading='';
+ for(let i=-6;i<=6;i++){
+   const col=i?'#dce5eb':'#8196a6';
+   art+=line([i,-7],[i,7],col,1)+line([-7,i],[7,i],col,1);
+ }
+ art+=label(ox-13,oy+14,'0')+label(X(1)-3,oy+14,'1')+label(ox-13,Y(1)+4,'1')+label(281,oy-7,'x')+label(ox+5,13,'y');
+ if(n===13){
+   const H=[a,a],P=[3,1],d2=(3-a)**2+(1-a)**2;
+   art+=line([-1,-1],[4,4],blue)+line(H,P,red,2.5)+dot(H,blue)+dot(P,red)+label(X(a)-17,Y(a)-5,'H',blue)+label(X(3)+8,Y(1)+5,'P',red);
+   if(a===2)art+=line([2.18,2.18],[2.36,2],green)+line([2.36,2],[2.18,1.82],green);
+   reading=`PH² = ${fmt(d2)}. PH ≈ ${fmt(Math.sqrt(d2))}. Le produit (P − H)·(1, 1) vaut ${fmt(4-2*a)}. ${a===2?'Le résidu est orthogonal. Le minimum est atteint.':a<2?'Augmente t pour te rapprocher.':'Diminue t pour te rapprocher.'}`;
+ }else if(n===14){
+   art+=line([-4,6],[6,-4],blue,3)+line([b-5*a,5],[b+5*a,-5],red,2.5,true);
+   const y=a===1?null:(b-2)/(a-1);
+   if(y!==null)art+=dot([2-y,y],green);
+   reading=`Après soustraction, (${a} − 1)y = ${b-2}. ${y!==null?'Solution unique ('+fmt(2-y)+' ; '+fmt(y)+').':b===2?'Droites confondues. Tout couple (2 − t, t) convient.':'Droites parallèles distinctes. Aucune solution.'}`;
+ }else if(n===15){
+   art+=polygon([origin,[1,0],[1,1],[0,1]],'#697784')+polygon([origin,[2,0],[3,a],[1,a]],a<0?red:blue)+dot([2,0],blue)+dot([1,a],red);
+   reading=`Colonnes (2 ; 0) et (1 ; ${fmt(a)}). Déterminant = ${fmt(2*a)}. Aire = ${fmt(2*Math.abs(a))}. ${a===0?'L’image est un segment.':a<0?'Orientation inversée.':'Orientation conservée.'}`;
+ }else if(n===16){
+   const end=[a+b,b];
+   art+=line(origin,end,green,2,true)+line(origin,[a,0],blue,4)+line([a,0],end,red,4)+dot([2,1],green,8,true)+dot([a,0],blue)+dot(end,red);
+   reading=`Arrivée (${a+b} ; ${b}). ${b!==1?'Commence par régler b pour obtenir la hauteur 1.':a!==1?'La hauteur convient. Ajuste a pour obtenir 2 en abscisse.':'Cible atteinte. Ses coordonnées dans la base (u, v) sont (1, 1).'}`;
+ }else if(n===17){
+   const x=a-2*b;
+   art+=line([a-8,4],[a+8,-4],blue,2,true)+dot([a,0],red,8,true)+dot([x,b],blue);
+   reading=`Entrée (${fmt(x)} ; ${fmt(b)}). Sortie (${a} ; 0), entourée en rouge. ${a===0?'La droite bleue est le noyau.':'Toute la droite bleue donne cette même sortie.'}`;
+ }else{
+   const u=[1,a],v=[2+a,1+2*a],det=1-a*a;
+   art+=line(origin,v,red,4)+dot(v,red,7,true)+line(origin,u,blue,2.5)+dot(u,blue);
+   reading=`Bv = (${fmt(v[0])} ; ${fmt(v[1])}). Déterminant des colonnes v et Bv = ${fmt(det)}. ${det===0?'Vecteur propre pour λ = '+v[0]+(a===-1?'. Les deux points coïncident.':'.'):'Les deux directions diffèrent.'}`;
+ }
+ return {art,reading};
+}
+function geometryPanel(n){
+ const [title,task,controls,section]=geometryModels[n-13];
+ return `<section class="card" data-geometry><h3>${title}</h3><p>${task}</p>
+  <svg viewBox="0 0 300 206" role="img" aria-label="${title}" style="display:block;width:100%;max-width:460px;margin:auto;background:white;border-radius:12px;overflow:hidden"></svg>
+  ${controls.map(([label,min,max,step,v])=>`<label>${label} = <output></output><input type="range" min="${min}" max="${max}" step="${step}" value="${v}" style="display:block;width:100%;min-height:44px"></label>`).join('')}
+  <p role="status"></p><button type="button" data-reset-geometry>Revenir au départ</button>
+  <p>Revoir la méthode · ${mathSectionLinks([section])}</p></section>`;
+}
+function bindGeometryPanel(content,n){
+ const root=content.querySelector('[data-geometry]');
+ const sliders=[...root.querySelectorAll('input')];
+ function update(){
+  const values=sliders.map(slider=>Number(slider.value));
+  root.querySelectorAll('output').forEach((el,i)=>el.textContent=values[i].toLocaleString('fr-FR'));
+  const {art,reading}=geometryScene(n,...values);
+  root.querySelector('svg').innerHTML=art;
+  root.querySelector('[role=status]').textContent=reading;
+ }
+ sliders.forEach(s=>s.oninput=update);
+ root.querySelector('[data-reset-geometry]').onclick=()=>{sliders.forEach(s=>s.value=s.defaultValue);update();};
+ update();
+}
+
+function geometryTrial(n,round){
+ const k=2+round%7,b=1+round%3;
+ const pair=(x,y)=>`(${x} ; ${y})`;
+ function task(question,choices,answer,hint,why){
+   return {title:'À toi de résoudre',question,choices,answer,hint,why};
+ }
+ switch(n){
+  case 13:return task(`Quel est le projeté de ${pair(k+b,k-b)} sur la droite y = x ?`,
+   [pair(k,k),pair(k+b,k+b),pair(k-b,k-b)],0,
+   ['Prends v = (1 ; 1). Le projeté a la forme (t ; t).','Calcule le produit avec v puis divise par v·v.'],
+   `t = (${k+b} + ${k-b})/2 = ${k}. Le résidu ${pair(b,-b)} a des coordonnées de somme nulle. Il est donc perpendiculaire à v.`);
+  case 14:{
+   const c=2*k+b-2;
+   return task(`Combien de solutions réelles pour x + y = ${k} et 2x + 2y = ${c} ?`,
+    ['Aucune','Une seule','Une infinité'],b===2?2:0,
+    ['Compare la deuxième ligne au double de la première.','Si les coefficients disparaissent, compare encore les seconds membres.'],
+    `La soustraction donne 0 = ${c-2*k}. ${b===2?'Les deux lignes décrivent la même droite.':'Cette égalité est impossible.'}`);
+  }
+  case 15:return task(`Quel est le déterminant de [[${k}, ${b}], [1, −2]] ?`,
+   [String(2*k+b),String(-2*k-b),String(-2*k+b)],1,
+   ['Commence par le produit de la diagonale principale.','Soustrais le produit de l’autre diagonale.'],
+   `Le calcul donne ${k} × (−2) − ${b} × 1 = ${-2*k-b}. L’aire image du carré unité vaut ${2*k+b}.`);
+  case 16:return task(`Avec u = (1 ; 0) et v = (1 ; 1), quelles coordonnées donnent ${pair(k+b,b)} dans cette base ?`,
+   [pair(k+b,b),pair(k+2*b,b),pair(k,b)],2,
+   ['Écris au + cv = (a + c ; c).','La deuxième coordonnée fixe c.'],
+   `c = ${b} puis a = ${k+b} − ${b} = ${k}. La somme ${k}u + ${b}v redonne le point demandé.`);
+  case 17:return task(`Quel vecteur appartient au noyau de T(x, y) = (x + ${k}y, 0) ?`,
+   [pair(k*b,b),pair(-k*b,b),pair(b,-k*b)],1,
+   ['Une entrée du noyau donne le vecteur nul.','Il faut x = −'+k+'y.'],
+   `Avec ${pair(-k*b,b)}, la première composante vaut ${-k*b} + ${k} × ${b} = 0. La seconde est déjà nulle.`);
+  case 18:return task(`La matrice [[${k}, ${b}], [${b}, ${k}]] agit sur (1 ; −1). Quelle est la valeur propre associée ?`,
+   [String(k+b),String(k),String(k-b)],2,
+   ['Multiplie chaque ligne par la colonne (1 ; −1).','Compare la première composante à 1 et la seconde à −1.'],
+   `L’image vaut ${pair(k-b,b-k)} = ${k-b} × (1 ; −1). ${k===b?'La valeur propre zéro est permise, le vecteur de départ est non nul.':'Les deux coordonnées confirment le facteur.'}`);
+ }
+}
+const geometryMock=[
+ ['Projection',4,'Dans un repère orthonormé, projette P=(5,0) sur la droite de direction (1,2) passant par l’origine. Justifie la distance minimale.',
+ 'Avec v=(1,2), le coefficient est (P·v)/(v·v)=5/5=1 (1 pt). H=(1,2) (1 pt). Le résidu (4,−2) a une norme de √20 (1 pt). Son produit avec v vaut 4−4=0. Tout déplacement supplémentaire de sv ajoute 5s² au carré de la distance (1 pt).'],
+ ['Élimination',3,'Résous x+2y=7 et 3x+5y=18. Vérifie le couple obtenu.',
+ 'En enlevant trois fois la première ligne à la seconde, on obtient −y=−3 (1 pt). Donc y=3 et x=1 (1 pt). Les deux contrôles donnent 1+6=7 et 3+15=18 (1 pt).'],
+ ['Matrice et aire',3,'Pour A=[[1,3],[2,1]], calcule A(2,−1). Détermine le facteur d’aire et l’effet sur l’orientation.',
+ 'Le produit donne (2−3,4−1)=(−1,3) (1 pt). Le déterminant vaut 1−6=−5 (1 pt). Les aires sont multipliées par 5 et l’orientation est inversée (1 pt).'],
+ ['Base',3,'Justifie que u=(1,1) et v=(1,−1) forment une base du plan réel. Trouve les coordonnées de (5,1) dans cette base.',
+ 'Le déterminant des colonnes vaut −2, donc elles forment une base (1 pt). Les coefficients vérifient a+b=5 et a−b=1 (1 pt). Leur somme donne 2a=6, donc a=3 et b=2 (1 pt).'],
+ ['Noyau et image',3,'Pour T(x,y)=(x+3y,2x+6y), décris le noyau, l’image et le rang.',
+ 'Le noyau est dirigé par (−3,1) car x=−3y (1 pt). Toute sortie vaut (s,2s) et tout s est obtenu par (s,0) (1 pt). L’image est donc une droite, de dimension 1. Le rang vaut 1 (1 pt).'],
+ ['Directions propres',4,'Calcule les valeurs propres de B=[[3,1],[1,3]] et fournis un vecteur propre vérifié pour chacune.',
+ 'Le déterminant de B−λI vaut (3−λ)²−1 (1 pt). La factorisation (2−λ)(4−λ) donne 2 et 4 (1 pt). B(1,−1)=(2,−2) justifie la première direction (1 pt). B(1,1)=(4,4) justifie la seconde (1 pt).']
+];
