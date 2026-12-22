@@ -149,3 +149,128 @@ Multiplier par i revient à faire un quart de tour positif : i(a+ib)=−b+ia. À
   lesson.revision=3;
  }
 });
+
+// Les dessins et les lectures numériques partagent les mêmes paramètres.
+const algebraModels=[
+ ['Lire une inéquation', 'Déplace x dans 7 − 2x ≥ 3. Repère la dernière valeur admise.', 'x',-3,5,0.5,2,'reels','Nombres réels'],
+ ['Deux calculs à la suite','Prévois où le calcul de 1/(x² − 4) va s’arrêter. Teste les deux signes de x.', 'x',-4,4,0.5,-2,'ensembles','Applications et composition'],
+ ['Trou ou asymptote ?', 'Approche 2 par la gauche puis par la droite. Compare (x² − 4)/(x − 2) et 1/(x − 2).','x',1,3,0.05,1.75,'fonctions','Limites et fonctions continues'],
+ ['La moitié du signal','Le signal vaut 120 exp(−0,25t). Estime sa demi-vie, puis compare à 4 ln 2.', 'Temps en heures',0,10,0.1,2.8,'usuelles','Logarithme et exponentielle'],
+ ['Lire les projections','Fais tourner le rayon. Observe les signes du cosinus et du sinus à 30°, 150° et 210°.','Angle en degrés',0,360,15,150,'complexes','Argument et trigonométrie'],
+ ['Multiplier par i','Pars de z = 2 + i. Multiplie par i à chaque cran. Combien de quarts de tour ramènent au départ ?', 'Nombre de quarts de tour',0,4,1,1,'complexes','Nombres complexes']
+];
+function algebraFigure(n,v){
+ const fmt=x=>(Math.abs(x)<0.00005?0:x).toLocaleString('fr-FR',{maximumFractionDigits:4});
+ const blue='#124e76',red='#a53619',ink='#21384a',gray='#728698';
+ const line=(x,y,u,w,c=gray,dash=false,width=1.5)=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${w}" stroke="${c}" stroke-width="${width}" ${dash?'stroke-dasharray="4 3"':''}/>`;
+ const dot=(x,y,c=red,open=false)=>`<circle cx="${x}" cy="${y}" r="4" fill="${open?'white':c}" stroke="${c}" stroke-width="2"/>`;
+ const label=(x,y,t,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="12" font-family="system-ui,sans-serif">${t}</text>`;
+ const curve=(a,b,f,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.4" points="${Array.from({length:101},(_,i)=>f(a+(b-a)*i/100).join(',')).join(' ')}"/>`;
+ let art='',reading='';
+ if(n===7){
+   const X=x=>24+(x+3)*31;
+   art=label(148,35,'Solutions de 7 − 2x ≥ 3',blue)+line(24,92,272,92)+line(24,92,X(2),92,blue,false,6)+dot(X(2),92,blue);
+   for(let i=-3;i<=5;i++)art+=line(X(i),86,X(i),99,ink)+label(X(i),115,i);
+   art+=line(X(v),57,X(v),85,red)+dot(X(v),77)+label(148,153,'x = '+fmt(v)+'     →     '+fmt(7-2*v)+(v<=2?' ≥ 3':' < 3'),red);
+   reading=`Pour x = ${fmt(v)}, le membre de gauche vaut ${fmt(7-2*v)}. ${v===2?'Égalité, la borne est comprise.':v<2?'La condition est satisfaite.':'La condition échoue.'} Sur ℝ, la solution se prolonge vers la gauche sans limite.`;
+ }else if(n===8){
+   const y=v*v;
+   const values=[fmt(v),fmt(y),fmt(y-4),y===4?'interdit':fmt(1/(y-4))];
+   ['Entrée x','Carré x²','Retirer 4','Inverse'].forEach((t,i)=>{
+     const h=10+i*43,c=i===3&&y===4?red:blue;
+     art+=`<rect x="22" y="${h}" width="252" height="32" rx="8" fill="#edf4f8" stroke="${c}"/>`+label(87,h+21,t)+label(209,h+21,values[i],c);
+     if(i<3)art+=line(148,h+32,148,h+43,ink);
+   });
+   reading=`Le carré de ${fmt(v)} vaut ${fmt(y)}. ${y===4?'Le dénominateur est nul. Les deux valeurs −2 et 2 sont exclues.':'On peut inverser '+fmt(y-4)+'. Résultat arrondi si nécessaire, '+values[3]+'.'}`;
+ }else if(n===9){
+   const X=x=>148+122*(x-2),Y=y=>94-8*y,h=v-2;
+   art=line(26,94,270,94)+line(148,12,148,174,red,true)+line(26,Y(3),270,Y(5),blue,false,2.5);
+   for(const sign of [-1,1])art+=curve(0.1,1,t=>[X(2+sign*t),Y(sign/t)],red);
+   art+=dot(148,Y(4),blue,true)+label(14,86,1)+label(135,109,2)+label(281,109,3)+label(73,24,'Quotient',blue)+label(218,162,'Inverse',red);
+   if(h!==0)art+=line(X(v),12,X(v),174,gray,true)+dot(X(v),Y(v+2),blue)+(Math.abs(h)>=0.099?dot(X(v),Y(1/h)):'');
+   reading=h===0?'À x = 2, aucune des deux expressions n’est définie. Le cercle vide indique la valeur 4 du prolongement.':`x = ${fmt(v)}. Quotient en bleu, ${fmt(v+2)}. Inverse en rouge, ${fmt(1/h)}${Math.abs(h)<0.099?' (hors cadre, échelle de −10 à 10)':''}.`;
+ }else if(n===10){
+   const X=t=>38+23*t,Y=y=>154-y,signal=t=>120*Math.exp(-t/4);
+   art=line(38,25,38,154)+line(38,154,268,154)+line(38,94,268,94,gray,true)+label(19,38,120)+label(21,98,60)+label(21,157,0);
+   for(let i=0;i<=10;i+=2)art+=label(X(i),171,i);
+   art+=label(220,27,'Temps (h)')+curve(0,10,t=>[X(t),Y(signal(t))],blue)+line(X(v),Y(signal(v)),X(v),154,red,true)+dot(X(v),Y(signal(v)));
+   reading=`À ${fmt(v)} h, le signal vaut environ ${fmt(signal(v))}. Il ${signal(v)>60?'dépasse encore':'est passé sous'} la moitié du signal initial. La demi-vie vaut environ ${fmt(4*Math.log(2))} h.`;
+ }else{
+   const circle=n===11,r=circle?72:31,angle=v*Math.PI/180;
+   const [x,y]=circle?[Math.cos(angle),Math.sin(angle)]:[[2,1],[-1,2],[-2,-1],[1,-2],[2,1]][v];
+   const u=148+r*x,w=91-r*y;
+   art=`<circle cx="148" cy="91" r="${circle?r:r*Math.sqrt(5)}" fill="none" stroke="${gray}" stroke-width="1.5"/>`+
+     line(41,91,255,91)+line(148,9,148,173)+label(270,95,circle?'cos':'Re')+label(171,16,circle?'sin':'Im');
+   if(!circle)art+=line(148,91,210,60,gray,true)+dot(210,60,gray,true);
+   art+=line(u,w,u,91,red,true)+line(u,w,148,w,blue,true)+line(148,91,u,w,ink,false,2.4)+dot(u,91,blue)+dot(148,w,red)+dot(u,w,ink);
+   const radians=['0','π/12','π/6','π/4','π/3','5π/12','π/2','7π/12','2π/3','3π/4','5π/6','11π/12','π','13π/12','7π/6','5π/4','4π/3','17π/12','3π/2','19π/12','5π/3','7π/4','11π/6','23π/12','2π'];
+   reading=circle?`${v}° = ${radians[v/15]} rad. Abscisse cos ≈ ${fmt(x)}. Ordonnée sin ≈ ${fmt(y)}.`:
+     `Après ${v} quart${v>1?'s':''} de tour, on lit (${x} ; ${y}). Le module reste √5. ${v===4?'On retrouve 2 + i car i⁴ = 1.':'Le point de départ est (2 ; 1).'}`;
+ }
+ return {art,reading};
+}
+function algebraPanel(n){
+ const [title,task,axis,min,max,step,start]=algebraModels[n-7];
+ return `<section class="card" data-algebra><h3>${title}</h3><p>${task}</p>
+   <svg viewBox="0 0 296 184" role="img" aria-label="${title}" style="display:block;width:100%;max-width:440px;margin:auto;background:white;border-radius:12px"></svg>
+   <label>${axis} = <output></output><input type="range" min="${min}" max="${max}" step="${step}" value="${start}" style="display:block;width:100%;min-height:44px"></label>
+   <p role="status"></p><button type="button" data-reset-model>Revenir au départ</button></section>`;
+}
+function bindAlgebraPanel(content,n){
+ const root=content.querySelector('[data-algebra]'),slider=root.querySelector('input');
+ const update=()=>{
+   const v=Number(slider.value),{art,reading}=algebraFigure(n,v);
+   root.querySelector('svg').innerHTML=art;
+   root.querySelector('output').textContent=v.toLocaleString('fr-FR');
+   root.querySelector('[role=status]').textContent=reading;
+ };
+ slider.oninput=update;
+ root.querySelector('[data-reset-model]').onclick=()=>{slider.value=slider.defaultValue;update();};
+ update();
+}
+
+function algebraTrial(n,round){
+ const k=2+round%7,b=1+round%4;
+ function task(question,choices,answer,hint,why){
+   return {title:'À toi de résoudre',question,choices,answer,hint,why};
+ }
+ switch(n){
+  case 7:return task(`Résous ${k*b+3} − ${b===1?"":b}x ≥ 3 dans ℝ.`,[`x ≥ ${k}`,`x ≤ ${k}`,`x < ${k}`],1,
+    ['Soustrais 3 aux deux membres.','Quel est le signe du coefficient de x ?'],
+    `−${b===1?"":b}x ≥ −${k*b}. La division par −${b} inverse l’ordre et conserve l’égalité. À ${k}, le premier membre vaut 3.`);
+  case 8:return task(`Pour f(x) = ${k} − x puis g(y) = 1/√y, quelles entrées réelles sont admises ?`,
+    [`x ≤ ${k}`,`x > ${k}`,`x < ${k}`],2,
+    ['La racine exige un nombre positif ou nul.','Que devient le dénominateur à la borne ?'],
+    `La racine doit être définie et non nulle. Il faut ${k} − x > 0, donc x < ${k}.`);
+  case 9:return task(`Quels sont les zéros de x² − ${2*k+1}x + ${k*(k+1)} ?`,
+    [`${k} et ${k+1}`,`−${k} et −${k+1}`,`${k-1} et ${k+2}`],0,
+    ['Développe (x − u)(x − v).','Vérifie à la fois la somme et le produit.'],
+    `${k} + ${k+1} = ${2*k+1} et ${k} × ${k+1} = ${k*(k+1)}. Le produit (x − ${k})(x − ${k+1}) s’annule à ces deux valeurs.`);
+  case 10:return task(`Quand exp(−t/${k}) atteint-elle 1/${k+1} ?`,
+    [`−${k} ln ${k+1}`,`${k} ln ${k+1}`,`(ln ${k+1})/${k}`],1,
+    ['Prends ln des deux côtés.','ln(1/u) = −ln u pour u positif.'],
+    `−t/${k} = −ln ${k+1}. Multiplie les deux membres par −${k}. Le temps est positif, comme prévu pour une décroissance depuis 1.`);
+  case 11:return task(`Quelle est la période fondamentale de ${b} + 3 cos(${k}t) ?`,
+    [`2π × ${k}`,`π/${k}`,`2π/${k}`],2,
+    ['Un tour complet ajoute 2π à l’angle.','Quelle est la variation de l’angle pendant T ?'],
+    `Le décalage ${b} et l’amplitude 3 ne changent pas la période. Le premier tour donne ${k}T = 2π.`);
+  case 12:return task(`Quel point représente i(${k} + ${b===1?"":b}i) ?`,
+    [`(−${b} ; ${k})`,`(${b} ; −${k})`,`(−${k} ; −${b})`],0,
+    ['Distribue i sur les deux termes.','Le terme contenant i² devient réel.'],
+    `On obtient ${k}i − ${b}. Le quart de tour positif envoie (a ; b) sur (−b ; a).`);
+ }
+}
+const algebraMock=[
+ ['Inéquation',3,'Une carte de 26 € perd 4 € par trajet. Combien de trajets entiers au maximum permettent de garder au moins 7 € ?',
+ '26 − 4n ≥ 7 (1 pt), donc −4n ≥ −19 et n ≤ 4,75 (1 pt). On garde 4 trajets, car il reste 10 € après quatre et 6 € après cinq (1 pt).'],
+ ['Composition',3,'Une machine accepte x entre 0 et 9 inclus, puis calcule √(8 − 2x). Donne son domaine effectif et toutes ses sorties. Peut-elle afficher 2 ?',
+ '8 − 2x ≥ 0 impose 0 ≤ x ≤ 4 compte tenu de la machine (1 pt). Pour 0 ≤ y ≤ √8, x = (8 − y²)/2 appartient à cet intervalle et redonne y. Les sorties sont exactement comprises entre 0 et √8 (1 pt). Pour y = 2 on trouve x = 2 (1 pt).'],
+ ['Fonction rationnelle',4,'Étudie (x² − 16)/(x − 4). Donne le domaine, la formule simplifiée, le signe et la nature du point exclu.',
+ '4 est exclu (1 pt). Le numérateur vaut (x − 4)(x + 4), donc il reste x + 4 sur le domaine (1 pt). Le quotient est négatif avant −4, nul en −4, positif après −4 sauf en 4 (1 pt). Sa limite en 4 vaut 8, donc il y a un trou en (4 ; 8) (1 pt).'],
+ ['Décroissance',3,'À quelle date le signal 90 exp(−t/6) atteint-il 30, avec t en heures ? Donne la valeur exacte et vérifie.',
+ 'Après division par 90, exp(−t/6) = 1/3 (1 pt). Le logarithme donne −t/6 = −ln 3, donc t = 6 ln 3 h (1 pt). On retrouve 90 exp(−ln 3) = 90/3 = 30 (1 pt).'],
+ ['Signal périodique',4,'Pour h(t) = 4 − 2 cos(πt/3), détermine amplitude, période, maximum et première date du maximum à partir de t = 0.',
+ 'Amplitude 2 (1 pt). La période est 2π/(π/3) = 6 (1 pt). Le signe négatif place le maximum à cos = −1, soit h = 6 (1 pt). Pour la première fois πt/3 = π, donc t = 3 (1 pt).'],
+ ['Plan complexe',3,'Pour z = −2 − 2i, donne le module, un argument et les coordonnées après multiplication par i.',
+ 'Le module vaut √8 = 2√2 (1 pt). Les coordonnées sont négatives et égales, donc 5π/4 est un argument (1 pt). Le produit −2i − 2i² = 2 − 2i donne (2 ; −2) (1 pt).']
+];

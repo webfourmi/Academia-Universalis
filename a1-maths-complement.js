@@ -595,6 +595,7 @@ function showMathAnnualIndex(content){
  ).join('');
  content.innerHTML='<section class="card"><h3>Programme de première année</h3><p>'+done+' leçons autoévaluées sur '+total+'. Tu peux suivre les cycles dans l’ordre ou ouvrir une leçon directement.</p><p><a href="docs/Academia_Universalis_Mathematiques_Annee1.pdf" target="_blank" rel="noopener">Programme de référence (PDF)</a></p><button type="button" data-math-year-open="diagnostic">Diagnostic facultatif</button></section>'+catalogue+
   '<section class="card"><h3>Épreuve annuelle</h3><p>Un problème inédit mêle plusieurs méthodes, sans devoir consulter les sources externes.</p><button type="button" data-math-year-exam="math-annee1-examen">Ouvrir l’épreuve annuelle · sur 20</button></section>';
+ mountFoundationMock(content.querySelector('#math-a1-c2').closest('section'),2);
  content.querySelectorAll('[data-math-year-open]').forEach(x=>x.onclick=()=>showMath(x.dataset.mathYearOpen));
  content.querySelectorAll('[data-math-year-exam]').forEach(x=>x.onclick=()=>{showWrittenProjects();jumpToStudySection('project-'+x.dataset.mathYearExam);});
 }

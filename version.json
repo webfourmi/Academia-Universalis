@@ -1,7 +1,11 @@
 {
-  "version": "1.18.0",
-  "note": "Mathématiques · Les six cours du cycle I précisent les étapes de démonstration. Chaque laboratoire propose des exercices à données variables et deux indices. Un examen blanc sur 20 complète l’épreuve existante.",
+  "version": "1.19.0",
+  "note": "Mathématiques · Les six cours du cycle II ajoutent des exemples guidés, des figures manipulables et des exercices à indices. Un examen blanc de 45 minutes sur 20 complète l’épreuve du cycle.",
   "history": [
+    {
+      "version": "1.18.0",
+      "note": "Mathématiques · Les six cours du cycle I précisent les étapes de démonstration. Chaque laboratoire propose des exercices à données variables et deux indices. Un examen blanc sur 20 complète l’épreuve existante."
+    },
     {
       "version": "1.17.0",
       "note": "Biologie marine · Le cycle IV, L’avenir de l’océan, complète l’année avec huit cours, quarante questions, un examen sur 20, huit vidéos guidées en français, huit planches manipulables, huit observations comparées et huit missions scientifiques."
