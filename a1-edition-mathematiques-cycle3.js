@@ -8,7 +8,11 @@ La méthode de Gauss transforme les équations en un système plus facile à lir
     `Dans x+y=5 et 2x−y=1, on prend le coefficient 1 de x dans la première ligne comme pivot. C’est le terme non nul qui sert à éliminer x de la ligne suivante. En retranchant deux fois la première ligne à la seconde, on obtient (2−2)x+(−1−2)y=1−2×5, donc −3y=−9. On en déduit y=3 et, par retour à la première équation, x=2. Vérifie les deux mesures : 2+3=5 et 2×2−3=1.
 
 Si le coefficient proposé comme pivot est nul, on cherche dans la même colonne une ligne disponible dont le coefficient est non nul. On peut la remonter par permutation. Si toutes les lignes disponibles ont zéro dans cette colonne, on avance à la suivante. Une ligne 0=1 obtenue après élimination établit une contradiction. Elle signifie qu’aucune paire ne satisfaisait le système initial.`,
-    `Compare maintenant x+2y=4 et 3x+6y=c. Soustraire trois fois la première ligne à la seconde donne 0=c−12. Si c=13, on lit 0=1. Les deux droites sont parallèles et distinctes. Si c=12, la ligne 0=0 est satisfaite par tous les nombres. Elle n’ajoute aucune condition, mais la première ligne reste à respecter.
+    `Fais varier la seconde mesure. Prenons x+y=4 et 2x+ay=10. En soustrayant deux fois la première ligne à la seconde, on obtient (a−2)y=2. Avant de diviser, sépare deux cas. Pour a=3, y=2 puis x=2. Pour a=2, la ligne demande 0=2. On ne peut pas réparer cette contradiction en choisissant une autre valeur de x.
+
+Si le second capteur affiche 8 au lieu de 10 et si a=2, la dernière ligne devient 0=0. Elle n’impose aucune nouvelle condition. La première mesure reste valable. Choisir y=t impose x=4−t, et chaque réel t donne une solution. Pour déterminer les deux inconnues, il faut une mesure qui distingue ces solutions. Le capteur x−y le ferait puisque sa lecture 4−2t varie avec t.
+
+Compare maintenant x+2y=4 et 3x+6y=c. Soustraire trois fois la première ligne à la seconde donne 0=c−12. Si c=13, on lit 0=1. Les deux droites sont parallèles et distinctes. Si c=12, la ligne 0=0 est satisfaite par tous les nombres. Elle n’ajoute aucune condition, mais la première ligne reste à respecter.
 
 Pour décrire toutes les solutions du cas c=12, pose y=t, où t est un réel quelconque. Alors x=4−2t. Les paires (4−2t ; t) conviennent, puisque leur substitution donne 4 dans la première équation et 12 dans la seconde. Réciproquement, toute solution a une valeur y=t et la première ligne force x=4−2t. On a ainsi établi à la fois que le paramétrage ne produit aucun intrus et qu’il n’oublie aucune solution.`
    ],
@@ -26,6 +30,10 @@ Pour décrire toutes les solutions du cas c=12, pose y=t, où t est un réel que
 
 Soient A=[[1,2],[0,1]] et B=[[3,1],[2,4]]. Pour l’entrée en première ligne et seconde colonne de AB, prends la première ligne de A, (1 ; 2), et la seconde colonne de B, (1 ; 4). Leur produit scalaire vaut 1×1+2×4=9. En calculant les trois autres entrées de la même façon, on obtient [[7,9],[2,4]].`,
     `Pour une matrice carrée [[a,b],[c,d]], les colonnes sont les images des vecteurs de la base usuelle. Le carré unité devient le parallélogramme construit sur (a ; c) et (b ; d). Son aire signée vaut ad−bc, le déterminant. On peut lire le signe en regardant l’ordre des colonnes. Ainsi [[0,1],[1,0]] échange les axes, garde l’aire et inverse l’orientation : son déterminant vaut −1.
+
+Écris M=[[2,1],[0,−1]]. Son action se lit colonne par colonne. Le déplacement horizontal unité devient u=(2,0), le vertical devient v=(1,−1). Le point (3,2) demande donc trois pas u et deux pas v, soit (8,−2). Vérifie ligne par ligne, 2×3+1×2=8 et 0×3−1×2=−2.
+
+Pour tracer l’image du carré, relie dans l’ordre 0, u, u+v et v, puis ferme la figure. La base mesure 2 et la hauteur 1. L’aire vaut 2 tandis que le déterminant vaut −2. Le signe indique que le parcours des sommets a changé de sens. Si l’on remplace le 1 de la seconde colonne par 5, le bord supérieur de l’image initiale reste en place et le bord inférieur glisse horizontalement. La hauteur et l’aire restent inchangées.
 
 Si les deux colonnes sont colinéaires, le parallélogramme s’aplatit et son aire est nulle. Par exemple, [[1,2],[2,4]] envoie les deux vecteurs de base dans la même direction. Son déterminant vaut 4−4=0 et la transformation ne peut pas retrouver une entrée unique à partir de sa sortie.`,
     `Une matrice carrée est inversible si son déterminant est non nul. Elle représente alors une transformation que l’on peut défaire. Pour deux matrices carrées de même ordre, det(AB)=det(A) det(B). En dimension deux, cette formule exprime notamment que les facteurs d’aire et les changements d’orientation se composent.
@@ -48,7 +56,11 @@ Pour tester l’indépendance, cherche maintenant quand a u+b v donne zéro. La 
     `Un sous-espace d’un espace vectoriel contient zéro et garde le résultat des sommes et des multiplications par des scalaires. La droite y=2x est l’ensemble des vecteurs t(1 ; 2), avec t réel. Elle contient zéro pour t=0. Ajouter deux de ces vecteurs donne (t₁+t₂)(1 ; 2) et en multiplier un par k donne (kt)(1 ; 2). Ces deux résultats sont encore sur la droite.
 
 La droite y=2x+1 a la même direction, mais le point (0 ; 0) n’y appartient pas. Elle échoue donc au premier test. Une contrainte linéaire homogène, où le membre droit est zéro, permet ici de garder la stabilité. Un décalage indépendant des coordonnées change la situation.`,
-    `Une base d’un espace engendre cet espace et est indépendante. L’engendrement garantit l’existence des coordonnées. Pour leur unicité, suppose qu’un même vecteur possède deux jeux de coefficients. Soustrais les deux écritures. Tu obtiens une combinaison nulle, et l’indépendance oblige tous les écarts de coefficients à être nuls. Le nombre de vecteurs d’une base est la dimension de l’espace.
+    `Dans ℝ³, étudie le plan 2x−y+z=0. Choisis les coordonnées libres y=s et z=t. On obtient x=(s−t)/2. Tout vecteur du plan est donc s(1/2,1,0)+t(−1/2,0,1). Réciproquement, remplacer x,y,z dans l’équation donne s−t−s+t=0 pour tout couple (s,t). Les deux vecteurs engendrent exactement le plan.
+
+Reste à exclure une redondance. Si cette combinaison vaut zéro, sa deuxième coordonnée impose s=0 et la troisième impose t=0. La famille est libre. Les deux tests réunis donnent une base et la dimension 2. Pour éviter les fractions, on peut doubler chaque vecteur. Les coefficients d’un point donné sont alors divisés par deux.
+
+Une base d’un espace engendre cet espace et est indépendante. L’engendrement garantit l’existence des coordonnées. Pour leur unicité, suppose qu’un même vecteur possède deux jeux de coefficients. Soustrais les deux écritures. Tu obtiens une combinaison nulle, et l’indépendance oblige tous les écarts de coefficients à être nuls. Le nombre de vecteurs d’une base est la dimension de l’espace.
 
 Dans ℝ³, les vecteurs (1 ; 0 ; 0) et (0 ; 1 ; 0) sont indépendants : leurs coefficients se lisent séparément. Leurs combinaisons ont toujours une troisième coordonnée nulle. Ils forment donc une base du plan z=0, de dimension 2. Ils ne peuvent pas produire (0 ; 0 ; 1), qui appartient à ℝ³. La mention de l’espace visé fait partie de la réponse.`
    ],
@@ -68,7 +80,11 @@ Si le dispositif ajoute un décalage constant b≠0 au produit Ax, sa sortie au 
     `Dans ℝ², prends les vecteurs de base e₁=(1 ; 0) et e₂=(0 ; 1). Si T(e₁)=(1 ; 0) et T(e₂)=(2 ; 0), la linéarité impose T(x,y)=xT(e₁)+yT(e₂)=(x+2y ; 0). Les coordonnées de ces deux images sont les colonnes de la matrice [[1,2],[0,0]]. Dans d’autres bases, les colonnes se lisent de la même façon, avec les coordonnées mesurées dans la base d’arrivée.
 
 Ainsi T(1,2)=(5 ; 0). La matrice indique à la fois comment prédire une sortie et quelles directions contribueront de la même façon. Ici chaque colonne est horizontale, ce qui annonce que les sorties sont toutes sur un même axe.`,
-    `Le noyau est l’ensemble des entrées envoyées sur zéro. Ici x+2y=0 donne (x ; y)=t(−2 ; 1). L’image est l’ensemble des sorties. Comme T(a,0)=(a ; 0) pour tout réel a, elle est exactement l’axe horizontal. Sa dimension, appelée rang, vaut 1. La dimension du noyau vaut aussi 1, ce qui vérifie le théorème du rang : en dimension finie, dimension de départ = dimension du noyau + rang.
+    `Pour comprendre ce que perd une mesure, prends F(x,y)=(x−y,2x−2y). Ses deux colonnes (1,2) et (−1,−2) sont opposées. Toutes les sorties ont la forme (s,2s). Est-ce toute cette droite ? Oui, car l’entrée (s,0) réalise n’importe quelle valeur de s. Une sortie (3,5) est donc impossible, alors que (3,6) possède une infinité d’antécédents (3+t,t).
+
+Compare deux entrées u et v. Par linéarité, F(u)=F(v) équivaut à F(u−v)=0. Or F(x,y)=0 revient à x=y. On peut déplacer l’entrée de n’importe quel multiple de (1,1) sans changer la lecture. Cette direction invisible explique à la fois pourquoi on ne retrouve pas l’entrée et pourquoi toutes les solutions pour (3,6) dépendent d’un seul paramètre.
+
+Le noyau est l’ensemble des entrées envoyées sur zéro. Ici x+2y=0 donne (x ; y)=t(−2 ; 1). L’image est l’ensemble des sorties. Comme T(a,0)=(a ; 0) pour tout réel a, elle est exactement l’axe horizontal. Sa dimension, appelée rang, vaut 1. La dimension du noyau vaut aussi 1, ce qui vérifie le théorème du rang : en dimension finie, dimension de départ = dimension du noyau + rang.
 
 Par linéarité, T(u)=T(v) équivaut à T(u−v)=0. Une variation d’entrée suivant le noyau est donc invisible à la sortie. Par exemple T(1,2) et T(−1,3) donnent la même valeur (5 ; 0), car les deux entrées diffèrent de (−2 ; 1). Dans le cas général, T est injective exactement quand son noyau se réduit à zéro. Ici, mesurer la sortie ne permet pas de retrouver une entrée unique.`
    ],
@@ -88,7 +104,13 @@ Si λ>0, la transformation garde le sens de v. Si λ<0, elle l’inverse. Pour �
     `Réarrange Av=λv sous la forme (A−λI)v=0, où I est la matrice qui laisse chaque vecteur inchangé. Pour obtenir une solution v non nulle, la matrice A−λI doit avoir un noyau non trivial. Son déterminant doit donc être nul. Après avoir trouvé une valeur λ, résous l’équation du noyau pour obtenir les directions correspondantes.
 
 Avec A=[[2,1],[0,3]], le déterminant vaut (2−λ)(3−λ). Pour λ=2, l’égalité Av=2v impose y=0, donc (1 ; 0) est un vecteur propre. Pour λ=3, la première coordonnée impose 2x+y=3x, donc y=x et (1 ; 1) convient. Vérifie A(1 ; 1)=(3 ; 3). Ces deux vecteurs sont indépendants et forment ici une base propre.`,
-    `Le calcul des valeurs propres doit préciser le corps utilisé. En coordonnées réelles, un quart de tour n’a pas de vecteur propre non nul : il envoie chaque direction sur une perpendiculaire. Les itérations, elles, se lisent directement sur un vecteur propre : Aⁿv=λⁿv. Si les vecteurs propres forment une base, on peut décomposer toute entrée et suivre chaque composante ainsi.
+    `Une matrice non triangulaire oblige à calculer le déterminant entier. Prenons B=[[2,1],[1,2]]. Les deux termes diagonaux égaux à 2 pourraient faire croire que 2 est valeur propre. Pourtant det(B−λI)=(2−λ)²−1=(1−λ)(3−λ). Les valeurs propres sont 1 et 3.
+
+Pour λ=1, la première ligne demande x+y=0. La seconde répète la même contrainte. Le choix x=1 donne (1,−1). Pour λ=3, on lit −x+y=0. Le choix x=1 donne (1,1). Contrôle directement B(1,−1)=(1,−1) et B(1,1)=(3,3). L’une des diagonales du plan reste fixe et l’autre est étirée d’un facteur trois.
+
+Le vecteur (2,0) est la somme de ces deux vecteurs propres. Après deux applications, il devient (1,−1)+9(1,1)=(10,8). Vérifie par deux produits successifs, d’abord (4,2) puis (10,8).
+
+Le calcul des valeurs propres doit préciser le corps utilisé. En coordonnées réelles, un quart de tour n’a pas de vecteur propre non nul : il envoie chaque direction sur une perpendiculaire. Les itérations, elles, se lisent directement sur un vecteur propre : Aⁿv=λⁿv. Si les vecteurs propres forment une base, on peut décomposer toute entrée et suivre chaque composante ainsi.
 
 Une valeur propre répétée ne garantit pas une base propre. Pour A(x,y)=(x+y,y), le déterminant de A−λI vaut (1−λ)². Pour λ=1, l’équation impose y=0, donc on ne dispose que d’une droite propre. Partant de (0 ; 1), on obtient (1 ; 1), puis (2 ; 1). Comme l’ordonnée reste 1, on ajoute 1 à l’abscisse à chaque pas et la sortie après n pas vaut (n ; 1). La norme grandit malgré une seule valeur propre, de module 1. Avant d’utiliser les valeurs propres pour prévoir des itérations, vérifie que la décomposition utilisée est possible.`
    ],
@@ -112,6 +134,6 @@ Une valeur propre répétée ne garantit pas une base propre. Pour A(x,y)=(x+y,y
   mathFoundationSummaries[id]=mathAnnualMarkup(chapter.summary);
   mathFoundationQuizComplements[id]=chapter.questions.map(([section,question,options,answer,why])=>
    [0,section,mathAnnualMarkup(question),options.map(mathAnnualMarkup),answer,mathAnnualMarkup(why)]);
-  lesson.revision=(lesson.revision??1)+1;
+  lesson.revision=3;
  }
 });
