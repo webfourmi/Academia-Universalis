@@ -150,7 +150,7 @@ function showMicroscope(){
  const state=scopeSession,i=state.index,s=scopeSlides[i],p=s.photo;
  const levels=['Essentiel','Universitaire','Recherche'];
  const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
- const third=i>=cycleThreeStart,second=i>=cycleOneSize,start=third?cycleThreeStart:second?cycleOneSize:0,end=third?scopeSlides.length:second?cycleThreeStart:cycleOneSize,total=end-start;
+ const fourth=i>=cycleFourStart,third=i>=cycleThreeStart,second=i>=cycleOneSize,start=fourth?cycleFourStart:third?cycleThreeStart:second?cycleOneSize:0,end=fourth?scopeSlides.length:third?cycleFourStart:second?cycleThreeStart:cycleOneSize,total=end-start;
  const score=()=>scopeSlides.slice(start,end).filter((x,j)=>state.answers[start+j]===x.answer).length;
  const indices=second?Array.from({length:total},(_,j)=>start+j):[i-i%2,i-i%2+1];
  v.innerHTML=`<section class="au-scope">
@@ -159,7 +159,8 @@ function showMicroscope(){
  <nav class="scope-row" aria-label="Cycle de biologie marine">
  <button data-cycle="0" aria-pressed="${!second}">Cycle I · Plancton</button>
  <button data-cycle="1" aria-pressed="${second&&!third}">Cycle II · Écosystèmes</button>
- <button data-cycle="2" aria-pressed="${third}">Cycle III · Stratégies</button></nav>
+ <button data-cycle="2" aria-pressed="${third&&!fourth}">Cycle III · Stratégies</button>
+ <button data-cycle="3" aria-pressed="${fourth}">Cycle IV · Océan</button></nav>
  ${second?'<h3>Cours '+(i-cycleOneSize+9)+' · '+s.habitat+'</h3>':`
  <div class="scope-row">${levels.map((level,j)=>`<button data-slide="${j*2}" aria-pressed="${Math.floor(i/2)===j}">${level}</button>`).join('')}</div>`}
  <div class="scope-row">${indices.map(j=>`<button data-slide="${j}" aria-pressed="${i===j}">${second?scopeSlides[j].habitat:'Lame '+(j+1)}${state.answers[j]===scopeSlides[j].answer?' ✓':''}</button>`).join('')}</div>
@@ -181,7 +182,7 @@ function showMicroscope(){
   const heading=v.querySelector('.au-scope h2');
   heading.focus();heading.scrollIntoView({block:'center'});
  }
- root.querySelectorAll('[data-cycle]').forEach(b=>b.onclick=()=>move([0,cycleOneSize,cycleThreeStart][+b.dataset.cycle]));
+ root.querySelectorAll('[data-cycle]').forEach(b=>b.onclick=()=>move([0,cycleOneSize,cycleThreeStart,cycleFourStart][+b.dataset.cycle]));
  root.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>move(+b.dataset.slide));
  q('[data-restart]').onclick=()=>{state.answers.fill(undefined,start,end);move(start);};
  mountScopeImage(root,s);

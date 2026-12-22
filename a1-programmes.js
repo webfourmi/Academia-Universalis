@@ -12,7 +12,7 @@ const a1SubjectIndex=[
  ['chinois','Chinois et civilisation','Communiquer en mandarin débutant et contextualiser les sources culturelles.'],
  ['methode','Méthodologie','De la question de départ au dossier reproductible.'],
  ['informatique','Informatique','Programmer et tester, de Python aux systèmes embarqués.'],
- ['biologie-marine','Biologie marine','Comprendre la vie océanique en vingt-quatre cours et trois examens sur 20.']
+ ['biologie-marine','Biologie marine','Comprendre la vie océanique en trente-deux cours et quatre examens sur 20.']
 ];
 
 function showA1Course(key){
@@ -41,7 +41,7 @@ function a1SubjectBlocks(key){
   case 'economie':return a1EconomieBlocks;
   case 'chinois':return a1ChinoisSupplement.blocks;
   case 'methode':return a1MethodeSupplement.blocks;
-  case 'biologie-marine':return [['1','Cycle I · Les fondements de la biologie marine',marineCycleOneIds],...(typeof marineCycleTwoIds==='undefined'?[]:[['2','Cycle II · Les écosystèmes marins',marineCycleTwoIds]]),...(typeof marineCycleThreeIds==='undefined'?[]:[['3','Cycle III · Les stratégies du vivant',marineCycleThreeIds]])];
+  case 'biologie-marine':return [['1','Cycle I · Les fondements de la biologie marine',marineCycleOneIds],...(typeof marineCycleTwoIds==='undefined'?[]:[['2','Cycle II · Les écosystèmes marins',marineCycleTwoIds]]),...(typeof marineCycleThreeIds==='undefined'?[]:[['3','Cycle III · Les stratégies du vivant',marineCycleThreeIds]]),...(typeof marineCycleFourIds==='undefined'?[]:[['4','Cycle IV · L’avenir de l’océan',marineCycleFourIds]])];
   default:return null;
  }
 }
@@ -74,6 +74,7 @@ function a1GeneralWrittenProjects(){
   ...[...(a1MethodeSupplement.semesterExams||[]),a1MethodeSupplement.exam].map(project=>({...project,course:'methode'})),
   ...(typeof marineCycleTwoExam==="undefined"?[]:[marineCycleTwoExam]),
   ...(typeof marineCycleThreeExam==="undefined"?[]:[marineCycleThreeExam]),
+  ...(typeof marineCycleFourExam==="undefined"?[]:[marineCycleFourExam]),
   marineCycleOneExam
  ].map(project=>({...project,a1Graded:true}));
 }

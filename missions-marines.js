@@ -83,14 +83,15 @@ const marineSurveys=[
 ];
 
 function showMarineSurvey(id){
- const third=id==='strategies'||marineCycleThreeIds.includes(id);
- const ids=third?marineCycleThreeIds:marineCycleTwoIds,plates=third?strategyPlates:ecosystemPlates;
- const surveys=third?strategySurveys:marineSurveys,start=third?17:9;
+ const fourth=id==='avenir'||marineCycleFourIds.includes(id);
+ const third=fourth||id==='strategies'||marineCycleThreeIds.includes(id);
+ const ids=fourth?marineCycleFourIds:third?marineCycleThreeIds:marineCycleTwoIds,plates=fourth?oceanPlates:third?strategyPlates:ecosystemPlates;
+ const surveys=fourth?oceanSurveys:third?strategySurveys:marineSurveys,start=fourth?25:third?17:9;
  const i=ids.indexOf(id);
  if(i<0){
   const count=ids.filter(key=>S.diveReports?.[key]?.submitted).length;
   v.innerHTML=`<section class="sea-mission"><button data-first>‹ Plongée du cycle I</button>
-   <h2 tabindex="-1">Missions scientifiques</h2><p>Cycle ${third?'III':'II'} · ${count} / 8 comptes rendus terminés</p>
+   <h2 tabindex="-1">Missions scientifiques</h2><p>Cycle ${fourth?'IV':third?'III':'II'} · ${count} / 8 comptes rendus terminés</p>
    <p>Choisis une mission. Propose une hypothèse, compare trois relevés puis confronte ton compte rendu au corrigé. Les observations et les mesures sont simulées.</p>
    <div class="sea-trips">${surveys.map((m,j)=>{
     const key=ids[j],record=S.diveReports?.[key];
@@ -100,7 +101,7 @@ function showMarineSurvey(id){
   v.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>showSpace('Plongée virtuelle',b.dataset.trip));
   v.querySelector('h2').focus();return;
  }
- const m=surveys[i],plate=plates[id],source=(third?strategyReferences:ecosystemSources)[i][m.source],deep=!third&&i===7;
+ const m=surveys[i],plate=plates[id],source=(fourth?oceanReferences:third?strategyReferences:ecosystemSources)[i][m.source],deep=!third&&i===7;
  const record={sites:[],hyp:'',value:'',choice:-1,text:'',submitted:false,...S.diveReports?.[id]};
  let current=0,light=false,x=0,z=0;
  const num=n=>n.toLocaleString('fr-FR');
@@ -139,10 +140,10 @@ function showMarineSurvey(id){
  <div data-result tabindex="-1"></div><p role="status" data-saved></p>
  <details><summary>Source et limites</summary><p>Les données et les stations sont fictives. Les illustrations proviennent de l’atlas pédagogique. Le document éclaire le phénomène étudié.</p><a href="${e(source[3])}" target="_blank" rel="noopener noreferrer">${e(source[0])} · ${e(source[1])}</a></details>
  <button data-campus-click="spaceLesson|biologie-marine|${id}|marine-step-${plate.step}">Revoir le cours ${i+start}</button>
- <button data-campus-click="marineAtlas|${third?'strategie-':'milieu-'}${id}">Atlas · ${plate.title}</button>
+ <button data-campus-click="marineAtlas|${fourth?'avenir-':third?'strategie-':'milieu-'}${id}">Atlas · ${plate.title}</button>
  </section>`;
  const root=v.querySelector('.sea-mission'),q=s=>root.querySelector(s);
- q('[data-all]').onclick=()=>showSpace('Plongée virtuelle',third?'strategies':'missions');
+ q('[data-all]').onclick=()=>showSpace('Plongée virtuelle',fourth?'avenir':third?'strategies':'missions');
  const form=q('form'),result=q('[data-result]');
  function saveReport(){
   const ok=auditSave({diveReports:{...S.diveReports,[id]:{...record,sites:[...record.sites]}}});
@@ -173,7 +174,7 @@ function showMarineSurvey(id){
   q('[data-table]').innerHTML=m.sites.map(([name,,n],j)=>{
    const logged=record.sites.includes(j);
    return `<div><span>${name}</span><strong>${logged?num(n)+' '+m.unit:'—'}</strong>
-    ${logged&&record.sites.length===3&&(third?i!==4:i!==3)?`<span aria-hidden="true" class="trip-bar" style="width:${100*n/max}%"></span>`:''}</div>`;
+    ${logged&&record.sites.length===3&&(fourth?true:third?i!==4:i!==3)?`<span aria-hidden="true" class="trip-bar" style="width:${100*n/max}%"></span>`:''}</div>`;
   }).join('');
   form.hidden=record.sites.length!==3;q('[data-unlock]').hidden=!form.hidden;
  }

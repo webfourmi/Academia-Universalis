@@ -177,7 +177,7 @@ Le fond se construit|Les feuilles freinent localement les mouvements d’eau. Le
 Mesurer une surface|Sur une photo verticale, pose une grille régulière. Compte une fois chaque point dont le centre tombe sur une feuille vivante. Divise ce nombre par le nombre total de points lisibles et multiplie par 100. Tu estimes le recouvrement.|Deux images peuvent couvrir la même surface verte. Dans la première, la végétation forme une seule tache. Dans la seconde, elle forme de petits îlots. Le pourcentage ignore cette fragmentation. Pour mesurer la densité, il faudrait compter les faisceaux par mètre carré en indiquant si le sable entre les taches est inclus.|Un même pourcentage peut cacher des paysages différents.|Comment représenter la continuité de la prairie sur la grille ?
 Une trouée est-elle une cicatrice ?|Une ancre peut arracher des faisceaux. Une trouée peut aussi correspondre à un fond naturellement sableux. La forme seule ne date pas la perturbation. [2]|Retrouve les mêmes stations à profondeur et saison comparables. Confronte un secteur fréquenté et plusieurs secteurs de référence avant et après une modification du mouillage. Si tous les sites régressent, cherche un facteur commun comme une baisse de transparence. Garde les points illisibles dans un décompte séparé pour documenter l’incertitude.|La comparaison dans le temps complète la carte.|Quel résultat affaiblirait l’hypothèse d’un effet local du mouillage ?
 Herbier=Prairie sous-marine de plantes à fleurs.|Rhizome=Tige assurant la croissance et la connexion de pousses.|Faisceau=Groupe de feuilles porté par une pousse.|Matte=Accumulation de rhizomes, racines et sédiments.|Recouvrement=Fraction du fond occupée en projection.|Densité=Nombre d’unités par surface définie.|Fragmentation=Division d’un habitat en taches séparées.
-Recouvrement|Points sur feuilles|Points lisibles|36|60|60 % de la surface projetée sont couverts, avec la convention de la grille.|On ignore la densité des faisceaux et la cause des trouées.|Deux stations ont le même recouvrement. Sont-elles équivalentes ?|Compare un bloc continu et de petits îlots. Mesure longueur des bordures et densité en gardant la même échelle.|Le maintien d’une surface verte peut masquer une perte de continuité.
+Recouvrement|Points sur feuilles|Points lisibles|36|60|60 % de la surface projetée sont couverts, avec la convention de la grille.|On ignore la densité des faisceaux et la cause des trouées.|Après avoir comparé A et B, imagine deux autres stations ayant le même recouvrement. Sont-elles nécessairement équivalentes ?|Compare un bloc continu et de petits îlots. Mesure longueur des bordures et densité en gardant la même échelle.|Le maintien d’une surface verte peut masquer une perte de continuité.
 Quelle observation indique une plante à fleurs ?|Des rhizomes et des fleurs|Une couleur verte|Une vie sous l’eau|La reproduction florale distingue cette plante des algues.
 Comment tester l’effet d’une interdiction de mouillage ?|Suivre zones réglementées et témoins avant et après|Compter les bateaux une seule fois|Photographier seulement une trouée|Le témoin renseigne sur les changements communs aux sites.
 Avec 50 % de couverture, que faut-il ajouter pour décrire le morcellement ?|Une carte de la répartition des taches|Le nom du bateau|Le nombre de points seul|La position des taches conserve une information perdue dans le pourcentage.`,
@@ -187,7 +187,7 @@ Deux voies pour se nourrir|Dans les récifs tropicaux éclairés, des microalgue
 Du stress au blanchissement|Un stress thermique peut rompre l’association. Quand les symbiotes ou leurs pigments deviennent rares, le squelette clair apparaît à travers le tissu. Un corail blanchi peut rester vivant. [2]|Si le stress cesse, une récupération est possible. S’il dure, la perte d’apports énergétiques peut conduire à la mortalité. Une baisse de salinité peut aussi provoquer un blanchissement. Une photo pâle motive donc une inspection du tissu et une consultation des mesures environnementales. [2]|Distingue le signe visible, sa cause possible et le devenir de l’animal.|Que vérifier après un épisode de fortes pluies ?
 Le piège des survivants|Pour estimer la fréquence du blanchissement parmi les colonies vivantes, divise le nombre de colonies vivantes blanchies par toutes les colonies vivantes examinées. Note séparément les mortes et les absentes.|Si les colonies blanchies meurent avant la visite suivante, leur proportion parmi les vivantes peut diminuer sans aucune récupération. Numérote les colonies, revisite-les et distingue les transitions vers récupération, blanchissement persistant, mortalité ou disparition du champ. Compare ensuite les transitions à profondeur semblable.|Une baisse de fréquence peut cacher des pertes.|Quelle observation établit une récupération individuelle ?
 Polype=Unité animale portant bouche et tentacules.|Colonie=Ensemble de polypes associés.|Récif=Construction en relief accumulée au cours du temps.|Symbiote=Partenaire d’une association durable.|Blanchissement=Décoloration liée à la perte de symbiotes ou de pigments.|Mortalité=Décès dans un groupe pendant une période donnée.|Cohorte=Groupe défini suivi au fil du temps.
-Fréquence du blanchissement|Vivantes blanchies|Vivantes examinées|18|72|Une vivante sur quatre est blanchie au moment du relevé.|Cette proportion ne prédit ni décès ni récupération.|Une baisse du blanchissement suffit-elle à déclarer le récif rétabli ?|Une colonie peut récupérer ou mourir. Retrouve les mêmes individus et consigne aussi les pertes de suivi.|Le dénominateur peut changer lorsque des colonies meurent.
+Fréquence du blanchissement|Vivantes blanchies|Vivantes examinées|18|72|Une colonie vivante sur quatre est blanchie au moment du relevé.|Cette proportion ne prédit ni décès ni récupération.|Une baisse du blanchissement suffit-elle à déclarer le récif rétabli ?|Une colonie peut récupérer ou mourir. Retrouve les mêmes individus et consigne aussi les pertes de suivi.|Le dénominateur peut changer lorsque des colonies meurent.
 Que perd un corail privé de ses algues ?|Une source de matière organique|Tous ses tentacules|Son squelette instantanément|Les symbiotes transfèrent une partie de leur production à l’animal.
 Que prouve un tissu vivant mais blanc ?|Un blanchissement compatible avec une survie|Une mort certaine|Un rétablissement certain|Il faut suivre la colonie pour connaître son devenir.
 Dix colonies pâles disparaissent du relevé. Comment les classer ?|Devenir inconnu avant vérification|Toutes rétablies|Toutes mortes|Une absence dans le relevé ne renseigne pas sur le devenir individuel.`,
@@ -362,6 +362,7 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
   ecoNumber(num/den*factor)+unit+(cycle===2&&k===7&&Number(num)>Number(den)?' · Examiner apports latéraux et synchronisation des pièges.':'');
  const formula=x+' ÷ '+y+(factor===100?' × 100':'');
  const work=(num,den)=>num+' ÷ '+den+(factor===100?' × 100':'')+' = '+calc([num,den]);
+ const delta=value=>ecoNumber(value)+(factor===100?' points de pourcentage':Math.abs(value)===1?unit.replace('individus','individu').replace('suspects','suspect'):unit);
  const sources=sourcesByLesson[k];
  sources.forEach((s,j)=>s[4]=steps[j][3]+' '+steps[j][4]);
  const sections=steps.map(([heading,lead,detail],i)=>[(i+1)+'. '+heading,detail]);
@@ -369,7 +370,7 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
  marineReading[id]=steps.map(([heading,lead,,tip,q],i)=>[i,heading,lead,tip,q]);
  marineMethods[id]={title:metric,steps:[
  ['Définir les deux mesures','Le premier terme est « '+x+' ». La référence est « '+y+' ». Utilise un dénominateur strictement positif.',formula,work(m,n)+'.'],
- ['Comparer à effort égal','Ne compare pas uniquement les numérateurs. Calcule les deux indicateurs séparément.',(cycle===3?'Exemple 2 moins exemple 1. Dans le TD, respecte l’ordre demandé, A moins B.':'Écart = second indicateur − premier indicateur'),work(2*u,2*v)+'. L’écart par rapport au premier exemple vaut '+ecoNumber((u/v-m/n)*factor)+(factor===100?' points de pourcentage':unit)+'. '+conclusion],
+ ['Comparer les deux relevés','Calcule chaque indicateur séparément. Un écart négatif signifie que le premier est inférieur au second.','Écart A moins B = premier indicateur − second indicateur', 'Le premier exemple donne '+calc([m,n])+'. Pour le second, '+work(2*u,2*v)+'. On obtient donc '+ecoNumber(m/n*factor)+' − '+ecoNumber(u/v*factor)+' = '+delta((m/n-u/v)*factor)+'. '+conclusion],
  ['Éprouver le résultat',steps[3][3],'Observation → hypothèse → vérification',steps[2][2]]
  ],check:['Si les deux mesures sont doublées, comment change le résultat ?',work(2*m,2*n)+'. Le rapport est inchangé.']};
  const [problem,evidence]=evidenceByLesson[k];
@@ -380,9 +381,24 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
  const reference=Number(a)/Number(b)*factor;
  const [other,total]=comparisons[k];
  const difference=reference-other/total*factor;
- const task='Relevé A · '+x+' = '+a+', '+y+' = '+b+'. Relevé B · '+x+' = '+other+', '+y+' = '+total+'.';
- const correction='A. '+work(a,b)+'. '+meaning+' B. '+work(other,total)+'. A moins B donne '+ecoNumber(difference)+(factor===100?' points de pourcentage':unit)+'. '+limit+' '+argument;
- labs[id]={title:lab,intro:'Simulation sur données fictives. '+instruction+' Prédis le résultat avant de déplacer les curseurs.',inputs:[['eco-x',x,cycle===2&&k===6?1:0,Math.max(100,2*a),1,m],['eco-y',y,1,Math.max(100,2*b),1,n]],calc,correction:work(m,n)+'. '+limit+' '+conclusion};
+ const readingNote={
+  'haute-mer':'A et B désignent ici deux relevés successifs. Dans chaque relevé, divise la concentration de la station A par celle de la station B. Compare ensuite ces deux rapports sans unité. ',
+  'recifs-coralliens':'A et B désignent deux dates successives sur le même récif. Seules les colonies vivantes sont comptées à chaque date. ',
+  'plaines-abyssales':'A et B correspondent à deux paires de pièges. Dans chaque paire, le piège profond est placé sous le piège supérieur. '
+ }[id]||'';
+ const interpretation={
+  'herbier-mediterraneen':'A est plus couvert que B. À recouvrement égal, des îlots dispersés et une prairie continue peuvent avoir des longueurs de bordure différentes.',
+  'recifs-coralliens':'La baisse peut résulter de la disparition de colonies blanchies du groupe des survivantes.',
+  'haute-mer':'Le rapport entre les stations double entre le premier relevé et le second.',
+  'plaines-abyssales':'Dans le relevé A, la différence de flux vaut 80 − 12 = 68 mg C/m²/j. Elle est distincte de la différence de 7 points entre les deux rapports.',
+  'corail-carbone':'B fournit la masse la plus élevée, 45 mg contre 36 mg en A, soit 9 mg de plus malgré une fraction transférée plus faible.',
+  'algues-materiaux':'A présente le meilleur rendement, mais B fournit 18 kg contre 15 kg en A. Le choix pour un même usage reste ouvert.',
+  'fonds-sonar':'A montre la densité observée la plus élevée, même si B compte deux éponges de plus.',
+  'suivi-littoral':'Les visites positives sont plus fréquentes en A. Une eau plus claire peut simplement faciliter le repérage.'
+ }[id];
+ const task=readingNote+'Relevé A · '+x+' = '+a+', '+y+' = '+b+'. Relevé B · '+x+' = '+other+', '+y+' = '+total+'.';
+ const correction='A. '+work(a,b)+'. '+meaning+' B. '+work(other,total)+'. A moins B donne '+delta(difference)+'. '+(interpretation?interpretation+' ':'')+limit+' '+argument;
+ labs[id]={title:lab,intro:'Simulation sur données fictives. '+instruction+' Prédis le résultat avant de déplacer les curseurs.',inputs:[['eco-x',x,cycle===2&&k===6?1:0,Math.max(100,2*a,2*m,other),1,m],['eco-y',y,1,Math.max(100,2*b,2*n,total),1,n]],calc,correction:work(m,n)+'. '+limit+' '+conclusion};
  function question([prompt,correct,d1,d2,explanation],i){
   const choices=[d1,d2],pos=(k*2+i)%3;choices.splice(pos,0,correct);return [prompt,choices,pos,explanation];
  }
@@ -395,9 +411,9 @@ function marineInquiry(text,k,{cycle,measures,sourcesByLesson,evidenceByLesson,s
  marineDocumentGuides[id]=[[1,steps[0][4],steps[0][2]],[2,steps[1][4],steps[1][2]],[ref,problem,evidence]];
  return {id,title,goal,prerequisite,ecosystemLab:labs[id],sections,glossary,plan:steps.map(([t],i)=>[i,t]),sources,revision:1,cycle,
  campusSpaces:['Laboratoire','Atelier','Cabinet de recherche'],
- diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(cycle===3?other:u),String(cycle===3?total:v)]]],
+ diagram:['Enquête simulée · '+metric,['Relevé',x,y],[['A',a,b],['B',String(other),String(total)]]],
  dossier:'Distingue le mécanisme décrit dans les documents [1, 2] des valeurs fictives utilisées dans le TD.',
- activity:'Données simulées. '+(cycle===3?instruction+' ':'')+task+'\nCalcule « '+metric+' » pour chaque relevé en appliquant la méthode. Donne l’écart A moins B'+(factor===100?' en points de pourcentage':'')+'.\nInterprète le résultat et propose un contrôle face à cette question. '+seminar,
+ activity:'Données simulées. '+(cycle>=3?instruction+' ':'')+task+'\nCalcule « '+metric+' » pour chaque relevé en appliquant la méthode. Donne l’écart A moins B'+(factor===100?' en points de pourcentage':'')+'.\nInterprète le résultat et propose un contrôle face à cette question. '+seminar,
  correction,correctionAfterAttempt:true,quiz:quizItems[0],quizItems,quizSections:[[0,1],[0,1,2,3],[1,2,3],[4],[0,1,2,3]],
  seminar:seminar+' En 250 à 350 mots, explique le mécanisme, mobilise les deux relevés du TD, discute une autre explication et propose une vérification qui pourrait changer ta conclusion.',
  seminarCorrection,assessmentGuide:{quiz:2,exercise:[2,4],seminar:[1,2,3],rubric,answer:seminarCorrection},

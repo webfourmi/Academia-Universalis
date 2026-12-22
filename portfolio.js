@@ -30,6 +30,10 @@ function portfolioSnapshot() {
     ...(()=>{if(typeof marineCycleThreeExam==='undefined')return [];
       const grades=marineExamGradeSummary(S.notes,marineCycleThreeExam);
       return Object.values(grades).some(Number.isFinite)?[{id:marineCycleThreeExam.id,title:marineCycleThreeExam.title,grades}]:[];
+    })(),
+    ...(()=>{if(typeof marineCycleFourExam==='undefined')return [];
+      const grades=marineExamGradeSummary(S.notes,marineCycleFourExam);
+      return Object.values(grades).some(Number.isFinite)?[{id:marineCycleFourExam.id,title:marineCycleFourExam.title,grades}]:[];
     })()],
     seminars:gradedSeminars(allStudyCourses()).map(({title,course,grades,max})=>({title,course,grades,max})),
     assessments:Object.entries(S.assessments||{}).map(([id,{last,best,total}])=>({id,title:options.get(id)||id,last,best,total}))

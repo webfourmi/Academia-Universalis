@@ -79,6 +79,7 @@ function showDive(){
  <h2>Plongée virtuelle</h2>
  <button data-missions>Cycle II · Huit missions scientifiques</button>
  <button data-strategies>Cycle III · Huit stratégies du vivant</button>
+ <button data-avenir>Cycle IV · L’avenir de l’océan</button>
  <h3>Cycle I · La colonne d’eau</h3>
  <p>Choisis une station ou déplace la sonde. À quelle profondeur la lumière du soleil devient-elle trop faible pour soutenir la plupart des microalgues ?</p>
  <div class="dive-levels" role="group" aria-label="Niveau de lecture">${['Essentiel','Universitaire','Recherche'].map((l,i)=>`<button data-dive-level="${i}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
@@ -109,6 +110,7 @@ function showDive(){
  ${[['NOAA · Lumière','https://oceanexplorer.noaa.gov/ocean-fact/light-distributed/'],['NOAA · Pression','https://oceanservice.noaa.gov/facts/pressure.html'],['NOAA · Thermocline','https://oceanservice.noaa.gov/facts/thermocline.html'],['WHOI · Zones océaniques','https://www.whoi.edu/ocean-elevator/index.html'],['NASA · Optique marine (PDF)','https://oceancolor.gsfc.nasa.gov/files/resources/docs/protocols/Protocols_Ver4_VolVI.pdf']].map(ref=>'<p>'+source(ref)+'</p>').join('')}</details>
  <button data-campus-click="spaceLesson|biologie-marine|ocean-monde-vivant|marine-lab">Cours 1 · Explorer la colonne d’eau</button></section>`;
  const root=v.querySelector('.au-dive'),q=s=>root.querySelector(s);
+ q('[data-avenir]').onclick=()=>showSpace('Plongée virtuelle','avenir');
  q('[data-strategies]').onclick=()=>showSpace('Plongée virtuelle','strategies');
  q('[data-missions]').onclick=()=>showSpace('Plongée virtuelle','missions');
  const slider=q('#dive-depth'),water=q('#dive-water'),buttons=[...root.querySelectorAll('[data-stop]')];

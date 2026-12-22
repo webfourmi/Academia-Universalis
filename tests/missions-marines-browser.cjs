@@ -9,14 +9,14 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   await ctx.setOffline(true);await p.reload();
   const el=s=>p.locator(s),click=s=>el(s).click();
   const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  for(const third of [false,true]){
-  const home=async()=>{await p.evaluate(()=>go(11));await click('[data-space="Plongée virtuelle"]');await click(third?'[data-strategies]':'[data-missions]');};
+  for(const third of [false,true,4]){
+  const home=async()=>{await p.evaluate(()=>go(11));await click('[data-space="Plongée virtuelle"]');await click(third===4?'[data-avenir]':third?'[data-strategies]':'[data-missions]');};
   await home();await fit();
-  const ids=await p.evaluate(t=>t?marineCycleThreeIds:marineCycleTwoIds,third);
+  const ids=await p.evaluate(t=>t===4?marineCycleFourIds:t?marineCycleThreeIds:marineCycleTwoIds,third);
   assert.equal(await el('[data-trip]').count(),8);
   for(const [i,id] of ids.entries()){
    await click('[data-trip="'+id+'"]');await fit();
-   const [correct,value]=await p.evaluate(([i,t])=>{const s=(t?strategySurveys:marineSurveys)[i];return [s.correct,s.result]},[i,third]);
+   const [correct,value]=await p.evaluate(([i,t])=>{const s=(t===4?oceanSurveys:t?strategySurveys:marineSurveys)[i];return [s.correct,s.result]},[i,third]);
    await el('[name=hyp]').fill('Hypothèse <'+id+'>');
    assert.ok(await el('.sea-mission form').isHidden());
    for(let j=0;j<3;j++){
@@ -42,7 +42,7 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
     await el('[name=value]').fill('0');await click('[name=choice][value="0"]');await click('.sea-mission [type=submit]');
     assert.match(await el('[data-result]').innerText(),/Calcul à revoir/);
    }
-   await el('[name=value]').fill(value+',0');
+   await el('[name=value]').fill(Number.isInteger(value)?value+',0':String(value).replace('.',','));
    await click('[name=choice][value="'+correct+'"]');await click('.sea-mission [type=submit]');
    assert.match(await el('[data-result]').innerText(),/Calcul juste[\s\S]*Interprétation juste/);await fit();
    await click('.sea-mission [data-campus-click^=spaceLesson]');
@@ -58,6 +58,6 @@ const {chromium,devices}=require('playwright'),assert=require('node:assert/stric
   assert.match(await el('[data-result]').innerText(),/Calcul juste/);
   assert.equal(await el('.sea-mission [name=text]').inputValue(),'Conclusion '+ids[7]);
   }
-  assert.deepEqual(errors,[]);console.log('16 missions hors ligne, pilotage, 48 relevés, correction et restauration à 320 px.');
+  assert.deepEqual(errors,[]);console.log('24 missions hors ligne, pilotage, 72 relevés, correction et restauration à 320 px.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

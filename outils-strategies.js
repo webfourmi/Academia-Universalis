@@ -35,9 +35,9 @@ function strategyArt(k,t){
  case 7:return repeat(5,j=>line('M-158 '+(j*65-130)+'h316','#426476',2))+line('M-160 -150V150H160')+line(`M-150 0 Q0 ${520*t-260} 150 0`,amber,10);
  }
 }
-function strategyImage(k,mode){
+function strategyImage(k,mode,art=strategyArt){
  const pair=mode==='pair',width=pair?960:480;
- const view=(x,t)=>`<g transform="translate(${x} 340)">${strategyArt(k,t)}</g>`;
+ const view=(x,t)=>`<g transform="translate(${x} 340)">${art(k,t)}</g>`;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="720" viewBox="0 0 ${width} 720"><defs><linearGradient id="o" x2="0" y2="1"><stop stop-color="#155369"/><stop offset="1" stop-color="#061c33"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#o)"/>${pair?view(240,0)+view(720,1)+'<path d="M480 65V615" stroke="#688691" stroke-width="2"/>':view(240,mode)}</svg>`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
@@ -50,26 +50,27 @@ strategyViews.forEach(([habitat,title,name,left,right,task,question,a,b,c,why,p,
   options:[a,b,c],answer:k%3,why,limit:strategyLessons[k].sections[5][1],ref:[source[1],source[3]],
   points:[p,q].map(([x,y,label])=>[x/960,y/720,label])});
 });
-function showStrategyPlate(id){
- const k=marineCycleThreeIds.indexOf(id),x=strategyPlates[id],l=strategyLessons[k],s=scopeSlides.find(row=>row.lesson===id);
- const [factor,unit,m,n,u,v2]=strategyConfig.measures[k];
- const prompts=['Décaler les deux nuages','Élargir les disques','Augmenter la compensation','Ouvrir la deuxième issue','Tourner de 350° à 10° par le nord','Réduire le nombre de symbiotes','Ajouter des sites occupés','Inverser le contour'];
+function showStrategyPlate(id,fourth=false){
+ const ids=fourth?marineCycleFourIds:marineCycleThreeIds,art=fourth?oceanArt:strategyArt,start=fourth?25:17;
+ const k=ids.indexOf(id),x=(fourth?oceanPlates:strategyPlates)[id],l=(fourth?oceanLessons:strategyLessons)[k],s=scopeSlides.find(row=>row.lesson===id);
+ const [factor,unit,m,n,u,v2]=(fourth?oceanConfig:strategyConfig).measures[k];
+ const prompts=fourth?oceanViews.map(row=>row.at(-1)):['Décaler les deux nuages','Élargir les disques','Augmenter la compensation','Ouvrir la deuxième issue','Tourner de 350° à 10° par le nord','Réduire le nombre de symbiotes','Ajouter des sites occupés','Inverser le contour'];
  v.innerHTML=`<section class="sea-mission"><button data-campus-click="showSpace|Atlas naturaliste marin">‹ Atlas naturaliste</button>
- <p>Cycle III · Cours ${17+k} · ${s.name}</p><h2 tabindex="-1">${x.title}</h2>
+ <p>Cycle ${fourth?'IV':'III'} · Cours ${start+k} · ${s.name}</p><h2 tabindex="-1">${x.title}</h2>
  <p>${s.task} Compare les deux extrêmes avec le curseur.</p>
  <div class="card"><img data-model alt="" class="strategy-view">
- <label>${prompts[k]}<input type="range" min="0" max="${k===3?1:20}" value="0" data-change></label>
+ <label>${prompts[k]}<input type="range" min="0" max="${(fourth?[0,2].includes(k):k===3)?1:20}" value="0" data-change></label>
  <output aria-live="polite"></output><div class="sea-controls"><button data-low>A</button><button data-high>B</button><button data-pair>A et B</button></div>
  <small>Modèle explicatif hors échelle. Les positions intermédiaires illustrent une hypothèse. Elles ne constituent pas une mesure.</small></div>
  <details><summary>Pourquoi cette différence ?</summary><p>${l.sections[x.step][1]}</p><p>${s.why}</p></details>
- <details><summary>Lire les résultats</summary>${marineFigure(id,2)}<p>${marineMethods[id].title} · ${m} / ${n} et ${u} / ${v2}, multipliés par ${factor} pour obtenir des ${unit}. Données simulées.</p></details>
+ <details><summary>Lire les résultats</summary>${marineFigure(id,2)}<p>${marineMethods[id].title} · ${m} / ${n} et ${u} / ${v2}, résultats exprimés en ${unit}${factor===100?' après multiplication par 100':''}. Données simulées.</p></details>
  <button data-observe>Tester mon observation</button><button data-strategy-trip>Mission scientifique</button>
- <button data-campus-click="spaceLesson|biologie-marine|${id}|marine-step-${x.step}">Revenir au cours ${17+k}</button>
- <button data-campus-click="marineAtlas|strategie-${marineCycleThreeIds[(k+1)%8]}">Planche suivante</button></section>`;
+ <button data-campus-click="spaceLesson|biologie-marine|${id}|marine-step-${x.step}">Revenir au cours ${start+k}</button>
+ <button data-campus-click="marineAtlas|${fourth?'avenir-':'strategie-'}${ids[(k+1)%8]}">Planche suivante</button></section>`;
  const q=sel=>v.querySelector('.sea-mission '+sel),slider=q('[data-change]');
  const draw=t=>{
   const img=q('[data-model]'),label=t==='pair'?'A et B · '+x.caps[2]:t===0?'A · '+x.caps[0]:t===1?'B · '+x.caps[1]:'Entre A et B · '+Math.round(t*100)+' % du curseur';
-  img.src=t==='pair'?x.images[2]:strategyImage(k,t);img.alt=label;q('output').textContent=label;
+  img.src=t==='pair'?x.images[2]:strategyImage(k,t,art);img.alt=label;q('output').textContent=label;
  };
  slider.oninput=()=>draw(slider.value/slider.max);
  q('[data-low]').onclick=()=>{slider.value=0;draw(0)};

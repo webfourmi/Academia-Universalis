@@ -341,7 +341,7 @@ const strategyInfo=strategyData.map(text=>text.split('\n').at(-1).split('|'));
 const strategyConfig={
  cycle:3,labs:strategyLabs,
  sourcesByLesson:strategyReferences.map(r=>r.slice(0,2)),studies:strategyReferences.map(r=>r[2]),
- evidenceByLesson:strategyData.map(t=>t.split('\n')[9].split('|')),
+ evidenceByLesson:strategyData.map(t=>t.split('\n').at(-2).split('|')),
  comparisons:strategyInfo.map(r=>r.slice(0,2).map(Number)),
  measures:strategyInfo.map((r,i)=>[100,' %',...[ [15,25,18,20],[9,30,8,40],[14,20,12,30],[8,20,15,20],[18,30,10,40],[25,50,24,80],[16,20,9,30],[6,15,14,20] ][i],r[4],r[2]])
 };
