@@ -1384,7 +1384,7 @@ function bindAnnotationTextIngress(editor) {
 // One shared listener and weak keys avoid retaining removed lesson/notebook editors.
 const annotationSelections=new WeakMap();
 let previousAnnotationSelection;
-document.addEventListener('selectionchange',()=>{
+function rememberNativeAnnotationSelection(){
   const selection=window.getSelection();
   if(!selection?.rangeCount||selection.isCollapsed)return;
   const range=selection.getRangeAt(0);
@@ -1396,8 +1396,13 @@ document.addEventListener('selectionchange',()=>{
     previousAnnotationSelection=tracker;
     return;
   }
-});
+}
+let annotationSelectionListening=false;
 function trackAnnotationSelection(root){
+  if(!annotationSelectionListening){
+    document.addEventListener('selectionchange',rememberNativeAnnotationSelection);
+    annotationSelectionListening=true;
+  }
   let remembered=null;
   const valid=range=>range&&root.contains(range.startContainer)&&root.contains(range.endContainer);
   function capture(){
