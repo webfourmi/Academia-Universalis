@@ -4,14 +4,15 @@ const mathReadingFigures = (() => {
  const ink='currentColor', blue='#2878ca', orange='#c47819', green='#23836c';
  const tx=(x,y,s,opts='')=>`<text x="${x}" y="${y}" ${opts}>${s}</text>`;
  const line=(x,y,X,Y,c=ink,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="2" ${d?'stroke-dasharray="'+d+'"':''}/>`;
- const path=(d,c=ink,fill='none',dash='')=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+ const fillAttr=fill=>/^#[0-9a-f]{8}$/i.test(fill)?`fill="${fill.slice(0,7)}" fill-opacity="${parseInt(fill.slice(7),16)/255}"`:`fill="${fill}"`;
+ const path=(d,c=ink,fill='none',dash='')=>`<path d="${d}" stroke="${c}" stroke-width="2" ${fillAttr(fill)} ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
  const dot=(x,y,c=blue,open=false)=>`<circle cx="${x}" cy="${y}" r="4" stroke="${c}" stroke-width="2" fill="${open?'var(--math-figure-bg, white)':c}"/>`;
- const rect=(x,y,w,h,c=blue,fill='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" stroke="${c}" stroke-width="1.6" fill="${fill}"/>`;
+ const rect=(x,y,w,h,c=blue,fill='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" stroke="${c}" stroke-width="1.6" ${fillAttr(fill)}/>`;
  const arrow=(x,y,X,Y,c=blue)=>{const a=Math.atan2(Y-y,X-x),l=8;return line(x,y,X,Y,c)+path(`M${X-l*Math.cos(a-.45)} ${Y-l*Math.sin(a-.45)} L${X} ${Y} L${X-l*Math.cos(a+.45)} ${Y-l*Math.sin(a+.45)}`,c)};
  const label=(x,y,s)=>tx(x,y,s,'text-anchor="middle"');
  const axes=(ox,oy,xLabel='x',yLabel='y')=>arrow(15,oy,305,oy,ink)+arrow(ox,175,ox,12,ink)+tx(301,oy-7,xLabel)+tx(ox+8,15,yLabel)+tx(ox+5,oy+15,'0');
  const plot=(f,a,b,X,Y,c=blue)=>path(Array.from({length:81},(_,i)=>{let x=a+(b-a)*i/80;return (i?'L':'M')+X(x).toFixed(2)+' '+Y(f(x)).toFixed(2)}).join(' '),c);
- const row=(n,x,y,c)=>Array.from({length:n},(_,i)=>rect(x+i*18,y,13,13,c)).join('');
+ const row=(n,x,y,c)=>Array.from({length:n},(_,i)=>rect(x+i*15+Math.floor(i/2)*5,y,13,13,c)).join('');
  const entries={};
  const add=(id,section,title,question,desc,svg)=>{const after=title==='Projection orthogonale sur une direction'?9:title==='Même vecteur, deux origines'?1:0; (entries[id]??=[]).push({section,title,question,desc,svg,after})};
  add('fondements-1','Observer puis démontrer','Des groupes de deux','Pourquoi la somme des deux blocs est-elle paire ?',
@@ -47,7 +48,7 @@ const mathReadingFigures = (() => {
  axes(62,95)+line(158,14,158,175,orange,'5 4')+plot(x=>1/(x-2),-1,1.42,x=>62+48*x,y=>95-45*y,blue)+plot(x=>1/(x-2),2.58,4.9,x=>62+48*x,y=>95-45*y,blue)+tx(163,25,'x = 2')+tx(151,113,'2')+tx(45,53,'1')+tx(40,143,'−1'));
  add('math-a1-10','Exponentielle','Décroissance exponentielle','Pourquoi le signal ne diminue-t-il pas d’une quantité constante ?',
  'Exemple du cours avec S(t)=120 exp(−0,25t). À 0 h, S=120 ; à 4 h, S≈44,1 ; à 8 h, S≈16,2. Chaque intervalle de 4 h multiplie le signal par e⁻¹. Axe du temps en heures, signal en unités arbitraires.',
- arrow(35,156,301,156,ink)+arrow(35,156,35,12,ink)+tx(269,177,'t (h)')+tx(42,17,'S')+plot(t=>120*Math.exp(-.25*t),0,8,t=>35+32*t,s=>156-s,blue)+[0,4,8].map(t=>{let x=35+32*t,y=156-120*Math.exp(-.25*t);return dot(x,y)+line(x,y,x,156,ink,'3 4')+label(x,172,String(t));}).join('')+tx(45,35,'120')+tx(169,107,'44,1')+tx(238,132,'16,2'));
+ arrow(35,156,301,156,ink)+arrow(35,156,35,12,ink)+label(160,187,'Temps (h)')+tx(42,17,'S')+plot(t=>120*Math.exp(-.25*t),0,8,t=>35+32*t,s=>156-s,blue)+[0,4,8].map(t=>{let x=35+32*t,y=156-120*Math.exp(-.25*t);return dot(x,y)+line(x,y,x,156,ink,'3 4')+label(x,172,String(t));}).join('')+tx(45,35,'120')+tx(169,107,'44,1')+tx(238,132,'16,2'));
  add('math-a1-11','Lire le cercle unité','Les coordonnées sur le cercle unité','Où lire cos θ et sin θ pour θ = 60° ?',
  'Le rayon vaut 1. Le point à 60° a pour abscisse cos 60°=1/2 et pour ordonnée sin 60°=√3/2. Les projections forment un triangle rectangle ; l’échelle est identique sur les axes.',
  axes(135,99)+`<circle cx="135" cy="99" r="73" stroke="${ink}" fill="none" stroke-width="1.5"/>`+arrow(135,99,171.5,35.78)+line(171.5,35.78,171.5,99,green,'4 3')+line(135,35.78,171.5,35.78,green,'4 3')+path('M157 99 A22 22 0 0 0 146 79.95',orange)+dot(171.5,35.78)+tx(181,36,'P')+tx(181,63,'√3/2')+tx(163,115,'1/2')+tx(159,79,'60°')+tx(211,93,'1'));
@@ -80,7 +81,7 @@ const mathReadingFigures = (() => {
  axes(90,132)+line(62,160,218,4,blue,'4 3')+line(64,106,131,173,green,'4 3')+arrow(90,132,126,96,blue)+arrow(90,132,198,24,blue)+arrow(90,132,126,168,green)+tx(128,96,'v')+tx(205,26,'Bv=3v')+tx(134,168,'Bw=w'));
  add('math-a1-19','Série géométrique','Accumuler les termes sans dépasser 2','Pourquoi 1 + 1/2 + 1/4 + 1/8 s’approche-t-il de 2 ?',
  'Les rectangles successifs mesurent 1, 1/2, 1/4 et 1/8 unité sur une bande de longueur 2. La somme vaut 15/8 ; le reste vaut 1/8. Les longueurs sont proportionnelles aux termes.',
- rect(20,52,280,46,ink)+rect(20,52,140,46,blue,'#2878ca33')+rect(160,52,70,46,green,'#23836c33')+rect(230,52,35,46,orange,'#c4781933')+rect(265,52,17.5,46,blue,'#2878ca33')+label(90,79,'1')+label(195,79,'1/2')+label(247.5,79,'1/4')+line(273.75,52,273.75,27)+tx(249,20,'1/8')+label(291,121,'reste')+label(291,138,'1/8')+label(20,115,'0')+label(300,115,'2')+label(160,165,'S₃ = 15/8'));
+ rect(20,52,280,46,ink)+rect(20,52,140,46,blue,'#2878ca33')+rect(160,52,70,46,green,'#23836c33')+rect(230,52,35,46,orange,'#c4781933')+rect(265,52,17.5,46,blue,'#2878ca33')+label(90,79,'1')+label(195,79,'1/2')+label(247.5,79,'1/4')+line(273.75,52,273.75,27)+tx(249,20,'1/8')+line(291,98,291,127,ink)+label(268,140,'reste 1/8')+label(20,115,'0')+label(300,115,'2')+label(160,165,'S₃ = 15/8'));
  add('math-a1-20','Saut et continuité','La limite ne fixe pas la valeur au point','Est-ce que u(2)=4 suffit à rendre u continue ?',
  'u(t)=2t+1 pour t≠2, mais u(2)=4. La limite en 2 est 5 (cercle ouvert) et la valeur est 4 (point plein). La fonction n’est pas continue en 2. Axe t horizontal ; graduations 1 unité sur chaque axe.',
  axes(60,163,'t','u')+line(60,143,200,3,blue)+dot(140,63,blue,true)+dot(140,83,orange)+line(140,83,140,163,ink,'4 3')+line(60,63,140,63,ink,'4 3')+line(60,83,140,83,ink,'4 3')+tx(149,58,'limite 5')+tx(149,91,'valeur 4')+tx(45,67,'5')+tx(45,87,'4')+label(140,177,'2'));
@@ -95,7 +96,7 @@ const mathReadingFigures = (() => {
  arrow(40,153,302,153,ink)+arrow(40,153,40,12,ink)+tx(270,175,'t (s)')+tx(48,17,'v (m/s)')+path('M40 153L250 33L250 153Z',green,'#23836c22')+rect(110,113,70,40,blue,'#2878ca33')+rect(180,73,70,80,blue,'#2878ca33')+[1,2,3].map(n=>label(40+70*n,171,String(n))+tx(23,157-40*n,String(n))).join('')+tx(116,105,'1 m')+tx(190,65,'2 m'));
  add('math-a1-24','Approche d’un équilibre','Refroidir vers la température ambiante','Pourquoi la température s’approche-t-elle de 20 °C sans la franchir ?',
  'Exemple du modèle T(t)=20+60 exp(−0,1t), t en minutes. T(0)=80 °C ; T(10)≈42,1 °C ; T(20)≈28,1 °C. La différence T−20 reste positive et tend vers zéro. Le modèle suppose une ambiance constante.',
- arrow(40,160,305,160,ink)+arrow(40,160,40,9,ink)+tx(265,179,'t (min)')+tx(47,16,'T (°C)')+line(40,130,300,130,orange,'5 4')+tx(185,124,'Ambiance 20 °C')+plot(t=>20+60*Math.exp(-.1*t),0,25,t=>40+10*t,T=>160-1.5*T,blue)+[0,10,20].map(t=>dot(40+10*t,160-1.5*(20+60*Math.exp(-.1*t)))+label(40+10*t,176,String(t))).join('')+tx(47,35,'80')+tx(145,91,'42,1')+tx(245,112,'28,1'));
+ arrow(40,160,305,160,ink)+arrow(40,160,40,9,ink)+tx(265,179,'t (min)')+tx(47,16,'T (°C)')+line(40,130,300,130,orange,'5 4')+tx(173,146,'Ambiance : 20 °C')+plot(t=>20+60*Math.exp(-.1*t),0,25,t=>40+10*t,T=>160-1.5*T,blue)+[0,10,20].map(t=>dot(40+10*t,160-1.5*(20+60*Math.exp(-.1*t)))+label(40+10*t,176,String(t))).join('')+tx(47,35,'80')+tx(145,91,'42,1')+tx(245,102,'28,1'));
  return Object.freeze(entries);
 })();
 function mathReadingFigure(lessonId,sectionTitle,paragraphIndex=0){
