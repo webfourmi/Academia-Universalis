@@ -1379,6 +1379,113 @@ function bindAnnotationTextIngress(editor) {
   });
 }
 
+// Capture native selections as they change (including Android selection handles).
+// The toolbar can steal focus or collapse the selection before its click fires.
+// One shared listener and weak keys avoid retaining removed lesson/notebook editors.
+const annotationSelections=new WeakMap();
+let previousAnnotationSelection;
+document.addEventListener('selectionchange',()=>{
+  const selection=window.getSelection();
+  if(!selection?.rangeCount||selection.isCollapsed)return;
+  const range=selection.getRangeAt(0);
+  for(let root=range.commonAncestorContainer;root;root=root.parentNode){
+    const tracker=annotationSelections.get(root);
+    if(!tracker)continue;
+    if(previousAnnotationSelection!==tracker)previousAnnotationSelection?.reset();
+    tracker.capture();
+    previousAnnotationSelection=tracker;
+    return;
+  }
+});
+function trackAnnotationSelection(root){
+  let remembered=null;
+  const valid=range=>range&&root.contains(range.startContainer)&&root.contains(range.endContainer);
+  function capture(){
+    const selection=window.getSelection();
+    const range=selection?.rangeCount?selection.getRangeAt(0):null;
+    if(valid(range)&&!range.collapsed)remembered=range.cloneRange();
+    return remembered&&valid(remembered)&&!remembered.collapsed?remembered:null;
+  }
+  const tracker={capture,reset:()=>{remembered=null;}};
+  annotationSelections.set(root,tracker);
+  root.addEventListener('pointerdown',tracker.reset);
+  root.addEventListener('pointerup',capture);
+  root.addEventListener('keyup',()=>{
+    if(window.getSelection()?.isCollapsed)tracker.reset();
+    else capture();
+  });
+  root.addEventListener('input',tracker.reset);
+  return tracker;
+}
+
+function highlightAnnotationRange(editor,range){
+  // Wrap only selected text nodes, keeping paragraphs, line breaks and existing
+  // bold/italic markup intact even when the selection crosses multiple blocks.
+  const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);
+  const fragments=[];
+  for(let node=walker.nextNode();node;node=walker.nextNode()){
+    if(!range.intersectsNode(node))continue;
+    const start=node===range.startContainer?range.startOffset:0;
+    const end=node===range.endContainer?range.endOffset:node.length;
+    if(end>start)fragments.push({node,start,end});
+  }
+  const highlighted=[];
+  for(const {node,start,end} of fragments){
+    if(node.parentElement.closest('mark')){
+      const selected=document.createRange();
+      selected.setStart(node,start);selected.setEnd(node,end);
+      highlighted.push(selected);
+      continue;
+    }
+    const selected=document.createRange();
+    selected.setStart(node,start);selected.setEnd(node,end);
+    const mark=document.createElement('mark');
+    selected.surroundContents(mark);
+    selected.selectNodeContents(mark);
+    highlighted.push(selected);
+  }
+  if(!highlighted.length)return false;
+  const result=document.createRange();
+  result.setStart(highlighted[0].startContainer,highlighted[0].startOffset);
+  const last=highlighted.at(-1);
+  result.setEnd(last.endContainer,last.endOffset);
+  const selection=window.getSelection();
+  selection.removeAllRanges();selection.addRange(result);
+  return true;
+}
+
+function bindAnnotationFormatting(editor,toolbar,status){
+  const tracker=trackAnnotationSelection(editor);
+  for(const button of toolbar.querySelectorAll('[data-format]')){
+    button.onpointerdown=event=>{
+      tracker.capture();
+      // Keep native selection and caret when pressing a formatting button.
+      event.preventDefault();
+    };
+    button.onclick=()=>{
+      const range=tracker.capture();
+      editor.focus({preventScroll:true});
+      const selection=window.getSelection();
+      if(range){
+        selection.removeAllRanges();selection.addRange(range);
+      }
+      const command=button.dataset.format;
+      if(command==='highlight'){
+        if(!range||!highlightAnnotationRange(editor,range)){
+          status.textContent='Sélectionne le texte de ton annotation à surligner.';
+          return;
+        }
+        status.textContent='Sélection surlignée. Enregistre ton annotation.';
+      }else{
+        document.execCommand(command);
+        status.textContent='';
+      }
+      tracker.reset();tracker.capture();
+    };
+  }
+  return tracker;
+}
+
 function selectedPassage(paragraph) {
   const selection=window.getSelection();
   if(!selection?.rangeCount||selection.isCollapsed)return null;
@@ -1450,8 +1557,8 @@ function passageEditor(paragraph,initial,persist) {
   const add=controls.querySelector('[data-add-highlight]');
   const clear=controls.querySelector('[data-clear-highlight]');
   const status=controls.querySelector('[role=status]');
-  let editorRange;
-  let courseRange;
+  const editorTracker=bindAnnotationFormatting(editor,controls.querySelector('[aria-label="Mise en forme de l’annotation"]'),status);
+  const courseTracker=trackAnnotationSelection(paragraph);
   const saved=()=>Boolean(mark.note);
   function renderNote(editing){
     summary.textContent=saved()?'Annotation du passage':'Annoter ce passage';
@@ -1464,7 +1571,7 @@ function passageEditor(paragraph,initial,persist) {
     else preview.textContent=mark.note;
     if(editing)editor.replaceChildren(...[...preview.childNodes].map(node=>node.cloneNode(true)));
     else renderScientificMarkup(preview);
-    editorRange=null;
+    editorTracker.reset();
   }
   function renderHighlights(){
     paintPassage(paragraph,mark);
@@ -1480,39 +1587,6 @@ function passageEditor(paragraph,initial,persist) {
   renderHighlights();
   edit.onclick=()=>{renderNote(true);editor.focus();};
   cancel.onclick=()=>{renderNote(false);edit.focus();};
-  editor.addEventListener('focusout',()=>{
-    const selection=window.getSelection();
-    if(selection?.rangeCount&&editor.contains(selection.getRangeAt(0).commonAncestorContainer)){
-      editorRange=selection.getRangeAt(0).cloneRange();
-    }
-  });
-  const toolbar=controls.querySelectorAll('[data-format]');
-  for(const button of toolbar){
-    button.onpointerdown=event=>{
-      const selection=window.getSelection();
-      if(selection?.rangeCount&&editor.contains(selection.anchorNode)&&editor.contains(selection.focusNode)){
-        editorRange=selection.getRangeAt(0).cloneRange();
-        event.preventDefault();
-      }
-    };
-    button.onclick=()=>{
-      editor.focus();
-      const selection=window.getSelection();
-      if(editorRange&&editor.contains(editorRange.commonAncestorContainer)){
-        selection.removeAllRanges();
-        selection.addRange(editorRange);
-      }
-      if(button.dataset.format!=='highlight')document.execCommand(button.dataset.format);
-      else if(selection.rangeCount&&!selection.isCollapsed&&editor.contains(selection.getRangeAt(0).commonAncestorContainer)){
-        const range=selection.getRangeAt(0);
-        const highlight=document.createElement('mark');
-        highlight.append(range.extractContents());
-        range.insertNode(highlight);
-        selection.selectAllChildren(highlight);
-      }else status.textContent='Sélectionne le texte de ton annotation à surligner.';
-      editorRange=null;
-    };
-  }
   bindAnnotationTextIngress(editor);
   controls.querySelector('[data-save-note]').onclick=()=>{
     const clean=cleanAnnotation(editor.innerHTML);
@@ -1523,16 +1597,20 @@ function passageEditor(paragraph,initial,persist) {
       if(saved())edit.focus();
     }
   };
-  const capture=()=>{courseRange=selectedPassage(paragraph);};
-  paragraph.addEventListener('pointerup',capture);
-  summary.addEventListener('pointerdown',()=>{courseRange=selectedPassage(paragraph)||courseRange;});
+  summary.addEventListener('pointerdown',()=>courseTracker.capture());
   add.onpointerdown=event=>{
-    courseRange=selectedPassage(paragraph)||courseRange;
-    if(courseRange)event.preventDefault();
+    if(courseTracker.capture())event.preventDefault();
   };
   add.onclick=()=>{
-    const range=selectedPassage(paragraph)||courseRange;
-    courseRange=null;
+    const captured=courseTracker.capture();
+    let range=null;
+    if(captured){
+      const before=document.createRange();
+      before.selectNodeContents(paragraph);
+      before.setEnd(captured.startContainer,captured.startOffset);
+      range={start:before.toString().length,text:captured.toString()};
+    }
+    courseTracker.reset();
     if(!range?.text.trim()){status.textContent='Sélectionne d’abord des mots dans ce passage du cours.';return;}
     const ranges=mark.ranges||[];
     if(ranges.length>=100){status.textContent='Ce passage contient déjà 100 surlignages.';return;}
@@ -1541,7 +1619,7 @@ function passageEditor(paragraph,initial,persist) {
       renderHighlights();
     }
   };
-  clear.onclick=()=>{if(save({...mark,highlight:false,ranges:[]},'Surlignages effacés.'))renderHighlights();};
+  clear.onclick=()=>{courseTracker.reset();if(save({...mark,highlight:false,ranges:[]},'Surlignages effacés.'))renderHighlights();};
   return controls;
 }
 
