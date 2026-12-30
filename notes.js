@@ -647,15 +647,17 @@ function appendPassageNotebook(){
       editor.append(...[...note.childNodes].map(n=>n.cloneNode(true)));
       editor.setAttribute('aria-multiline','true');
       bindAnnotationTextIngress(editor);
-      const toolbar=document.createElement('div');
-      for(const [label,cmd] of [['Gras','bold'],['Italique','italic']]){
-        const b=document.createElement('button');b.type='button';b.textContent=label;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{editor.focus();document.execCommand(cmd);};toolbar.append(b);
+      const toolbar=document.createElement('div');toolbar.className='annotation-toolbar';toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Mise en forme de l’annotation');
+      for(const [label,cmd] of [['Gras','bold'],['Italique','italic'],['Surligner','highlight']]){
+        const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.format=cmd;toolbar.append(b);
       }
+      const status=document.createElement('p');status.setAttribute('role','status');
+      bindAnnotationFormatting(editor,toolbar,status);
       const commit=document.createElement('button');commit.textContent='Enregistrer';commit.type='button';
       const cancel=document.createElement('button');cancel.textContent='Annuler';cancel.type='button';
-      const form=document.createElement('div');form.append(toolbar,editor,commit,cancel);card.append(form);edit.hidden=true;editor.focus();
+      const form=document.createElement('div');form.append(toolbar,editor,commit,cancel,status);card.append(form);edit.hidden=true;editor.focus();
       cancel.onclick=()=>{form.remove();edit.hidden=false;};
-      commit.onclick=()=>{const clean=cleanAnnotation(editor.innerHTML);const plain=editor.innerText;if(plain.length>10000||clean.innerHTML.length>40000)return;
+      commit.onclick=()=>{const clean=cleanAnnotation(editor.innerHTML);const plain=editor.innerText;if(plain.length>10000||clean.innerHTML.length>40000){status.textContent='L’annotation est trop longue.';return;}
         const current=S.readingTools.marks[key];const next={...current,note:plain,rich:clean.innerHTML,createdAt:current.createdAt||null,updatedAt:new Date().toISOString()};
         if(auditSave({readingTools:{...S.readingTools,marks:{...S.readingTools.marks,[key]:next}}}))showNotebook();
       };

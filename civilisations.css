@@ -253,7 +253,7 @@ main { max-width: 1080px; }
 .annotation-editor, [data-note-preview] { white-space: pre-wrap; overflow-wrap: anywhere; padding: .65rem; margin-block: .6rem; }
 .annotation-editor { min-height: 5rem; border: 1px solid currentColor; border-radius: .5rem; }
 .annotation-editor:focus-visible { outline: 3px solid #bd9448; outline-offset: 2px; }
-#lesson-reading mark { background: #f8e6a1; color: #302a17; border-radius: .12rem; }
+#lesson-reading mark, .study-notebook mark { background: #f8e6a1; color: #302a17; border-radius: .12rem; }
 
 /* Carnet commun */
 .study-notebook {
