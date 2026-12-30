@@ -1,7 +1,11 @@
 {
-  "version": "1.20.1",
-  "note": "Annotations : surlignage précis dans les cours et le carnet, sélection conservée sur mobile, mise en forme et notes existantes préservées.",
+  "version": "1.21.0",
+  "note": "Mathématiques · Cycles I à IV : 24 cours relus, 26 nouvelles figures de lecture intégrées, schémas de vecteurs et de projection, sources et quiz conservés.",
   "history": [
+    {
+      "version": "1.20.1",
+      "note": "Annotations : surlignage précis dans les cours et le carnet, sélection conservée sur mobile, mise en forme et notes existantes préservées."
+    },
     {
       "version": "1.20.0",
       "note": "Mathématiques · Le cycle III relie la projection orthogonale, les systèmes et les transformations à six figures manipulables. Chaque cours propose des exercices guidés. Un examen blanc sur 20 complète l’épreuve du cycle."

@@ -756,8 +756,8 @@ function mathModelCards(lesson) {
   ];
 }
 
-function mathCourseParagraphs(body,escaped=false){
-  return body.split('\n\n').map(paragraph=>`<p>${escaped?paragraph:e(paragraph)}</p>`).join('');
+function mathCourseParagraphs(body,escaped=false,lessonId='',sectionTitle=''){
+  return body.split('\n\n').map((paragraph,i)=>`<p>${escaped?paragraph:e(paragraph)}</p>`+mathReadingFigure(lessonId,sectionTitle,i)).join('');
 }
 
 function mathModelCourse(lesson) {
@@ -775,7 +775,7 @@ function mathModelCourse(lesson) {
     <section><h3 id="math-section-1" tabindex="-1">1. Définir et poser les règles</h3>
     ${mathCourseParagraphs(lesson.sections[1][1])}</section>
     <section><h3 id="math-section-2" tabindex="-1">2. Passer de l’observation à la preuve</h3>
-    ${mathCourseParagraphs(lesson.sections[2][1])}</section>
+    ${mathCourseParagraphs(lesson.sections[2][1],false,lesson.id,lesson.sections[2][0])}</section>
     <section><h3 id="math-section-3" tabindex="-1">3. Contrôler la portée d’une preuve</h3>
     ${mathCourseParagraphs(lesson.sections[3][1])}</section>
     <p><strong>Approfondissement universitaire · 1 h 30 à 2 h au total</strong> · Ajoute l’étude du document, le problème de transfert et le séminaire.</p>
@@ -998,7 +998,7 @@ function mathFoundationCourse(lesson,guide) {
   const sections = [...lesson.sections,guide.method,synthese];
   const foundation=/^fondements-/.test(lesson.id);
   const renderSection = ([title,body],index)=>`<section><h3 id="math-section-${index+1}" tabindex="-1">${index+1}. ${title}</h3>
-    ${mathCourseParagraphs(body,!foundation)}${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
+    ${mathCourseParagraphs(body,!foundation,lesson.id,title)}${mathExcellenceTable(guide.excellenceTable,index+1)}${index===3?`<div class="lesson-table" tabindex="0" role="region" aria-label="Cas commentés">
       <table><caption>Tableau pédagogique original</caption><thead><tr><th scope="col">Cas</th><th scope="col">Repère</th><th scope="col">Interprétation</th></tr></thead>
       <tbody>${guide.table.map(([label,example,meaning])=>`<tr><th scope="row">${label}</th><td>${example}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`:''}
     ${index===sections.length-1?`<dl>${guide.terms.map(([term,definition])=>`<dt>${term}</dt><dd>${definition}</dd>`).join('')}</dl>`:''}</section>`;

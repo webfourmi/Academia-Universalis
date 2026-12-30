@@ -28,13 +28,13 @@ function engineeringVectorReading(){
   mathMouvementReading().replaceAll('data-math-jump','data-plan-link');
 }
 
-function mathMouvementMarkup(value){
+function mathMouvementMarkup(value,sectionId=''){
  const sourceNumbers=new Map(mathMouvementDossier.sources.map((s,i)=>[s.id,i+1]));
- return String(value).split(/\n\n/).map(part=>'<p style="white-space:pre-line">'+e(part)
+ return String(value).split(/\n\n/).map((part,i)=>'<p style="white-space:pre-line">'+e(part)
    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
    .replace(/\[(@[a-z0-9-]+(?:\s*[,;]\s*@[a-z0-9-]+)*)\]/g,(_,refs)=>
      refs.split(/\s*[,;]\s*/).map(ref=>'<a href="#math-mouvement-source-'+sourceNumbers.get(ref.slice(1))+'" data-math-jump>['+sourceNumbers.get(ref.slice(1))+']</a>').join(' '))+
-   '</p>').join('');
+   '</p>'+mathReadingFigure(mathMouvementLessonId,sectionId,i)+(sectionId==='vitesse-instantanee'&&i===0?mathMouvementIllustrations[sectionId]:'' )).join('');
 }
 function mathMouvementTable(t){
  return '<div class="lesson-table" tabindex="0" role="region" aria-label="'+e(t.title)+'"><table><caption>'+e(t.title)+
@@ -42,18 +42,6 @@ function mathMouvementTable(t){
    t.rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+e(v)+'</th>':'<td>'+e(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 const mathMouvementIllustrations={
- 'trigonometrie-composantes': `<figure class="history-overview">
-  <svg viewBox="0 0 340 177" width="100%" role="img" aria-label="Triangle de projection du déplacement du drone. Le côté horizontal AC mesure environ 103,9 m, et le côté vertical CB mesure 60 m.">
-   <path d="M45 145H285V6 M274 145V134H285 M83 145 A38 38 0 0 0 78 126" fill="none" stroke="currentColor" stroke-width="1.5"/>
-   <path d="M45 145L285 6m-15 2 15-2-9 12" fill="none" stroke="currentColor" stroke-width="2"/>
-   <g fill="currentColor" font-size="12">
-    <text x="31" y="151">A</text><text x="291" y="17">B</text><text x="291" y="151">C</text>
-    <text x="107" y="162">Δx ≈ 103,9 m</text><text x="291" y="82">60 m</text>
-    <text x="90" y="139">30°</text><text x="141" y="70">120 m</text>
-   </g>
-  </svg>
-  <figcaption>Quel côté représente la hauteur ? Triangle construit pour ce chapitre à partir du cas des 120 m à 30°, avec la convention de projection d’OpenStax [1].</figcaption>
- </figure>`,
  'vitesse-instantanee': `<figure class="history-overview">
   <svg viewBox="0 0 340 195" width="100%" role="img" aria-label="Position du chariot en fonction du temps, avec sécante entre 3 et 4 secondes et tangente à 3 secondes. Les pentes valent respectivement 14 et 12 mètres par seconde.">
    <path d="M30 19V157H286 M25 85H35 M25 29H35 M48 153V161 M158 153V161 M268 153V161" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -71,8 +59,7 @@ const mathMouvementIllustrations={
 };
 function mathMouvementReading(){
  const d=mathMouvementDossier;
- return d.sections.map((s,i)=>'<section><h3 id="math-section-'+(i+1)+'" tabindex="-1">'+(i+1)+'. '+e(s.title)+'</h3>'+mathMouvementMarkup(s.body)+
-    (mathMouvementIllustrations[s.id]||'')+
+ return d.sections.map((s,i)=>'<section><h3 id="math-section-'+(i+1)+'" tabindex="-1">'+(i+1)+'. '+e(s.title)+'</h3>'+mathMouvementMarkup(s.body,s.id)+
     (s.id==='trigonometrie-composantes'?mathMouvementTable(d.visuals[0]):s.id==='vitesse-instantanee'?
       '<p><math aria-label="La vitesse à t zéro est la limite, lorsque h tend vers zéro, du quotient de x de t zéro plus h moins x de t zéro par h."><mi>v</mi><mo>(</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo>'+
       '<munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder>'+
