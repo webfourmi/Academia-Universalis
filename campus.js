@@ -172,9 +172,10 @@ function courseCampusActivities(course, name) {
     const historySpaces = course.key === 'histoire' || course.key === 'antiquite'
       ? historyCampusActivities[lesson.id] : undefined;
     const spaces = [...(lesson.campusSpaces || []), ...(historySpaces || [])];
+    const literatureLab=name==='Laboratoire'&&course.key==='litterature'&&Boolean(literatureExperiment(lesson));
     if(spaces.includes(name)) {
       const target=course.key==='biologie-marine'&&name==='Laboratoire'?'marine-lab':
-        course.key==='biologie-marine'&&name==='Cabinet de recherche'?'lesson-research':campusActivitySections[name];
+        course.key==='biologie-marine'&&name==='Cabinet de recherche'?'lesson-research':literatureLab?'lesson-literature-lab':campusActivitySections[name];
       add(lesson.title,target);
     }
     if(course.key==='biologie-marine'&&name==='Amphithéâtre')add(lesson.title,'lesson-reading');
@@ -189,6 +190,7 @@ function courseCampusActivities(course, name) {
       const seminar=course.key==='histoire'&&historySeminars[lesson.id];
       if(seminar&&lesson.sources?.[seminar.source]) add(seminar.title,'lesson-history-seminar');
     }
+    if(literatureLab)add('Laboratoire du texte · '+lesson.title,'lesson-literature-lab');
     if(name==='Laboratoire'&&course.key==='methode'&&methodologyCycleLabs[lesson.id]) add(lesson.title,'lesson-method-lab');
     if(name==='Laboratoire'&&course.key==='chinois'&&mandarinCycleLabs[lesson.id]) add(lesson.title,'lesson-mandarin-lab');
     if(name==='Laboratoire'&&course.key==='informatique'&&lesson.lab&&Object.hasOwn(engineeringLabs,lesson.lab)){

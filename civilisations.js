@@ -392,7 +392,7 @@ function renderLessonPlan(lesson, cite, courseKey) {
   const proofMarkup=proof?`<aside class="card" aria-labelledby="history-proof-reading"><h4 id="history-proof-reading">${e(proof[0])}</h4><p>${e(proof[1])}</p></aside>`:'';
   const body = parts.map(({title, sections}, part) => `<section aria-labelledby="lesson-part-${part}">
     <h3 id="lesson-part-${part}" tabindex="-1">${part + 1}. ${e(title)}</h3>
-    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3>${paragraph.split('\n\n').map(block=>`<p>${cite(block)}</p>`).join('')}${lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():''}${index===2&&lesson.periodOverview?cite(lesson.periodOverview):''}${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
+    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3>${paragraph.split('\n\n').map((block,n)=>`<p data-lesson-paragraph="${n}">${cite(block)}</p>`).join('')}${lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():''}${index===2&&lesson.periodOverview?cite(lesson.periodOverview):''}${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
     <p><a href="#lesson-plan" data-plan-link>Retour au plan du cours</a></p>
   </section>`).join('');
 
@@ -425,11 +425,14 @@ function historySeminarFeedback(lesson, guidance, isHistory) {
     </details>`;
 }
 
-function renderPracticeQuiz([question, options],context) {
+function renderPracticeQuiz([question, options],context,lesson) {
   return `<form id="lesson-practice-quiz">
     <fieldset><legend>${e(question)}</legend>${context?`<p>${e(context)}</p>`:''}${options.map((option, index) =>
       `<label class="quiz-option"><input type="radio" name="practice-answer" value="${index}" required> ${e(option)}</label>`
-    ).join('')}</fieldset>
+    ).join('')}${Number.isInteger(lesson?.practiceQuizSection)&&lesson.sections[lesson.practiceQuizSection]?
+      historySectionLinks(lesson,[lesson.practiceQuizSection],'Passage du cours pour cette application.') : ''}
+    ${lesson?.practiceQuizDossier&&lesson.dossier?'<p><a href="#lesson-dossier" data-plan-link>Relire aussi le dossier commenté.</a></p>':''}
+    </fieldset>
     <button>Vérifier cet exercice</button>
     <p role="status"></p>
   </form>`;
@@ -763,7 +766,7 @@ function literatureExperiment(lesson){
  const item=lesson.labChoice||({"intro-litterature":["Que conserve une transcription ?",[["Les mots prononcés","Elle peut conserver les mots, mais pas nécessairement les gestes ou l’intonation."],["Toute la performance","Non : le contexte et les réactions du public peuvent disparaître."]]],"genres-litteraires":["Classez une épopée en vers.",[["Poésie uniquement","La versification ne supprime pas la narration."],["Poésie et récit","Les axes de classement peuvent se recouvrir."]]],"odyssee":["Que comprend le voisin du Cyclope ?",[["Personne est un nom propre","Le public informé comprend cette lecture, mais le voisin ignore le stratagème."],["Aucun agresseur","Le voisin interprète le mot autrement que le public : cet écart produit l’ironie."]]],"fable":["Que se passe-t-il après la réfutation du grief ancien ?",[["Le Loup accepte la défense","Non : il déplace le grief."],["Le Loup change de responsable","La réfutation ne suffit pas face au pouvoir de décider du Loup."]]],"japon-heian":["Inversez deux éléments de la liste inventée, puis deux événements du récit.",[["Liste : lettre puis branche, ou inversement","Le rapprochement thématique demeure possible ; l’ordre peut néanmoins modifier l’accent."],["Récit : elle voit la lettre puis entend la branche","La succession des perceptions change ; cela peut modifier l’attente du lecteur."]]],"commentaire-litteraire":["La maison attendait. Chaque soir, la lampe restait éteinte. Quelle conclusion est soutenue ?",[["Une personne est certainement morte","La cause de l’absence n’est pas donnée."],["Le texte suggère une attente prolongée","La personnification et la répétition temporelle soutiennent cette lecture, sans déterminer la cause."]]]})[lesson.id];
  if(!item)return '';
  const id='literature-experiment-'+lesson.id;
- return '<section class="card" data-literature-lab="'+e(lesson.id)+'"><h3>Laboratoire du texte</h3><p>'+e(item[0])+'</p><label for="'+id+'">Choisir une lecture</label><select id="'+id+'"><option value="">Choisir…</option>'+item[1].map(([label],i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+'</select><label for="'+id+'-hyp">Mon hypothèse et ses indices</label><textarea id="'+id+'-hyp" rows="4" data-literature-note="hypothese"></textarea><button type="button" data-literature-reveal>Afficher le retour explicatif</button><p role="status" aria-live="polite" data-literature-result></p><label for="'+id+'-rev">Mon interprétation révisée</label><textarea id="'+id+'-rev" rows="4" data-literature-note="revision"></textarea><script type="application/json" data-literature-data>'+JSON.stringify(item[1]).replace(/</g,'\\u003c')+'</script></section>';
+ return '<section class="card" id="lesson-literature-lab" tabindex="-1" data-literature-lab="'+e(lesson.id)+'"><h3>Laboratoire du texte</h3><p>'+e(item[0])+'</p><label for="'+id+'">Choisir une lecture</label><select id="'+id+'"><option value="">Choisir…</option>'+item[1].map(([label],i)=>'<option value="'+i+'">'+e(label)+'</option>').join('')+'</select><label for="'+id+'-hyp">Mon hypothèse et ses indices</label><textarea id="'+id+'-hyp" rows="4" data-literature-note="hypothese"></textarea><button type="button" data-literature-reveal>Afficher le retour explicatif</button><p role="status" aria-live="polite" data-literature-result></p><label for="'+id+'-rev">Mon interprétation révisée</label><textarea id="'+id+'-rev" rows="4" data-literature-note="revision"></textarea><p><a href="#lesson-reading" data-plan-link>Revenir au cours</a></p><script type="application/json" data-literature-data>'+JSON.stringify(item[1]).replace(/</g,'\\u003c')+'</script></section>';
 }
 function bindLiteratureExperiments(root){
  root.querySelectorAll('[data-literature-lab]').forEach(section=>{
@@ -922,7 +925,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         <button>Vérifier ma réponse</button>
         <p role="status" id="quiz-result"></p>
       </form>
-      ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz,lesson.practiceQuizContext) : ''}
+      ${lesson.practiceQuiz ? renderPracticeQuiz(lesson.practiceQuiz,lesson.practiceQuizContext,lesson) : ''}
       ${lesson.id==='evolution-humaine'?evolutionQuiz(lesson):''}
       ${lesson.quizComplement?.length?renderQuizComplement(lesson):''}`;
   const work=`    ${directedWork?`<section class="card"><h3 id="lesson-history-td" class="au-activity-heading au-workshop-heading" tabindex="-1">${e(directedWork.title)}</h3>
@@ -1247,6 +1250,33 @@ function validReadingTools(value) {
       (mark.ranges===undefined||Array.isArray(mark.ranges)&&mark.ranges.length<=100&&mark.ranges.every(range=>
         range&&Number.isInteger(range.start)&&range.start>=0&&typeof range.text==='string'&&range.text.length>0&&range.text.length<=20000))));
 }
+// Les clés et les signets du premier paragraphe sont identiques aux anciennes versions.
+// Les paragraphes suivants ont un suffixe explicite (p2, p3...). Une réédition qui
+// déplace un paragraphe devra conserver son repère ou prévoir une migration.
+function readingPassageKey(courseKey,lessonId,section,paragraph=0){
+  return courseKey+':'+lessonId+':'+section+(paragraph>0?':p'+(paragraph+1):'');
+}
+function readingPassageAnchor(section,paragraph=0){
+  return 'lesson-section-'+section+'-paragraph-'+(paragraph+1);
+}
+function parseReadingPassageKey(key){
+  const match=/^(.+):([^:]+):(\d+)(?::p([1-9]\d*))?$/.exec(key);
+  if(!match)return null;
+  const section=Number(match[3]),paragraph=match[4]?Number(match[4])-1:0;
+  if(!Number.isSafeInteger(section)||!Number.isSafeInteger(paragraph)||(match[4]&&paragraph<1))return null;
+  return {courseKey:match[1],lessonId:match[2],section,paragraph};
+}
+function readingSectionParagraphs(heading){
+  const first=heading.nextElementSibling;
+  if(!first||first.tagName!=='P')return [];
+  // Rendu spécialisé ancien : préserver exactement son paragraphe historique.
+  if(first.dataset.lessonParagraph!=='0')return [first];
+  const paragraphs=[];
+  for(let p=first;p?.tagName==='P'&&p.dataset.lessonParagraph===String(paragraphs.length);p=p.nextElementSibling){
+    paragraphs.push(p);
+  }
+  return paragraphs;
+}
 function installReadingTools(course,lesson) {
   const article=v.querySelector('#lesson-reading');
   const prefs=validReadingTools(S.readingTools)&&S.readingTools?S.readingTools:{theme:'light',size:100,marks:{}};
@@ -1284,21 +1314,30 @@ function installReadingTools(course,lesson) {
   article.querySelectorAll('h3[id^="lesson-section-"]').forEach(heading=>{
     const index=Number(heading.id.slice('lesson-section-'.length));
     if(!Number.isInteger(index))return;
-    const paragraph=heading.nextElementSibling;if(!paragraph||paragraph.tagName!=='P')return;
-    const key=course.key+':'+lesson.id+':'+index;
-    const mark=prefs.marks[key]||{highlight:false,note:''};
-    const controls=passageEditor(paragraph,mark,next=>{
-      const now=new Date().toISOString();const previous=prefs.marks[key];next.createdAt=previous?previous.createdAt||null:now;next.updatedAt=now;
-      if(!auditSave({readingTools:{...prefs,marks:{...prefs.marks,[key]:next}}}))return false;
-      prefs.marks=S.readingTools.marks;
-      return true;
+    // Les paragraphes marqués appartiennent à cette section du cours.
+    // Les retours au plan et les encadrés documentaires restent hors de ce décompte.
+    readingSectionParagraphs(heading).forEach((paragraph,n)=>{
+      const key=readingPassageKey(course.key,lesson.id,index,n);
+      paragraph.id||=readingPassageAnchor(index,n);
+      if(!paragraph.hasAttribute("tabindex"))paragraph.tabIndex=-1;
+      const mark=prefs.marks[key]||{highlight:false,note:''};
+      const controls=passageEditor(paragraph,mark,next=>{
+        const now=new Date().toISOString();const previous=prefs.marks[key];next.createdAt=previous?previous.createdAt||null:now;next.updatedAt=now;
+        if(!auditSave({readingTools:{...prefs,marks:{...prefs.marks,[key]:next}}}))return false;
+        prefs.marks=S.readingTools.marks;
+        return true;
+      });
+      controls.dataset.passageKey=key;
+      // Un signet historique représente une section ; une commande suffit.
+      if(n===0){
+        const bookmark=document.createElement('button');bookmark.type='button';
+        const entry={courseKey:course.key,lessonId:lesson.id,section:index,title:heading.textContent};
+        function refresh(){const active=(S.bookmarks||[]).some(b=>sameBookmark(b,entry));bookmark.textContent=active?'Retirer le signet':'Ajouter un signet';bookmark.setAttribute('aria-pressed',String(active));}
+        bookmark.onclick=()=>{const list=validBookmarks(S.bookmarks)?(S.bookmarks||[]):[];S.bookmarks=list.some(b=>sameBookmark(b,entry))?list.filter(b=>!sameBookmark(b,entry)):[...list,entry];persist();refresh();};
+        controls.append(bookmark);refresh();
+      }
+      paragraph.after(controls);
     });
-    const bookmark=document.createElement('button');bookmark.type='button';
-    const entry={courseKey:course.key,lessonId:lesson.id,section:index,title:heading.textContent};
-    function refresh(){const active=(S.bookmarks||[]).some(b=>sameBookmark(b,entry));bookmark.textContent=active?'Retirer le signet':'Ajouter un signet';bookmark.setAttribute('aria-pressed',String(active));}
-    bookmark.onclick=()=>{const list=validBookmarks(S.bookmarks)?(S.bookmarks||[]):[];S.bookmarks=list.some(b=>sameBookmark(b,entry))?list.filter(b=>!sameBookmark(b,entry)):[...list,entry];persist();refresh();};
-    controls.append(bookmark);refresh();
-    paragraph.after(controls);
   });
 }
 

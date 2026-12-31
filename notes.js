@@ -606,8 +606,9 @@ function showBackup() {
 
 function notebookPassages(){
   return Object.entries(S.readingTools?.marks||{}).filter(([,m])=>m.note?.trim()||m.highlight||m.ranges?.length).map(([key,mark])=>{
-    const parts=key.split(':');const section=Number(parts.pop());const lessonId=parts.pop();const courseKey=parts.join(':');
-    return {key,mark,section,target:locateLesson(courseKey,lessonId)};
+    const passage=parseReadingPassageKey(key);
+    return {key,mark,section:passage?.section,paragraph:passage?.paragraph,
+      target:passage?locateLesson(passage.courseKey,passage.lessonId):undefined};
   }).sort((a,b)=>(b.mark.updatedAt||'').localeCompare(a.mark.updatedAt||''));
 }
 function appendPassageNotebook(){
@@ -617,19 +618,26 @@ function appendPassageNotebook(){
   const list=panel.querySelector('[data-passage-list]');
   const entries=notebookPassages();
   if(!entries.length)list.textContent='Aucune annotation de passage.';
-  for(const {key,mark,section,target} of entries){
+  for(const {key,mark,section,paragraph,target} of entries){
     const lesson=target?.course.lessons[target.index];
     const card=document.createElement('article');card.className='card';card.dataset.passageEntry='';card.dataset.date=mark.updatedAt||mark.createdAt||'';card.dataset.noteKey=key;card.dataset.year=target?(target.course.year||1):0;card.dataset.subject=target?notebookCourseSubject(target.course):'Autres notes';card.tabIndex=-1;
     const heading=document.createElement('h4');heading.textContent=target?target.course.title+' · '+lesson.title:key;card.append(heading);
     const date=document.createElement('p');date.textContent=mark.createdAt?'Créée le '+new Date(mark.createdAt).toLocaleString('fr-FR'):'Date d’origine inconnue';if(mark.updatedAt)date.textContent+=' · Modifiée le '+new Date(mark.updatedAt).toLocaleString('fr-FR');card.append(date);
-    const label=document.createElement('p');label.textContent=lesson?.sections[section]?.[0]||'Passage non identifié';card.append(label);
+    const label=document.createElement('p');label.textContent=(lesson?.sections[section]?.[0]||'Passage non identifié')+(Number.isInteger(paragraph)?' · Paragraphe '+(paragraph+1):'');card.append(label);
     const note=document.createElement('div');if(mark.rich)note.append(...cleanAnnotation(mark.rich).childNodes);else note.textContent=mark.note;card.append(note);
     for(const range of mark.ranges||[]){const quote=document.createElement('blockquote');const highlight=document.createElement('mark');highlight.textContent=range.text;quote.append(highlight);card.append(quote);}
     if(mark.highlight){const p=document.createElement('p');p.textContent='Passage entier surligné';card.append(p);}
-    if(target){const link=document.createElement('button');link.type='button';link.textContent='Revenir au passage annoté / modifier';link.onclick=()=>{showLesson(target.course,target.index,{fromNote:key});jumpToStudySection('lesson-section-'+section);};card.append(link);}
+    if(target){const link=document.createElement('button');link.type='button';link.textContent='Revenir au passage annoté / modifier';link.onclick=()=>{showLesson(target.course,target.index,{fromNote:key});
+      const anchor=readingPassageAnchor(section,paragraph);
+      const passage=document.getElementById(anchor);
+      if(passage){const controls=passage.nextElementSibling;if(controls?.dataset.passageKey===key)controls.open=true;}
+      jumpToStudySection(passage?anchor:document.getElementById('lesson-section-'+section)?'lesson-section-'+section:'lesson-reading');};card.append(link);}
     if(target&&lesson){
       const excerpts=(mark.ranges||[]).map(r=>r.text).filter(t=>typeof t==='string'&&t.trim());
-      if(mark.highlight&&typeof lesson.sections[section]?.[1]==='string')excerpts.push(lesson.sections[section][1]);
+      if(mark.highlight&&typeof lesson.sections[section]?.[1]==='string'){
+        const excerpt=lesson.sections[section][1].split('\n\n')[paragraph];
+        if(excerpt?.trim())excerpts.push(excerpt);
+      }
       for(const excerpt of [...new Set(excerpts)]){
         const create=document.createElement('button');create.type='button';create.textContent='Créer une carte depuis ce surlignage';card.append(create);
         create.onclick=()=>{

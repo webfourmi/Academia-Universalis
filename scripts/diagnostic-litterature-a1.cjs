@@ -29,11 +29,13 @@ for (const [,f] of read('index.html').matchAll(/src="([^"]+\.js)"/g)) {
 run('installA1Charter();const documentLevels='+slice('campus.js','const documentLevels=','function readingBadge')+
   ';const campusVideos='+slice('campus.js','const campusVideos=','function campusVideoUrl')+
   ';const literatureWorkshopItems='+slice('civilisations.js','const literatureWorkshopItems=','function bindLiteratureWorkshop')+
-  ';function renderLessonPlan('+slice('civilisations.js','function renderLessonPlan(','function historyQuiz'));
+  ';function renderLessonPlan('+slice('civilisations.js','function renderLessonPlan(','function historyQuiz')+
+  ';function historySectionLinks('+slice('civilisations.js','function historySectionLinks(','function seminarModelAnswer')+
+  ';function renderPracticeQuiz('+slice('civilisations.js','function renderPracticeQuiz(','function renderQuizComplement'));
 const all=run(`litterature.map((l,i)=>({...l,main:i<6||!!l.literatureCycle,
   examples:a1TextualExamples.litterature[l.id],inquiry:a1InquiryFor('litterature',l.id),
   doc:a1CharterCases.get('litterature:'+l.id),tiers:l.sources.map(z=>documentTiers.get(z[3])),
-  videos:campusVideos.filter(v=>v.lesson===l.id),rendered:renderLessonPlan(l,x=>x,'litterature')}))`);
+  videos:campusVideos.filter(v=>v.lesson===l.id),practiceMarkup:l.practiceQuiz?renderPracticeQuiz(l.practiceQuiz,l.practiceQuizContext,l):'',rendered:renderLessonPlan(l,x=>x,'litterature')}))`);
 const lessons=all.filter(x=>x.main);
 assert.equal(lessons.length,36);
 assert.equal(new Set(lessons.map(l=>l.id)).size,36);
@@ -60,8 +62,9 @@ run('function historyDirectedWork('+slice('histoire-cycle1.js','function history
 const campus=run(`['Atelier','Laboratoire','Séminaires'].map(name=>courseCampusActivities({key:'litterature',lessons:litterature.filter((l,i)=>i<6||l.literatureCycle)},name).length)`);
 const sourceReader=read('civilisations.js');
 const firstParagraphOnly=/const paragraph=heading\.nextElementSibling;\s*if\(!paragraph\|\|paragraph\.tagName!==['"]P['"]\)return;/.test(sourceReader);
-const practiceMarkup=slice('civilisations.js','function renderPracticeQuiz(','function renderQuizComplement');
-const noPracticeLink=!/historySectionLinks|lesson-section-|data-plan-link/.test(practiceMarkup);
+const markedParagraphsSupported=sourceReader.includes('readingSectionParagraphs(heading).forEach');
+const practiceLinked=l=>Number.isInteger(l.practiceQuizSection)&&l.sections[l.practiceQuizSection]&&l.practiceMarkup.includes('href="#lesson-section-'+l.practiceQuizSection+'" data-plan-link');
+const noPracticeLink=lessons.filter(l=>l.practiceQuiz).every(l=>!practiceLinked(l));
 const sums={courses:0,sections:0,paragraphs:0,paragraphsWithoutOwnControlEstimate:0,
   questions:0,uniqueLongestCorrect:0,tiedLongest:0,allFiveLongest:0,applicationQuestions:0,
   applicationsWithoutLinkInFormEstimate:0,examples:0,examplesInExport:0,references:0,
@@ -89,21 +92,21 @@ const rows=lessons.map((l,i)=>{
   const extra=extras.find(x=>x.id===l.id); assert.ok(extra,l.id);
   const longest=flags.filter(x=>x==='L').length;
   const row={n:i+1,cycle:l.literatureCycle||1,id:l.id,title:l.title,sections,paragraphs,
-    paragraphsWithoutOwnControlEstimate:firstParagraphOnly?paragraphs-sections:null,flags,
+    paragraphsWithoutOwnControlEstimate:firstParagraphOnly?paragraphs-sections:markedParagraphsSupported?paragraphs-(l.rendered.body.match(/<p data-lesson-paragraph="\d+"/g)||[]).length:null,flags,
     uniqueLongestCorrect:longest,examples:examples.length,examplesInExport:inExport,
     references:l.sources.length,tiers:[0,1,2].map(t=>l.tiers.filter(x=>x===t).length)};
   sums.courses++;sums.sections+=sections;sums.paragraphs+=paragraphs;
   sums.paragraphsWithoutOwnControlEstimate+=row.paragraphsWithoutOwnControlEstimate||0;
   sums.questions+=items.length;sums.uniqueLongestCorrect+=longest;sums.tiedLongest+=flags.filter(x=>x==='=').length;
   sums.allFiveLongest+=Number(longest===5);sums.applicationQuestions+=Number(!!l.practiceQuiz);
-  sums.applicationsWithoutLinkInFormEstimate+=Number(!!l.practiceQuiz&&noPracticeLink);
+  sums.applicationsWithoutLinkInFormEstimate+=Number(!!l.practiceQuiz&&!practiceLinked(l));
   sums.examples+=examples.length;sums.examplesInExport+=inExport;sums.references+=l.sources.length;
   sums.titlesWithTable+=Number(!!l.diagram);sums.videos+=l.videos.length;sums.glossary+=extra.gloss;sums.labs+=Number(extra.lab);
   return row;
 });
-if(!firstParagraphOnly) sums.paragraphsWithoutOwnControlEstimate=null;
+if(!firstParagraphOnly&&!markedParagraphsSupported) sums.paragraphsWithoutOwnControlEstimate=null;
 const report={version:JSON.parse(read('version.json')).version,totals:sums,referenceUrls:referenceUrls.size,
-  tiers:{essential:tiers[0],university:tiers[1],research:tiers[2]},firstParagraphOnly,noPracticeLink,
+  tiers:{essential:tiers[0],university:tiers[1],research:tiers[2]},firstParagraphOnly,markedParagraphsSupported,noPracticeLink,
   supplements:all.filter(l=>!l.main).map(l=>l.id),exams:exams.map(p=>p.id),
   offline:{articles:(offline.match(/<article /g)||[]).length,quizAnswers:(offline.match(/<summary>Réponse</g)||[]).length},
   campus:{workshops:campus[0],laboratories:campus[1],seminars:campus[2]},rows};
