@@ -4,7 +4,7 @@ const {chromium,devices}=require('playwright');
 const url=process.env.CAMPUS_URL||'http://localhost:8765/';
 const oldKey='litterature:intro-litterature:1';
 const newKey=oldKey+':p2';
-const paragraphId='lesson-section-1-paragraph-2';
+const paragraphId='lesson-paragraph-1-2';
 const open=(page,id)=>page.evaluate(id=>{
   const target=locateLesson('litterature',id);showLesson(target.course,target.index);
 },id);
@@ -65,7 +65,7 @@ async function test(page,context,browser,options){
  // Restore an old section annotation before adding a distinct second-paragraph note.
  await open(page,'intro-litterature');
  await page.evaluate(key=>{
-  const text=document.querySelector('#lesson-section-1-paragraph-1').textContent.slice(0,8);
+  const text=document.querySelector('#lesson-paragraph-1-1').textContent.slice(0,8);
   const readingTools=S.readingTools||{theme:'light',size:100,marks:{}};
   if(!auditSave({readingTools:{...readingTools,marks:{...readingTools.marks,[key]:{note:'Annotation ancienne',highlight:false,rich:'<b>Annotation ancienne</b>',ranges:[{start:0,text}],createdAt:'2026-01-01T10:00:00.000Z'}}}}))throw Error('Sauvegarde de test impossible');
  },oldKey);
@@ -107,7 +107,7 @@ async function test(page,context,browser,options){
  await lab.click();
  const labSection=page.locator('#lesson-literature-lab');
  assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-literature-lab');
- await labSection.locator('select').selectOption('0');
+ await labSection.getByLabel('Choisir une lecture',{exact:true}).selectOption('0');
  await labSection.getByRole('button',{name:'Afficher le retour explicatif'}).click();
  assert.ok((await labSection.locator('[data-literature-result]').textContent()).trim());
  await labSection.getByRole('link',{name:'Revenir au cours'}).click();

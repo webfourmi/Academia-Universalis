@@ -1,6 +1,6 @@
 # Littérature A1 · Phase 2 — Sécuriser la lecture
 
-31 décembre 2026 · Branche `litterature-a1-phase-1-diagnostic` · Corrections préparées, réception navigateur en attente de CI. Aucune fusion.
+31 décembre 2026 · Branche `litterature-a1-phase-1-diagnostic` · Corrections enregistrées, réception navigateur en cours après correction de compatibilité. Aucune fusion.
 
 ## Référence
 
@@ -52,6 +52,7 @@ Onze suites locales exécutées et réussies (code 0) :
 - `node scripts/diagnostic-litterature-a1.cjs` : réussi, indicateurs ci-dessus.
 - Comparaison de la représentation des données assemblées, avant/après : empreintes rigoureusement identiques.
 - Nouvelle suite `tests/literature-phase2-browser.cjs` : parcours des 36 leçons, 30 liens aux trois niveaux, annotation historique et deuxième paragraphe avec sélection partielle, carnet et retour exact, laboratoire, anciennes signatures de quiz, export/import de notes, restauration de sauvegarde complète, HTML autonome et PWA hors connexion. Le lancement local échoue avant la première assertion car `/usr/lib/chromium/chromium` manque. CI GitHub équipée de Chromium attendue ; aucune recette physique sur téléphone.
+- Première CI sur le commit `5f73c27081db407372c72bdc99702fde34195114` : [run 53035033536](https://github.com/webfourmi/Academia-Universalis/actions/runs/53035033536), 69/69 suites statiques, 111/114 suites navigateur. Les trois échecs ont été analysés : deux suites historiques (`a1-enquetes-browser.cjs`, `excellence-humanities-inquiries-browser.cjs`) détectaient les nouveaux paragraphes comme des titres de section ; `literature-phase2-browser.cjs` choisissait un sélecteur HTML trop large dans le laboratoire. Correctif : préfixe des identifiants de paragraphe distinct (`lesson-paragraph-`), clés de stockage inchangées ; sélection par libellé précis du laboratoire. Le test statique verrouille désormais le préfixe. Nouvelle CI à vérifier avant réception.
 - Les autres suites locales qui nécessitent un navigateur ne sont pas déclarées réussies sans exécution. Le workflow Academia checks est déclenché par push ; vérifier statique et navigateur sur le commit de correction.
 
 ## Point de reprise

@@ -37,6 +37,7 @@ applications.forEach((l,i)=>{
 // L'ancien format est conservé octet pour octet ; les autres clés sont distinctes.
 const keys=read(`[readingPassageKey('litterature','intro-litterature',1,0),readingPassageKey('litterature','intro-litterature',1,1),readingPassageKey('litterature','intro-litterature',1,2),parseReadingPassageKey('litterature:intro-litterature:1'),parseReadingPassageKey('litterature:intro-litterature:1:p2'),parseReadingPassageKey('parcours:exemple:cours:3:p4')]`);
 assert.deepEqual(keys.slice(0,3),['litterature:intro-litterature:1','litterature:intro-litterature:1:p2','litterature:intro-litterature:1:p3']);
+assert.deepEqual(read('[readingPassageAnchor(1,0),readingPassageAnchor(1,1)]'),['lesson-paragraph-1-1','lesson-paragraph-1-2']);
 assert.deepEqual(keys[3],{courseKey:'litterature',lessonId:'intro-litterature',section:1,paragraph:0});
 assert.deepEqual(keys[4],{courseKey:'litterature',lessonId:'intro-litterature',section:1,paragraph:1});
 assert.deepEqual(keys[5],{courseKey:'parcours:exemple',lessonId:'cours',section:3,paragraph:3});

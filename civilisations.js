@@ -1257,7 +1257,8 @@ function readingPassageKey(courseKey,lessonId,section,paragraph=0){
   return courseKey+':'+lessonId+':'+section+(paragraph>0?':p'+(paragraph+1):'');
 }
 function readingPassageAnchor(section,paragraph=0){
-  return 'lesson-section-'+section+'-paragraph-'+(paragraph+1);
+  // Le préfixe lesson-section- reste réservé aux titres, dont dépendent les renvois et dossiers.
+  return 'lesson-paragraph-'+section+'-'+(paragraph+1);
 }
 function parseReadingPassageKey(key){
   const match=/^(.+):([^:]+):(\d+)(?::p([1-9]\d*))?$/.exec(key);
