@@ -496,7 +496,11 @@ for(const address of [
   "https://oceanservice.noaa.gov/facts/kelplives.html",
   "https://oceantoday.noaa.gov/animalsoftheice_krill/",
   "https://oceanexplorer.noaa.gov/ocean-fact/what-are-abyssal-plains/",
-  "https://oceanexplorer.noaa.gov/ocean-fact/marinesnow/"
+  "https://oceanexplorer.noaa.gov/ocean-fact/marinesnow/",
+  "https://www.metmuseum.org/art/collection/search/671027",
+  "https://www.gutenberg.org/cache/epub/66057/pg66057-images.html",
+  "https://api.pageplace.de/preview/DT0400.9781783607419_A25899424/preview-9781783607419_A25899424.pdf#page=12",
+  "https://www.anzliterature.com/extract/50-years-of-nz-book-awards-albert-wendt/",
 ]) documentTiers.set(address,0);
 // Universitaire
 for(const address of [
@@ -837,7 +841,13 @@ for(const address of [
   "https://sanctuaries.noaa.gov/visit/ecosystems/kelpdesc.html",
   "https://nsidc.org/learn/parts-cryosphere/sea-ice/why-sea-ice-matters",
   "https://science.nasa.gov/earth/earth-observatory/ocean-crossroads-49492/",
-  "https://oceanexplorer.noaa.gov/ocean-fact/photochemo/"
+  "https://oceanexplorer.noaa.gov/ocean-fact/photochemo/",
+  "https://heritage.iitk.ac.in/VRAM/2.19.2",
+  "https://sanskritdocuments.org/sites/valmikiramayan/ayodhya/sarga19/ayodhyaroman19.htm",
+  "https://www.gutenberg.org/cache/epub/16659/pg16659-images.html",
+  "https://www.litcharts.com/lit/death-and-the-king-s-horseman/summary",
+  "https://www.gutenberg.org/cache/epub/9603/pg9603-images.html",
+  "https://cdn.penguin.co.uk/dam-assets/books/9780099511656/9780099511656-sample.pdf#page=28",
 ]) documentTiers.set(address,1);
 // Recherche
 for(const address of [
@@ -978,7 +988,8 @@ for(const address of [
   "https://onlinelibrary.wiley.com/doi/10.1111/ele.14064",
   "https://www.bas.ac.uk/data/our-data/publication/circumpolar-patterns-in-antarctic-krill-larval-recruitment-an-environmentally-driven-model/",
   "https://pubmed.ncbi.nlm.nih.gov/22767922/",
-  "https://www.sciencedirect.com/science/article/pii/S0967064519302395"
+  "https://www.sciencedirect.com/science/article/pii/S0967064519302395",
+  "https://doi.org/10.25145/j.laguna.2020.47.07",
 ]) documentTiers.set(address,2);
 function documentTier(url){
  return documentTiers.get(url)??1;

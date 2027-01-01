@@ -890,7 +890,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
         </table>
       </div>` : ''}
   </article>`;
-  const documents=`${vectorApplied?'<h3>Sources du nouveau cours</h3>'+mathMouvementSources():''}${lesson.dossier?`<h3>Dossier commenté</h3><p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`:''}
+  const documents=`${vectorApplied?'<h3>Sources du nouveau cours</h3>'+mathMouvementSources():''}${lesson.dossier?`<h3>Dossier commenté</h3>${key==='litterature'&&lesson.dossier.includes('\n\n')?`<div id="lesson-dossier" tabindex="-1"><p>${cite(lesson.dossier).replaceAll('\n\n','</p><p>')}</p></div>`:`<p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`}`:''}
     ${charterDocument}${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
       ${readingGroups(lesson.sources,([author, title, year, url, evidence, language, consulted], sourceIndex) => `
         <li value="${sourceIndex+1}" id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
@@ -901,6 +901,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       exercisePracticeLabel(S.exerciseEvidence?.[lessonProgressKey(key,lesson.id)],lesson)),
     `<h3 id="lesson-exercise" class="au-activity-heading au-workshop-heading" tabindex="-1">Exercice d’application</h3>
       ${marineQuiz?`<p class="sea-method-link"><a href="#marine-method" data-plan-link>Revoir la méthode et les exemples résolus ↑</a></p>${marineTaskMarkup(lesson)}`:`<p>${lesson.activity}</p>`}
+      ${key==='litterature'&&lesson.correctionAfterAttempt&&lesson.dossier?'<p><a href="#lesson-dossier" data-plan-link>Retrouver les données de l’exercice dans le dossier</a></p>':''}
       ${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>`,{inner:true}):'';
   const physicsTasks=lesson.physicsExplained?['transfer','delayed',...(physicsMixedPractice[lesson.id]?['mixed']:[])].map(stage=>physicsPracticeCard(lesson,stage)).join(''):'';
