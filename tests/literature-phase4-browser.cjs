@@ -16,6 +16,10 @@ const {chromium,devices}=require('playwright');
   for(const id of ids){
    await page.evaluate(id=>spaceLesson('litterature',id,'lesson-exercise'),id);
    assert.ok(await page.locator('#lesson-dossier p').count()>=2,id);
+   assert.equal(await page.locator('#seminar-course-correction').count(),0,id);
+   await page.locator('a[href="#lesson-dossier"][data-plan-link]').filter({hasText:'Retrouver les données'}).click();
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-dossier',id);
+   await page.evaluate(()=>jumpToStudySection('lesson-exercise'));
    const form=page.locator('form.written-exercise');
    assert.equal(await form.locator('details').evaluate(d=>d.hidden),true,id);
    await form.locator('textarea').fill('Lecture argumentée de '+id);

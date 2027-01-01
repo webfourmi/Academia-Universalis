@@ -901,6 +901,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
       exercisePracticeLabel(S.exerciseEvidence?.[lessonProgressKey(key,lesson.id)],lesson)),
     `<h3 id="lesson-exercise" class="au-activity-heading au-workshop-heading" tabindex="-1">Exercice d’application</h3>
       ${marineQuiz?`<p class="sea-method-link"><a href="#marine-method" data-plan-link>Revoir la méthode et les exemples résolus ↑</a></p>${marineTaskMarkup(lesson)}`:`<p>${lesson.activity}</p>`}
+      ${key==='litterature'&&lesson.correctionAfterAttempt&&lesson.dossier?'<p><a href="#lesson-dossier" data-plan-link>Retrouver les données de l’exercice dans le dossier</a></p>':''}
       ${historySectionLinks(lesson,assessmentGuide?.exercise,'Passages pour préparer l’exercice.')}
       <div id="written-exercise"></div>`,{inner:true}):'';
   const physicsTasks=lesson.physicsExplained?['transfer','delayed',...(physicsMixedPractice[lesson.id]?['mixed']:[])].map(stage=>physicsPracticeCard(lesson,stage)).join(''):'';

@@ -847,7 +847,7 @@ for(const address of [
   "https://www.gutenberg.org/cache/epub/16659/pg16659-images.html",
   "https://www.litcharts.com/lit/death-and-the-king-s-horseman/summary",
   "https://www.gutenberg.org/cache/epub/9603/pg9603-images.html",
-  "https://www.penguin.co.uk/discover/articles/best-last-lines-in-books",
+  "https://cdn.penguin.co.uk/dam-assets/books/9780099511656/9780099511656-sample.pdf#page=28",
 ]) documentTiers.set(address,1);
 // Recherche
 for(const address of [
