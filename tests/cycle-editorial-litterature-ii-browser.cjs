@@ -2,12 +2,12 @@ const assert=require('node:assert/strict');
 const {chromium,devices}=require('playwright');
 
 const answers={
- 'gilgamesh-enheduanna':[1,0,[0,1,2]],
- 'mahabharata-ramayana':[0,2,[0,1,2]],
- 'ovide-marie-france':[1,2,[0,1,2]],
- 'nuits-recit-cadre':[2,0,[1,0,2]],
- 'soundiata-oralite':[1,2,[2,0,1]],
- 'popol-vuh-oceanie':[1,1,[0,1,2]]
+ 'gilgamesh-enheduanna':[1,0,[2,1,2]],
+ 'mahabharata-ramayana':[2,1,[1,0,2]],
+ 'ovide-marie-france':[0,1,[1,2,0]],
+ 'nuits-recit-cadre':[1,1,[0,2,0]],
+ 'soundiata-oralite':[0,2,[2,1,2]],
+ 'popol-vuh-oceanie':[0,0,[2,0,1]],
 };
 
 (async()=>{
