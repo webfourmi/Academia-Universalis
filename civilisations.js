@@ -373,10 +373,11 @@ const historyLessonPlans = {
 function literatureStudyFigureMarkup(lesson,index) {
   const fig=lesson.literatureStudyFigure;
   if(!fig||fig.index!==index)return '';
-  return `<figure class="literature-study-figure" style="margin:1rem 0;padding:.85rem;border:1px solid currentColor;border-radius:.65rem;overflow-wrap:anywhere">
-    <figcaption style="font-weight:700;margin-bottom:.65rem">${e(fig.caption)}</figcaption>
-    ${fig.rows.map(([label,nodes])=>`<div style="margin:.5rem 0"><strong>${e(label)}</strong><ol role="list" style="display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.35rem 0">${nodes.map((node,i)=>`<li style="display:flex;align-items:center;gap:.35rem;max-width:100%;min-width:0">${i?'<span aria-hidden="true">→</span>':''}<span style="border:1px solid currentColor;border-radius:.4rem;padding:.35rem .55rem;min-width:0">${e(node)}</span></li>`).join('')}</ol></div>`).join('')}
-    <small>Schéma de lecture · ${e(fig.note)}</small></figure>`;
+  const uid='literature-figure-'+lesson.id+'-'+index;
+  return `<figure class="literature-study-figure" aria-labelledby="${e(uid)}-caption" aria-describedby="${e(uid)}-note" style="margin:1rem 0;padding:.85rem;border:1px solid currentColor;border-radius:.65rem;overflow-wrap:anywhere">
+    <figcaption id="${e(uid)}-caption" style="font-weight:700;margin-bottom:.65rem">${e(fig.caption)}</figcaption>
+    ${fig.rows.map(([label,nodes])=>`<div style="margin:.5rem 0"><strong>${e(label)}</strong><ol role="list" aria-label="${e(label)}" style="display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.35rem 0">${nodes.map((node,i)=>`<li style="display:flex;align-items:center;gap:.35rem;max-width:100%;min-width:0">${i?'<span aria-hidden="true">→</span>':''}<span style="border:1px solid currentColor;border-radius:.4rem;padding:.35rem .55rem;min-width:0">${e(node)}</span></li>`).join('')}</ol></div>`).join('')}
+    <small id="${e(uid)}-note">Schéma de lecture · ${e(fig.note)}</small></figure>`;
 }
 
 function renderLessonPlan(lesson, cite, courseKey) {
@@ -903,9 +904,9 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   </article>`;
   const documents=`${vectorApplied?'<h3>Sources du nouveau cours</h3>'+mathMouvementSources():''}${lesson.dossier?`<h3>Dossier commenté</h3>${key==='litterature'&&lesson.dossier.includes('\n\n')?`<div id="lesson-dossier" tabindex="-1"><p>${cite(lesson.dossier).replaceAll('\n\n','</p><p>')}</p></div>`:`<p id="lesson-dossier" tabindex="-1">${cite(lesson.dossier)}</p>`}`:''}
     ${charterDocument}${historyCriticalDocuments(lesson)}${lesson.sources.length?`<h3>Bibliographie</h3>
-      ${readingGroups(lesson.sources,([author, title, year, url, evidence, language, consulted], sourceIndex) => `
+      ${readingGroups(lesson.sources,([author, title, year, url, evidence, language, consulted, rights], sourceIndex) => `
         <li value="${sourceIndex+1}" id="source-${sourceIndex+1}" tabindex="-1">${author} (${year}). <a href="${e(historyReferenceUrl(url))}" target="_blank" rel="noopener">${title}</a>
-        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}. S’ouvre dans un nouvel onglet.</small>${key==='biologie-marine'?marineDocumentGuide(lesson,sourceIndex):''}<div class="source-return"></div></li>`)}
+        <br><small>${evidence} · ${language || 'anglais'}${cityStudy ? '' : historyReference(url) ? ' · '+e(historyReference(url).access)+' · '+e(historyReference(url).rights || 'Droits de réutilisation à vérifier') : ' · consulté le '+e(consulted || (course.year ? '27/11/2026' : '26/11/2026'))}${key==='litterature'&&rights?' · '+e(rights):''}. S’ouvre dans un nouvel onglet.</small>${key==='biologie-marine'?marineDocumentGuide(lesson,sourceIndex):''}<div class="source-return"></div></li>`)}
 `:''}`;
   const application=lesson.activity?learningSection('exercice-1',
     exerciseHeading(1,lesson.exerciseTitle||'Exercice d’application',lesson.exerciseDifficulty,
@@ -1339,7 +1340,7 @@ function installReadingTools(course,lesson) {
         if(!auditSave({readingTools:{...prefs,marks:{...prefs.marks,[key]:next}}}))return false;
         prefs.marks=S.readingTools.marks;
         return true;
-      });
+      },course.key==='litterature'?heading.textContent+' · paragraphe '+(n+1):'');
       controls.dataset.passageKey=key;
       // Un signet historique représente une section ; une commande suffit.
       if(n===0){
@@ -1588,7 +1589,7 @@ function paintPassage(paragraph,mark) {
   }
 }
 
-function passageEditor(paragraph,initial,persist) {
+function passageEditor(paragraph,initial,persist,contextLabel='') {
   let mark=initial;
   const controls=document.createElement('details');
   controls.className='passage-tools';
@@ -1619,6 +1620,7 @@ function passageEditor(paragraph,initial,persist) {
   const saved=()=>Boolean(mark.note);
   function renderNote(editing){
     summary.textContent=saved()?'Annotation du passage':'Annoter ce passage';
+    if(contextLabel)summary.setAttribute('aria-label',summary.textContent+' · '+contextLabel);
     edit.hidden=editing;
     form.hidden=!editing;
     preview.hidden=editing;
