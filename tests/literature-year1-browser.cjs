@@ -21,7 +21,15 @@ const {chromium,devices}=require('playwright');
       if(!['four','five','six'].includes(id))continue;
       for(const title of titles){
         await cycle.getByRole('button',{name:title,exact:false}).click();
-        assert.equal(await page.locator('#lesson-reading .lesson-table tr').count(),3,title);
+        const expected=await page.evaluate(title=>{
+          const [caption,columns,rows]=litterature.find(l=>l.title===title).diagram;
+          return {caption,lines:[columns,...rows]};
+        },title);
+        assert.ok(expected.lines.length>=3,title);
+        const table=page.locator('#lesson-reading .lesson-table table');
+        assert.equal(await table.locator('caption').textContent(),expected.caption,title);
+        const lines=await table.locator('tr').evaluateAll(rows=>rows.map(row=>Array.from(row.cells,cell=>cell.textContent)));
+        assert.deepEqual(lines,expected.lines,title);
         assert.equal(await page.locator('[data-literature-lab]').count(),1,title);
         assert.ok(await page.locator('li[id^=source-] a').count()>=2,title);
         assert.equal(await page.locator('#seminar-course-guide li').count(),4,title);

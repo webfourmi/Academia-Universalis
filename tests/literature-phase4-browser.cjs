@@ -21,19 +21,20 @@ const {chromium,devices}=require('playwright');
    assert.equal(await page.evaluate(()=>document.activeElement.id),'lesson-dossier',id);
    await page.evaluate(()=>jumpToStudySection('lesson-exercise'));
    const form=page.locator('form.written-exercise');
-   assert.equal(await form.locator('details').evaluate(d=>d.hidden),true,id);
-   await form.locator('textarea').fill('Lecture argumentée de '+id);
+   const correction=form.locator('details:has(#save-exercise-review)');
+   assert.equal(await correction.evaluate(d=>d.hidden),true,id);
+   await form.locator('textarea[name=answer]').fill('Lecture argumentée de '+id);
    await form.locator('#save-exercise').click();
-   assert.equal(await form.locator('details').evaluate(d=>d.hidden),false,id);
-   assert.match(await form.locator('details').textContent(),/Autre lecture recevable/);
+   assert.equal(await correction.evaluate(d=>d.hidden),false,id);
+   assert.match(await correction.textContent(),/Autre lecture recevable/);
    assert.equal(await page.locator('#seminar-course-guide li').count(),4,id);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),id);
   }
   await page.reload();
   for(const id of ids){
    await page.evaluate(id=>spaceLesson('litterature',id,'lesson-exercise'),id);
-   assert.equal(await page.locator('form.written-exercise textarea').inputValue(),'Lecture argumentée de '+id);
-   assert.equal(await page.locator('form.written-exercise details').evaluate(d=>d.hidden),false,id);
+   assert.equal(await page.locator('form.written-exercise textarea[name=answer]').inputValue(),'Lecture argumentée de '+id);
+   assert.equal(await page.locator('form.written-exercise details:has(#save-exercise-review)').evaluate(d=>d.hidden),false,id);
   }
   assert.deepEqual(errors,[]);
   console.log('Littérature A1 · 11 ateliers hors ligne, première réponse, correction et persistance après rechargement.');
