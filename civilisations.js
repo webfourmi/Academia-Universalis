@@ -103,7 +103,8 @@ function showCourse(course) {
     <section aria-labelledby="literature-cycle-one"><h3 id="literature-cycle-one">Cycle I · L’art de lire</h3>${lessonRows((_,i)=>i<6)}
       <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|1">Évaluation du cycle I · L’art de lire</button></p></section>
     <section aria-labelledby="literature-cycle-two"><h3 id="literature-cycle-two">Cycle II · Aux origines des récits</h3>${lessonRows(l=>l.literatureCycle===2)}
-      <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|2">Évaluation du cycle II · Aux origines des récits</button></p></section>
+      <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|2">Évaluation du cycle II · Aux origines des récits</button></p>
+      <p><button class="title-action" type="button" data-campus-click="openLiteratureVariantExam">Variante inédite · Cycle II</button></p></section>
     <section aria-labelledby="literature-cycle-three"><h3 id="literature-cycle-three">Cycle III · La poésie du monde</h3>${lessonRows(l=>l.literatureCycle===3)}
       <p><button class="title-action" type="button" data-campus-click="openLiteratureCycleExam|3">Évaluation du cycle III · La poésie du monde</button></p></section>
     ${[['four','IV','Le théâtre et les arts du récit'],['five','V','Le roman et les sociétés'],['six','VI','Mémoire, identité et imaginaires']].map(([id,roman,label],i)=>`
