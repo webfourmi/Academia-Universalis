@@ -59,7 +59,7 @@ async function test(page,context,browser,options){
    applications++;
   }
  }
- assert.equal(marked,286);assert.equal(applications,30);
+ assert.equal(marked,308);assert.equal(applications,30);
  assert.equal(await page.evaluate(()=>JSON.stringify({history:S.history,attempts:S.quizAttempts})),before);
 
  // Restore an old section annotation before adding a distinct second-paragraph note.

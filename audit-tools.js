@@ -3594,8 +3594,9 @@ function offlineCourseDocument(course) {
       <details><summary>Fiche de révision</summary>${sectionText(lesson.sections.slice(0,chapter.start))}</details>`:(a1?`<h3>Une question avant la théorie</h3>${course.key==='logique'&&lesson.id==='premisses'?a1InquirySetupMarkup(a1):''}<p>${text(a1[0])}</p>${course.key==='logique'&&lesson.id==='premisses'?'':a1InquirySetupMarkup(a1)}<p>${text(a1[1])}</p>`:'')+sectionText(courseSections)+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p><p>Le retour corrigé et le rappel différé sont disponibles dans le campus.</p>`:'');
     return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2><p>${text(lesson.goal)}</p><p>${text(lesson.overview)}</p>
       ${main}${table}${lessonProgramMarkup(lesson)}
-      ${lesson.dossier?`<h3${literatureCopy?` id="${e(lesson.id)}-dossier"`:''}>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}
-      ${lesson.activity?`<h3>Exercice</h3>${course.key==='biologie-marine'?marineTaskMarkup(lesson):`<p>${text(lesson.activity)}</p>`}<details><summary>Corrigé</summary><p>${course.key==='biologie-marine'?text(lesson.correction).replaceAll('\n\n','</p><p>'):text(lesson.correction)}</p></details>`:''}
+      ${lesson.dossier?`<h3${literatureCopy?` id="${e(lesson.id)}-dossier"`:''}>Dossier</h3><p>${literatureCopy?text(lesson.dossier).replaceAll("\n\n","</p><p>"):text(lesson.dossier)}</p>`:''}
+      ${lesson.activity?`<h3>Exercice</h3>${course.key==='biologie-marine'?marineTaskMarkup(lesson):`<p>${text(lesson.activity)}</p>`}<details><summary>Corrigé</summary><p>${(marineCopy||literatureCopy)?text(lesson.correction).replaceAll('\n\n','</p><p>'):text(lesson.correction)}</p></details>`:''}
+      ${literatureCopy&&lesson.correctionAfterAttempt&&lesson.assessmentGuide?.answer?`<h3>Séminaire</h3><p>${text(lesson.seminar)}</p><details><summary>Discussion et barème</summary><p>${text(lesson.assessmentGuide.answer)}</p><ul>${lesson.assessmentGuide.rubric.map(r=>'<li>'+text(r)+'</li>').join('')}</ul></details><p>${text(lesson.review)}</p>`:''}
       ${quiz}${sources?`<h3>Références</h3>${sources}`:''}
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
   }).join('');

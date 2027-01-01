@@ -16,7 +16,7 @@ const records=read(`(()=>{const course=allStudyCourses().find(c=>c.key==='litter
   questions:[l.quiz,l.practiceQuiz,...l.quizComplement].filter(Boolean).length,
   examples:a1TextualExamples.litterature[l.id],lab:literatureExperiment(l)}));})()`);
 assert.equal(records.length,36);
-assert.equal(records.reduce((n,l)=>n+l.paragraphs,0),286);
+assert.equal(records.reduce((n,l)=>n+l.paragraphs,0),308);
 assert.equal(records.reduce((n,l)=>n+l.questions,0),180);
 for(const l of records){
   const blocks=[...l.body.matchAll(/<p data-lesson-paragraph="(\d+)"/g)];
@@ -77,4 +77,4 @@ for(const l of records){
 assert.ok(records.find(l=>l.id==='leguin-wright').practice.includes('href="#lesson-dossier" data-plan-link'));
 assert.ok(exported.includes('id="leguin-wright-dossier"')&&exported.includes('href="#leguin-wright-dossier"'));
 assert.doesNotMatch(exported,/<script\b|<iframe\b/i);
-console.log('Phase 2 : 286 paragraphes annotables, 30 applications reliées, 46 encadrés autonomes, 36 laboratoires, 180 corrections conservées.');
+console.log('Phase 2 : 308 paragraphes annotables, 30 applications reliées, 46 encadrés autonomes, 36 laboratoires, 180 corrections conservées.');

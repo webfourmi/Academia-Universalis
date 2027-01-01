@@ -106,7 +106,8 @@ const releaseBaselines=[
   ['fb4532c37ed63282ac2e572a9ddf903d533b444e','V1.14.0','academia-v1.14.0'],
   ['4d00ffdfb62c0701ab3b8cb3ba5f2d13e69262c0','V1.15.0','academia-v1.15.0'],
   ['dddf2ec36ad604e0df0e5b1344a09abc3e28f6a9','V1.16.0','academia-v1.16.0'],
-  ['689dbe384407cd7175216dee391b1f6150847871','V1.21.0','academia-v1.21.0']
+  ['689dbe384407cd7175216dee391b1f6150847871','V1.21.0','academia-v1.21.0'],
+  ['54f4568ed0b348a033ac2452165c8bfc228baaff','V1.22.0','academia-v1.22.0']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -145,6 +146,7 @@ async function verifyUpgrade(base,version,oldCache){
   const logicUpgrade=oldCache==='academia-v0.64.10';
   const editorialUpgrade=oldCache==='academia-v0.64.11';
   const editedChapters={
+    'academia-v1.22.0':["japon-heian", "mahabharata-ramayana", "soundiata-oralite", "basho-hwang-jini", "baudelaire-harjo-bacon", "kalidasa-pansori", "soyinka-dramaturgies", "cao-xueqin-pavillon", "mahfouz-el-saadawi", "grace-wendt", "borges-marquez-morrison"].map(id=>['litterature',id]),
     'academia-v1.21.0':[['litterature','intro-litterature'],['litterature','gilgamesh-enheduanna'],['litterature','leguin-wright']],
     'academia-v0.66.0':[['philosophie','socrate'],['litterature','odyssee'],['psychologie','methodes']],
     'academia-v0.67.0':[['physique','mesures'],['economie','equilibre'],['chinois','saluer'],['anglais-technique','revue-bilingue']],
@@ -424,7 +426,7 @@ async function verifyUpgrade(base,version,oldCache){
             }}
           ]);
         }));
-      },{chapters:editedChapters,includeComplements:oldCache==='academia-v1.21.0',includeApplications:['academia-v1.21.0','academia-v0.69.0','academia-v0.71.0','academia-v0.72.0','academia-v0.73.0','academia-v0.74.0','academia-v0.75.0','academia-v0.86.0','academia-v0.87.0'].includes(oldCache)});
+      },{chapters:editedChapters,includeComplements:['academia-v1.21.0','academia-v1.22.0'].includes(oldCache),includeApplications:['academia-v1.21.0','academia-v1.22.0','academia-v0.69.0','academia-v0.71.0','academia-v0.72.0','academia-v0.73.0','academia-v0.74.0','academia-v0.75.0','academia-v0.86.0','academia-v0.87.0'].includes(oldCache)});
     }
     if(editorialMathIds.length){
       const mathAttempts=await page.evaluate(ids=>Object.fromEntries(ids.map(id=>{
@@ -435,20 +437,31 @@ async function verifyUpgrade(base,version,oldCache){
       })),editorialMathIds);
       Object.assign(original.quizAttempts,mathAttempts);
     }
-    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0'].includes(oldCache);
+    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0'].includes(oldCache);
     if(fromMobile){
       original.studentProfile={displayName:'Lucie'};
       original.readingTools={theme:'sepia',size:100,marks:{'physique:energie:7':{highlight:true,note:'Relire le travail'}}};
       original.history['physique:energie']=true;
-      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0'].includes(oldCache)){
+      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0'].includes(oldCache)){
         original.curriculum='biologie-marine';
-        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0'].includes(oldCache))original.libraryShelf={'https://oceanservice.noaa.gov/facts/plankton.html':'saved'};
+        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0'].includes(oldCache))original.libraryShelf={'https://oceanservice.noaa.gov/facts/plankton.html':'saved'};
         original.history['biologie-marine:plancton']=true;
         original.readingTools.marks['biologie-marine:plancton:6']={highlight:true,note:'Migration verticale'};
       }
       if(oldCache==='academia-v1.1.1'){
         original.readingTools.marks['physique:mesures:16']={highlight:true,note:'Vérifier la dispersion'};
         original.history['physique:mesures']=true;
+      }
+    }
+    if(oldCache==='academia-v1.22.0'){
+      // Relever le texte réel de l'ancien atelier avant d'installer le nouveau cache.
+      for(const [,id] of editedChapters){
+        const section=id==='japon-heian'?8:4;
+        const text=await page.evaluate(({id,section})=>{
+          spaceLesson('litterature',id);
+          return document.getElementById('lesson-paragraph-'+section+'-1').textContent.slice(0,12);
+        },{id,section});
+        original.readingTools.marks['litterature:'+id+':'+section]={note:'Essai '+id,highlight:false,ranges:[{start:0,text}]};
       }
     }
     await page.evaluate(value=>localStorage.setItem('au',JSON.stringify(value)),original);
@@ -513,7 +526,7 @@ async function verifyUpgrade(base,version,oldCache){
       assert.equal(await page.locator('.physics-reference-notes #lesson-section-7').count(),1);
       assert.equal(await page.evaluate(()=>S.readingTools.marks['physique:energie:7'].note),'Relire le travail');
       assert.equal(await page.evaluate(()=>S.history['physique:energie']),true);
-      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0'].includes(oldCache)){
+      if(['academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0'].includes(oldCache)){
         assert.ok(journal.indexOf('V1.2.0')>0);
         await page.evaluate(()=>spaceLesson('biologie-marine','plancton','lesson-section-6'));
         assert.equal(await page.evaluate(()=>S.curriculum),'biologie-marine');
@@ -522,7 +535,7 @@ async function verifyUpgrade(base,version,oldCache){
         assert.equal(await page.locator('.power-figure svg').count(),3);
         assert.ok(await page.locator('#lesson-section-6').isVisible());
         assert.equal(await page.locator('.au-video-link').count(),1);
-        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0'].includes(oldCache)){
+        if(['academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0'].includes(oldCache)){
           assert.deepEqual(await page.evaluate(()=>S.libraryShelf),original.libraryShelf);
           assert.equal(await page.locator('.reading-group').count(),3);
           assert.equal(await page.locator('.marine-document').count(),3);
@@ -641,6 +654,13 @@ async function verifyUpgrade(base,version,oldCache){
         await page.evaluate(()=>jumpToStudySection('history-quiz'));
         const principal=page.locator('#history-quiz');
         if(course==='litterature'){
+          if(oldCache==='academia-v1.22.0'){
+            const section=id==='japon-heian'?8:4;
+            const key=course+':'+id+':'+section;
+            assert.equal(await page.locator('#lesson-paragraph-'+section+'-1 mark[data-course-highlight]').textContent(),original.readingTools.marks[key].ranges[0].text);
+            assert.equal(await page.locator('#lesson-paragraph-'+section+'-2 mark[data-course-highlight]').count(),0);
+            assert.equal(await page.evaluate(k=>S.readingTools.marks[k].note,key),'Essai '+id);
+          }
           // Les anciennes réponses restent liées aux anciens choix, même si la bonne position a changé.
           for(const [kind,selector] of [['principal','#history-quiz'],['application','#lesson-practice-quiz'],['complement','#lesson-quiz-complement']]){
             const key=course+':'+id+':'+kind;
@@ -657,7 +677,7 @@ async function verifyUpgrade(base,version,oldCache){
             }
             assert.ok((await form.locator('.quiz-attempt-history').textContent()).includes('dernier '+items.length+'/'+items.length));
           }
-          if(oldCache==='academia-v1.21.0'){
+          if(['academia-v1.21.0','academia-v1.22.0'].includes(oldCache)){
             assert.equal(await page.evaluate(k=>S.history[k],course+':'+id),true);
             const right=await page.evaluate(id=>locateLesson('litterature',id).lesson.quiz[2],id);
             await principal.locator('input[name=answer]').nth(right).check();

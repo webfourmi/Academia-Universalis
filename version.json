@@ -1,7 +1,11 @@
 {
-  "version": "1.22.0",
-  "note": "Littérature A1 · 180 questions révisées dans 36 cours, avec corrigés et renvois. Anciennes tentatives conservées dans l’historique. Annotations par paragraphe, 46 encadrés dans les copies hors ligne et 36 laboratoires accessibles depuis le Campus.",
+  "version": "1.23.0",
+  "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères.",
   "history": [
+    {
+      "version": "1.22.0",
+      "note": "Littérature A1 · 180 questions révisées dans 36 cours, avec corrigés et renvois. Anciennes tentatives conservées dans l’historique. Annotations par paragraphe, 46 encadrés dans les copies hors ligne et 36 laboratoires accessibles depuis le Campus."
+    },
     {
       "version": "1.21.0",
       "note": "Mathématiques · Cycles I à IV : 24 cours relus, 26 nouvelles figures de lecture intégrées, schémas de vecteurs et de projection, sources et quiz conservés."

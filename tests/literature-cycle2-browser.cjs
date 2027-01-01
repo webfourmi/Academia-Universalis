@@ -18,6 +18,7 @@ const {chromium,devices}=require('playwright');
     const titles=await cycle.locator('.lesson-name').allTextContents();
     assert.equal(new Set(titles).size,6);
     const extraSources=new Map([
+      ['Le Mahābhārata et le Rāmāyaṇa : deux épreuves épiques','https://sanskritdocuments.org/sites/valmikiramayan/ayodhya/sarga19/ayodhyaroman19.htm'],
       ['Soundiata : épopée, performance et transmission','https://mediatheque.ifs.sn/index.php?id=2472&lvl=notice_display'],
       ['Popol Vuh et traditions narratives océaniennes','https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf']
     ]);
