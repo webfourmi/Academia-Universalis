@@ -21,9 +21,13 @@ const {chromium,devices}=require('playwright');
    assert.ok(await fig.locator('figcaption').textContent(),id);
    assert.ok(await fig.locator('ol').count()>=2,id);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),id);
-   const previous=await fig.evaluate(f=>f.previousElementSibling?.matches('p[data-lesson-paragraph]'));
-   // L'encadré textuel peut se trouver entre la lecture et la figure.
-   assert.ok(previous||await fig.evaluate(f=>!!f.previousElementSibling?.classList.contains('a1-textual-example')),id);
+   const previous=await fig.evaluate(f=>{
+    let p=f.previousElementSibling;
+    // Le moteur insère les commandes de passage après le paragraphe annotable.
+    if(p?.matches('details.passage-tools'))p=p.previousElementSibling;
+    return !!p?.matches('p[data-lesson-paragraph],.a1-textual-example');
+   });
+   assert.ok(previous,id);
   }
   assert.deepEqual(errors,[]);
   console.log('25 figures de lecture visibles hors connexion sur écran mobile émulé.');

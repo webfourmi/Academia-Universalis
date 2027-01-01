@@ -504,6 +504,9 @@ for(const address of [
 ]) documentTiers.set(address,0);
 // Universitaire
 for(const address of [
+  "https://www.unesco.org/en/memory-world/human-rights-documentary-heritage-1980-archives-may-18th-democratic-uprising-against-military-regime",
+  "https://www.bookbrowse.com/excerpts/index.cfm/book_number/2251/page_number/1/carpentaria",
+  "https://giramondopublishing.com/heat/archive/alexis-wright-on-writing-carpentaria/",
   "https://pressbooks.bccampus.ca/bcbiomajors1e/chapter/chapter-28-invertebrates/",
   "https://planet-vie.ens.fr/thematiques/ecologie/biodiversite/plancton-la-nouvelle-frontiere",
   "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
