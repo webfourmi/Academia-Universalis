@@ -11,7 +11,7 @@ const {chromium,devices}=require('playwright');
   await page.waitForFunction(()=>navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
-  const ids=await page.evaluate(()=>litterature.filter(l=>l.correctionAfterAttempt).map(l=>l.id));
+  const ids=await page.evaluate(()=>litterature.filter(l=>l.correctionAfterAttempt&&!l.literaturePhase5).map(l=>l.id));
   assert.equal(ids.length,11);
   for(const id of ids){
    await page.evaluate(id=>spaceLesson('litterature',id,'lesson-exercise'),id);
