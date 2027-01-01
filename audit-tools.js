@@ -3580,7 +3580,7 @@ function offlineCourseDocument(course) {
     const sectionText=sections=>sections.map(([title,body],index)=>`<h3${literatureCopy?` id="${e(lesson.id)}-lesson-section-${index}"`:''}>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
       lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():
       index===2&&lesson.periodOverview?lesson.periodOverview:
-      lesson.id==='evolution-humaine'&&index===4?historyCycleEvidence(lesson):''}${literatureCopy?a1TextualExampleMarkup(course.key,lesson.id,title):''}`).join('');
+      lesson.id==='evolution-humaine'&&index===4?historyCycleEvidence(lesson):''}${literatureCopy?a1TextualExampleMarkup(course.key,lesson.id,title):''}${literatureCopy?literatureStudyFigureMarkup(lesson,index):''}`).join('');
     const chapter=lesson.physicsExplained;
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);

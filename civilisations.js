@@ -368,6 +368,16 @@ const historyLessonPlans = {
   auguste: [[0, 'La transformation des institutions'], [2, 'La continuité dans les discours']],
 };
 
+// Même figure sémantique dans le cours et dans la copie autonome ; aucun média distant.
+function literatureStudyFigureMarkup(lesson,index) {
+  const fig=lesson.literatureStudyFigure;
+  if(!fig||fig.index!==index)return '';
+  return `<figure class="literature-study-figure" style="margin:1rem 0;padding:.85rem;border:1px solid currentColor;border-radius:.65rem;overflow-wrap:anywhere">
+    <figcaption style="font-weight:700;margin-bottom:.65rem">${e(fig.caption)}</figcaption>
+    ${fig.rows.map(([label,nodes])=>`<div style="margin:.5rem 0"><strong>${e(label)}</strong><ol role="list" style="display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.35rem 0">${nodes.map((node,i)=>`<li style="display:flex;align-items:center;gap:.35rem;max-width:100%;min-width:0">${i?'<span aria-hidden="true">→</span>':''}<span style="border:1px solid currentColor;border-radius:.4rem;padding:.35rem .55rem;min-width:0">${e(node)}</span></li>`).join('')}</ol></div>`).join('')}
+    <small>Schéma de lecture · ${e(fig.note)}</small></figure>`;
+}
+
 function renderLessonPlan(lesson, cite, courseKey) {
   const starts = lesson.plan || historyLessonPlans[lesson.id] || [[0, 'Cours']];
   const parts = starts.map(([start, title], part) => ({
@@ -392,7 +402,7 @@ function renderLessonPlan(lesson, cite, courseKey) {
   const proofMarkup=proof?`<aside class="card" aria-labelledby="history-proof-reading"><h4 id="history-proof-reading">${e(proof[0])}</h4><p>${e(proof[1])}</p></aside>`:'';
   const body = parts.map(({title, sections}, part) => `<section aria-labelledby="lesson-part-${part}">
     <h3 id="lesson-part-${part}" tabindex="-1">${part + 1}. ${e(title)}</h3>
-    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3>${paragraph.split('\n\n').map((block,n)=>`<p data-lesson-paragraph="${n}">${cite(block)}</p>`).join('')}${lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():''}${index===2&&lesson.periodOverview?cite(lesson.periodOverview):''}${a1TextualExampleMarkup(courseKey,lesson.id,heading)}`).join('')}
+    ${sections.map(({heading, paragraph, index}) => `${index === lesson.sections.length-1 ? proofMarkup : ''}<h3 role="heading" aria-level="4" id="lesson-section-${index}" tabindex="-1">${heading}</h3>${paragraph.split('\n\n').map((block,n)=>`<p data-lesson-paragraph="${n}">${cite(block)}</p>`).join('')}${lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():''}${index===2&&lesson.periodOverview?cite(lesson.periodOverview):''}${a1TextualExampleMarkup(courseKey,lesson.id,heading)}${courseKey==='litterature'?literatureStudyFigureMarkup(lesson,index):''}`).join('')}
     <p><a href="#lesson-plan" data-plan-link>Retour au plan du cours</a></p>
   </section>`).join('');
 
