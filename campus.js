@@ -1255,7 +1255,13 @@ const literaryBooks=[
 {id:"odyssee",title:"L’Odyssée",author:"Homère",access:"Chant IX intégral gratuit en français, Leconte de Lisle, édition Lemerre 1893",url:"https://fr.wikisource.org/wiki/L%E2%80%99Odyss%C3%A9e/Traduction_Leconte_de_Lisle/9"},
 {id:"genji",title:"Le Dit du Genji",author:"Murasaki Shikibu",access:"Œuvre intégrale facultative ; catalogue scientifique externe",url:"https://www.metmuseum.org/met-publications/the-tale-of-genji-a-japanese-classic-illuminated"},
 {id:"chevet",title:"Notes de chevet",author:"Sei Shōnagon",access:"Œuvre intégrale facultative ; rechercher une édition gratuite",url:"https://gallica.bnf.fr/"},
-{id:"achebe",title:"Le Monde s’effondre",author:"Chinua Achebe",access:"Lecture facultative protégée ; emprunt possible"}
+{id:"achebe",title:"Le Monde s’effondre",author:"Chinua Achebe",access:"Lecture facultative protégée ; emprunt possible"},
+{id:"tolkien-arthur",title:"La Chute d’Arthur",author:"J.R.R. Tolkien",access:"Parcours facultatif Tolkien 2027 ; édition française, livre protégé à emprunter ou acquérir",url:"https://bourgoisediteur.fr/catalogue/la-chute-d-arthur-2/"},
+{id:"tolkien-sigurd",title:"La Légende de Sigurd et Gudrún",author:"J.R.R. Tolkien",access:"Lecture de printemps ; séminaire à préparer",url:"https://bourgoisediteur.fr/catalogue/legende-sigurd-gudrun/"},
+{id:"tolkien-beowulf",title:"Beowulf",author:"J.R.R. Tolkien (traduction et commentaire)",access:"Lecture d’été ; séminaire à préparer",url:"https://bourgoisediteur.fr/catalogue/beowulf/"},
+{id:"tolkien-faerie",title:"Faërie et autres textes",author:"J.R.R. Tolkien",access:"Lecture facultative ; contient Le Retour de Beorhtnoth",url:"https://bourgoisediteur.fr/catalogue/faerie-et-autres-textes/"},
+{id:"tolkien-gauvain",title:"Sire Gauvain et le Chevalier Vert",author:"Anonyme, traduction française Olivier Simonin",access:"Lecture d’automne ; autre traduction que celle de Tolkien",url:"https://www.livredepoche.com/livre/sire-gauvain-et-le-chevalier-vert-9782253104377/"}
+
 ];
 function validLiteraryState(x){return x===undefined||!!(x&&typeof x==="object"&&!Array.isArray(x)&&["light","sepia","dark"].includes(x.theme)&&[100,115,130,150].includes(x.size)&&x.entries&&typeof x.entries==="object"&&!Array.isArray(x.entries)&&Object.keys(x.entries).length<=500&&Object.entries(x.entries).every(([k,e])=>k.length<=100&&e&&["todo","reading","read"].includes(e.status)&&["impressions","quotes","analysis","characters"].every(p=>typeof e[p]==="string"&&e[p].length<=20000)&&Number.isFinite(e.position)&&e.position>=0&&e.position<=1));}
 function literaryState(){return validLiteraryState(S.literary)&&S.literary?S.literary:{theme:"sepia",size:115,entries:{}};}
@@ -1269,6 +1275,7 @@ function literaryPanel(name,selected,container=v){
  if(container===v){
    btn("Retour aux espaces",()=>go(11));
    el("h2",name);
+   btn("Une année avec Tolkien",()=>showTolkien2027());
    btn("Mes notes de lecture",()=>openSubjectNotebook('Littérature',book.id));
  }else{
    notebookBook=book.id;

@@ -72,6 +72,7 @@ function restoreCampusRoute(entry) {
         showSpace(route.name,route.projectId);
         break;
       case 'projects': showWrittenProjects(route.projectId); break;
+      case 'tolkien-2027': showTolkien2027(); break;
       case 'assessment':
       case 'assessment-result': {
         const assessment = assessmentOptions().find(item=>item.key===route.key);

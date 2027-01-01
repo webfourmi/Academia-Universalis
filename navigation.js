@@ -41,7 +41,7 @@ function primaryCampusDestination(route){
   if(['tools','adaptive-revision'].includes(route.kind))return 16;
   if(route.kind==='space')return route.name==='Planning'?0:11;
   if(route.kind==='session')return 0;
-  if(['curriculum','course','lesson','review','subject','mathematiques','engineering-exam','engineering-lab','projects','assessment','assessment-result'].includes(route.kind))return 12;
+  if(['curriculum','course','lesson','review','subject','mathematiques','engineering-exam','engineering-lab','projects','tolkien-2027','assessment','assessment-result'].includes(route.kind))return 12;
   if([1,2,3,4,8,9,10,12].includes(route.tab))return 12;
   if([5,11].includes(route.tab))return 11;
   if([7,13,15,16].includes(route.tab))return 16;

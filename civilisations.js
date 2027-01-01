@@ -146,6 +146,7 @@ function showCourse(course) {
     ${key==='philosophie'?'<details class="card"><summary>Explorer la philosophie librement</summary><p>Choisissez une question, un auteur ou une méthode sans ordre imposé. Les six cycles de première année sont accessibles librement. Les exercices et les évaluations permettent de travailler les acquis de chaque cycle.</p></details>':''}
     ${key==='litterature'?'<details class="card"><summary>Explorer la littérature librement</summary><p>Choisissez une œuvre, une forme ou une méthode. Les six cycles sont accessibles dans l’ordre ou séparément ; les dossiers et exercices restent utilisables hors connexion.</p></details>':''}
     ${key==='physique'?physicsPracticeList():''}
+    ${key==='litterature'?tolkien2027CourseCard():''}
     ${key==='litterature'?literatureModules():key==='physique'?physicsModules():key==='logique'?logicModules():key==='informatique'?infoModules():a1Blocks?a1Modules():lessonRows()}
     ${key === 'histoire' ? '<article class="card"><h3><button class="title-action" data-campus-click="showAntiquite">Grèce et Rome · cycle Méditerranée et empires</button></h3></article>' : ''}
     ${key === 'antiquite' ? '<p><button data-campus-click="showCivilisations">Retour aux enseignements d’histoire</button></p>' : ''}

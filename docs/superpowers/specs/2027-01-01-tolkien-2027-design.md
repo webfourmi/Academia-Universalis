@@ -1,0 +1,5 @@
+# Une année avec Tolkien — conception validée le 1er janvier 2027
+
+Parcours facultatif de littérature, en français et sans abonnement, dans le campus existant. Quatre saisons : Arthur (janvier–février), légendes nordiques (avril–mai), monde anglo-saxon (juillet–août), Faërie (octobre–novembre). Mars, juin, septembre et décembre : lectures libres du légendaire. Le calendrier s'inspire du calendrier public de The Middle Page, mais les contenus, activités et corrigés sont rédigés indépendamment, sans reproduire les textes de Tolkien ou les cours du club. Lecture des ouvrages protégés par achat ou emprunt ; études et évaluations du séminaire autonomes. La première saison seule est rédigée maintenant ; les autres restent explicitement à préparer.
+
+Entrées Littérature et Salon de lecture, progression de lecture dans le carnet existant, aucun impact sur les 36 cours A1, leurs résultats et données. Sections de cours, lecture, chronologie, exemple original, glossaire, quiz corrigé, exercice, séminaire sur 20, ressources et bilan. Pas d'API payante. Branche dédiée, validation avant fusion.

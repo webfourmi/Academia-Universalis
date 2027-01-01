@@ -1,7 +1,11 @@
 {
-  "version": "1.23.0",
-  "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères.",
+  "version": "1.24.0",
+  "note": "Littérature · Parcours facultatif Une année avec Tolkien : calendrier 2027 et séminaire d’hiver sur La Chute d’Arthur, quiz, carnet et sources en français. Les 36 cours A1 sont inchangés.",
   "history": [
+    {
+      "version": "1.23.0",
+      "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères."
+    },
     {
       "version": "1.22.0",
       "note": "Littérature A1 · 180 questions révisées dans 36 cours, avec corrigés et renvois. Anciennes tentatives conservées dans l’historique. Annotations par paragraphe, 46 encadrés dans les copies hors ligne et 36 laboratoires accessibles depuis le Campus."
