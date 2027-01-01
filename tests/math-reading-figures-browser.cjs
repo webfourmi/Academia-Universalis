@@ -37,7 +37,11 @@ const {chromium,devices}=require('playwright');
   const copy=await p.evaluate(()=>offlineCourseDocument({key:'math',title:'Mathématiques',year:1,lessons:mathAnnualCycleLessons.slice(0,4).flat()}));
   assert.equal((copy.match(/data-math-reading-figure=/g)||[]).length,27);
   assert.match(copy,/math-reading-figure svg\{display:block;width:100%/);
-  const cache=await p.evaluate(async()=>{let names=await caches.keys();let cache=await caches.open(names.find(n=>n==='academia-v1.21.0'));return !!(await cache.match(new URL('math-reading-figures.js',location.href)));});
+  const cache=await p.evaluate(async name=>{
+   if(!(await caches.keys()).includes(name))return false;
+   const active=await caches.open(name);
+   return !!(await active.match(new URL('math-reading-figures.js',location.href)));
+  },'academia-v'+require('../version.json').version);
   assert.ok(cache,'Le fichier de figures doit être précaché');
   await c.setOffline(true);
   await p.reload();

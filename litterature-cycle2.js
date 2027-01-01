@@ -157,6 +157,41 @@ const literatureCycleTwo = [
  }
 ];
 
+// Les applications des cycles II à VI renvoient à un passage précis.
+// Ne pas ajouter cet index à practiceQuiz : sa signature conserve les réponses historiques.
+const literaturePracticeReadingSections=Object.freeze({
+  'gilgamesh-enheduanna':0,
+  'mahabharata-ramayana':3,
+  'ovide-marie-france':3,
+  'nuits-recit-cadre':2,
+  'soundiata-oralite':2,
+  'popol-vuh-oceanie':3,
+  'langage-poetique':1,
+  'sappho-sor-juana':2,
+  'li-bai-du-fu':2,
+  'rumi-hafez-darwich':2,
+  'basho-hwang-jini':0,
+  'baudelaire-harjo-bacon':1,
+  'antigone-conflit':3,
+  'hamlet-monologue':2,
+  'tartuffe-table':2,
+  'zeami-no-atsumori':2,
+  'kalidasa-pansori':3,
+  'soyinka-dramaturgies':3,
+  'cervantes-quichotte':0,
+  'austen-sand':1,
+  'cao-xueqin-pavillon':2,
+  'mahfouz-el-saadawi':2,
+  'dostoievski-woolf':1,
+  'grace-wendt':3,
+  'han-kang-memoire':0,
+  'luxun-cho':2,
+  'achebe-salih':2,
+  'borges-marquez-morrison':2,
+  'shelley-tolkien':3,
+  'leguin-wright':2
+});
+
 function installLiteratureCycle(definitions,sources,cycle,prerequisite){
   for(const d of definitions){
     const sections=[...d.sections,
@@ -170,7 +205,8 @@ function installLiteratureCycle(definitions,sources,cycle,prerequisite){
       sections,plan:[[0,'Lire et situer les documents'],[2,'Comparer les procédés et leurs limites'],[4,'Atelier, synthèse et glossaire']],
       sources:d.refs.map(id=>[...sources[id],'Consultation par lien externe ; aucun texte, fac-similé ou enregistrement repris.']),
       dossier:d.docs,diagram:d.table,glossary:d.terms,activity:d.task,correction:d.correction,
-      quiz,practiceQuiz:d.transfer,labChoice:d.lab,seminar:d.seminar,research:d.research,
+      quiz,practiceQuiz:d.transfer,practiceQuizSection:literaturePracticeReadingSections[d.id],
+      ...(d.id==='leguin-wright'?{practiceQuizDossier:true}:{}),labChoice:d.lab,seminar:d.seminar,research:d.research,
       review:'De mémoire, identifie les deux supports, puis explique l’effet d’un détail et la limite de ton interprétation. Compare ensuite avec le dossier et corrige ton exemple.',
       assessmentGuide:{quiz:0,exercise:[1,2,4],seminar:[0,2,3],rubric:[
         '6 points · Identifier les documents et analyser deux indices précis.',

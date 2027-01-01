@@ -3556,9 +3556,13 @@ function offlineCourseDocument(course) {
     const vectorApplied=isEngineeringVectorLesson(course.key,lesson.id);
     const evolution=course.key==='histoire'&&lesson.id==='evolution-humaine';
     const marineCopy=course.key==='biologie-marine';
+    const literatureCopy=course.key==='litterature';
     const quizItems=marineCopy?lesson.quizItems:vectorApplied?engineeringVectorQuizItems():[
       lesson.quiz?historyQuiz(lesson):null,lesson.practiceQuiz,...(lesson.quizComplement||[])
     ].filter(Boolean);
+    const offlineLitTarget=(itemIndex,section)=>!literatureCopy?undefined:
+      itemIndex===0?lesson.assessmentGuide?.quiz:
+      lesson.practiceQuiz&&itemIndex===1?lesson.practiceQuizSection:section;
     const intervalQuestion=evolution?quizItems.length+1:-1;
     if(evolution)quizItems.push(...evolutionQuizItems);
     const quiz=quizItems.length?'<h3>Quiz</h3>'+quizItems.map(([question,options,answer,why,section],itemIndex)=>`
@@ -3567,13 +3571,16 @@ function offlineCourseDocument(course) {
       <ol>${options.map(option=>`<li>${text(option)}</li>`).join('')}</ol>
       <details><summary>Réponse</summary><p>${text(options[answer])} · ${text(why)}</p>
         ${marineCopy?`<p>${lesson.quizSections[itemIndex].map(n=>`<a href="#${lesson.id}-lesson-section-${n}">${text(lesson.sections[n][0])}</a>`).join(' · ')}</p>`:''}
-      ${Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
+      ${Number.isInteger(offlineLitTarget(itemIndex,section))&&lesson.sections[offlineLitTarget(itemIndex,section)]?
+        `<p><a href="#${e(lesson.id)}-lesson-section-${offlineLitTarget(itemIndex,section)}">Passage du cours · ${text(lesson.sections[offlineLitTarget(itemIndex,section)][0])}</a></p>`:
+        Number.isInteger(section)?`<p>Passage du cours · ${text(lesson.sections[section][0])}</p>`:''}
+      ${literatureCopy&&lesson.practiceQuiz&&itemIndex===1&&lesson.practiceQuizDossier&&lesson.dossier?`<p><a href="#${e(lesson.id)}-dossier">Relire aussi le dossier commenté.</a></p>`:''}
       </details>`).join(''):'';
     const sources=readingGroups(lesson.sources||[],([author,title,year,url],i)=>`<li value="${i+1}">${text(author)} · ${text(title)} (${text(year)})${/^https?:\/\//i.test(url)?` · <a href="${e(url)}" target="_blank" rel="noopener">${e(url)}</a>`:''}${marineCopy?marineDocumentGuide(lesson,i):''}</li>`);
-    const sectionText=sections=>sections.map(([title,body],index)=>`<h3>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
+    const sectionText=sections=>sections.map(([title,body],index)=>`<h3${literatureCopy?` id="${e(lesson.id)}-lesson-section-${index}"`:''}>${text(title)}</h3>${body.split('\n\n').map(paragraph=>`<p>${text(paragraph)}</p>`).join('')}${
       lesson.id==='evolution-humaine'&&index===0?evolutionLivingKinship():
       index===2&&lesson.periodOverview?lesson.periodOverview:
-      lesson.id==='evolution-humaine'&&index===4?historyCycleEvidence(lesson):''}`).join('');
+      lesson.id==='evolution-humaine'&&index===4?historyCycleEvidence(lesson):''}${literatureCopy?a1TextualExampleMarkup(course.key,lesson.id,title):''}`).join('');
     const chapter=lesson.physicsExplained;
     const inquiry=chapter?physicsInquiryItem(lesson.id):null;
     const a1=chapter?null:a1InquiryFor(course.key,lesson.id);
@@ -3587,7 +3594,7 @@ function offlineCourseDocument(course) {
       <details><summary>Fiche de révision</summary>${sectionText(lesson.sections.slice(0,chapter.start))}</details>`:(a1?`<h3>Une question avant la théorie</h3>${course.key==='logique'&&lesson.id==='premisses'?a1InquirySetupMarkup(a1):''}<p>${text(a1[0])}</p>${course.key==='logique'&&lesson.id==='premisses'?'':a1InquirySetupMarkup(a1)}<p>${text(a1[1])}</p>`:'')+sectionText(courseSections)+(a1?`<h3>Réutiliser la notion</h3><p>${text(a1[4])}</p><p>Le retour corrigé et le rappel différé sont disponibles dans le campus.</p>`:'');
     return `<article id="lecon-${index+1}"><h2>${text(lesson.title)}</h2><p>${text(lesson.goal)}</p><p>${text(lesson.overview)}</p>
       ${main}${table}${lessonProgramMarkup(lesson)}
-      ${lesson.dossier?`<h3>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}
+      ${lesson.dossier?`<h3${literatureCopy?` id="${e(lesson.id)}-dossier"`:''}>Dossier</h3><p>${text(lesson.dossier)}</p>`:''}
       ${lesson.activity?`<h3>Exercice</h3>${course.key==='biologie-marine'?marineTaskMarkup(lesson):`<p>${text(lesson.activity)}</p>`}<details><summary>Corrigé</summary><p>${course.key==='biologie-marine'?text(lesson.correction).replaceAll('\n\n','</p><p>'):text(lesson.correction)}</p></details>`:''}
       ${quiz}${sources?`<h3>Références</h3>${sources}`:''}
       <p><a href="#sommaire">Retour au sommaire</a></p></article>`;
@@ -3600,7 +3607,7 @@ function offlineCourseDocument(course) {
 .marine-photo figcaption p { margin:.45rem 0; }
 .marine-photo summary { padding:.7rem 0; cursor:pointer; font-weight:600; }
 .marine-photo figcaption small { display:block; margin-top:.6rem; font-size:.84rem; white-space:normal; }
-.math-reading-figure{margin:1rem 0;padding:.75rem;border:1px solid #cddbd5;border-radius:.75rem;background:#f7faf9;--math-figure-bg:#f7faf9;break-inside:avoid;overflow-wrap:anywhere}.math-figure-heading{display:grid;gap:.3rem}.math-reading-figure svg{display:block;width:100%;max-width:430px;height:auto;margin:.55rem auto}.math-reading-figure figcaption small{display:block;margin-top:.35rem}.power-step{padding:.75rem 0;border-bottom:1px solid #b8cbc5}.power-step summary{font-weight:bold}.power-step aside{margin:1rem 0;padding:.75rem;background:white}.power-rule strong,.power-break{display:block;margin-top:.7rem}.power-figure{margin:1rem auto;max-width:28rem;break-inside:avoid}.power-figure svg{display:block;width:100%}body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}pre{max-width:100%;overflow-x:auto}summary{cursor:pointer}</style>
+.a1-textual-example{margin:1rem 0;padding:.6rem .8rem;border:1px solid #cddbd5;border-left:3px solid #39766a;border-radius:.5rem;background:#fff;overflow-wrap:anywhere}.a1-textual-example p:first-child{margin-top:0}.a1-textual-example p:last-child{margin-bottom:0}.math-reading-figure{margin:1rem 0;padding:.75rem;border:1px solid #cddbd5;border-radius:.75rem;background:#f7faf9;--math-figure-bg:#f7faf9;break-inside:avoid;overflow-wrap:anywhere}.math-figure-heading{display:grid;gap:.3rem}.math-reading-figure svg{display:block;width:100%;max-width:430px;height:auto;margin:.55rem auto}.math-reading-figure figcaption small{display:block;margin-top:.35rem}.power-step{padding:.75rem 0;border-bottom:1px solid #b8cbc5}.power-step summary{font-weight:bold}.power-step aside{margin:1rem 0;padding:.75rem;background:white}.power-rule strong,.power-break{display:block;margin-top:.7rem}.power-figure{margin:1rem auto;max-width:28rem;break-inside:avoid}.power-figure svg{display:block;width:100%}body{color:#183b38;background:#f4f6f5;font:1rem/1.65 system-ui,sans-serif;max-width:56rem;margin:auto;padding:1rem}article{border-top:1px solid #b8cbc5;padding-block:1rem}a{color:#17665b;overflow-wrap:anywhere}td,th{padding:.35rem;text-align:left;border:1px solid #b8cbc5;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}pre{max-width:100%;overflow-x:auto}summary{cursor:pointer}</style>
     <h1>${text(course.title)}</h1><p>Academia Universalis · Année ${course.year||1} · Copie du ${localStudyDate()}</p><p>Les références externes s’ouvrent avec Internet. Pour retrouver tes notes et enregistrer ta progression, ouvre le campus.</p>
     <h2 id="sommaire">Sommaire</h2><ol>${course.lessons.map((lesson,index)=>`<li><a href="#lecon-${index+1}">${text(isMouvement(lesson)?mathMouvementDossier.title:lesson.title)}</a></li>`).join('')}</ol>${lessons}</html>`;
 }
