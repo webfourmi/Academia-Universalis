@@ -24,8 +24,9 @@ for(const l of records){
   assert.doesNotMatch(l.body,/<p data-lesson-paragraph="\d+"><a href="#lesson-plan"/,l.id);
 }
 
+// La phase 5.4 redirige l’application Lu Xun/Cho vers l’exemple des trois repas (section 3).
 // Les cibles sont lues dans le texte réellement assemblé, pas déduites de mots communs.
-const expected=[0,3,3,2,2,3,1,2,2,2,0,1,3,2,2,2,3,3,0,1,2,2,1,3,0,2,2,2,3,2];
+const expected=[0,3,3,2,2,3,1,2,2,2,0,1,3,2,2,2,3,3,0,1,2,2,1,3,0,3,2,2,3,2];
 const applications=records.filter(l=>l.practice);
 assert.equal(applications.length,30);
 applications.forEach((l,i)=>{

@@ -1,7 +1,11 @@
 {
-  "version": "1.24.0",
-  "note": "Littérature A1 · 25 chapitres approfondis, exercices corrigés et 25 schémas de lecture accessibles hors connexion. Repères d’annotations préservés.",
+  "version": "1.24.1",
+  "note": "Littérature A1 · Audit documentaire des 36 cours, 90 références classées et contextualisées, douze questions ajustées avec historique conservé.",
   "history": [
+    {
+      "version": "1.24.0",
+      "note": "Littérature A1 · 25 chapitres approfondis, exercices corrigés et 25 schémas de lecture accessibles hors connexion. Repères d’annotations préservés."
+    },
     {
       "version": "1.23.0",
       "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères."
