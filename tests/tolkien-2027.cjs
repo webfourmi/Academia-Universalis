@@ -35,4 +35,35 @@ for(const isbn of ['9782267058482','9782267019216'])assert.ok(year.sources.some(
 for(const section of year.kullervo.sections)for(const id of section.refs)assert.ok(year.sources.some(s=>s.id===id));
 for(const id of ['tolkien-kullervo','tolkien-formation'])assert.ok(fs.readFileSync('campus.js','utf8').includes('id:"'+id+'"'));
 assert.match(fs.readFileSync(source,'utf8'),/data-kullervo-check/);
+const curriculum=vm.runInContext('tolkienCurriculum',context);
+assert.deepEqual(Array.from(curriculum.years,y=>y.year),[2027,2028,2029]);
+for(const y of curriculum.years)assert.equal(y.cycles.length,4);
+assert.ok(curriculum.catalog.length>=20);
+assert.equal(new Set(curriculum.catalog.map(x=>x.id)).size,curriculum.catalog.length);
+const campus=fs.readFileSync('campus.js','utf8');
+for(const item of curriculum.catalog){
+ assert.ok(campus.includes('id:"'+item.id+'"'),item.id+' absent du carnet littéraire');
+ assert.ok(curriculum.years.some(y=>y.year===item.year));
+}
+assert.ok(curriculum.resources.length>=8);
+for(const r of curriculum.resources)assert.ok(r.author&&r.date&&r.language&&r.access&&r.license&&r.task&&r.response&&r.url.startsWith('https://'));
+assert.ok(curriculum.editorial.includes('non réceptionnés'));
+assert.match(campus,/e\.ownership===undefined/);
+assert.match(fs.readFileSync(source,'utf8'),/data-tolkien-own/);
+// Contrôle isolé de la compatibilité des données et des commandes, sans prétendre tester le navigateur complet.
+const registry=campus.slice(campus.indexOf('const literaryBooks='),campus.indexOf('function literaryPanel('));
+vm.runInContext('const S={}; let shouldFail=false; function persistCampusState(value){if(shouldFail)throw Error("quota");Object.assign(S,value);} function e(x){return String(x);} const msg={textContent:""}; const arthurSelect={value:"todo"}; let controls=[];const v={querySelector(q){return q==="#tolkien-library-status"?msg:arthurSelect;},querySelectorAll(){return controls;}};'+registry,context);
+vm.runInContext(`
+const mk=(id,own,value)=>({dataset:own?{tolkienOwn:id}:{tolkienRead:id},value,hasAttribute:()=>own});
+const old=literaryState();
+const arthur={...literaryEntry(old,"tolkien-arthur"),impressions:"Notes antérieures",status:"reading"};
+if(!persistLiterary({...old,entries:{"tolkien-arthur":arthur}}))throw Error("Ancienne sauvegarde refusée");
+const own=mk("tolkien-kullervo",true,"owned"),read=mk("tolkien-kullervo",false,"reading"),ar=mk("tolkien-arthur",false,"read");
+controls=[own,read,ar];bindTolkienLibrary();own.onchange();read.onchange();ar.onchange();
+if(literaryEntry(literaryState(),"tolkien-kullervo").ownership!=="owned"||literaryEntry(literaryState(),"tolkien-kullervo").status!=="reading")throw Error("Possession et lecture non persistées ensemble");
+if(literaryEntry(literaryState(),"tolkien-arthur").impressions!=="Notes antérieures"||arthurSelect.value!=="read")throw Error("Ancienne note ou état Arthur perdu");
+own.value="invalid";own.onchange();if(own.value!=="owned")throw Error("Valeur invalide acceptée");
+shouldFail=true;read.value="read";read.onchange();if(read.value!=="reading"||literaryEntry(literaryState(),"tolkien-kullervo").status!=="reading")throw Error("Échec de sauvegarde mal géré");
+if(!tolkienLibraryOverview().includes('data-tolkien-book="tolkien-formation"')||!tolkienResourcesOverview().includes('target="_blank"')||!tolkienCurriculumOverview().includes('data-tolkien-year="2029"'))throw Error("Rendu du sous-cursus incomplet");
+`,context);
 console.log('Tolkien : calendrier, séminaire, quiz, sources, intégration et précache vérifiés.');

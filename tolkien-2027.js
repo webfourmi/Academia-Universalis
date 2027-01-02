@@ -224,8 +224,440 @@ const tolkien2027={
  }
 };
 
+// Sous-cursus de littérature, données éditoriales et ressources documentaires. Les futurs cycles sont des programmes, pas des leçons.
+const tolkienCurriculum={
+  "years": [
+    {
+      "year": 2027,
+      "title": "Aux sources du légendaire",
+      "cycles": [
+        [
+          "I",
+          "Les traditions arthuriennes et finlandaises",
+          "La Chute d’Arthur ; L’Histoire de Kullervo",
+          "Arthur et Kullervo : dossiers rédigés, audit d’excellence en cours."
+        ],
+        [
+          "II",
+          "Les mythologies nordiques",
+          "La Légende de Sigurd et Gudrún ; Les Enfants de Húrin",
+          "Séminaire à rédiger ; lecture de juin."
+        ],
+        [
+          "III",
+          "Le monde anglo-saxon",
+          "Beowulf ; Le Retour de Beorhtnoth ; Le Silmarillion",
+          "Séminaire à rédiger ; lecture de septembre."
+        ],
+        [
+          "IV",
+          "Faërie, chevalerie et merveilleux",
+          "Sir Gawain and the Green Knight ; Sir Orfeo ; The Lay of Aotrou and Itroun ; Faërie et autres textes",
+          "Séminaire à rédiger ; bilan et atelier Recherche Formation en décembre."
+        ]
+      ]
+    },
+    {
+      "year": 2028,
+      "title": "Explorer la Terre du Milieu",
+      "cycles": [
+        [
+          "I",
+          "Premier Âge : les grandes légendes",
+          "Le Silmarillion ; Beren et Lúthien ; La Chute de Gondolin",
+          "À développer"
+        ],
+        [
+          "II",
+          "Deuxième Âge : mythes et royaumes",
+          "Contes et légendes inachevés ; Akallabêth (Le Silmarillion) ; La Route perdue (complément)",
+          "À développer"
+        ],
+        [
+          "III",
+          "Troisième Âge : peuples, histoire, géographie",
+          "Le Hobbit ; Le Seigneur des Anneaux et ses appendices ; Atlas de la Terre du Milieu",
+          "À développer"
+        ],
+        [
+          "IV",
+          "Cultures, langues et préparation de campagne",
+          "Contes et légendes inachevés ; Lettres ; L’Anneau Unique (ouvrages personnels, facultatif)",
+          "À développer"
+        ]
+      ]
+    },
+    {
+      "year": 2029,
+      "title": "Dans l’atelier de Tolkien",
+      "cycles": [
+        [
+          "I",
+          "Naissance du légendaire",
+          "Le Livre des contes perdus I et II",
+          "À développer"
+        ],
+        [
+          "II",
+          "Poésie, versions et réécriture",
+          "Les Lais du Beleriand ; Beren et Lúthien",
+          "À développer"
+        ],
+        [
+          "III",
+          "Cosmologie et chronologies",
+          "La Formation de la Terre du Milieu ; La Route perdue",
+          "À développer"
+        ],
+        [
+          "IV",
+          "Philologie, philosophie et création",
+          "Les Monstres et les critiques ; Lettres ; Du conte de fées (dans Faërie) ; History of Middle-earth VI–XII (anglais, bibliographie Recherche à vérifier)",
+          "À développer"
+        ]
+      ]
+    }
+  ],
+  "catalog": [
+    {
+      "id": "tolkien-arthur",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Janvier–février : littérature arthurienne et vers allitératif."
+    },
+    {
+      "id": "tolkien-kullervo",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Mars : Kalevala et réécriture."
+    },
+    {
+      "id": "tolkien-sigurd",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Avril–mai : légendes du Nord."
+    },
+    {
+      "id": "tolkien-beowulf",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Juillet–août : poésie anglo-saxonne."
+    },
+    {
+      "id": "tolkien-faerie",
+      "year": 2027,
+      "level": "Universitaire",
+      "role": "Le Retour de Beorhtnoth, Du conte de fées, Mythopoeia, Tom Bombadil et autres textes ; éviter les achats en doublon."
+    },
+    {
+      "id": "tolkien-gauvain",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Octobre–novembre : traduction française de Simonin ou texte/traduction de Tolkien en anglais ; les éditions diffèrent."
+    },
+    {
+      "id": "tolkien-formation",
+      "year": 2029,
+      "level": "Recherche",
+      "role": "Tome IV de HoMe ; atelier introductif facultatif dès décembre 2027."
+    },
+    {
+      "id": "tolkien-hurin",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Tragédie, responsabilité et comparaison avec Kullervo."
+    },
+    {
+      "id": "tolkien-silmarillion",
+      "year": 2027,
+      "level": "Essentiel",
+      "role": "Mythologie du légendaire ; lecture progressive en septembre."
+    },
+    {
+      "id": "tolkien-aotrou",
+      "year": 2027,
+      "level": "Universitaire",
+      "role": "Lecture en anglais : lai et traditions bretonnes."
+    },
+    {
+      "id": "tolkien-monstres",
+      "year": 2027,
+      "level": "Universitaire",
+      "role": "Tolkien philologue ; Beowulf et théorie de la fantasy. Du conte de fées existe aussi dans Faërie."
+    },
+    {
+      "id": "tolkien-lettres",
+      "year": 2027,
+      "level": "Recherche",
+      "role": "Consultation transversale ; les références de lettres seront précisées dans les cours."
+    },
+    {
+      "id": "tolkien-hobbit",
+      "year": 2028,
+      "level": "Essentiel",
+      "role": "Relecture sélective : voyage, narration, hospitalité et découverte."
+    },
+    {
+      "id": "tolkien-seigneur",
+      "year": 2028,
+      "level": "Essentiel",
+      "role": "Chronologies, peuples, royaumes et langues ; intégrer les appendices de l’édition choisie."
+    },
+    {
+      "id": "tolkien-inacheves",
+      "year": 2028,
+      "level": "Essentiel",
+      "role": "Documentation des trois Âges et variantes ; ne pas confondre états de texte."
+    },
+    {
+      "id": "tolkien-beren",
+      "year": 2028,
+      "level": "Essentiel",
+      "role": "Quête héroïque et versions du récit."
+    },
+    {
+      "id": "tolkien-gondolin",
+      "year": 2028,
+      "level": "Essentiel",
+      "role": "La cité, son histoire et les versions successives du récit."
+    },
+    {
+      "id": "tolkien-atlas",
+      "year": 2028,
+      "level": "Universitaire",
+      "role": "Ouvrage secondaire de cartographie, utile au JDR ; vérifier les cartes par rapport aux textes."
+    },
+    {
+      "id": "tolkien-contes1",
+      "year": 2029,
+      "level": "Recherche",
+      "role": "Premiers textes du légendaire."
+    },
+    {
+      "id": "tolkien-contes2",
+      "year": 2029,
+      "level": "Recherche",
+      "role": "Suite des premiers récits et commentaires."
+    },
+    {
+      "id": "tolkien-lais",
+      "year": 2029,
+      "level": "Recherche",
+      "role": "Genèse poétique des légendes de Túrin et Lúthien."
+    },
+    {
+      "id": "tolkien-route",
+      "year": 2029,
+      "level": "Recherche",
+      "role": "Númenor, chronologies et étymologies ; tome V de HoMe."
+    }
+  ],
+  "resources": [
+    {
+      "year": 2027,
+      "cycle": "I",
+      "type": "Conférence (série)",
+      "author": "Université d’Oxford",
+      "title": "J.R.R. Tolkien: Medievalist and Mythmaker",
+      "url": "https://www.podcasts.ox.ac.uk/j-r-r-tolkien-medievalist-and-mythmaker",
+      "language": "anglais",
+      "date": "s. d.",
+      "duration": "plusieurs épisodes",
+      "access": "notice et podcasts publics ; sous-titres/durée à vérifier par épisode",
+      "license": "lien uniquement",
+      "level": "Universitaire",
+      "task": "Identifier une influence médiévale et distinguer source ancienne et réécriture.",
+      "response": "Le texte médiéval fournit un matériau ; le texte moderne le transforme selon ses propres choix."
+    },
+    {
+      "year": 2027,
+      "cycle": "I",
+      "type": "Article éditorial (source primaire de réception)",
+      "author": "Christopher Tolkien",
+      "title": "The Fall of Arthur",
+      "url": "https://www.tolkienestate.com/writing/christopher-tolkien-the-fall-of-arthur/",
+      "language": "anglais",
+      "date": "2013 (préface adaptée)",
+      "access": "texte public",
+      "license": "lien uniquement",
+      "level": "Universitaire",
+      "task": "Repérer les indices sur la forme poétique et l’inachèvement.",
+      "response": "L’éditeur documente l’intérêt pour le vers allitératif ; les projets de suite ne sont pas un poème achevé."
+    },
+    {
+      "year": 2027,
+      "cycle": "I / II",
+      "type": "Article de recherche",
+      "author": "Deidre Dawson",
+      "title": "Tolkien’s Orphaned Heroes: Kullervo, Húrin and the Limits of Fostering",
+      "url": "https://scholar.valpo.edu/journaloftolkienresearch/vol19/iss1/11/",
+      "language": "anglais",
+      "date": "2024, JTR 19(1), art. 11",
+      "access": "résumé et PDF annoncés ; résumé consulté, lecture intégrale à prévoir ; après juin (révélations d’intrigue)",
+      "license": "lien uniquement",
+      "level": "Recherche",
+      "task": "Formuler la question de comparaison des deux figures et séparer hypothèse psychologique et preuve textuelle.",
+      "response": "Le résumé compare des contextes d’accueil différents ; la portée de son interprétation doit être examinée dans le texte intégral."
+    },
+    {
+      "year": 2027,
+      "cycle": "II",
+      "type": "Conférence",
+      "author": "Eleanor Parker · Bodleian Libraries",
+      "title": "Old Norse",
+      "url": "https://edmed-prod.podcasts.it.ox.ac.uk/old-norse?video=1",
+      "language": "anglais",
+      "date": "2018",
+      "duration": "durée non indiquée sur la notice consultée",
+      "access": "vidéo et transcription annoncées",
+      "license": "lien uniquement",
+      "level": "Universitaire",
+      "task": "Relever un genre médiéval et expliquer ce qu’un réécrivain peut en faire.",
+      "response": "Saga et poésie ne sont pas équivalentes ; leur forme influe sur la narration."
+    },
+    {
+      "year": 2027,
+      "cycle": "III",
+      "type": "Conférence",
+      "author": "Mark Atherton · Bodleian Libraries",
+      "title": "Old English",
+      "url": "https://www.podcasts.ox.ac.uk/old-english",
+      "language": "anglais",
+      "date": "2018",
+      "duration": "43 min 09 s",
+      "access": "vidéo et transcription disponibles selon la notice",
+      "license": "lien uniquement",
+      "level": "Universitaire",
+      "task": "Identifier le rapport entre le vieil anglais et le Rohan.",
+      "response": "L’inspiration linguistique est un choix de représentation littéraire, non une identité historique."
+    },
+    {
+      "year": 2027,
+      "cycle": "III",
+      "type": "Article de recherche",
+      "author": "Ali Mirzabayati",
+      "title": "Beowulf and Théoden: Differing Teaching Methods of Hrothgar and Gandalf",
+      "url": "https://scholar.valpo.edu/journaloftolkienresearch/vol22/iss1/7/",
+      "language": "anglais",
+      "date": "2025, JTR 22(1), art. 7",
+      "access": "résumé consulté ; texte intégral à lire",
+      "license": "lien uniquement",
+      "level": "Recherche",
+      "task": "Comparer la question posée par l’auteur aux motifs héroïques étudiés.",
+      "response": "Le rapprochement doit porter sur des situations narratives précisément situées et non sur une identité des héros."
+    },
+    {
+      "year": 2027,
+      "cycle": "IV",
+      "type": "Article de spécialiste",
+      "author": "Verlyn Flieger",
+      "title": "On Fairy Stories",
+      "url": "https://www.tolkienestate.com/scholarship/verlyn-flieger-on-fairy-stories/",
+      "language": "anglais",
+      "date": "s. d.",
+      "access": "article public",
+      "license": "lien uniquement",
+      "level": "Universitaire",
+      "task": "Définir la subcréation et distinguer monde imaginaire et argument critique.",
+      "response": "La cohérence du monde secondaire permet au lecteur d’y croire pendant la lecture."
+    },
+    {
+      "year": 2027,
+      "cycle": "IV",
+      "type": "Article de recherche",
+      "author": "Jane Beal",
+      "title": "Tolkien, Eucatastrophe, and the Re-Creation of Medieval Legend",
+      "url": "https://scholar.valpo.edu/journaloftolkienresearch/vol4/iss1/8/",
+      "language": "anglais",
+      "date": "2017, JTR 4(1), art. 8",
+      "access": "résumé consulté ; texte intégral à lire",
+      "license": "lien uniquement",
+      "level": "Recherche",
+      "task": "Identifier les trois cas comparés dans le résumé ; examiner ensuite la notion d’eucatastrophe.",
+      "response": "Le rapprochement porte sur le changement de dénouement et sa portée ; ce n’est pas toute fin heureuse."
+    },
+    {
+      "year": 2029,
+      "cycle": "IV",
+      "type": "Conférence",
+      "author": "Tom Shippey · Oxford",
+      "title": "Tolkien’s turning point: Tolkien and the history of tongues",
+      "url": "https://writersinspire.podcasts.ox.ac.uk/content/tolkiens-turning-point-tolkien-history-tongues",
+      "language": "anglais",
+      "date": "mise en ligne 2021 ; enregistrement 2018 indiqué",
+      "duration": "durée non indiquée",
+      "access": "vidéo téléchargeable ; sous-titres non vérifiés",
+      "license": "CC BY-NC-SA 2.0 UK selon notice ; lien uniquement",
+      "level": "Recherche",
+      "task": "Expliquer pourquoi une histoire des langues implique une histoire des peuples.",
+      "response": "Les parentés et divergences linguistiques posent des questions de migrations, contacts et évolution historique."
+    }
+  ],
+  "portals": [
+    [
+      "Journal of Tolkien Research",
+      "Revue scientifique en libre accès, évaluée par les pairs ; vérifier le statut de chaque contribution.",
+      "https://scholar.valpo.edu/journaloftolkienresearch/"
+    ],
+    [
+      "Mythlore",
+      "Revue scientifique en libre accès sur Tolkien et la littérature mythopoétique.",
+      "https://dc.swosu.edu/mythlore/"
+    ],
+    [
+      "The Tolkien Estate",
+      "Documents et articles de spécialistes ; distinguer témoignages et études critiques.",
+      "https://www.tolkienestate.com/"
+    ],
+    [
+      "The Tolkien Society",
+      "Conférences et colloques, contributions de niveaux variés ; sélectionner avant usage.",
+      "https://www.youtube.com/@TolkienSociety"
+    ],
+    [
+      "Tolkien Lecture on Fantasy Literature",
+      "Conférences publiques de Pembroke College sur la fantasy ; pertinence à vérifier pour chaque chapitre.",
+      "https://tolkienlecture.org/"
+    ]
+  ],
+  "checked": "2027-01-02",
+  "charter": "Charte consolidée du 19 décembre 2026",
+  "editorial": "Dossiers Arthur et Kullervo rédigés ; contrôle d’excellence en cours, non réceptionnés. Les activités et lectures futures ne sont pas des cours disponibles."
+};
+
+function tolkienCurriculumOverview(){
+ const esc=e;
+ const rows=tolkienCurriculum.years.map(y=>'<details class="card" data-tolkien-year="'+y.year+'"'+(y.year===2027?' open':'')+'><summary><strong>'+y.year+' · '+esc(y.title)+'</strong></summary>'+y.cycles.map(([n,t,reading,status])=>'<article data-tolkien-cycle="'+y.year+'-'+n+'"><h4>Cycle '+n+' · '+esc(t)+'</h4><p>'+esc(reading)+'</p><p><small>'+esc(status)+'</small></p></article>').join('')+(y.year===2027?'<p><a href="#tolkien-year-one">Calendrier détaillé 2027</a></p>':'')+'</details>').join('');
+ return '<section aria-labelledby="tolkien-plan"><h3 id="tolkien-plan">Programme de spécialisation</h3><p>Trois années, quatre cycles par an. Les cours et corrigés restent en français ; les sources originales et la recherche en anglais sont encouragées. Aucun abonnement ni achat indispensable aux évaluations.</p>'+rows+'</section>';
+}
+function tolkienLibraryOverview(){
+ const esc=e,state=literaryState();
+ const options=(values,current)=>values.map(([value,label])=>'<option value="'+esc(value)+'"'+(current===value?' selected':'')+'>'+esc(label)+'</option>').join('');
+ return '<details class="card" id="tolkien-library"><summary><strong>Ma bibliothèque Tolkien · '+tolkienCurriculum.catalog.length+' ouvrages</strong></summary><p>Suivi personnel enregistré sur cet appareil dans le carnet de littérature. L’accès aux livres protégés se fait dans tes exemplaires ou en bibliothèque ; les notices sont externes.</p><p role="status" id="tolkien-library-status"></p>'+tolkienCurriculum.years.map(y=>'<h4>'+y.year+'</h4>'+tolkienCurriculum.catalog.filter(item=>item.year===y.year).map(item=>{
+   const b=literaryBooks.find(book=>book.id===item.id),entry=literaryEntry(state,item.id);
+   if(!b)return '';
+   return '<article data-tolkien-book="'+esc(item.id)+'"><h5>'+esc(b.title)+'</h5><p>'+esc(b.author)+' · '+esc(item.level)+'<br>'+esc(item.role)+'</p>'+(b.url?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">Notice ou référence (Internet)</a> ':'')+'<label for="tolkien-own-'+esc(item.id)+'">Exemplaire</label> <select id="tolkien-own-'+esc(item.id)+'" data-tolkien-own="'+esc(item.id)+'">'+options([['unknown','Non renseigné'],['owned','Possédé'],['wanted','À acquérir'],['borrowed','Emprunté']],entry.ownership||'unknown')+'</select><label for="tolkien-read-'+esc(item.id)+'">Lecture</label> <select id="tolkien-read-'+esc(item.id)+'" data-tolkien-read="'+esc(item.id)+'">'+options([['todo','À lire'],['reading','En cours'],['read','Terminé']],entry.status)+'</select><button type="button" data-tolkien-reading-notebook="'+esc(item.id)+'">Carnet · '+esc(b.title)+'</button></article>';
+ }).join('')).join('')+'</details>';
+}
+function tolkienResourcesOverview(){
+ const esc=e;
+ return '<details class="card" id="tolkien-amphi"><summary><strong>Amphithéâtre et articles de recherche</strong></summary><p>Ressources externes facultatives, notices et résumés vérifiés le '+esc(tolkienCurriculum.checked)+'. Sélection documentaire ; ne vaut pas visionnage intégral ni lecture critique complète. Les supports et leurs droits sont à revérifier lors de la rédaction des chapitres. Les transcriptions, lorsqu’annoncées, sont à consulter sur le site d’origine.</p>'+tolkienCurriculum.resources.map(r=>'<article data-tolkien-resource="'+esc(r.year+'-'+r.cycle)+'"><h4>'+esc(r.title)+'</h4><p>'+esc(r.author)+' · '+esc(r.date)+' · '+esc(r.language)+' · '+esc(r.level)+' · '+esc(r.type)+' · '+esc(r.year+' / cycle '+r.cycle)+'</p><p>'+esc(r.access)+(r.duration?' · '+esc(r.duration):'')+' · '+esc(r.license)+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Consulter (Internet)</a><p><strong>Consigne :</strong> '+esc(r.task)+'</p><details><summary>Piste de réponse après consultation</summary><p>'+esc(r.response)+'</p></details></article>').join('')+'<h4>Revues et institutions</h4><ul>'+tolkienCurriculum.portals.map(([title,desc,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a> — '+esc(desc)+'</li>').join('')+'</ul></details>';
+}
+function bindTolkienLibrary(){
+ const msg=v.querySelector('#tolkien-library-status');
+ for(const el of v.querySelectorAll('[data-tolkien-own],[data-tolkien-read]'))el.onchange=()=>{
+   const owns=el.hasAttribute('data-tolkien-own'),id=owns?el.dataset.tolkienOwn:el.dataset.tolkienRead,key=owns?'ownership':'status';
+   const current=literaryState(),entry=literaryEntry(current,id),old=entry[key]||(owns?'unknown':'todo');
+   if(!tolkienCurriculum.catalog.some(item=>item.id===id)||!(owns?['unknown','owned','wanted','borrowed']:['todo','reading','read']).includes(el.value)){el.value=old;return;}
+   if(persistLiterary({...current,entries:{...current.entries,[id]:{...entry,[key]:el.value}}})){
+     msg.textContent='Enregistré sur cet appareil.';
+     if(!owns&&id==='tolkien-arthur')v.querySelector('#tolkien-reading-status').value=el.value;
+   }else{el.value=old;msg.textContent='Enregistrement impossible, état précédent conservé.';}
+ };
+}
+
 function tolkien2027CourseCard(){
- return '<section class="card" aria-labelledby="tolkien-2027-card"><h3 id="tolkien-2027-card">Parcours complémentaire · 2027</h3><p>Quatre saisons de littérature et de mythologie, à ton rythme. Hors programme obligatoire de première année.</p><button type="button" class="title-action" data-campus-click="showTolkien2027">Une année avec Tolkien</button></section>';
+ return '<section class="card" aria-labelledby="tolkien-2027-card"><h3 id="tolkien-2027-card">Sous-cursus de spécialisation · 2027–2029</h3><p>Littérature, mythologies, philologie et création d’univers. Hors programme obligatoire de première année.</p><button type="button" class="title-action" data-campus-click="showTolkien2027">Études tolkieniennes</button></section>';
 }
 function showTolkien2027(){
  rememberCampusRoute('tolkien-2027');
@@ -233,9 +665,10 @@ function showTolkien2027(){
  const esc=e;
  const links=ids=>ids.map(id=>'<a href="#tolkien-source-'+esc(id)+'">['+esc(id.toUpperCase())+']</a>').join(' ');
  const state=literaryState(),entry=literaryEntry(state,book);
- v.innerHTML='<button type="button" data-tolkien-return>Retour à Littérature</button><h2>Une année avec Tolkien · 2027</h2>'+
- '<p>Parcours facultatif en français, hors des 36 cours de littérature A1. Étude originale dans Academia, librement inspirée du calendrier public de The Middle Page ; aucune affiliation, aucun abonnement nécessaire. '+links(['s7'])+'</p>'+
- '<section class="card"><h3>Le programme au fil des saisons</h3>'+tolkien2027.seasons.map(s=>'<article data-tolkien-season="'+esc(s.id)+'"><h4>'+esc(s.period)+' · '+esc(s.title)+'</h4><p>'+esc(s.reading)+' · '+(s.available?'Disponible':'À préparer')+'</p></article>').join('')+
+ v.innerHTML='<button type="button" data-tolkien-return>Retour à Littérature</button><h2>Études tolkieniennes · 2027–2029</h2>'+
+ '<p>Sous-cursus facultatif de Littérature, hors des 36 cours A1. Les cours sont en français et les ressources peuvent être en anglais. Étude originale dans Academia, librement inspirée du calendrier public de The Middle Page ; aucune affiliation, aucun abonnement nécessaire. '+links(['s7'])+'</p>'+
+ '<p><strong>Charte d’excellence :</strong> '+esc(tolkienCurriculum.charter)+'. '+esc(tolkienCurriculum.editorial)+'</p>'+tolkienCurriculumOverview()+tolkienLibraryOverview()+tolkienResourcesOverview()+
+ '<section class="card" id="tolkien-year-one"><h3>Une année avec Tolkien · calendrier 2027</h3>'+tolkien2027.seasons.map(s=>'<article data-tolkien-season="'+esc(s.id)+'"><h4>'+esc(s.period)+' · '+esc(s.title)+'</h4><p>'+esc(s.reading)+' · '+(s.available?'Dossier rédigé — audit d’excellence en cours':'À préparer')+'</p></article>').join('')+
  '<p><a href="#tolkien-kullervo">Séminaire de mars · Kullervo</a> · <a href="#tolkien-formation">Atelier Recherche · Formation</a></p><details><summary>Lectures et approfondissements hors saisons</summary>'+tolkien2027.pauses.map(([m,t,q])=>'<p><strong>'+esc(m)+' · '+esc(t)+'</strong><br>'+esc(q)+'</p>').join('')+'</details><p>En automne, la traduction française de Gauvain par Olivier Simonin est une alternative, non la traduction anglaise de Tolkien. Pour Maldon et Sir Orfeo, les traductions et ressources disponibles seront vérifiées à leur saison.</p></section>'+
  '<article class="card"><h3>Hiver · La Chute d’Arthur</h3><p><strong>Problématique :</strong> '+esc(a.question)+'</p><p>Prérequis : aucun, connaître Le Hobbit ou Le Seigneur des Anneaux peut aider mais n’est pas nécessaire. Durée : 30–45 min par séance de base ; huit semaines de lecture souple. Le niveau universitaire ajoute l’exercice et le séminaire ; le niveau recherche compare les éditions et les sources. Les activités obligatoires du dossier sont autonomes ; la lecture intégrale de l’œuvre, protégée, est facultative et conseillée en bibliothèque ou dans ton exemplaire.</p>'+
  '<p><a href="'+esc(source.find(s=>s.id==='s2').url)+'" target="_blank" rel="noopener noreferrer">Notice de l’édition française (connexion nécessaire)</a></p>'+
@@ -253,7 +686,7 @@ function showTolkien2027(){
  '<h4>Séminaire · 20 points</h4><p>'+esc(a.seminar.prompt)+'</p><p>Rédige dans « Analyse et questions » de ton carnet Arthur.</p><button type="button" data-tolkien-notebook>Rédiger dans mon carnet</button><ul>'+a.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><details><summary>Corrigé indicatif à consulter après rédaction</summary><p>'+esc(a.seminar.correction)+'</p></details><p>Autoévaluation facultative ; aucune note ne modifie les résultats A1.</p></section>'+
  '<section class="card" id="tolkien-kullervo"><h3>Mars · L’Histoire de Kullervo — lecture essentielle</h3><p><strong>Problématique :</strong> '+esc(tolkien2027.kullervo.question)+'</p><p>Quatre semaines ; lecture en français, à ton rythme. Sources : '+links(['s12','s13','s15'])+'</p><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Ouvrir mon carnet Kullervo</button><details><summary>Calendrier de mars</summary><ol>'+tolkien2027.kullervo.weeks.map(([d,q])=>'<li><strong>'+esc(d)+'</strong> — '+esc(q)+'</li>').join('')+'</ol></details>'+tolkien2027.kullervo.sections.map(section=>'<h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p><p>Sources : '+links(section.refs)+'</p>').join('')+'<h4>Quiz de compréhension</h4>'+tolkien2027.kullervo.quiz.map((q,i)=>'<fieldset data-kullervo-quiz="'+i+'"><legend>'+esc(q.q)+'</legend>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="kullervo-q-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<button type="button" data-kullervo-check="'+i+'">Vérifier</button><p role="status" aria-live="polite"></p></fieldset>').join('')+'<h4>Séminaire · 20 points</h4><p>'+esc(tolkien2027.kullervo.seminar)+'</p><ul>'+tolkien2027.kullervo.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Rédiger dans mon carnet Kullervo</button><details><summary>Corrigé indicatif</summary><p>'+esc(tolkien2027.kullervo.correction)+'</p></details></section>'+
  '<section class="card" id="tolkien-formation"><h3>Décembre · '+esc(tolkien2027.formation.title)+'</h3><p>Approfondissement facultatif, notamment pour la création d’univers de jeu de rôle. '+links(['s14'])+'</p><p>'+esc(tolkien2027.formation.question)+'</p><ol>'+tolkien2027.formation.steps.map(([t,d])=>'<li><strong>'+esc(t)+'</strong> — '+esc(d)+'</li>').join('')+'</ol><p><strong>Production :</strong> '+esc(tolkien2027.formation.deliverable)+'</p><p><strong>Autoévaluation :</strong> '+esc(tolkien2027.formation.check)+'</p><button type="button" data-tolkien-reading-notebook="tolkien-formation">Ouvrir mon carnet Formation</button></section>'+
- '<section class="card" id="tolkien-bibliographie"><h3>Bibliographie vérifiée et accès</h3><p>Des liens externes documentent les points essentiels. Les textes modernes et traductions protégés ne sont pas reproduits. Pour les ouvrages, privilégie l’emprunt ou une édition autorisée.</p><ol>'+source.map(s=>'<li id="tolkien-source-'+esc(s.id)+'"><strong>'+esc(s.id.toUpperCase())+' · '+esc(s.author)+'</strong> — <a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.year)+'). '+esc(s.role)+'<br><small>'+esc(s.language)+' · '+esc(s.access)+' · '+esc(s.rights)+' · consulté le '+esc(s.checked)+'</small></li>').join('')+'</ol><p>Contrôle éditorial : notices et présentation officielles consultées ; les citations textuelles et numéros de page ne sont pas inventés. Le contenu est nouveau et ne constitue pas un enseignement universitaire accrédité. Les trois autres séminaires saisonniers restent à rédiger.</p></section>';
+ '<section class="card" id="tolkien-bibliographie"><h3>Bibliographie vérifiée et accès</h3><p>Des liens externes documentent les points essentiels. Les textes modernes et traductions protégés ne sont pas reproduits. Pour les ouvrages, privilégie l’emprunt ou une édition autorisée.</p><ol>'+source.map(s=>'<li id="tolkien-source-'+esc(s.id)+'"><strong>'+esc(s.id.toUpperCase())+' · '+esc(s.author)+'</strong> — <a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.year)+'). '+esc(s.role)+'<br><small>'+esc(s.language)+' · '+esc(s.access)+' · '+esc(s.rights)+' · consulté le '+esc(s.checked)+'</small></li>').join('')+'</ol><p>Contrôle éditorial : notices et présentation officielles consultées ; les citations textuelles et numéros de page ne sont pas inventés. Le contenu ne constitue pas un enseignement universitaire accrédité. Les dossiers existants restent en audit d’excellence ; les trois autres séminaires saisonniers de 2027 restent à rédiger.</p></section>';
  for(const link of v.querySelectorAll('a[href^="#tolkien-"]'))link.addEventListener('click',event=>{
    const target=document.getElementById(link.getAttribute('href').slice(1));
    if(target){event.preventDefault();target.scrollIntoView({block:'start'});}
@@ -263,9 +696,10 @@ function showTolkien2027(){
  select.onchange=()=>{
    const fresh=literaryState(),previous=literaryEntry(fresh,book);
    const next={...fresh,entries:{...fresh.entries,[book]:{...previous,status:select.value}}};
-   if(persistLiterary(next))msg.textContent='État de lecture enregistré.';
+   if(persistLiterary(next)){msg.textContent='État de lecture enregistré.';const library=v.querySelector('[data-tolkien-read="tolkien-arthur"]');if(library)library.value=select.value;}
    else{select.value=previous.status;msg.textContent='Enregistrement impossible, état précédent conservé.';}
  };
+ bindTolkienLibrary();
  for(const b of v.querySelectorAll('[data-tolkien-notebook]'))b.onclick=()=>openSubjectNotebook('Littérature',book);
  for(const b of v.querySelectorAll('[data-tolkien-reading-notebook]'))b.onclick=()=>openSubjectNotebook('Littérature',b.dataset.tolkienReadingNotebook);
  for(const b of v.querySelectorAll('[data-kullervo-check]'))b.onclick=()=>{
