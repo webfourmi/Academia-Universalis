@@ -755,6 +755,93 @@ function bindTolkienLibrary(){
  };
 }
 
+
+/* Arthur possède un chapitre de spécialisation utilisant le lecteur littéraire commun.
+   Il est résolu séparément du catalogue A1 : les 36 cours obligatoires restent intacts. */
+function tolkienArthurCourse(){
+ const a=tolkien2027.arthur, ids=['s1','s2','s3','s4','s5','s16','s17','s18'];
+ const sources=ids.map(id=>tolkien2027.sources.find(s=>s.id===id));
+ const cite=refs=>' ['+refs.map(id=>ids.indexOf(id)+1).join(', ')+']';
+ const guided={
+  tradition:'Dans la notice de Leila K. Norako sur le Morte Arthure allitératif, le rêve de Fortune intervient après les succès militaires. La roue figure le renversement possible de la puissance. Le lecteur voit donc ce que le conquérant ne contrôle pas : le temps et la succession des événements. Cette analyse concerne l’organisation du récit médiéval ; la date du témoin Thornton n’établit pas l’existence du roi. Reviens à la question initiale : identifier le support et interpréter une scène sont deux gestes distincts.',
+  poeme:'La préface de Christopher Tolkien reproduit le témoignage de R. W. Chambers du 9 décembre 1934. Ce lecteur loue l’emploi du rythme de Beowulf en anglais moderne. Le fait attesté est la circulation d’un état du texte ; le jugement de valeur lui appartient. Une date de lecture fournit un terminus ante quem, c’est-à-dire une limite avant laquelle un état du poème avait nécessairement été écrit, sans dater la première rédaction. En 1955 Tolkien envisage toujours de terminer son poème : le projet demeure distinct de sa réalisation.',
+  vers:'Dans les quatre vers placés en épigraphe de la préface anglaise de 2013, les attaques sifflantes puis les attaques dures rapprochent successivement des perceptions du champ guerrier. Dans le premier vers, les sifflements relient la lumière et les armes ; dans le dernier, le retour de consonnes dures accompagne le cri des oiseaux. Ce relevé est une paraphrase analytique, non une traduction. En lisant les deux passages, compare le rôle des sons à celui des images : leur présence est observable, leur effet sur un lecteur reste interprétable.',
+  tragedie:'Dans le résumé de Norako, la vision de Fortune ne suffit pas à provoquer la chute du royaume. Le messager Craddock apporte ensuite une information politique décisive : Mordret a usurpé l’autorité. Ce passage fait basculer le lecteur de l’avertissement symbolique vers une crise concrète. Pour une lecture du poème moderne, distingue cette version médiévale de la présentation de l’édition française, qui met en jeu plusieurs fidélités. Ne transpose pas à Tolkien une scène particulière sans la retrouver dans son propre texte.',
+  editeur:'Dans la dernière partie de la préface française, Christopher Tolkien propose que les nouveaux développements du légendaire aient détourné son père du projet arthurien. Il qualifie explicitement cette explication comme une possibilité et reconnaît une incertitude sur les causes. C’est une hypothèse de genèse, non une conclusion de l’intrigue. Pour la mettre à l’épreuve, il faudrait dater les brouillons, les lettres et les transformations des autres projets, puis vérifier si les périodes et les difficultés d’écriture coïncident.'
+ };
+ const sections=a.sections.map(s=>{
+  const ex=tolkienArthurExcellence[s.id];
+  return [s.title.replace(/^\d+\. /,''),[
+    ...s.paragraphs.map(p=>p+cite(s.refs)),
+    'Exemple guidé — '+ex.locator+' Paraphrase : '+tolkienArthurExamples[s.id]+cite(ex.refs),
+    guided[s.id]+cite(ex.refs),
+    'Approfondissement universitaire — '+ex.university+cite(ex.refs),
+    'Enquête Recherche — '+ex.research+cite(ex.refs)
+  ].join('\n\n')];
+ });
+ const q=a.quiz.map(q=>[q.question,q.options,q.answer,q.explanation.replace('[S16]','(préface anglaise)').replace('[S17]','(notice Rochester)'),a.sections.findIndex(s=>s.id===q.section)]);
+ const lesson={
+  id:'tolkien-arthur',title:'La Chute d’Arthur · J.R.R. Tolkien',revision:1,
+  goal:a.objectives.join(' '),prerequisite:'Aucun prérequis obligatoire. La lecture de La Chute d’Arthur en français est conseillée, mais le chapitre et ses évaluations sont autonomes. Le calendrier du parcours propose huit semaines de lecture facultative.',
+  overview:'<h3>Introduction et problématique</h3><p>'+a.question+' Ce chapitre distingue la transmission médiévale, la réécriture poétique, les conflits de fidélité et le travail éditorial. Nous commencerons par une hypothèse sur le statut des documents et y reviendrons à la fin.</p>',
+  sections,plan:[[0,'Tradition et réécriture'],[2,'Poétique et tragédie'],[4,'Éditer et interpréter']],
+  learningSummary:'Le récit arthurien est une tradition plurielle, pas une preuve historique directe. Le poème moderne transpose le vers allitératif et fait de la fragilité du pouvoir une question de forme et de récit. Une interprétation solide part d’indices localisés, distingue les textes et ne transforme pas les hypothèses éditoriales en certitudes. Reprends maintenant ta première réponse et précise ce que le document permet d’établir.',
+  glossary:a.glossary, sources:sources.map(s=>[s.author,s.title,s.year,s.url,s.role+' · '+s.access,s.language,s.checked,s.rights]),
+  diagram:['Trois niveaux de preuve à ne pas confondre',['Objet','Ce qu’il établit','Ce qu’il ne démontre pas'],[['Manuscrit Thornton','Transmission médiévale','Historicité du roi'],['Lettre de 1934','Circulation d’un état du poème','Début exact de rédaction'],['Préface de 2013','Démarche et hypothèses de l’éditeur','Fin écrite par Tolkien']]],
+  literatureStudyFigure:{index:3,caption:'De la conquête à la fragilité du pouvoir — comment change la lecture ?',rows:[['Récit médiéval',['Succès extérieur','Rêve de Fortune','Annonce de l’usurpation','Crise du royaume']],['Démarche critique',['Repérer l’ordre','Interpréter le contraste','Qualifier la limite']]],note:'Schéma conceptuel original ; source du premier enchaînement : Leila K. Norako, résumé du Morte Arthure allitératif (Rochester). Il ne représente pas la succession des chants du poème moderne.'},
+  dossier:'Document A — Notice de Rochester : après la prospérité militaire, le rêve de Fortune puis l’annonce de l’usurpation font apparaître la vulnérabilité du pouvoir. Paraphrase du résumé de Morte Arthure, non du poème de Tolkien. [7]\n\nDocument B — Préface abrégée de Christopher Tolkien : un témoignage daté atteste une lecture du poème en décembre 1934 ; l’éditeur ne connaît pas les dates précises du début et de l’abandon. [1, 6]\n\nDocument C — Exemple original d’allitération : Les braves bâtissent | bien loin des brumes. La barre représente une césure et la répétition de /b/ sert à observer le réseau sonore. Cet exemple ne reproduit pas toutes les règles du mètre vieil-anglais. La préface anglaise met à disposition une épigraphe authentique en quatre vers, à consulter facultativement. [6]\n\nConférence facultative, en anglais : Carolyne Larrington, Middle English, Bodleian Libraries, 2018, 34 min. Notice consultée, transcription et sous-titres non confirmés. Repère un exemple d’intérêt pour les langues médiévales, note le minutage et explique son lien avec la poétique. [8]',
+  activity:a.exercise.prompt,correction:a.exercise.correction,correctionAfterAttempt:true,exerciseTitle:'Son, sens et césure',exerciseDifficulty:'Application',
+  quiz:q[0],quizComplement:q.slice(1),
+  seminar:a.seminar.prompt,seminarCorrection:a.seminar.correction,
+  assessmentGuide:{quiz:0,exercise:[2],seminar:[0,2,3,4],rubric:a.rubric.map(r=>r.points+' points — '+r.label),answer:a.seminar.correction},
+  review:'À J+7, reformule sans relire la différence entre un document daté et l’événement qu’il évoque ; puis retrouve les indices sonores d’un vers différent.',
+  flashcards:[...a.glossary,['Que prouve la lettre de Chambers ?','La circulation d’un état du poème en décembre 1934, pas la date de commencement.'],['Que change le rêve de Fortune ?','Il introduit l’instabilité du pouvoir après les succès militaires, dans le récit médiéval.'],['Comment comparer des motifs ?','Décrire les ressemblances et différences, chercher des traces datées, distinguer analogie et filiation.'],['Pourquoi ne pas inventer le dénouement ?','Le poème est inachevé, les notes et les hypothèses ne constituent pas une fin rédigée.']],
+  research:'Comparer la préface de 2013 et la notice universitaire de Norako. Choisir une hypothèse (la fragilité du pouvoir tient-elle aux obligations incompatibles ou à l’ambition du conquérant ?), identifier deux indices, proposer une contre-lecture et préciser ce qu’une lecture de l’édition intégrale permettrait de contrôler. En français ; les sources originales sont facultatives. [1, 7]',
+  labChoice:['La lettre de Chambers date de 1934 ; la préface indique que la date du début demeure inconnue. Quelle lecture du document est défendable ?',[['Le poème a été commencé en 1934.','La date indique que le texte était déjà en circulation, pas le premier moment de rédaction.'],['Un état du poème existait en 1934.','Le témoignage daté établit une borne de circulation. Il ne date ni le début ni l’abandon.']]]
+ };
+ return {key:'litterature',title:'Études tolkieniennes · Arthur',introduction:'Spécialisation facultative hors A1.',lessons:[lesson],links:[]};
+}
+// Les registres partagés sont présents dans le campus, absents du test de données isolé.
+if(typeof registerA1Inquiry==='function'){
+ registerA1Inquiry({litterature:{'tolkien-arthur':[
+ 'Un manuscrit du XVe siècle raconte un roi dont le monde semble bien antérieur : que permet sa date de conclure ?',
+ 'Écris une hypothèse, puis distingue le support, le récit et ce qui reste à prouver.',
+ 'Le manuscrit Thornton atteste la circulation médiévale du récit ; un témoignage daté de 1934 atteste une lecture du poème moderne.',
+ 'Une information peut dater un état de texte sans dater son origine ou ses événements fictifs.',
+ 'Une lettre datée de 1910 mentionne un roman inédit. En 1920 un éditeur en publie un fragment. Quelles informations sont certaines et quelle enquête faut-il encore mener ?',
+ 'La lettre fournit une borne de circulation ; l’édition fournit un état public. Il faut d’autres témoins pour dater le début de rédaction ou déduire une fin. La méthode ne dépend pas du récit arthurien.',
+ 'Sans relire : explique comment distinguer une réécriture littéraire d’une preuve historique et donne un exemple de limite.',
+ 'Un manuscrit et une lettre documentent des états de transmission, non l’historicité des aventures. Pour établir un événement, il faut confronter des traces indépendantes.'
+ ]}});
+}
+function tolkienNativeLevel(view,level){
+ for(const heading of view.querySelectorAll('#lesson-reading h3[id^="lesson-section-"]')){
+  // Les commandes de passage ont déjà été intercalées par le lecteur commun.
+  const blocks=[];for(let p=heading.nextElementSibling;p&&p.tagName==='P'&&p.hasAttribute('data-lesson-paragraph');){
+   blocks.push(p);const tools=p.nextElementSibling;
+   p=tools?.classList.contains('passage-tools')?tools.nextElementSibling:tools;
+  }
+  for(const p of blocks){
+   const required=Number(p.dataset.lessonParagraph)===5?1:Number(p.dataset.lessonParagraph)===6?2:0;
+   p.hidden=required>level;
+   if(p.nextElementSibling?.classList.contains('passage-tools'))p.nextElementSibling.hidden=p.hidden;
+  }
+ }
+}
+function migrateTolkienArthurNotes(){
+ const key='litterature:tolkien-arthur';
+ if(S.lessonPaths?.[key])return;
+ const old=tolkienArthurStudy(literaryEntry(literaryState(),'tolkien-arthur'));
+ const prefs=S.readingTools||{theme:'light',size:100,marks:{}},marks={...prefs.marks};
+ const slots=['0','1','2','example',null,'university','research'];
+ for(const [i,s] of tolkien2027.arthur.sections.entries())for(const [n,slot] of slots.entries()){
+  if(slot===null)continue;const note=old.notes[s.id+'-'+slot],target=readingPassageKey('litterature','tolkien-arthur',i,n);
+  if(note&&!Object.hasOwn(marks,target))marks[target]={highlight:false,note};
+ }
+ // L’ancien quiz et ses tentatives ne sont ni effacés ni convertis en validation.
+ auditSave({readingTools:{...prefs,marks},lessonPaths:{...S.lessonPaths,[key]:{selected:Math.max(0,tolkienLevels.findIndex(([id])=>id===old.level))}}});
+}
+
 function tolkien2027CourseCard(){
  return '<section class="card" aria-labelledby="tolkien-2027-card"><h3 id="tolkien-2027-card">Sous-cursus de spécialisation · 2027–2029</h3><p>Littérature, mythologies, philologie et création d’univers. Hors programme obligatoire de première année.</p><button type="button" class="title-action" data-campus-click="showTolkien2027">Études tolkieniennes</button></section>';
 }
@@ -769,7 +856,7 @@ function showTolkien2027(){
  '<p><strong>Charte d’excellence :</strong> '+esc(tolkienCurriculum.charter)+'. '+esc(tolkienCurriculum.editorial)+'</p>'+tolkienCurriculumOverview()+tolkienLibraryOverview()+tolkienResourcesOverview()+
  '<section class="card" id="tolkien-year-one"><h3>Une année avec Tolkien · calendrier 2027</h3>'+tolkien2027.seasons.map(s=>'<article data-tolkien-season="'+esc(s.id)+'"><h4>'+esc(s.period)+' · '+esc(s.title)+'</h4><p>'+esc(s.reading)+' · '+(s.available?'Dossier rédigé — audit d’excellence en cours':'À préparer')+'</p></article>').join('')+
  '<p><a href="#tolkien-kullervo">Séminaire de mars · Kullervo</a> · <a href="#tolkien-formation">Atelier Recherche · Formation</a></p><details><summary>Lectures et approfondissements hors saisons</summary>'+tolkien2027.pauses.map(([m,t,q])=>'<p><strong>'+esc(m)+' · '+esc(t)+'</strong><br>'+esc(q)+'</p>').join('')+'</details><p>En automne, la traduction française de Gauvain par Olivier Simonin est une alternative, non la traduction anglaise de Tolkien. Pour Maldon et Sir Orfeo, les traductions et ressources disponibles seront vérifiées à leur saison.</p></section>'+
- '<article class="card"><h3>Hiver · La Chute d’Arthur</h3><p><strong>Problématique :</strong> '+esc(a.question)+'</p><p>Prérequis : aucun, connaître Le Hobbit ou Le Seigneur des Anneaux peut aider mais n’est pas nécessaire. Durée : 30–45 min par séance de base ; huit semaines de lecture souple. Le niveau universitaire ajoute l’exercice et le séminaire ; le niveau recherche compare les éditions et les sources. Les activités obligatoires du dossier sont autonomes ; la lecture intégrale de l’œuvre, protégée, est facultative et conseillée en bibliothèque ou dans ton exemplaire.</p>'+
+ '<section class="card"><h3>Hiver · La Chute d’Arthur</h3><p>Chapitre de spécialisation, mêmes outils de cours que Littérature A1. Les anciens résultats du dossier restent disponibles ci-dessous.</p><button type="button" data-tolkien-native>Ouvrir le cours Arthur</button><button type="button" data-tolkien-reading-notebook="tolkien-arthur">Carnet de lecture Arthur</button></section><details class="card" id="tolkien-legacy"><summary>Ancien dossier Arthur · calendrier, carnet et résultats conservés</summary><article class="card"><h3>Hiver · La Chute d’Arthur</h3><p><strong>Problématique :</strong> '+esc(a.question)+'</p><p>Prérequis : aucun, connaître Le Hobbit ou Le Seigneur des Anneaux peut aider mais n’est pas nécessaire. Durée : 30–45 min par séance de base ; huit semaines de lecture souple. Le niveau universitaire ajoute l’exercice et le séminaire ; le niveau recherche compare les éditions et les sources. Les activités obligatoires du dossier sont autonomes ; la lecture intégrale de l’œuvre, protégée, est facultative et conseillée en bibliothèque ou dans ton exemplaire.</p>'+
  '<p><a href="'+esc(source.find(s=>s.id==='s2').url)+'" target="_blank" rel="noopener noreferrer">Notice de l’édition française (connexion nécessaire)</a></p>'+
  '<label for="tolkien-reading-status">Lecture de La Chute d’Arthur</label><select id="tolkien-reading-status">'+[['todo','À lire'],['reading','En cours'],['read','Terminé']].map(([value,label])=>'<option value="'+value+'"'+(entry.status===value?' selected':'')+'>'+label+'</option>').join('')+'</select><p role="status" id="tolkien-save-status"></p><button type="button" data-tolkien-notebook>Ouvrir mon carnet Arthur</button>'+
  '<label for="tolkien-level">Niveau du dossier Arthur</label><select id="tolkien-level">'+tolkienLevels.map(([id,label])=>'<option value="'+id+'"'+(study.level===id?' selected':'')+'>'+label+'</option>').join('')+'</select><p role="status" id="tolkien-study-status"></p><h4>Objectifs</h4><ul>'+a.objectives.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>'+
@@ -784,7 +871,7 @@ function showTolkien2027(){
  '<section class="card" id="tolkien-evaluation"><h3>Assimiler et réutiliser</h3><p><strong>Rappel actif :</strong> sans relire, définis la césure et explique la différence entre un manuscrit daté et un événement historique. À J+7, reformule le même raisonnement sur un autre récit ou une autre légende.</p><h4>Atelier corrigé</h4><p>'+esc(a.exercise.prompt)+'</p><details><summary>Corrigé après tentative</summary><p>'+esc(a.exercise.correction)+'</p></details><h4>Quiz de compréhension</h4>'+
  a.quiz.map((q,i)=>'<fieldset data-tolkien-quiz="'+i+'"><legend>'+esc(q.question)+'</legend>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="tolkien-q-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<button type="button" data-tolkien-check="'+i+'">Vérifier</button><p role="status" aria-live="polite"></p><p data-tolkien-review hidden><a href="#tolkien-'+esc(q.section)+'">Revoir la section correspondante</a></p></fieldset>').join('')+
  '<h4>Séminaire · 20 points</h4><p>'+esc(a.seminar.prompt)+'</p><p>Rédige dans « Analyse et questions » de ton carnet Arthur.</p><button type="button" data-tolkien-notebook>Rédiger dans mon carnet</button><ul>'+a.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><details><summary>Corrigé indicatif à consulter après rédaction</summary><p>'+esc(a.seminar.correction)+'</p></details><p>Autoévaluation facultative ; aucune note ne modifie les résultats A1.</p></section>'+
- '<section class="card" id="tolkien-kullervo"><h3>Mars · L’Histoire de Kullervo — lecture essentielle</h3><p><strong>Dossier provisoire :</strong> lectures et activités préparatoires ; réception selon la charte à venir. Le dossier Arthur est prioritaire pour janvier.</p><p><strong>Problématique :</strong> '+esc(tolkien2027.kullervo.question)+'</p><p>Quatre semaines ; lecture en français, à ton rythme. Sources : '+links(['s12','s13','s15'])+'</p><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Ouvrir mon carnet Kullervo</button><details><summary>Calendrier de mars</summary><ol>'+tolkien2027.kullervo.weeks.map(([d,q])=>'<li><strong>'+esc(d)+'</strong> — '+esc(q)+'</li>').join('')+'</ol></details>'+tolkien2027.kullervo.sections.map(section=>'<h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p><p>Sources : '+links(section.refs)+'</p>').join('')+'<h4>Quiz de compréhension</h4>'+tolkien2027.kullervo.quiz.map((q,i)=>'<fieldset data-kullervo-quiz="'+i+'"><legend>'+esc(q.q)+'</legend>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="kullervo-q-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<button type="button" data-kullervo-check="'+i+'">Vérifier</button><p role="status" aria-live="polite"></p></fieldset>').join('')+'<h4>Séminaire · 20 points</h4><p>'+esc(tolkien2027.kullervo.seminar)+'</p><ul>'+tolkien2027.kullervo.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Rédiger dans mon carnet Kullervo</button><details><summary>Corrigé indicatif</summary><p>'+esc(tolkien2027.kullervo.correction)+'</p></details></section>'+
+ '</details><section class="card" id="tolkien-kullervo"><h3>Mars · L’Histoire de Kullervo — lecture essentielle</h3><p><strong>Dossier provisoire :</strong> lectures et activités préparatoires ; réception selon la charte à venir. Le dossier Arthur est prioritaire pour janvier.</p><p><strong>Problématique :</strong> '+esc(tolkien2027.kullervo.question)+'</p><p>Quatre semaines ; lecture en français, à ton rythme. Sources : '+links(['s12','s13','s15'])+'</p><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Ouvrir mon carnet Kullervo</button><details><summary>Calendrier de mars</summary><ol>'+tolkien2027.kullervo.weeks.map(([d,q])=>'<li><strong>'+esc(d)+'</strong> — '+esc(q)+'</li>').join('')+'</ol></details>'+tolkien2027.kullervo.sections.map(section=>'<h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p><p>Sources : '+links(section.refs)+'</p>').join('')+'<h4>Quiz de compréhension</h4>'+tolkien2027.kullervo.quiz.map((q,i)=>'<fieldset data-kullervo-quiz="'+i+'"><legend>'+esc(q.q)+'</legend>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="kullervo-q-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<button type="button" data-kullervo-check="'+i+'">Vérifier</button><p role="status" aria-live="polite"></p></fieldset>').join('')+'<h4>Séminaire · 20 points</h4><p>'+esc(tolkien2027.kullervo.seminar)+'</p><ul>'+tolkien2027.kullervo.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Rédiger dans mon carnet Kullervo</button><details><summary>Corrigé indicatif</summary><p>'+esc(tolkien2027.kullervo.correction)+'</p></details></section>'+
  '<section class="card" id="tolkien-formation"><h3>Décembre · '+esc(tolkien2027.formation.title)+'</h3><p>Approfondissement facultatif, notamment pour la création d’univers de jeu de rôle. '+links(['s14'])+'</p><p>'+esc(tolkien2027.formation.question)+'</p><ol>'+tolkien2027.formation.steps.map(([t,d])=>'<li><strong>'+esc(t)+'</strong> — '+esc(d)+'</li>').join('')+'</ol><p><strong>Production :</strong> '+esc(tolkien2027.formation.deliverable)+'</p><p><strong>Autoévaluation :</strong> '+esc(tolkien2027.formation.check)+'</p><button type="button" data-tolkien-reading-notebook="tolkien-formation">Ouvrir mon carnet Formation</button></section>'+
  '<section class="card" id="tolkien-bibliographie"><h3>Bibliographie vérifiée et accès</h3><p>Des liens externes documentent les points essentiels. Les textes modernes et traductions protégés ne sont pas reproduits. Pour les ouvrages, privilégie l’emprunt ou une édition autorisée.</p><ol>'+source.map(s=>'<li id="tolkien-source-'+esc(s.id)+'"><strong>'+esc(s.id.toUpperCase())+' · '+esc(s.author)+'</strong> — <a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.year)+'). '+esc(s.role)+'<br><small>'+esc(s.language)+' · '+esc(s.access)+' · '+esc(s.rights)+' · consulté le '+esc(s.checked)+'</small></li>').join('')+'</ol><p>Contrôle éditorial : notices et présentation officielles consultées ; les citations textuelles et numéros de page ne sont pas inventés. Le contenu ne constitue pas un enseignement universitaire accrédité. Les dossiers existants restent en audit d’excellence ; les trois autres séminaires saisonniers de 2027 restent à rédiger.</p></section>';
  for(const link of v.querySelectorAll('a[href^="#tolkien-"]'))link.addEventListener('click',event=>{
@@ -800,6 +887,7 @@ function showTolkien2027(){
    else{select.value=previous.status;msg.textContent='Enregistrement impossible, état précédent conservé.';}
  };
  bindTolkienLibrary();
+ v.querySelector('[data-tolkien-native]').onclick=()=>showLesson(tolkienArthurCourse(),0);
  for(const b of v.querySelectorAll('[data-tolkien-notebook]'))b.onclick=()=>openSubjectNotebook('Littérature',book);
  for(const b of v.querySelectorAll('[data-tolkien-reading-notebook]'))b.onclick=()=>openSubjectNotebook('Littérature',b.dataset.tolkienReadingNotebook);
  for(const b of v.querySelectorAll('[data-kullervo-check]'))b.onclick=()=>{

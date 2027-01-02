@@ -1,7 +1,11 @@
 {
-  "version": "1.26.0",
-  "note": "Littérature · Études tolkieniennes 2027–2029 : premier dossier La Chute d’Arthur, trois niveaux, quiz et annotations sauvegardés, calendrier, bibliothèque et ressources. Kullervo reste en préparation éditoriale ; les 36 cours A1 sont préservés.",
+  "version": "1.26.1",
+  "note": "Études tolkieniennes · Arthur dans le lecteur commun de Littérature : cours progressif, annotations, laboratoire, révisions et séminaire. Dossier historique et 36 cours A1 préservés.",
   "history": [
+    {
+      "version": "1.26.0",
+      "note": "Littérature · Études tolkieniennes 2027–2029 : premier dossier La Chute d’Arthur, trois niveaux, quiz et annotations sauvegardés, calendrier, bibliothèque et ressources. Kullervo reste en préparation éditoriale ; les 36 cours A1 sont préservés."
+    },
     {
       "version": "1.25.1",
       "note": "Littérature A1 · Réception éditoriale, accessibilité des figures et annotations, bibliographie complète et huit examens dans la copie autonome."

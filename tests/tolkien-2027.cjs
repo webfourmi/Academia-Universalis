@@ -85,4 +85,29 @@ if(saveTolkienArthurStudy(s=>({...s,level:'essential'}))||tolkienArthurStudy(lit
 const html=tolkienArthurSection(tolkien2027.arthur.sections[2],freshArthur.tolkienStudy,ids=>ids.join(','));
 if(!html.includes('Analyse guidée sur document authentique')||!html.includes('Un son initial')||!html.includes('data-tolkien-note-save="vers-0"'))throw Error('Rendu incomplet');
 `,context);
+// Le nouveau chapitre est un vrai objet de leçon, isolé du programme obligatoire.
+const native=vm.runInContext('tolkienArthurCourse()',context);
+assert.equal(native.key,'litterature');
+const lesson=native.lessons[0];
+assert.equal(lesson.id,'tolkien-arthur');
+assert.equal(lesson.sections.length,5);
+assert.ok(lesson.sections.every(s=>s[1].split('\n\n').length===7));
+assert.equal(lesson.quizComplement.length+1,5);
+assert.equal(lesson.assessmentGuide.rubric.reduce((sum,r)=>sum+parseInt(r,10),0),20);
+assert.equal(lesson.flashcards.length,12);
+assert.ok(lesson.sources.every(s=>s.length===8&&s.every(Boolean)));
+assert.ok(lesson.labChoice&&lesson.literatureStudyFigure&&lesson.learningSummary);
+assert.match(fs.readFileSync('campus-search.js','utf8'),/lessonId==='tolkien-arthur'/);
+assert.match(fs.readFileSync('civilisations.js','utf8'),/migrateTolkienArthurNotes\(\)/);
+assert.match(fs.readFileSync('learning-paths.js','utf8'),/tolkienNativeLevel\(view,chosen\)/);
+vm.runInContext(`
+function readingPassageKey(c,l,i,n){return c+':'+l+':'+i+(n?':p'+(n+1):'');}
+function auditSave(fields){Object.assign(S,fields);return true;}
+migrateTolkienArthurNotes();
+if(S.readingTools.marks['litterature:tolkien-arthur:2'].note!=='Un son initial')throw Error('Note historique non reprise');
+if(S.lessonPaths['litterature:tolkien-arthur'].selected!==2)throw Error('Niveau historique non repris');
+S.readingTools.marks['litterature:tolkien-arthur:2'].note='Note révisée';
+migrateTolkienArthurNotes();
+if(S.readingTools.marks['litterature:tolkien-arthur:2'].note!=='Note révisée')throw Error('Migration répétée');
+`,context);
 console.log('Tolkien : calendrier, séminaire, quiz, sources, intégration et précache vérifiés.');
