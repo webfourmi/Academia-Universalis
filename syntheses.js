@@ -157,8 +157,12 @@ function historyCycleAssessmentForNote(key) {
   return historyCycleAssessments().find(exam=>key===exam.key||key===exam.key+':revision');
 }
 
+function writtenExamRequiresAttempt(project){
+  return Boolean(project.literaturePhase6||project.id.endsWith('-v0640'));
+}
 function writtenExamFeedback(project){
-  return `<details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>`;
+  const body=project.literaturePhase6?project.correction.split('\n\n').map(part=>`<p>${e(part)}</p>`).join(''):`<p>${project.correction}</p>`;
+  return `<details><summary>Lire le plan indicatif</summary>${body}</details>`;
 }
 
 function showWrittenProjects(projectId) {
@@ -172,15 +176,15 @@ function showWrittenProjects(projectId) {
       ${historyWorkMarkup(work,key)}
     </details></article>`).join('')+
     writtenProjects.map(project => project.course==='biologie-marine'&&project.assessmentQuiz?marineExamProjectMarkup(project):`<article class="card"><details><summary>${project.title}</summary>
-      <p>${project.question}</p><h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
+      <p>${project.question}</p>${project.literaturePhase6?`<p><strong>Conseil de gestion du temps</strong> · ${e(project.examGuide)}</p><p>Évalue chaque critère avec le même barème pour les deux copies. Enregistre ton premier travail avant de consulter le corrigé.</p>`: ''}<h3>Barème sur 20</h3><ul>${project.rubric.map(item=>`<li>${item}</li>`).join('')}</ul>
       <label for="project-${project.id}">Mon brouillon</label>
       <textarea id="project-${project.id}" data-project="${project.id}" rows="7">${e(S.notes['synthese:'+project.id])}</textarea>
       ${project.a1Graded||['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-first-'+project.id+'">Note initiale sur 20 (autoévaluation ou correcteur)</label><textarea id="exam-first-'+project.id+'" data-project="'+project.id+'-note-initiale" rows="1">'+e(S.notes['synthese:'+project.id+'-note-initiale'])+'</textarea>':''}
-      ${project.id.endsWith('-v0640')?`<div data-a1-exam-feedback="${e(project.id)}">${S.notes['synthese:'+project.id]?.trim()?writtenExamFeedback(project):'<p>Enregistre une première tentative avant d’ouvrir le corrigé.</p>'}</div>`:`<details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>`}
+      ${writtenExamRequiresAttempt(project)?`<div data-a1-exam-feedback="${e(project.id)}">${S.notes['synthese:'+project.id]?.trim()?writtenExamFeedback(project):'<p>Enregistre une première tentative avant d’ouvrir le corrigé.</p>'}</div>`:`<details><summary>Lire le plan indicatif</summary><p>${project.correction}</p></details>`}
       ${project.a1Graded||['histoire-cycle1-examen','philosophie-cycle1-examen','litterature-cycle1-examen','litterature-cycle2-examen','litterature-cycle3-examen','physique-cycle1-examen','psychologie-cycle1-examen','economie-cycle1-examen','logique-cycle1-examen','logique-cycle2-examen','informatique-python-examen','informatique-annuel-examen','chinois-cycle1-examen','methode-cycle1-examen'].includes(project.id)||/^(?:litterature-(?:cycle[456]|annee1)|physique-(?:cycle[2-6]|annee1))-examen$/.test(project.id)?'<label for="exam-revised-'+project.id+'">Réponse après révision</label><textarea id="exam-revised-'+project.id+'" data-project="'+project.id+'-revision" rows="7">'+e(S.notes['synthese:'+project.id+'-revision'])+'</textarea><label for="exam-second-'+project.id+'">Note après révision sur 20</label><textarea id="exam-second-'+project.id+'" data-project="'+project.id+'-note-revisee" rows="1">'+e(S.notes['synthese:'+project.id+'-note-revisee'])+'</textarea>':''}
     </details></article>`).join('');
   v.querySelectorAll('[data-project]').forEach(input => {
-    const project=writtenProjects.find(p=>p.id===input.dataset.project&&p.id.endsWith('-v0640'));
+    const project=writtenProjects.find(p=>p.id===input.dataset.project&&writtenExamRequiresAttempt(p));
     const feedback=project?input.closest('article').querySelector('[data-a1-exam-feedback]'):null;
     installSavedAnswer(input,'synthese:'+input.dataset.project,value=>{
       if(!feedback)return;
@@ -197,6 +201,10 @@ function showWrittenProjects(projectId) {
   if(typeof marineCycleThreeExam!=='undefined')mountMarineCycleExam(v,marineCycleThreeExam);
   if(typeof marineCycleFourExam!=='undefined')mountMarineCycleExam(v,marineCycleFourExam);
   if(projectId&&writtenProjects.some(project=>project.id===projectId))jumpToStudySection('project-'+projectId);
+}
+
+function openLiteratureVariantExam(){
+  showWrittenProjects('litterature-cycle2-examen-variante');
 }
 
 function openLiteratureCycleExam(cycle) {

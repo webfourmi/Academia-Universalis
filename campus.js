@@ -504,6 +504,9 @@ for(const address of [
 ]) documentTiers.set(address,0);
 // Universitaire
 for(const address of [
+  "https://www.unesco.org/en/memory-world/human-rights-documentary-heritage-1980-archives-may-18th-democratic-uprising-against-military-regime",
+  "https://www.bookbrowse.com/excerpts/index.cfm/book_number/2251/page_number/1/carpentaria",
+  "https://giramondopublishing.com/heat/archive/alexis-wright-on-writing-carpentaria/",
   "https://pressbooks.bccampus.ca/bcbiomajors1e/chapter/chapter-28-invertebrates/",
   "https://planet-vie.ens.fr/thematiques/ecologie/biodiversite/plancton-la-nouvelle-frontiere",
   "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations",
@@ -1280,10 +1283,11 @@ const literaryBooks=[
 {id:"tolkien-gauvain",title:"Sire Gauvain et le Chevalier Vert",author:"Anonyme, traduction française Olivier Simonin",access:"Lecture d’automne ; autre traduction que celle de Tolkien",url:"https://www.livredepoche.com/livre/sire-gauvain-et-le-chevalier-vert-9782253104377/"}
 
 ];
+function validLiteraryState(x){
 function validTolkienStudy(x){
  return x===undefined||!!(x&&typeof x==='object'&&!Array.isArray(x)&&['essential','university','research'].includes(x.level)&&x.quiz&&typeof x.quiz==='object'&&!Array.isArray(x.quiz)&&Object.entries(x.quiz).every(([k,q])=>/^[0-4]$/.test(k)&&q&&Number.isInteger(q.choice)&&q.choice>=0&&q.choice<=2&&typeof q.checked==='boolean')&&x.notes&&typeof x.notes==='object'&&!Array.isArray(x.notes)&&Object.keys(x.notes).length<=30&&Object.entries(x.notes).every(([k,n])=>/^(tradition|poeme|vers|tragedie|editeur)-(0|1|2|example|university|research)$/.test(k)&&typeof n==='string'&&n.length<=4000));
 }
-function validLiteraryState(x){return x===undefined||!!(x&&typeof x==="object"&&!Array.isArray(x)&&["light","sepia","dark"].includes(x.theme)&&[100,115,130,150].includes(x.size)&&x.entries&&typeof x.entries==="object"&&!Array.isArray(x.entries)&&Object.keys(x.entries).length<=500&&Object.entries(x.entries).every(([k,e])=>k.length<=100&&e&&["todo","reading","read"].includes(e.status)&&(e.ownership===undefined||["unknown","owned","wanted","borrowed"].includes(e.ownership))&&validTolkienStudy(e.tolkienStudy)&&["impressions","quotes","analysis","characters"].every(p=>typeof e[p]==="string"&&e[p].length<=20000)&&Number.isFinite(e.position)&&e.position>=0&&e.position<=1));}
+return x===undefined||!!(x&&typeof x==="object"&&!Array.isArray(x)&&["light","sepia","dark"].includes(x.theme)&&[100,115,130,150].includes(x.size)&&x.entries&&typeof x.entries==="object"&&!Array.isArray(x.entries)&&Object.keys(x.entries).length<=500&&Object.entries(x.entries).every(([k,e])=>k.length<=100&&e&&["todo","reading","read"].includes(e.status)&&(e.ownership===undefined||["unknown","owned","wanted","borrowed"].includes(e.ownership))&&validTolkienStudy(e.tolkienStudy)&&["impressions","quotes","analysis","characters"].every(p=>typeof e[p]==="string"&&e[p].length<=20000)&&Number.isFinite(e.position)&&e.position>=0&&e.position<=1));}
 function literaryState(){return validLiteraryState(S.literary)&&S.literary?S.literary:{theme:"sepia",size:115,entries:{}};}
 function literaryEntry(state,id){return state.entries[id]||{status:"todo",impressions:"",quotes:"",analysis:"",characters:"",position:0};}
 function persistLiterary(state){if(!validLiteraryState(state))return false;try{persistCampusState({...S,literary:state});S.literary=state;return true;}catch{return false;}}

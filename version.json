@@ -1,7 +1,23 @@
 {
-  "version": "1.24.0",
-  "note": "Littérature · Parcours facultatif Une année avec Tolkien : calendrier 2027 et séminaire d’hiver sur La Chute d’Arthur, quiz, carnet et sources en français. Les 36 cours A1 sont inchangés.",
+  "version": "1.26.0",
+  "note": "Littérature · Études tolkieniennes 2027–2029 : premier dossier La Chute d’Arthur, trois niveaux, quiz et annotations sauvegardés, calendrier, bibliothèque et ressources. Kullervo reste en préparation éditoriale ; les 36 cours A1 sont préservés.",
   "history": [
+    {
+      "version": "1.25.1",
+      "note": "Littérature A1 · Réception éditoriale, accessibilité des figures et annotations, bibliographie complète et huit examens dans la copie autonome."
+    },
+    {
+      "version": "1.25.0",
+      "note": "Littérature A1 · Sept examens enrichis, barèmes détaillés sur 20, corrigés progressifs et variante inédite du cycle II. Copies et notes antérieures préservées."
+    },
+    {
+      "version": "1.24.1",
+      "note": "Littérature A1 · Audit documentaire des 36 cours, 90 références classées et contextualisées, douze questions ajustées avec historique conservé."
+    },
+    {
+      "version": "1.24.0",
+      "note": "Littérature A1 · 25 chapitres approfondis, exercices corrigés et 25 schémas de lecture accessibles hors connexion. Repères d’annotations préservés."
+    },
     {
       "version": "1.23.0",
       "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères."
