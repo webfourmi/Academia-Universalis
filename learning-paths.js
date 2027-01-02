@@ -213,6 +213,7 @@ function bindLessonPath(view,course,lesson,mathQuiz,customRequirements) {
       }
       previousReadingLevel=chosen;
     }
+    if(lesson.id==='tolkien-arthur')tolkienNativeLevel(view,chosen);
     syncQuick(chosen);
     const attained=record.level??-1;
     const evidence=requirements.map(item=>{

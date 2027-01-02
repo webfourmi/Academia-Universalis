@@ -873,7 +873,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const pilotIntro=key==='logique'&&lesson.id==='premisses'?'<h3>Introduction et problématique</h3><p>'+
     'À partir de la question sur la bibliothèque, cherche ce qui fait tenir une proposition. Le chapitre suit trois gestes : repérer la raison, formuler ce que le texte laisse implicite, puis examiner ce que cette raison permet vraiment de conclure.</p>':'';
   const cityStudy = key==='histoire' ? historyCityStudies[lesson.id] : undefined;
-  const glossary = lessonGlossaryEntries(course,lesson);
+  const glossary = lesson.id==='tolkien-arthur'?lesson.glossary:lessonGlossaryEntries(course,lesson);
   const glossaryMarkup = glossary?.length ? `<details class="card"><summary>Glossaire</summary><dl>${glossary.map(([term,definition])=>`<dt><strong>${e(term)}</strong></dt><dd>${e(definition)}</dd>`).join('')}</dl></details>` : '';
   const hasAnnualInquiry=Boolean(a1InquiryFor(key,lesson.id));
   const charterDocument=a1CharterDocument(key,lesson.id);
@@ -884,7 +884,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const reading=vectorApplied?`<article class="lesson" id="lesson-reading" tabindex="-1">
     ${engineeringVectorReading()}
     <details class="card"><summary>Ancienne lecture et annotations conservées</summary>${lessonPlan.body}</details>
-    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening',{setupFirst:key==='logique'&&lesson.id==='premisses'})}${pilotIntro||overview}
+    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.id==='tolkien-arthur'?tolkienArthurGuideMarkup():''}${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening',{setupFirst:key==='logique'&&lesson.id==='premisses'})}${pilotIntro||overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
@@ -1056,6 +1056,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     sources:mathMouvementDossier.sources.map(s=>[s.author,s.title,s.year,s.url,s.role])}:lesson;
   v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,tutorLesson));
   bindSeminarGuides(v);
+  if(lesson.id==='tolkien-arthur'){migrateTolkienArthurNotes();bindTolkienArthurGuide(v);}
   installReadingTools(course,lesson);
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
     const resume=document.createElement('button');
@@ -1086,6 +1087,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   v.querySelector('#history-back').onclick = () => {
     saveReading();
     if(fromEngineeringYearOne) openCurriculumYear(0);
+    else if(lesson.id==='tolkien-arthur')showTolkien2027();
     else showCourse(course);
   };
   v.querySelector('#history-prev')?.addEventListener('click', () => openAdjacent(previous));

@@ -94,6 +94,7 @@ function registerA1Inquiry(courses){
   }
 }
 function a1InquiryFor(course,lesson){
+ if(course==='litterature'&&lesson==='tolkien-arthur'&&typeof tolkienArthurInquiry!=='undefined')return tolkienArthurInquiry;
  if(course==='math'&&typeof mathMouvementInquiryId!=='undefined'&&lesson===mathMouvementInquiryId)return mathMouvementInquiry;
  return a1InquiryRegistry.get(course+':'+lesson);
 }

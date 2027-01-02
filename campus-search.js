@@ -11,6 +11,7 @@ function readingPosition() {
 }
 
 function locateLesson(courseKey,lessonId) {
+  if(courseKey==='litterature'&&lessonId==='tolkien-arthur'){const course=tolkienArthurCourse();return {course,index:0,lesson:course.lessons[0]};}
   const course = allStudyCourses().find(item=>item.key===courseKey);
   if (!course) return;
   const index = course.lessons.findIndex(lesson=>lesson.id===lessonId);
@@ -113,7 +114,7 @@ function returnToNotebookNote(key) {
 }
 
 function showCampusSearch() {
-  const catalog = allStudyCourses();
+  const catalog = [...allStudyCourses(),tolkienArthurCourse()];
   const lessons = catalog.flatMap(course=>course.lessons.map((lesson,index)=>({
     type:'Leçon',title:lesson.title,context:course.title,course,index,
     search:searchableText([lesson.title,course.title,lesson.goal,lesson.sections.flat().join(' ')].join(' '))

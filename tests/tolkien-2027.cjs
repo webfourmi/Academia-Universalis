@@ -85,4 +85,57 @@ if(saveTolkienArthurStudy(s=>({...s,level:'essential'}))||tolkienArthurStudy(lit
 const html=tolkienArthurSection(tolkien2027.arthur.sections[2],freshArthur.tolkienStudy,ids=>ids.join(','));
 if(!html.includes('Analyse guidée sur document authentique')||!html.includes('Un son initial')||!html.includes('data-tolkien-note-save="vers-0"'))throw Error('Rendu incomplet');
 `,context);
+// Le nouveau chapitre est un vrai objet de leçon, isolé du programme obligatoire.
+const native=vm.runInContext('tolkienArthurCourse()',context);
+assert.equal(native.key,'litterature');
+const lesson=native.lessons[0];
+assert.equal(lesson.id,'tolkien-arthur');
+assert.equal(lesson.sections.length,5);
+assert.ok(lesson.sections.every(s=>s[1].split('\n\n').length===7));
+assert.equal(lesson.quizComplement.length+1,5);
+assert.equal(lesson.assessmentGuide.rubric.reduce((sum,r)=>sum+parseInt(r,10),0),20);
+assert.equal(lesson.flashcards.length,12);
+assert.ok(lesson.sources.every(s=>s.length===8&&s.every(Boolean)));
+assert.ok(lesson.labChoice&&lesson.literatureStudyFigure&&lesson.learningSummary);
+assert.match(fs.readFileSync('campus-search.js','utf8'),/lessonId==='tolkien-arthur'/);
+assert.match(fs.readFileSync('civilisations.js','utf8'),/migrateTolkienArthurNotes\(\)/);
+assert.match(fs.readFileSync('learning-paths.js','utf8'),/tolkienNativeLevel\(view,chosen\)/);
+vm.runInContext(`
+function readingPassageKey(c,l,i,n){return c+':'+l+':'+i+(n?':p'+(n+1):'');}
+function auditSave(fields){Object.assign(S,fields);return true;}
+migrateTolkienArthurNotes();
+if(S.readingTools.marks['litterature:tolkien-arthur:2'].note!=='Un son initial')throw Error('Note historique non reprise');
+if(S.lessonPaths['litterature:tolkien-arthur'].selected!==2)throw Error('Niveau historique non repris');
+S.readingTools.marks['litterature:tolkien-arthur:2'].note='Note révisée';
+migrateTolkienArthurNotes();
+if(S.readingTools.marks['litterature:tolkien-arthur:2'].note!=='Note révisée')throw Error('Migration répétée');
+`,context);
+// Enregistrer le lecteur partagé avant le module, comme dans le campus.
+const isolated=vm.createContext({});
+for(const file of ['a1-enquetes.js',source])vm.runInContext(fs.readFileSync(file,'utf8'),isolated,{filename:file});
+assert.equal(vm.runInContext('a1InquiryRegistry.size',isolated),0);
+assert.equal(vm.runInContext("a1InquiryFor('litterature','tolkien-arthur').length",isolated),8);
+assert.equal(vm.runInContext("a1InquiryFor('histoire','tolkien-arthur')",isolated),undefined);
+const guide=vm.runInContext('tolkienArthurGuide',context);
+assert.deepEqual(Array.from(guide,g=>g.chant),['I','II','III','IV','V']);
+assert.equal(new Set(guide.map(g=>g.excerpt)).size,5);
+for(const g of guide)for(const k of ['start','observe','ask','hint','answer','follow','university','research'])assert.ok(g[k].length>35,k);
+vm.runInContext(`
+shouldFail=false;
+const menu={value:'3'},info={};
+const panels=tolkienArthurGuide.map((g,i)=>({dataset:{arthurChant:String(i)},querySelectorAll:()=>[]}));
+const depths=[1,2].map(n=>({dataset:{arthurDepth:String(n)}}));
+const mock={querySelector:q=>q==='#arthur-chant'?menu:info,querySelectorAll:q=>q==='[data-arthur-chant]'?panels:q==='[data-arthur-depth]'?depths:[]};
+bindTolkienArthurGuide(mock);menu.onchange();
+if(panels.filter(p=>!p.hidden).length!==1||panels[3].hidden)throw Error('Chant visible');
+if(!tolkienArthurGuideMarkup().includes('value="3" selected'))throw Error('Chant perdu');
+for(const n of [0,1,2,0]){
+ tolkienNativeLevel(mock,n);
+ if(depths.filter(d=>!d.hidden).length!==n)throw Error('Niveau inattendu');
+}
+for(const chant of [-1,5,0.5,'1'])if(saveTolkienArthurStudy(s=>({...s,chant})))throw Error('Chant invalide accepté');
+shouldFail=true;menu.value='4';menu.onchange();
+const studyAfter=tolkienArthurStudy(literaryEntry(literaryState(),'tolkien-arthur'));
+if(studyAfter.chant!==3||!studyAfter.notes['vers-0']||!studyAfter.quiz[0]||!info.textContent.includes('impossible'))throw Error('Échec de sauvegarde');
+`,context);
 console.log('Tolkien : calendrier, séminaire, quiz, sources, intégration et précache vérifiés.');
