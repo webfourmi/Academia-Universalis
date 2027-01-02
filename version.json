@@ -1,7 +1,23 @@
 {
-  "version": "1.23.0",
-  "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères.",
+  "version": "1.25.1",
+  "note": "Littérature A1 · Réception éditoriale, accessibilité des figures et annotations, bibliographie complète et huit examens dans la copie autonome.",
   "history": [
+    {
+      "version": "1.25.0",
+      "note": "Littérature A1 · Sept examens enrichis, barèmes détaillés sur 20, corrigés progressifs et variante inédite du cycle II. Copies et notes antérieures préservées."
+    },
+    {
+      "version": "1.24.1",
+      "note": "Littérature A1 · Audit documentaire des 36 cours, 90 références classées et contextualisées, douze questions ajustées avec historique conservé."
+    },
+    {
+      "version": "1.24.0",
+      "note": "Littérature A1 · 25 chapitres approfondis, exercices corrigés et 25 schémas de lecture accessibles hors connexion. Repères d’annotations préservés."
+    },
+    {
+      "version": "1.23.0",
+      "note": "Littérature A1 · Onze chapitres approfondis, de Heian à la mémoire dans le roman. Dossiers utilisables hors ligne, exercices et séminaires corrigés, 55 questions révisées. Les paragraphes déjà annotés gardent leurs repères."
+    },
     {
       "version": "1.22.0",
       "note": "Littérature A1 · 180 questions révisées dans 36 cours, avec corrigés et renvois. Anciennes tentatives conservées dans l’historique. Annotations par paragraphe, 46 encadrés dans les copies hors ligne et 36 laboratoires accessibles depuis le Campus."

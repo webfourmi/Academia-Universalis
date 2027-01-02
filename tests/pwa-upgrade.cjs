@@ -107,7 +107,8 @@ const releaseBaselines=[
   ['4d00ffdfb62c0701ab3b8cb3ba5f2d13e69262c0','V1.15.0','academia-v1.15.0'],
   ['dddf2ec36ad604e0df0e5b1344a09abc3e28f6a9','V1.16.0','academia-v1.16.0'],
   ['689dbe384407cd7175216dee391b1f6150847871','V1.21.0','academia-v1.21.0'],
-  ['54f4568ed0b348a033ac2452165c8bfc228baaff','V1.22.0','academia-v1.22.0']
+  ['54f4568ed0b348a033ac2452165c8bfc228baaff','V1.22.0','academia-v1.22.0'],
+  ['c430ae872694ae25da41e5992d36f0573da29c9b','V1.24.1','academia-v1.24.1']
 ];
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8',
   '.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'};
@@ -117,6 +118,14 @@ async function verifyUpgrade(base,version,oldCache){
   const baseline=fs.mkdtempSync(path.join(os.tmpdir(),'academia-v054-'));
   const original={done:{'math-fondements-2':true},history:{'physique:forces':true},
     notes:{'physique:forces':'Note avant migration'},hours:6};
+  if(oldCache==='academia-v1.24.1'){
+    for(const id of Array.from({length:6},(_,i)=>'litterature-cycle'+(i+1)+'-examen').concat('litterature-annee1-examen')){
+      original.notes['synthese:'+id]='Première copie historique '+id;
+      original.notes['synthese:'+id+'-note-initiale']='13';
+      original.notes['synthese:'+id+'-revision']='Seconde copie historique '+id;
+      original.notes['synthese:'+id+'-note-revisee']='16';
+    }
+  }
   if(oldCache==='academia-v0.99.0'){
     original.curriculum='biologie-marine';
     original.notes['biologie-marine:ocean-monde-vivant']='Note de biologie marine avant la refonte mobile';
@@ -437,7 +446,7 @@ async function verifyUpgrade(base,version,oldCache){
       })),editorialMathIds);
       Object.assign(original.quizAttempts,mathAttempts);
     }
-    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0'].includes(oldCache);
+    const fromMobile=['academia-v1.0.0','academia-v1.1.1','academia-v1.2.0','academia-v1.3.0','academia-v1.4.0','academia-v1.5.0','academia-v1.5.1','academia-v1.5.2','academia-v1.6.0','academia-v1.7.0','academia-v1.8.2','academia-v1.9.0','academia-v1.10.0','academia-v1.11.0','academia-v1.12.0','academia-v1.13.0','academia-v1.13.1','academia-v1.14.0','academia-v1.15.0','academia-v1.16.0','academia-v1.21.0','academia-v1.22.0','academia-v1.24.1'].includes(oldCache);
     if(fromMobile){
       original.studentProfile={displayName:'Lucie'};
       original.readingTools={theme:'sepia',size:100,marks:{'physique:energie:7':{highlight:true,note:'Relire le travail'}}};
@@ -1000,6 +1009,20 @@ async function verifyUpgrade(base,version,oldCache){
       const download=await downloading;
       assert.equal(download.suggestedFilename(),file);
       assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.join(current,'docs',file)));
+    }
+    if(oldCache==='academia-v1.24.1'){
+      const id='litterature-cycle2-examen';
+      await page.evaluate(id=>showWrittenProjects(id),id);
+      assert.equal(await page.locator('#project-'+id+' + div').innerText(),original.notes['synthese:'+id]);
+      assert.equal(await page.locator('#exam-first-'+id+' + div').innerText(),'13');
+      assert.equal(await page.locator('#exam-revised-'+id+' + div').innerText(),original.notes['synthese:'+id+'-revision']);
+      assert.equal(await page.locator('#exam-second-'+id+' + div').innerText(),'16');
+      assert.equal(await page.locator('[data-a1-exam-feedback="'+id+'"] details').count(),1);
+      const variant=id+'-variante';
+      await page.evaluate(()=>openLiteratureVariantExam());
+      assert.equal(await page.locator('#project-'+variant).inputValue(),'');
+      assert.equal(await page.locator('[data-a1-exam-feedback="'+variant+'"] details').count(),0);
+      assert.ok(await page.evaluate(()=>writtenProjects.filter(p=>p.literaturePhase6).length===8));
     }
     assert.deepEqual(errors,[]);
     console.log('Migration depuis '+oldCache+' vers la V'+targetVersion+', manifeste, données et reprise hors connexion vérifiés.');

@@ -41,6 +41,7 @@ function bindCampusEvents() {
     openLogicCycleExam:oneNumber(openLogicCycleExam),
     openPhysicsYearExam:action((_, n) => openPhysicsYearExam(n==='annee1'?n:Number(n)), [n=>numeric(n)||n==='annee1']),
     openLiteratureCycleExam:oneNumber(openLiteratureCycleExam),
+    openLiteratureVariantExam:noArgs(openLiteratureVariantExam),
     openLiteratureAnnualExam:noArgs(openLiteratureAnnualExam),
     openHistoryCycleOneExam:noArgs(openHistoryCycleOneExam),
     openHistoryCycleTwoExam:noArgs(openHistoryCycleTwoExam),
