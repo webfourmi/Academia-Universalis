@@ -66,4 +66,23 @@ own.value="invalid";own.onchange();if(own.value!=="owned")throw Error("Valeur in
 shouldFail=true;read.value="read";read.onchange();if(read.value!=="reading"||literaryEntry(literaryState(),"tolkien-kullervo").status!=="reading")throw Error("Échec de sauvegarde mal géré");
 if(!tolkienLibraryOverview().includes('data-tolkien-book="tolkien-formation"')||!tolkienResourcesOverview().includes('target="_blank"')||!tolkienCurriculumOverview().includes('data-tolkien-year="2029"'))throw Error("Rendu du sous-cursus incomplet");
 `,context);
+const excellence=vm.runInContext('tolkienArthurExcellence',context);
+for(const section of year.arthur.sections){
+ const ex=excellence[section.id];
+ assert.ok(ex.locator&&ex.university.length>100&&ex.research.length>100);
+ for(const id of ex.refs)assert.ok(year.sources.some(s=>s.id===id));
+}
+vm.runInContext(`
+shouldFail=false;
+if(!saveTolkienArthurStudy(s=>({...s,level:'research',notes:{'vers-0':'Un son initial'},quiz:{0:{choice:1,checked:true}}})))throw Error('Sauvegarde Arthur refusée');
+const freshArthur=literaryEntry(literaryState(),'tolkien-arthur');
+if(freshArthur.status!=='read'||freshArthur.impressions!=='Notes antérieures'||freshArthur.tolkienStudy.notes['vers-0']!=='Un son initial')throw Error('Données antérieures perdues');
+if(saveTolkienArthurStudy(s=>({...s,level:'invalid'})))throw Error('Niveau invalide accepté');
+if(saveTolkienArthurStudy(s=>({...s,notes:{'__invalid__':'x'}})))throw Error('Identifiant de note invalide accepté');
+if(saveTolkienArthurStudy(s=>({...s,quiz:{0:{choice:3,checked:true}}})))throw Error('Réponse invalide acceptée');
+shouldFail=true;
+if(saveTolkienArthurStudy(s=>({...s,level:'essential'}))||tolkienArthurStudy(literaryEntry(literaryState(),'tolkien-arthur')).level!=='research')throw Error('Échec de sauvegarde non atomique');
+const html=tolkienArthurSection(tolkien2027.arthur.sections[2],freshArthur.tolkienStudy,ids=>ids.join(','));
+if(!html.includes('Analyse guidée sur document authentique')||!html.includes('Un son initial')||!html.includes('data-tolkien-note-save="vers-0"'))throw Error('Rendu incomplet');
+`,context);
 console.log('Tolkien : calendrier, séminaire, quiz, sources, intégration et précache vérifiés.');
