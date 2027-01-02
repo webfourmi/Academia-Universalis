@@ -25,3 +25,25 @@ Phase 2 : construire Arthur en chapitre facultatif avec le lecteur natif des cou
 
 ## Reprise phase 4
 Contrôler la CI push et PR de la tête candidate. En cas d'échec, noter le job et son premier défaut, sauvegarder et attendre le feu vert ; ne pas relancer automatiquement. Si succès, réception sur mobile (lecture, niveaux, surlignage/notes, quiz, séminaire, retour, hors ligne, progression A1 inchangée) et validation par Webfourmi avant fusion. Une validation par étudiant et une lecture critique du livre intégral restent à faire ; aucune certification indépendante. Kullervo demeure provisoire jusqu'à réception d'Arthur.
+
+## Phase 4 · 2 janvier 2027 · Lire Arthur avec le livre ouvert
+
+Sur la branche de la PR 172, à partir de 5e89c8a47efd755ed24cc100a4330e7dc69b4b08. Le contrôle navigateur du run 53321858625 relevait une entrée supplémentaire dans le registre A1. La spécialisation dispose désormais de son enquête facultative via a1InquiryFor, hors registre obligatoire. Aucun assouplissement du test A1.
+
+Le calendrier fermé précède le titre cliquable Hiver · La Chute d’Arthur. Dans le lecteur commun de Littérature, cinq arrêts de lecture proposent chacun un repère de vers, une observation, une question, un indice et une interprétation repliés, puis une consigne pour la suite du chant. L’analyse et l’enquête s’ajoutent avec les niveaux Universitaire et Recherche. Le champ facultatif tolkienStudy.chant (0 à 4) reprend le dernier chant sans attribuer de validation. L’ancien dossier conserve son quiz. L’enquête, la quatrième question du quiz du lecteur et le séminaire privilégient la lecture du poème. Pour les futurs cours Tolkien, réutiliser le lecteur de Littérature et ses trois niveaux. Kullervo reste provisoire.
+
+### Sources et limite éditoriale
+
+J.R.R. Tolkien, La Chute d’Arthur, édition de Christopher Tolkien, traduction de Christine Laferrière, Christian Bourgois, 2013. Extraits bilingues publiés par Tolkiendil avec autorisation de l’éditeur, vérifiés le 2 janvier 2027. Le guide renvoie aux vers, sans dépendre de la pagination.
+- [I, 1–9](https://www.tolkiendil.com/tolkien/extraits/arthur/cht1v1) · départ et intention défensive.
+- [II, 124–134](https://www.tolkiendil.com/tolkien/extraits/arthur/cht2v124) · discours de Mordret.
+- [III, 19–28](https://www.tolkiendil.com/tolkien/extraits/arthur/cht3v19) · portrait et effet de traduction au vers 23.
+- [IV, 124–136](https://www.tolkiendil.com/tolkien/extraits/arthur/cht4v124) · regard et bannière de Benwick.
+- [V, 1–11](https://www.tolkiendil.com/tolkien/extraits/arthur/cht5v1) · sensations désirées et non garanties.
+Ces passages fondent les explications. Une relecture de bout en bout avec le volume reste à faire, notamment pour les questions de prolongement.
+
+### Contrôles et reprise
+
+Syntaxe Node réussie sur les quatre modules et deux scénarios. Test ciblé node tests/tolkien-2027.cjs réussi sur les fichiers de la branche, dont cinq chants, trois niveaux, mémorisation, rejet des valeurs invalides, simulation d’échec de sauvegarde, conservation des notes et du quiz, enquête hors registre A1. Rendu HTML contrôlé par analyse des balises, ordre calendrier/Arthur et identifiants uniques. Pas de binaire Chromium local. Le scénario mobile et hors ligne est étendu, à contrôler en CI.
+
+Prochain point de reprise · relever le SHA de cette phase dans la PR 172, vérifier ses jobs static-checks et browser-checks, en particulier a1-enquetes-browser et tolkien-2027-browser. En cas d’échec, conserver le premier défaut et attendre Webfourmi sans relance. Si tout réussit, réception mobile et pédagogique avant validation explicite de la fusion. Aucune publication durant cette phase. Ne reprendre Kullervo qu’après réception d’Arthur et validation de la suite.

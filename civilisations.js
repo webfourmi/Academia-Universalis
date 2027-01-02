@@ -884,7 +884,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
   const reading=vectorApplied?`<article class="lesson" id="lesson-reading" tabindex="-1">
     ${engineeringVectorReading()}
     <details class="card"><summary>Ancienne lecture et annotations conservées</summary>${lessonPlan.body}</details>
-    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening',{setupFirst:key==='logique'&&lesson.id==='premisses'})}${pilotIntro||overview}
+    ${glossaryMarkup}</article>`:`<article class="lesson" id="lesson-reading" tabindex="-1">${lesson.id==='tolkien-arthur'?tolkienArthurGuideMarkup():''}${lesson.physicsExplained?physicsInquiryOpening(lesson):a1InquiryCard(key,lesson.id,'opening',{setupFirst:key==='logique'&&lesson.id==='premisses'})}${pilotIntro||overview}
       ${key==='histoire'||key==='antiquite'||key==='physique'||key==='philosophie'||key==='litterature'||key==='psychologie'||key==='economie'?historyBridges(lesson):''}
       ${lessonPlan?.plan || ''}
       ${lessonPlan?.body || lesson.sections.map(([heading, paragraph],section) => `<h3 id="lesson-section-${section}" tabindex="-1">${heading}</h3><p>${cite(paragraph)}</p>${a1TextualExampleMarkup(key,lesson.id,heading)}`).join('')}
@@ -1056,7 +1056,7 @@ function showLesson(course, index, {offset,fromNote} = {}) {
     sources:mathMouvementDossier.sources.map(s=>[s.author,s.title,s.year,s.url,s.role])}:lesson;
   v.querySelector('[data-lesson-tutor-slot]').replaceWith(tutorPanel(course,tutorLesson));
   bindSeminarGuides(v);
-  if(lesson.id==='tolkien-arthur')migrateTolkienArthurNotes();
+  if(lesson.id==='tolkien-arthur'){migrateTolkienArthurNotes();bindTolkienArthurGuide(v);}
   installReadingTools(course,lesson);
   if(S.studySession?.key===lessonProgressKey(course.key,lesson.id)){
     const resume=document.createElement('button');
