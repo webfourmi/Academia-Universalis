@@ -37,10 +37,11 @@ const {chromium}=require('playwright');
   await plan.focus();await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(()=>document.activeElement.id),target);
   const passage=page.locator('#lesson-reading details.passage-tools[data-passage-key]').first();
-  const summary=passage.locator('summary');
+  // Le panneau de saisie scientifique contient ses propres <summary> imbriqués.
+  const summary=passage.locator(':scope > summary');
   await summary.focus();await page.keyboard.press('Enter');
   assert.ok(await passage.evaluate(d=>d.open));
-  await passage.getByRole('textbox',{name:'Annotation personnelle'}).fill('Réception clavier');
+  await passage.getByRole('textbox',{name:'Annotation personnelle',exact:true}).fill('Réception clavier');
   await passage.locator('[data-save-note]').focus();await page.keyboard.press('Enter');
   assert.match(await summary.getAttribute('aria-label'),/^Annotation du passage/);
   await page.reload();
