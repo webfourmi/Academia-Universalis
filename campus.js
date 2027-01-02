@@ -1257,6 +1257,8 @@ const literaryBooks=[
 {id:"chevet",title:"Notes de chevet",author:"Sei Shōnagon",access:"Œuvre intégrale facultative ; rechercher une édition gratuite",url:"https://gallica.bnf.fr/"},
 {id:"achebe",title:"Le Monde s’effondre",author:"Chinua Achebe",access:"Lecture facultative protégée ; emprunt possible"},
 {id:"tolkien-arthur",title:"La Chute d’Arthur",author:"J.R.R. Tolkien",access:"Parcours facultatif Tolkien 2027 ; édition française, livre protégé à emprunter ou acquérir",url:"https://bourgoisediteur.fr/catalogue/la-chute-d-arthur-2/"},
+{id:"tolkien-kullervo",title:"L’Histoire de Kullervo",author:"J.R.R. Tolkien",access:"Lecture essentielle de mars ; édition Verlyn Flieger, traduction Aurélien Blanchard, ISBN 9782267058482",url:"https://bourgoisediteur.fr/catalogue/lhistoire-de-kullervo-inedit/"},
+{id:"tolkien-formation",title:"La Formation de la Terre du Milieu",author:"J.R.R. Tolkien",access:"Approfondissement Recherche de décembre ; traduction Daniel Lauzon, ISBN 9782267019216",url:"https://bourgoisediteur.fr/catalogue/la-formation-de-la-terre-du-milieu/"},
 {id:"tolkien-sigurd",title:"La Légende de Sigurd et Gudrún",author:"J.R.R. Tolkien",access:"Lecture de printemps ; séminaire à préparer",url:"https://bourgoisediteur.fr/catalogue/legende-sigurd-gudrun/"},
 {id:"tolkien-beowulf",title:"Beowulf",author:"J.R.R. Tolkien (traduction et commentaire)",access:"Lecture d’été ; séminaire à préparer",url:"https://bourgoisediteur.fr/catalogue/beowulf/"},
 {id:"tolkien-faerie",title:"Faërie et autres textes",author:"J.R.R. Tolkien",access:"Lecture facultative ; contient Le Retour de Beorhtnoth",url:"https://bourgoisediteur.fr/catalogue/faerie-et-autres-textes/"},

@@ -7,10 +7,10 @@ const tolkien2027={
   {id:'faerie',period:'Octobre–novembre',title:'Faërie et la chevalerie',reading:'Sire Gauvain et le Chevalier Vert ; Sir Orfeo',available:false}
  ],
  pauses:[
-  ['Mars','Faërie et autres textes','Lire Le Fermier Giles de Ham ou Smith de Grand Wootton ; relever une règle du merveilleux.'],
+  ['Mars','L’Histoire de Kullervo — lecture essentielle','Séminaire du Kalevala à Túrin : lire le récit et explorer les choix de réécriture.'],
   ['Juin','Les Enfants de Húrin','Comparer un choix tragique à celui d’un héros nordique après le séminaire du printemps.'],
   ['Septembre','Le Silmarillion','Commencer librement ; établir une chronologie personnelle des Âges plutôt que mémoriser tous les noms.'],
-  ['Décembre','Bilan de lecture','Choisir une œuvre aimée, relire son carnet et rédiger une page de synthèse.']
+  ['Décembre','Bilan et La Formation de la Terre du Milieu','Bilan de lecture ; approfondissement Recherche facultatif : atelier de création d’univers.']
  ],
  sources:[
   {id:'s1',author:'Christopher Tolkien',title:'La Chute d’Arthur : présentation de l’éditeur',year:'2013',url:'https://www.tolkienestate.com/fr/ecriture/christopher-tolkien-la-chute-darthur/',checked:'2027-01-01',language:'français',access:'Article librement consultable en ligne',rights:'Protégé, lien uniquement',role:'Projet inachevé, sources anglaises et méthode éditoriale ; relation proposée avec le Silmarillion.'},
@@ -23,8 +23,153 @@ const tolkien2027={
   {id:'s8',author:'Christian Bourgois éditeur',title:'La Légende de Sigurd et Gudrún',year:'2010 (traduction française)',url:'https://bourgoisediteur.fr/catalogue/legende-sigurd-gudrun/',checked:'2027-01-01',language:'français',access:'Notice libre, livre à emprunter ou acquérir',rights:'Protégé, lien uniquement',role:'Lecture de printemps.'},
   {id:'s9',author:'Christian Bourgois éditeur',title:'Beowulf',year:'2026 (nouvelle édition)',url:'https://bourgoisediteur.fr/catalogue/beowulf/',checked:'2027-01-01',language:'français',access:'Notice libre, livre à emprunter ou acquérir',rights:'Protégé, lien uniquement',role:'Lecture d’été.'},
   {id:'s10',author:'Christian Bourgois éditeur',title:'Faërie et autres textes',year:'2003',url:'https://bourgoisediteur.fr/catalogue/faerie-et-autres-textes/',checked:'2027-01-01',language:'français',access:'Notice libre, livre à emprunter ou acquérir',rights:'Protégé, lien uniquement',role:'Le Retour de Beorhtnoth et les lectures libres de mars.'},
-  {id:'s11',author:'Olivier Simonin (trad.)',title:'Sire Gauvain et le Chevalier Vert',year:'2024',url:'https://www.livredepoche.com/livre/sire-gauvain-et-le-chevalier-vert-9782253104377/',checked:'2027-01-01',language:'français et moyen anglais',access:'Notice libre, livre à emprunter ou acquérir',rights:'Traduction moderne protégée, lien uniquement',role:'Alternative française à la traduction anglaise de Tolkien, non équivalente à celle-ci.'}
+  {id:'s11',author:'Olivier Simonin (trad.)',title:'Sire Gauvain et le Chevalier Vert',year:'2024',url:'https://www.livredepoche.com/livre/sire-gauvain-et-le-chevalier-vert-9782253104377/',checked:'2027-01-01',language:'français et moyen anglais',access:'Notice libre, livre à emprunter ou acquérir',rights:'Traduction moderne protégée, lien uniquement',role:'Alternative française à la traduction anglaise de Tolkien, non équivalente à celle-ci.'},
+  {"id":"s12","author":"J.R.R. Tolkien ; édition Verlyn Flieger","title":"L’Histoire de Kullervo — édition française","year":"2026","url":"https://bourgoisediteur.fr/catalogue/lhistoire-de-kullervo-inedit/","checked":"2027-01-02","language":"français","access":"Notice libre ; livre à emprunter ou acquérir","rights":"Protégé, lien uniquement","role":"Lecture essentielle. Trad. Aurélien Blanchard, 17 septembre 2026, 280 p., ISBN 9782267058482 ; prix éditeur 27 €. L’édition contient également les notes et essais sur le Kalevala."},
+  {"id":"s13","author":"Société de littérature finlandaise (SKS)","title":"Kalevala et SKS","year":"s. d.","url":"https://www.finlit.fi/en/about-us/kalevala-european-heritage-label/","checked":"2027-01-02","language":"anglais","access":"Présentation institutionnelle libre en ligne","rights":"Lien uniquement","role":"Contexte de la collecte d’Elias Lönnrot et des éditions de 1835 et 1849 ; accès à des ressources scientifiques."},
+  {"id":"s14","author":"J.R.R. Tolkien ; Histoire de la Terre du Milieu IV","title":"La Formation de la Terre du Milieu","year":"2007 (édition française)","url":"https://bourgoisediteur.fr/catalogue/la-formation-de-la-terre-du-milieu/","checked":"2027-01-02","language":"français","access":"Notice libre ; livre à emprunter ou acquérir","rights":"Textes et cartes protégés, lien uniquement","role":"Approfondissement Recherche. Trad. Daniel Lauzon, 416 p., ISBN 9782267019216 ; prix éditeur 27 €. Esquisse, Quenta, Ambarkanta, cartes et annales."},
+  {"id":"s15","author":"Bibliothèque nationale de France","title":"L’Histoire de Kullervo — dépôt légal","year":"2026","url":"https://nouveautes-editeurs.bnf.fr/accueil?id_declaration=10000001396795&titre_livre=L%27histoire_de_Kullervo","checked":"2027-01-02","language":"français","access":"Notice libre","rights":"Lien uniquement","role":"Confirmation indépendante des données bibliographiques de l’édition française."}
  ],
+ kullervo:{
+  "question": "Comment passe-t-on d’une tradition orale collectée et recomposée à un héros tragique dans un univers original ?",
+  "weeks": [
+    [
+      "1–7 mars",
+      "Découvrir la collecte du Kalevala et le travail éditorial de Lönnrot ; distinguer tradition orale, compilation et réécriture."
+    ],
+    [
+      "8–14 mars",
+      "Lire le récit de Kullervo dans l’édition française. Tenir un carnet des tensions entre contrainte, choix et conséquences."
+    ],
+    [
+      "15–21 mars",
+      "Consulter les notes et essais de Tolkien selon tes disponibilités ; identifier ce que l’auteur transforme et ce que l’éditeur explique."
+    ],
+    [
+      "22–31 mars",
+      "Comparer la figure de Kullervo au futur Túrin sans anticiper les détails du récit de juin ; quiz et séminaire."
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Le Kalevala : une tradition transmise et recomposée",
+      "text": "Le Kalevala est une épopée constituée à partir de poèmes de tradition orale recueillis notamment par Elias Lönnrot. La Société de littérature finlandaise publie deux éditions marquantes en 1835 et 1849. Il faut distinguer les poèmes transmis, les choix du collecteur et le texte composé. Ce travail montre comment une tradition plurielle devient une œuvre dotée d’une organisation narrative. Il ne faut donc pas traiter chaque élément du Kalevala comme un témoignage historique direct.",
+      "refs": [
+        "s13"
+      ]
+    },
+    {
+      "title": "Kullervo : contrainte, responsabilité et tragédie",
+      "text": "Dans la réécriture de Tolkien, Kullervo grandit sous la domination de son ennemi et cherche à se venger. Le tragique ne se réduit pas à une succession de malheurs : il naît aussi des limites imposées au personnage et des conséquences de ses décisions. Distingue dans ton carnet trois éléments : ce que le héros subit, ce qu’il choisit et ce qu’il n’avait pas prévu. Le récit est une création littéraire, non une traduction complète du Kalevala.",
+      "refs": [
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "title": "Du mythe au légendaire : préparer la lecture de Túrin",
+      "text": "L’éditeur identifie Kullervo comme un antécédent de Túrin Turambar. Cette filiation ne signifie pas que les deux récits sont identiques. Une comparaison solide examine les motifs, les transformations du contexte et le rôle du destin, puis revient aux textes. Les notes et essais de Tolkien réunis dans l’édition éclairent l’intérêt de l’auteur pour le Kalevala ; ils ne sont pas la voix narrative du récit. En juin, la lecture des Enfants de Húrin permettra de vérifier et nuancer les rapprochements.",
+      "refs": [
+        "s12"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Quelles étapes faut-il distinguer dans l’histoire du Kalevala ?",
+      "options": [
+        "Tradition orale, collecte et recomposition",
+        "Traduction unique et définitive",
+        "Récit historique contemporain des événements"
+      ],
+      "answer": 0,
+      "why": "La collecte et les choix éditoriaux transforment des matériaux oraux ; l’épopée publiée n’est ni un enregistrement brut ni une chronique."
+    },
+    {
+      "q": "La version de Tolkien de Kullervo est-elle une traduction intégrale du Kalevala ?",
+      "options": [
+        "Oui",
+        "Non, une réécriture littéraire",
+        "Oui, du texte de 1835 seulement"
+      ],
+      "answer": 1,
+      "why": "Tolkien reprend un matériau mythique pour une création personnelle ; cela se distingue du projet de traduction de l’ensemble de l’épopée."
+    },
+    {
+      "q": "Comment analyser une décision tragique ?",
+      "options": [
+        "En relevant uniquement son résultat",
+        "En supposant que le destin explique tout",
+        "En distinguant contrainte, décision et conséquence"
+      ],
+      "answer": 2,
+      "why": "Cette démarche permet d’évaluer la part de responsabilité et la tension narrative sans réduire le personnage à son destin."
+    },
+    {
+      "q": "Le lien entre Kullervo et Túrin signifie-t-il que les deux récits sont identiques ?",
+      "options": [
+        "Non, il faut comparer transformations et contextes",
+        "Oui, par définition",
+        "Oui, sauf les noms"
+      ],
+      "answer": 0,
+      "why": "Une filiation littéraire n’est pas une identité ; il faut documenter les transformations plutôt que déduire une équivalence."
+    },
+    {
+      "q": "À quoi servent les notes et essais réunis avec le récit ?",
+      "options": [
+        "À compléter automatiquement son intrigue",
+        "À éclairer son élaboration et son contexte",
+        "À prouver que le récit rapporte des faits historiques"
+      ],
+      "answer": 1,
+      "why": "Le dossier éditorial contextualise la création et aide à distinguer le récit de ses commentaires."
+    }
+  ],
+  "rubric": [
+    {
+      "label": "Distinction tradition orale, compilation et réécriture",
+      "points": 5
+    },
+    {
+      "label": "Analyse du tragique et des choix",
+      "points": 6
+    },
+    {
+      "label": "Comparaison prudente avec le légendaire",
+      "points": 5
+    },
+    {
+      "label": "Argumentation, clarté et références",
+      "points": 4
+    }
+  ],
+  "seminar": "Rédige 250 à 400 mots : en quoi la réécriture de Kullervo montre-t-elle qu’un auteur peut transformer un récit traditionnel en une mythologie personnelle ? Appuie-toi sur les notices et, si tu possèdes le livre, sur un passage précisément identifié. Distingue source, transformation, choix et destin. Ne révèle pas l’intrigue de Túrin avant la lecture de juin.",
+  "correction": "Une réponse structurée présente d’abord la tradition orale et le rôle de Lönnrot ; elle explique ensuite comment une réécriture sélectionne et transforme des motifs. Elle analyse une contrainte et une décision du héros, puis indique le lien documenté avec Túrin sans confondre les récits. Le rapprochement précis doit rester une hypothèse tant qu’il n’a pas été vérifié dans les textes."
+},
+ formation:{
+  "title": "Atelier Recherche — La Formation de la Terre du Milieu",
+  "question": "Comment donner profondeur historique et cohérence à un univers fictif ?",
+  "steps": [
+    [
+      "Cosmologie",
+      "Consulter l’Ambarkanta dans son exemplaire. Inventer une cosmologie propre à un univers de JDR et définir ses règles, sans copier les cartes ou peuples de Tolkien."
+    ],
+    [
+      "Géographie",
+      "Dessiner une carte originale ; relier montagnes, fleuves, frontières, itinéraires et ressources aux contraintes des habitants."
+    ],
+    [
+      "Annales",
+      "Construire une chronologie d’au moins cinq événements et indiquer pour chacun une conséquence sur le présent du monde."
+    ],
+    [
+      "Variantes",
+      "Rédiger deux versions contradictoires d’un événement légendaire et expliquer le point de vue de leurs narrateurs."
+    ]
+  ],
+  "deliverable": "Dossier de monde original : carte, règles cosmologiques, chronologie et deux traditions concurrentes. Vérifier la cohérence interne ; identifier une question laissée ouverte à l’exploration des joueurs.",
+  "check": "Les lieux influencent-ils les événements ? Les événements laissent-ils des traces ? Les deux traditions ont-elles une raison de diverger ? Les règles sont-elles cohérentes sans emprunt reconnaissable à un univers existant ?"
+},
  arthur:{
   question:'Comment Tolkien transforme-t-il une légende de chevalerie en récit de la fragilité du pouvoir, et que change le fait que son poème soit demeuré inachevé ?',
   objectives:['Distinguer le personnage légendaire, ses traditions médiévales et la réécriture du XXe siècle.','Reconnaître le principe du vers allitératif et expliquer un effet produit par le son et la césure.','Analyser un conflit entre loyauté, désir personnel et pouvoir à partir d’indices.','Distinguer le poème rédigé, les brouillons et les hypothèses éditoriales, puis proposer une interprétation argumentée.'],
@@ -91,7 +236,7 @@ function showTolkien2027(){
  v.innerHTML='<button type="button" data-tolkien-return>Retour à Littérature</button><h2>Une année avec Tolkien · 2027</h2>'+
  '<p>Parcours facultatif en français, hors des 36 cours de littérature A1. Étude originale dans Academia, librement inspirée du calendrier public de The Middle Page ; aucune affiliation, aucun abonnement nécessaire. '+links(['s7'])+'</p>'+
  '<section class="card"><h3>Le programme au fil des saisons</h3>'+tolkien2027.seasons.map(s=>'<article data-tolkien-season="'+esc(s.id)+'"><h4>'+esc(s.period)+' · '+esc(s.title)+'</h4><p>'+esc(s.reading)+' · '+(s.available?'Disponible':'À préparer')+'</p></article>').join('')+
- '<details><summary>Lectures libres des mois de pause</summary>'+tolkien2027.pauses.map(([m,t,q])=>'<p><strong>'+esc(m)+' · '+esc(t)+'</strong><br>'+esc(q)+'</p>').join('')+'</details><p>En automne, la traduction française de Gauvain par Olivier Simonin est une alternative, non la traduction anglaise de Tolkien. Pour Maldon et Sir Orfeo, les traductions et ressources disponibles seront vérifiées à leur saison.</p></section>'+
+ '<p><a href="#tolkien-kullervo">Séminaire de mars · Kullervo</a> · <a href="#tolkien-formation">Atelier Recherche · Formation</a></p><details><summary>Lectures et approfondissements hors saisons</summary>'+tolkien2027.pauses.map(([m,t,q])=>'<p><strong>'+esc(m)+' · '+esc(t)+'</strong><br>'+esc(q)+'</p>').join('')+'</details><p>En automne, la traduction française de Gauvain par Olivier Simonin est une alternative, non la traduction anglaise de Tolkien. Pour Maldon et Sir Orfeo, les traductions et ressources disponibles seront vérifiées à leur saison.</p></section>'+
  '<article class="card"><h3>Hiver · La Chute d’Arthur</h3><p><strong>Problématique :</strong> '+esc(a.question)+'</p><p>Prérequis : aucun, connaître Le Hobbit ou Le Seigneur des Anneaux peut aider mais n’est pas nécessaire. Durée : 30–45 min par séance de base ; huit semaines de lecture souple. Le niveau universitaire ajoute l’exercice et le séminaire ; le niveau recherche compare les éditions et les sources. Les activités obligatoires du dossier sont autonomes ; la lecture intégrale de l’œuvre, protégée, est facultative et conseillée en bibliothèque ou dans ton exemplaire.</p>'+
  '<p><a href="'+esc(source.find(s=>s.id==='s2').url)+'" target="_blank" rel="noopener noreferrer">Notice de l’édition française (connexion nécessaire)</a></p>'+
  '<label for="tolkien-reading-status">Lecture de La Chute d’Arthur</label><select id="tolkien-reading-status">'+[['todo','À lire'],['reading','En cours'],['read','Terminé']].map(([value,label])=>'<option value="'+value+'"'+(entry.status===value?' selected':'')+'>'+label+'</option>').join('')+'</select><p role="status" id="tolkien-save-status"></p><button type="button" data-tolkien-notebook>Ouvrir mon carnet Arthur</button>'+
@@ -106,7 +251,9 @@ function showTolkien2027(){
  '<section class="card" id="tolkien-evaluation"><h3>Assimiler et réutiliser</h3><p><strong>Rappel actif :</strong> sans relire, définis la césure et explique la différence entre un manuscrit daté et un événement historique. À J+7, reformule le même raisonnement sur un autre récit ou une autre légende.</p><h4>Atelier corrigé</h4><p>'+esc(a.exercise.prompt)+'</p><details><summary>Corrigé après tentative</summary><p>'+esc(a.exercise.correction)+'</p></details><h4>Quiz de compréhension</h4>'+
  a.quiz.map((q,i)=>'<fieldset data-tolkien-quiz="'+i+'"><legend>'+esc(q.question)+'</legend>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="tolkien-q-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<button type="button" data-tolkien-check="'+i+'">Vérifier</button><p role="status" aria-live="polite"></p></fieldset>').join('')+
  '<h4>Séminaire · 20 points</h4><p>'+esc(a.seminar.prompt)+'</p><p>Rédige dans « Analyse et questions » de ton carnet Arthur.</p><button type="button" data-tolkien-notebook>Rédiger dans mon carnet</button><ul>'+a.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><details><summary>Corrigé indicatif à consulter après rédaction</summary><p>'+esc(a.seminar.correction)+'</p></details><p>Autoévaluation facultative ; aucune note ne modifie les résultats A1.</p></section>'+
- '<section class="card" id="tolkien-bibliographie"><h3>Bibliographie vérifiée et accès</h3><p>Des liens externes documentent les points essentiels. Les textes modernes et traductions protégés ne sont pas reproduits. Pour les ouvrages, privilégie l’emprunt ou une édition autorisée.</p><ol>'+source.map(s=>'<li id="tolkien-source-'+esc(s.id)+'"><strong>'+esc(s.id.toUpperCase())+' · '+esc(s.author)+'</strong> — <a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.year)+'). '+esc(s.role)+'<br><small>'+esc(s.language)+' · '+esc(s.access)+' · '+esc(s.rights)+' · consulté le '+esc(s.checked)+'</small></li>').join('')+'</ol><p>Contrôle éditorial : notices et présentation officielles consultées ; les citations textuelles et numéros de page ne sont pas inventés. Le contenu est nouveau et ne constitue pas un enseignement universitaire accrédité. Les autres séminaires restent à rédiger.</p></section>';
+ '<section class="card" id="tolkien-kullervo"><h3>Mars · L’Histoire de Kullervo — lecture essentielle</h3><p><strong>Problématique :</strong> '+esc(tolkien2027.kullervo.question)+'</p><p>Quatre semaines ; lecture en français, à ton rythme. Sources : '+links(['s12','s13','s15'])+'</p><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Ouvrir mon carnet Kullervo</button><details><summary>Calendrier de mars</summary><ol>'+tolkien2027.kullervo.weeks.map(([d,q])=>'<li><strong>'+esc(d)+'</strong> — '+esc(q)+'</li>').join('')+'</ol></details>'+tolkien2027.kullervo.sections.map(section=>'<h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p><p>Sources : '+links(section.refs)+'</p>').join('')+'<h4>Quiz de compréhension</h4>'+tolkien2027.kullervo.quiz.map((q,i)=>'<fieldset data-kullervo-quiz="'+i+'"><legend>'+esc(q.q)+'</legend>'+q.options.map((o,j)=>'<label class="quiz-option"><input type="radio" name="kullervo-q-'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<button type="button" data-kullervo-check="'+i+'">Vérifier</button><p role="status" aria-live="polite"></p></fieldset>').join('')+'<h4>Séminaire · 20 points</h4><p>'+esc(tolkien2027.kullervo.seminar)+'</p><ul>'+tolkien2027.kullervo.rubric.map(r=>'<li>'+esc(r.label)+' : '+r.points+' points</li>').join('')+'</ul><button type="button" data-tolkien-reading-notebook="tolkien-kullervo">Rédiger dans mon carnet Kullervo</button><details><summary>Corrigé indicatif</summary><p>'+esc(tolkien2027.kullervo.correction)+'</p></details></section>'+
+ '<section class="card" id="tolkien-formation"><h3>Décembre · '+esc(tolkien2027.formation.title)+'</h3><p>Approfondissement facultatif, notamment pour la création d’univers de jeu de rôle. '+links(['s14'])+'</p><p>'+esc(tolkien2027.formation.question)+'</p><ol>'+tolkien2027.formation.steps.map(([t,d])=>'<li><strong>'+esc(t)+'</strong> — '+esc(d)+'</li>').join('')+'</ol><p><strong>Production :</strong> '+esc(tolkien2027.formation.deliverable)+'</p><p><strong>Autoévaluation :</strong> '+esc(tolkien2027.formation.check)+'</p><button type="button" data-tolkien-reading-notebook="tolkien-formation">Ouvrir mon carnet Formation</button></section>'+
+ '<section class="card" id="tolkien-bibliographie"><h3>Bibliographie vérifiée et accès</h3><p>Des liens externes documentent les points essentiels. Les textes modernes et traductions protégés ne sont pas reproduits. Pour les ouvrages, privilégie l’emprunt ou une édition autorisée.</p><ol>'+source.map(s=>'<li id="tolkien-source-'+esc(s.id)+'"><strong>'+esc(s.id.toUpperCase())+' · '+esc(s.author)+'</strong> — <a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a> ('+esc(s.year)+'). '+esc(s.role)+'<br><small>'+esc(s.language)+' · '+esc(s.access)+' · '+esc(s.rights)+' · consulté le '+esc(s.checked)+'</small></li>').join('')+'</ol><p>Contrôle éditorial : notices et présentation officielles consultées ; les citations textuelles et numéros de page ne sont pas inventés. Le contenu est nouveau et ne constitue pas un enseignement universitaire accrédité. Les trois autres séminaires saisonniers restent à rédiger.</p></section>';
  for(const link of v.querySelectorAll('a[href^="#tolkien-"]'))link.addEventListener('click',event=>{
    const target=document.getElementById(link.getAttribute('href').slice(1));
    if(target){event.preventDefault();target.scrollIntoView({block:'start'});}
@@ -120,6 +267,12 @@ function showTolkien2027(){
    else{select.value=previous.status;msg.textContent='Enregistrement impossible, état précédent conservé.';}
  };
  for(const b of v.querySelectorAll('[data-tolkien-notebook]'))b.onclick=()=>openSubjectNotebook('Littérature',book);
+ for(const b of v.querySelectorAll('[data-tolkien-reading-notebook]'))b.onclick=()=>openSubjectNotebook('Littérature',b.dataset.tolkienReadingNotebook);
+ for(const b of v.querySelectorAll('[data-kullervo-check]'))b.onclick=()=>{
+   const q=tolkien2027.kullervo.quiz[Number(b.dataset.kullervoCheck)],f=b.closest('fieldset'),choice=f.querySelector('input:checked'),feedback=f.querySelector('[role=status]');
+   if(!choice){feedback.textContent='Choisis une réponse avant de vérifier.';return;}
+   feedback.textContent=(Number(choice.value)===q.answer?'Bonne réponse. ':'À revoir. ')+q.why;
+ };
  for(const b of v.querySelectorAll('[data-tolkien-check]'))b.onclick=()=>{
    const index=Number(b.dataset.tolkienCheck),q=a.quiz[index],f=b.closest('fieldset'),choice=f.querySelector('input:checked'),feedback=f.querySelector('[role=status]');
    if(!choice){feedback.textContent='Choisis une réponse avant de vérifier.';return;}
