@@ -1,0 +1,38 @@
+# Une année avec Tolkien — reprise V1.24.0 candidate
+
+- Validé : parcours facultatif rattaché à Littérature, quatre saisons et lectures de pause ; premier séminaire hiver seulement. Aucune affiliation au club The Middle Page, aucun texte protégé reproduit ; les ressources de lecture sont en accès externe ou en emprunt.
+- Accès Littérature et Salon de lecture, progression de lecture dans le carnet existant (identifiant tolkien-arthur), quiz de cinq questions avec correction argumentée, 8 semaines, cours structuré, dossier documentaire, atelier et séminaire sur 20 autoévaluable. A1 reste à 36 cours.
+- Point de reprise : relire le dossier Arthur, tester l'entrée, les réponses, carnet, retour et hors ligne. Les trois saisons restantes sont explicitement à préparer, aucune mission lancée pour elles.
+- 72/72 suites statiques locales réussies. Le test Chromium a été bloqué au démarrage (exécutable Chromium absent, téléchargement refusé 403). La suite navigateur a été ajoutée pour la CI GitHub ; ne pas prétendre avoir testé un appareil Android réel ni fusionner avant réception et validation.
+
+## 2 janvier 2027 — enrichissement validé
+
+- Mars : L’Histoire de Kullervo devient lecture essentielle ; quatre semaines, trois sections documentées, cinq questions corrigées, séminaire sur 20 et entrée de carnet distincte. Sources : éditeur Christian Bourgois, BnF et Société de littérature finlandaise (SKS).
+- Décembre : La Formation de la Terre du Milieu (tome IV) devient lecture Recherche facultative ; atelier original de cosmologie, carte, annales et variantes de tradition pour la création d’univers de JDR ; accès carnet distinct. Le bilan annuel reste prévu.
+- Notices françaises vérifiées : Kullervo, trad. Aurélien Blanchard, parution 17/09/2026, 280 p., ISBN 9782267058482, 27 € ; Formation, trad. Daniel Lauzon, 416 p., ISBN 9782267019216, 27 € (prix éditeur observés, non garantis). Aucun achat ni reproduction de texte ou carte.
+- Tests locaux sur les fichiers exacts de la branche récupérés via GitHub : syntaxe JS de tolkien-2027.js, campus.js et du test navigateur OK ; suite statique ciblée Tolkien OK (calendrier, cinq questions Kullervo, barème /20, bibliographie, carnet et intégration existante). Le test navigateur a été étendu mais n’a pas été exécuté localement : le clone complet est indisponible (certificat TLS non accepté). CI GitHub à vérifier sur le nouveau commit.
+- Point de reprise : vérifier les deux pipelines sur ce commit, en particulier le nouveau quiz Kullervo, accès aux carnets et hors ligne ; résoudre la compatibilité avec main si nécessaire, sans écraser d’autres modifications ; demander validation explicite de la fusion. Trois séminaires saisonniers (Nord, monde anglo-saxon, Faërie) restent à rédiger. Aucun test Android réel confirmé.
+
+## Phase 1 — Socle Études tolkieniennes 2027–2029 (02/01/2027)
+
+- Sous-cursus de Littérature, 3 années / 12 cycles, catalogue 22 ouvrages avec possession et lecture distinctes dans le carnet existant, ressources 9 fiches et 5 portails. Contrôle éditorial et technique à poursuivre.
+- CI précédente 7a3824e : success (run 53297279876). Nouvelle suite statique ciblée + syntaxe + test isolé des commandes de bibliothèque : OK. Chromium local indisponible (binaire absent) ; test navigateur étendu, CI du nouveau commit à vérifier.
+- Charte consolidée 19 décembre 2026 consultée. Audit détaillé : [études tolkieniennes — socle et diagnostic](tolkien-2027-2029-audit.md). Arthur et Kullervo non réceptionnés ; aucun nouveau chapitre déclaré prêt. Prochaine phase : corriger Arthur et Kullervo ligne par ligne selon le diagnostic, notamment passages authentiques, annotations, progression et niveaux ; tests et commit. Revoir la compatibilité avec main et le journal avant toute fusion explicite.
+
+
+## Phase 2a — Arthur, premier lot d’excellence (02/01/2027)
+
+- Cinq analyses sur documents localisés : préface de Christopher Tolkien (épigraphe et lettre de Chambers du 09/12/1934), notice universitaire Rochester (rêve de Fortune, cote du manuscrit, annonce de l'usurpation). Références S16–S18 ajoutées ; conférence Carolyne Larrington, Oxford, 34 min, notice seule vérifiée. Aucune reproduction de passage protégé.
+- Trois niveaux imbriqués (Essentiel, Universitaire, Recherche) dans Arthur ; exemples authentiques commentés dès le niveau Essentiel. Sélecteur et retour au sélecteur depuis chaque section. Annotation enregistrable pour chaque paragraphe des cinq sections ; quiz relu avec exemples documentaires, corrections, lien de révision et persistance. Données optionnelles validées, conservation de l'ancien carnet, aucun effet sur la progression A1.
+- Tests locaux : syntaxe campus.js, tolkien-2027.js, tests/tolkien-2027-browser.cjs OK ; node tests/tolkien-2027.cjs OK (incluant compatibilité, état invalide, échec de sauvegarde et rendu). Test navigateur complété, non exécuté localement (Chromium indisponible). CI précédente 8e303b9 : static-checks success ; browser-checks en cours à la dernière consultation. Nouvelle CI à réceptionner.
+- Non réceptionné : vérifier mobile, navigation et hors connexion sur le nouveau commit ; lecture intégrale des ressources et relecture critique des textes dans une édition autorisée restant à faire, intégration complète aux mécanismes de progression/surlignage et historique de notes de séminaire à étudier. Le sélecteur n'est pas fixé à l'écran. Les annotations sont textuelles, non un surlignage du texte. Pas de validation globale de la charte.
+- **Point de reprise précis :** phase 2b Kullervo, prioritaire après Arthur : consulter le Kalevala de W. F. Kirby (1907), section runos XXXI–XXXVI, contrôler la notice française et les ressources finlandaises ; rédiger objectifs, chapitres développés, exemples authentiques, trois niveaux, glossaire, rappel actif, atelier corrigé et quiz à liens de retour ; généraliser avec prudence la persistance du dossier sans dupliquer l'état existant. Ensuite réception Arthur + Kullervo, audit charte, tests CI et compatibilité main ; ne pas fusionner sans validation explicite.
+
+
+## Réconciliation en vue de la publication d’Arthur — 02/01/2027
+
+- Autorisation de fusion donnée si tests complets réussis. Base de main vérifiée : ff5b1c0d3ab677e0632c27254dcb036487c1dfef (V1.25.1). La candidate V1.24.0 n'est plus disponible comme numéro : passage V1.26.0. Les révisions A1, les 36 cours obligatoires et tout le journal des versions de main sont conservés.
+- CI du commit 2ff6e8d : 71/72 suites statiques (smoke.cjs : validateur isolé ne voyait pas validTolkienStudy) ; 116/117 suites navigateur (sélecteur summary ambigu avec clavier scientifique imbriqué).
+- Correctifs : validateur Tolkien dans le validateur littéraire, sans affaiblir les contrôles ; test navigateur cible le résumé direct et le textarea d'annotation. Intégration par fusion à trois voies, régénération du cache et du journal à partir de main ; candidat V1.26.0. Kullervo explicitement provisoire.
+- Tests locaux réalisés : syntaxe des modules modifiés, suite ciblée Tolkien, extraction isolée du validateur comme smoke.cjs, contrôle du journal complet, des scripts et du précache de main + nouveau module. Générateur et --check OK dans une fixture des chemins du précache de main (pas un clone intégral). CI complète sur le nouveau commit indispensable avant fusion ; aucun test sur Android physique.
+- Point de reprise : vérifier CI push et PR, main n'a pas avancé, fusion si tous les contrôles réussissent, vérifier CI main et publication. Ensuite phase 2b Kullervo, sans l'annoncer réceptionné à ce stade. Le surlignage des annotations et l'historique des notes du séminaire Arthur restent des améliorations futures.

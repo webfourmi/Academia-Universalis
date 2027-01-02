@@ -37,6 +37,7 @@ function bindCampusEvents() {
     showAssessments:noArgs(showAssessments),
     showAdaptiveRevision:noArgs(showAdaptiveRevision),
     showWrittenProjects:noArgs(showWrittenProjects),
+    showTolkien2027:noArgs(showTolkien2027),
     openInfoExam:optionalTrue(openInfoExam),
     openLogicCycleExam:oneNumber(openLogicCycleExam),
     openPhysicsYearExam:action((_, n) => openPhysicsYearExam(n==='annee1'?n:Number(n)), [n=>numeric(n)||n==='annee1']),

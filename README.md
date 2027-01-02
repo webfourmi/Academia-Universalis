@@ -1,7 +1,7 @@
 # Academia Universalis
 
 <!-- BEGIN GENERATED VERSION -->
-**Version du dépôt : V1.25.1.**
+**Version du dépôt : V1.26.0.**
 <!-- END GENERATED VERSION -->
 
 *Sapere aude : ose savoir.*
